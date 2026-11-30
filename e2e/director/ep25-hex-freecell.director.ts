@@ -69,7 +69,7 @@ const CELEBRATING = 4;
 /** How long a deal may take, and some to spare. */
 const DEAL = 6 * 60_000;
 /** Cards on the foundations when the deal is nearly done. */
-const NEARLY = 34;
+const NEARLY = 16;
 type Table = { foundations: number[][] };
 
 test.describe.configure({ mode: "serial" });
@@ -264,7 +264,7 @@ test.describe("EP25 Hex FreeCell", () => {
       shot,
       async ({ cue, focus, follow }) => {
         await focus(result());
-        await cue("Pixel's points come up");
+        await cue("Pixel's game comes up");
         await pixel.page.bringToFront();
         await follow(pixel.page);
         await restCursor(pixel.page);
