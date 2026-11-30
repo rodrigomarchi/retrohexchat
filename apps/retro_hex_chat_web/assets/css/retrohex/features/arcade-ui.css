@@ -101,6 +101,15 @@
   opacity: 1;
 }
 
+/* A phone held upright: the game takes the whole width and would reach the
+   corner, where the key covered its score or clock. The key gets a strip of
+   its own above the game. */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .game-stage {
+    padding-top: 48px;
+  }
+}
+
 /* The pad lies over the bottom of the game, on a touch screen only: with a
    keyboard there is nothing over the picture. */
 .game-stage__pad {
