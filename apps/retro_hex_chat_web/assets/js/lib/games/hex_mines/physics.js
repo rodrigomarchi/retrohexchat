@@ -29,6 +29,7 @@ export const createInitialState = (level) => ({
   lost: false,
   mode: "dig",
   opened: [],
+  weight: level.weight ?? 1,
 });
 
 /** Squares opened (by a press or a chord): the clock starts, and a mine or the last square ends it. */
@@ -77,4 +78,5 @@ export function step(state) {
 }
 
 /** The score the match ends on: a win's, by its time; nothing otherwise. */
-export const finalScore = (state) => (state.won ? winPoints(state.clock.ticks) : 0);
+export const finalScore = (state) =>
+  state.won ? winPoints(state.clock.ticks, state.weight ?? 1) : 0;

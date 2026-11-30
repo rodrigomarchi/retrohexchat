@@ -4709,11 +4709,6 @@ msgstr "Hex Mines è il livello principiante: 10 miniere su un campo 9×9. Hex M
 msgid "Minesweeper is a puzzle from the 1980s, made famous on the PC by the version that came with Windows."
 msgstr "Campo minato è un puzzle degli anni '80, reso famoso sul PC dalla versione che è venuta con Windows."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
-#, elixir-autogen, elixir-format
-msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A game lost or ended with End scores nothing."
-msgstr "Solo un punteggio di vittoria: 10.000 punti divisi per i secondi che ha preso, quindi più veloce, più. Un gioco perso o finito con End non segna nulla."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Opening a square with a mine ends the game. A flag keeps a square from opening by mistake."
@@ -5298,3 +5293,8 @@ msgstr "— Salto: sopra tronchi, buche, fuoco, serpenti e scorpioni, sulle test
 #, elixir-autogen, elixir-format
 msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
 msgstr "Un bot in ogni canale di gioco annuncia una partita tra due persone giocata allo scoperto, un record personale e una vittoria contro il computer in modalità difficile, con una scheda che mostra il punteggio; una partita terminata con End non viene annunciata. Una volta al giorno dice quante partite ha avuto il gioco e chi è andato meglio, e ogni lunedì apre la sfida settimanale."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
+msgstr "Solo una vittoria assegna punti: 10.000 punti divisi per i secondi impiegati, quindi più veloce sei, più ne ottieni. Un campo più grande vale di più: Intermedio ×6, Esperto ×25. Una partita persa o terminata con Termina non assegna punti."

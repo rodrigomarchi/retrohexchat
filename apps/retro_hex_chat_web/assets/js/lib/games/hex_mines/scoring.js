@@ -6,6 +6,11 @@
 
 import { POINTS } from "./protocol.js";
 
-/** A win's points after `ticks` of play: `NUMERATOR` / ticks, a second at least. */
-export const winPoints = (ticks) =>
-  Math.floor(POINTS.NUMERATOR / Math.max(ticks, POINTS.MIN_TICKS));
+/**
+ * A win's points after `ticks` of play: `NUMERATOR` / ticks, a second at
+ * least, times the level's weight.
+ * @param {number} ticks
+ * @param {number} [weight]
+ */
+export const winPoints = (ticks, weight = 1) =>
+  Math.floor((POINTS.NUMERATOR * weight) / Math.max(ticks, POINTS.MIN_TICKS));

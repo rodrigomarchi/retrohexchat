@@ -4294,11 +4294,6 @@ msgstr "Hex Mines to poziom początkujący: 10 min na planszy 9×9. Hex Mines: I
 msgid "Minesweeper is a puzzle from the 1980s, made famous on the PC by the version that came with Windows."
 msgstr "Saper to łamigłówka z lat 80., stała się sławna na PC przez wersję, która pochodzi z Windows."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
-#, elixir-autogen, elixir-format
-msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A game lost or ended with End scores nothing."
-msgstr "Punktowana jest tylko wygrana: 10 000 punktów podzielone przez liczbę sekund, które zajęła, więc im szybciej, tym więcej. Gra przegrana lub zakończona przyciskiem Zakończ nie daje nic."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Opening a square with a mine ends the game. A flag keeps a square from opening by mistake."
@@ -4883,3 +4878,8 @@ msgstr "— Skok: nad pniami, dziurami, ogniem, wężami i skorpionami, na głow
 #, elixir-autogen, elixir-format
 msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
 msgstr "W każdym kanale gry bot ogłasza mecz rozegrany otwarcie między dwiema osobami, rekord życiowy oraz wygraną z komputerem na poziomie trudnym, razem z kartą z wynikiem; gra zakończona przyciskiem End nie jest ogłaszana. Raz dziennie bot podaje, ile meczów rozegrano w danej grze i kto wypadł najlepiej, a w każdy poniedziałek otwiera wyzwanie tygodnia."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
+msgstr "Punkty dostajesz tylko za wygraną: 10 000 punktów podzielone przez liczbę sekund, które zajęła gra, więc im szybciej, tym więcej. Większa plansza liczy się bardziej: Średni ×6, Ekspert ×25. Gra przegrana lub zakończona przyciskiem End nie daje punktów."

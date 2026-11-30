@@ -215,13 +215,17 @@ defmodule RetroHexChat.Games.ResultTest do
       end
     end
 
-    test "refuses more points than a minefield can score, at every level" do
-      for id <- ~w(hex_mines hex_mines_intermediate hex_mines_expert) do
-        assert {:ok, %Result{p1_score: 10_000}} =
-                 Result.normalize(id, %{"score" => %{"p1" => 10_000, "p2" => 0}})
+    test "refuses more points than a minefield can score, at every level, its weight counted" do
+      for {id, best} <- [
+            {"hex_mines", 10_000},
+            {"hex_mines_intermediate", 60_000},
+            {"hex_mines_expert", 250_000}
+          ] do
+        assert {:ok, %Result{p1_score: ^best}} =
+                 Result.normalize(id, %{"score" => %{"p1" => best, "p2" => 0}})
 
         assert {:error, :implausible} =
-                 Result.normalize(id, %{"score" => %{"p1" => 10_001, "p2" => 0}})
+                 Result.normalize(id, %{"score" => %{"p1" => best + 1, "p2" => 0}})
       end
     end
 

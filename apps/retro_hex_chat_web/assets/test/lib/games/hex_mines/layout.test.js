@@ -16,7 +16,16 @@ describe("a win's points", () => {
     expect(winPoints(600)).toBe(1_000);
     expect(winPoints(6_000)).toBe(100);
     expect(winPoints(601)).toBe(998);
-    expect(CEILING).toBe(10_000);
+    expect(CEILING).toBe(250_000);
+  });
+
+  // An Expert win in 100 s scored 100, a beginner one in 10 s 1,000: the
+  // hardest field could never top the ranking it shares with the others.
+  it("carry their level's weight, so a bigger field is worth more", () => {
+    expect(LEVEL.hex_mines.weight).toBe(1);
+    expect(winPoints(6_000, LEVEL.hex_mines_expert.weight)).toBe(2_500);
+    expect(winPoints(6_000, LEVEL.hex_mines_expert.weight)).toBeGreaterThan(winPoints(600));
+    expect(winPoints(60, LEVEL.hex_mines_expert.weight)).toBe(CEILING);
   });
 });
 

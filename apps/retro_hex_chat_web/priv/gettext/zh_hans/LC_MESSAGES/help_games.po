@@ -4271,11 +4271,6 @@ msgstr "Hex Mines 是初级难度:9×9 的区域里有 10 颗雷。Hex Mines: In
 msgid "Minesweeper is a puzzle from the 1980s, made famous on the PC by the version that came with Windows."
 msgstr "扫雷是一个1980年代的谜题,由随Windows而来的版本在PC上出名."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
-#, elixir-autogen, elixir-format
-msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A game lost or ended with End scores nothing."
-msgstr "只有获胜才会得分:10000 分除以所用秒数,所以越快得分越高。输掉或用「结束」结束的游戏不得分。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Opening a square with a mine ends the game. A flag keeps a square from opening by mistake."
@@ -4860,3 +4855,8 @@ msgstr "— 跳跃:跳过树干、洞、火堆、蛇和蝎子,跳到鳄鱼头上
 #, elixir-autogen, elixir-format
 msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
 msgstr "每个游戏频道里都有一个机器人:两人公开对战的比赛、个人最佳成绩,以及在困难难度下战胜电脑,它都会播报,并附上显示比分的卡片;用“结束”键结束的游戏不会播报。它每天会播报一次当天该游戏的对局数以及表现最好的玩家,每周一还会发起每周挑战。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_mines.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
+msgstr "只有获胜才会得分:10,000 分除以所用秒数,所以越快得分越高。场地越大,得分越多:中级 ×6,高级 ×25。输掉或用\"结束\"中止的游戏不得分。"
