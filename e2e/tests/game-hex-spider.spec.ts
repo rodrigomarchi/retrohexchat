@@ -2,12 +2,20 @@
  * @section N - P2P, File, Call, Game
  * @flow N83 [done] Hex Spider on the desktop: opened from the Retro Games folder, played with the mouse (a click on the stock deals a row), ended with End from the menu and written down
  * @flow N84 [done] Hex Spider on a phone: the table stands up with the mini cards, fits the screen, and a tap on the stock deals a row
+ * @flow N136 [done] A one-suit game won suit by suit by its computer player through the canvas's taps and drags, on a deal the page names: rows dealt from the deck, each whole suit going to its place, the eighth ending the game with the cascade; the result's points are a personal best, Scoreboard posts that card in #hex-spider, and the home's ranking puts it above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
+import {
+  autopilot,
+  cardTableSeen,
+  openHome,
+  playFromHome,
+  provisionGameChannel,
+} from "../helpers/retroGames";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
@@ -122,5 +130,99 @@ test.describe("Hex Spider", () => {
         await ctx.close();
       }
     });
+  });
+
+  // A deal the player wins (found by simulating it over the game's own rules).
+  const WINNING_DEAL = 4;
+
+  test("a one-suit game won suit by suit, its record in the channel and the ranking (N136)", async ({
+    browser,
+  }) => {
+    test.setTimeout(15 * 60_000);
+    const pixel = await newSignedInUser(browser, "sppix");
+    const [rivalA, rivalB] = await Promise.all(
+      ["spbyte", "splume"].map((name) => newSignedInUser(browser, name)),
+    );
+    try {
+      await provisionGameChannel(
+        rivalA.page.request,
+        "hex_spider",
+        rivalA.nick,
+        { p1: 700, p2: 0 },
+      );
+      await provisionGameChannel(
+        rivalB.page.request,
+        "hex_spider",
+        rivalB.nick,
+        { p1: 900, p2: 0 },
+      );
+      await autopilot(pixel.ctx, "hard", WINNING_DEAL);
+      await pixel.page.goto("/c/hex-spider");
+      await pixel.chat.waitUntilConnected();
+      await openHome(pixel, "hex-spider");
+      const game = await playFromHome(pixel, "hex_spider");
+      await game.bringToFront();
+      await game.getByTestId("retro-game-start-ai").click();
+
+      type Table = { stock: number[]; foundations: number[][] };
+      const table = async () => {
+        const seen = await cardTableSeen(game);
+        return seen ? (JSON.parse(seen.table) as Table) : null;
+      };
+      // A row dealt from the deck, then a suit put away, then the game won.
+      await expect
+        .poll(async () => (await table())?.stock.length ?? 50, {
+          timeout: 120_000,
+        })
+        .toBeLessThan(50);
+      await shot(game, "spider-dealt-row");
+      await expect
+        .poll(async () => (await table())?.foundations.length ?? 0, {
+          timeout: 180_000,
+        })
+        .toBeGreaterThan(0);
+      await shot(game, "spider-first-suit");
+
+      const result = game.getByTestId("retro-game-result");
+      await expect(result).toBeVisible({ timeout: 8 * 60_000 });
+      await expect(result.getByTestId("retro-game-result-title")).toContainText(
+        "Game Finished",
+      );
+      await expect(result.getByTestId("retro-game-ended-early")).toHaveCount(0);
+      await expect(
+        result.getByTestId("retro-game-personal-best"),
+      ).toBeVisible();
+      const points = Number(
+        (await result.innerText()).match(/(\d+) points/)?.[1],
+      );
+      // 500 to start, a point a move, and 100 for each of the eight suits.
+      expect(points).toBeGreaterThan(500);
+      await shot(result, "spider-result");
+
+      await pixel.page.bringToFront();
+      await pixel.page.goto("/c/hex-spider");
+      await pixel.chat.waitUntilConnected();
+      const card = pixel.page
+        .getByTestId("chat-message-list")
+        .locator('[data-testid^="game-result-card-"]')
+        .filter({ hasText: `${pixel.nick}: ${points} points` });
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await shot(pixel.page, "spider-channel");
+
+      await openHome(pixel, "hex-spider");
+      await pixel.page.getByTestId("game-home-tab-ranking").click();
+      const best = pixel.page.getByTestId("game-community-best");
+      await expect(best).toBeVisible();
+      const text = await best.innerText();
+      const at = text.indexOf(pixel.nick);
+      expect(at).toBeGreaterThanOrEqual(0);
+      for (const rival of [rivalB, rivalA]) {
+        if (text.includes(rival.nick))
+          expect(at).toBeLessThan(text.indexOf(rival.nick));
+      }
+      await shot(pixel.page, "spider-ranking");
+    } finally {
+      await closeUsers([pixel, rivalA, rivalB]);
+    }
   });
 });

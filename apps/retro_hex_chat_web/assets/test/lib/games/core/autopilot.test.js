@@ -52,6 +52,10 @@ describe("autopilotRequest", () => {
   it("carries the difficulty the page asked for", () => {
     expect(autopilotRequest(page(true, { difficulty: "hard" }))).toEqual({ difficulty: "hard" });
     expect(autopilotRequest(page(true, { difficulty: 3 }))).toEqual({ difficulty: undefined });
+    // A film may name its deal: a whole number above zero, and nothing else.
+    expect(autopilotRequest(page(true, { seed: 42 }))).toEqual({ difficulty: undefined, seed: 42 });
+    expect(autopilotRequest(page(true, { seed: "42" }))).toEqual({ difficulty: undefined });
+    expect(autopilotRequest(page(true, { seed: 0 }))).toEqual({ difficulty: undefined });
   });
 
   it("is null on a page the e2e server did not build, whatever the page asks", () => {
@@ -326,4 +330,24 @@ describe("a Hex Spider game on autopilot", () => {
     expect(clock.started).toBe(true);
     expect(score).not.toBe(500);
   }, 60_000);
+});
+
+// The deal a film names is the deal on the table; no other page can name one.
+describe("a deal named by the page", () => {
+  const play = matchPerTest({ gameId: "hex_spider" });
+
+  const dealt = async (seed) => {
+    const match = await play({ mode: "solo", seed });
+    const columns = JSON.stringify(match.engines.host.gameState.table.columns);
+    match.stop();
+    return columns;
+  };
+
+  it("is dealt on the e2e server's pages, whatever else the page draws", async () => {
+    builtByTheE2EServer();
+    // Unnamed, two pages that draw differently deal differently.
+    expect(await dealt(1)).not.toBe(await dealt(2));
+    vi.stubGlobal(AUTOPILOT_GLOBAL, { seed: 1234 });
+    expect(await dealt(1)).toBe(await dealt(2));
+  });
 });

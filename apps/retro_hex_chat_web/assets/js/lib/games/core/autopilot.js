@@ -12,7 +12,10 @@
  * @module games/core/autopilot
  */
 
-/** The global a page sets to have its seat played: `{ difficulty }`. */
+/**
+ * The global a page sets to have its seat played: `{ difficulty, seed }` —
+ * `seed`, when given, deals the match it plays (a film needs a known deal).
+ */
 export const AUTOPILOT_GLOBAL = "__rhcAutopilot";
 
 /** The meta only the e2e server's pages carry. */
@@ -22,13 +25,16 @@ export const AUTOPILOT_META = 'meta[name="rhc-autopilot"]';
  * The autopilot this page asked for, or null — always null on a page not
  * built by the e2e server.
  * @param {object} [scope]
- * @returns {{ difficulty: string|undefined }|null}
+ * @returns {{ difficulty: string|undefined, seed?: number }|null}
  */
 export function autopilotRequest(scope = globalThis) {
   if (!scope?.document?.querySelector?.(AUTOPILOT_META)) return null;
   const request = scope[AUTOPILOT_GLOBAL];
   if (!request || typeof request !== "object") return null;
-  return { difficulty: typeof request.difficulty === "string" ? request.difficulty : undefined };
+  const difficulty = typeof request.difficulty === "string" ? request.difficulty : undefined;
+  return Number.isInteger(request.seed) && request.seed > 0
+    ? { difficulty, seed: request.seed }
+    : { difficulty };
 }
 
 /**

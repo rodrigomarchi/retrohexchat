@@ -119,10 +119,12 @@ export async function createGameEngine({
   // A solo match's opponent draws from the match seed's AI stream: made by
   // the game's definition, or — for an AI kept out of the game's chunk —
   // loaded and made here.
+  const autopilot = autopilotRequest();
   const options = {
     ...engineOptions,
     mode: runtimeMode,
-    seed: engineOptions.seed ?? freshSeed(),
+    // A page playing itself for a film may name its deal.
+    seed: engineOptions.seed ?? autopilot?.seed ?? freshSeed(),
   };
   const soloOpponentController =
     solo && !opponentController && SOLO_AI_LOADERS[REGISTRY[gameId]?.dir]
@@ -130,7 +132,6 @@ export async function createGameEngine({
       : opponentController;
   if (soloOpponentController) options.opponentController = soloOpponentController;
   if (difficulty) options.difficulty = difficulty;
-  const autopilot = autopilotRequest();
   if (autopilot && runtimeMode !== "spectator") {
     options.autopilot = await autopilotOptions(gameId, autopilot, options.seed);
   }

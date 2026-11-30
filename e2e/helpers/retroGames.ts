@@ -25,12 +25,17 @@ import { enterViaCard, followCard } from "./surfaceEntry";
 export async function autopilot(
   ctx: BrowserContext,
   difficulty: "easy" | "normal" | "hard" = "hard",
+  seed?: number,
 ): Promise<void> {
-  await ctx.addInitScript((level) => {
-    (window as unknown as { __rhcAutopilot: object }).__rhcAutopilot = {
-      difficulty: level,
-    };
-  }, difficulty);
+  await ctx.addInitScript(
+    ({ level, deal }) => {
+      (window as unknown as { __rhcAutopilot: object }).__rhcAutopilot = {
+        difficulty: level,
+        ...(deal ? { seed: deal } : {}),
+      };
+    },
+    { level: difficulty, deal: seed },
+  );
 }
 
 /**

@@ -23,7 +23,7 @@ const rank = (card) => rankOf(faceOf(card));
 const suit = (card) => suitOf(faceOf(card));
 
 /** Ticks it thinks between two moves: a person's pace. */
-const PAUSE = 30;
+const PAUSE = 45;
 
 /**
  * How far along a table is, from what can be seen of it: suits completed,
