@@ -4386,11 +4386,6 @@ msgstr "— 在数字和笔记之间切换。开启铅笔后,数字会以小字�
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "橡皮擦、%{delete} 或 %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "只有获胜才能得分:10,000 除以你计时器上的分钟数,其中包含错误和提示所用的时间。完成得越快,得分越高。如果你用“结束”结束一局游戏,则不得分。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -4860,3 +4855,8 @@ msgstr "每个游戏频道里都有一个机器人:两人公开对战的比赛�
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "只有获胜才会得分:10,000 分除以所用秒数,所以越快得分越高。场地越大,得分越多:中级 ×6,高级 ×25。输掉或用\"结束\"中止的游戏不得分。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "只有获胜才能得分:得分为 10,000 除以你用时的分钟数,失误和提示所耗的时间也计算在内。完成得越快,得分越高。网格越难,得分越高:中等 ×2,困难 ×4。如果你用“结束”按钮结束游戏,则不得分。"

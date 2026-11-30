@@ -4891,11 +4891,6 @@ msgstr "- Interruptor entre dígitos y notas. Con el lápiz encendido, un dígit
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "El borrador, %{delete} o %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Los puntos vienen sólo de una victoria: 10.000 divididos en los minutos de su reloj, errores e indicios incluidos. Cuanto más rápido termines, más puntos. Si terminas un juego con End, no marca nada."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -5365,3 +5360,8 @@ msgstr "Un bot en cada canal de juego anuncia una partida entre dos personas jug
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Solo cuenta ganar: 10.000 puntos divididos entre los segundos que tardaste, así que cuanto más rápido, más puntos. Un campo más grande vale más: Intermedio ×6, Experto ×25. Una partida perdida o terminada con End no puntúa."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Los puntos solo se obtienen al ganar: 10.000 dividido entre los minutos de tu reloj, con los errores y las pistas incluidos. Cuanto más rápido termines, más puntos conseguirás. Una cuadrícula más difícil vale más: Medio ×2, Difícil ×4. Si terminas una partida con Terminar, no puntúa nada."

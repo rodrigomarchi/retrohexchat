@@ -4795,11 +4795,6 @@ msgstr "Schakel tussen cijfers en noten. Met het potlood erop is een cijfer klei
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "De gum, %{delete} of %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Punten komen alleen uit een overwinning: 10.000 gedeeld door de minuten op uw klok, fouten en hints inbegrepen. Hoe sneller je klaar bent, hoe meer punten. Als je een wedstrijd met End eindigt, scoort het niets."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -5269,3 +5264,8 @@ msgstr "Een bot in elk spelkanaal kondigt een partij tussen twee mensen aan die 
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Alleen een winst levert punten op: 10.000 punten gedeeld door het aantal seconden dat je erover deed, dus hoe sneller, hoe meer. Een groter veld telt zwaarder: Gemiddeld ×6, Expert ×25. Een verloren spel of een spel dat met Stop is beëindigd levert niets op."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Punten krijg je alleen voor een winst: 10.000 gedeeld door de minuten op je klok, fouten en hints inbegrepen. Hoe sneller je klaar bent, hoe meer punten. Een moeilijker raster telt zwaarder: Gemiddeld ×2, Moeilijk ×4. Als je een spel beëindigt met Stoppen, levert het niets op."

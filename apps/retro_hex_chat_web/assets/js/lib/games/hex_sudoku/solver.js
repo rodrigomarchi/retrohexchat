@@ -367,3 +367,23 @@ export function solveLogically(start, maxLevel = 3) {
   }
   return { solved: solved(values), values, level };
 }
+
+/**
+ * The next digit logic finds in a grid — a single, after whatever
+ * eliminations it takes to show one — as `{ i, d }`, or null when none can
+ * be found without guessing.
+ * @param {number[]} values - 0 for an empty square
+ * @param {number} [maxLevel]
+ * @returns {{ i: number, d: number } | null}
+ */
+export function nextLogicalStep(values, maxLevel = 3) {
+  const cand = candidates(values);
+  for (;;) {
+    const single = nakedSingle(cand) ?? hiddenSingle(cand);
+    if (single) return single;
+    const used = ELIMINATIONS.find(
+      ([name, technique]) => LEVEL_OF[name] <= maxLevel && technique(cand),
+    );
+    if (!used) return null;
+  }
+}

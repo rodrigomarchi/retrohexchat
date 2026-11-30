@@ -4867,11 +4867,6 @@ msgstr "— Changer de chiffres et de notes. Avec le crayon sur, un chiffre est 
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "La gomme, %{delete} ou %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Les points viennent seulement d'une victoire : 10 000 divisés par les minutes sur votre horloge, erreurs et conseils inclus. Plus vite vous finirez, plus de points. Si vous terminez un jeu avec Fin, il ne marque rien."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -5341,3 +5336,8 @@ msgstr "Un bot présent dans chaque canal de jeu annonce une partie entre deux p
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Seule une victoire rapporte des points : 10 000 points divisés par le nombre de secondes écoulées, donc plus c'est rapide, plus on gagne. Un plus grand champ compte davantage : Intermédiaire ×6, Expert ×25. Une partie perdue ou terminée avec Terminer ne rapporte rien."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Les points ne s'obtiennent qu'en cas de victoire : 10 000 divisés par les minutes affichées sur votre chronomètre, erreurs et indices compris. Plus vous terminez vite, plus vous gagnez de points. Une grille plus difficile rapporte davantage : Moyen ×2, Difficile ×4. Si vous mettez fin à une partie avec Terminer, elle ne rapporte rien."

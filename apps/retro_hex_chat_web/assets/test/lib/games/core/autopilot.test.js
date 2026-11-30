@@ -386,3 +386,20 @@ describe("a Hex Mines game on autopilot", () => {
     expect(won || lost || board.cell.some((cell) => cell === 2)).toBe(true);
   }, 60_000);
 });
+
+// Sudoku's player taps a square, then its digit on the keypad.
+describe("a Hex Sudoku grid on autopilot", () => {
+  const play = matchPerTest({ gameId: "hex_sudoku" });
+
+  it("is solved through the canvas's own taps", async () => {
+    builtByTheE2EServer();
+    vi.stubGlobal(AUTOPILOT_GLOBAL, { seed: 3 });
+    const match = await play({ mode: "solo" });
+
+    match.advance(240_000);
+
+    const { won, mistakes } = match.engines.host.gameState;
+    expect(won).toBe(true);
+    expect(mistakes).toBe(0);
+  }, 180_000);
+});

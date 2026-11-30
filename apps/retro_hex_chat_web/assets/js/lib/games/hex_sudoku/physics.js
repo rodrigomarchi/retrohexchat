@@ -31,8 +31,9 @@ import {
 import { winPoints } from "./scoring.js";
 
 /** A new match: no grid yet, nothing chosen, the clock stopped. */
-export const createInitialState = () => ({
+export const createInitialState = (weight = 1) => ({
   phase: PHASE.WAITING,
+  weight,
   board: null,
   score: 0,
   clock: { started: false, ticks: 0 },
@@ -166,4 +167,5 @@ export function step(state) {
 }
 
 /** The score the match ends on: a win's, by its time; nothing otherwise. */
-export const finalScore = (state) => (state.won ? winPoints(state.clock.ticks) : 0);
+export const finalScore = (state) =>
+  state.won ? winPoints(state.clock.ticks, state.weight ?? 1) : 0;

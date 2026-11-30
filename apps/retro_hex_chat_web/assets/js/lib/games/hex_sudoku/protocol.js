@@ -16,9 +16,9 @@ import { WIN_EVENT } from "../core/solo/phases.js";
  * level's grids fall in, so a hard grid is found in a few dozen tries at most.
  */
 export const LEVEL = Object.freeze({
-  hex_sudoku: Object.freeze({ level: 1, givens: Object.freeze([36, 42]) }),
-  hex_sudoku_medium: Object.freeze({ level: 2, givens: Object.freeze([26, 35]) }),
-  hex_sudoku_hard: Object.freeze({ level: 3, givens: Object.freeze([22, 29]) }),
+  hex_sudoku: Object.freeze({ level: 1, givens: Object.freeze([36, 42]), weight: 1 }),
+  hex_sudoku_medium: Object.freeze({ level: 2, givens: Object.freeze([26, 35]), weight: 2 }),
+  hex_sudoku_hard: Object.freeze({ level: 3, givens: Object.freeze([22, 29]), weight: 4 }),
 });
 
 /**
@@ -28,8 +28,11 @@ export const LEVEL = Object.freeze({
  */
 export const POINTS = Object.freeze({ NUMERATOR: 36_000_000, MIN_TICKS: 3_600 });
 
-/** The most a game can score, a win in a minute. The server refuses more. */
-export const CEILING = POINTS.NUMERATOR / POINTS.MIN_TICKS;
+/**
+ * The most a game can score, a hard grid won in a minute (its weight). The
+ * server refuses more, each level its own.
+ */
+export const CEILING = (POINTS.NUMERATOR / POINTS.MIN_TICKS) * 4;
 
 /** What the clock adds, in ticks: half a minute for a wrong digit, a minute for a hint. */
 export const PENALTY = Object.freeze({ MISTAKE: 1_800, HINT: 3_600 });

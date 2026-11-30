@@ -51,6 +51,7 @@ const AUTOPILOT_PLAYER_LOADERS = {
     import("./hex_freecell/player.js").then((module) => module.createHexFreeCellPlayer),
   hex_spider: () => import("./hex_spider/player.js").then((module) => module.createHexSpiderPlayer),
   hex_mines: () => import("./hex_mines/player.js").then((module) => module.createHexMinesPlayer),
+  hex_sudoku: () => import("./hex_sudoku/player.js").then((module) => module.createHexSudokuPlayer),
 };
 
 /**

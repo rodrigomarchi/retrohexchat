@@ -84,7 +84,7 @@ export default defineGame({
     // The grid draws from a stream of its own: the same seed, the same grid.
     const spec = LEVEL[game.gameId] ?? LEVEL.hex_sudoku;
     game.generation = createGeneration(spec, createRng(game.matchSeed).fork("grid").next);
-    return createInitialState();
+    return createInitialState(spec.weight);
   },
   onPointer,
   // A key is played in the tick, in order with the taps, so a match replays the same.

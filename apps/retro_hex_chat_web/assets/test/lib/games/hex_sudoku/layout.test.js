@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { GEOMETRY, hitAt, layout } from "../../../../js/lib/games/hex_sudoku/layout.js";
-import { CEILING, PENALTY, SAFETY_TICKS } from "../../../../js/lib/games/hex_sudoku/protocol.js";
+import {
+  CEILING,
+  LEVEL,
+  PENALTY,
+  SAFETY_TICKS,
+} from "../../../../js/lib/games/hex_sudoku/protocol.js";
 import { winPoints } from "../../../../js/lib/games/hex_sudoku/scoring.js";
 import { expectLaidApart } from "../../../support/games/places.js";
 
@@ -11,7 +16,17 @@ describe("a win's points", () => {
     expect(winPoints(36_000)).toBe(1_000);
     expect(winPoints(360_000)).toBe(100);
     expect(winPoints(36_001)).toBe(999);
-    expect(CEILING).toBe(10_000);
+    expect(CEILING).toBe(40_000);
+  });
+
+  // An easy grid won in four minutes outscored a hard one won in twelve: the
+  // hardest level could never top the ranking it shares with the others.
+  it("carry their level's weight, so a harder grid is worth more", () => {
+    expect(LEVEL.hex_sudoku.weight).toBe(1);
+    expect(winPoints(12 * 3_600, LEVEL.hex_sudoku_hard.weight)).toBeGreaterThan(
+      winPoints(4 * 3_600),
+    );
+    expect(winPoints(3_600, LEVEL.hex_sudoku_hard.weight)).toBe(CEILING);
   });
 
   it("count a mistake as half a minute and a hint as a minute, and three hours call time", () => {

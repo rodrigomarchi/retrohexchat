@@ -4812,11 +4812,6 @@ msgstr "- Bertukar antara digit dan catatan. Dengan pensil, digit ditulis kecil,
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "Penghapus, %{delete} atau %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Poin hanya datang dari kemenangan: 10.000 dibagi dengan menit pada jam, kesalahan dan petunjuk termasuk. Semakin cepat kau selesai, semakin banyak poin. Jika Anda mengakhiri permainan dengan Akhir, itu mencetak apa-apa."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -5286,3 +5281,8 @@ msgstr "A bot in each game channel announces a match between two people played i
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Hanya kemenangan yang mendapat skor: 10.000 poin dibagi jumlah detik yang dibutuhkan, jadi semakin cepat, semakin tinggi. Arena yang lebih besar bernilai lebih: Intermediate ×6, Expert ×25. Permainan yang kalah atau diakhiri dengan End tidak mendapat skor."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Poin hanya diperoleh dari kemenangan: 10.000 dibagi menit pada jam Anda, termasuk kesalahan dan petunjuk. Semakin cepat Anda menyelesaikannya, semakin banyak poin. Kisi yang lebih sulit bernilai lebih besar: Sedang ×2, Sulit ×4. Jika Anda mengakhiri permainan dengan End, Anda tidak mendapat poin."

@@ -4423,11 +4423,6 @@ msgstr "— Wechsle zwischen Ziffern und Notizen. Bei eingeschaltetem Stift wird
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "Der Radiergummi, %{delete} oder %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Punkte gibt es nur für einen Sieg: 10.000 geteilt durch die Minuten auf deiner Uhr, Fehler und Tipps eingerechnet. Je schneller du fertig bist, desto mehr Punkte. Wenn du ein Spiel mit End beendest, zählt es nichts."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -4897,3 +4892,8 @@ msgstr "Ein Bot in jedem Spielkanal verkündet ein Match zwischen zwei Personen,
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Nur ein Sieg zählt: 10.000 Punkte geteilt durch die benötigten Sekunden, also je schneller, desto mehr. Ein größeres Feld zählt mehr: Intermediate ×6, Expert ×25. Ein verlorenes oder mit „End\" beendetes Spiel bringt keine Punkte."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Punkte gibt es nur für einen Sieg: 10.000 geteilt durch die Minuten auf deiner Uhr, Fehler und Tipps eingerechnet. Je schneller du fertig bist, desto mehr Punkte. Ein schwierigeres Raster zählt mehr: Mittel ×2, Schwer ×4. Wenn du ein Spiel mit „Beenden\" abbrichst, gibt es keine Punkte."

@@ -4409,11 +4409,6 @@ msgstr "— Przełącz między cyframi a notatkami. Przy włączonym ołówku cy
 msgid "The eraser, %{delete} or %{backspace}"
 msgstr "Gumka, %{delete} lub %{backspace}"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
-#, elixir-autogen, elixir-format
-msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. If you end a game with End, it scores nothing."
-msgstr "Punkty dostaje się tylko za wygraną: 10 000 podzielone przez liczbę minut na Twoim zegarze, wraz z błędami i podpowiedziami. Im szybciej skończysz, tym więcej punktów. Jeśli zakończysz grę przyciskiem End, nie dostaniesz za nią żadnych punktów."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Cancel your last move. A hint is not cancelled"
@@ -4883,3 +4878,8 @@ msgstr "W każdym kanale gry bot ogłasza mecz rozegrany otwarcie między dwiema
 #, elixir-autogen, elixir-format
 msgid "Only a win scores: 10,000 points divided by the seconds it took, so the faster, the more. A bigger field counts more: Intermediate ×6, Expert ×25. A game lost or ended with End scores nothing."
 msgstr "Punkty dostajesz tylko za wygraną: 10 000 punktów podzielone przez liczbę sekund, które zajęła gra, więc im szybciej, tym więcej. Większa plansza liczy się bardziej: Średni ×6, Ekspert ×25. Gra przegrana lub zakończona przyciskiem End nie daje punktów."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_hex_sudoku.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
+msgstr "Punkty dostajesz tylko za wygraną: 10 000 podzielone przez liczbę minut na twoim zegarze, wliczając błędy i podpowiedzi. Im szybciej skończysz, tym więcej punktów. Trudniejsza plansza liczy się bardziej: Średni ×2, Trudny ×4. Jeśli zakończysz grę przyciskiem End, nie dostaniesz za nią żadnych punktów."
