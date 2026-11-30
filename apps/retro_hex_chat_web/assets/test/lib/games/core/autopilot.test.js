@@ -259,3 +259,18 @@ describe("a Hex Solitaire deal on autopilot", () => {
     expect(match.engines.host.gameState.table.waste).toEqual([]);
   });
 });
+
+// FreeCell's player works a deal out, then plays it through the canvas.
+describe("a Hex FreeCell deal on autopilot", () => {
+  const play = matchPerTest({ gameId: "hex_freecell" });
+
+  it("is won, every move made by the canvas's own pointer events", async () => {
+    builtByTheE2EServer();
+    vi.stubGlobal(AUTOPILOT_GLOBAL, {});
+    const match = await play({ mode: "solo", seed: 11 });
+
+    match.advance(150_000);
+
+    expect(match.engines.host.gameState.won).toBe(true);
+  }, 120_000);
+});

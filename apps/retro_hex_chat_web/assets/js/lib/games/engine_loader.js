@@ -47,6 +47,8 @@ const AUTOPILOT_PLAYER_LOADERS = {
   hex_jungle: () => import("./hex_jungle/player.js").then((module) => module.createHexJunglePlayer),
   hex_solitaire: () =>
     import("./hex_solitaire/player.js").then((module) => module.createHexSolitairePlayer),
+  hex_freecell: () =>
+    import("./hex_freecell/player.js").then((module) => module.createHexFreeCellPlayer),
 };
 
 /**
