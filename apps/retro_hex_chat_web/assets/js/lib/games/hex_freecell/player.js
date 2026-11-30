@@ -20,6 +20,8 @@ import { applyMove, canMove, isRun, nextSafeMove, won } from "./rules.js";
 
 /** How many tables the search looks at before it gives up. */
 const BUDGET = 150_000;
+/** Ticks it thinks between two moves: a person's pace, not a solver's. */
+const PAUSE = 70;
 
 /** The table with every card that goes up by itself gone up, as the game does. */
 export function settled(table) {
@@ -233,6 +235,7 @@ export function createHexFreeCellPlayer({ budget = BUDGET } = {}) {
   let given = false;
 
   return {
+    pause: PAUSE,
     nextGesture({ state }) {
       if (!state || state.phase !== PHASE.PLAYING) return null;
       const table = state.table;

@@ -2,12 +2,20 @@
  * @section N - P2P, File, Call, Game
  * @flow N81 [done] Hex FreeCell on the desktop: opened from the Retro Games folder, played with the mouse (a click on a column's foot moves its card), ended with End from the menu and written down
  * @flow N82 [done] Hex FreeCell on a phone: the table stands up with the mini cards, fits the screen, and a tap moves a card
+ * @flow N135 [done] A deal won against the clock by its computer player through the canvas's taps and drags: cards into the free cells and runs between columns, the rest going up by themselves once every column runs down, the cascade; the result's points carry the time bonus and are a personal best, Scoreboard posts that card in #hex-freecell, and the home's ranking puts it above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
+import {
+  autopilot,
+  cardTableSeen,
+  openHome,
+  playFromHome,
+  provisionGameChannel,
+} from "../helpers/retroGames";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
@@ -122,5 +130,101 @@ test.describe("Hex FreeCell", () => {
         await ctx.close();
       }
     });
+  });
+
+  test("a deal won against the clock, its record in the channel and the ranking (N135)", async ({
+    browser,
+  }) => {
+    test.setTimeout(12 * 60_000);
+    const pixel = await newSignedInUser(browser, "fcpix");
+    const [rivalA, rivalB] = await Promise.all(
+      ["fcbyte", "fclume"].map((name) => newSignedInUser(browser, name)),
+    );
+    try {
+      await provisionGameChannel(
+        rivalA.page.request,
+        "hex_freecell",
+        rivalA.nick,
+        {
+          p1: 4_200,
+          p2: 0,
+        },
+      );
+      await provisionGameChannel(
+        rivalB.page.request,
+        "hex_freecell",
+        rivalB.nick,
+        {
+          p1: 5_100,
+          p2: 0,
+        },
+      );
+      await autopilot(pixel.ctx);
+      await pixel.page.goto("/c/hex-freecell");
+      await pixel.chat.waitUntilConnected();
+      await openHome(pixel, "hex-freecell");
+      const game = await playFromHome(pixel, "hex_freecell");
+      await game.bringToFront();
+      await game.getByTestId("retro-game-start-ai").click();
+
+      // A card in a free cell, and later the rest going up by themselves.
+      const inACell = async () => {
+        const seen = await cardTableSeen(game);
+        if (!seen) return false;
+        const table = JSON.parse(seen.table) as { cells: (number | null)[] };
+        return table.cells.some((card) => card !== null);
+      };
+      await expect
+        .poll(inACell, { timeout: 120_000, intervals: [250] })
+        .toBe(true);
+      await shot(game, "freecell-cell");
+      await expect
+        .poll(async () => (await cardTableSeen(game))?.phase ?? 0, {
+          timeout: 6 * 60_000,
+          intervals: [250],
+        })
+        .toBeGreaterThanOrEqual(2);
+      await shot(game, "freecell-finish");
+
+      const result = game.getByTestId("retro-game-result");
+      await expect(result).toBeVisible({ timeout: 90_000 });
+      await expect(result.getByTestId("retro-game-result-title")).toContainText(
+        "Game Finished",
+      );
+      await expect(
+        result.getByTestId("retro-game-personal-best"),
+      ).toBeVisible();
+      const points = Number(
+        (await result.innerText()).match(/(\d+) points/)?.[1],
+      );
+      // A win's points carry the time bonus: more than its 52 cards are worth.
+      expect(points).toBeGreaterThan(52 * 10);
+      await shot(result, "freecell-result");
+
+      await pixel.page.bringToFront();
+      await pixel.page.goto("/c/hex-freecell");
+      await pixel.chat.waitUntilConnected();
+      const card = pixel.page
+        .getByTestId("chat-message-list")
+        .locator('[data-testid^="game-result-card-"]')
+        .filter({ hasText: `${pixel.nick}: ${points} points` });
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await shot(pixel.page, "freecell-channel");
+
+      await openHome(pixel, "hex-freecell");
+      await pixel.page.getByTestId("game-home-tab-ranking").click();
+      const best = pixel.page.getByTestId("game-community-best");
+      await expect(best).toBeVisible();
+      const text = await best.innerText();
+      const at = text.indexOf(pixel.nick);
+      expect(at).toBeGreaterThanOrEqual(0);
+      for (const rival of [rivalB, rivalA]) {
+        if (text.includes(rival.nick))
+          expect(at).toBeLessThan(text.indexOf(rival.nick));
+      }
+      await shot(pixel.page, "freecell-ranking");
+    } finally {
+      await closeUsers([pixel, rivalA, rivalB]);
+    }
   });
 });

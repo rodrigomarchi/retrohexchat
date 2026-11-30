@@ -4,6 +4,7 @@ import {
   AUTOPILOT_META,
   autopilotRequest,
   createAutopilot,
+  createPointerAutopilot,
   reportSeen,
 } from "../../../../js/lib/games/core/autopilot.js";
 import { matchPerTest } from "../../../support/games/harness.js";
@@ -269,8 +270,43 @@ describe("a Hex FreeCell deal on autopilot", () => {
     vi.stubGlobal(AUTOPILOT_GLOBAL, {});
     const match = await play({ mode: "solo", seed: 11 });
 
-    match.advance(150_000);
+    match.advance(240_000);
 
     expect(match.engines.host.gameState.won).toBe(true);
-  }, 120_000);
+  }, 180_000);
+});
+
+describe("a pointer autopilot", () => {
+  /** A canvas that writes down the presses it is sent. */
+  function canvas() {
+    const target = document.createElement("canvas");
+    target.getBoundingClientRect = () => ({ left: 0, top: 0, width: 640, height: 480 });
+    const downs = [];
+    target.addEventListener("pointerdown", (event) => downs.push(event.clientX));
+    return { target, downs };
+  }
+
+  it("taps as a hand does, and thinks as long as its player says between two", () => {
+    const quick = canvas();
+    const slow = canvas();
+    const tapper = (pause) => ({ pause, nextGesture: () => ({ tap: { x: 10, y: 10 } }) });
+    const a = createPointerAutopilot({
+      controller: tapper(undefined),
+      canvas: quick.target,
+      view: () => ({ width: 640, height: 480 }),
+      observe: () => ({}),
+    });
+    const b = createPointerAutopilot({
+      controller: tapper(100),
+      canvas: slow.target,
+      view: () => ({ width: 640, height: 480 }),
+      observe: () => ({}),
+    });
+    for (let tick = 0; tick < 300; tick++) {
+      a.step();
+      b.step();
+    }
+    expect(quick.downs.length).toBeGreaterThan(slow.downs.length * 2);
+    expect(slow.downs.length).toBe(3);
+  });
 });

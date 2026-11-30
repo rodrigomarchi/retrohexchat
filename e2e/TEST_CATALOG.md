@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **735 Playwright `test()` cases**.
-- **681 documented flows**, 680 done, 1 not done.
+- **736 Playwright `test()` cases**.
+- **682 documented flows**, 681 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -544,6 +544,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N132 | The steal: in a Blizzard made with Find a partner, the igloos grow as each skater lands on white blocks, and a landing on the rival's block takes a piece from their igloo for one's own — one igloo up as the other goes down — until the round ends and the Final Score is on both screens | `tests/game-hex-frost.spec.ts` | done |
 | N133 | A whole Hex Jungle expedition, played by its computer player through the explorer's keys: Play on the home's row opens the stage, the explorer finds treasure, goes down into the tunnels, and the run ends on its own — the 32nd treasure or the twenty minutes — with its points on the result, saved and a personal best; Scoreboard posts its card, Personal best, in #hex-jungle, and the home's ranking puts the run above the friends' best runs | `tests/game-hex-jungle.spec.ts` | done |
 | N134 | Dealt until won, by its computer player through the canvas's taps and drags: a deal with no way on is ended with End — written down as it stood, Ended early — and Play again deals another; a won deal's cards cascade, its points come up as a personal best, Scoreboard posts its card in #hex-solitaire (and none for the deals given up), and the home's ranking puts it above the friends' best games | `tests/game-hex-solitaire.spec.ts` | done |
+| N135 | A deal won against the clock by its computer player through the canvas's taps and drags: cards into the free cells and runs between columns, the rest going up by themselves once every column runs down, the cascade; the result's points carry the time bonus and are a personal best, Scoreboard posts that card in #hex-freecell, and the home's ranking puts it above the friends' best games | `tests/game-hex-freecell.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 

@@ -97,8 +97,9 @@ const DRAG_TICKS = 14;
  * pause before the next.
  *
  * @param {object} options
- * @param {{ nextGesture: (observed: object) => object|null }} options.controller -
- *   `{ tap: {x, y} }`, `{ drag: { from: {x, y}, to: {x, y} } }` or null (nothing to do)
+ * @param {{ nextGesture: (observed: object) => object|null, pause?: number }} options.controller -
+ *   `{ tap: {x, y} }`, `{ drag: { from: {x, y}, to: {x, y} } }` or null (nothing to do);
+ *   its `pause`, the ticks it thinks between two actions, when it has one
  * @param {() => object} options.observe - what the controller is shown before each action
  * @param {HTMLCanvasElement} options.canvas - where the events are sent
  * @param {() => { width: number, height: number }} options.view - the canvas's pixels
@@ -160,7 +161,7 @@ export function createPointerAutopilot({ controller, observe, canvas, view, paus
     step() {
       if (script.length > 0) {
         for (const [type, point] of script.shift()) send(type, point);
-        if (script.length === 0) wait = pause;
+        if (script.length === 0) wait = controller.pause ?? pause;
         return;
       }
       if (wait > 0) {
