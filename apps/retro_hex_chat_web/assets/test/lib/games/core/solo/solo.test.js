@@ -107,6 +107,18 @@ describe("a board game's flow", () => {
     expect(settled.gameState.phase).toBe(PHASE.FINISHED);
   });
 
+  // The cards of Solitaire's cascade were launched but never moved: the show
+  // stepped them with the board games' effects, which knew no cascade.
+  it("steps the game's own effects through the show", () => {
+    const stepped = [];
+    const shown = game();
+    const { CELEBRATING } = flow({ stepEffects: (fx, now) => stepped.push(now) }).states;
+    CELEBRATING.enter(shown);
+    CELEBRATING.tick(shown);
+    CELEBRATING.tick(shown);
+    expect(stepped).toEqual([1, 2]);
+  });
+
   it("tells the result once finished, after its own last word", () => {
     const order = [];
     const finished = game({ finish: ({ result }) => order.push(["finish", result]) });

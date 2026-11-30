@@ -110,9 +110,12 @@ export function endTick(game, { step, sounds }) {
  * match ended for `showTicks(state)` ticks — or until `settled(game)`, its
  * effects run out — then the result, with the sounds of an end that came
  * without a show.
+ * The show steps the game's own effects (`stepEffects`): a card table's
+ * cascade moves only under its own.
  * @param {{ tick: Function, sounds: Array, showTicks: (state: object) => number,
  *   finalScore: (state: object) => number, onShow?: (game: object) => void,
- *   settled?: (game: object) => boolean, onFinish?: (game: object) => void }} flow
+ *   settled?: (game: object) => boolean, onFinish?: (game: object) => void,
+ *   stepEffects?: (fx: object, now: number) => void }} flow
  */
 export const boardFlow = ({
   tick,
@@ -122,6 +125,7 @@ export const boardFlow = ({
   onShow = () => {},
   settled = () => false,
   onFinish = () => {},
+  stepEffects: stepShow = stepEffects,
 }) => ({
   phases: PHASE,
   initial: "WAITING",
@@ -137,7 +141,7 @@ export const boardFlow = ({
       tick: (game) => {
         game.frameCount++;
         game.shown++;
-        stepEffects(game.fx, game.frameCount);
+        stepShow(game.fx, game.frameCount);
         game.invalidate();
         if (settled(game) || game.shown >= showTicks(game.gameState)) {
           game.gameState = { ...game.gameState, phase: PHASE.FINISHED };

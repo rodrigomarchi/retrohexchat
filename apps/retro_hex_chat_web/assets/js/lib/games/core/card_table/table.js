@@ -190,6 +190,7 @@ export function defineCardTable(table) {
     sounds,
     showTicks: () => CELEBRATION_TICKS,
     settled: (game) => !active(game.fx),
+    stepEffects,
     finalScore: match.finalScore,
     onShow: (game) => {
       game.drag = null;

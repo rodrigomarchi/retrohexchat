@@ -65,6 +65,7 @@ const EARLIER: Line[] = [
 
 /** The card table's phases (`core/solo/phases.js`). */
 const PLAYING = 1;
+const AUTO_FINISH = 2;
 const CELEBRATING = 4;
 /** Seconds of a table unchanged that mean the deal has no way on. */
 const STUCK_SECONDS = 8;
@@ -144,12 +145,13 @@ test.describe("EP24 Hex Solitaire", () => {
   ): Promise<"ready" | "stuck" | "won"> {
     let last = "";
     let still = 0;
-    for (;;) {
-      await stage().waitForTimeout(1_000);
+    for (let look = 0; ; look++) {
+      await stage().waitForTimeout(250);
       const seen = await cardTableSeen(stage());
       if (!seen) continue;
       if (ready(JSON.parse(seen.table) as Table, seen.phase)) return "ready";
       if (seen.won || seen.phase === CELEBRATING) return "won";
+      if (look % 4 !== 0) continue;
       still = seen.phase === PLAYING && seen.table === last ? still + 1 : 0;
       last = seen.table;
       if (still >= STUCK_SECONDS) return "stuck";
@@ -281,8 +283,11 @@ test.describe("EP24 Hex Solitaire", () => {
 
   test("00 cold open", async () => {
     test.setTimeout(4 * 60_000);
-    // The cards going up, then the cascade: the cold open is the cascade.
-    const end = await until((_table, phase) => phase === CELEBRATING);
+    // The cards going up by themselves, then the cascade: the cold open is
+    // both, from the first card up.
+    const end = await until(
+      (_table, phase) => phase === AUTO_FINISH || phase === CELEBRATING,
+    );
     if (end === "stuck")
       throw new Error("the deal stopped with every card face up: retake it");
     await atTheTable(0, ["Not every deal can be won", "This is Hex Solitaire"]);
@@ -294,12 +299,13 @@ test.describe("EP24 Hex Solitaire", () => {
     const page = stage();
     await expect(result()).toBeVisible({ timeout: 60_000 });
     await restCursor(page);
+    // Scoreboard's card for this game: Pixel's, with the points on the result.
+    const points = (await result().innerText()).match(/(\d+) points/)?.[1];
+    if (!points) throw new Error("the result shows no points");
     const card = pixel.page
       .getByTestId("chat-message-list")
       .locator('[data-testid^="game-result-card-"]')
-      .filter({ hasText: `${PIXEL}: ` })
-      .filter({ hasText: "Personal best" })
-      .last();
+      .filter({ hasText: `${PIXEL}: ${points} points` });
     await filmCrew(
       { [PIXEL]: page },
       shot,
