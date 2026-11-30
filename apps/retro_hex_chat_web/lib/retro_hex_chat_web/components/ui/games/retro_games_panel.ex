@@ -244,7 +244,11 @@ defmodule RetroHexChatWeb.Components.UI.RetroGamesPanel do
     ~H"""
     <div class="grid justify-items-center gap-retro-6" data-testid="retro-game-result">
       <Icons.game_icon game_id={@game.id} class="h-12 w-12" />
-      <h4 class="arcade-title">{dgettext("games", "Match Finished")}</h4>
+      <h4 class="arcade-title" data-testid="retro-game-result-title">
+        {if @alone,
+          do: dgettext("games", "Game Finished"),
+          else: dgettext("games", "Match Finished")}
+      </h4>
       <p :if={@alone} class="arcade-badge">
         {dgettext("games", "%{points} points", points: (@result && @result.p1_score) || 0)}
       </p>

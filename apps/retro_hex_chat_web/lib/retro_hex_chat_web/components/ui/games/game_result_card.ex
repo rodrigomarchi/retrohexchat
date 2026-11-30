@@ -193,6 +193,9 @@ defmodule RetroHexChatWeb.Components.UI.GameResultCard do
 
   @doc "How the match ended, in a few words."
   @spec verdict(map()) :: String.t()
+  # A game played alone is no match: it has finished, with no one to beat.
+  def verdict(%{origin: "solo"}), do: dgettext("games", "Game finished")
+
   # Unranked: a match somebody left names nobody; one ended early with End
   # keeps its score, but no winner.
   def verdict(%{ranked: false, outcome: :none}),

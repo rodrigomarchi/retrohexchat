@@ -94,7 +94,8 @@ export async function slopeSeen(
 /**
  * How a Hex Jungle expedition stands, as the explorer's autopilot last saw
  * it: the screen (its byte: bits 3–5 say what its ground holds), the floor,
- * where the explorer is, the treasures found, the score and the phase.
+ * where the explorer is, the treasures found (and the record of those taken, a
+ * bit each), the score and the phase.
  */
 export async function jungleSeen(game: Page): Promise<{
   screen: number;
@@ -103,6 +104,7 @@ export async function jungleSeen(game: Page): Promise<{
   climbing: boolean;
   onVine: boolean;
   treasures: number;
+  taken: number;
   score: number;
   phase: number;
 } | null> {
@@ -112,6 +114,7 @@ export async function jungleSeen(game: Page): Promise<{
         __rhcAutopilot?: {
           seen?: {
             screen: number;
+            taken: number;
             underground: boolean;
             treasures: number;
             score: number;
@@ -129,6 +132,7 @@ export async function jungleSeen(game: Page): Promise<{
           climbing: seen.player.climbing,
           onVine: seen.player.onVine,
           treasures: seen.treasures,
+          taken: seen.taken,
           score: seen.score,
           phase: seen.phase,
         }

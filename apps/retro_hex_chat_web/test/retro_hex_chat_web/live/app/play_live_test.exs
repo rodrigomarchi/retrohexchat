@@ -309,14 +309,20 @@ defmodule RetroHexChatWeb.App.PlayLiveTest do
       render_hook(view, "retro_game_canvas_ready", %{"game_id" => "hex_jungle"})
       view |> element(~s([data-testid="retro-game-start-ai"])) |> render_click()
 
-      render_hook(view, "retro_game_result", %{
-        "game_id" => "hex_jungle",
-        "score" => %{"p1" => 4200, "p2" => 0},
-        "winner" => 0
-      })
+      html =
+        render_hook(view, "retro_game_result", %{
+          "game_id" => "hex_jungle",
+          "score" => %{"p1" => 4200, "p2" => 0},
+          "winner" => 0
+        })
 
       assert_receive {:game_result_recorded,
                       %{p1_nickname: ^nick, origin: "solo", difficulty: nil, p1_score: 4200}}
+
+      # Played alone, it was a game, not a match.
+      title = view |> element(~s([data-testid="retro-game-result-title"])) |> render()
+      assert title =~ "Game Finished"
+      refute html =~ "Match Finished"
     end
 
     # End pressed twice, or as the match ends on its own: the canvas reports

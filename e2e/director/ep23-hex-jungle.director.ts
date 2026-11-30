@@ -74,6 +74,13 @@ const PITS = [2, 3, 4, 6];
 const TREASURE = 5;
 const CROCODILES = 4;
 
+/**
+ * Whether this screen's treasure has been taken: its bit in the record, at
+ * the slot its byte names (`hex_jungle/world.js` treasureSlot).
+ */
+const treasureTaken = ({ screen, taken }: { screen: number; taken: number }) =>
+  ((taken >>> (((screen >> 6) & 3) * 8 + (screen & 7))) & 1) === 1;
+
 type Seen = NonNullable<Awaited<ReturnType<typeof jungleSeen>>>;
 
 test.describe.configure({ mode: "serial" });
@@ -238,17 +245,14 @@ test.describe("EP23 Hex Jungle", () => {
 
   test("05 treasure", async () => {
     test.setTimeout(EXPEDITION);
-    // A treasure's screen, just come in: the treasure is still lying there.
-    let before = -1;
-    const page = await expeditionAt((seen) => {
-      if (before < 0) before = seen.treasures;
-      return (
+    // A treasure's screen, just come in: its treasure is still lying there.
+    const page = await expeditionAt(
+      (seen) =>
         !seen.underground &&
         groundOf(seen.screen) === TREASURE &&
-        seen.treasures === before &&
-        (seen.x < 24 || seen.x > 136)
-      );
-    });
+        !treasureTaken(seen) &&
+        (seen.x < 24 || seen.x > 136),
+    );
     await onTheRun(5, page, [
       "Money, silver, gold and rings",
       "A treasure taken stays taken",

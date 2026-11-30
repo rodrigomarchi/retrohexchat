@@ -64,6 +64,15 @@ defmodule RetroHexChatWeb.Components.UI.GameResultCardTest do
     refute Floki.text(doc) =~ "Computer"
   end
 
+  # A game played alone said "Match over" on Scoreboard's card: there was no match.
+  test "a game played alone has finished, not a match" do
+    assert GameResultCard.verdict(card(%{origin: "solo", ranked: true, outcome: :p1})) ==
+             "Game finished"
+
+    assert GameResultCard.verdict(card(%{origin: "solo", ranked: false, outcome: :p1})) ==
+             "Game finished"
+  end
+
   test "a match ended early is over, with nobody named the winner" do
     assert GameResultCard.verdict(card(%{ranked: false, outcome: :p1})) == "Match over"
 
