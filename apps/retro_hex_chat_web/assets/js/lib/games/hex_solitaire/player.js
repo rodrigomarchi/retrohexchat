@@ -147,7 +147,9 @@ export function createHexSolitairePlayer() {
       }
 
       const round = Math.ceil((table.stock.length + table.waste.length) / table.mode) + 1;
-      if (idleTurns > round * 2) return null;
+      // A round of the deck with nothing played turns up the same cards in
+      // the same order: one round more would only cost points.
+      if (idleTurns > round) return null;
       if (table.stock.length === 0 && table.waste.length === 0) return null;
       idleTurns++;
       const stock = places.stock;

@@ -69,8 +69,9 @@ defmodule RetroHexChatWeb.Components.UI.GameResultCardTest do
     assert GameResultCard.verdict(card(%{origin: "solo", ranked: true, outcome: :p1})) ==
              "Game finished"
 
+    # One ended with End says so, as the stage did.
     assert GameResultCard.verdict(card(%{origin: "solo", ranked: false, outcome: :p1})) ==
-             "Game finished"
+             "Ended early"
   end
 
   test "a match ended early is over, with nobody named the winner" do

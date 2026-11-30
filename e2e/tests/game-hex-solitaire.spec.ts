@@ -2,12 +2,20 @@
  * @section N - P2P, File, Call, Game
  * @flow N79 [done] Hex Solitaire on the desktop: opened from the Retro Games folder, played with the mouse (a click on the stock turns a card), ended with End from the menu and written down
  * @flow N80 [done] Hex Solitaire on a phone: the table stands up, fits the screen, and a tap on the stock turns a card
+ * @flow N134 [done] Dealt until won, by its computer player through the canvas's taps and drags: a deal with no way on is ended with End — written down as it stood, Ended early — and Play again deals another; a won deal's cards cascade, its points come up as a personal best, Scoreboard posts its card in #hex-solitaire, and the home's ranking puts it above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
+import {
+  autopilot,
+  cardTableSeen,
+  openHome,
+  playFromHome,
+  provisionGameChannel,
+} from "../helpers/retroGames";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
@@ -121,5 +129,119 @@ test.describe("Hex Solitaire", () => {
         await ctx.close();
       }
     });
+  });
+
+  test("dealt until won, the win a personal best in the channel and the ranking (N134)", async ({
+    browser,
+  }) => {
+    test.setTimeout(45 * 60_000);
+    const pixel = await newSignedInUser(browser, "solpix");
+    const [rivalA, rivalB] = await Promise.all(
+      ["solbyte", "sollume"].map((name) => newSignedInUser(browser, name)),
+    );
+    try {
+      await provisionGameChannel(
+        rivalA.page.request,
+        "hex_solitaire",
+        rivalA.nick,
+        {
+          p1: 2_400,
+          p2: 0,
+        },
+      );
+      await provisionGameChannel(
+        rivalB.page.request,
+        "hex_solitaire",
+        rivalB.nick,
+        {
+          p1: 3_100,
+          p2: 0,
+        },
+      );
+      await autopilot(pixel.ctx);
+      await pixel.page.goto("/c/hex-solitaire");
+      await pixel.chat.waitUntilConnected();
+      await openHome(pixel, "hex-solitaire");
+      const game = await playFromHome(pixel, "hex_solitaire");
+      await game.bringToFront();
+      const result = game.getByTestId("retro-game-result");
+
+      let won = false;
+      let lost = 0;
+      for (let deal = 0; deal < 30 && !won; deal++) {
+        await game.getByTestId("retro-game-start-ai").click();
+        // Until the deal is won, or nothing has moved for eight seconds.
+        let last = "";
+        let still = 0;
+        for (;;) {
+          await game.waitForTimeout(1_000);
+          const seen = await cardTableSeen(game);
+          if (!seen) continue;
+          if (seen.won || (await result.isVisible())) {
+            won = true;
+            break;
+          }
+          still = seen.phase === 1 && seen.table === last ? still + 1 : 0;
+          last = seen.table;
+          if (still >= 8) break;
+        }
+        if (won) break;
+        lost++;
+        if (lost === 1) await shot(game, "solitaire-stuck");
+        await game.getByTestId("game-stage-menu-key").click();
+        await game.getByTestId("retro-game-end-match").click();
+        await expect(
+          result.getByTestId("retro-game-ended-early"),
+        ).toBeVisible();
+        await expect(result.getByTestId("retro-game-recorded")).toBeVisible();
+        await game.getByTestId("retro-game-play-again").click();
+        await expect(game.getByTestId("retro-game-start-ai")).toBeVisible();
+      }
+      expect(won).toBe(true);
+      await shot(game, "solitaire-won");
+
+      await expect(result).toBeVisible({ timeout: 60_000 });
+      await expect(result.getByTestId("retro-game-result-title")).toContainText(
+        "Game Finished",
+      );
+      await expect(result.getByTestId("retro-game-ended-early")).toHaveCount(0);
+      await expect(
+        result.getByTestId("retro-game-personal-best"),
+      ).toBeVisible();
+      await shot(result, "solitaire-result");
+
+      await pixel.page.bringToFront();
+      await pixel.page.goto("/c/hex-solitaire");
+      await pixel.chat.waitUntilConnected();
+      const card = pixel.page
+        .getByTestId("chat-message-list")
+        .locator('[data-testid^="game-result-card-"]')
+        .filter({ hasText: `${pixel.nick}: ` })
+        .filter({ hasText: "Personal best" })
+        .last();
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await shot(pixel.page, "solitaire-channel");
+
+      await openHome(pixel, "hex-solitaire");
+      await pixel.page.getByTestId("game-home-tab-ranking").click();
+      const best = pixel.page.getByTestId("game-community-best");
+      await expect(best).toBeVisible();
+      const text = await best.innerText();
+      const at = text.indexOf(pixel.nick);
+      expect(at).toBeGreaterThanOrEqual(0);
+      for (const rival of [rivalB, rivalA]) {
+        if (text.includes(rival.nick))
+          expect(at).toBeLessThan(text.indexOf(rival.nick));
+      }
+      // The deals given up are among the latest games, as they ended.
+      if (lost > 0) {
+        await expect(pixel.page.getByTestId("game-home-ranking")).toContainText(
+          "Ended early",
+        );
+      }
+      await shot(pixel.page, "solitaire-ranking");
+    } finally {
+      await closeUsers([pixel, rivalA, rivalB]);
+    }
   });
 });

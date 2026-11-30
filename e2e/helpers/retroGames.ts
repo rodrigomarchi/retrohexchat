@@ -92,6 +92,38 @@ export async function slopeSeen(
 }
 
 /**
+ * How a card table stands, as its autopilot last saw it: the phase, the
+ * score, whether it was won, and the table itself as text — the same text a
+ * moment later means nothing moved.
+ */
+export async function cardTableSeen(game: Page): Promise<{
+  phase: number;
+  score: number;
+  won: boolean;
+  table: string;
+} | null> {
+  return game.evaluate(() => {
+    const seen = (
+      window as unknown as {
+        __rhcAutopilot?: {
+          seen?: { phase: number; score: number; won: boolean; table: object };
+        };
+      }
+    ).__rhcAutopilot?.seen;
+    if (!seen?.table) return null;
+    const { geometry: _geometry, ...table } = seen.table as {
+      geometry?: unknown;
+    };
+    return {
+      phase: seen.phase,
+      score: seen.score,
+      won: seen.won,
+      table: JSON.stringify(table),
+    };
+  });
+}
+
+/**
  * How a Hex Jungle expedition stands, as the explorer's autopilot last saw
  * it: the screen (its byte: bits 3–5 say what its ground holds), the floor,
  * where the explorer is, the treasures found (and the record of those taken, a

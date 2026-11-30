@@ -422,7 +422,7 @@ msgstr "%{p1} %{p1_score} × %{p2_score} %{p2}"
 msgid "Board cleared"
 msgstr "Bestuur goedgekeurd"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:213
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:214
 #, elixir-autogen, elixir-format
 msgid "Cleared together"
 msgstr "Samen opgeruimd"
@@ -442,13 +442,14 @@ msgstr "Computer (makkelijk)"
 msgid "Computer (hard)"
 msgstr "Computer (hard)"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:212
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:213
 #: lib/retro_hex_chat_web/components/ui/games/retro_games_panel.ex:688
 #, elixir-autogen, elixir-format
 msgid "Draw"
 msgstr "Gelijkspel"
 
 #: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:60
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:197
 #: lib/retro_hex_chat_web/components/ui/games/retro_games_panel.ex:269
 #, elixir-autogen, elixir-format
 msgid "Ended early"
@@ -460,8 +461,8 @@ msgstr "Vroeg beëindigd"
 msgid "Find a partner"
 msgstr "Medespeler zoeken"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:204
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:215
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:205
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:216
 #: lib/retro_hex_chat_web/live/app/watch_live.ex:258
 #: lib/retro_hex_chat_web/live/app/watch_live.ex:263
 #, elixir-autogen, elixir-format
@@ -474,7 +475,7 @@ msgstr "Wedstrijd voorbij"
 msgid "Offer a seat to this channel: whoever presses Join first plays you"
 msgstr "Bied een stoel aan dit kanaal: wie drukt Join eerst speelt je"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:214
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:215
 #: lib/retro_hex_chat_web/components/ui/games/retro_games_panel.ex:690
 #, elixir-autogen, elixir-format
 msgid "Out of lives"
@@ -496,7 +497,7 @@ msgstr "Ranglijst"
 msgid "Saved to your record."
 msgstr "Gered in je dossier."
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:202
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:203
 #, elixir-autogen, elixir-format
 msgid "Somebody left before the end"
 msgstr "Iemand vertrok voor het einde."
@@ -528,8 +529,8 @@ msgctxt "game"
 msgid "Play"
 msgstr "Spelen"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:207
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:210
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:208
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:211
 #, elixir-autogen, elixir-format
 msgid "Winner: %{name}"
 msgstr "Winnaar: %{name}"
@@ -1055,7 +1056,7 @@ msgstr "3 dagen, topscore"
 msgid "Game Finished"
 msgstr "Spel afgelopen"
 
-#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:197
+#: lib/retro_hex_chat_web/components/ui/games/game_result_card.ex:198
 #, elixir-autogen, elixir-format
 msgid "Game finished"
 msgstr "Spel afgelopen"
