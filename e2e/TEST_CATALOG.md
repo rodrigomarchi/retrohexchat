@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **737 Playwright `test()` cases**.
-- **683 documented flows**, 682 done, 1 not done.
+- **738 Playwright `test()` cases**.
+- **684 documented flows**, 683 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -546,6 +546,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N134 | Dealt until won, by its computer player through the canvas's taps and drags: a deal with no way on is ended with End — written down as it stood, Ended early — and Play again deals another; a won deal's cards cascade, its points come up as a personal best, Scoreboard posts its card in #hex-solitaire (and none for the deals given up), and the home's ranking puts it above the friends' best games | `tests/game-hex-solitaire.spec.ts` | done |
 | N135 | A deal won against the clock by its computer player through the canvas's taps and drags: cards into the free cells and runs between columns, the rest going up by themselves once every column runs down, the cascade; the result's points carry the time bonus and are a personal best, Scoreboard posts that card in #hex-freecell, and the home's ranking puts it above the friends' best games | `tests/game-hex-freecell.spec.ts` | done |
 | N136 | A one-suit game won suit by suit by its computer player through the canvas's taps and drags, on a deal the page names: rows dealt from the deck, each whole suit going to its place, the eighth ending the game with the cascade; the result's points are a personal best, Scoreboard posts that card in #hex-spider, and the home's ranking puts it above the friends' best games | `tests/game-hex-spider.spec.ts` | done |
+| N137 | Level by level, by its computer player through the canvas — a click opens, a right click flags — on a deal the page names: the beginner field won, then Intermediate, then Expert; each win's points carry its level's weight, so the Expert win is the personal best Scoreboard posts in #hex-mines and the one that tops the home's ranking, above the friends' best games | `tests/game-hex-mines.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 

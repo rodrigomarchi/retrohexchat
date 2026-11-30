@@ -2,12 +2,19 @@
  * @section N - P2P, File, Call, Game
  * @flow N85 [done] Hex Mines on the desktop: opened from the Retro Games folder, a click opens the field, a right click plants a flag, ended with End from the menu and written down
  * @flow N86 [done] Hex Mines on a phone: the board stands up and fits the screen, a tap opens it, and the switch turns a tap into a flag
+ * @flow N137 [done] Level by level, by its computer player through the canvas — a click opens, a right click flags — on a deal the page names: the beginner field won, then Intermediate, then Expert; each win's points carry its level's weight, so the Expert win is the personal best Scoreboard posts in #hex-mines and the one that tops the home's ranking, above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
+import {
+  autopilot,
+  openHome,
+  playFromHome,
+  provisionGameChannel,
+} from "../helpers/retroGames";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
@@ -151,5 +158,94 @@ test.describe("Hex Mines", () => {
         await ctx.close();
       }
     });
+  });
+
+  // A deal the player wins on all three fields (found by simulating it).
+  const WINNING_DEAL = 2;
+
+  test("level by level, the Expert win a personal best in the channel and the ranking (N137)", async ({
+    browser,
+  }) => {
+    test.setTimeout(15 * 60_000);
+    const pixel = await newSignedInUser(browser, "mnpix");
+    const [rivalA, rivalB] = await Promise.all(
+      ["mnbyte", "mnlume"].map((name) => newSignedInUser(browser, name)),
+    );
+    try {
+      await provisionGameChannel(
+        rivalA.page.request,
+        "hex_mines_expert",
+        rivalA.nick,
+        {
+          p1: 1_200,
+          p2: 0,
+        },
+      );
+      await provisionGameChannel(
+        rivalB.page.request,
+        "hex_mines_expert",
+        rivalB.nick,
+        {
+          p1: 1_800,
+          p2: 0,
+        },
+      );
+      await autopilot(pixel.ctx, "hard", WINNING_DEAL);
+      await pixel.page.goto("/c/hex-mines");
+      await pixel.chat.waitUntilConnected();
+
+      const points: Record<string, number> = {};
+      for (const level of [
+        "hex_mines",
+        "hex_mines_intermediate",
+        "hex_mines_expert",
+      ]) {
+        await openHome(pixel, "hex-mines");
+        const game = await playFromHome(pixel, level);
+        await game.bringToFront();
+        await game.getByTestId("retro-game-start-ai").click();
+        const result = game.getByTestId("retro-game-result");
+        await expect(result).toBeVisible({ timeout: 5 * 60_000 });
+        await expect(
+          result.getByTestId("retro-game-result-title"),
+        ).toContainText("Game Finished");
+        points[level] = Number(
+          (await result.innerText()).match(/(\d+) points/)?.[1],
+        );
+        await shot(result, `mines-${level}-result`);
+        await game.close();
+      }
+      // Every field won; the bigger the field, the more it is worth.
+      expect(points.hex_mines).toBeGreaterThan(0);
+      expect(points.hex_mines_expert).toBeGreaterThan(points.hex_mines);
+
+      await pixel.page.bringToFront();
+      await pixel.page.goto("/c/hex-mines");
+      await pixel.chat.waitUntilConnected();
+      const card = pixel.page
+        .getByTestId("chat-message-list")
+        .locator('[data-testid^="game-result-card-"]')
+        .filter({
+          hasText: `${pixel.nick}: ${points.hex_mines_expert} points`,
+        });
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await shot(pixel.page, "mines-channel");
+
+      await openHome(pixel, "hex-mines");
+      await pixel.page.getByTestId("game-home-tab-ranking").click();
+      const best = pixel.page.getByTestId("game-community-best");
+      await expect(best).toBeVisible();
+      const text = await best.innerText();
+      const at = text.indexOf(pixel.nick);
+      expect(at).toBeGreaterThanOrEqual(0);
+      expect(text).toContain(String(points.hex_mines_expert));
+      for (const rival of [rivalB, rivalA]) {
+        if (text.includes(rival.nick))
+          expect(at).toBeLessThan(text.indexOf(rival.nick));
+      }
+      await shot(pixel.page, "mines-ranking");
+    } finally {
+      await closeUsers([pixel, rivalA, rivalB]);
+    }
   });
 });
