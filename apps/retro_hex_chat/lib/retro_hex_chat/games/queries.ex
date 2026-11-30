@@ -83,7 +83,8 @@ defmodule RetroHexChat.Games.Queries do
         |> select([p], max(p.score))
         |> Repo.one()
 
-      is_nil(previous) or score > previous
+      # Nothing scored is no best, a player's first game or not.
+      score > 0 and (is_nil(previous) or score > previous)
     end)
   end
 

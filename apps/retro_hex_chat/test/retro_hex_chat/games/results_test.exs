@@ -178,6 +178,18 @@ defmodule RetroHexChat.Games.ResultsTest do
                Results.record(ai_match(ana, "hex_raid", early.(700, 900)))
     end
 
+    # A first game lost at 0 points was "a personal best of 0", and news.
+    test "a game that scored nothing is no personal best, even the first", %{ana: ana} do
+      run = fn points ->
+        Results.record(
+          ai_match(ana, "hex_raid", %{"score" => %{"p1" => points, "p2" => 0}, "winner" => 0})
+        )
+      end
+
+      assert {:ok, %{personal_best: false}} = run.(0)
+      assert {:ok, %{personal_best: true}} = run.(300)
+    end
+
     # A run played out and one ended with End both keep their points; only the
     # row says which, and so the card can.
     test "writes down whether a game was ended early, and its card says so", %{ana: ana} do

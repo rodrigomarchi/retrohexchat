@@ -616,7 +616,7 @@ export function defineGame(def) {
           canvas: this.canvas,
           view: () => this.view,
           report: reportSeen,
-          observe: () => ({ state: this.gameState, difficulty, player }),
+          observe: () => ({ state: this.gameState, view: this.view, difficulty, player }),
         });
         return;
       }

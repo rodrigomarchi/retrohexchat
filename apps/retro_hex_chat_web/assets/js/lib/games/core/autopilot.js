@@ -104,7 +104,8 @@ const DRAG_TICKS = 14;
  *
  * @param {object} options
  * @param {{ nextGesture: (observed: object) => object|null, pause?: number }} options.controller -
- *   `{ tap: {x, y} }`, `{ drag: { from: {x, y}, to: {x, y} } }` or null (nothing to do);
+ *   `{ tap: {x, y}, button? }` (`button: "secondary"`, the right one), `{ drag: { from: {x, y},
+ *   to: {x, y} } }` or null (nothing to do);
  *   its `pause`, the ticks it thinks between two actions, when it has one
  * @param {() => object} options.observe - what the controller is shown before each action
  * @param {HTMLCanvasElement} options.canvas - where the events are sent
@@ -127,12 +128,12 @@ export function createPointerAutopilot({ controller, observe, canvas, view, paus
     return { clientX: left + (x + 0.5) * scale, clientY: top + (y + 0.5) * scale };
   };
 
-  const send = (type, point) => {
+  const send = (type, point, button = 0) => {
     const init = {
       ...client(point),
       bubbles: true,
       cancelable: true,
-      button: 0,
+      button,
       pointerId: 1,
       pointerType: "mouse",
     };
@@ -149,8 +150,14 @@ export function createPointerAutopilot({ controller, observe, canvas, view, paus
   /** The events of an action, one list per tick. */
   const scripted = (action) => {
     if (action.tap) {
+      // The secondary button, for a game that reads it (a flag in Mines).
+      const button = action.button === "secondary" ? 2 : 0;
       const at = action.tap;
-      return [[["pointerdown", at]], ...Array(TAP_TICKS - 1).fill([]), [["pointerup", at]]];
+      return [
+        [["pointerdown", at, button]],
+        ...Array(TAP_TICKS - 1).fill([]),
+        [["pointerup", at, button]],
+      ];
     }
     const { from, to } = action.drag;
     const ticks = [[["pointerdown", from]]];
@@ -166,7 +173,7 @@ export function createPointerAutopilot({ controller, observe, canvas, view, paus
   return {
     step() {
       if (script.length > 0) {
-        for (const [type, point] of script.shift()) send(type, point);
+        for (const [type, point, button] of script.shift()) send(type, point, button);
         if (script.length === 0) wait = controller.pause ?? pause;
         return;
       }

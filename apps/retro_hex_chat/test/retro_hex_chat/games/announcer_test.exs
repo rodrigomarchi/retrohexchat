@@ -163,7 +163,7 @@ defmodule RetroHexChat.Games.AnnouncerTest do
       })
     end
 
-    given_up = run.(0, %{"ended_early" => true})
+    given_up = run.(500, %{"ended_early" => true})
     assert given_up.personal_best
     assert given_up.channel_message_id == nil
 

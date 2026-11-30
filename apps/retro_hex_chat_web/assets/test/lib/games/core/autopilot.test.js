@@ -290,6 +290,24 @@ describe("a pointer autopilot", () => {
     return { target, downs };
   }
 
+  it("presses the right button when its player asks for it", () => {
+    const target = document.createElement("canvas");
+    target.getBoundingClientRect = () => ({ left: 0, top: 0, width: 640, height: 480 });
+    const buttons = [];
+    for (const type of ["pointerdown", "pointerup"]) {
+      target.addEventListener(type, (event) => buttons.push(`${type} ${event.button}`));
+    }
+    const presses = [{ tap: { x: 5, y: 5 }, button: "secondary" }, { tap: { x: 9, y: 9 } }];
+    const pilot = createPointerAutopilot({
+      controller: { pause: 0, nextGesture: () => presses.shift() ?? null },
+      canvas: target,
+      view: () => ({ width: 640, height: 480 }),
+      observe: () => ({}),
+    });
+    for (let tick = 0; tick < 20; tick++) pilot.step();
+    expect(buttons).toEqual(["pointerdown 2", "pointerup 2", "pointerdown 0", "pointerup 0"]);
+  });
+
   it("taps as a hand does, and thinks as long as its player says between two", () => {
     const quick = canvas();
     const slow = canvas();
@@ -350,4 +368,21 @@ describe("a deal named by the page", () => {
     vi.stubGlobal(AUTOPILOT_GLOBAL, { seed: 1234 });
     expect(await dealt(1)).toBe(await dealt(2));
   });
+});
+
+// Mines's player opens with the main button and flags with the secondary one.
+describe("a Hex Mines game on autopilot", () => {
+  const play = matchPerTest({ gameId: "hex_mines" });
+
+  it("opens and flags squares through the canvas, both buttons", async () => {
+    builtByTheE2EServer();
+    vi.stubGlobal(AUTOPILOT_GLOBAL, { seed: 3 });
+    const match = await play({ mode: "solo" });
+
+    match.advance(40_000);
+
+    const { won, lost, board } = match.engines.host.gameState;
+    expect(board.cell.some((cell) => cell === 1)).toBe(true);
+    expect(won || lost || board.cell.some((cell) => cell === 2)).toBe(true);
+  }, 60_000);
 });
