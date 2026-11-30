@@ -89,7 +89,7 @@ test.describe("EP28 Short Hex Sudoku against the computer", () => {
         await focus(null);
         const game = await playFromHome(page, GAME, { touch: true });
         await follow(game);
-        await cue("Every one can be solved");
+        await cue("Each one can be solved");
         await focus(stageMenu(game).getByTestId("retro-game-goal"));
       },
       { kind: "full", cameras: [PIXEL] },
