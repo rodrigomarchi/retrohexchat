@@ -2146,7 +2146,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
+            "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
           ),
         see_also: ["feature-game-channels", "feature-retro-games", "cmd-challenge"]
       },

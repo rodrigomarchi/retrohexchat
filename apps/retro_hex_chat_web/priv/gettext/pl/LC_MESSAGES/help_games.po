@@ -3893,11 +3893,6 @@ msgstr "Karta Ranking zawiera listę najlepszych graczy w tej grze."
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "W zakładce Na żywo widać, kto gra i które mecze można oglądać."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "Bot na każdym kanale gry ogłasza mecz dwóch osób rozegrany publicznie, rekord osobisty oraz wygraną z komputerem na poziomie trudnym, razem z kartą pokazującą wynik. Raz dziennie podaje, ile meczów rozegrano w grze i kto wypadł najlepiej, a w każdy poniedziałek otwiera cotygodniowe wyzwanie."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -4883,3 +4878,8 @@ msgstr "Dotknięcie pnia drzewa kosztuje punkty, a toczący się pień zatrzyma 
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Skok: nad pniami, dziurami, ogniem, wężami i skorpionami, na głowy krokodyli oraz w górę, aby złapać liane"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "W każdym kanale gry bot ogłasza mecz rozegrany otwarcie między dwiema osobami, rekord życiowy oraz wygraną z komputerem na poziomie trudnym, razem z kartą z wynikiem; gra zakończona przyciskiem End nie jest ogłaszana. Raz dziennie bot podaje, ile meczów rozegrano w danej grze i kto wypadł najlepiej, a w każdy poniedziałek otwiera wyzwanie tygodnia."

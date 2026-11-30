@@ -3879,11 +3879,6 @@ msgstr "「ランキング」タブには、そのゲームの上位プレイヤ
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "「ライブ」タブでは、誰が遊んでいるか、どの試合を見られるかがわかります。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -4869,3 +4864,8 @@ msgstr "木の幹に触れると得点が減り、転がってくる幹にぶつ
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— ジャンプ:丸太、穴、火、ヘビ、サソリを飛び越え、ワニの頭に飛び乗り、上に跳んでツタをつかみます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "各ゲームのチャンネルでは、ボットが、2人のユーザーが公開の場で対戦した試合、自己ベストの更新、難易度「難しい」でのコンピュータへの勝利をお知らせし、スコアを示すカードも表示します。「終了」で終えたゲームは、お知らせの対象になりません。1日に1回、そのゲームの試合数と最も成績の良かった人を発表し、毎週月曜日には週替わりチャレンジを開始します。"

@@ -6521,11 +6521,6 @@ msgstr "rematch"
 msgid "score"
 msgstr "punteggio"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
-#, elixir-autogen, elixir-format
-msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
-msgstr "Ogni partita viene scritta un giocatore registrato e identificato. Questo copre le partite contro il computer e le partite tra due persone in una sessione P2P. Il risultato di una partita tra due persone appare anche come una carta nella vostra conversazione privata. Il canale del gioco annuncia partite tra le persone, i migliori personali e vince sul duro. Le altre partite contano verso il riepilogo giornaliero. Un gioco contro i ranghi vince, e un gioco di punteggio classifica il tuo punteggio migliore. Una partita che qualcuno ha lasciato conta per niente. Rematch, sul risultato, offre di nuovo lo stesso gioco."
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:354
 #, elixir-autogen, elixir-format
 msgid "Run it in a game's channel to invite one person to play that game. Add the name of a mode to play that mode instead. It is a P2P invite with the game already chosen. The card arrives in your private conversation, and the game starts once you are both in the session."
@@ -7042,3 +7037,8 @@ msgstr "Supera l'obiettivo di ogni giorno per ottenere un bonus. Tre giorni: vin
 #, elixir-autogen, elixir-format
 msgid "1 long epic round — igloo needs 25 pieces, 5 lives, all enemies from the start, "
 msgstr "1 round lungo ed epico: l'igloo richiede 25 pezzi, 5 vite, tutti i nemici fin dall'inizio,"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
+#, elixir-autogen, elixir-format
+msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
+msgstr "Ogni partita terminata da un giocatore registrato e identificato viene registrata. Questo vale sia per le partite contro il computer sia per quelle tra due persone in una sessione P2P. Il risultato di una partita tra due persone compare anche come scheda nella tua conversazione privata. Il canale del gioco annuncia le partite tra persone, i record personali e le vittorie in difficile; una partita conclusa con Termina non viene annunciata. Le altre partite contano per il riepilogo giornaliero. In un gioco a sfida diretta si classificano le vittorie, in un gioco a punteggio si classifica il tuo miglior punteggio. Una partita che qualcuno ha abbandonato non conta nulla. Rivincita, sul risultato, propone di nuovo lo stesso gioco."

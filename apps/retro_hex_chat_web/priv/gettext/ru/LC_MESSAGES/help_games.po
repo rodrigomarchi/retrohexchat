@@ -3877,11 +3877,6 @@ msgstr "На вкладке «Рейтинг» перечислены лучши
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "На вкладке «В эфире» вы видите, кто играет и какие матчи можно посмотреть."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "Бот на каждом игровом канале объявляет об открытом матче между двумя людьми, о личном рекорде и о победе над компьютером на высоком уровне сложности, с карточкой, показывающей счёт. Раз в день он сообщает, сколько матчей было сыграно в игре и кто показал лучший результат, а каждый понедельник открывает еженедельное испытание."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -4867,3 +4862,8 @@ msgstr "Касание ствола дерева стоит очков, а ка�
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Прыжок: через брёвна, ямы, огонь, змей и скорпионов, на головы крокодилов и вверх, чтобы ухватиться за лиану"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "Бот в каждом игровом канале объявляет матч двух игроков, сыгранный открыто, личный рекорд и победу над компьютером на сложном уровне, с карточкой, на которой показан счёт; партия, завершённая командой End, не объявляется. Раз в день он сообщает, сколько матчей было сыграно в этой игре и кто выступил лучше всех, а каждый понедельник открывает еженедельный турнир."

@@ -151,6 +151,30 @@ defmodule RetroHexChat.Games.AnnouncerTest do
     assert Announcer.line(quiet) == "ana scored 1000 in Hex Jungle"
   end
 
+  # A deal given up at 0 points was said in the room as a best, and the win
+  # that followed minutes later was kept out by the wait.
+  test "a game given up with End is not news, and a better best is news at once", %{ana: ana} do
+    run = fn points, extra ->
+      record(%{
+        game_id: "hex_jungle",
+        origin: "solo",
+        p1: ana,
+        payload: Map.merge(%{"score" => %{"p1" => points, "p2" => 0}, "winner" => 0}, extra)
+      })
+    end
+
+    given_up = run.(0, %{"ended_early" => true})
+    assert given_up.personal_best
+    assert given_up.channel_message_id == nil
+
+    won = run.(9_000, %{})
+    assert is_integer(won.channel_message_id)
+
+    # Within the wait: a lower run stays quiet, a better best is said.
+    assert run.(8_000, %{}).channel_message_id == nil
+    assert is_integer(run.(12_000, %{}).channel_message_id)
+  end
+
   test "a match somebody left is never news", %{ana: ana, beto: beto} do
     refute Announcer.newsworthy?(%GameResult{origin: "p2p", ranked: false})
 

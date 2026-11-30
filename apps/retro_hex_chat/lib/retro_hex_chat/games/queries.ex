@@ -153,6 +153,20 @@ defmodule RetroHexChat.Games.Queries do
     |> Repo.exists?()
   end
 
+  @doc """
+  The highest score of `result`'s player, as the player who played, among the
+  matches of its game said in a channel since `since`; nil when none was.
+  """
+  @spec best_announced_since(GameResult.t(), DateTime.t()) :: non_neg_integer() | nil
+  def best_announced_since(%GameResult{} = result, since) do
+    GameResult
+    |> where([r], r.base_id == ^result.base_id and r.id != ^result.id)
+    |> where([r], not is_nil(r.channel_message_id) and r.finished_at >= ^since)
+    |> where([r], r.p1_id == ^result.p1_id)
+    |> select([r], max(r.p1_score))
+    |> Repo.one()
+  end
+
   @type totals :: %{
           matches: non_neg_integer(),
           wins: non_neg_integer(),

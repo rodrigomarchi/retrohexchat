@@ -3907,11 +3907,6 @@ msgstr "Der Tab Rangliste listet die besten Spieler des Spiels."
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "Im Tab Live siehst du, wer spielt und welche Spiele du ansehen kannst."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "Ein Bot in jedem Spielkanal kündigt ein öffentlich gespieltes Spiel zwischen zwei Personen, eine persönliche Bestleistung und einen Sieg gegen den Computer auf schwer an, mit einer Karte, die den Spielstand zeigt. Einmal am Tag sagt er, wie viele Spiele das Spiel hatte und wer am besten war, und jeden Montag eröffnet er die Wochenherausforderung."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -4897,3 +4892,8 @@ msgstr "Wer einen Baumstamm berührt, verliert Punkte, und ein rollender Stamm h
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Springen: über Baumstämme, Löcher, Feuer, Schlangen und Skorpione, auf die Köpfe der Krokodile und nach oben, um die Liane zu fangen"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "Ein Bot in jedem Spielkanal verkündet ein Match zwischen zwei Personen, das offen ausgetragen wurde, eine persönliche Bestleistung und einen Sieg gegen den Computer auf Schwer, jeweils mit einer Karte, die den Spielstand zeigt; ein Spiel, das mit „End\" beendet wurde, wird nicht verkündet. Einmal am Tag sagt er, wie viele Matches das Spiel hatte und wer am besten abgeschnitten hat, und jeden Montag eröffnet er die Wochenchallenge."

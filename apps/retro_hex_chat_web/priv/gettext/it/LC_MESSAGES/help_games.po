@@ -4308,11 +4308,6 @@ msgstr "La scheda Ranking elenca i migliori giocatori del gioco."
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "Nella scheda Live, vedi chi sta giocando e quali partite puoi guardare."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "Un bot in ogni canale di gioco annuncia una partita tra due persone giocate all'aperto, una migliore personale, e una vittoria contro il computer su hard, con una carta che mostra il punteggio. Una volta al giorno dice quante partite ha avuto il gioco e che ha fatto meglio, e ogni lunedì apre la sfida settimanale."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -5298,3 +5293,8 @@ msgstr "Toccare un tronco d'albero fa perdere punti, e uno che rotola ti ferma. 
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Salto: sopra tronchi, buche, fuoco, serpenti e scorpioni, sulle teste dei coccodrilli, e verso l'alto per afferrare la liana"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "Un bot in ogni canale di gioco annuncia una partita tra due persone giocata allo scoperto, un record personale e una vittoria contro il computer in modalità difficile, con una scheda che mostra il punteggio; una partita terminata con End non viene annunciata. Una volta al giorno dice quante partite ha avuto il gioco e chi è andato meglio, e ogni lunedì apre la sfida settimanale."

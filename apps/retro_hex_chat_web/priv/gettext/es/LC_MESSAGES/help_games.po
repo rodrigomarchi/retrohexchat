@@ -4375,11 +4375,6 @@ msgstr "La pestaña Ranking enumera los mejores jugadores del juego."
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "En la pestaña Live, ves quién está jugando y qué partidos puedes ver."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "Un bot en cada canal de juego anuncia un partido entre dos personas jugadas en el abierto, un mejor personal, y una victoria contra el ordenador en el duro, con una tarjeta que muestra la puntuación. Una vez al día dice cuántos partidos tuvo y quién hizo mejor, y cada lunes abre el desafío semanal."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -5365,3 +5360,8 @@ msgstr "Tocar el tronco de un árbol resta puntos, y uno que ruede te detiene. C
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Saltar: sobre troncos, agujeros, fuego, serpientes y escorpiones, sobre las cabezas de los cocodrilos, y hacia arriba para agarrar la liana"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "Un bot en cada canal de juego anuncia una partida entre dos personas jugada abiertamente, un récord personal y una victoria contra el ordenador en difícil, con una tarjeta que muestra la puntuación; una partida finalizada con End no se anuncia. Una vez al día indica cuántas partidas tuvo el juego y quién lo hizo mejor, y todos los lunes abre el desafío semanal."

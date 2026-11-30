@@ -265,10 +265,13 @@ test.describe("EP24 Hex Solitaire", () => {
     // Off camera: deals until one has every card on the table face up.
     let found = false;
     for (let deal = 0; deal < DEALS && !found; deal++) {
+      // Every card on the table face up — or, the deck already empty, the
+      // cards already going up by themselves.
       const end = await until(
         (table, phase) =>
-          phase === PLAYING &&
-          table.tableau.every((column) => column.down.length === 0),
+          phase === AUTO_FINISH ||
+          (phase === PLAYING &&
+            table.tableau.every((column) => column.down.length === 0)),
       );
       if (end === "ready") found = true;
       else if (end === "stuck") await dealAgain();
@@ -288,7 +291,7 @@ test.describe("EP24 Hex Solitaire", () => {
     const end = await until(
       (_table, phase) => phase === AUTO_FINISH || phase === CELEBRATING,
     );
-    if (end === "stuck")
+    if (end !== "ready")
       throw new Error("the deal stopped with every card face up: retake it");
     await atTheTable(0, ["Not every deal can be won", "This is Hex Solitaire"]);
   });
@@ -306,6 +309,12 @@ test.describe("EP24 Hex Solitaire", () => {
       .getByTestId("chat-message-list")
       .locator('[data-testid^="game-result-card-"]')
       .filter({ hasText: `${PIXEL}: ${points} points` });
+    // Off camera, behind the stage: the channel, with Scoreboard's card in.
+    await pixel.page.goto(`/c/${CHANNEL.slice(1)}`);
+    await pixel.chat.waitUntilConnected();
+    await expect(card).toBeVisible({ timeout: 90_000 });
+    await card.scrollIntoViewIfNeeded();
+    await page.bringToFront();
     await filmCrew(
       { [PIXEL]: page },
       shot,
@@ -313,11 +322,7 @@ test.describe("EP24 Hex Solitaire", () => {
         await focus(result());
         await cue("Pixel's points come up");
         await pixel.page.bringToFront();
-        await pixel.page.goto(`/c/${CHANNEL.slice(1)}`);
-        await pixel.chat.waitUntilConnected();
         await follow(pixel.page);
-        await expect(card).toBeVisible({ timeout: 15_000 });
-        await card.scrollIntoViewIfNeeded();
         await restCursor(pixel.page);
         await focus(card);
       },

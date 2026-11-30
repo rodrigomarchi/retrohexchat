@@ -4351,11 +4351,6 @@ msgstr "L'onglet Classement liste les meilleurs joueurs du jeu."
 msgid "In the Live tab, you see who is playing and which matches you can watch."
 msgstr "Dans l'onglet Live, vous voyez qui joue et quels matches vous pouvez regarder."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-msgstr "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The bot that announces"
@@ -5341,3 +5336,8 @@ msgstr "Toucher un tronc d'arbre coûte des points, et un tronc qui roule vous a
 #, elixir-autogen, elixir-format
 msgid "— Jump: over trunks, holes, fire, snakes and scorpions, onto crocodiles' heads, and up to catch the vine"
 msgstr "— Sauter : par-dessus les troncs, les trous, le feu, les serpents et les scorpions, sur la tête des crocodiles, et vers le haut pour attraper la liane"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_channels.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "A bot in each game channel announces a match between two people played in the open, a personal best, and a win against the computer on hard, with a card that shows the score; a game ended with End is not announced. Once a day it says how many matches the game had and who did best, and every Monday it opens the weekly challenge."
+msgstr "Un bot présent dans chaque canal de jeu annonce une partie entre deux personnes jouée à découvert, un record personnel et une victoire contre l'ordinateur en difficile, avec une carte qui affiche le score ; une partie terminée avec End n'est pas annoncée. Une fois par jour, il indique combien de parties le jeu a comptées et qui a obtenu le meilleur résultat, et chaque lundi, il lance le défi de la semaine."

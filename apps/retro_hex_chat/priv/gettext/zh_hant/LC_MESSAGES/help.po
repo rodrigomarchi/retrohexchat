@@ -5831,11 +5831,6 @@ msgstr "再戰"
 msgid "score"
 msgstr "分數"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
-#, elixir-autogen, elixir-format
-msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
-msgstr "每場由已註冊且已驗證身分的玩家完成的比賽都會被記錄下來。這包括對戰電腦的比賽,以及 P2P 工作階段中兩個人之間的比賽。兩人之間比賽的結果也會以卡片形式顯示在你的私人對話中。遊戲頻道會公告人與人之間的比賽、個人最佳以及困難難度的勝利。其他比賽則計入每日摘要。對戰型遊戲以勝場排名,分數型遊戲則以你的最高分排名。有人中途離開的比賽不計入。在結果畫面上按「再戰」,即可再玩同一款遊戲。"
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:354
 #, elixir-autogen, elixir-format
 msgid "Run it in a game's channel to invite one person to play that game. Add the name of a mode to play that mode instead. It is a P2P invite with the game already chosen. The card arrives in your private conversation, and the game starts once you are both in the session."
@@ -6352,3 +6347,8 @@ msgstr "每天超過當日目標即可獲得獎勵分數。為期三天——總
 #, elixir-autogen, elixir-format
 msgid "1 long epic round — igloo needs 25 pieces, 5 lives, all enemies from the start, "
 msgstr "一場漫長的史詩回合 — 冰屋需要 25 塊,5 條命,所有敵人從一開始就出現,"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
+#, elixir-autogen, elixir-format
+msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
+msgstr "每一場由已註冊且已登入身分的玩家完成的對戰都會被記錄下來,包括對電腦的對戰,以及 P2P 連線中兩位玩家之間的對戰。兩位玩家之間的對戰結果,也會以卡片的形式顯示在你的私人對話中。遊戲頻道會公告玩家之間的對戰、個人最佳紀錄,以及在困難模式下的勝利;以 End 結束的遊戲不會公告。其他對戰則計入每日摘要。對戰類遊戲以勝場數排名,計分類遊戲則以你的最高分排名。有人中途離開的對戰不計入任何紀錄。結果畫面上的 Rematch 可以再玩一次同一款遊戲。"

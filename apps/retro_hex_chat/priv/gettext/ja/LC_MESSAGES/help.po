@@ -5841,11 +5841,6 @@ msgstr "再戦"
 msgid "score"
 msgstr "スコア"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
-#, elixir-autogen, elixir-format
-msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
-msgstr "登録済みで本人確認済みのプレイヤーが終えた試合は、すべて記録されます。コンピューターとの対戦も、P2Pセッションでの2人の対戦も対象です。2人の対戦の結果は、個人チャットにもカードとして表示されます。ゲームのチャンネルでは、人どうしの対戦、自己ベスト、高難度での勝利が告知されます。それ以外の試合は日次の集計に含まれます。対戦ゲームは勝ち数で、スコアゲームはベストスコアでランキングされます。途中で抜けた試合は記録されません。結果画面の「再戦」で、同じゲームをもう一度遊べます。"
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:354
 #, elixir-autogen, elixir-format
 msgid "Run it in a game's channel to invite one person to play that game. Add the name of a mode to play that mode instead. It is a P2P invite with the game already chosen. The card arrives in your private conversation, and the game starts once you are both in the session."
@@ -6362,3 +6357,8 @@ msgstr "毎日の目標をクリアするとボーナスがもらえます。期
 #, elixir-autogen, elixir-format
 msgid "1 long epic round — igloo needs 25 pieces, 5 lives, all enemies from the start, "
 msgstr "1ラウンド長編(エピックモード)― イグルーは25ピース必要、ライフは5つ、最初から全ての敵が登場、"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
+#, elixir-autogen, elixir-format
+msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
+msgstr "登録済みで本人確認(identify)を済ませたプレイヤーが終えた対戦は、すべて記録されます。コンピューターとの対戦も、P2Pセッションでの人間同士の対戦も対象です。人間同士の対戦結果は、個人チャットにカードとしても表示されます。ゲームのチャンネルでは、人間同士の対戦、自己ベスト、ハードでの勝利が告知されます。「終了」で終えたゲームは告知されません。それ以外の対戦は日次サマリーに集計されます。対戦型ゲームでは勝利数が、スコア型ゲームではベストスコアがランキングの対象になります。相手が退出した対戦はカウントされません。結果画面の「もう一度対戦」を選ぶと、同じゲームをもう一度始められます。"

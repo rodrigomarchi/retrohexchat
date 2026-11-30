@@ -5835,11 +5835,6 @@ msgstr "再战"
 msgid "score"
 msgstr "分数"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
-#, elixir-autogen, elixir-format
-msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
-msgstr "已注册并已识别身份的玩家完成的每场比赛都会被记录。这包括对战电脑的比赛,以及 P2P 会话中两个人之间的比赛。两个人之间比赛的结果还会以卡片形式出现在你的私人对话中。该游戏的频道会公布人与人之间的比赛、个人最佳以及困难难度的胜利。其他比赛计入每日汇总。对战类游戏按胜场排名,得分类游戏按你的最高分排名。有人中途离开的比赛不计入。结果上的“再战”会再次提供同一款游戏。"
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:354
 #, elixir-autogen, elixir-format
 msgid "Run it in a game's channel to invite one person to play that game. Add the name of a mode to play that mode instead. It is a P2P invite with the game already chosen. The card arrives in your private conversation, and the game starts once you are both in the session."
@@ -6356,3 +6351,8 @@ msgstr "达成每天的目标即可获得奖励。共三天——总分最高者
 #, elixir-autogen, elixir-format
 msgid "1 long epic round — igloo needs 25 pieces, 5 lives, all enemies from the start, "
 msgstr "单局超长史诗模式 — 冰屋需要 25 块,5 条命,所有敌人从一开始就出现,"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:2147
+#, elixir-autogen, elixir-format
+msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
+msgstr "每一场由已注册且已登录身份验证的玩家完成的对局都会被记录下来，包括与电脑的对局，以及 P2P 会话中两人之间的对局。两人对局的结果还会作为一张卡片出现在你的私人对话中。游戏聊天频道会公布两人之间的对局、个人最佳成绩以及在困难难度下的胜利；用「结束」结束的对局不会被公布。其余对局会计入每日汇总。对战类游戏按胜场排名，得分类游戏按你的最高分排名。有人中途离开的对局不计入任何统计。结果界面上的「再来一局」会再次提供同一款游戏。"

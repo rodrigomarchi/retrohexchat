@@ -11,8 +11,10 @@ defmodule RetroHexChat.Games.Announcer do
   with no such bot hears nothing about its games. A loss to
   the computer on easy is nobody's news, and a channel that printed every one
   would be a log nobody reads. For the same reason a player is news in a
-  game's channel at most once every few minutes: rematch after rematch, or a
-  best climbing a point at a time, stays in the conversation and the ledger.
+  game's channel at most once every few minutes: rematch after rematch stays
+  in the conversation and the ledger — unless a new best beats the last one
+  said there. A game given up with End is in the ledger and the ranking, and
+  never news.
 
   Every line about a match is written by `line/1`, so every
   conversation keeps the same sentence.
@@ -55,6 +57,9 @@ defmodule RetroHexChat.Games.Announcer do
   @spec newsworthy?(GameResult.t()) :: boolean()
   def newsworthy?(%GameResult{ranked: false}), do: false
   def newsworthy?(%GameResult{public: false}), do: false
+  # A game given up with End stays in the ledger and the ranking; the room
+  # hears of the ones played out.
+  def newsworthy?(%GameResult{ended_early: true}), do: false
   def newsworthy?(%GameResult{origin: "p2p"}), do: true
   def newsworthy?(%GameResult{personal_best: true}), do: true
 
@@ -63,10 +68,22 @@ defmodule RetroHexChat.Games.Announcer do
 
   def newsworthy?(_routine_match), do: false
 
+  # A best that beats the player's last one said in the room is news again at
+  # once: the wait keeps rematches out, not a record broken twice.
   defp just_announced?(result) do
     interval = Application.get_env(:retro_hex_chat, :game_announce_interval_ms, @interval_ms)
-    Queries.announced_since?(result, DateTime.add(result.finished_at, -interval, :millisecond))
+    since = DateTime.add(result.finished_at, -interval, :millisecond)
+    Queries.announced_since?(result, since) and not beats_announced?(result, since)
   end
+
+  defp beats_announced?(%GameResult{personal_best: true} = result, since) do
+    case Queries.best_announced_since(result, since) do
+      nil -> false
+      best -> result.p1_score > best
+    end
+  end
+
+  defp beats_announced?(_result, _since), do: false
 
   defp in_channel(result, channel, place) do
     say(channel, line(result), before_broadcast: &Results.attach_message(result, place, &1))

@@ -2,7 +2,7 @@
  * @section N - P2P, File, Call, Game
  * @flow N79 [done] Hex Solitaire on the desktop: opened from the Retro Games folder, played with the mouse (a click on the stock turns a card), ended with End from the menu and written down
  * @flow N80 [done] Hex Solitaire on a phone: the table stands up, fits the screen, and a tap on the stock turns a card
- * @flow N134 [done] Dealt until won, by its computer player through the canvas's taps and drags: a deal with no way on is ended with End — written down as it stood, Ended early — and Play again deals another; a won deal's cards cascade, its points come up as a personal best, Scoreboard posts its card in #hex-solitaire, and the home's ranking puts it above the friends' best games
+ * @flow N134 [done] Dealt until won, by its computer player through the canvas's taps and drags: a deal with no way on is ended with End — written down as it stood, Ended early — and Play again deals another; a won deal's cards cascade, its points come up as a personal best, Scoreboard posts its card in #hex-solitaire (and none for the deals given up), and the home's ranking puts it above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -213,13 +213,19 @@ test.describe("Hex Solitaire", () => {
       await pixel.page.bringToFront();
       await pixel.page.goto("/c/hex-solitaire");
       await pixel.chat.waitUntilConnected();
-      const card = pixel.page
+      // Scoreboard's card is the win's, with its points; a deal given up is
+      // not news.
+      const points = (await result.innerText()).match(/(\d+) points/)?.[1];
+      const cards = pixel.page
         .getByTestId("chat-message-list")
         .locator('[data-testid^="game-result-card-"]')
-        .filter({ hasText: `${pixel.nick}: ` })
-        .filter({ hasText: "Personal best" })
-        .last();
-      await expect(card).toBeVisible({ timeout: 30_000 });
+        .filter({ hasText: `${pixel.nick}: ` });
+      await expect(
+        cards.filter({ hasText: `${pixel.nick}: ${points} points` }),
+      ).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(cards.filter({ hasText: "Ended early" })).toHaveCount(0);
       await shot(pixel.page, "solitaire-channel");
 
       await openHome(pixel, "hex-solitaire");
