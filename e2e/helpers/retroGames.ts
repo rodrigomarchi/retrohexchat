@@ -92,6 +92,51 @@ export async function slopeSeen(
 }
 
 /**
+ * How a Hex Jungle expedition stands, as the explorer's autopilot last saw
+ * it: the screen (its byte: bits 3–5 say what its ground holds), the floor,
+ * where the explorer is, the treasures found, the score and the phase.
+ */
+export async function jungleSeen(game: Page): Promise<{
+  screen: number;
+  underground: boolean;
+  x: number;
+  climbing: boolean;
+  onVine: boolean;
+  treasures: number;
+  score: number;
+  phase: number;
+} | null> {
+  return game.evaluate(() => {
+    const seen = (
+      window as unknown as {
+        __rhcAutopilot?: {
+          seen?: {
+            screen: number;
+            underground: boolean;
+            treasures: number;
+            score: number;
+            phase: number;
+            player: { x: number; climbing: boolean; onVine: boolean };
+          };
+        };
+      }
+    ).__rhcAutopilot?.seen;
+    return seen?.player
+      ? {
+          screen: seen.screen,
+          underground: seen.underground,
+          x: seen.player.x,
+          climbing: seen.player.climbing,
+          onVine: seen.player.onVine,
+          treasures: seen.treasures,
+          score: seen.score,
+          phase: seen.phase,
+        }
+      : null;
+  });
+}
+
+/**
  * How a Hex Frost round stands, as the seat's autopilot last saw it: each
  * igloo's pieces, whether either is complete, the temperature, the phase,
  * and whether a finished igloo's builder is back on the shore.

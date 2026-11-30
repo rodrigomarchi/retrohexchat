@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **290 spec files** under `e2e/tests/`.
-- **733 Playwright `test()` cases**.
-- **679 documented flows**, 678 done, 1 not done.
+- **291 spec files** under `e2e/tests/`.
+- **734 Playwright `test()` cases**.
+- **680 documented flows**, 679 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -542,6 +542,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N130 | Hex Frost's home lists its three games — Hex Frost (best of five rounds), Blizzard and Peaceful; Play on each opens the game in a tab of its own, its menu naming the game, and against the computer at Hard each is a round under way | `tests/game-hex-frost.spec.ts` | done |
 | N131 | Find a partner on the home's Blizzard row puts a seat's card in #hex-frost; a friend's Join takes it, both are ready, the round runs with the same ice — blocks, enemies and both igloos — on both screens while a third person watches it, and Scoreboard says the result in the channel | `tests/game-hex-frost.spec.ts` | done |
 | N132 | The steal: in a Blizzard made with Find a partner, the igloos grow as each skater lands on white blocks, and a landing on the rival's block takes a piece from their igloo for one's own — one igloo up as the other goes down — until the round ends and the Final Score is on both screens | `tests/game-hex-frost.spec.ts` | done |
+| N133 | A whole Hex Jungle expedition, played by its computer player through the explorer's keys: Play on the home's row opens the stage, the explorer finds treasure, goes down into the tunnels, and the run ends on its own — the 32nd treasure or the twenty minutes — with its points on the result, saved and a personal best; Scoreboard posts its card, Personal best, in #hex-jungle, and the home's ranking puts the run above the friends' best runs | `tests/game-hex-jungle.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 

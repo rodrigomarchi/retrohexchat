@@ -90,6 +90,13 @@ defmodule RetroHexChatWeb.E2EController do
        )
        when is_binary(game_id) and is_binary(p1) and is_map(payload) do
     seconds = Map.get(params, "duration_seconds", 120)
+    # As the page records it: a game played alone is a run, not a match against the computer.
+    {origin, difficulty} =
+      cond do
+        is_binary(Map.get(params, "p2")) -> {"p2p", nil}
+        GameCatalog.solo_only?(game_id) -> {"solo", nil}
+        true -> {"ai", Map.get(params, "difficulty", "normal")}
+      end
 
     with {:ok, host} <- registered_player(p1),
          {:ok, guest} <- optional_player(Map.get(params, "p2")),
@@ -98,8 +105,8 @@ defmodule RetroHexChatWeb.E2EController do
          {:ok, row} <-
            Results.record(%{
              game_id: game_id,
-             origin: if(guest, do: "p2p", else: "ai"),
-             difficulty: if(guest, do: nil, else: Map.get(params, "difficulty", "normal")),
+             origin: origin,
+             difficulty: difficulty,
              p1: host,
              p2: guest,
              payload: payload,
