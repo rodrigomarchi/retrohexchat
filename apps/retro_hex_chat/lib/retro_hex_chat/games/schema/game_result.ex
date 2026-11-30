@@ -44,6 +44,7 @@ defmodule RetroHexChat.Games.Schema.GameResult do
     field :p2_score, :integer
     field :outcome, :string
     field :ranked, :boolean
+    field :ended_early, :boolean, default: false
     field :personal_best, :boolean, default: false
     field :public, :boolean, default: true
     field :duration_ms, :integer
@@ -58,7 +59,8 @@ defmodule RetroHexChat.Games.Schema.GameResult do
   end
 
   @fields ~w(game_id base_id origin difficulty p1_id p1_nickname p2_id p2_nickname p1_score
-             p2_score outcome ranked personal_best public duration_ms started_at finished_at lobby_token)a
+             p2_score outcome ranked ended_early personal_best public duration_ms started_at finished_at
+             lobby_token)a
 
   @spec changeset(t() | Ecto.Changeset.t(), map()) :: Ecto.Changeset.t()
   def changeset(result, attrs) do

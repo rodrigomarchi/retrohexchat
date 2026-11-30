@@ -174,8 +174,22 @@ defmodule RetroHexChat.Games.ResultsTest do
 
       assert Results.standings("hex_pong", origin: "ai", difficulty: "hard") == []
 
-      assert {:ok, %{ranked: true, outcome: "none", personal_best: true}} =
+      assert {:ok, %{ranked: true, outcome: "none", personal_best: true, ended_early: true}} =
                Results.record(ai_match(ana, "hex_raid", early.(700, 900)))
+    end
+
+    # A run played out and one ended with End both keep their points; only the
+    # row says which, and so the card can.
+    test "writes down whether a game was ended early, and its card says so", %{ana: ana} do
+      {:ok, ended} =
+        Results.record(
+          ai_match(ana, "hex_raid", %{"score" => %{"p1" => 500, "p2" => 0}, "ended_early" => true})
+        )
+
+      {:ok, played} = Results.record(ai_match(ana, "hex_raid", raid(800, 0)))
+
+      assert %{ended_early: true} = Results.card(ended)
+      assert %{ended_early: false} = Results.card(played)
     end
   end
 

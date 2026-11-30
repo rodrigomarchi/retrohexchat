@@ -51,6 +51,7 @@ defmodule RetroHexChat.Games.Results do
           p2_score: non_neg_integer(),
           outcome: Result.outcome(),
           ranked: boolean(),
+          ended_early: boolean(),
           personal_best: boolean(),
           duration_ms: non_neg_integer(),
           finished_at: DateTime.t()
@@ -140,6 +141,7 @@ defmodule RetroHexChat.Games.Results do
       p2_score: result.p2_score,
       outcome: Atom.to_string(result.outcome),
       ranked: ranked?(result),
+      ended_early: result.ended_early? == true,
       duration_ms: duration_ms,
       started_at: match.started_at,
       finished_at: finished_at,
@@ -232,6 +234,7 @@ defmodule RetroHexChat.Games.Results do
       :p1_score,
       :p2_score,
       :ranked,
+      :ended_early,
       :personal_best,
       :duration_ms,
       :finished_at
