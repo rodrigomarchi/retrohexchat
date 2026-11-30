@@ -231,3 +231,31 @@ describe("a Hex Jungle expedition on autopilot", () => {
     expect(match.engines.host.gameState.player.x).toBe(20);
   });
 });
+
+// A card game is played with a mouse or a finger: its player for the
+// autopilot taps and drags the cards through the canvas, as a hand would.
+describe("a Hex Solitaire deal on autopilot", () => {
+  const play = matchPerTest({ gameId: "hex_solitaire" });
+
+  it("moves cards through the canvas's own pointer events", async () => {
+    builtByTheE2EServer();
+    vi.stubGlobal(AUTOPILOT_GLOBAL, {});
+    const match = await play({ mode: "solo", seed: 7 });
+
+    match.advance(30_000);
+
+    const { table, score } = match.engines.host.gameState;
+    const moved = table.waste.length > 0 || table.foundations.some((pile) => pile.length > 0);
+    expect(moved).toBe(true);
+    expect(score).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("leaves the cards to the person when nothing asks for it", async () => {
+    builtByTheE2EServer();
+    const match = await play({ mode: "solo", seed: 7 });
+
+    match.advance(10_000);
+
+    expect(match.engines.host.gameState.table.waste).toEqual([]);
+  });
+});

@@ -90,7 +90,7 @@ import { encodeGameReady } from "../net_protocol.js";
 import { cueSounds } from "./events.js";
 import { createFlow } from "./flow.js";
 import { aiRandom, createRng, freshSeed } from "./rng.js";
-import { createAutopilot, reportSeen } from "./autopilot.js";
+import { createAutopilot, createPointerAutopilot, reportSeen } from "./autopilot.js";
 import { toCanvasPoint } from "./pointer.js";
 import { createGameAudio } from "./synth.js";
 import { MSG, dispatcher } from "./messages.js";
@@ -609,6 +609,17 @@ export function defineGame(def) {
         def.ai?.create?.({ difficulty, rng: createRng(this.matchSeed).fork("autopilot").next });
       if (!controller) return;
       const player = this.isHost ? 1 : 2;
+      // A game played with a mouse or a finger is played through its canvas.
+      if (pointer && typeof controller.nextGesture === "function") {
+        this.autopilot = createPointerAutopilot({
+          controller,
+          canvas: this.canvas,
+          view: () => this.view,
+          report: reportSeen,
+          observe: () => ({ state: this.gameState, difficulty, player }),
+        });
+        return;
+      }
       this.autopilot = createAutopilot({
         controller,
         // A game that reads its keys as presses, not as held inputs, names

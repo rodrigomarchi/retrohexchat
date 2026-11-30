@@ -84,3 +84,98 @@ export function createAutopilot({ controller, inputs, observe, target = globalTh
     held: () => [...held],
   };
 }
+
+/** Ticks a tap is held, and a drag takes to travel, as a hand would. */
+const TAP_TICKS = 4;
+const DRAG_TICKS = 14;
+
+/**
+ * A pointer game played by its player through the canvas: each action the
+ * controller picks — a tap at a point, or a drag from one point to another,
+ * in the canvas's own pixels — becomes the pointer events a hand makes
+ * (down, the moves, up), sent to the canvas one tick at a time, then a
+ * pause before the next.
+ *
+ * @param {object} options
+ * @param {{ nextGesture: (observed: object) => object|null }} options.controller -
+ *   `{ tap: {x, y} }`, `{ drag: { from: {x, y}, to: {x, y} } }` or null (nothing to do)
+ * @param {() => object} options.observe - what the controller is shown before each action
+ * @param {HTMLCanvasElement} options.canvas - where the events are sent
+ * @param {() => { width: number, height: number }} options.view - the canvas's pixels
+ * @param {number} [options.pause] - ticks between two actions
+ * @param {(observed: object) => void} [options.report]
+ * @returns {{ step: () => void, release: () => void, held: () => string[] }}
+ */
+export function createPointerAutopilot({ controller, observe, canvas, view, pause = 24, report }) {
+  let script = [];
+  let wait = 0;
+  let down = false;
+
+  const client = ({ x, y }) => {
+    const rect = canvas.getBoundingClientRect();
+    const { width, height } = view();
+    const scale = Math.min(rect.width / width, rect.height / height);
+    const left = rect.left + (rect.width - width * scale) / 2;
+    const top = rect.top + (rect.height - height * scale) / 2;
+    return { clientX: left + (x + 0.5) * scale, clientY: top + (y + 0.5) * scale };
+  };
+
+  const send = (type, point) => {
+    const init = {
+      ...client(point),
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "mouse",
+    };
+    const Event = globalThis.PointerEvent ?? globalThis.MouseEvent;
+    const event = new Event(type, init);
+    // A page with no PointerEvent (a test's) still says which pointer.
+    if (!("pointerId" in event)) Object.defineProperty(event, "pointerId", { value: 1 });
+    if (!("pointerType" in event)) Object.defineProperty(event, "pointerType", { value: "mouse" });
+    canvas.dispatchEvent(event);
+    if (type === "pointerdown") down = true;
+    if (type === "pointerup") down = false;
+  };
+
+  /** The events of an action, one list per tick. */
+  const scripted = (action) => {
+    if (action.tap) {
+      const at = action.tap;
+      return [[["pointerdown", at]], ...Array(TAP_TICKS - 1).fill([]), [["pointerup", at]]];
+    }
+    const { from, to } = action.drag;
+    const ticks = [[["pointerdown", from]]];
+    for (let i = 1; i <= DRAG_TICKS; i++) {
+      const t = i / DRAG_TICKS;
+      const at = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+      ticks.push([["pointermove", at]]);
+    }
+    ticks.push([["pointerup", to]]);
+    return ticks;
+  };
+
+  return {
+    step() {
+      if (script.length > 0) {
+        for (const [type, point] of script.shift()) send(type, point);
+        if (script.length === 0) wait = pause;
+        return;
+      }
+      if (wait > 0) {
+        wait--;
+        return;
+      }
+      const observed = observe();
+      report?.(observed);
+      const action = controller.nextGesture(observed);
+      if (action) script = scripted(action);
+    },
+    release() {
+      script = [];
+      if (down) send("pointercancel", { x: 0, y: 0 });
+    },
+    held: () => (down ? ["pointer"] : []),
+  };
+}
