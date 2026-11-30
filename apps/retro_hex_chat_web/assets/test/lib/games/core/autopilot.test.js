@@ -310,3 +310,20 @@ describe("a pointer autopilot", () => {
     expect(slow.downs.length).toBe(3);
   });
 });
+
+// Spider's player looks two moves ahead over the cards it can see, through the canvas.
+describe("a Hex Spider game on autopilot", () => {
+  const play = matchPerTest({ gameId: "hex_spider" });
+
+  it("moves runs through the canvas's own pointer events", async () => {
+    builtByTheE2EServer();
+    vi.stubGlobal(AUTOPILOT_GLOBAL, {});
+    const match = await play({ mode: "solo", seed: 4 });
+
+    match.advance(30_000);
+
+    const { clock, score } = match.engines.host.gameState;
+    expect(clock.started).toBe(true);
+    expect(score).not.toBe(500);
+  }, 60_000);
+});
