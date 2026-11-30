@@ -101,6 +101,7 @@ export async function jungleSeen(game: Page): Promise<{
   screen: number;
   underground: boolean;
   x: number;
+  y: number;
   climbing: boolean;
   onVine: boolean;
   treasures: number;
@@ -119,7 +120,12 @@ export async function jungleSeen(game: Page): Promise<{
             treasures: number;
             score: number;
             phase: number;
-            player: { x: number; climbing: boolean; onVine: boolean };
+            player: {
+              x: number;
+              y: number;
+              climbing: boolean;
+              onVine: boolean;
+            };
           };
         };
       }
@@ -129,6 +135,7 @@ export async function jungleSeen(game: Page): Promise<{
           screen: seen.screen,
           underground: seen.underground,
           x: seen.player.x,
+          y: seen.player.y,
           climbing: seen.player.climbing,
           onVine: seen.player.onVine,
           treasures: seen.treasures,

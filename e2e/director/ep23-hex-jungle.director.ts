@@ -80,6 +80,16 @@ const CROCODILES = 4;
  */
 const treasureTaken = ({ screen, taken }: { screen: number; taken: number }) =>
   ((taken >>> (((screen >> 6) & 3) * 8 + (screen & 7))) & 1) === 1;
+/** Whether a screen holds a treasure still lying there. */
+const lyingAt = (screen: number, taken: number) =>
+  groundOf(screen) === TREASURE && !treasureTaken({ screen, taken });
+
+const bit = (r: number, n: number) => (r >> n) & 1;
+/** The screens either side, as the world steps them (`hex_jungle/world.js`). */
+const stepRight = (r: number) =>
+  ((r << 1) | (bit(r, 3) ^ bit(r, 4) ^ bit(r, 5) ^ bit(r, 7))) & 0xff;
+const stepLeft = (r: number) =>
+  (r >> 1) | ((bit(r, 4) ^ bit(r, 5) ^ bit(r, 6) ^ bit(r, 0)) << 7);
 
 type Seen = NonNullable<Awaited<ReturnType<typeof jungleSeen>>>;
 
@@ -233,10 +243,14 @@ test.describe("EP23 Hex Jungle", () => {
 
   test("04 the tunnels", async () => {
     test.setTimeout(EXPEDITION);
-    // On a ladder's top rungs, going down.
-    const page = await expeditionAt(
-      (seen) => LADDERS.includes(groundOf(seen.screen)) && seen.climbing,
-    );
+    // On a ladder's top rungs, going down: lower than a look before (on the
+    // way up, the same rungs are climbed the other way).
+    let above = Infinity;
+    const page = await expeditionAt((seen) => {
+      const down = seen.climbing && seen.y > above && seen.y < 50;
+      above = seen.climbing ? seen.y : Infinity;
+      return LADDERS.includes(groundOf(seen.screen)) && down;
+    });
     await onTheRun(4, page, [
       "Every screen down there",
       "Jump over the scorpion",
@@ -245,13 +259,13 @@ test.describe("EP23 Hex Jungle", () => {
 
   test("05 treasure", async () => {
     test.setTimeout(EXPEDITION);
-    // A treasure's screen, just come in: its treasure is still lying there.
+    // At the edge of a screen, the next one along an untaken treasure's:
+    // the scene walks in and takes it.
     const page = await expeditionAt(
       (seen) =>
         !seen.underground &&
-        groundOf(seen.screen) === TREASURE &&
-        !treasureTaken(seen) &&
-        (seen.x < 24 || seen.x > 136),
+        ((seen.x < 40 && lyingAt(stepLeft(seen.screen), seen.taken)) ||
+          (seen.x > 120 && lyingAt(stepRight(seen.screen), seen.taken))),
     );
     await onTheRun(5, page, [
       "Money, silver, gold and rings",
