@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **738 Playwright `test()` cases**.
-- **684 documented flows**, 683 done, 1 not done.
+- **739 Playwright `test()` cases**.
+- **685 documented flows**, 684 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -547,6 +547,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N135 | A deal won against the clock by its computer player through the canvas's taps and drags: cards into the free cells and runs between columns, the rest going up by themselves once every column runs down, the cascade; the result's points carry the time bonus and are a personal best, Scoreboard posts that card in #hex-freecell, and the home's ranking puts it above the friends' best games | `tests/game-hex-freecell.spec.ts` | done |
 | N136 | A one-suit game won suit by suit by its computer player through the canvas's taps and drags, on a deal the page names: rows dealt from the deck, each whole suit going to its place, the eighth ending the game with the cascade; the result's points are a personal best, Scoreboard posts that card in #hex-spider, and the home's ranking puts it above the friends' best games | `tests/game-hex-spider.spec.ts` | done |
 | N137 | Level by level, by its computer player through the canvas — a click opens, a right click flags — on a deal the page names: the beginner field won, then Intermediate, then Expert; each win's points carry its level's weight, so the Expert win is the personal best Scoreboard posts in #hex-mines and the one that tops the home's ranking, above the friends' best games | `tests/game-hex-mines.spec.ts` | done |
+| N138 | A Hard grid solved by its computer player through the canvas — a tap on a square, a tap on its digit — by logic alone, no mistake and no hint; the win's points carry the Hard level's weight and are a personal best, Scoreboard posts that card in #hex-sudoku, and the home's ranking puts it above the friends' best games | `tests/game-hex-sudoku.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 

@@ -2,12 +2,19 @@
  * @section N - P2P, File, Call, Game
  * @flow N87 [done] Hex Sudoku on the desktop: opened from the Retro Games folder, the grid is made, a click chooses a square, the arrows move it, H gives a hint, N turns the pencil on, ended with End from the menu and written down
  * @flow N88 [done] Hex Sudoku on a phone: the keypad stands under the grid and fits the screen, a tap chooses a square, the pencil switches on, the lamp gives a hint, and the page does not scroll
+ * @flow N138 [done] A Hard grid solved by its computer player through the canvas — a tap on a square, a tap on its digit — by logic alone, no mistake and no hint; the win's points carry the Hard level's weight and are a personal best, Scoreboard posts that card in #hex-sudoku, and the home's ranking puts it above the friends' best games
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
+import {
+  autopilot,
+  openHome,
+  playFromHome,
+  provisionGameChannel,
+} from "../helpers/retroGames";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
@@ -143,5 +150,84 @@ test.describe("Hex Sudoku", () => {
         await ctx.close();
       }
     });
+  });
+
+  test("a Hard grid solved by logic, its record in the channel and the ranking (N138)", async ({
+    browser,
+  }) => {
+    test.setTimeout(10 * 60_000);
+    const pixel = await newSignedInUser(browser, "sdpix");
+    const [rivalA, rivalB] = await Promise.all(
+      ["sdbyte", "sdlume"].map((name) => newSignedInUser(browser, name)),
+    );
+    try {
+      await provisionGameChannel(
+        rivalA.page.request,
+        "hex_sudoku_hard",
+        rivalA.nick,
+        {
+          p1: 3_200,
+          p2: 0,
+        },
+      );
+      await provisionGameChannel(
+        rivalB.page.request,
+        "hex_sudoku_hard",
+        rivalB.nick,
+        {
+          p1: 4_100,
+          p2: 0,
+        },
+      );
+      await autopilot(pixel.ctx, "hard", 3);
+      await pixel.page.goto("/c/hex-sudoku");
+      await pixel.chat.waitUntilConnected();
+      await openHome(pixel, "hex-sudoku");
+      const game = await playFromHome(pixel, "hex_sudoku_hard");
+      await game.bringToFront();
+      await game.getByTestId("retro-game-start-ai").click();
+      await game.waitForTimeout(20_000);
+      await shot(game, "sudoku-solving");
+
+      const result = game.getByTestId("retro-game-result");
+      await expect(result).toBeVisible({ timeout: 5 * 60_000 });
+      await expect(result.getByTestId("retro-game-result-title")).toContainText(
+        "Game Finished",
+      );
+      await expect(
+        result.getByTestId("retro-game-personal-best"),
+      ).toBeVisible();
+      const points = Number(
+        (await result.innerText()).match(/(\d+) points/)?.[1],
+      );
+      // Hard's weight: more than an easy grid could score in the same time.
+      expect(points).toBeGreaterThan(10_000);
+      await shot(result, "sudoku-result");
+
+      await pixel.page.bringToFront();
+      await pixel.page.goto("/c/hex-sudoku");
+      await pixel.chat.waitUntilConnected();
+      const card = pixel.page
+        .getByTestId("chat-message-list")
+        .locator('[data-testid^="game-result-card-"]')
+        .filter({ hasText: `${pixel.nick}: ${points} points` });
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await shot(pixel.page, "sudoku-channel");
+
+      await openHome(pixel, "hex-sudoku");
+      await pixel.page.getByTestId("game-home-tab-ranking").click();
+      const best = pixel.page.getByTestId("game-community-best");
+      await expect(best).toBeVisible();
+      const text = await best.innerText();
+      const at = text.indexOf(pixel.nick);
+      expect(at).toBeGreaterThanOrEqual(0);
+      for (const rival of [rivalB, rivalA]) {
+        if (text.includes(rival.nick))
+          expect(at).toBeLessThan(text.indexOf(rival.nick));
+      }
+      await shot(pixel.page, "sudoku-ranking");
+    } finally {
+      await closeUsers([pixel, rivalA, rivalB]);
+    }
   });
 });

@@ -97,6 +97,29 @@ export async function slopeSeen(
 }
 
 /**
+ * How a Sudoku stands, as its autopilot last saw it: the phase, and how many
+ * of the 81 squares show a digit.
+ */
+export async function sudokuSeen(
+  game: Page,
+): Promise<{ phase: number; filled: number } | null> {
+  return game.evaluate(() => {
+    const seen = (
+      window as unknown as {
+        __rhcAutopilot?: {
+          seen?: { phase: number; board: { values: number[] } | null };
+        };
+      }
+    ).__rhcAutopilot?.seen;
+    if (!seen?.board) return null;
+    return {
+      phase: seen.phase,
+      filled: seen.board.values.filter(Boolean).length,
+    };
+  });
+}
+
+/**
  * How a card table stands, as its autopilot last saw it: the phase, the
  * score, whether it was won, and the table itself as text — the same text a
  * moment later means nothing moved.
