@@ -290,7 +290,11 @@ test.describe("EP29 Hex Blocks", () => {
         ).toBeVisible();
         await restCursor(pixel.page);
         await focus(pixel.page.getByTestId("game-community-best"));
-        await cue("A faster Sprint beats it");
+        await cue("This week's challenge");
+        await focus(pixel.page.getByTestId("game-community-challenge"));
+        await cue("A faster Sprint from lumen");
+        await focus(pixel.page.getByTestId("game-community-best"));
+        await cue("Hex Blocks is free to play");
         await focus(null);
       },
       { kind: "full", cameras: [PIXEL] },
