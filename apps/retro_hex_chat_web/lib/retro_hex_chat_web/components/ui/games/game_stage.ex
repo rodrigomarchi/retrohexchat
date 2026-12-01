@@ -9,7 +9,8 @@ defmodule RetroHexChatWeb.Components.UI.Games.GameStage do
   panel over the game (`Dialog skin="arcade"`, scoped to the stage). While a
   match runs nothing is drawn over the picture but a dim key in the corner
   that opens the menu (`on_menu`), and, on a touch screen only, the on-screen
-  pad over the bottom of the game (`features/arcade-ui.css`).
+  pad: over the bottom of the game on a phone held sideways, in a strip of its
+  own under the game on a phone held upright (`features/arcade-ui.css`).
 
   The page owns the state: whether the menu is open (`menu_open`), whether it
   may be dismissed (`menu_lock` — before a match and after it, there is
@@ -114,7 +115,7 @@ defmodule RetroHexChatWeb.Components.UI.Games.GameStage do
   attr :idle, :boolean, default: false
   attr :hidden, :boolean, default: false, doc: "the menu is open: nothing beside it"
 
-  # Over the bottom of the game, as a handheld is held: the actions under the
+  # At the bottom of the stage, as a handheld is held: the actions under the
   # left thumb, the cross under the right.
   defp stage_pad(assigns) do
     ~H"""

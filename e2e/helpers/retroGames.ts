@@ -3,6 +3,7 @@ import {
   Browser,
   BrowserContext,
   expect,
+  Locator,
   Page,
 } from "@playwright/test";
 import { closeUsers, newSignedInUser, TestUser } from "./chatUsers";
@@ -623,4 +624,17 @@ export async function seatMatch(
   await match.hostRoom.waitForTimeout(8_000);
   await shot(match.hostRoom, `${name}-host`);
   return finishSeatMatch(match, name, timeout);
+}
+
+/**
+ * On a phone held upright the pad stands in a strip of its own under the
+ * game: nothing of the game's picture is behind it.
+ */
+export async function expectPadUnderGame(
+  canvas: Locator,
+  pad: Locator,
+): Promise<void> {
+  const [game, keys] = [await canvas.boundingBox(), await pad.boundingBox()];
+  if (!game || !keys) throw new Error("the game or its pad has no box");
+  expect(game.y + game.height).toBeLessThanOrEqual(keys.y + 0.5);
 }

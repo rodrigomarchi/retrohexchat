@@ -58,7 +58,7 @@ const REGULARS = [BYTEBARD, LUMEN];
 const GAMES: Record<string, number> = { [LUMEN]: 3_300, [BYTEBARD]: 2_700 };
 
 const EARLIER: Line[] = [
-  { by: LUMEN, says: "sprint in 1:31, the zigzag rows still trick me" },
+  { by: LUMEN, says: "3300 on the sprint, the zigzag rows still trick me" },
   { by: BYTEBARD, says: "I keep piling up one side, then panic" },
 ];
 

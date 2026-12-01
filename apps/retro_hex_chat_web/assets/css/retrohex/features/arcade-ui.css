@@ -132,6 +132,34 @@
   display: none;
 }
 
+/* A phone held upright: the game fills the width, and a table that stands
+   (Hex Blocks' well) fills the height too, so a pad over its bottom covered
+   where the pieces land. The pad gets a strip of its own under the game,
+   and keeps it while the menu hides it: the game's box, which chooses the
+   table it is laid on, stays the same size. */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .game-stage:has(> .game-stage__pad) {
+    flex-direction: column;
+  }
+
+  .game-stage:has(> .game-stage__pad) > :first-child {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .game-stage__pad {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex: none;
+  }
+
+  .game-stage__pad[data-hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+}
+
 /* ── Frames ── */
 
 /* The menu's panel: black chrome lit by a cyan and a magenta line. Its face

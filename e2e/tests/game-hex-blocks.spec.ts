@@ -2,7 +2,7 @@
  * @section N - P2P, File, Call, Game
  * @flow N89 [done] Hex Blocks on the desktop: opened from the Retro Games folder, the count runs out with nothing over the game but the corner key (no pad on a computer), the arrows move the piece and the space bar drops it, ended with End from the menu and written down
  * @flow N139 [done] A Sprint won by its computer player through the keys — each piece turned, slid and dropped where it leaves the well lowest — forty zigzag rows against the clock; the time's points are a personal best, Scoreboard posts that card in #hex-blocks, and the home's ranking puts it above the friends' best Sprints
- * @flow N90 [done] Hex Blocks on a phone: the pad every keyboard game shares lies over the game and fits the screen, a tap on its drop button drops a piece, two fingers hold the cross and a button at once, and the page does not scroll
+ * @flow N90 [done] Hex Blocks on a phone: the pad every keyboard game shares stands under the well, none of the well behind it, and fits the screen, a tap on its drop button drops a piece, two fingers hold the cross and a button at once, and the page does not scroll
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -12,6 +12,7 @@ import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
 import {
   autopilot,
   blocksSeen,
+  expectPadUnderGame,
   openHome,
   playFromHome,
   provisionGameChannel,
@@ -125,6 +126,8 @@ test.describe("Hex Blocks", () => {
         const pad = page.getByTestId("retro-game-pad");
         await expect(canvas).toBeInViewport({ ratio: 1 });
         await expect(pad).toBeInViewport({ ratio: 1 });
+        // The bottom of the well, where the pieces land, is never under a thumb.
+        await expectPadUnderGame(canvas, pad);
         await shot(page, "hex-blocks-phone");
 
         const scrolled = await page.evaluate(() => window.scrollY);

@@ -1,7 +1,7 @@
 /**
  * @section N - P2P, File, Call, Game
  * @flow N91 [done] A Retro Game on its stage, on the desktop: Hex Pong fills the window with its menu over it (what it plays to, its keys, the difficulty, Play vs AI) and no pad; once the match runs nothing is over the game but the corner key; Esc holds it under the Paused menu and Continue goes on; End shows the result in the menu, and Again brings the ready menu back
- * @flow N92 [done] A Retro Game on its stage, on a phone: Hex Pong and its pad fit the screen, the pad lies over the game, a finger on the cross holds the arrow key down and lifting it lets go, the page does not scroll, and the corner key opens the Paused menu
+ * @flow N92 [done] A Retro Game on its stage, on a phone: Hex Pong and its pad fit the screen, the pad stands under the game, a finger on the cross holds the arrow key down and lifting it lets go, the page does not scroll, and the corner key opens the Paused menu
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -9,6 +9,7 @@
 import { devices, expect, Locator, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
 import { e2eBaseURL } from "../helpers/env";
+import { expectPadUnderGame } from "../helpers/retroGames";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
 import { ChatPage } from "../pages/ChatPage";
@@ -144,6 +145,7 @@ test.describe("A Retro Game on its stage", () => {
         const pad = page.getByTestId("retro-game-pad");
         await expect(canvas).toBeInViewport({ ratio: 1 });
         await expect(pad).toBeInViewport({ ratio: 1 });
+        await expectPadUnderGame(canvas, pad);
         await expect(pad.locator("[data-pad-dir]")).toHaveCount(2);
         await expect(pad.locator("[data-pad-action]")).toHaveCount(0);
         await shot(page, "stage-playing-phone");
