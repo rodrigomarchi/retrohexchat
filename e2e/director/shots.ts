@@ -63,10 +63,30 @@ export function shotFor(number: number): Shot {
 }
 
 /**
+ * Browsers people use, one picked per person: the hover card and /whois show
+ * a user's browser and OS, and without one of their own every person on
+ * screen showed the filming machine's ("macOS 10.15.7").
+ */
+const DESKTOP_AGENTS = [
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0",
+];
+const PHONE_AGENT =
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+
+/** The browser `nick` uses, the same one on every take; a phone on a phone frame. */
+export function personaUserAgent(nick: string, phone = false): string {
+  if (phone) return PHONE_AGENT;
+  const sum = [...nick].reduce((total, c) => total + c.charCodeAt(0), 0);
+  return DESKTOP_AGENTS[sum % DESKTOP_AGENTS.length];
+}
+
+/**
  * A browser context that looks like a person's: camera size, a drawn pointer
  * (headless has none to film) — or, on a phone, touch and a drawn fingertip — and
- * a locale and time zone of its own rather than the filming machine's — the
- * viewer's clock and profile are on screen.
+ * a locale, time zone and browser of its own rather than the filming
+ * machine's — the viewer's clock and profile are on screen.
  */
 export async function cameraContext(
   browser: Browser,
@@ -84,6 +104,7 @@ export async function cameraContext(
     hasTouch: phone,
     locale: "en-US",
     timezoneId: options.timezoneId ?? "Europe/London",
+    userAgent: personaUserAgent(nick, phone),
   });
   await ctx.addInitScript(phone ? drawTouches : drawCursor);
   if (options.face === "character") await installCharacterCamera(ctx, nick);

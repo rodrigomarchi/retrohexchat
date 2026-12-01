@@ -3,6 +3,7 @@ import { closeUsers, TestUser } from "../helpers/chatUsers";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
 import { installCharacterCamera } from "./media";
+import { personaUserAgent } from "./shots";
 
 /**
  * The people already in the room when the camera arrives.
@@ -70,6 +71,7 @@ export class Cast {
     const ctx = await this.browser.newContext({
       locale: "en-US",
       timezoneId: TIME_ZONES[this.members.size % TIME_ZONES.length],
+      userAgent: personaUserAgent(nick),
     });
     // Anyone may be pulled into a call on camera, and on a call they are
     // people: a character, never a test card.

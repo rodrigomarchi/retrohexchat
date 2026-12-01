@@ -24,6 +24,7 @@ import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
 import { ChatPage } from "../pages/ChatPage";
 import { e2eBaseURL } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
+import { longPress } from "../helpers/touch";
 
 const PIXEL_5 = devices["Pixel 5"];
 const PHONE = {
@@ -33,7 +34,6 @@ const PHONE = {
   isMobile: PIXEL_5.isMobile,
   hasTouch: PIXEL_5.hasTouch,
 };
-const LONG_PRESS_MS = 650;
 
 test.use(PHONE);
 
@@ -73,37 +73,6 @@ async function closeUsers(users: TestUser[]) {
 
 function uniqueChannel(prefix = "mflow"): string {
   return `#${prefix}${Math.random().toString(36).slice(2, 9)}`;
-}
-
-async function longPress(page: Page, target: Locator) {
-  await expect(target).toBeVisible();
-
-  const box = await target.boundingBox();
-  expect(box).not.toBeNull();
-
-  const x = box!.x + Math.min(box!.width / 2, box!.width - 8);
-  const y = box!.y + Math.min(box!.height / 2, box!.height - 8);
-  const eventInit = {
-    bubbles: true,
-    cancelable: true,
-    pointerId: 1,
-    pointerType: "touch",
-    isPrimary: true,
-    clientX: x,
-    clientY: y,
-  };
-
-  await target.dispatchEvent("pointerdown", {
-    ...eventInit,
-    button: 0,
-    buttons: 1,
-  });
-  await page.waitForTimeout(LONG_PRESS_MS);
-  await target.dispatchEvent("pointerup", {
-    ...eventInit,
-    button: 0,
-    buttons: 0,
-  });
 }
 
 async function openMessageActionsByLongPress(chat: ChatPage, text: string) {
