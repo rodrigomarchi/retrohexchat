@@ -229,9 +229,12 @@ export async function drawerSettled(space: Page) {
   await expect
     .poll(async () => {
       const box = await drawer.boundingBox();
-      const size = space.viewportSize();
-      if (!box || !size) return false;
-      return box.x >= 0 && box.y >= 0 && box.y + box.height <= size.height + 1;
+      // A camera's page takes the window (no set viewport): its height is the window's.
+      const height =
+        space.viewportSize()?.height ??
+        (await space.evaluate(() => window.innerHeight));
+      if (!box) return false;
+      return box.x >= 0 && box.y >= 0 && box.y + box.height <= height + 1;
     })
     .toBe(true);
 }
@@ -263,4 +266,34 @@ export async function chooseInMenu(
     .click();
   await closeBuildMenu(space);
   await expect(space.getByTestId("construct-holding")).toBeVisible();
+}
+
+type Spot = { x: number; y: number };
+
+/** Place one piece from its tab, with the viewer standing where the walker is. */
+export async function placePiece(
+  space: Page,
+  walker: Walker,
+  tab: string,
+  kind: string,
+  tile: Spot,
+) {
+  const self = await walker.here();
+  await chooseInMenu(space, tab, { kind });
+  const at = await tilePoint(space, self, tile);
+  await space.mouse.click(at.x, at.y);
+  await space.keyboard.press("Escape");
+  // Edits are paced per person; the next one waits its turn.
+  await space.waitForTimeout(200);
+}
+
+/** The piece standing on `tile`, as the room last told. */
+export function itemAt(room: RoomWatch, tile: Spot) {
+  return room.items.find((i) => i.x === tile.x && i.y === tile.y);
+}
+
+/** Stand next to a piece, on its left, and press E on it. */
+export async function usePiece(space: Page, walker: Walker, tile: Spot) {
+  await walker.goTo({ x: tile.x - 1, y: tile.y });
+  await space.keyboard.press("e");
 }

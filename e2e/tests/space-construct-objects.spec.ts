@@ -19,42 +19,17 @@ import {
 } from "../helpers/chatUsers";
 import { shot } from "../helpers/screenshots";
 import {
+  chooseInMenu,
+  itemAt,
   mapDrawn,
   openConstruct,
+  placePiece,
   RoomWatch,
   tilePoint,
-  chooseInMenu,
+  usePiece,
 } from "../helpers/construct";
-import { Walker } from "../director/space";
 
 type Spot = { x: number; y: number };
-
-/** Place one piece from its tab, with the viewer standing at `self`. */
-async function place(
-  space: Page,
-  walker: Walker,
-  tab: "furniture" | "structure" | "fun",
-  kind: string,
-  tile: Spot,
-) {
-  const self = await walker.here();
-  await chooseInMenu(space, tab, { kind });
-  const at = await tilePoint(space, self, tile);
-  await space.mouse.click(at.x, at.y);
-  await space.keyboard.press("Escape");
-  // Edits are paced per person; the next one waits its turn.
-  await space.waitForTimeout(200);
-}
-
-function at(room: RoomWatch, tile: Spot) {
-  return room.items.find((i) => i.x === tile.x && i.y === tile.y);
-}
-
-/** Stand next to a piece, on its left, and press E on it. */
-async function use(space: Page, walker: Walker, tile: Spot) {
-  await walker.goTo({ x: tile.x - 1, y: tile.y });
-  await space.keyboard.press("e");
-}
 
 async function inChannel(users: TestUser[], prefix: string) {
   const channel = uniqueChannel(prefix);
@@ -76,12 +51,12 @@ test.describe("The Construct's pieces", () => {
 
       const lamp = { x: self.x + 3, y: self.y + 4 };
       const door = { x: self.x + 3, y: self.y + 7 };
-      await place(a.space, a.walker, "furniture", "lamp", lamp);
-      await place(a.space, a.walker, "structure", "door", door);
+      await placePiece(a.space, a.walker, "furniture", "lamp", lamp);
+      await placePiece(a.space, a.walker, "structure", "door", door);
       await expect.poll(() => b.room.items.length).toBe(2);
 
-      await use(a.space, a.walker, lamp);
-      await expect.poll(() => at(b.room, lamp)?.state?.on).toBe(false);
+      await usePiece(a.space, a.walker, lamp);
+      await expect.poll(() => itemAt(b.room, lamp)?.state?.on).toBe(false);
       await shot(b.space, "construct-lamp-off");
       // Beside the lamp, its user's hand button is lit and the lamp ringed;
       // the guest, out of reach, sees no ring (SP40).
@@ -96,11 +71,11 @@ test.describe("The Construct's pieces", () => {
       await shot(a.space, "construct-lamp-in-reach");
       await a.space.waitForTimeout(200);
       await a.space.keyboard.press("e");
-      await expect.poll(() => at(b.room, lamp)?.state?.on).toBe(true);
+      await expect.poll(() => itemAt(b.room, lamp)?.state?.on).toBe(true);
 
       // A closed door is in the way; open, it is walked through.
-      await use(a.space, a.walker, door);
-      await expect.poll(() => at(b.room, door)?.state?.open).toBe(true);
+      await usePiece(a.space, a.walker, door);
+      await expect.poll(() => itemAt(b.room, door)?.state?.open).toBe(true);
       await shot(a.space, "construct-door-open");
       await a.walker.goTo({ x: door.x + 1, y: door.y });
       expect(await a.walker.here()).toMatchObject({ x: door.x + 1, y: door.y });
@@ -116,12 +91,14 @@ test.describe("The Construct's pieces", () => {
       const { space, walker, room } = await openConstruct(host, "rogue");
       const self = await walker.here();
       const die = { x: self.x + 3, y: self.y + 3 };
-      await place(space, walker, "fun", "die", die);
+      await placePiece(space, walker, "fun", "die", die);
       await expect.poll(() => room.items.length).toBe(1);
 
-      await use(space, walker, die);
-      await expect.poll(() => at(room, die)?.state?.face).toBeGreaterThan(0);
-      const face = at(room, die)!.state!.face;
+      await usePiece(space, walker, die);
+      await expect
+        .poll(() => itemAt(room, die)?.state?.face)
+        .toBeGreaterThan(0);
+      const face = itemAt(room, die)!.state!.face;
       await expect
         .poll(() => room.labels.map((l) => l.text))
         .toContain(`${face}`);
@@ -147,13 +124,13 @@ test.describe("The Construct's pieces", () => {
       const self = await walker.here();
       const near = { x: self.x + 3, y: self.y + 3 };
       const far = { x: self.x + 12, y: self.y + 9 };
-      await place(space, walker, "fun", "teleporter", near);
-      await place(space, walker, "fun", "teleporter", far);
+      await placePiece(space, walker, "fun", "teleporter", near);
+      await placePiece(space, walker, "fun", "teleporter", far);
       await expect
         .poll(() => room.items.filter((i) => i.state?.link).length)
         .toBe(2);
 
-      await use(space, walker, near);
+      await usePiece(space, walker, near);
       await expect
         .poll(async () => {
           const here = await walker.here();
@@ -176,9 +153,9 @@ test.describe("The Construct's pieces", () => {
       const a = await openConstruct(host, "bard");
       const self = await a.walker.here();
       const sign = { x: self.x + 3, y: self.y + 3 };
-      await place(a.space, a.walker, "fun", "sign", sign);
+      await placePiece(a.space, a.walker, "fun", "sign", sign);
 
-      await use(a.space, a.walker, sign);
+      await usePiece(a.space, a.walker, sign);
       const panel = a.space.getByTestId("space-panel");
       await expect(panel).toBeVisible();
       await shot(a.space, "construct-sign-panel");
@@ -194,7 +171,7 @@ test.describe("The Construct's pieces", () => {
 
       // The guest is no operator and did not put the sign up: they read it.
       const b = await openConstruct(guest, "sailor");
-      await use(b.space, b.walker, sign);
+      await usePiece(b.space, b.walker, sign);
       const theirs = b.space.getByTestId("space-panel");
       await expect(theirs).toContainText("Welcome in!");
       await expect(b.space.getByTestId("space-panel-input")).toBeHidden();
@@ -219,18 +196,18 @@ test.describe("The Construct's pieces", () => {
       const board = { x: self.x + 3, y: self.y + 3 };
       const screen = { x: self.x + 3, y: self.y + 6 };
       const arcade = { x: self.x + 3, y: self.y + 9 };
-      await place(space, walker, "fun", "board", board);
-      await place(space, walker, "fun", "screen", screen);
-      await place(space, walker, "fun", "arcade", arcade);
+      await placePiece(space, walker, "fun", "board", board);
+      await placePiece(space, walker, "fun", "screen", screen);
+      await placePiece(space, walker, "fun", "arcade", arcade);
       await expect.poll(() => room.items.length).toBe(3);
 
       const panel = space.getByTestId("space-panel");
-      await use(space, walker, board);
+      await usePiece(space, walker, board);
       await expect(panel).toContainText("Movie night at nine");
       await shot(space, "construct-board");
       await space.keyboard.press("Escape");
 
-      await use(space, walker, screen);
+      await usePiece(space, walker, screen);
       const image = space.getByTestId("space-panel-image");
       await expect(image).toBeVisible();
       await expect
@@ -239,7 +216,7 @@ test.describe("The Construct's pieces", () => {
       await shot(space, "construct-screen");
       await space.keyboard.press("Escape");
 
-      await use(space, walker, arcade);
+      await usePiece(space, walker, arcade);
       const doom = space.getByTestId("space-panel-game-doom_shareware");
       await expect(doom).toHaveAttribute("href", "/play/arcade/doom_shareware");
       await expect(doom).toHaveAttribute("target", "_blank");
