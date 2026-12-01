@@ -17,6 +17,10 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
   ctx_chat_copy_message, ctx_chat_ignore_sender,
   ctx_chat_lobby.
 
+  Whois, Whowas and the moderation items (kick, ban, op, deop, voice, devoice)
+  run the command a person would type, so a click and the typed command give
+  the same channel line and the same refusal.
+
   Attached as `attach_hook(:context_menu_events, :handle_event, ...)` in ChatLive.mount/3.
   """
 
@@ -148,57 +152,45 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
   end
 
   def handle_event("context_kick", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_kick(channel, nick)}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "kick", [nick])}
   end
 
   def handle_event("context_ban", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_ban(channel, nick)}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "ban", [nick])}
   end
 
   def handle_event("context_op", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_set_mode(channel, "+o", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "op", [nick])}
   end
 
   def handle_event("context_deop", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_set_mode(channel, "-o", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "deop", [nick])}
   end
 
   def handle_event("context_voice", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_set_mode(channel, "+v", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "voice", [nick])}
   end
 
   def handle_event("context_devoice", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_context_menu()
-     |> context_set_mode(channel, "-v", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "devoice", [nick])}
   end
 
   def handle_event("context_mute", %{"nick" => nick}, socket) do
@@ -514,57 +506,45 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
   end
 
   def handle_event("ctx_chat_kick", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_kick(channel, nick)}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "kick", [nick])}
   end
 
   def handle_event("ctx_chat_ban", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_ban(channel, nick)}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "ban", [nick])}
   end
 
   def handle_event("ctx_chat_voice", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_set_mode(channel, "+v", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "voice", [nick])}
   end
 
   def handle_event("ctx_chat_op", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_set_mode(channel, "+o", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "op", [nick])}
   end
 
   def handle_event("ctx_chat_deop", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_set_mode(channel, "-o", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "deop", [nick])}
   end
 
   def handle_event("ctx_chat_devoice", %{"nick" => nick}, socket) do
-    channel = socket.assigns.session.active_channel
-
     {:halt,
      socket
      |> close_chat_context_menu()
-     |> context_set_mode(channel, "-v", [nick])}
+     |> CommandDispatch.dispatch_command(socket.assigns.session, "devoice", [nick])}
   end
 
   def handle_event("ctx_chat_mute", %{"nick" => nick}, socket) do
@@ -834,29 +814,6 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
   defp close_invite_channel_picker(socket) do
     send_update(InviteChannelPickerDialog, id: InviteChannelPickerDialog.id(), action: :close)
     assign(socket, show_invite_channel_picker: false)
-  end
-
-  defp context_kick(socket, nil, _nick), do: socket
-
-  defp context_kick(socket, channel, nick) do
-    operator = socket.assigns.session.nickname
-    Server.kick(channel, operator, nick, dgettext("chat", "Kicked"))
-    socket
-  end
-
-  defp context_ban(socket, nil, _nick), do: socket
-
-  defp context_ban(socket, channel, nick) do
-    operator = socket.assigns.session.nickname
-    Server.ban(channel, operator, "#{nick}!*@*")
-    socket
-  end
-
-  defp context_set_mode(socket, nil, _mode, _params), do: socket
-
-  defp context_set_mode(socket, channel, mode, params) do
-    Server.set_mode(channel, socket.assigns.session.nickname, mode, params)
-    socket
   end
 
   defp open_mute_duration_dialog(socket, nick) do

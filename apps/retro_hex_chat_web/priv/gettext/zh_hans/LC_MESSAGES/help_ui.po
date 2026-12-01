@@ -28,7 +28,7 @@ msgstr ""
 "/whois, /alias, /ignore, /perform, /autojoin, /invite, /kick, /ban, /mode, "
 "/timer output."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Add to Contacts:"
 msgstr "添加到联系人:"
@@ -54,11 +54,6 @@ msgstr "向下箭头 — 下一个菜单项 向上箭头 — 上一个菜单项 
 msgid "Arrow Down — Next search result (in search bar) Arrow Up — Previous search result (in search bar)"
 msgstr "向下箭头 — 下一个搜索结果(在搜索栏中) 向上箭头 — 上一个搜索结果(在搜索栏中)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:33
-#, elixir-autogen, elixir-format
-msgid "Audio Call:"
-msgstr "音频通话:"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:156
 #, elixir-autogen, elixir-format
 msgid "Auto-Respond"
@@ -74,7 +69,7 @@ msgstr "自动补全"
 msgid "Bell"
 msgstr "铃铛"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:26
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Block messages from the user."
 msgstr "屏蔽该用户的消息。"
@@ -160,7 +155,7 @@ msgid "Context Menu"
 msgstr "上下文菜单"
 
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Context Menus"
 msgstr "上下文菜单"
@@ -285,7 +280,7 @@ msgstr "分层导航(左窗格),包含频道、内嵌用户列表和私信。"
 msgid "Highlight Words"
 msgstr "高亮关键词"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Ignore / Unignore:"
 msgstr "忽略 / 取消忽略:"
@@ -316,7 +311,7 @@ msgstr "键盘快捷键"
 msgid "Keyboard Shortcuts:"
 msgstr "键盘快捷键:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Kick / Ban:"
 msgstr "踢出/封禁:"
@@ -326,7 +321,7 @@ msgstr "踢出/封禁:"
 msgid "Layout"
 msgstr "布局"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:14
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Look up user information."
 msgstr "查看用户信息。"
@@ -341,7 +336,7 @@ msgstr "显示带格式的消息,网址可点击。"
 msgid "Methods"
 msgstr "方法"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Moderation (operators only)."
 msgstr "管理(仅限管理员/操作员)。"
@@ -376,12 +371,12 @@ msgstr "通知"
 msgid "Notifications:"
 msgstr "通知:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:10
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Open a PM with the user."
 msgstr "与该用户打开私信。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Operator Actions"
 msgstr "管理员/操作员操作"
@@ -391,12 +386,12 @@ msgstr "管理员/操作员操作"
 msgid "Operators (@):"
 msgstr "管理员/操作员 (@):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Options"
 msgstr "选项"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Override the display color for this nick."
 msgstr "覆盖此昵称的显示颜色。"
@@ -406,12 +401,12 @@ msgstr "覆盖此昵称的显示颜色。"
 msgid "Owners (~):"
 msgstr "所有者 (~):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "P2P Actions (registered users only)"
 msgstr "P2P 操作(仅限注册用户)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "P2P Session:"
 msgstr "P2P 会话:"
@@ -426,7 +421,7 @@ msgstr "执行命令"
 msgid "Purple, bold. Channel founders."
 msgstr "紫色,粗体。频道创建者。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Query:"
 msgstr "私聊:"
@@ -461,7 +456,7 @@ msgstr "RetroHexChat 采用经典的 mIRC 风格布局,带有复古美学。"
 msgid "Roles"
 msgstr "角色"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:18
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Save to your address book."
 msgstr "保存到你的地址簿。"
@@ -490,7 +485,7 @@ msgstr "分区"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
@@ -513,22 +508,12 @@ msgstr "分区"
 msgid "See Also"
 msgstr "另请参阅"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "Send File:"
-msgstr "发送文件 :"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:43
-#, elixir-autogen, elixir-format
-msgid "Send a file."
-msgstr "发送文件。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Services:"
 msgstr "服务:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Set Nick Color:"
 msgstr "设置昵称颜色 :"
@@ -547,21 +532,6 @@ msgstr "显示当前频道名称、模式和主题。"
 #, elixir-autogen, elixir-format
 msgid "Sounds"
 msgstr "声音"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:31
-#, elixir-autogen, elixir-format
-msgid "Start a generic P2P session."
-msgstr "启动通用 P2P 会话。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:39
-#, elixir-autogen, elixir-format
-msgid "Start a video call."
-msgstr "开始视频通话。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:35
-#, elixir-autogen, elixir-format
-msgid "Start an audio call."
-msgstr "开始音频通话。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:37
 #, elixir-autogen, elixir-format
@@ -624,11 +594,6 @@ msgstr "工具栏通过图标按钮提供对 RetroHexChat 所有功能的快速�
 msgid "The topic bar appears below the tab bar and shows the current channel name, active modes, and topic text."
 msgstr "主题栏显示在标签栏下方,显示当前频道名称、活动模式和主题文本。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:43
-#, elixir-autogen, elixir-format
-msgid "These items are disabled if the target is not registered or is yourself."
-msgstr "如果目标未注册或就是你自己,这些项将被禁用。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Toggle Conversations"
@@ -687,11 +652,6 @@ msgstr "用户列表"
 msgid "Using Colors"
 msgstr "使用颜色"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:37
-#, elixir-autogen, elixir-format
-msgid "Video Call:"
-msgstr "视频通话:"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:65
 #, elixir-autogen, elixir-format
@@ -723,7 +683,7 @@ msgstr "没有加入任何频道时,会显示使用以下命令的提示"
 msgid "Whois Command"
 msgstr "Whois 命令"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:12
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Whois:"
 msgstr "Whois:"
@@ -878,12 +838,12 @@ msgstr "/clear"
 msgid "/clearmotd"
 msgstr "/clearmotd"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "/deop"
 msgstr "/deop"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "/devoice"
 msgstr "/devoice"
@@ -894,7 +854,7 @@ msgstr "/devoice"
 msgid "/motd"
 msgstr "/motd"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "/mute"
 msgstr "/mute"
@@ -909,7 +869,7 @@ msgstr "/nick"
 msgid "/ns"
 msgstr "/ns"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "/op"
 msgstr "/op"
@@ -929,12 +889,12 @@ msgstr "/timer Command"
 msgid "/umode"
 msgstr "/umode"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "/unmute"
 msgstr "/unmute"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "/voice"
 msgstr "/voice"
@@ -1130,7 +1090,7 @@ msgstr "文件 > 账户"
 msgid "General Tab"
 msgstr "常规标签页"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Give or Remove Op / Voice:"
 msgstr "授予或移除 Op / 发言/语音:"
@@ -1173,12 +1133,12 @@ msgstr "“每日消息”从帮助菜单打开当前服务器的 MOTD,并显示
 msgid "Minimize"
 msgstr "最小化"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Mute / Unmute (channel):"
 msgstr "静音 / 取消静音(频道):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Mute opens a duration prompt. Leave it blank for a permanent channel mute, or enter 30s, 5m, 1h, or 1d."
 msgstr "“静音”会打开时长输入提示。留空表示永久频道静音,或输入 30s、5m、1h 或 1d。"
@@ -1320,7 +1280,7 @@ msgstr "任务栏右端的托盘显示时钟。"
 msgid "There is no dedicated keyboard shortcut for User Lookup. Open it from Tools > User Lookup, a nickname context menu, /whois, or /whowas."
 msgstr "用户查询没有专用的键盘快捷键。可通过 工具 > 用户查询、昵称上下文菜单、/whois 或 /whowas 打开。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "These items change labels based on the target's current role, for example Give Op (+o) or Remove Op (-o)."
 msgstr "这些项目会根据目标当前的角色更改标签,例如 授予管理员权限 (+o) 或 移除管理员权限 (-o)。"
@@ -1460,7 +1420,7 @@ msgstr "— 将聊天窗口最小化到任务栏按钮;点击该按钮即可恢�
 msgid "— The chat window cannot be closed; it only minimizes or restores."
 msgstr "— 聊天窗口无法关闭;只能最小化或还原。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:74
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -3674,3 +3634,63 @@ msgstr "直线、矩形和椭圆,空心或实心均可:按下、拖动、松开�
 #, elixir-autogen, elixir-format
 msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
 msgstr "Hex Paint 选项卡会绘制在 Hex Paint 中打开的图片,每个字符对应两个像素;64 或 128 像素的绘图会被缩小以适配单条消息。在 Hex Paint 中选择\"文件 > 在 ASCII 艺术 中打开\"可直接跳转到这里。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "/ban"
+msgstr "/ban"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "/ignore"
+msgstr "/ignore"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "/kick"
+msgstr "/kick"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "/query"
+msgstr "/query"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "/whois"
+msgstr "/whois"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Choose one of your channels and invite the user to it."
+msgstr "从你自己的频道中选一个,邀请该用户加入。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Each item runs the command you would type, so it does the same thing and gives the same answer."
+msgstr "每个条目都会运行你要输入的那条命令,所以它的效果和返回的结果都完全一样。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "In a chat message the item is greyed out when the user is not registered."
+msgstr "在聊天消息中,若该用户未注册,此菜单项将显示为灰色。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "Open a P2P session with the user, where you can talk, call, share files and play."
+msgstr "与该用户开启 P2P 会话,可在其中聊天、通话、共享文件和玩游戏。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Shown while the user is playing; opens the match to watch."
+msgstr "该用户正在玩游戏时显示;点击即可打开对局进行观战。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "When the user was last online, and the message they left with."
+msgstr "该用户上次在线的时间,以及离开时留下的消息。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Write a notice to the user in the message box."
+msgstr "在消息框中给该用户写一条通知。"

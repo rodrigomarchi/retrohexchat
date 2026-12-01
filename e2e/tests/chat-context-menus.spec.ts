@@ -2,6 +2,7 @@
  * @section O - Chat UI Micro-Journeys
  * @flow O12 [done] Nicklist context menu query/whois/ignore/op/voice actions (features P1)
  * @flow O13 [done] Conversation context menu mark-read, mute, copy, leave/settings (features P2)
+ * @flow O40 [done] Typed and clicked give one result: nick double-click opens the PM, a #channel in a message joins it, menu Kick says what /kick says
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -121,6 +122,54 @@ test.describe("Chat context menus", () => {
       await alice.chat.nicklistContextOpMenuItem.click();
       await alice.chat.expectNickRole(bob.nick, "operator");
       await bob.chat.expectNickRole(bob.nick, "operator");
+    } finally {
+      await closeUsers([alice, bob]);
+    }
+  });
+
+  test("a click does what the typed command does: PM, join, kick (O40)", async ({
+    browser,
+  }) => {
+    const channel = uniqueChannel();
+    const elsewhere = uniqueChannel("ctxjoin");
+    const { alice, bob } = await setupTwoUsersInChannel(browser, channel);
+
+    try {
+      // /query, clicked: a double click on the nickname in the user list.
+      await alice.chat.nicklistItem(bob.nick).dblclick();
+      await alice.chat.expectTabVisible(bob.nick);
+      await alice.chat.expectTabSelected(bob.nick);
+
+      // /join, clicked: the channel named in a message.
+      await alice.chat.switchToTab(channel);
+      await bob.chat.sendMessage(`come over to ${elsewhere}`);
+      await alice.chat.messageList
+        .locator(`.chat-channel-link[data-channel="${elsewhere}"]`)
+        .click();
+      await alice.chat.expectTabVisible(elsewhere);
+      await alice.chat.expectTabSelected(elsewhere);
+
+      // /kick, clicked: the same line in the channel, for everyone in it.
+      await alice.chat.switchToTab(channel);
+      await alice.chat.openNicklistContextMenu(bob.nick);
+      await alice.chat.page
+        .getByTestId("context-menu-item-context_kick")
+        .click();
+      await alice.chat.expectMessageVisible(
+        `${bob.nick} was kicked by ${alice.nick}`,
+      );
+      await alice.chat.expectNickNotInList(bob.nick);
+
+      await bob.chat.sendMessage(`/join ${channel}`);
+      await alice.chat.expectNickInList(bob.nick);
+      await alice.chat.sendMessage(`/kick ${bob.nick}`);
+      await expect(
+        alice.chat.messageList.getByText(
+          `${bob.nick} was kicked by ${alice.nick}`,
+        ),
+      ).toHaveCount(2);
+      // The menu used to add a reason of its own the typed command never had.
+      await expect(alice.chat.messageList.getByText("(Kicked)")).toHaveCount(0);
     } finally {
       await closeUsers([alice, bob]);
     }

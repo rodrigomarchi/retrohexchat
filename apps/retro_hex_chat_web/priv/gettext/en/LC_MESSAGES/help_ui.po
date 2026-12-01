@@ -28,7 +28,7 @@ msgstr ""
 "/whois, /alias, /ignore, /perform, /autojoin, /invite, /kick, /ban, /mode, "
 "/timer output."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Add to Contacts:"
 msgstr "Add to Contacts:"
@@ -58,11 +58,6 @@ msgstr ""
 "Arrow Down — Next search result (in search bar) Arrow Up — Previous search "
 "result (in search bar)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:33
-#, elixir-autogen, elixir-format
-msgid "Audio Call:"
-msgstr "Audio Call:"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:156
 #, elixir-autogen, elixir-format
 msgid "Auto-Respond"
@@ -78,7 +73,7 @@ msgstr "Autocomplete"
 msgid "Bell"
 msgstr "Bell"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:26
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Block messages from the user."
 msgstr "Block messages from the user."
@@ -164,7 +159,7 @@ msgid "Context Menu"
 msgstr "Context Menu"
 
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Context Menus"
 msgstr "Context Menus"
@@ -304,7 +299,7 @@ msgstr ""
 msgid "Highlight Words"
 msgstr "Highlight Words"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Ignore / Unignore:"
 msgstr "Ignore / Unignore:"
@@ -335,7 +330,7 @@ msgstr "Keyboard Shortcuts"
 msgid "Keyboard Shortcuts:"
 msgstr "Keyboard Shortcuts:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Kick / Ban:"
 msgstr "Kick / Ban:"
@@ -345,7 +340,7 @@ msgstr "Kick / Ban:"
 msgid "Layout"
 msgstr "Layout"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:14
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Look up user information."
 msgstr "Look up user information."
@@ -360,7 +355,7 @@ msgstr "Message display with formatting and clickable URLs."
 msgid "Methods"
 msgstr "Methods"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Moderation (operators only)."
 msgstr "Moderation (operators only)."
@@ -395,12 +390,12 @@ msgstr "Notifications"
 msgid "Notifications:"
 msgstr "Notifications:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:10
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Open a PM with the user."
 msgstr "Open a PM with the user."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Operator Actions"
 msgstr "Operator Actions"
@@ -410,12 +405,12 @@ msgstr "Operator Actions"
 msgid "Operators (@):"
 msgstr "Operators (@):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Options"
 msgstr "Options"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Override the display color for this nick."
 msgstr "Override the display color for this nick."
@@ -425,12 +420,12 @@ msgstr "Override the display color for this nick."
 msgid "Owners (~):"
 msgstr "Owners (~):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "P2P Actions (registered users only)"
 msgstr "P2P Actions (registered users only)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "P2P Session:"
 msgstr "P2P Session:"
@@ -445,7 +440,7 @@ msgstr "Perform"
 msgid "Purple, bold. Channel founders."
 msgstr "Purple, bold. Channel founders."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Query:"
 msgstr "Query:"
@@ -482,7 +477,7 @@ msgstr "RetroHexChat uses a classic mIRC-style layout with retro aesthetics."
 msgid "Roles"
 msgstr "Roles"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:18
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Save to your address book."
 msgstr "Save to your address book."
@@ -511,7 +506,7 @@ msgstr "Sections"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
@@ -534,22 +529,12 @@ msgstr "Sections"
 msgid "See Also"
 msgstr "See Also"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "Send File:"
-msgstr "Send File:"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:43
-#, elixir-autogen, elixir-format
-msgid "Send a file."
-msgstr "Send a file."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Services:"
 msgstr "Services:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Set Nick Color:"
 msgstr "Set Nick Color:"
@@ -568,21 +553,6 @@ msgstr "Shows the current channel name, modes, and topic."
 #, elixir-autogen, elixir-format
 msgid "Sounds"
 msgstr "Sounds"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:31
-#, elixir-autogen, elixir-format
-msgid "Start a generic P2P session."
-msgstr "Start a generic P2P session."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:39
-#, elixir-autogen, elixir-format
-msgid "Start a video call."
-msgstr "Start a video call."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:35
-#, elixir-autogen, elixir-format
-msgid "Start an audio call."
-msgstr "Start an audio call."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:37
 #, elixir-autogen, elixir-format
@@ -649,12 +619,6 @@ msgstr ""
 "The topic bar appears below the tab bar and shows the current channel name, "
 "active modes, and topic text."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:43
-#, elixir-autogen, elixir-format
-msgid "These items are disabled if the target is not registered or is yourself."
-msgstr ""
-"These items are disabled if the target is not registered or is yourself."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Toggle Conversations"
@@ -713,11 +677,6 @@ msgstr "User List"
 msgid "Using Colors"
 msgstr "Using Colors"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:37
-#, elixir-autogen, elixir-format
-msgid "Video Call:"
-msgstr "Video Call:"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:65
 #, elixir-autogen, elixir-format
@@ -751,7 +710,7 @@ msgstr "When no channels are joined, shows a hint to use"
 msgid "Whois Command"
 msgstr "Whois Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:12
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Whois:"
 msgstr "Whois:"
@@ -917,12 +876,12 @@ msgstr "/clear"
 msgid "/clearmotd"
 msgstr "/clearmotd"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "/deop"
 msgstr "/deop"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "/devoice"
 msgstr "/devoice"
@@ -933,7 +892,7 @@ msgstr "/devoice"
 msgid "/motd"
 msgstr "/motd"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "/mute"
 msgstr "/mute"
@@ -948,7 +907,7 @@ msgstr "/nick"
 msgid "/ns"
 msgstr "/ns"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "/op"
 msgstr "/op"
@@ -968,12 +927,12 @@ msgstr "/timer Command"
 msgid "/umode"
 msgstr "/umode"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "/unmute"
 msgstr "/unmute"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "/voice"
 msgstr "/voice"
@@ -1195,7 +1154,7 @@ msgstr "File > Account"
 msgid "General Tab"
 msgstr "General Tab"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Give or Remove Op / Voice:"
 msgstr "Give or Remove Op / Voice:"
@@ -1240,12 +1199,12 @@ msgstr ""
 msgid "Minimize"
 msgstr "Minimize"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Mute / Unmute (channel):"
 msgstr "Mute / Unmute (channel):"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Mute opens a duration prompt. Leave it blank for a permanent channel mute, or enter 30s, 5m, 1h, or 1d."
 msgstr ""
@@ -1414,7 +1373,7 @@ msgstr ""
 "There is no dedicated keyboard shortcut for User Lookup. Open it from Tools "
 "> User Lookup, a nickname context menu, /whois, or /whowas."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "These items change labels based on the target's current role, for example Give Op (+o) or Remove Op (-o)."
 msgstr ""
@@ -1564,7 +1523,7 @@ msgstr ""
 msgid "— The chat window cannot be closed; it only minimizes or restores."
 msgstr "— The chat window cannot be closed; it only minimizes or restores."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:74
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -4187,3 +4146,63 @@ msgstr "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; th
 #, elixir-autogen, elixir-format
 msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
 msgstr "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "/ban"
+msgstr "/ban"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "/ignore"
+msgstr "/ignore"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "/kick"
+msgstr "/kick"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "/query"
+msgstr "/query"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "/whois"
+msgstr "/whois"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Choose one of your channels and invite the user to it."
+msgstr "Choose one of your channels and invite the user to it."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Each item runs the command you would type, so it does the same thing and gives the same answer."
+msgstr "Each item runs the command you would type, so it does the same thing and gives the same answer."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "In a chat message the item is greyed out when the user is not registered."
+msgstr "In a chat message the item is greyed out when the user is not registered."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "Open a P2P session with the user, where you can talk, call, share files and play."
+msgstr "Open a P2P session with the user, where you can talk, call, share files and play."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Shown while the user is playing; opens the match to watch."
+msgstr "Shown while the user is playing; opens the match to watch."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "When the user was last online, and the message they left with."
+msgstr "When the user was last online, and the message they left with."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Write a notice to the user in the message box."
+msgstr "Write a notice to the user in the message box."

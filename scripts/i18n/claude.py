@@ -148,7 +148,21 @@ def chunks(items: list[Item], size: int = CHUNK_ITEMS, max_chars: int = CHUNK_CH
 
 def vocabulary(items: list[Item], locale_code: str) -> dict:
     """The words these items must use: only what they mention, to keep requests small."""
-    text = "\n".join(item.msgid + "\n" + item.plural for item in items)
+    return vocabulary_of("\n".join(item.msgid + "\n" + item.plural for item in items), locale_code)
+
+
+def vocabulary_note(text: str, locale_code: str) -> str:
+    """The terminology line a request carries, or nothing when `text` uses none."""
+    words = vocabulary_of(text, locale_code)
+
+    if not words["labels"] and not words["required_words"]:
+        return ""
+
+    return f"Terminology to use where it applies: {json.dumps(words, ensure_ascii=False)}"
+
+
+def vocabulary_of(text: str, locale_code: str) -> dict:
+    """The glossary labels `text` mentions and the words the guards will demand of it."""
     lowered = text.lower()
     labels = {
         glossary.source_of(term): value
@@ -205,9 +219,9 @@ def review_request(items: list[Item], locale_code: str) -> dict:
         }
         for index, item in enumerate(items)
     ]
-    vocabulary_note = json.dumps(vocabulary(items, locale_code), ensure_ascii=False)
+    terminology = json.dumps(vocabulary(items, locale_code), ensure_ascii=False)
     content = (
-        f"Terminology to use where it applies: {vocabulary_note}\n\n"
+        f"Terminology to use where it applies: {terminology}\n\n"
         f"Items:\n{json.dumps(payload, ensure_ascii=False)}"
     )
     return {

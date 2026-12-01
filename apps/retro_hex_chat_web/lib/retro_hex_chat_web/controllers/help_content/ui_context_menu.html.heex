@@ -3,15 +3,25 @@
     "help_ui",
     "Right-click a nickname in the user list or chat area to open the context menu."
   )}
+  {dgettext(
+    "help_ui",
+    "Each item runs the command you would type, so it does the same thing and gives the same answer."
+  )}
 </p>
 <.help_h4 icon={:icon_dialog_options}>{dgettext("help_ui", "Options")}</.help_h4>
 <p>
   <strong>{dgettext("help_ui", "Query:")}</strong>
   {dgettext("help_ui", "Open a PM with the user.")}<br />
+  <strong>{dgettext("chat", "Send Notice...")}:</strong>
+  {dgettext("help_ui", "Write a notice to the user in the message box.")}<br />
+  <strong>{dgettext("chat", "Watch the Match")}:</strong>
+  {dgettext("help_ui", "Shown while the user is playing; opens the match to watch.")}<br />
   <strong>
     {dgettext("help_ui", "Whois:")}
   </strong>
   {dgettext("help_ui", "Look up user information.")}<br />
+  <strong>{dgettext("chat", "Last Seen (Whowas)")}:</strong>
+  {dgettext("help_ui", "When the user was last online, and the message they left with.")}<br />
   <strong>
     {dgettext("help_ui", "Add to Contacts:")}
   </strong>
@@ -28,25 +38,18 @@
 <.help_h4 icon={:icon_p2p}>{dgettext("help_ui", "P2P Actions (registered users only)")}</.help_h4>
 <p>
   <strong>{dgettext("help_ui", "P2P Session:")}</strong>
-  {dgettext("help_ui", "Start a generic P2P session.")}<br />
-  <strong>
-    {dgettext("help_ui", "Audio Call:")}
-  </strong>
-  {dgettext("help_ui", "Start an audio call.")}<br />
-  <strong>
-    {dgettext("help_ui", "Video Call:")}
-  </strong>
-  {dgettext("help_ui", "Start a video call.")}<br />
-  <strong>
-    {dgettext("help_ui", "Send File:")}
-  </strong>
-  {dgettext("help_ui", "Send a file.")}<br />{dgettext(
+  {dgettext(
     "help_ui",
-    "These items are disabled if the target is not registered or is yourself."
+    "Open a P2P session with the user, where you can talk, call, share files and play."
+  )}<br />{dgettext(
+    "help_ui",
+    "In a chat message the item is greyed out when the user is not registered."
   )}
 </p>
 <.help_h4 icon={:icon_role_operator}>{dgettext("help_ui", "Operator Actions")}</.help_h4>
 <p>
+  <strong>{dgettext("chat", "Invite to Channel...")}:</strong>
+  {dgettext("help_ui", "Choose one of your channels and invite the user to it.")}<br />
   <strong>{dgettext("help_ui", "Kick / Ban:")}</strong>
   {dgettext("help_ui", "Moderation (operators only).")}<br />
   <strong>
@@ -65,6 +68,11 @@
 <.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
 <p>
   <.help_link topic="feature-context-menus">{dgettext("help_ui", "Context Menus")}</.help_link>
+  · <.help_link topic="cmd-query">{dgettext("help_ui", "/query")}</.help_link>
+  · <.help_link topic="cmd-whois">{dgettext("help_ui", "/whois")}</.help_link>
+  · <.help_link topic="cmd-ignore">{dgettext("help_ui", "/ignore")}</.help_link>
+  · <.help_link topic="cmd-kick">{dgettext("help_ui", "/kick")}</.help_link>
+  · <.help_link topic="cmd-ban">{dgettext("help_ui", "/ban")}</.help_link>
   · <.help_link topic="cmd-op">{dgettext("help_ui", "/op")}</.help_link>
   · <.help_link topic="cmd-deop">{dgettext("help_ui", "/deop")}</.help_link>
   · <.help_link topic="cmd-voice">{dgettext("help_ui", "/voice")}</.help_link>

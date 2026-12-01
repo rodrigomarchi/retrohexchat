@@ -63,7 +63,7 @@ msgstr "(tanpa dropdown) — Berpindah antar kecocokan nama panggilan."
 msgid ") and switch to the"
 msgstr ") dan beralih ke"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:24
 #, elixir-autogen, elixir-format
 msgid ") are clickable. Hover to see a tooltip with the channel name, user count, and action hint. Click to join the channel (or switch to it if already joined)."
 msgstr ") dapat diklik. Arahkan kursor untuk melihat tooltip berisi nama kanal, jumlah pengguna, dan petunjuk aksi. Klik untuk bergabung ke kanal (atau beralih ke kanal itu jika sudah bergabung)."
@@ -397,7 +397,7 @@ msgstr "/jo"
 msgid "/join"
 msgstr "/join"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "/join Command"
 msgstr "/join Command"
@@ -437,7 +437,7 @@ msgstr "/motd"
 msgid "/msg"
 msgstr "/msg"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/feature_typing_indicator.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "/msg Command"
@@ -921,7 +921,7 @@ msgstr "Panah Turun"
 msgid "Arrow Up"
 msgstr "Panah Naik"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Arrow Up/Down"
 msgstr "Panah Up/Down"
@@ -1123,12 +1123,12 @@ msgstr "Channel Central menyediakan dialog bertab yang lengkap untuk melihat dan
 msgid "Channel Filtering"
 msgstr "Penyaringan Kanal"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Channel Menu"
 msgstr "Menu Kanal"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:14
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Channel Names"
 msgstr "Nama Kanal"
@@ -1153,7 +1153,7 @@ msgstr "Kunci kanal"
 msgid "Channel name, topic, and basic information."
 msgstr "Nama kanal, topik, dan informasi dasar."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Channel names (e.g.,"
 msgstr "Nama saluran (misalnya,"
@@ -1301,7 +1301,7 @@ msgid "Context Menu:"
 msgstr "Menu Konteks:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:79
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_nick_colors.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:22
@@ -1335,7 +1335,7 @@ msgstr "Kontrol"
 msgid "Control how your P2P connection works to protect your privacy."
 msgstr "Atur cara kerja koneksi P2P Anda untuk melindungi privasi Anda."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Conversations Menu"
 msgstr "Menu Percakapan"
@@ -1425,7 +1425,7 @@ msgid "Ctrl+Up"
 msgstr "Ctrl + Naik"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_aliases.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "Menu Kustom"
@@ -1510,7 +1510,7 @@ msgstr "Putuskan"
 msgid "Double-click a channel in the conversations sidebar, or go to"
 msgstr "Klik ganda sebuah kanal di bilah samping percakapan, atau buka"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Double-click:"
 msgstr "Klik dua kali:"
@@ -1606,7 +1606,7 @@ msgstr "Enter:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/feature_command_syntax_tooltip.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
@@ -1786,7 +1786,7 @@ msgstr "Penyorotan"
 msgid "History:"
 msgstr "Riwayat:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:23
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Hover over a nickname in a chat message for 500ms to see a hover card with user info: online duration, channels, away status, client details (browser, OS, screen, language, timezone), and contact/ignore badges."
 msgstr ""
@@ -1925,7 +1925,7 @@ msgstr "Koneksi awal sedang berlangsung."
 msgid "Inserting"
 msgstr "Menyisipkan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Inserts"
 msgstr "Menyisipkan"
@@ -1940,13 +1940,13 @@ msgstr "Pemutusan Koneksi Disengaja"
 msgid "Interaction"
 msgstr "Interaksi"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:89
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:125
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Interactive Chat Elements"
 msgstr "Elemen Percakapan Interaktif"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Interactive elements do not trigger during text selection. The nick hover card does not appear for your own nickname. Hover tooltips dismiss when the mouse leaves the viewport."
 msgstr "Elemen interaktif tidak aktif saat teks sedang dipilih. Kartu info nama panggilan tidak muncul untuk nama panggilan Anda sendiri. Tooltip hover akan tertutup saat kursor keluar dari area tampilan."
@@ -1996,14 +1996,14 @@ msgid "Keyboard"
 msgstr "Papan Ketik"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "Keyboard Navigation"
 msgstr "Navigasi Papan Ketik"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:98
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
@@ -2123,11 +2123,6 @@ msgstr "Maksimum 50 alias per pengguna. Nama: 1–30 karakter (alfanumerik, tand
 msgid "Menu Types"
 msgstr "Tipe Menu"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:68
-#, elixir-autogen, elixir-format
-msgid "Menus automatically reposition if they would go off-screen. The browser's default right-click menu is preserved in the input field. Self-targeting actions (Kick, Ban, Ignore, P2P actions on yourself) appear disabled."
-msgstr "Menu otomatis berpindah posisi jika akan keluar dari layar. Menu klik kanan bawaan peramban tetap dipertahankan di kolom input. Aksi yang menargetkan diri sendiri (Kick, Ban, Abaikan, aksi P2P pada diri sendiri) tampak nonaktif."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_sounds.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Message"
@@ -2146,7 +2141,7 @@ msgstr "Hapus Pesan"
 msgid "Message Edit"
 msgstr "Sunting Pesan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Message Menu"
 msgstr "Menu Pesan"
@@ -2220,7 +2215,7 @@ msgstr "Warna Nama Panggilan:"
 msgid "Nick Menu (Chat Area)"
 msgstr "Menu Nick (Area Obrolan)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Nick:"
 msgstr "Nama panggilan:"
@@ -2247,7 +2242,7 @@ msgstr "Ikhtisar NickServ"
 msgid "Nicklist"
 msgstr "Daftar Nick"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Nicknames"
 msgstr "Nama panggilan"
@@ -2284,11 +2279,11 @@ msgstr "Operasi normal — Anda terhubung ke server."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_away_reply.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:45
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:102
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:19
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:56
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/feature_lag_indicator.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:138
 #, elixir-autogen, elixir-format
@@ -2385,12 +2380,12 @@ msgstr "Membuka Daftar Notifikasi"
 msgid "Opening the Picker"
 msgstr "Membuka Pemilih"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Opens a private message conversation."
 msgstr "Membuka percakapan pesan pribadi."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Opens the context menu (see Context Menus)."
 msgstr "Membuka menu konteks (lihat Menu Konteks)."
@@ -2670,12 +2665,12 @@ msgstr "RetroHexChat menggunakan pintasan papan ketik tetap untuk semua aksi. Se
 msgid "Reverse Search (Ctrl+R)"
 msgstr "Pencarian Mundur (Ctrl+R)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Right-click a #channel reference in a chat message to see: Join Channel (disabled if already joined), Copy Channel Name, Channel Info."
 msgstr "Klik kanan referensi #channel dalam pesan obrolan untuk melihat: Gabung Kanal (nonaktif jika sudah bergabung), Salin Nama Kanal, Info Kanal."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Right-click a URL in a chat message to see: Open Link, Copy URL, Save to URL List."
 msgstr "Klik kanan URL dalam pesan obrolan untuk melihat: Buka Tautan, Salin URL, Simpan ke Daftar URL."
@@ -2690,20 +2685,12 @@ msgstr "Klik kanan nama panggilan untuk dengan cepat Abaikan atau Batal Abaikan.
 msgid "Right-click on elements in the chat area and conversations sidebar to access context-specific actions."
 msgstr "Klik kanan pada elemen di area obrolan dan bilah samping percakapan untuk mengakses aksi sesuai konteks."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "Right-click the general chat area to see: Copy Message, Copy Selected Text, Quote/Reply (disabled), Ignore Sender. If the message contains URLs, Open Link and Copy URL also appear."
-msgstr ""
-"Klik area obrolan umum untuk melihat: Salin Pesan, Salin Teks yang dipilih, "
-"Quote/Reply (dinonaktifkan), Abaikan Pengirim. Bila pesan berisi URL, URL "
-"Buka Taut dan Salin juga muncul."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_delete.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Right-click your message and select \"Apagar mensagem\". A confirmation dialog appears with Confirmar/Cancelar buttons. Press Escape or click Cancelar to dismiss."
 msgstr "Klik kanan pesanmu dan pilih \"Apagar mensagem\". Dialog konfirmasi muncul dengan tombol Confirmar/Cancelar. Tekan Escape atau klik Cancelar untuk menutupnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Right-click:"
 msgstr "Klik kanan:"
@@ -2764,7 +2751,7 @@ msgstr "Cari pesan di kanal atau PM saat ini dengan penyorotan real-time."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_command_syntax_tooltip.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
@@ -2777,7 +2764,7 @@ msgstr "Cari pesan di kanal atau PM saat ini dengan penyorotan real-time."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_highlight_words.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/feature_identity_presence.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_ignore_list.html.heex:58
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_invite_exceptions.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:127
 #: lib/retro_hex_chat_web/controllers/help_content/feature_kick_notifications.html.heex:65
@@ -2918,7 +2905,7 @@ msgstr "Tampilkan atau sembunyikan pohon kanal/PM di sisi kiri."
 msgid "Show or hide the right-side user list."
 msgstr "Tampilkan atau sembunyikan daftar pengguna di sisi kanan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Single-click:"
 msgstr "Klik sekali:"
@@ -3250,7 +3237,7 @@ msgstr "Jenis"
 msgid "Type in the search box to filter emojis by name or keyword (minimum 2 characters)."
 msgstr "Ketik di kotak pencarian untuk menyaring emoji berdasarkan nama atau kata kunci (minimal 2 karakter)."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_link_previews.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_attachments.html.heex:78
 #, elixir-autogen, elixir-format
@@ -3262,7 +3249,7 @@ msgstr "Penangkap URL"
 msgid "URL Catcher Window:"
 msgstr "Jendela Penangkap URL:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "URL Menu"
 msgstr "Menu URL"
@@ -3271,11 +3258,6 @@ msgstr "Menu URL"
 #, elixir-autogen, elixir-format
 msgid "URLs"
 msgstr "URL"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "URLs in messages are underlined on hover with a pointer cursor. Hover to see the page title (fetched automatically). Click to open in a new browser tab."
-msgstr "URL dalam pesan bergaris bawah saat kursor diarahkan, dengan kursor penunjuk. Arahkan kursor untuk melihat judul halaman (diambil otomatis). Klik untuk membuka di tab peramban baru."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:18
 #, elixir-autogen, elixir-format
@@ -3308,7 +3290,7 @@ msgstr "Penggunaan"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_aliases.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autorespond.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:95
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/feature_notices.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:9
@@ -3576,7 +3558,7 @@ msgstr "pada kolom input kosong berfungsi seperti sebelumnya (riwayat sisi serve
 msgid "in the search input to jump between matches. The chat scrolls to each match automatically."
 msgstr "di kolom pencarian untuk berpindah antar hasil yang cocok. Obrolan akan bergulir ke setiap hasil secara otomatis."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "into your input field."
 msgstr "ke kolom input kamu."
@@ -3664,7 +3646,7 @@ msgstr "untuk menerima pertandingan, atau"
 msgid "to cancel."
 msgstr "untuk membatalkan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:64
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "to close."
 msgstr "untuk menutup."
@@ -3699,7 +3681,7 @@ msgstr "untuk menyaring semua jenis pesan."
 msgid "to filter notices from a specific user, or"
 msgstr "untuk menyaring pemberitahuan dari pengguna tertentu, atau"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "to navigate menu items,"
 msgstr "untuk menavigasi item menu,"
@@ -3722,7 +3704,7 @@ msgstr ""
 "(Basics, Channel, Pengguna, Pengaturan, Lanjutan) dengan pencarian fuzzy - "
 "mengetik"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "to select, and"
 msgstr "untuk memilih, dan"
@@ -4069,7 +4051,7 @@ msgstr "/admin user"
 msgid "/bio"
 msgstr "/bio"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:91
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "/invite"
 msgstr "/invite"
@@ -4079,7 +4061,7 @@ msgstr "/invite"
 msgid "/knock Command"
 msgstr "/knock Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:82
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "/mute"
 msgstr "/mute"
@@ -4094,7 +4076,7 @@ msgstr "/nick"
 msgid "/timer"
 msgstr "/timer"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "/unmute"
 msgstr "/unmute"
@@ -4104,7 +4086,7 @@ msgstr "/unmute"
 msgid "/whois"
 msgstr "/whois"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:86
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:122
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "/whowas"
@@ -4158,7 +4140,7 @@ msgstr "Tab Pendaftaran ChanServ"
 msgid "Changing Nicknames"
 msgstr "Mengubah Nama Panggilan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:116
 #, elixir-autogen, elixir-format
 msgid "Context Menu UI"
 msgstr "Antarmuka Menu Konteks"
@@ -4211,7 +4193,7 @@ msgstr "Terakhir Terlihat menjalankan pencarian Whowas untuk pengguna yang baru 
 msgid "Message of the Day Menu"
 msgstr "Menu Pesan Hari Ini"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:17
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Moderation Actions"
 msgstr "Aksi Moderasi"
@@ -4241,7 +4223,7 @@ msgstr "Buka jendela Kata Sorot ("
 msgid "Open the Timers dialog from"
 msgstr "Buka dialog Pengatur waktu dari"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Operator and voice entries toggle based on the target's current role: Give Op (+o) becomes Remove Op (-o), and Give Voice (+v) becomes Remove Voice (-v). Mute (channel) opens a duration prompt; leave it blank for a permanent mute, or enter 30s, 5m, 1h, or 1d. Unmute (channel) removes the channel-level mute immediately."
 msgstr "Entri operator dan suara bergantian sesuai peran target saat ini: Beri Op (+o) menjadi Cabut Op (-o), dan Beri Suara (+v) menjadi Cabut Suara (-v). Bisukan (kanal) membuka isian durasi; biarkan kosong untuk bisu permanen, atau masukkan 30s, 5m, 1h, atau 1d. Suarakan (kanal) langsung menghapus pembisuan tingkat kanal."
@@ -4265,27 +4247,6 @@ msgstr "Daftarkan kanal dengan ChanServ, lepaskan pendaftaran sebagai pendiri, d
 #, elixir-autogen, elixir-format
 msgid "Registration:"
 msgstr "Pendaftaran:"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:50
-#, elixir-autogen, elixir-format
-msgid "Right-click a channel in the conversations sidebar to see: Mark as Read, Mute/Unmute Channel, Copy Name, Leave Channel, Channel Settings. This mute controls notifications for the conversation; it is different from the channel-level user mute in nickname menus."
-msgstr ""
-"Klik kanal dalam bilah sisi percakapan untuk melihat: Tandai sebagai Baca, "
-"Mute/Unmute Channel, Salin Nama, Tinggalkan Kanal, Pengaturan Saluran. "
-"Tombol bisu ini mengontrol pemberitahuan untuk percakapan; berbeda dari "
-"tingkat penyadapan pengguna pada menu nama panggilan."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Right-click a nickname in a chat message to see: Private Message, Whois, Last Seen (Whowas), Copy Nick, Ignore/Unignore, Add to Address Book, Set Nick Color. Registered users also see P2P actions: P2P Session, Audio Call, Video Call, Send File (disabled if target is not registered or is yourself). Channel operators also see: Invite to Channel..., Kick, Ban, status-aware Give/Remove Voice, status-aware Give/Remove Op, and Mute/Unmute (channel)."
-msgstr ""
-"Klik nama panggilan dalam pesan obrolan untuk melihat: Whois, Last View "
-"(Whowas), Salin Nick, Adoe/Unignore, Tambahkan ke Buku Alamat, Atur Nick "
-"Color. Pengguna terdaftar juga melihat aksi P2P: Sesi P2P, Panggilan Audio, "
-"Panggilan Video, Kirim Berkas (dinonaktifkan jika target tidak terdaftar "
-"atau sendiri). Operator saluran juga melihat: Undang ke Saluran..., Kick, "
-"Ban, status - sadar Give/Remove Voice, status- sadar Give/Remove Op, dan "
-"Mute/Unmute (channel)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_notices.html.heex:33
 #, elixir-autogen, elixir-format
@@ -4332,7 +4293,7 @@ msgstr "Alat > Pengatur waktu"
 msgid "Use NickServ to register your current nickname and identify when you reconnect. Registration protects the name and lets identified users keep saved preferences. If you no longer want the nickname registered, the Account dialog can drop the registration after you confirm with its password. If an old session is still holding a registered nickname, use the advanced Ghost session action."
 msgstr "Gunakan NickServ untuk mendaftarkan nama panggilanmu saat ini dan melakukan identifikasi saat terhubung kembali. Pendaftaran melindungi nama dan memungkinkan pengguna yang teridentifikasi menyimpan preferensi. Jika kamu tidak ingin nama panggilan itu terdaftar lagi, dialog Akun dapat melepaskan pendaftaran setelah kamu konfirmasi dengan kata sandinya. Jika sesi lama masih menahan nama panggilan terdaftar, gunakan aksi lanjutan Ghost sesi."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:85
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:121
 #, elixir-autogen, elixir-format
 msgid "User Lookup"
 msgstr "Cari Pengguna"
@@ -4807,7 +4768,7 @@ msgid "Auto-join channels live in their own window and are joined after all perf
 msgstr "Kanal gabung-otomatis berada di jendelanya sendiri dan digabungi setelah semua perintah perform selesai dijalankan, sehingga identifikasi NickServ dan penyiapan lainnya terjadi lebih dulu."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:78
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:94
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:130
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -7165,10 +7126,90 @@ msgstr ""
 "Agar aplikasi tetap cepat dan kesalahan terdeteksi, peramban Anda mengirim pengukuran performa (pemuatan halaman dan responsivitas) serta laporan kesalahan yang tak tertangani ke server kami sendiri. Penggunaan diukur dengan Google Analytics. Tidak ada isi pesan yang dikumpulkan."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:97
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Enter"
 msgstr "Enter"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "A channel adds Join on connect, Channel Settings, Copy Invite Link and Leave Channel; a private conversation adds Close Conversation."
+msgstr "Sebuah kanal menambahkan Gabung saat terhubung, Pengaturan Kanal, Salin Tautan Undangan, dan Tinggalkan kanal; percakapan pribadi menambahkan Tutup Percakapan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "A message carrying a link shows a preview card under it."
+msgstr "Pesan yang berisi tautan menampilkan kartu pratinjau di bawahnya."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Channel operators also see: Invite to Channel..., Kick, Ban, status-aware Give/Remove Voice, status-aware Give/Remove Op, and Mute/Unmute (channel)."
+msgstr "Operator kanal juga melihat: Undang ke kanal..., Keluarkan, Ban, Beri/Cabut Voice sesuai status, Beri/Cabut Op sesuai status, dan Bisukan/Suarakan (kanal)."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Click a link and you are asked before it opens in a new browser tab."
+msgstr "Klik sebuah tautan dan Anda akan ditanya dulu sebelum tautan itu dibuka di tab browser baru."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:104
+#, elixir-autogen, elixir-format
+msgid "Menus automatically reposition if they would go off-screen. The browser's default right-click menu is preserved in the input field. Actions that cannot apply to yourself (Kick, Ban, Ignore, P2P Session) are greyed out or left out on your own nickname."
+msgstr "Menu otomatis menyesuaikan posisinya jika akan keluar dari layar. Menu klik kanan bawaan browser tetap tersedia di kolom input. Tindakan yang tidak berlaku untuk diri sendiri (Tendang, Blokir, Abaikan, Sesi P2P) dinonaktifkan atau tidak ditampilkan pada nickname Anda sendiri."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "On a phone, a long press opens the same menu."
+msgstr "Di ponsel, tekan lama untuk membuka menu yang sama."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Registered users also see P2P Session, greyed out when the other person is not registered."
+msgstr "Pengguna terdaftar juga melihat Sesi P2P, yang dinonaktifkan jika orang lain belum terdaftar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "Right-click a conversation in the sidebar to see: Mark as Read, Mute/Unmute, and Copy Name."
+msgstr "Klik kanan sebuah percakapan di bilah sisi untuk melihat: Tandai Sudah Dibaca, Bisukan/Suarakan, dan Salin Nama."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "Right-click a message to see: quick reactions, Copy Message, Copy Source (when the message has formatting), React..., Save for Later, Reply, Open Thread (when it has replies), and Ignore Sender."
+msgstr "Klik kanan sebuah pesan untuk melihat: reaksi cepat, Salin Pesan, Salin Sumber (jika pesan memiliki format), Beri Reaksi..., Simpan untuk Nanti, Balas, Buka Utas (jika ada balasan), dan Abaikan Pengirim."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Right-click a nickname in a chat message to see: Private Message, Send Notice..., Whois, Last Seen (Whowas), Copy Nick, Ignore/Unignore and Address Book."
+msgstr "Klik kanan sebuah nama panggilan di pesan obrolan untuk melihat: Pesan Pribadi, Kirim Pemberitahuan..., Whois, Terakhir Terlihat (Whowas), Salin Nick, Abaikan/Berhenti Abaikan dan Buku Alamat."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "The menu in the user list adds Set Nick Color."
+msgstr "Menu di daftar pengguna menambahkan Atur Warna Nick."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "These items run the command you would type (/kick, /ban, /op, /voice and their opposites), so everyone sees the same line and a refusal says why."
+msgstr "Item-item ini menjalankan perintah yang akan Anda ketik (/kick, /ban, /op, /voice, dan kebalikannya), sehingga semua orang melihat baris yang sama dan penolakan disertai alasannya."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "This mute controls notifications for the conversation; it is different from the channel-level user mute in nickname menus."
+msgstr "Bisu ini mengatur notifikasi untuk percakapan; ini berbeda dari bisu pengguna tingkat kanal pada menu nama panggilan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "URLs in messages are underlined on hover with a pointer cursor."
+msgstr "URL di dalam pesan digarisbawahi saat kursor diarahkan ke atasnya, dengan kursor berbentuk penunjuk."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "While the person is playing, Watch the Match appears too."
+msgstr "Saat orang itu sedang bermain, Tonton Pertandingan juga muncul."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Your own messages add Edit and Delete; operators add Pin or Unpin."
+msgstr "Pesan Anda sendiri menambahkan Edit dan Hapus; operator menambahkan Sematkan atau Lepas Sematan."

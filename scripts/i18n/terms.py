@@ -461,10 +461,13 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hans": ("骰子",),
         "zh_hant": ("骰子",),
     },
-    # A link is the address in a message: Portuguese gave the phone call
-    # ("ligação"), Polish a file ("Plik"), Dutch a connection ("verbinding").
+    # A link is the address in a message: Brazilian Portuguese gave the phone
+    # call ("ligação"), Polish a file ("Plik"), Dutch a connection
+    # ("verbinding"). In Portugal "ligação" is the link itself, and the
+    # catalogs say it twice as often as "link".
     r"\blinks?\b": {
         "pt": ("link",),
+        "pt_PT": ("link", "ligaç"),
         "nl": ("link",),
         "pl": ("link",),
     },

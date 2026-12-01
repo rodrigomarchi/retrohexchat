@@ -533,6 +533,13 @@ _ROWS = {
     "Bots":         ("Bots", "Bots", "Bots", "Bots", "Bots", "Bot", "Bots", "Boty", "Боты", "Bot", "ボット", "机器人", "機器人"),
     "Admin":        ("Admin", "Admin", "Admin", "Admin", "Admin", "Admin", "Beheer", "Admin", "Админ", "Admin", "管理", "管理", "管理"),
     "Timers":       ("Timers", "Temporizadores", "Temporizadores", "Minuteries", "Timer", "Timer", "Timers", "Liczniki", "Таймеры", "Pengatur waktu", "タイマー", "计时器", "計時器"),
+    # The moderation items of a nickname's menu, said as the verb the typed
+    # command is. Measured: "Ban" came back as a noun ("Interdiction",
+    # "Proibição", "Verbod"), "Leave Channel" as "Deja el Canal" and "Laisser
+    # le canal", and "Invite to Channel..." kept "Channel" in four languages.
+    "Ban":          ("Banir", "Banir", "Banear", "Bannir", "Bannen", "Banna", "Bannen", "Zbanuj", "Забанить", "Ban", "BAN", "封禁", "封鎖"),
+    "Leave Channel": ("Sair do canal", "Sair do canal", "Salir del canal", "Quitter le canal", "Kanal verlassen", "Esci dal canale", "Kanaal verlaten", "Opuść kanał", "Покинуть канал", "Tinggalkan kanal", "チャンネルから退出", "离开频道", "離開頻道"),
+    "Invite to Channel...": ("Convidar para o canal...", "Convidar para o canal...", "Invitar al canal...", "Inviter dans le canal...", "In Kanal einladen...", "Invita nel canale...", "Uitnodigen voor kanaal...", "Zaproś na kanał...", "Пригласить на канал...", "Undang ke kanal...", "チャンネルに招待...", "邀请到频道...", "邀請到頻道..."),
     "Kick":         ("Expulsar", "Expulsar", "Expulsar", "Expulser", "Kicken", "Espelli", "Kicken", "Wyrzuć", "Выгнать", "Keluarkan", "キック", "踢出", "踢出"),
     "Nick":         ("Apelido", "Alcunha", "Apodo", "Pseudo", "Nick", "Nick", "Nick", "Nick", "Ник", "Nama panggilan", "ニック", "昵称", "暱稱"),
     "Auto":         ("Auto", "Auto", "Auto", "Auto", "Auto", "Auto", "Auto", "Auto", "Авто", "Otomatis", "自動", "自动", "自動"),

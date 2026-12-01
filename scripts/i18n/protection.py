@@ -73,7 +73,10 @@ PROTECTED_PATTERNS = (
     re.compile(r"</?[^>]+>"),
     BRAND_RE,
     DOTTED_KEY_RE,
-    re.compile(r"/[A-Za-z][A-Za-z0-9_-]*"),
+    # A command or a path starts outside a word ("type /join", "/chat/help");
+    # "Give/Remove" and "Up/Down" are prose, and a mask there kept the second
+    # word in English. A path is taken whole, so its later segments travel too.
+    re.compile(r"(?<![A-Za-z0-9])/[A-Za-z][A-Za-z0-9_-]*(?:/[A-Za-z][A-Za-z0-9_-]*)*"),
     re.compile(r"#[A-Za-z0-9_-]+"),
     re.compile(r"%\{[A-Za-z0-9_]+\}"),
     # After commands, channels and placeholders: `/feed`, `#feeds` and

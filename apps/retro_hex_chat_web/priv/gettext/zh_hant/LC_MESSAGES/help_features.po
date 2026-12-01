@@ -63,7 +63,7 @@ msgstr "(無下拉選單)——循環切換符合的暱稱。"
 msgid ") and switch to the"
 msgstr ")並切換到"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:24
 #, elixir-autogen, elixir-format
 msgid ") are clickable. Hover to see a tooltip with the channel name, user count, and action hint. Click to join the channel (or switch to it if already joined)."
 msgstr ")都可以點擊。將滑鼠移上去會顯示提示,內含頻道名稱、使用者人數和操作提示。點擊即可加入該頻道(若已加入則切換到該頻道)。"
@@ -393,7 +393,7 @@ msgstr "/jo"
 msgid "/join"
 msgstr "/join"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "/join Command"
 msgstr "/join Command"
@@ -433,7 +433,7 @@ msgstr "/motd"
 msgid "/msg"
 msgstr "/msg"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/feature_typing_indicator.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "/msg Command"
@@ -909,7 +909,7 @@ msgstr "下方向鍵"
 msgid "Arrow Up"
 msgstr "上方向鍵"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Arrow Up/Down"
 msgstr "向上箭頭/Down"
@@ -1108,12 +1108,12 @@ msgstr "Channel Central 提供完整的分頁式對話框,讓你在同一處檢�
 msgid "Channel Filtering"
 msgstr "頻道篩選"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Channel Menu"
 msgstr "頻道選單"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:14
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Channel Names"
 msgstr "頻道名稱"
@@ -1138,7 +1138,7 @@ msgstr "頻道金鑰"
 msgid "Channel name, topic, and basic information."
 msgstr "頻道名稱、主題及基本資訊。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Channel names (e.g.,"
 msgstr "頻道名稱(例如,"
@@ -1286,7 +1286,7 @@ msgid "Context Menu:"
 msgstr "右鍵選單:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:79
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_nick_colors.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:22
@@ -1320,7 +1320,7 @@ msgstr "控制"
 msgid "Control how your P2P connection works to protect your privacy."
 msgstr "控制你的 P2P 連線運作方式,以保護你的隱私。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Conversations Menu"
 msgstr "對話選單"
@@ -1410,7 +1410,7 @@ msgid "Ctrl+Up"
 msgstr "縮寫+ 上來"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_aliases.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "自訂選單"
@@ -1495,7 +1495,7 @@ msgstr "斷線"
 msgid "Double-click a channel in the conversations sidebar, or go to"
 msgstr "在對話側邊欄中按兩下頻道,或前往"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Double-click:"
 msgstr "按兩下:"
@@ -1589,7 +1589,7 @@ msgstr "Enter:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/feature_command_syntax_tooltip.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
@@ -1769,7 +1769,7 @@ msgstr "醒目提示"
 msgid "History:"
 msgstr "歷史:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:23
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Hover over a nickname in a chat message for 500ms to see a hover card with user info: online duration, channels, away status, client details (browser, OS, screen, language, timezone), and contact/ignore badges."
 msgstr "將游標停在聊天訊息中的暱稱上 500 毫秒,即可看到顯示使用者資訊的懸浮卡片:上線時間、頻道、離開狀態、用戶端詳細資料(瀏覽器、作業系統、螢幕、語言、時區),以及聯絡人/ignore 徽章。"
@@ -1904,7 +1904,7 @@ msgstr "正在進行初次連線。"
 msgid "Inserting"
 msgstr "插入方式"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Inserts"
 msgstr "插入內容"
@@ -1919,13 +1919,13 @@ msgstr "主動斷線"
 msgid "Interaction"
 msgstr "操作方式"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:89
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:125
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Interactive Chat Elements"
 msgstr "互動式聊天元素"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Interactive elements do not trigger during text selection. The nick hover card does not appear for your own nickname. Hover tooltips dismiss when the mouse leaves the viewport."
 msgstr "選取文字時不會觸發互動元素。你自己的暱稱不會顯示暱稱懸停卡片。滑鼠離開視窗範圍時,懸停提示會自動關閉。"
@@ -1975,14 +1975,14 @@ msgid "Keyboard"
 msgstr "鍵盤"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "Keyboard Navigation"
 msgstr "鍵盤操作"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:98
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
@@ -2102,11 +2102,6 @@ msgstr "每位使用者最多 50 個別名。名稱:1–30 個字元(英數字�
 msgid "Menu Types"
 msgstr "選單類型"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:68
-#, elixir-autogen, elixir-format
-msgid "Menus automatically reposition if they would go off-screen. The browser's default right-click menu is preserved in the input field. Self-targeting actions (Kick, Ban, Ignore, P2P actions on yourself) appear disabled."
-msgstr "選單若會超出螢幕範圍,會自動重新定位。輸入欄位中會保留瀏覽器預設的右鍵選單。針對自己的動作(踢出、封鎖、忽略、對自己的 P2P 動作)會顯示為停用。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_sounds.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Message"
@@ -2125,7 +2120,7 @@ msgstr "刪除訊息"
 msgid "Message Edit"
 msgstr "編輯訊息"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Message Menu"
 msgstr "訊息選單"
@@ -2199,7 +2194,7 @@ msgstr "暱稱顏色 :"
 msgid "Nick Menu (Chat Area)"
 msgstr "暱稱選單(聊天區域)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Nick:"
 msgstr "暱稱:"
@@ -2226,7 +2221,7 @@ msgstr "NickServ 概覽"
 msgid "Nicklist"
 msgstr "暱稱列表"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Nicknames"
 msgstr "暱稱"
@@ -2263,11 +2258,11 @@ msgstr "正常運作——你已連線到伺服器。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_away_reply.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:45
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:102
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:19
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:56
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/feature_lag_indicator.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:138
 #, elixir-autogen, elixir-format
@@ -2364,12 +2359,12 @@ msgstr "開啟通知清單"
 msgid "Opening the Picker"
 msgstr "開啟選擇器"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Opens a private message conversation."
 msgstr "開啟私訊對話。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Opens the context menu (see Context Menus)."
 msgstr "開啟右鍵選單(請參閱右鍵選單)。"
@@ -2649,12 +2644,12 @@ msgstr "RetroHexChat 的所有操作都使用固定的鍵盤快速鍵。所有�
 msgid "Reverse Search (Ctrl+R)"
 msgstr "反向搜尋 (Ctrl+R)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Right-click a #channel reference in a chat message to see: Join Channel (disabled if already joined), Copy Channel Name, Channel Info."
 msgstr "在聊天訊息中對 #channel 參照按右鍵,可看到:加入頻道(若已加入則停用)、複製頻道名稱、頻道資訊。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Right-click a URL in a chat message to see: Open Link, Copy URL, Save to URL List."
 msgstr "在聊天訊息中對網址按右鍵,可看到:開啟連結、複製網址、儲存到網址列表。"
@@ -2669,17 +2664,12 @@ msgstr "對暱稱按右鍵,可快速忽略或取消忽略。"
 msgid "Right-click on elements in the chat area and conversations sidebar to access context-specific actions."
 msgstr "在聊天區和對話側邊欄的元素上按右鍵,可使用該情境專屬的動作。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "Right-click the general chat area to see: Copy Message, Copy Selected Text, Quote/Reply (disabled), Ignore Sender. If the message contains URLs, Open Link and Copy URL also appear."
-msgstr "在聊天區一般位置按右鍵,可看到:複製訊息、複製選取的文字、引用/Reply(停用)、忽略傳送者。若訊息包含網址,還會出現開啟連結和複製網址。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_delete.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Right-click your message and select \"Apagar mensagem\". A confirmation dialog appears with Confirmar/Cancelar buttons. Press Escape or click Cancelar to dismiss."
 msgstr "對你的訊息按右鍵,選擇「Apagar mensagem」。會出現確認對話框,其中有 Confirmar/Cancelar 按鈕。按 Escape 或點擊 Cancelar 即可關閉。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Right-click:"
 msgstr "按右鍵:"
@@ -2740,7 +2730,7 @@ msgstr "在目前頻道或私訊中搜尋訊息,並即時醒目標示。"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_command_syntax_tooltip.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
@@ -2753,7 +2743,7 @@ msgstr "在目前頻道或私訊中搜尋訊息,並即時醒目標示。"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_highlight_words.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/feature_identity_presence.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_ignore_list.html.heex:58
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_invite_exceptions.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:127
 #: lib/retro_hex_chat_web/controllers/help_content/feature_kick_notifications.html.heex:65
@@ -2893,7 +2883,7 @@ msgstr "顯示或隱藏左側頻道/PM樹."
 msgid "Show or hide the right-side user list."
 msgstr "顯示或隱藏右側的使用者列表。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Single-click:"
 msgstr "單擊:"
@@ -3225,7 +3215,7 @@ msgstr "輸入"
 msgid "Type in the search box to filter emojis by name or keyword (minimum 2 characters)."
 msgstr "在搜尋框中輸入名稱或關鍵字來篩選表情符號(至少 2 個字元)。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_link_previews.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_attachments.html.heex:78
 #, elixir-autogen, elixir-format
@@ -3237,7 +3227,7 @@ msgstr "網址擷取器"
 msgid "URL Catcher Window:"
 msgstr "網址擷取器視窗:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "URL Menu"
 msgstr "網址選單"
@@ -3246,11 +3236,6 @@ msgstr "網址選單"
 #, elixir-autogen, elixir-format
 msgid "URLs"
 msgstr "網址"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "URLs in messages are underlined on hover with a pointer cursor. Hover to see the page title (fetched automatically). Click to open in a new browser tab."
-msgstr "訊息中的網址在滑鼠懸停時會顯示底線和指標游標。懸停可查看頁面標題(自動擷取)。點擊即可在新的瀏覽器分頁中開啟。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:18
 #, elixir-autogen, elixir-format
@@ -3283,7 +3268,7 @@ msgstr "用法"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_aliases.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autorespond.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:95
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/feature_notices.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:9
@@ -3553,7 +3538,7 @@ msgstr "在空白輸入欄中的運作方式與先前相同(伺服器端歷史�
 msgid "in the search input to jump between matches. The chat scrolls to each match automatically."
 msgstr "在搜尋輸入欄中可在相符項目之間跳轉。聊天內容會自動捲動到每個相符項目。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "into your input field."
 msgstr "到你的輸入欄位中。"
@@ -3641,7 +3626,7 @@ msgstr "接受比賽,或"
 msgid "to cancel."
 msgstr "取消。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:64
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "to close."
 msgstr "關閉。"
@@ -3676,7 +3661,7 @@ msgstr "以過濾所有訊息類型。"
 msgid "to filter notices from a specific user, or"
 msgstr "過濾特定使用者的通知,或"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "to navigate menu items,"
 msgstr "導覽選單項目,"
@@ -3696,7 +3681,7 @@ msgstr "可隨時開啟快捷鍵速查表,查看所有可用快捷鍵的完整�
 msgid "to open the command palette. Commands are grouped by category (Basics, Channel, User, Settings, Advanced) with fuzzy search — typing"
 msgstr "以開啟指令面板。指令依類別(基本、頻道、使用者、設定、進階)分組,並支援模糊搜尋——輸入"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "to select, and"
 msgstr "選取,以及"
@@ -4043,7 +4028,7 @@ msgstr "/admin user"
 msgid "/bio"
 msgstr "/bio"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:91
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "/invite"
 msgstr "/invite"
@@ -4053,7 +4038,7 @@ msgstr "/invite"
 msgid "/knock Command"
 msgstr "/knock Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:82
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "/mute"
 msgstr "/mute"
@@ -4068,7 +4053,7 @@ msgstr "/nick"
 msgid "/timer"
 msgstr "/timer"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "/unmute"
 msgstr "/unmute"
@@ -4078,7 +4063,7 @@ msgstr "/unmute"
 msgid "/whois"
 msgstr "/whois"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:86
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:122
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "/whowas"
@@ -4132,7 +4117,7 @@ msgstr "ChanServ 註冊分頁"
 msgid "Changing Nicknames"
 msgstr "更改暱稱"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:116
 #, elixir-autogen, elixir-format
 msgid "Context Menu UI"
 msgstr "右鍵選單介面"
@@ -4185,7 +4170,7 @@ msgstr "「最後上線」會對最近斷線的使用者執行 Whowas 查詢,顯
 msgid "Message of the Day Menu"
 msgstr "每日訊息選單"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:17
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Moderation Actions"
 msgstr "管理動作"
@@ -4215,7 +4200,7 @@ msgstr "開啟「醒目提示字詞」視窗("
 msgid "Open the Timers dialog from"
 msgstr "開啟計時器對話方塊,從"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Operator and voice entries toggle based on the target's current role: Give Op (+o) becomes Remove Op (-o), and Give Voice (+v) becomes Remove Voice (-v). Mute (channel) opens a duration prompt; leave it blank for a permanent mute, or enter 30s, 5m, 1h, or 1d. Unmute (channel) removes the channel-level mute immediately."
 msgstr "管理員和發言/語音項目會依目標目前的角色切換:授予管理員 (+o) 會變成移除管理員 (-o),授予發言/語音 (+v) 會變成移除發言/語音 (-v)。靜音(頻道)會開啟時間長度提示;留空代表永久靜音,或輸入 30s、5m、1h 或 1d。取消靜音(頻道)會立即移除頻道層級的靜音。"
@@ -4239,22 +4224,6 @@ msgstr "向 ChanServ 註冊頻道、以建立者身分取消註冊,並管理 SOP
 #, elixir-autogen, elixir-format
 msgid "Registration:"
 msgstr "註冊:"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:50
-#, elixir-autogen, elixir-format
-msgid "Right-click a channel in the conversations sidebar to see: Mark as Read, Mute/Unmute Channel, Copy Name, Leave Channel, Channel Settings. This mute controls notifications for the conversation; it is different from the channel-level user mute in nickname menus."
-msgstr ""
-"右鍵單擊對話框側邊欄中的頻道查看: 標記爲已讀, 靜音/Unmute 頻道,複製名稱,離開頻道,頻道設置. "
-"這種啞聲控制對話的通知;它不同於暱稱菜單中的頻道級用戶啞聲."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Right-click a nickname in a chat message to see: Private Message, Whois, Last Seen (Whowas), Copy Nick, Ignore/Unignore, Add to Address Book, Set Nick Color. Registered users also see P2P actions: P2P Session, Audio Call, Video Call, Send File (disabled if target is not registered or is yourself). Channel operators also see: Invite to Channel..., Kick, Ban, status-aware Give/Remove Voice, status-aware Give/Remove Op, and Mute/Unmute (channel)."
-msgstr ""
-"在聊天信息中右鍵單擊暱稱查看: 私人信件, Whois, Last Seven (Whowas), Copy Nick, "
-"忽略/Unignore,添加到地址簿中,設置尼克顏色。 "
-"註冊用戶還參見P2P動作:P2P會話,音頻呼叫,視頻呼叫,發送文件(如果目標沒有註冊或者自己是). 頻道運營商還參見: 邀請到頻道..., Kick, "
-"Ban, 狀態意識 Give/Remove 語音, 狀態意識/Remove 操作和靜音/Unmute (頻道)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_notices.html.heex:33
 #, elixir-autogen, elixir-format
@@ -4301,7 +4270,7 @@ msgstr "工具 > 計時器"
 msgid "Use NickServ to register your current nickname and identify when you reconnect. Registration protects the name and lets identified users keep saved preferences. If you no longer want the nickname registered, the Account dialog can drop the registration after you confirm with its password. If an old session is still holding a registered nickname, use the advanced Ghost session action."
 msgstr "使用 NickServ 註冊你目前的暱稱,並在重新連線時進行身分驗證。註冊會保護該名稱,並讓已驗證的使用者保留已儲存的偏好設定。如果你不想再註冊該暱稱,可在帳號對話方塊中輸入密碼確認後取消註冊。如果舊的工作階段仍占用已註冊的暱稱,請使用進階的 Ghost 工作階段動作。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:85
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:121
 #, elixir-autogen, elixir-format
 msgid "User Lookup"
 msgstr "使用者查詢"
@@ -4768,7 +4737,7 @@ msgid "Auto-join channels live in their own window and are joined after all perf
 msgstr "自動加入頻道有各自獨立的視窗,並會在所有執行指令完成後才加入,以確保 NickServ 身分識別和其他設定先完成。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:78
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:94
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:130
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -7091,10 +7060,90 @@ msgstr ""
 "為了讓應用程式保持快速並捕捉錯誤，你的瀏覽器會向我們自己的伺服器傳送效能量測（頁面載入與回應速度）和未攔截的錯誤報告。使用情況透過 Google Analytics 統計。不會收集任何訊息內容。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:97
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Enter"
 msgstr "Enter"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "A channel adds Join on connect, Channel Settings, Copy Invite Link and Leave Channel; a private conversation adds Close Conversation."
+msgstr "頻道會多出「連線時加入」、頻道設定、複製邀請連結和離開頻道;私人對話則多出關閉對話。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "A message carrying a link shows a preview card under it."
+msgstr "含有連結的訊息下方會顯示預覽卡片。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Channel operators also see: Invite to Channel..., Kick, Ban, status-aware Give/Remove Voice, status-aware Give/Remove Op, and Mute/Unmute (channel)."
+msgstr "頻道管理員還會看到:邀請到頻道...、踢出、封鎖、依狀態顯示的給予/移除發言權限、依狀態顯示的給予/移除管理員權限,以及靜音/取消靜音(頻道)。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Click a link and you are asked before it opens in a new browser tab."
+msgstr "點擊連結後,系統會先詢問你,確認後才會在新的瀏覽器分頁中開啟。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:104
+#, elixir-autogen, elixir-format
+msgid "Menus automatically reposition if they would go off-screen. The browser's default right-click menu is preserved in the input field. Actions that cannot apply to yourself (Kick, Ban, Ignore, P2P Session) are greyed out or left out on your own nickname."
+msgstr "選單若會超出螢幕範圍,會自動調整位置。輸入欄位中會保留瀏覽器預設的右鍵選單。無法套用在自己身上的動作(踢出、封鎖、忽略、P2P 連線)在你自己的暱稱上會呈灰色或不顯示。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "On a phone, a long press opens the same menu."
+msgstr "在手機上,長按即可開啟相同的選單。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Registered users also see P2P Session, greyed out when the other person is not registered."
+msgstr "已註冊的使用者還會看到 P2P 連線;若對方尚未註冊,則呈灰色無法使用。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "Right-click a conversation in the sidebar to see: Mark as Read, Mute/Unmute, and Copy Name."
+msgstr "在側邊欄的對話上按一下滑鼠右鍵,可看到:標示為已讀、靜音/取消靜音,以及複製名稱。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "Right-click a message to see: quick reactions, Copy Message, Copy Source (when the message has formatting), React..., Save for Later, Reply, Open Thread (when it has replies), and Ignore Sender."
+msgstr "在訊息上按右鍵,可看到:快速回應、複製訊息、複製原始碼(訊息含有格式時)、回應...、稍後儲存、回覆、開啟討論串(訊息有回覆時),以及忽略發送者。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Right-click a nickname in a chat message to see: Private Message, Send Notice..., Whois, Last Seen (Whowas), Copy Nick, Ignore/Unignore and Address Book."
+msgstr "在聊天訊息中的暱稱上按一下滑鼠右鍵,可看到:私人訊息、傳送通知...、Whois、最後上線時間 (Whowas)、複製暱稱、忽略/取消忽略,以及通訊錄。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "The menu in the user list adds Set Nick Color."
+msgstr "使用者清單中的選單會多出設定暱稱顏色。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "These items run the command you would type (/kick, /ban, /op, /voice and their opposites), so everyone sees the same line and a refusal says why."
+msgstr "這些項目會執行你自己輸入時會用到的指令(/kick、/ban、/op、/voice 及其相反指令),因此每個人看到的是同一行訊息,若被拒絕也會說明原因。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "This mute controls notifications for the conversation; it is different from the channel-level user mute in nickname menus."
+msgstr "此靜音控制的是該對話的通知;它與暱稱選單中的頻道層級使用者靜音不同。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_interactive_elements.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "URLs in messages are underlined on hover with a pointer cursor."
+msgstr "訊息中的網址在滑鼠移上去時會顯示底線,並出現指標游標。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "While the person is playing, Watch the Match appears too."
+msgstr "對方正在遊玩時,還會出現觀看對戰。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Your own messages add Edit and Delete; operators add Pin or Unpin."
+msgstr "你自己的訊息會多出編輯和刪除;操作員則會多出釘選或取消釘選。"

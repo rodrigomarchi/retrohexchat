@@ -128,6 +128,25 @@ class ClaudeTranslatorTest(unittest.TestCase):
         self.assertEqual(fake.messages.calls[0]["model"], claude.MODEL)
         self.assertIn("XSEGX", fake.messages.calls[0]["system"])
 
+    def test_a_translation_is_told_the_words_the_guards_will_demand(self):
+        # de came back as "Ein Channel ergänzt …" and was thrown away for
+        # lacking "Kanal": the review was told the vocabulary, a translation
+        # was not.
+        fake = FakeClient()
+
+        ClaudeTranslator("de", client=fake).translate("A channel adds Leave Channel.")
+
+        system = fake.messages.calls[0]["system"]
+        self.assertIn("kanal", system)
+        self.assertIn("Kanal verlassen", system)
+
+    def test_a_string_with_no_vocabulary_sends_no_note(self):
+        fake = FakeClient()
+
+        ClaudeTranslator("de", client=fake).translate("hello")
+
+        self.assertNotIn("Terminology", fake.messages.calls[0]["system"])
+
     def test_claude_is_not_read_back_through_argos(self):
         self.assertIsNone(build_back("pt_BR", "pt", "claude"))
 

@@ -201,7 +201,7 @@ msgid "%{nickname} has no custom color"
 msgstr "%{nickname} 沒有自訂顏色"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:216
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:263
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is already in your contacts"
 msgstr "%{nickname} 已在你的聯絡人中"
@@ -345,8 +345,8 @@ msgid "* %{nickname} is no longer auto-ignored"
 msgstr "* %{nickname} 已不再被自動忽略"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/ignore_list_dialog.ex:104
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:335
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:777
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:327
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:757
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/ignore.ex:91
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is no longer ignored"
@@ -357,8 +357,8 @@ msgstr "* %{nickname} 已不再被忽略"
 msgid "* %{nickname} is no longer ignored (timer expired)"
 msgstr "* %{nickname} 已不再被忽略(計時器已到期)"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:308
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:978
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:300
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:935
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now ignored"
 msgstr "* %{nickname} 現在已被忽略"
@@ -611,8 +611,8 @@ msgid "Add to Contacts"
 msgstr "新增至聯絡人"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:71
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:262
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:501
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:254
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:493
 #, elixir-autogen, elixir-format
 msgid "Added %{nickname} to contacts"
 msgstr "已將 %{nickname} 新增至聯絡人"
@@ -799,7 +799,7 @@ msgid "Cannot add highlight: %{reason}"
 msgstr "無法新增高亮提示:%{reason}"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:213
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:271
 #, elixir-autogen, elixir-format
 msgid "Cannot add yourself to contacts"
 msgstr "無法將自己新增到聯絡人"
@@ -1027,13 +1027,13 @@ msgstr "複製暱稱"
 msgid "Copy URL"
 msgstr "複製網址"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:510
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:278
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:502
 #, elixir-autogen, elixir-format
 msgid "Could not add %{nickname} to contacts"
 msgstr "無法將 %{nickname} 加入聯絡人"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:378
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:370
 #, elixir-autogen, elixir-format
 msgid "Could not set color for %{nickname}"
 msgstr "無法設定 %{nickname} 的顏色"
@@ -1222,7 +1222,7 @@ msgstr "忽略"
 msgid "Ignore Sender"
 msgstr "忽略傳送者"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:314
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:306
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/ignore.ex:72
 #, elixir-autogen, elixir-format
 msgid "Ignore list is full (max 100 entries)"
@@ -1338,11 +1338,6 @@ msgstr "已加入 %{channel}"
 #, elixir-autogen, elixir-format
 msgid "Kick"
 msgstr "踢出"
-
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:843
-#, elixir-autogen, elixir-format
-msgid "Kicked"
-msgstr "已踢出"
 
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:283
 #, elixir-autogen, elixir-format
@@ -1465,7 +1460,7 @@ msgid "Nick color entry not found"
 msgstr "找不到暱稱顏色條目"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/nick_colors_dialog.ex:190
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:371
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:363
 #, elixir-autogen, elixir-format
 msgid "Nick color list is full (max 50)"
 msgstr "暱稱顏色清單已滿(最多 50 個)"
@@ -1799,7 +1794,7 @@ msgstr "伺服器設定「%{key}」已變更為「%{value}」。"
 msgid "Service"
 msgstr "服務"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:360
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:352
 #, elixir-autogen, elixir-format
 msgid "Set %{nickname}'s color to %{color}"
 msgstr "將 %{nickname} 的顏色設定為 %{color}"
@@ -1929,7 +1924,7 @@ msgstr "輸入指令 — 輸入 / 檢視列表"
 msgid "Type a message..."
 msgstr "輸入訊息..."
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:622
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:602
 #, elixir-autogen, elixir-format
 msgid "URL saved to URL Catcher"
 msgstr "網址已儲存到網址擷取器"
@@ -1950,7 +1945,7 @@ msgstr "底線 (Ctrl+Shift+U)"
 msgid "Unignore"
 msgstr "取消忽略"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:604
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:584
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:176
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:185
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:190
@@ -2526,6 +2521,7 @@ msgid "Idle for"
 msgstr "閒置爲"
 
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:165
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Invite to Channel..."
 msgstr "邀請到頻道..."
@@ -2557,6 +2553,7 @@ msgstr "語言"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:112
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:93
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Last Seen (Whowas)"
 msgstr "最後上線 (Whowas)"
@@ -2724,6 +2721,7 @@ msgstr "傳送通知"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:91
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Send Notice..."
 msgstr "傳送通知..."
@@ -2819,7 +2817,7 @@ msgstr "Whois：%{target}"
 msgid "You are already using that nickname"
 msgstr "你已經在使用這個暱稱了"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:908
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:865
 #, elixir-autogen, elixir-format
 msgid "You are not in any channel"
 msgstr "你不在任何頻道中"
@@ -2834,7 +2832,7 @@ msgstr "你沒有權限管理此列表。"
 msgid "You must be a channel operator to change this setting."
 msgstr "你必須是頻道管理員/操作員才能變更此設定。"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:904
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:861
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to use this command"
 msgstr "你必須是頻道管理員/操作員才能使用此指令"
@@ -5954,6 +5952,7 @@ msgstr "正在玩 %{game}"
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:100
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:81
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Watch the Match"
 msgstr "觀看比賽"

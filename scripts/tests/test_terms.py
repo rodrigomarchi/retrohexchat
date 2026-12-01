@@ -626,6 +626,10 @@ class ForeignFormsTest(unittest.TestCase):
         self.assertTrue(missing_terms("1 link", "Plik 1", "pl"))
         self.assertEqual(missing_terms("%{count} links", "%{count} links", "pt_BR"), [])
 
+    def test_portugal_says_ligacao_for_a_link(self):
+        self.assertEqual(missing_terms("Copy Invite Link", "Copiar ligação de convite", "pt_PT"), [])
+        self.assertTrue(missing_terms("Copy Invite Link", "Copiar ligação de convite", "pt_BR"))
+
     def test_european_forms_are_foreign_to_pt_br(self):
         # What the single Portuguese model gave the Brazilian page.
         self.assertEqual(

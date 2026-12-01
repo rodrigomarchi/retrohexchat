@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **746 Playwright `test()` cases**.
-- **692 documented flows**, 691 done, 1 not done.
+- **747 Playwright `test()` cases**.
+- **693 documented flows**, 692 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -593,6 +593,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | O37 | Only one thing plays at a time: starting a second sound pauses the first | `tests/hex-player.spec.ts` | done |
 | O38 | On a phone the Hex player fits the conversation's width with every key reachable | `tests/hex-player.spec.ts` | done |
 | O39 | A voice message recorded in the browser — a file with no length of its own — plays and moves through the length the server measured | `tests/hex-player.spec.ts` | done |
+| O40 | Typed and clicked give one result: nick double-click opens the PM, a #channel in a message joins it, menu Kick says what /kick says | `tests/chat-context-menus.spec.ts` | done |
 
 ### P - Persistence, Reconnect, History, No-Focus-Steal
 
@@ -836,7 +837,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB6 | Long press drives reply and edit without a hardware keyboard | `tests/chat-mobile-message-flow.spec.ts` | done |
 | MB7 | Message deletion confirms and cancels from the long-press menu | `tests/chat-mobile-message-flow.spec.ts` | done |
 | MB8 | PM reply, edit, and delete work from touch message actions | `tests/chat-mobile-message-flow.spec.ts` | done |
-| MB9 | Nicklist and conversation actions open by long press | `tests/chat-mobile-message-flow.spec.ts` | done |
+| MB9 | Nicklist and conversation actions open by long press; Whois from it shows the /whois card | `tests/chat-mobile-message-flow.spec.ts` | done |
 | MB10 | Every tab and control fits the phone's tab strip without clipping | `tests/chat-mobile-desktop.spec.ts` | done |
 | MB11 | A voice message is recorded from the microphone in the phone composer's single toolbar row and sent on its own, keeping the typed draft | `tests/chat-mobile-voice.spec.ts` | done |
 | MB12 | A reaction is picked from the quick picks on top of the line's long-press menu; no smiley is printed on the line | `tests/chat-mobile-message-flow.spec.ts` | done |

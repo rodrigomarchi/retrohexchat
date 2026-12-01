@@ -205,7 +205,7 @@ msgid "%{nickname} has no custom color"
 msgstr "%{nickname} has no custom color"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:216
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:263
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is already in your contacts"
 msgstr "%{nickname} is already in your contacts"
@@ -349,8 +349,8 @@ msgid "* %{nickname} is no longer auto-ignored"
 msgstr "* %{nickname} is no longer auto-ignored"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/ignore_list_dialog.ex:104
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:335
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:777
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:327
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:757
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/ignore.ex:91
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is no longer ignored"
@@ -361,8 +361,8 @@ msgstr "* %{nickname} is no longer ignored"
 msgid "* %{nickname} is no longer ignored (timer expired)"
 msgstr "* %{nickname} is no longer ignored (timer expired)"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:308
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:978
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:300
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:935
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now ignored"
 msgstr "* %{nickname} is now ignored"
@@ -615,8 +615,8 @@ msgid "Add to Contacts"
 msgstr "Add to Contacts"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:71
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:262
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:501
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:254
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:493
 #, elixir-autogen, elixir-format
 msgid "Added %{nickname} to contacts"
 msgstr "Added %{nickname} to contacts"
@@ -804,7 +804,7 @@ msgid "Cannot add highlight: %{reason}"
 msgstr "Cannot add highlight: %{reason}"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/address_book_dialog.ex:213
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:271
 #, elixir-autogen, elixir-format
 msgid "Cannot add yourself to contacts"
 msgstr "Cannot add yourself to contacts"
@@ -1032,13 +1032,13 @@ msgstr "Copy Nickname"
 msgid "Copy URL"
 msgstr "Copy URL"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:510
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:278
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:502
 #, elixir-autogen, elixir-format
 msgid "Could not add %{nickname} to contacts"
 msgstr "Could not add %{nickname} to contacts"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:378
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:370
 #, elixir-autogen, elixir-format
 msgid "Could not set color for %{nickname}"
 msgstr "Could not set color for %{nickname}"
@@ -1227,7 +1227,7 @@ msgstr "Ignore"
 msgid "Ignore Sender"
 msgstr "Ignore Sender"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:314
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:306
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/ignore.ex:72
 #, elixir-autogen, elixir-format
 msgid "Ignore list is full (max 100 entries)"
@@ -1343,11 +1343,6 @@ msgstr "Joined %{channel}"
 #, elixir-autogen, elixir-format
 msgid "Kick"
 msgstr "Kick"
-
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:843
-#, elixir-autogen, elixir-format
-msgid "Kicked"
-msgstr "Kicked"
 
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:283
 #, elixir-autogen, elixir-format
@@ -1470,7 +1465,7 @@ msgid "Nick color entry not found"
 msgstr "Nick color entry not found"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/nick_colors_dialog.ex:190
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:371
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:363
 #, elixir-autogen, elixir-format
 msgid "Nick color list is full (max 50)"
 msgstr "Nick color list is full (max 50)"
@@ -1807,7 +1802,7 @@ msgstr "Server setting '%{key}' changed to '%{value}'."
 msgid "Service"
 msgstr "Service"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:360
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:352
 #, elixir-autogen, elixir-format
 msgid "Set %{nickname}'s color to %{color}"
 msgstr "Set %{nickname}'s color to %{color}"
@@ -1937,7 +1932,7 @@ msgstr "Type a command — / for list"
 msgid "Type a message..."
 msgstr "Type a message..."
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:622
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:602
 #, elixir-autogen, elixir-format
 msgid "URL saved to URL Catcher"
 msgstr "URL saved to URL Catcher"
@@ -1958,7 +1953,7 @@ msgstr "Underline (Ctrl+Shift+U)"
 msgid "Unignore"
 msgstr "Unignore"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:604
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:584
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:176
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:185
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:190
@@ -2536,6 +2531,7 @@ msgid "Idle for"
 msgstr "Idle for"
 
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:165
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Invite to Channel..."
 msgstr "Invite to Channel..."
@@ -2567,6 +2563,7 @@ msgstr "Language"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:112
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:93
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Last Seen (Whowas)"
 msgstr "Last Seen (Whowas)"
@@ -2734,6 +2731,7 @@ msgstr "Send Notice"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:91
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Send Notice..."
 msgstr "Send Notice..."
@@ -2829,7 +2827,7 @@ msgstr "Whois: %{target}"
 msgid "You are already using that nickname"
 msgstr "You are already using that nickname"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:908
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:865
 #, elixir-autogen, elixir-format
 msgid "You are not in any channel"
 msgstr "You are not in any channel"
@@ -2844,7 +2842,7 @@ msgstr "You do not have permission to manage this list."
 msgid "You must be a channel operator to change this setting."
 msgstr "You must be a channel operator to change this setting."
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:904
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:861
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to use this command"
 msgstr "You must be a channel operator to use this command"
@@ -5973,6 +5971,7 @@ msgstr "Playing %{game}"
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:100
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:81
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Watch the Match"
 msgstr "Watch the Match"

@@ -25,6 +25,18 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"%{channel}", "/join"})
 
+    def test_a_word_pair_is_prose_not_a_command(self):
+        # "Give/Remove Voice" came back as "Dar ou Remover/Remove Voz": the
+        # "/Remove" after a word was masked as a command and kept in English.
+        _, replacements = protect("Give/Remove Voice and Mute/Unmute")
+
+        self.assertEqual(replacements, {})
+
+    def test_a_path_is_masked_whole(self):
+        _, replacements = protect("Open /chat/help or type /join")
+
+        self.assertEqual(set(replacements.values()), {"/chat/help", "/join"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

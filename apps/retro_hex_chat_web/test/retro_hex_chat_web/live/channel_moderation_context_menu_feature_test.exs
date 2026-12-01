@@ -128,6 +128,65 @@ defmodule RetroHexChatWeb.ChannelModerationContextMenuFeatureTest do
     end
   end
 
+  # A menu item is the typed command, clicked: the same line in the channel,
+  # the same entry in the ban list, and the same refusal when it is not
+  # allowed.
+  describe "menu moderation runs the typed command" do
+    test "Ban bans the nickname, as /ban does, and the channel says so", %{conn: conn} do
+      channel = "#mod-ban-#{uid()}"
+      op = "BanOp#{uid()}"
+      target = "BanTarget#{uid()}"
+
+      view = connect_user(conn, op)
+      join_channel(view, channel)
+      target_view = connect_user(conn, target)
+      join_channel(target_view, channel)
+
+      render_click(view, "context_ban", %{"nick" => target})
+      html = render(view)
+
+      {:ok, state} = Server.get_state(channel)
+      assert target in state.bans
+      assert html =~ "#{target} was banned by #{op}"
+      assert role_for(channel, target) == nil
+    end
+
+    test "Kick says why it was refused, as /kick does", %{conn: conn} do
+      channel = "#mod-kick-#{uid()}"
+      owner = "KickOwner#{uid()}"
+      op = "KickOp#{uid()}"
+
+      owner_view = connect_user(conn, owner)
+      join_channel(owner_view, channel)
+      view = connect_user(conn, op)
+      join_channel(view, channel)
+      :ok = Server.set_mode(channel, owner, "+o", [op])
+
+      render_click(view, "ctx_chat_kick", %{"nick" => owner})
+      assert render(view) =~ "Cannot kick a higher-ranked user"
+      assert role_for(channel, owner) == :owner
+    end
+
+    test "Give Op says why it was refused, as /op does", %{conn: conn} do
+      channel = "#mod-op-#{uid()}"
+      owner = "OpOwner#{uid()}"
+      member = "OpMember#{uid()}"
+      other = "OpOther#{uid()}"
+
+      owner_view = connect_user(conn, owner)
+      join_channel(owner_view, channel)
+      view = connect_user(conn, member)
+      join_channel(view, channel)
+      other_view = connect_user(conn, other)
+      join_channel(other_view, channel)
+
+      render_click(view, "context_op", %{"nick" => other})
+
+      assert render(view) =~ "You must be a channel operator to use this command"
+      assert role_for(channel, other) == :regular
+    end
+  end
+
   defp connect_user(conn, nick) do
     {:ok, view, _html} = live(chat_conn(conn, nick), "/")
     view

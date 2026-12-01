@@ -246,13 +246,8 @@ const ChatViewportHook = {
     this.on(list, "dblclick", (e) => {
       if (isContextMenuOpen()) return;
 
-      const channelEl = e.target.closest(".chat-channel-link");
-      if (channelEl) {
-        if (channelEl.dataset.channel) {
-          this.pushEvent("channel_dblclick", { channel: channelEl.dataset.channel });
-        }
-        return;
-      }
+      // A channel link already opened on the first click of the two.
+      if (e.target.closest(".chat-channel-link")) return;
 
       const nickEl = e.target.closest(".chat-nick[data-nick]");
       if (!nickEl || !nickEl.dataset.nick) return;

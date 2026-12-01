@@ -4,7 +4,7 @@
  * @flow MB6 [done] Long press drives reply and edit without a hardware keyboard
  * @flow MB7 [done] Message deletion confirms and cancels from the long-press menu
  * @flow MB8 [done] PM reply, edit, and delete work from touch message actions
- * @flow MB9 [done] Nicklist and conversation actions open by long press
+ * @flow MB9 [done] Nicklist and conversation actions open by long press; Whois from it shows the /whois card
  * @flow MB13 [done] Swiping a line to the right opens the reply bar quoting it
  * @flow MB12 [done] A reaction is picked from the quick picks on top of the line's long-press menu; no smiley is printed on the line
  *
@@ -416,8 +416,14 @@ test.describe("mobile chat message flow", () => {
       await expect(alice.chat.nicklistContextQueryMenuItem).toBeVisible();
       await expect(alice.chat.nicklistContextWhoisMenuItem).toBeVisible();
 
-      await alice.chat.page.keyboard.press("Escape");
+      // A tap does what /whois does: the same card.
+      await alice.chat.nicklistContextWhoisMenuItem.click();
       await expect(alice.chat.nicklistContextMenu).toBeHidden();
+      await alice.chat.expectWhoisCard(bob.nick);
+      await alice.chat.userLookupDialog
+        .locator('[data-window-control="close"]')
+        .click();
+      await expect(alice.chat.userLookupDialog).toBeHidden();
 
       await alice.chat.page
         .getByTestId("conversation-toolbar-conversations")

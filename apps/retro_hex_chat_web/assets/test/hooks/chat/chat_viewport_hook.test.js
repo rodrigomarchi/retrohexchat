@@ -1,5 +1,6 @@
 import { mountHook, simulateEvent, cleanupDOM } from "../../helpers/hook_helper.js";
 import ChatViewportHook from "../../../js/hooks/chat/chat_viewport_hook.js";
+import { setContextMenuOpen } from "../../../js/lib/chat/interactive.js";
 
 describe("ChatViewportHook", () => {
   let hook;
@@ -192,6 +193,27 @@ describe("ChatViewportHook", () => {
     );
     expect(hook.el.id).toBe("chat-viewport-driver");
     expect(scroller.contains(hook.el)).toBe(false);
+  });
+
+  // A #channel in a message opens with one click; a double click is two of
+  // them, and nothing on the server answers a third event of its own.
+  it("a double click on a channel link sends only the clicks that join it", () => {
+    const msg = document.createElement("div");
+    msg.className = "chat-message";
+    msg.innerHTML =
+      '<span class="chat-content"><span class="chat-channel-link" data-channel="#nightshift">#nightshift</span></span>';
+    stream.appendChild(msg);
+    const link = msg.querySelector(".chat-channel-link");
+    setContextMenuOpen(false);
+
+    link.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    link.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+
+    const events = hook.pushEvent.mock.calls.map(([event]) => event);
+    expect(events).toContain("channel_click");
+    expect(events).not.toContain("channel_dblclick");
+    expect(events).not.toContain("nick_dblclick");
   });
 
   // ── link previews ─────────────────────────────────────

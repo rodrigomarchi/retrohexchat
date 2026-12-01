@@ -104,6 +104,22 @@ class DecisionsTest(unittest.TestCase):
         for locale, going_in in {"pt_BR": "Entrar", "fr": "Entrer", "ru": "Войти", "id": "Masuk"}.items():
             self.assertNotEqual(row[locale], going_in)
 
+    def test_ban_is_the_verb_of_the_command(self):
+        # fr had "Interdiction", pt_PT "Proibição", nl "Verbod": a noun on a
+        # menu item that bans.
+        row = glossary.GLOSSARY["Ban"]
+        for locale, noun in {"fr": "Interdiction", "pt_PT": "Proibição", "nl": "Verbod"}.items():
+            self.assertNotEqual(row[locale], noun)
+
+    def test_a_channel_in_a_menu_item_is_the_languages_word(self):
+        # es/it/fr kept "Channel" in "Invite to Channel..."; id said "Saluran"
+        # there and "Kanal" everywhere else.
+        row = glossary.GLOSSARY["Invite to Channel..."]
+        for locale in ("es", "it", "fr"):
+            self.assertNotIn("Channel", row[locale])
+        self.assertIn("kanal", row["id"])
+        self.assertEqual(glossary.GLOSSARY["Leave Channel"]["fr"], "Quitter le canal")
+
     def test_save_is_storage_not_rescue(self):
         # ru had "Спасти" — saving a life, not a file.
         self.assertEqual(glossary.GLOSSARY["Save"]["ru"], "Сохранить")

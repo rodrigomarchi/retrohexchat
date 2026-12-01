@@ -87,14 +87,19 @@ class ClaudeTranslator:
         self._client = client
         self._model = claude.MODEL
         self._max_tokens = claude.MAX_TOKENS
+        self._locale_code = locale_code
         self._system = claude.translate_system(locale_code)
 
     def translate(self, text: str) -> str:
+        """Translate `text`, telling the model the words the guards will demand of it."""
+        from . import claude
+
+        note = claude.vocabulary_note(text, self._locale_code)
         message = self._client.messages.create(
             model=self._model,
             max_tokens=self._max_tokens,
             thinking={"type": "between_tools"},
-            system=self._system,
+            system=f"{self._system}\n\n{note}" if note else self._system,
             messages=[{"role": "user", "content": text}],
         )
 
