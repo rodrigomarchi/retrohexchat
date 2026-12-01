@@ -6,11 +6,13 @@
  * @flow AC4 [done] Hex Paint's File > Open in ASCII Art opens ASCII Art on the drawing
  * @flow AC5 [done] A visitor who picks Start > Accessories > Hex Paint is asked to register
  * @flow AC6 [done] Both windows fit a phone, their menus on the rail
+ * @flow AC12 [done] Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape
+ * @flow AC11 [done] Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
-import { expect, Page, test } from "@playwright/test";
+import { devices, expect, Page, test } from "@playwright/test";
 import {
   closeUsers,
   newSignedInUser,
@@ -18,7 +20,9 @@ import {
   uniqueChannel,
 } from "../helpers/chatUsers";
 import { shot } from "../helpers/screenshots";
+import { e2eBaseURL } from "../helpers/env";
 import { ChatPage } from "../pages/ChatPage";
+import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
 
 const DRAFT_KEY = "retrohex.paint.draft";
 
@@ -141,6 +145,121 @@ test("Hex Paint draws, undoes and posts a picture another member sees (AC1, AC2)
     await shot(beto.page, "the drawing in the channel");
   } finally {
     await closeUsers([ana, beto]);
+  }
+});
+
+// The draft's pixels, a character each: a colour's index in hex, "." for clear.
+async function draft(page: Page): Promise<{ size: number; pixels: string }> {
+  return page.evaluate((key) => {
+    const [size, pixels] = (window.localStorage.getItem(key) ?? "0:").split(
+      ":",
+    );
+    return { size: Number(size), pixels };
+  }, DRAFT_KEY);
+}
+
+const at = (d: { size: number; pixels: string }, x: number, y: number) =>
+  d.pixels[y * d.size + x];
+
+test("Hex Paint's whole toolbox (AC11)", async ({ browser }) => {
+  const ana = await newSignedInUser(browser, "pntc");
+  try {
+    const canvas = await openPaint(ana);
+    const swatches = ana.page.locator("#hex-paint-palette-colours label");
+    // A pixel's middle, by its column and row on the 32-pixel drawing.
+    const point = (x: number, y: number) => [(x + 0.5) / 32, (y + 0.5) / 32];
+    const pressAt = async (x: number, y: number, button: "left" | "right") => {
+      const box = (await canvas.boundingBox())!;
+      const [fx, fy] = point(x, y);
+      await ana.page.mouse.click(
+        box.x + box.width * fx,
+        box.y + box.height * fy,
+        {
+          button,
+        },
+      );
+    };
+
+    // The first colour by a click on the palette, the second by a right-click;
+    // the left button paints the first, the right button the second.
+    await swatches.nth(4).click();
+    await swatches.nth(2).click({ button: "right" });
+    await pressAt(1, 1, "left");
+    await pressAt(1, 3, "right");
+    await expect.poll(async () => at(await draft(ana.page), 1, 1)).toBe("4");
+    expect(at(await draft(ana.page), 1, 3)).toBe("2");
+
+    // Mirror: the stroke on one half is painted on the other half too.
+    await ana.page.getByTestId("hex-paint-mirror").click();
+    await expect(ana.page.getByTestId("hex-paint-mirror")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await pressAt(3, 6, "left");
+    await expect.poll(async () => at(await draft(ana.page), 28, 6)).toBe("4");
+    await ana.page.getByTestId("hex-paint-mirror").click();
+
+    // A rectangle's outline, then Fill floods its inside in the second colour.
+    await ana.page.getByTestId("hex-paint-tool-rect").click();
+    await drag(ana.page, canvas, point(10, 10), point(20, 20));
+    await ana.page.getByTestId("hex-paint-tool-bucket").click();
+    await pressAt(15, 15, "right");
+    await expect.poll(async () => at(await draft(ana.page), 15, 15)).toBe("2");
+    expect(at(await draft(ana.page), 10, 15)).toBe("4");
+    // Outside the outline, nothing changed.
+    expect(at(await draft(ana.page), 25, 15)).toBe(".");
+    await shot(ana.page.getByTestId("paint-window"), "mirror and fill");
+
+    // Pick colour takes the colour of a pixel as the first colour.
+    await ana.page.getByTestId("hex-paint-tool-picker").click();
+    await pressAt(15, 15, "left");
+    await ana.page.getByTestId("hex-paint-tool-pencil").click();
+    await pressAt(30, 30, "left");
+    await expect.poll(async () => at(await draft(ana.page), 30, 30)).toBe("2");
+
+    // Undo, then Redo from the Edit menu brings the stroke back.
+    await ana.page.keyboard.press("Control+z");
+    await expect.poll(async () => at(await draft(ana.page), 30, 30)).toBe(".");
+    await menu(ana.page, "hex-paint", "Edit", "hex-paint-menu-redo");
+    await expect.poll(async () => at(await draft(ana.page), 30, 30)).toBe("2");
+
+    // View: a zoom in makes the picture bigger; the grid goes and comes back.
+    const width = () => canvas.evaluate((el: HTMLCanvasElement) => el.width);
+    const before = await width();
+    await menu(ana.page, "hex-paint", "View", "hex-paint-menu-zoom-in");
+    await expect.poll(width).toBeGreaterThan(before);
+    const picture = () =>
+      canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+    const gridded = await picture();
+    await menu(ana.page, "hex-paint", "View", "hex-paint-menu-grid");
+    await expect.poll(picture).not.toBe(gridded);
+    await menu(ana.page, "hex-paint", "View", "hex-paint-menu-zoom-out");
+
+    // File > Save as PNG downloads the picture.
+    const [download] = await Promise.all([
+      ana.page.waitForEvent("download"),
+      menu(ana.page, "hex-paint", "File", "hex-paint-menu-save"),
+    ]);
+    expect(download.suggestedFilename()).toBe("hex-paint-32.png");
+    const png = await download.createReadStream();
+    const head: Buffer = await new Promise((resolve) =>
+      png.once("data", (chunk) => resolve(chunk as Buffer)),
+    );
+    expect(head.subarray(1, 4).toString()).toBe("PNG");
+
+    // The drawing is kept in the browser: a reload, Hex Paint again, the same picture.
+    const kept = await draft(ana.page);
+    await ana.page.reload();
+    await ana.chat.waitUntilConnected();
+    await openPaint(ana);
+    await expect.poll(() => draft(ana.page)).toEqual(kept);
+
+    // File > New 64 starts a bigger, empty drawing.
+    await menu(ana.page, "hex-paint", "File", "hex-paint-menu-new-64");
+    await expect.poll(async () => (await draft(ana.page)).size).toBe(64);
+    expect((await draft(ana.page)).pixels).toMatch(/^\.+$/);
+  } finally {
+    await closeUsers([ana]);
   }
 });
 
@@ -269,5 +388,81 @@ test("both windows fit a phone (AC6)", async ({ browser }) => {
     }
   } finally {
     await closeUsers([user]);
+  }
+});
+
+test("Hex Paint by touch on a phone (AC12)", async ({ browser }) => {
+  const PIXEL_5 = devices["Pixel 5"];
+  const ctx = await browser.newContext({
+    viewport: PIXEL_5.viewport,
+    userAgent: PIXEL_5.userAgent,
+    deviceScaleFactor: PIXEL_5.deviceScaleFactor,
+    isMobile: PIXEL_5.isMobile,
+    hasTouch: PIXEL_5.hasTouch,
+    baseURL: e2eBaseURL(),
+  });
+  try {
+    const page = await ctx.newPage();
+    const connect = new ConnectPage(page);
+    await connect.open();
+    await connect.enterNickname(uniqueNickname("pntt"));
+    await connect.registerWithPassword("pass12345");
+    const chat = new ChatPage(page);
+    await chat.waitUntilConnected();
+
+    await chat.sendMessage("/paint");
+    const canvas = page.getByTestId("hex-paint-canvas");
+    await expect(canvas).toBeInViewport({ ratio: 1 });
+    await expect
+      .poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width))
+      .toBeGreaterThan(32);
+    const box = (await canvas.boundingBox())!;
+    const point = (x: number, y: number) => ({
+      x: box.x + (box.width * (x + 0.5)) / 32,
+      y: box.y + (box.height * (y + 0.5)) / 32,
+    });
+    const cdp = await ctx.newCDPSession(page);
+    const touch = async (
+      type: "touchStart" | "touchMove" | "touchEnd",
+      at?: { x: number; y: number },
+    ) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: at ? [{ x: at.x, y: at.y, id: 1 }] : [],
+      });
+    // A finger dragged from one pixel to another, a step at a time.
+    const fingerDrag = async (from: [number, number], to: [number, number]) => {
+      await touch("touchStart", point(...from));
+      for (let i = 1; i <= 10; i++) {
+        const x = from[0] + ((to[0] - from[0]) * i) / 10;
+        const y = from[1] + ((to[1] - from[1]) * i) / 10;
+        await touch("touchMove", point(x, y));
+      }
+      await touch("touchEnd");
+    };
+
+    await page.locator("#hex-paint-palette-colours label").nth(4).tap();
+    await page.getByTestId("hex-paint-mirror").tap();
+    await expect(page.getByTestId("hex-paint-mirror")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    // A rectangle's outline drawn by a finger, on both halves at once.
+    await page.getByTestId("hex-paint-tool-rect").tap();
+    await fingerDrag([4, 4], [12, 12]);
+    await expect.poll(async () => at(await draft(page), 4, 8)).toBe("4");
+    expect(at(await draft(page), 27, 8)).toBe("4");
+
+    // A tap with Fill floods the inside of both.
+    await page.locator("#hex-paint-palette-colours label").nth(12).tap();
+    await page.getByTestId("hex-paint-tool-bucket").tap();
+    await touch("touchStart", point(8, 8));
+    await touch("touchEnd");
+    await expect.poll(async () => at(await draft(page), 8, 8)).toBe("c");
+    expect(at(await draft(page), 23, 8)).toBe("c");
+    expect(at(await draft(page), 16, 20)).toBe(".");
+    await shot(page, "hex paint by touch");
+  } finally {
+    await ctx.close();
   }
 });

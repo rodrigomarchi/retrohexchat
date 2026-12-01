@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **740 Playwright `test()` cases**.
-- **686 documented flows**, 685 done, 1 not done.
+- **742 Playwright `test()` cases**.
+- **688 documented flows**, 687 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -953,6 +953,8 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC8 | A station that shares its sound plays with the live spectrum; one that does not still plays, with the SIM lamp lit and the equalizer saying it cannot change it; the equalizer switches off and on | `tests/hex-radio.spec.ts` | done |
 | AC9 | A starred station is kept in the browser and listed under Favorites after the window is opened again; closing the window stops the music | `tests/hex-radio.spec.ts` | done |
 | AC10 | Hex Radio fits a phone, the transport and the stations in view | `tests/hex-radio.spec.ts` | done |
+| AC11 | Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded | `tests/accessories.spec.ts` | done |
+| AC12 | Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape | `tests/accessories.spec.ts` | done |
 
 ### Dialog Gallery
 
