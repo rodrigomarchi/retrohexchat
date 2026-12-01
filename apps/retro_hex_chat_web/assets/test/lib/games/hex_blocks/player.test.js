@@ -16,9 +16,9 @@ import { MODE } from "../../../../js/lib/games/hex_blocks/protocol.js";
  * presses them: each key down or up becomes the game's action, played in the
  * tick, before gravity.
  */
-function playMatch(gameId, seed, maxTicks = 60 * 60 * 10) {
+function playMatch(gameId, seed, difficulty = "hard", maxTicks = 60 * 60 * 10) {
   const bag = createRng(seed).fork("bag").next;
-  const player = createHexBlocksPlayer();
+  const player = createHexBlocksPlayer({ difficulty });
   const held = new Set();
   let state = { ...createInitialState(MODE[gameId], bag), phase: PHASE.PLAYING };
   let ticks = 0;
@@ -49,5 +49,13 @@ describe("Hex Blocks' computer player", () => {
       expect(state.won).toBe(true);
       expect(state.lines).toBeGreaterThanOrEqual(40);
     }
+  }, 120_000);
+
+  it("takes its time when asked for a calmer hand: the same win, slower", () => {
+    const quick = playMatch("hex_blocks_sprint", 1, "hard");
+    const calm = playMatch("hex_blocks_sprint", 1, "normal");
+    expect(calm.state.won).toBe(true);
+    expect(calm.ticks).toBeGreaterThan(quick.ticks * 1.5);
+    expect(calm.score).toBeLessThan(quick.score);
   }, 120_000);
 });

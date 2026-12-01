@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **739 Playwright `test()` cases**.
-- **685 documented flows**, 684 done, 1 not done.
+- **740 Playwright `test()` cases**.
+- **686 documented flows**, 685 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -548,6 +548,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N136 | A one-suit game won suit by suit by its computer player through the canvas's taps and drags, on a deal the page names: rows dealt from the deck, each whole suit going to its place, the eighth ending the game with the cascade; the result's points are a personal best, Scoreboard posts that card in #hex-spider, and the home's ranking puts it above the friends' best games | `tests/game-hex-spider.spec.ts` | done |
 | N137 | Level by level, by its computer player through the canvas — a click opens, a right click flags — on a deal the page names: the beginner field won, then Intermediate, then Expert; each win's points carry its level's weight, so the Expert win is the personal best Scoreboard posts in #hex-mines and the one that tops the home's ranking, above the friends' best games | `tests/game-hex-mines.spec.ts` | done |
 | N138 | A Hard grid solved by its computer player through the canvas — a tap on a square, a tap on its digit — by logic alone, no mistake and no hint; the win's points carry the Hard level's weight and are a personal best, Scoreboard posts that card in #hex-sudoku, and the home's ranking puts it above the friends' best games | `tests/game-hex-sudoku.spec.ts` | done |
+| N139 | A Sprint won by its computer player through the keys — each piece turned, slid and dropped where it leaves the well lowest — forty zigzag rows against the clock; the time's points are a personal best, Scoreboard posts that card in #hex-blocks, and the home's ranking puts it above the friends' best Sprints | `tests/game-hex-blocks.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 

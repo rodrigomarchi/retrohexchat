@@ -31,8 +31,11 @@ const NONE = Object.freeze(
   Object.fromEntries(Object.keys(PLAYER_KEYS).map((name) => [name, false])),
 );
 
-/** Ticks between two presses: a key goes down, comes up, and the next follows. */
-const PACE = 4;
+/**
+ * Ticks between two presses — a key goes down, comes up, and the next
+ * follows — by how quick a hand the page asked for.
+ */
+export const PACE = Object.freeze({ easy: 12, normal: 8, hard: 4 });
 
 /** What it weighs in a well, each per unit (Dellacherie's features). */
 const WEIGHT = Object.freeze({
@@ -134,9 +137,11 @@ export function plan(state) {
 const pieceId = (state) => `${state.landed?.n ?? 0}:${state.held}:${state.canHold}`;
 
 /**
+ * @param {{ difficulty?: string }} [options] - how quick its hand is (`PACE`), the quickest unnamed
  * @returns {{ keys: object, nextInputs: (observed: { state: object }) => object }}
  */
-export function createHexBlocksPlayer() {
+export function createHexBlocksPlayer({ difficulty } = {}) {
+  const pace = PACE[difficulty] ?? PACE.hard;
   let id = null;
   let presses = [];
   let wait = 0;
@@ -161,7 +166,7 @@ export function createHexBlocksPlayer() {
       if (!press) return NONE;
       // A hold brings another piece in: it is planned afresh once it shows.
       if (press === "hold") presses = [];
-      wait = PACE - 1;
+      wait = pace - 1;
       return { ...NONE, [press]: true };
     },
   };

@@ -120,6 +120,39 @@ export async function sudokuSeen(
 }
 
 /**
+ * How a Hex Blocks match stands, as its autopilot last saw it: the phase,
+ * the rows cleared, whether it was won and the clock, in ticks.
+ */
+export async function blocksSeen(game: Page): Promise<{
+  phase: number;
+  lines: number;
+  won: boolean;
+  ticks: number;
+} | null> {
+  return game.evaluate(() => {
+    const seen = (
+      window as unknown as {
+        __rhcAutopilot?: {
+          seen?: {
+            phase: number;
+            lines: number;
+            won: boolean;
+            clock: { ticks: number };
+          };
+        };
+      }
+    ).__rhcAutopilot?.seen;
+    if (!seen || typeof seen.lines !== "number") return null;
+    return {
+      phase: seen.phase,
+      lines: seen.lines,
+      won: seen.won,
+      ticks: seen.clock.ticks,
+    };
+  });
+}
+
+/**
  * How a card table stands, as its autopilot last saw it: the phase, the
  * score, whether it was won, and the table itself as text — the same text a
  * moment later means nothing moved.
