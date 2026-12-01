@@ -972,6 +972,9 @@ _CONTEXT_ROWS = {
     # Hex Radio's own Play and Stopped: a station, never a game or a bot.
     ("radio", "Play"): ("Tocar", "Tocar", "Reproducir", "Lire", "Abspielen", "Riproduci", "Afspelen", "Odtwórz", "Воспроизвести", "Putar", "再生", "播放", "播放"),
     ("radio", "Stopped"): ("Parado", "Parado", "Detenido", "Arrêté", "Gestoppt", "Fermo", "Gestopt", "Zatrzymano", "Остановлено", "Berhenti", "停止中", "已停止", "已停止"),
+    # The Enter key, never going in: the help's bare "Enter" came back as
+    # "Entrar", "Entrer", "Войти" and "Masuk" in its key tables.
+    ("key", "Enter"): ("Enter", "Enter", "Intro", "Entrée", "Eingabetaste", "Invio", "Enter", "Enter", "Enter", "Enter", "Enter", "回车", "Enter"),
     ("key", "Space"): ("Espaço", "Espaço", "Espacio", "Espace", "Leertaste", "Spazio", "Spatie", "Spacja", "Пробел", "Spasi", "スペース", "空格", "空白鍵"),
     ("game", "Play"): ("Jogar", "Jogar", "Jugar", "Jouer", "Spielen", "Gioca", "Spelen", "Graj", "Играть", "Main", "遊ぶ", "玩", "玩"),
     # The shelves of the game catalogues: a kind of game, never the key

@@ -3472,17 +3472,17 @@ msgstr "绘图"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "文件 > 发布到频道… 会显示频道将看到的艺术图原样。它作为一个整体到达,每个字符都在各自的列中;在窄屏幕上,该区块可左右滚动。编辑 > 复制 会把带颜色代码的艺术图放入剪贴板。"
+msgstr "\"文件 > 发送到聊天频道…\"会按聊天频道里的人看到的样子完整显示这幅字符画。它会作为一整块内容送达,每个字符都落在自己的列上;屏幕较窄时,这一块内容可以横向滚动。\"编辑 > 复制\"会把字符画连同颜色代码一起放到剪贴板。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
-msgstr "文件 > 发布到频道… 会显示图片、要发布到的对话,以及一行可选文本。图片以图像形式送达,并经过放大,使每个像素都保持清晰的方块。"
+msgstr "\"文件 > 发送到聊天频道…\"会显示图片、你要发送到的会话,以及一行可选的文字。图片会以图像形式送达,并经过放大,使每个像素都保持清晰的方块。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "File starts a new drawing of 32, 64 or 128 pixels a side, saves it to your computer as a PNG, posts it, or opens it in ASCII Art. Edit undoes and redoes each stroke and clears the drawing. View shows or hides the grid and zooms in and out."
-msgstr "文件开始一个32,64或128像素的新绘图一个侧面,保存到您的计算机上作为PNG,张贴它,或者在ASCII 艺术中打开. 编辑撤消和重做每次划线并清除绘图。 视图显示或隐藏网格并缩放进出."
+msgstr "\"文件\"可以新建每边 32、64 或 128 像素的画布,也可以把画作以 PNG 格式保存到你的电脑、发送出去,或在 ASCII 艺术 中打开。\"编辑\"可以撤销和重做每一笔,也可以清空画布。\"视图\"可以显示或隐藏网格,并放大或缩小画面。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:25
 #, elixir-autogen, elixir-format
@@ -3503,7 +3503,7 @@ msgstr "须知"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
-msgstr "Hex Paint 使用十六种聊天颜色绘制像素画,并把图片发布到频道或私聊中。可从 开始 > 附件 > Hex Paint、桌面上的“附件”文件夹打开,或输入 /paint。"
+msgstr "Hex Paint 使用十六种聊天颜色绘制像素画,并把图片发送到聊天频道或私聊会话。你可以从\"开始 > 附件 > Hex Paint\"、桌面上的\"附件\"文件夹打开它,也可以输入 /paint 来打开。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
 #, elixir-autogen, elixir-format
@@ -3583,7 +3583,7 @@ msgstr "查找电台"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Hex Radio needs an account: visitors are asked to register"
-msgstr "Hex Radio 需要账户:访客会被要求注册"
+msgstr "Hex Radio 需要账号:访客会被提示先注册"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:2
 #, elixir-autogen, elixir-format
@@ -3593,12 +3593,12 @@ msgstr "Hex Radio 播放来自世界各地的网络电台,电台列表由 Radio 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Minimize the window and the music keeps playing; close it and it stops"
-msgstr "最小化窗口后音乐会继续播放;关闭窗口则会停止播放"
+msgstr "最小化窗口后音乐会继续播放;关闭窗口则会停止"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Space plays or stops and M mutes, while the window has the focus"
-msgstr "窗口获得焦点时,按空格键播放或停止,按 M 静音"
+msgstr "窗口获得焦点时,按空格键可播放或停止,按 M 键可静音"
 
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:91
 #, elixir-autogen, elixir-format
@@ -3618,7 +3618,7 @@ msgstr "玩家"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "The star adds the station to your favorites, or takes it out; favorites are kept in this browser"
-msgstr "点击星标可将电台添加到收藏,或从收藏中移除;收藏保存在此浏览器中"
+msgstr "点击星标可把电台加入收藏或取消收藏;收藏内容保存在此浏览器中"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:46
 #, elixir-autogen, elixir-format
@@ -3668,9 +3668,9 @@ msgstr "RetroHexChat 只有一个桌面。聊天在其中,网站的每个页面�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
-msgstr "直线、矩形和椭圆，空心或实心：按下、拖动再松开；拖动时会显示形状"
+msgstr "直线、矩形和椭圆,空心或实心均可:按下、拖动、松开即可;拖动时会显示图形的预览"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "Hex Paint 标签页绘制在 Hex Paint 中打开的图片，每个字符两个像素；64 或 128 像素的图画会缩小，以放进一条消息。在 Hex Paint 中选择“文件 > 在 ASCII 艺术中打开”可直接来到这里。"
+msgstr "Hex Paint 选项卡会绘制在 Hex Paint 中打开的图片,每个字符对应两个像素;64 或 128 像素的绘图会被缩小以适配单条消息。在 Hex Paint 中选择\"文件 > 在 ASCII 艺术 中打开\"可直接跳转到这里。"

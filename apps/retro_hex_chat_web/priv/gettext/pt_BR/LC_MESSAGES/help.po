@@ -54,32 +54,32 @@ msgstr "/query <apelido>"
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "1. Enter a nickname on the connect screen and click"
-msgstr "1. Digite um apelido na tela de conexão e clique"
+msgstr "1. Digite um apelido na tela de conexão e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "1. Enter a nickname that isn't registered yet and click"
-msgstr "1. Digite um apelido que ainda não está registrado e clique"
+msgstr "1. Digite um apelido que ainda não está registrado e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "1. Enter your nickname and click"
-msgstr "1. Digite seu apelido e clique"
+msgstr "1. Digite seu apelido e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "1. Enter your registered nickname and click"
-msgstr "1. Digite seu apelido registrado e clique"
+msgstr "1. Digite seu apelido registrado e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "1–16 characters long"
-msgstr "1–16 caracteres de comprimento"
+msgstr "1 a 16 caracteres"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "2. A password prompt appears. Enter your NickServ password."
-msgstr "2. Aparece um prompt de senha. Digite sua senha NickServ."
+msgstr "2. Aparece um campo de senha. Digite sua senha do NickServ."
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:26
 #, elixir-autogen, elixir-format
@@ -89,7 +89,7 @@ msgstr "2. Um formulário de registro aparece com"
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "2. You will automatically join"
-msgstr "2. Você irá participar automaticamente"
+msgstr "2. Você entrará automaticamente em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:41
 #, elixir-autogen, elixir-format
@@ -104,14 +104,12 @@ msgstr "2b."
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "3. Choose a password (minimum 5 characters) and click"
-msgstr "3. Escolha uma senha (mínimo 5 caracteres) e clique"
+msgstr "3. Escolha uma senha (mínimo de 5 caracteres) e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "3. On success, you join the chat already identified — the 60-second identify timer is skipped."
-msgstr ""
-"3. No sucesso, você entra no chat já identificado – o timer de 60 segundos "
-"de identificação é ignorado."
+msgstr "3. Em caso de sucesso, você entra no chat já identificado — o temporizador de identificação de 60 segundos é dispensado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:19
 #, elixir-autogen, elixir-format
@@ -121,7 +119,7 @@ msgstr "3. Digite mensagens na caixa de entrada e pressione"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "3. You join the chat already identified and land in"
-msgstr "3. Você se junta ao chat já identificado e pousa em"
+msgstr "3. Você entra no chat já identificado e vai parar em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:23
 #, elixir-autogen, elixir-format
@@ -146,12 +144,12 @@ msgstr "Navegue por categoria ou abra Tópicos de ajuda pelo menu do chat."
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Cannot contain spaces"
-msgstr "Não é possível conter espaços"
+msgstr "Não pode conter espaços"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Changing Nickname"
-msgstr "Mudando apelido"
+msgstr "Mudando de apelido"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:100
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:125
@@ -178,7 +176,7 @@ msgstr "Conectar"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Connect Authentication"
-msgstr "Autenticação de Conexão"
+msgstr "Autenticação ao conectar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:16
@@ -192,20 +190,12 @@ msgstr "Conectando"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Connection Flow"
-msgstr "Fluxo de Conexão"
-
-#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
+msgstr "Fluxo de conexão"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Every nickname must be registered before entering the chat. When you connect with a new nickname, you'll be asked to choose a password to register it. On future visits, you'll enter your password to log in."
-msgstr ""
-"Cada apelido deve ser registrado antes de entrar no chat. Quando você se "
-"conectar com um novo apelido, você será solicitado a escolher uma senha para"
-" registá-lo. Em futuras visitas, você digitará sua senha para fazer login."
+msgstr "Todo apelido precisa ser registrado antes de entrar no chat. Ao se conectar com um apelido novo, você será solicitado a escolher uma senha para registrá-lo. Nas próximas visitas, você digitará sua senha para entrar."
 
 #: lib/retro_hex_chat_web/components/ui/help/help_menu_bar.ex:75
 #: lib/retro_hex_chat_web/components/ui/help/help_menu_bar.ex:88
@@ -235,12 +225,12 @@ msgstr "Atalhos de teclado"
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Minimum 5 characters, maximum 100 characters"
-msgstr "Mínimo 5 caracteres, máximo 100 caracteres"
+msgstr "Mínimo de 5 caracteres, máximo de 100 caracteres"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Msg Command"
-msgstr "Comando Msg"
+msgstr "Comando /msg"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:11
 #, elixir-autogen, elixir-format
@@ -250,7 +240,7 @@ msgstr "Deve começar com uma letra (a–z, A–Z) ou um caracter especial:"
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "New Nicknames"
-msgstr "Novas Apelidos"
+msgstr "Novos apelidos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:41
 #, elixir-autogen, elixir-format
@@ -262,7 +252,7 @@ msgstr "Novo apelido"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Nick Expiration"
-msgstr "Expiração do Nick"
+msgstr "Expiração do apelido"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:70
@@ -279,7 +269,7 @@ msgstr "Regras de apelido"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Nicknames not used for"
-msgstr "Apelidos não utilizados"
+msgstr "Apelidos não usados por"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:38
 #, elixir-autogen, elixir-format
@@ -304,7 +294,7 @@ msgstr "Conversa privada"
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Query Command"
-msgstr "Comando de Consulta"
+msgstr "Comando Query"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:13
 #, elixir-autogen, elixir-format
@@ -330,7 +320,7 @@ msgstr "Apelido registrado"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Registration Required"
-msgstr "O registro é obrigatório"
+msgstr "Registro obrigatório"
 
 #: lib/retro_hex_chat_web/components/ui/help/help_viewer.ex:108
 #, elixir-autogen, elixir-format
@@ -340,17 +330,12 @@ msgstr "Ajuda do RetroHexChat"
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat handles all authentication directly on the connection screen — no need to run"
-msgstr ""
-"RetroHexChat lida com toda a autenticação diretamente na tela de conexão — "
-"sem necessidade de execução"
+msgstr "O RetroHexChat cuida de toda a autenticação diretamente na tela de conexão — não é preciso executar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat is a web-based IRC client with an authentic retro look and feel. It supports channels, private messages, text formatting, nick services, and much more."
-msgstr ""
-"RetroHexChat é um cliente IRC baseado na web com um autêntico visual retro. "
-"Ele suporta canais, mensagens privadas, formatação de texto, serviços de "
-"nick e muito mais."
+msgstr "RetroHexChat é um cliente IRC baseado na web com um visual retrô autêntico. Ele oferece suporte a canais, mensagens privadas, formatação de texto, serviços de apelido e muito mais."
 
 #: lib/retro_hex_chat_web/components/ui/help/help_viewer.ex:209
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:42
@@ -376,13 +361,12 @@ msgstr "Iniciando uma Conversa"
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Stored securely with bcrypt hashing — never in plain text"
-msgstr ""
-"Armazenado de forma segura com o hashing bcrypt — nunca em texto simples"
+msgstr "Armazenada com segurança usando hash bcrypt — nunca em texto simples"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "This opens a PM tab. Alternatively, send a single message:"
-msgstr "Isto abre uma aba PM. Em alternativa, envie uma única mensagem:"
+msgstr "Isso abre uma aba de PM. Como alternativa, envie uma única mensagem:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:2
 #, elixir-autogen, elixir-format
@@ -394,7 +378,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Using the User List"
-msgstr "Usar a Lista de Usuários"
+msgstr "Usando a Lista de Usuários"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:2
 #, elixir-autogen, elixir-format
@@ -406,24 +390,22 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "are automatically freed. Connect regularly to keep your registration. See"
-msgstr ""
-"são automaticamente libertados. Conecte-se regularmente para manter seu "
-"registro. Ver"
+msgstr "são liberados automaticamente. Conecte-se regularmente para manter seu registro. Veja"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "fields."
-msgstr "Campos."
+msgstr "campos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "for advanced features — type"
-msgstr "para características avançadas – tipo"
+msgstr "para recursos avançados — digite"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "for details."
-msgstr "para mais pormenores."
+msgstr "para mais detalhes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/connect_authentication.html.heex:8
 #, elixir-autogen, elixir-format
@@ -433,14 +415,12 @@ msgstr "manualmente."
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "to open a PM tab. You can also double-click a nickname to open a PM directly."
-msgstr ""
-"para abrir uma aba PM. Você também pode clicar duas vezes em um apelido para"
-" abrir um PM diretamente."
+msgstr "para abrir uma aba de PM. Você também pode clicar duas vezes em um apelido para abrir uma PM diretamente."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "to see them all."
-msgstr "para vê-los todos."
+msgstr "para ver todos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
 #, elixir-autogen, elixir-format
@@ -450,14 +430,12 @@ msgstr "para enviar."
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "— A password prompt appears. Enter your password and click"
-msgstr "— Aparece uma chamada de senha. Digite sua senha e clique"
+msgstr "— Aparece uma solicitação de senha. Digite sua senha e clique"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "— A registration form appears. Choose a password (minimum 5 characters) and confirm it. Click"
-msgstr ""
-"— É apresentado um formulário de registro. Escolha uma senha (mínimo de 5 "
-"caracteres) e confirme-a. Clique"
+msgstr "— Aparece um formulário de registro. Escolha uma senha (mínimo de 5 caracteres) e confirme-a. Clique"
 
 #: lib/retro_hex_chat_web/components/ui/help/help_status_bar.ex:41
 #: lib/retro_hex_chat_web/components/ui/help/help_status_bar.ex:46
@@ -494,14 +472,12 @@ msgstr "Voltar ao chat"
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:177
 #, elixir-autogen, elixir-format
 msgid "Contents"
-msgstr "Índice"
+msgstr "Conteúdo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "For a lightweight message that does not open a PM tab on the recipient's side, choose Send Notice from a nickname context menu or use"
-msgstr ""
-"Para uma mensagem leve que não abre uma aba PM do lado do destinatário, "
-"escolha Enviar Aviso de um menu de contexto de apelidos ou usar"
+msgstr "Para uma mensagem leve que não abre uma aba de PM do lado do destinatário, escolha Enviar Aviso no menu de contexto de um apelido ou use"
 
 #: lib/retro_hex_chat_web/components/ui/help/help_menu_bar.ex:107
 #: lib/retro_hex_chat_web/components/ui/help/help_viewer.ex:239
@@ -577,7 +553,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Auto-Login"
-msgstr "Auto- Login"
+msgstr "Login automático"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:67
 #, elixir-autogen, elixir-format
@@ -587,7 +563,7 @@ msgstr "Área de trabalho e janelas"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Signing In"
-msgstr "Entrada"
+msgstr "Como entrar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:53
 #, elixir-autogen, elixir-format
@@ -612,12 +588,12 @@ msgstr "para a lista completa."
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "A private message keeps that user list too: it shows the two of you under Participants, with a dot saying whether the other person is online, away or not connected. Right-click them there for Whois, Ignore, Add to Contacts and a P2P session."
-msgstr "Uma conversa privada também mantém essa lista: mostra vocês dois em Participantes, com um ponto dizendo se a outra pessoa está online, ausente ou desconectada. Clique com o botão direito ali para Whois, Ignorar, Adicionar aos contatos e uma sessão P2P."
+msgstr "Uma conversa privada também mantém essa lista: mostra vocês dois em Participantes, com um ponto indicando se a outra pessoa está online, ausente ou desconectada. Clique com o botão direito nela ali para Whois, Ignorar, Adicionar aos contatos e Sessão P2P."
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Right-click a nickname in the user list on the right and select"
-msgstr "Clique com o botão direito num apelido na lista de usuários à direita e escolha"
+msgstr "Clique com o botão direito em um apelido na lista de usuários à direita e escolha"
 
 #: lib/retro_hex_chat_web/controllers/help_content/private_messages.html.heex:39
 #, elixir-autogen, elixir-format
@@ -632,7 +608,7 @@ msgstr "Imagens e mais jogos no catálogo de jogos"
 #: lib/retro_hex_chat_web/components/ui/help/help_viewer.ex:153
 #, elixir-autogen, elixir-format
 msgid "Coming from mIRC? See which of its commands work the same here"
-msgstr "Vindo de mIRC? Veja qual dos seus comandos funciona da mesma forma aqui"
+msgstr "Vindo do mIRC? Veja quais dos seus comandos funcionam da mesma forma aqui"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:106
 #, elixir-autogen, elixir-format
@@ -642,32 +618,32 @@ msgstr "Comandos"
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Conversations lists the channels you are in and your private conversations. Click one to open it."
-msgstr "Conversas listam os canais em que você está e suas conversas privadas. Clique em um para abri-lo."
+msgstr "Conversas lista os canais em que você está e suas conversas privadas. Clique em uma para abri-la."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Finding your way around"
-msgstr "Encontrando o seu caminho"
+msgstr "Orientando-se por aqui"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "First things to try"
-msgstr "As primeiras coisas a tentar"
+msgstr "Primeiras coisas para experimentar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "It runs in your web browser, so there is nothing to install. The screen looks like a classic desktop with windows, a taskbar and a Start menu, and the chat works like mIRC."
-msgstr "Ele é executado em seu navegador web, então não há nada para instalar. A tela parece um desktop clássico com janelas, uma barra de tarefas e um menu Iniciar, e o chat funciona como mIRC."
+msgstr "Ele roda no seu navegador, então não há nada para instalar. A tela parece um desktop clássico, com janelas, uma barra de tarefas e um menu Iniciar, e o chat funciona como o mIRC."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Join another channel: type %{command}."
-msgstr "Junte-se a outro canal: digite %{command}."
+msgstr "Entre em outro canal: digite %{command}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Learn the keyboard shortcuts: press %{keys} or choose Help > Shortcut Cheatsheet."
-msgstr "Aprenda os atalhos de teclado: pressione %{keys} ou escolha Ajuda > Atalho Cheatsheet."
+msgstr "Aprenda os atalhos de teclado: pressione %{keys} ou escolha Ajuda > Guia de atalhos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:118
 #, elixir-autogen, elixir-format
@@ -682,32 +658,32 @@ msgstr "Mensagens privadas"
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "Read about one command: type %{command}, for example %{example}."
-msgstr "Leia sobre um comando: tipo %{command}, por exemplo %{example}."
+msgstr "Leia sobre um comando: digite %{command}, por exemplo %{example}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "See which channels exist: choose View > Channel List, or type %{command}."
-msgstr "Veja quais canais existem: escolha Ver > Lista de canais, ou digite %{command}."
+msgstr "Veja quais canais existem: escolha Exibir > Lista de canais ou digite %{command}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "Shortcut Cheatsheet"
-msgstr "Atalho Cheatsheet"
+msgstr "Guia Rápido de Atalhos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Start Menu"
-msgstr "O Menu Iniciar"
+msgstr "Menu Iniciar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "Text Formatting"
-msgstr "Formatação de Texto"
+msgstr "Formatação de texto"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "The Status tab collects server messages, such as the Message of the Day."
-msgstr "A página Estado recolhe mensagens do servidor, como a Mensagem do Dia."
+msgstr "A guia Status reúne as mensagens do servidor, como a Mensagem do Dia."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:55
 #, elixir-autogen, elixir-format
@@ -717,27 +693,27 @@ msgstr "A barra de menus e o menu Iniciar abrem todas as janelas e ferramentas, 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "The nicklist shows who is in the current channel."
-msgstr "O nicklist mostra quem está no canal atual."
+msgstr "A lista de apelidos mostra quem está no canal atual."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "The topic bar above the messages shows the channel topic and its modes."
-msgstr "A barra de tópicos acima das mensagens mostra o tópico do canal e seus modos."
+msgstr "A barra de tópico acima das mensagens mostra o tópico do canal e seus modos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "These help pages are always one click away. Choose Help > Help Topics in the chat to open them. Good places to start:"
-msgstr "Estas páginas de ajuda estão sempre a um clique de distância. Escolha Ajuda > Ajuda Tópicos no chat para abri-los. Bons lugares para começar:"
+msgstr "Estas páginas de ajuda estão sempre a um clique de distância. Escolha Ajuda > Tópicos da Ajuda no chat para abri-las. Bons lugares para começar:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "UI Overview"
-msgstr "Visão Geral da UI"
+msgstr "Visão geral da interface"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Where to look next"
-msgstr "Onde procurar a seguir"
+msgstr "Onde procurar em seguida"
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:27
 #, elixir-autogen, elixir-format
@@ -752,7 +728,7 @@ msgstr "cobre texto em negrito, cores e Markdown."
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "explains each part of the screen."
-msgstr "explains each part of the screen."
+msgstr "explica cada parte da tela."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:119
 #, elixir-autogen, elixir-format
@@ -762,7 +738,7 @@ msgstr "explica como seu apelido é protegido."
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "lists everything you can type."
-msgstr "lista tudo o que puderes escrever."
+msgstr "lista tudo o que você pode digitar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:111
 #, elixir-autogen, elixir-format
@@ -777,12 +753,12 @@ msgstr "Fale com uma pessoa em particular:"
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Every nickname is registered with a password. The first time you use a new nickname, the connect screen asks you to choose a password."
-msgstr "Every nickname is registered with a password. The first time you use a new nickname, the connect screen asks you to choose a password."
+msgstr "Todo apelido é registrado com uma senha. Na primeira vez que você usa um apelido novo, a tela de conexão pede que você escolha uma senha."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "On later visits, enter the same password to log in."
-msgstr "Nas visitas posteriores, digite a mesma senha para fazer login."
+msgstr "Nas visitas seguintes, digite a mesma senha para entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:33
 #, elixir-autogen, elixir-format
@@ -792,52 +768,52 @@ msgstr "Em seguida, clique em %{button}."
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "\"Alice\" and \"alice\" are the same nickname."
-msgstr "\"Alice\" and \"alice\" are the same nickname."
+msgstr "\"Alice\" e \"alice\" são o mesmo apelido."
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Capital letters do not matter"
-msgstr "As letras maiúsculas não importam"
+msgstr "Maiúsculas e minúsculas não fazem diferença"
 
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "It is shown as you type it."
-msgstr "É mostrado à medida que o escreve."
+msgstr "Ele é exibido conforme você digita."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Everybody in a channel sees its visitors under Visitors, at the foot of the user list, and counted in the number beside the channel. A visitor is not a member: they cannot write, have no role, and leave the list when they close the tab."
-msgstr "Todo mundo em um canal vê seus visitantes sob Visitantes, no sopé da lista de usuários, e conta no número ao lado do canal. Um visitante não é um membro: eles não podem escrever, não têm papel e deixar a lista quando fecham a aba."
+msgstr "Todos em um canal veem seus visitantes em Visitantes, no final da lista de usuários, e contados no número ao lado do canal. Um visitante não é um membro: não pode escrever, não tem cargo e sai da lista quando fecha a guia."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Guest names are reserved: nobody can register one or change to one"
-msgstr "Nomes de hóspedes são reservados: ninguém pode registrar um ou mudar para um"
+msgstr "Nomes de convidado são reservados: ninguém pode registrar um nem mudar para um"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open other channels from the sidebar, from Browse all, or from a #channel link in a message"
-msgstr "Abra outros canais da barra lateral, de Procurar todos, ou de um link #channel em uma mensagem"
+msgstr "Abra outros canais pela barra lateral, por Procurar todos ou por um link #channel em uma mensagem"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Read the public channels as they happen, and scroll back through them"
-msgstr "Leia os canais públicos como eles acontecem, e role de volta através deles"
+msgstr "Leia os canais públicos em tempo real e role para ver o que veio antes"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Secret, private, invite-only and keyed channels cannot be watched — a channel that becomes one closes for its visitors"
-msgstr "Canais secretos, privados, exclusivos de convites e chaveados não podem ser vistos — um canal que se torna fechado para seus visitantes"
+msgstr "Canais secretos, privados, somente para convidados e com chave não podem ser assistidos — um canal que se torna um deles é fechado para seus visitantes"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "See who is in each channel, and close a channel's tab when you are done"
-msgstr "Veja quem está em cada canal e feche a página de um canal quando terminar"
+msgstr "Veja quem está em cada canal e feche a aba de um canal quando terminar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Taking part"
-msgstr "Participar"
+msgstr "Participando"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:68
 #, elixir-autogen, elixir-format
@@ -847,7 +823,7 @@ msgstr "Visitantes na lista de usuários"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Watching Without an Account"
-msgstr "Observando Sem Conta"
+msgstr "Assistindo sem conta"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:22
 #, elixir-autogen, elixir-format
@@ -857,7 +833,7 @@ msgstr "O que você pode fazer"
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Cannot be a visitor name such as %{example}"
-msgstr "Não pode ser um nome de visitante como o %{example}"
+msgstr "Não pode ser um nome de visitante, como %{example}"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:75
 #, elixir-autogen, elixir-format
@@ -867,17 +843,17 @@ msgstr "Limites"
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Everything that does something needs an account: writing, reacting, the menus and settings, games, calls, spaces, private sessions — and following any link, whether to a game or to another site. Each of them opens the Connect window instead, saying which feature it was."
-msgstr "Tudo o que faz algo precisa de uma conta: escrever, reagir, os menus e configurações, jogos, chamadas, espaços, sessões privadas — e seguir qualquer link, seja para um jogo ou para outro site. Cada um deles abre a janela Conectar, dizendo qual era o recurso."
+msgstr "Tudo o que faz alguma coisa exige uma conta: escrever, reagir, os menus e as configurações, jogos, chamadas, espaços, sessões privadas — e seguir qualquer link, seja para um jogo ou para outro site. Cada um deles abre a Janela de Conexão, informando qual era o recurso."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "A link to a game, a call or a space opens the chat with that window, and after you sign in it takes you to the link."
-msgstr "Um link para um jogo, uma chamada ou um espaço abre o bate-papo com essa janela, e depois de você assinar ele leva você para o link."
+msgstr "Um link para um jogo, uma chamada ou um espaço abre o chat com essa janela e, depois que você entrar, leva você ao link."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "It behaves like every other window: move it, minimize it, or bring it back from its taskbar button. Closing it takes you back to the chat; after signing in you land where you were going — the channel you were reading, or the game or call that asked you to sign in."
-msgstr "Ele se comporta como qualquer outra janela: movê-la, minimizá-la ou trazê-la de volta de seu botão de barra de tarefas. Fechá-lo leva-o de volta para o bate-papo; depois de assinar em você terra onde você estava indo — o canal que você estava lendo, ou o jogo ou chamada que lhe pediu para assinar."
+msgstr "Ela se comporta como qualquer outra janela: você pode movê-la, minimizá-la ou trazê-la de volta pelo botão dela na barra de tarefas. Fechá-la leva você de volta ao chat; depois de entrar, você chega ao lugar para onde estava indo — o canal que estava lendo, ou o jogo ou a chamada que pediu para você entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:43
 #, elixir-autogen, elixir-format
@@ -887,37 +863,37 @@ msgstr "Compartilhar um canal: o endereço dele é /c/ seguido do nome, e a barr
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Connect window is where you sign in. It opens over the chat at its own address, /connect — from Create an account on the home, or from anything you try that needs an account — so you sign in without leaving the desktop you arrived on."
-msgstr "A janela Connect é onde você entra. Ele abre sobre o chat em seu próprio endereço, /connect — a partir de Criar uma conta na casa, ou de qualquer coisa que você tentar que precise de uma conta — então você entra sem sair do desktop que você chegou."
+msgstr "A Janela de Conexão é onde você entra. Ela abre sobre o chat em seu próprio endereço, /connect — a partir de Criar uma conta na página inicial, ou de qualquer coisa que você tentar fazer e que exija uma conta — assim você entra sem sair do desktop em que chegou."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Where the message box would be, a bar says you are watching as a visitor. Its Create an account to talk button opens the Connect window, and once you sign in you come back to the same channel."
-msgstr "Onde a caixa de mensagens estaria, um bar diz que você está assistindo como um visitante. Sua Criar uma conta para falar botão abre a janela Conectar, e uma vez que você iniciar sessão você voltar para o mesmo canal."
+msgstr "Onde ficaria a caixa de mensagens, uma barra avisa que você está assistindo como visitante. O botão Criar uma conta para conversar abre a Janela de Conexão e, depois que você entrar, volta ao mesmo canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "At the bottom of the conversation, a System line greets you by your guest name."
-msgstr "No final da conversa, uma linha do Sistema recebe-o pelo seu nome de convidado."
+msgstr "Na parte de baixo da conversa, uma linha do Sistema cumprimenta você pelo seu nome de convidado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Each feature it names opens its help topic."
-msgstr "Cada recurso que nomeia abre seu tópico de ajuda."
+msgstr "Cada recurso citado abre o tópico de ajuda correspondente."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "It shows how to move between channels and what an account opens, with a button to create one."
-msgstr "Ele mostra como mover entre canais e o que uma conta abre, com um botão para criar um."
+msgstr "Ela mostra como alternar entre canais e o que uma conta libera, com um botão para criar uma."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Every visit greets you again."
-msgstr "Todas as visitas o saúdam novamente."
+msgstr "Toda visita recebe você de novo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "It goes away when you open another channel."
-msgstr "Desaparece quando se abre outro canal."
+msgstr "Ela desaparece quando você abre outro canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:18
 #, elixir-autogen, elixir-format
@@ -927,12 +903,12 @@ msgstr "Só você vê."
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Read what every member reads on arrival: the message of the day in Status, and a channel's welcome when you open it"
-msgstr "Leia o que cada membro lê na chegada: a mensagem do dia no Status e as boas-vindas de um canal quando você abri-lo"
+msgstr "Leia o que todo membro lê ao chegar: a mensagem do dia em Status e as boas-vindas de um canal quando você o abre"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Type a nickname and click Continue. A nickname nobody has registered opens a short registration form; a registered one asks for its password. Either way you land in the chat already identified."
-msgstr "Digite um apelido e clique em Continuar. Um apelido que ninguém registrou abre um formulário de registro curto; um registrado pede sua senha. De qualquer forma, aterras na conversa já identificada."
+msgstr "Digite um apelido e clique em Continuar. Um apelido que ninguém registrou abre um breve formulário de registro; um apelido registrado pede a senha. De qualquer forma, você entra no chat já identificado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:31
 #, elixir-autogen, elixir-format
@@ -947,27 +923,27 @@ msgstr "Entrar com outro apelido abre um campo vazio, e Voltar para a lista volt
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Tick Remember this terminal when you log in, and this browser remembers your nickname. Next time, the window lists your nicknames instead of an empty field. Click Log in beside one and you are in, without a password."
-msgstr "Assinale Recordar este terminal quando iniciar sessão e este navegador lembrar- se- á do seu apelido. Da próxima vez, a janela lista os seus apelidos em vez de um campo vazio. Clique em Entrar ao lado de um e você está dentro, sem uma senha."
+msgstr "Marque Lembrar este terminal ao entrar, e este navegador vai lembrar seu apelido. Da próxima vez, a janela lista seus apelidos em vez de um campo vazio. Clique em Entrar ao lado de um deles e pronto, sem senha."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "After you disconnect, or when a session ends, this window opens instead of the chat. Auto-login starts again when you close the browser, or when you log in here."
-msgstr "Depois de desconectar, ou quando uma sessão termina, esta janela abre em vez da conversa. O login automático começa novamente quando você fecha o navegador, ou quando você entra aqui."
+msgstr "Depois que você desconectar, ou quando uma sessão terminar, esta janela abre no lugar do chat. O login automático volta a funcionar quando você fechar o navegador ou entrar por aqui."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_connect_window.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Auto-login is set per terminal and per nickname, so a shared computer can stay manual."
-msgstr "Auto-login é definido por terminal e por apelido, para que um computador compartilhado possa permanecer manual."
+msgstr "O login automático é definido por terminal e por apelido, então um computador compartilhado pode continuar manual."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "Every tab of your browser has the same guest name, and no other visitor has it"
-msgstr "Cada guia do seu navegador tem o mesmo nome de convidado, e nenhum outro visitante tem"
+msgstr "Todas as abas do seu navegador têm o mesmo nome de convidado, e nenhum outro visitante o tem"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "You do not need an account to look around. Open the chat and you land in #lobby with the conversation arriving live, under a guest name such as %{guest}."
-msgstr "Você não precisa de uma conta para olhar ao redor. Abra o chat e você aterrissa em #lobby com a conversa chegando ao vivo, sob um nome de convidado como %{guest}."
+msgstr "Você não precisa de uma conta para dar uma olhada. Abra o chat e você entra em #lobby com a conversa chegando ao vivo, sob um nome de convidado como %{guest}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:95
 #, elixir-autogen, elixir-format
@@ -977,7 +953,7 @@ msgstr "Nada é guardado para um visitante; uma nova visita recebe um novo nome 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_language_flags.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Character Portraits"
-msgstr "Retratos de personagem"
+msgstr "Retratos de personagens"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_language_flags.html.heex:51
 #, elixir-autogen, elixir-format
@@ -998,3 +974,9 @@ msgstr "ChanServ na Central do canal"
 #, elixir-autogen, elixir-format
 msgid "/bot"
 msgstr "/bot"
+
+#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"

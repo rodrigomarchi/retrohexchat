@@ -20,7 +20,7 @@ msgstr "+K"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "+i Invite Only"
-msgstr "+i Invitar sólo"
+msgstr "+i Solo con invitación"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:63
@@ -48,14 +48,12 @@ msgstr "Puede: patear usuarios regulares/voiced, establecer +v/-v"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Cannot: set channel modes, ban users, kick operators or owners"
-msgstr ""
-"No se puede: establecer modos de canal, prohibir usuarios, patear operadores"
-" o propietarios"
+msgstr "No puede: establecer modos de canal, vetar usuarios, expulsar operadores ni propietarios"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Channel Invites"
-msgstr "Channel Invites"
+msgstr "Invitaciones a canales"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:86
@@ -66,7 +64,7 @@ msgstr "Channel Invites"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Channel Modes Overview"
-msgstr "Modos de canal Descripción"
+msgstr "Resumen de los modos de canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:15
 #, elixir-autogen, elixir-format
@@ -84,11 +82,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Grants channel owner status to a user (prefix ~). Owners have the highest privilege level and can set any mode, including +o and +q. The first user to join an unregistered channel is automatically made owner."
-msgstr ""
-"Grants canal owner status to a user (prefix ~). Los propietarios tienen el "
-"más alto nivel de privilegios y pueden establecer cualquier modo, incluyendo"
-" +o y +q. El primer usuario en unirse a un canal no registrado se hace "
-"automáticamente propietario."
+msgstr "Otorga el estado de propietario de canal a un usuario (prefijo ~). Los propietarios tienen el nivel de privilegio más alto y pueden establecer cualquier modo, incluidos +o y +q. El primer usuario en unirse a un canal no registrado se convierte automáticamente en propietario."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:2
 #, elixir-autogen, elixir-format
@@ -101,16 +95,14 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Grants voice to a user (prefix +), allowing them to speak in moderated (+m) channels. Half-operators and above can grant voice."
-msgstr ""
-"Se concede voz a un usuario (prefijo +), permitiéndoles hablar en canales "
-"moderados (+m). Media-operadores y arriba pueden dar voz."
+msgstr "Otorga voz a un usuario (prefijo +), lo que le permite hablar en canales moderados (+m). Los semioperadores y superiores pueden otorgar voz."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Half-Operator (+h)"
-msgstr "Mediador (+h)"
+msgstr "Semioperador (+h)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:7
 #, elixir-autogen, elixir-format
@@ -120,7 +112,7 @@ msgstr "Jerarquía"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Invite Exceptions"
-msgstr "Invitar excepciones"
+msgstr "Excepciones de invitación"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:2
 #, elixir-autogen, elixir-format
@@ -130,24 +122,18 @@ msgstr "Limita el número máximo de usuarios que pueden estar en el canal."
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Makes the channel private. Private channels appear in the channel list but with the name shown as \"Prv\" to non-members, hiding the actual channel name. Mutually exclusive with +s (secret)."
-msgstr ""
-"Hace el canal privado. Los canales privados aparecen en la lista de canales "
-"pero con el nombre mostrado como \"Prv\" a los no miembros, ocultando el "
-"nombre de canal real. Mutuamente exclusiva con +s (secreto)."
+msgstr "Hace que el canal sea privado. Los canales privados aparecen en la lista de canales, pero con el nombre mostrado como \"Prv\" a quienes no son miembros, ocultando el nombre real del canal. Mutuamente excluyente con +s (secreto)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Makes the channel secret. Secret channels do not appear in the channel list (/list) for non-members and are hidden from /whois output. Mutually exclusive with +p (private)."
-msgstr ""
-"Hace el canal secreto. Los canales secretos no aparecen en la lista de "
-"canales (/list) para no miembros y están ocultos de la salida /whois. "
-"Mutuamente exclusiva con +p (privada)."
+msgstr "Hace que el canal sea secreto. Los canales secretos no aparecen en la lista de canales (/list) para quienes no son miembros y se ocultan en la salida de /whois. Mutuamente excluyente con +p (privado)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Moderated (+m)"
-msgstr "Moderados (+m)"
+msgstr "Moderado (+m)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:59
 #, elixir-autogen, elixir-format
@@ -157,7 +143,7 @@ msgstr "NickServ"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Only other owners can grant or revoke +q."
-msgstr "Sólo otros propietarios pueden conceder o revocar +q."
+msgstr "Solo otros propietarios pueden otorgar o revocar +q."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:59
@@ -174,8 +160,7 @@ msgstr "Propietario (+q)"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Owner (~) > Operator (@) > Half-Operator (%) > Voice (+) > Regular"
-msgstr ""
-"Propietario (~) не Operator (@) не Media-Operador (%) не Voz regular (+)"
+msgstr "Propietario (~) > Operador (@) > Semioperador (%) > Voz (+) > Normal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:14
@@ -186,12 +171,12 @@ msgstr "Permisos"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Prevents users from sending"
-msgstr "Evita que los usuarios envíen"
+msgstr "Impide que los usuarios envíen"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Private (+p)"
-msgstr "Privada (+p)"
+msgstr "Privado (+p)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:76
 #, elixir-autogen, elixir-format
@@ -232,17 +217,12 @@ msgstr "Ver también"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Sets a password (key) that users must provide to join the channel."
-msgstr ""
-"Establece una contraseña (key) que los usuarios deben proporcionar para "
-"unirse al canal."
+msgstr "Establece una contraseña (clave) que los usuarios deben proporcionar para unirse al canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Strips all formatting codes from messages, including bold, italic, underline, color codes, and reverse. Messages and /me actions are processed server-side before delivery."
-msgstr ""
-"Tira todos los códigos de formato de los mensajes, incluyendo negrita, "
-"itálica, subrayado, códigos de color, e inverso. Mensajes y acciones /me se "
-"procesan lado servidor antes de la entrega."
+msgstr "Elimina todos los códigos de formato de los mensajes, incluidos negrita, cursiva, subrayado, códigos de color e invertido. Los mensajes y las acciones /me se procesan en el servidor antes de entregarse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:35
@@ -262,30 +242,22 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Usage"
-msgstr "Usage"
+msgstr "Uso"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When set, only channel members can send messages to the channel. Non-members attempting to send will receive an error. Service messages (NickServ, ChanServ) are not affected."
-msgstr ""
-"Cuando se establece, sólo los miembros del canal pueden enviar mensajes al "
-"canal. Los no miembros que traten de enviar recibirán un error. Los mensajes"
-" de servicio (NickServ, ChanServ) no se ven afectados."
+msgstr "Cuando se activa, solo los miembros del canal pueden enviar mensajes al canal. Quienes no sean miembros e intenten enviar recibirán un error. Los mensajes de servicio (NickServ, ChanServ) no se ven afectados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When set, only users who have identified with NickServ can join the channel. Users already in the channel when +R is set are not affected."
-msgstr ""
-"Cuando se establece, sólo los usuarios que han identificado con NickServ "
-"pueden unirse al canal. Los usuarios ya en el canal cuando se establece +R "
-"no se ven afectados."
+msgstr "Cuando se activa, solo los usuarios que se han identificado con NickServ pueden unirse al canal. Los usuarios que ya estén en el canal cuando se establece +R no se ven afectados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When topic lock is set, only channel operators can change the topic."
-msgstr ""
-"Cuando se establece el bloqueo de temas, sólo los operadores de canales "
-"pueden cambiar el tema."
+msgstr "Cuando el bloqueo de tema está activado, solo los operadores de canal pueden cambiar el tema."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:4
 #, elixir-autogen, elixir-format
@@ -295,7 +267,7 @@ msgstr "solicitudes al canal."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "→ Owner (~) automatically on join"
-msgstr "\" El propietario (~) se une automáticamente"
+msgstr "→ Propietario (~) automáticamente al unirse"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:127
 #, elixir-autogen, elixir-format
@@ -305,7 +277,7 @@ msgstr "(Auto Operador) → Operador (@) automáticamente al unirse"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "(Auto Voice) → Voiced (+) automatically on join"
-msgstr "(Voz Automática) \" La voz (+) automáticamente en unirse"
+msgstr "(Voz automática) → Con voz (+) automáticamente al unirse"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:121
 #, elixir-autogen, elixir-format
@@ -315,14 +287,12 @@ msgstr "(Super Operador) → Operador (@) automáticamente al unirse"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:151
 #, elixir-autogen, elixir-format
 msgid "(banned) — Banned users cannot join. Removed with"
-msgstr "(banned) — Los usuarios prohibidos no pueden unirse. Retirada con"
+msgstr "(banned) — Los usuarios vetados no pueden unirse. Se quita con"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:156
 #, elixir-autogen, elixir-format
 msgid "(invite-only) — Only invited users or those with ban exceptions can join."
-msgstr ""
-"(sólo invitado) — Sólo los usuarios invitados o aquellos con excepciones de "
-"prohibición pueden unirse."
+msgstr "(invite-only) — Solo pueden unirse los usuarios invitados o con excepciones de veto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:163
 #, elixir-autogen, elixir-format
@@ -337,51 +307,48 @@ msgstr "(limit) — El canal no puede exceder el límite de usuario."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "(moderated) — Only Voiced, Half-Operator, Operator, and Owner can speak."
-msgstr ""
-"(moderado) — Sólo Voz, Medio-Operador, Operador y Propietario puede hablar."
+msgstr "(moderado) — Solo pueden hablar los usuarios con voz, semioperadores, operadores y propietarios."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:194
 #, elixir-autogen, elixir-format
 msgid "(no external) — Only channel members can send messages."
-msgstr "(no externa) — Sólo los miembros del canal pueden enviar mensajes."
+msgstr "(no external) — Solo los miembros del canal pueden enviar mensajes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "(no joins or messages)"
-msgstr "(no se une o mensajes)"
+msgstr "(sin entradas ni mensajes)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:172
 #, elixir-autogen, elixir-format
 msgid "(registered-only) — Only registered and identified users can join."
-msgstr ""
-"(sólo registrado) - Sólo los usuarios registrados e identificados pueden "
-"unirse."
+msgstr "(registered-only) — Solo pueden unirse los usuarios registrados e identificados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "(throttle) — Limits the rate of joins (anti-flood)."
-msgstr "(peligro) - Limita la tasa de afiliaciones (anti-flood)."
+msgstr "(throttle) — Limita la frecuencia de entradas (anti-flood)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "(via"
-msgstr "(via)"
+msgstr "(mediante"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:88
 #, elixir-autogen, elixir-format
 msgid ") for ChanServ to recognize your access level"
-msgstr ") para ChanServ para reconocer su nivel de acceso"
+msgstr ") para que ChanServ reconozca tu nivel de acceso"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:140
 #, elixir-autogen, elixir-format
 msgid ") for ChanServ to recognize your access level."
-msgstr ") para ChanServ para reconocer su nivel de acceso."
+msgstr ") para que ChanServ reconozca tu nivel de acceso."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:74
 #, elixir-autogen, elixir-format
 msgid ") to use ChanServ"
-msgstr ") para utilizar ChanServ"
+msgstr ") para usar ChanServ"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:100
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:46
@@ -627,12 +594,12 @@ msgstr ": Canal oculto de /list y /whois."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:17
 #, elixir-autogen, elixir-format
 msgid ": Channel operator (@)."
-msgstr ": Operador de canales (@)."
+msgstr ": Operador del canal (@)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:10
 #, elixir-autogen, elixir-format
 msgid ": Channel owner with full control (~)."
-msgstr ": Propietario del Canal con control completo (~)."
+msgstr ": Propietario del canal con control total (~)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:88
 #, elixir-autogen, elixir-format
@@ -647,14 +614,12 @@ msgstr ": Desactivar las solicitudes /knock."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:93
 #, elixir-autogen, elixir-format
 msgid ": Kicking requires Half-Operator or higher. Banning requires Operator or higher."
-msgstr ""
-": Kicking requiere Media-Operador o superior. La prohibición requiere "
-"Operador o superior."
+msgstr ": Expulsar requiere semioperador o superior. Vetar requiere operador o superior."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:116
 #, elixir-autogen, elixir-format
 msgid ": Limit join rate."
-msgstr ": Limite la tasa de afiliación."
+msgstr ": Limita la frecuencia de entradas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:24
 #, elixir-autogen, elixir-format
@@ -669,29 +634,27 @@ msgstr ": Limita el número de usuarios."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:99
 #, elixir-autogen, elixir-format
 msgid ": Most channel modes require Operator. Only Owners can grant +q. Half-Operators can only grant +v."
-msgstr ""
-": La mayoría de los modos de canal requieren Operador. Sólo los propietarios"
-" pueden conceder +q. Media-Operadores sólo pueden conceder +v."
+msgstr ": La mayoría de los modos de canal requieren operador. Solo los propietarios pueden conceder +q. Los semioperadores solo pueden conceder +v."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:74
 #, elixir-autogen, elixir-format
 msgid ": Only members can send messages."
-msgstr ": Sólo los miembros pueden enviar mensajes."
+msgstr ": Solo los miembros pueden enviar mensajes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:39
 #, elixir-autogen, elixir-format
 msgid ": Only operators and voiced users can speak."
-msgstr ": Sólo los operadores y usuarios con voz pueden hablar."
+msgstr ": Solo los operadores y los usuarios con voz pueden hablar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:53
 #, elixir-autogen, elixir-format
 msgid ": Only operators can change the topic."
-msgstr ": Sólo los operadores pueden cambiar el tema."
+msgstr ": Solo los operadores pueden cambiar el tema."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:102
 #, elixir-autogen, elixir-format
 msgid ": Only registered users can join."
-msgstr ": Sólo los usuarios registrados pueden unirse."
+msgstr ": Solo los usuarios registrados pueden unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:95
 #, elixir-autogen, elixir-format
@@ -711,12 +674,12 @@ msgstr ": Los usuarios deben ser invitados a unirse."
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:79
 #, elixir-autogen, elixir-format
 msgid ": You can only kick or ban users with a"
-msgstr ": Sólo puede patear o prohibir a los usuarios con un"
+msgstr ": Solo puedes expulsar o vetar a usuarios con un"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:87
 #, elixir-autogen, elixir-format
 msgid ": You cannot ban yourself."
-msgstr "No puedes prohibirte."
+msgstr ": No puedes vetarte a ti mismo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:127
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:15
@@ -727,7 +690,7 @@ msgstr "AOP"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "AOP (Auto Operator)"
-msgstr "AOP (Auto Operador)"
+msgstr "AOP (Operador automático)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:8
@@ -738,7 +701,7 @@ msgstr "Niveles de acceso"
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Access channels that require registration (mode +R)"
-msgstr "Canales de acceso que requieren registro (mode +R)"
+msgstr "Acceder a canales que requieren registro (modo +R)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:17
 #, elixir-autogen, elixir-format
@@ -750,27 +713,27 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Ban and unban users ("
-msgstr "Usuarios de Ban y Unban"
+msgstr "Vetar y quitar el veto a usuarios ("
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Ban vs. Kick"
-msgstr "Ban vs. Kick"
+msgstr "Veto vs. expulsión"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Bans persist across channel restarts"
-msgstr "Persisten las prohibiciones en el canal"
+msgstr "Los vetos se mantienen tras los reinicios del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Cannot be kicked or banned by anyone"
-msgstr "No puede ser expulsado o prohibido por nadie"
+msgstr "Nadie puede expulsarlo ni vetarlo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "ChanServ Auto-Grant"
-msgstr "ChanServ Auto-Grant"
+msgstr "Concesión automática de ChanServ"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:203
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:47
@@ -778,37 +741,32 @@ msgstr "ChanServ Auto-Grant"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "ChanServ Overview"
-msgstr "ChanServ Información general"
+msgstr "Resumen de ChanServ"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "ChanServ is the channel registration service. It protects your channel when no operators are online, preserves settings across restarts, and manages access control with persistent access lists."
-msgstr ""
-"ChanServ es el servicio de registro de canales. Protege tu canal cuando "
-"ningún operador está en línea, preserva la configuración a través de "
-"reinicias y gestiona el control de acceso con listas de acceso persistentes."
+msgstr "ChanServ es el servicio de registro de canales. Protege tu canal cuando no hay operadores en línea, conserva la configuración tras los reinicios y gestiona el control de acceso con listas de acceso persistentes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "ChanServ uses a hierarchy of access levels. Higher levels inherit all privileges of lower levels."
-msgstr ""
-"ChanServ utiliza una jerarquía de niveles de acceso. Los niveles superiores "
-"heredan todos los privilegios de niveles inferiores."
+msgstr "ChanServ utiliza una jerarquía de niveles de acceso. Los niveles superiores heredan todos los privilegios de los niveles inferiores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Change topic (unless channel is +t topic-locked)"
-msgstr "Tema de cambio (canal inmejorable es +t tema-bloqueado)"
+msgstr "Cambiar el tema (salvo que el canal tenga +t, tema bloqueado)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Change topic when channel is +t (topic locked)"
-msgstr "Cambiar el tema cuando el canal es +t (topic bloqueado)"
+msgstr "Cambiar el tema cuando el canal tiene +t (tema bloqueado)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "Channel Expiration"
-msgstr "Expiración del Canal"
+msgstr "Caducidad del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:81
@@ -835,7 +793,7 @@ msgstr "Modos de canal"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Channel Permissions"
-msgstr "Permisos de Canal"
+msgstr "Permisos del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:147
 #, elixir-autogen, elixir-format
@@ -845,9 +803,7 @@ msgstr "Los modos de canal pueden restringir quién puede unirse:"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Channel modes control how a channel behaves. Only channel operators (or owners) can change modes using"
-msgstr ""
-"Los modos de canal controlan cómo se comporta un canal. Sólo los operadores "
-"de canales (o propietarios) pueden cambiar los modos utilizando"
+msgstr "Los modos de canal controlan cómo se comporta un canal. Solo los operadores de canal (o propietarios) pueden cambiar los modos usando"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:2
 #, elixir-autogen, elixir-format
@@ -859,9 +815,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:126
 #, elixir-autogen, elixir-format
 msgid "Channels with no remaining access list entries are deregistered immediately"
-msgstr ""
-"Los canales sin entradas de la lista de acceso restantes se desregistran "
-"inmediatamente"
+msgstr "Los canales sin entradas restantes en la lista de acceso se eliminan del registro de inmediato"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:24
@@ -879,7 +833,7 @@ msgstr "Comandos comunes"
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Connect Authentication"
-msgstr "Conectar Authentication"
+msgstr "Autenticación de conexión"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:67
 #, elixir-autogen, elixir-format
@@ -889,19 +843,17 @@ msgstr "Conectando"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Drop (unregister) the channel via ChanServ"
-msgstr "Suelta el canal a través de ChanServ"
+msgstr "Eliminar el registro del canal a través de ChanServ"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Every channel member has a rank that determines what they can do. Higher ranks inherit all privileges of lower ranks."
-msgstr ""
-"Cada miembro del canal tiene un rango que determina lo que pueden hacer. Las"
-" filas superiores heredan todos los privilegios de las filas inferiores."
+msgstr "Cada miembro del canal tiene un rango que determina lo que puede hacer. Los rangos superiores heredan todos los privilegios de los rangos inferiores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Everything a Half-Operator can do"
-msgstr "Todo lo que un mediador puede hacer"
+msgstr "Todo lo que puede hacer un Semioperador"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:27
 #, elixir-autogen, elixir-format
@@ -918,7 +870,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "Founder"
-msgstr "Founder"
+msgstr "Fundador"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:38
 #, elixir-autogen, elixir-format
@@ -943,17 +895,17 @@ msgstr "Voz de Grant/revoke"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Half-Operator"
-msgstr "Mediador"
+msgstr "Semioperador"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Half-Operator (%)"
-msgstr "Mediador (%)"
+msgstr "Semioperador (%)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Half-Operator (rank 2) — Limited moderation duties."
-msgstr "Half-Operator (rank 2) — Limited moderation duties."
+msgstr "Semioperador (rango 2) — Funciones de moderación limitadas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:7
 #, elixir-autogen, elixir-format
@@ -963,14 +915,12 @@ msgstr "Cómo funciona el registro"
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "If no channel is specified, you leave the current channel."
-msgstr "Si no se especifica ningún canal, usted deja el canal actual."
+msgstr "Si no se especifica ningún canal, sales del canal actual."
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "If you change your nick in chat to a registered name you don't own, you have 60 seconds to identify before being force-renamed"
-msgstr ""
-"Si cambias tu nick en chat a un nombre registrado que no posees, tienes 60 "
-"segundos para identificarte antes de ser amenizado por la fuerza"
+msgstr "Si cambias tu apodo en el chat a un nombre registrado que no te pertenece, tienes 60 segundos para identificarte antes de que se te cambie el apodo por la fuerza"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:34
 #, elixir-autogen, elixir-format
@@ -983,102 +933,100 @@ msgstr "Notas importantes"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Invite Only"
-msgstr "Invitar sólo"
+msgstr "Solo por invitación"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Join Command"
-msgstr "Únete al comando"
+msgstr "Comando de unirse"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:146
 #, elixir-autogen, elixir-format
 msgid "Join Restrictions"
-msgstr "Únase a restricciones"
+msgstr "Restricciones para unirse"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:116
 #, elixir-autogen, elixir-format
 msgid "Join Throttle"
-msgstr "Únase a Throttle"
+msgstr "Límite de entradas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Join channel (subject to +i, +k, +l, +R, +b restrictions)"
-msgstr "Únase al canal (sujeto a +i, +k, +l, +R, +b restricciones)"
+msgstr "Unirse al canal (sujeto a las restricciones +i, +k, +l, +R, +b)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Joining a Channel"
-msgstr "Unirse a un Canal"
+msgstr "Unirse a un canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Key"
-msgstr "Tecla"
+msgstr "Clave"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Key Rules"
-msgstr "Reglas clave"
+msgstr "Reglas de la clave"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Kick users of lower rank"
-msgstr "usuarios de Kick de rango inferior"
+msgstr "Expulsar a usuarios de rango inferior"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Leaving a Channel"
-msgstr "Dejando un canal"
+msgstr "Salir de un canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Listing Channels"
-msgstr "Lista de canales"
+msgstr "Listar canales"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:99
 #, elixir-autogen, elixir-format
 msgid "Mode setting"
-msgstr "Ajuste del modo"
+msgstr "Establecer modos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Moderated"
-msgstr "Moderated"
+msgstr "Moderado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Nick Expiration"
-msgstr "Nick Expiration"
+msgstr "Caducidad del apodo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "NickServ is the nickname registration service. It protects your nickname with a password so nobody else can use it."
-msgstr ""
-"NickServ es el servicio de registro de apodos. Protege tu apodo con una "
-"contraseña para que nadie más pueda usarla."
+msgstr "NickServ es el servicio de registro de apodos. Protege tu apodo con una contraseña para que nadie más pueda usarlo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Nicknames expire after"
-msgstr "Apodos expiran después"
+msgstr "Los apodos expiran después de"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "No External"
-msgstr "No externo"
+msgstr "Sin mensajes externos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:109
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "No Knock"
-msgstr "No Knock"
+msgstr "Sin llamar (No Knock)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop (unregister) the channel"
-msgstr "Sólo el fundador puede caer (no registrar) el canal"
+msgstr "Solo el fundador puede eliminar el registro del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:17
 #, elixir-autogen, elixir-format
@@ -1093,12 +1041,12 @@ msgstr "Operador (@)"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Operator (rank 3) — Day-to-day channel management."
-msgstr "Operador (rank 3) — Gestión de canales de día a día."
+msgstr "Operador (rango 3) — Gestión diaria del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Or use the"
-msgstr "O usar el"
+msgstr "O usa el"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:10
 #, elixir-autogen, elixir-format
@@ -1108,7 +1056,7 @@ msgstr "Propietario"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Owner (rank 4) — Full control over the channel."
-msgstr "Propietario (ranco 4) - Control completo sobre el canal."
+msgstr "Propietario (rango 4) — Control total sobre el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:25
 #, elixir-autogen, elixir-format
@@ -1118,14 +1066,12 @@ msgstr "Propietario (~)"
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "Part Command"
-msgstr "Part Command"
+msgstr "Comando PART"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "Persist your settings (notify list, contacts, highlight words, nick colors) across sessions"
-msgstr ""
-"Persiste tus ajustes (notificación de lista, contactos, palabras destacadas,"
-" colores nudos) en las sesiones"
+msgstr "Conserva tus ajustes (lista de avisos, contactos, palabras destacadas, colores de apodos) entre sesiones"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:88
 #, elixir-autogen, elixir-format
@@ -1140,40 +1086,37 @@ msgstr "Protege tu apodo — nadie más puede utilizarlo"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Rank Hierarchy"
-msgstr "Hierarquía Rank"
+msgstr "Jerarquía de rangos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Rank comparison"
-msgstr "Comparación con Rank"
+msgstr "Comparación de rangos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Registered Only"
-msgstr "Registrado únicamente"
+msgstr "Solo registrados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:108
 #, elixir-autogen, elixir-format
 msgid "Registered channels expire after"
-msgstr "Los canales registrados expiran después"
+msgstr "Los canales registrados expiran después de"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Registration happens automatically on the connect screen. When you first connect with a new nickname, you'll be prompted to choose a password. On future visits, you'll enter that password to log in."
-msgstr ""
-"El registro ocurre automáticamente en la pantalla de conexión. Cuando se "
-"conecta con un nuevo apodo, se le pedirá que elija una contraseña. En "
-"futuras visitas, introducirás esa contraseña para iniciar sesión."
+msgstr "El registro ocurre automáticamente en la pantalla de conexión. Cuando te conectes por primera vez con un apodo nuevo, se te pedirá que elijas una contraseña. En futuras visitas, introducirás esa contraseña para entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Regular"
-msgstr "Recursos ordinarios"
+msgstr "Normal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Regular (rank 0) — Standard member, no special privileges."
-msgstr "Regular (rank 0) - Miembro estándar, sin privilegios especiales."
+msgstr "Normal (rango 0) — Miembro estándar, sin privilegios especiales."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:11
@@ -1190,53 +1133,53 @@ msgstr "SOP"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "SOP (Super Operator)"
-msgstr "SOP (Super Operador)"
+msgstr "SOP (Superoperador)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Secret"
-msgstr "Secret"
+msgstr "Secreto"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "Self-actions"
-msgstr "Autoacción"
+msgstr "Acciones propias"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Send messages (unless channel is +m moderated)"
-msgstr "Enviar mensajes (canal inigualable es +m moderado)"
+msgstr "Enviar mensajes (salvo que el canal sea moderado, +m)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Set all channel modes ("
-msgstr "Establecer todos los modos de canal ("
+msgstr "Establecer todos los modos del canal ("
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Speak in moderated (+m) channels"
-msgstr "Habla en canales moderados (+m)"
+msgstr "Hablar en canales moderados (+m)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:185
 #, elixir-autogen, elixir-format
 msgid "Speaking Restrictions"
-msgstr "Restricciones al habla"
+msgstr "Restricciones para hablar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Strip Colors"
-msgstr "Colores de la raya"
+msgstr "Quitar colores"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Topic Lock"
-msgstr "Topic Lock"
+msgstr "Bloqueo de tema"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "User Limit"
-msgstr "Límite de usuario"
+msgstr "Límite de usuarios"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_modes_overview.html.heex:7
 #, elixir-autogen, elixir-format
@@ -1264,24 +1207,22 @@ msgstr "Voz"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Voiced (+)"
-msgstr "Voz (+)"
+msgstr "Con voz (+)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Voiced (rank 1) — Can speak in moderated channels."
-msgstr "Voz (ranco 1) - Puede hablar en canales moderados."
+msgstr "Con voz (rango 1) — Puede hablar en canales moderados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "What Each Rank Can Do"
-msgstr "Lo que cada Rank puede hacer"
+msgstr "Qué puede hacer cada rango"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "When a founder's nick expires, the next-ranked user is promoted to founder (SOP → AOP → VOP)"
-msgstr ""
-"Cuando el nick de un fundador expira, el siguiente usuario es promovido al "
-"fundador (SOP → AOP → VOP)"
+msgstr "Cuando el apodo de un fundador expira, el usuario con el siguiente rango es promovido a fundador (SOP → AOP → VOP)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:8
 #, elixir-autogen, elixir-format
@@ -1296,13 +1237,12 @@ msgstr "¿Por qué registrarse?"
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "You can also manage your registration from inside the chat using the"
-msgstr ""
-"También puede gestionar su registro desde el interior del chat usando el"
+msgstr "También puedes gestionar tu registro desde el chat usando el"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "You must be"
-msgstr "Debes estar"
+msgstr "Debes haberte"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:80
@@ -1313,39 +1253,37 @@ msgstr "Debes ser un"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:140
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ ("
-msgstr "Usted debe ser identificado con NickServ ("
+msgstr "Debes estar identificado con NickServ ("
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Your channel settings (modes, topic) are preserved even when empty"
-msgstr ""
-"Su configuración de canal (modes, tema) se conserva incluso cuando está "
-"vacío"
+msgstr "Los ajustes de tu canal (modos, tema) se conservan incluso cuando está vacío"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "channel operator"
-msgstr "canal operador"
+msgstr "operador de canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "command."
-msgstr "Comando."
+msgstr "comando."
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "of inactivity — connect regularly to keep yours (see"
-msgstr "de inactividad — conectar regularmente para mantener el suyo (ver"
+msgstr "de inactividad — conéctate con regularidad para conservar el tuyo (ver"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "rank than yours. An operator cannot kick another operator."
-msgstr "rango que el tuyo. Un operador no puede patear a otro operador."
+msgstr "rango que el tuyo. Un operador no puede expulsar a otro operador."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "registered user"
-msgstr "Usuario registrado"
+msgstr "usuario registrado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:83
 #, elixir-autogen, elixir-format
@@ -1360,32 +1298,22 @@ msgstr "para registrar un canal"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "— Can manage AOP and VOP lists, set all channel modes, kick and ban users. Automatically gets +o (operator) on join."
-msgstr ""
-"— Puede gestionar las listas AOP y VOP, establecer todos los modos de canal,"
-" iniciar y prohibir usuarios. Automáticamente consigue +o (operador) en "
-"unirse."
+msgstr "— Puede gestionar las listas AOP y VOP, establecer todos los modos de canal, expulsar y vetar usuarios. Recibe automáticamente +o (operador) al unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "— Full control. Can drop the channel, manage all access lists, and cannot be kicked or banned. Automatically gets +q (owner) on join."
-msgstr ""
-"- Control completo. Puede soltar el canal, gestionar todas las listas de "
-"acceso, y no se puede patear o prohibir. Automáticamente consigue +q "
-"(propietario) en unirse."
+msgstr "— Control total. Puede eliminar el canal, gestionar todas las listas de acceso, y no puede ser expulsado ni vetado. Recibe automáticamente +q (propietario) al unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "— Gets +o (operator) automatically on join. Can kick, ban, and set basic modes."
-msgstr ""
-"— Obtiene +o (operador) automáticamente en unirse. Puede patear, prohibir y "
-"establecer modos básicos."
+msgstr "— Recibe +o (operador) automáticamente al unirse. Puede expulsar, vetar y establecer modos básicos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "— Gets +v (voice) automatically on join. Can speak in moderated (+m) channels."
-msgstr ""
-"— Obtiene +v (voz) automáticamente en unirse. Puede hablar en canales "
-"moderados (+m)."
+msgstr "— Recibe +v (voz) automáticamente al unirse. Puede hablar en canales moderados (+m)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:71
 #, elixir-autogen, elixir-format
@@ -1395,17 +1323,17 @@ msgstr "+q Propietario"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "- Auto Operator. Receives operator status on join."
-msgstr "- Operador automático. Recibe el estado del operador en unirse."
+msgstr "- Operador automático. Recibe el estado de operador al unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "- Auto Voice. Receives voice status on join."
-msgstr "- Voz Auto. Recibe el estado de voz en unirse."
+msgstr "- Voz automática. Recibe el estado de voz al unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "- Super Operator. Can manage AOP and VOP entries."
-msgstr "- Super Operador. Puede gestionar las entradas AOP y VOP."
+msgstr "- Superoperador. Puede gestionar las entradas AOP y VOP."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:87
 #, elixir-autogen, elixir-format
@@ -1475,22 +1403,22 @@ msgstr "Listas de acceso"
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Account Dialog"
-msgstr "Diagrama de cuenta"
+msgstr "Diálogo de cuenta"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Add and Remove run the same actions as /cs <level> add <nick> and /cs <level> del <nick>."
-msgstr "Añadir y eliminar ejecutar las mismas acciones que /cs <level> añadir <nick> y /cs <level> del <nick>."
+msgstr "Añadir y Quitar ejecutan las mismas acciones que /cs <level> add <nick> y /cs <level> del <nick>."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "All write actions require NickServ identification."
-msgstr "Todas las acciones de escritura requieren identificación de NickServ."
+msgstr "Todas las acciones de escritura requieren identificarse con NickServ."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Applies only to the current channel"
-msgstr "Se aplica sólo al canal actual"
+msgstr "Se aplica solo al canal actual"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:46
 #, elixir-autogen, elixir-format
@@ -1507,10 +1435,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "ChanServ registration assigns a founder to the current channel and keeps channel ownership, access lists, bans, and settings available after the channel empties or restarts."
-msgstr ""
-"El registro de ChanServ asigna un fundador al canal actual y mantiene la "
-"propiedad del canal, listas de acceso, prohibiciones y ajustes disponibles "
-"después de que el canal se vacía o se reinicia."
+msgstr "El registro de ChanServ asigna un fundador al canal actual y mantiene la propiedad del canal, las listas de acceso, los baneos y los ajustes disponibles después de que el canal se vacíe o se reinicie."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:74
@@ -1528,7 +1453,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
-msgstr "Canal Central"
+msgstr "Centro de canales"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:144
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:54
@@ -1549,23 +1474,17 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Channel Registration"
-msgstr "Registro del Canal"
+msgstr "Registro de canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Channel ownership can be transferred to another member. The current owner becomes an operator and the target receives owner status."
-msgstr ""
-"La propiedad del canal se puede transferir a otro miembro. El propietario "
-"actual se convierte en un operador y el objetivo recibe el estado del "
-"propietario."
+msgstr "La propiedad del canal se puede transferir a otro miembro. El propietario actual pasa a ser operador y el destinatario recibe el estado de propietario."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Channel welcome messages are shown once to each user when they join a channel. Operators can set or clear the message from Channel Central's General tab or with commands."
-msgstr ""
-"Los mensajes de bienvenida de canal se muestran una vez a cada usuario "
-"cuando se unen a un canal. Los operadores pueden configurar o borrar el "
-"mensaje de la pestaña General de Channel Central o con comandos."
+msgstr "Los mensajes de bienvenida del canal se muestran una sola vez a cada usuario cuando se une a un canal. Los operadores pueden establecer o borrar el mensaje desde la pestaña General de Channel Central o con comandos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:24
 #, elixir-autogen, elixir-format
@@ -1580,14 +1499,12 @@ msgstr "Controles"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Disabled Controls"
-msgstr "Controles para discapacitados"
+msgstr "Controles desactivados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Drop Registration confirms before running the same action as /cs drop."
-msgstr ""
-"Registro de la gota confirma antes de ejecutar la misma acción que la gota "
-"de la gota."
+msgstr "Abandonar registro pide confirmación antes de ejecutar la misma acción que /cs drop."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:39
 #, elixir-autogen, elixir-format
@@ -1602,43 +1519,32 @@ msgstr "Identidad y Presencia"
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "Knock Command"
-msgstr "Knock Command"
+msgstr "Comando Knock"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Only the current channel owner (~) can transfer ownership"
-msgstr ""
-"Sólo el propietario del canal actual (~) puede transferir la propiedad"
+msgstr "Solo el propietario actual del canal (~) puede transferir la propiedad"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop channel registration."
-msgstr "Sólo el fundador puede dejar el registro del canal."
+msgstr "Solo el fundador puede eliminar el registro del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Open Channel Central and select Registration to see whether the channel is registered, who founded it, and when it was registered. The same tab provides Register Channel and Drop Registration controls when your permissions allow them."
-msgstr ""
-"Abrir Canal Central y seleccionar Registro para ver si el canal está "
-"registrado, quién lo fundó, y cuando fue registrado. La misma pestaña "
-"proporciona controles de registro de canales y de registro de gotas cuando "
-"sus permisos los permiten."
+msgstr "Abre Channel Central y selecciona Registro para ver si el canal está registrado, quién lo fundó y cuándo se registró. La misma pestaña ofrece los controles Registrar canal y Abandonar registro cuando tus permisos lo permiten."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:99
 #, elixir-autogen, elixir-format
 msgid "Open Channel Central and select the Registration tab to see registration status, register an unregistered channel, drop a channel as founder, and manage SOP, AOP, and VOP access lists."
-msgstr ""
-"Abrir Canal Central y seleccionar la pestaña Registro para ver el estado de "
-"registro, registrar un canal no registrado, soltar un canal como fundador, y"
-" gestionar las listas de acceso SOP, AOP y VOP."
+msgstr "Abre Channel Central y selecciona la pestaña Registro para ver el estado del registro, registrar un canal sin registrar, eliminar un canal como fundador y gestionar las listas de acceso SOP, AOP y VOP."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Open Channel Central for the channel, stay on the General tab, edit the Welcome Message field, then choose Save Welcome. Use Clear Welcome to remove it."
-msgstr ""
-"Open Channel Central para el canal, quédate en la pestaña General, edita el "
-"campo de Mensajes de Bienvenida y luego elige Guardar Bienvenido. Use Clear "
-"Welcome para eliminarlo."
+msgstr "Abre Channel Central del canal, permanece en la pestaña General, edita el campo Mensaje de bienvenida y luego elige Guardar bienvenida. Usa Borrar bienvenida para quitarlo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:9
 #, elixir-autogen, elixir-format
@@ -1664,19 +1570,17 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Register Channel runs the same action as /cs register."
-msgstr ""
-"El Canal de Registro ejecuta la misma acción que el registro de registro de "
-"usuario."
+msgstr "Registrar canal ejecuta la misma acción que /cs register."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Registration Tab"
-msgstr "Tab de registro"
+msgstr "Pestaña Registro"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "Requires channel operator (@) or owner (~) status"
-msgstr "Requiere operador de canal (@) o propietario (~)"
+msgstr "Requiere ser operador (@) o propietario (~) del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:66
@@ -1692,9 +1596,7 @@ msgstr "Los usuarios de SOP pueden gestionar las listas de AOP y VOP."
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "SOP, AOP, and VOP sub-tabs show the same lists as /cs <level> list."
-msgstr ""
-"Los submarinos SOP, AOP y VOP muestran las mismas listas que la lista /cs "
-"<level>."
+msgstr "Las subpestañas SOP, AOP y VOP muestran las mismas listas que /cs <level> list."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:50
 #, elixir-autogen, elixir-format
@@ -1706,22 +1608,17 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "The Registration tab only enables Register Channel for channel operators."
-msgstr ""
-"La pestaña Registro sólo permite el Canal de Registro para los operadores de"
-" canales."
+msgstr "La pestaña Registro solo habilita Registrar canal para los operadores del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "The dialog disables or hides write controls when you are not identified with NickServ or your ChanServ role cannot manage the selected list."
-msgstr ""
-"El diálogo desactiva o oculta los controles de escritura cuando no se "
-"identifica con NickServ o su papel ChanServ no puede gestionar la lista "
-"seleccionada."
+msgstr "El diálogo desactiva u oculta los controles de escritura cuando no te has identificado con NickServ o tu rol en ChanServ no puede gestionar la lista seleccionada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "The target nickname must be present in the channel"
-msgstr "El apodo objetivo debe estar presente en el canal"
+msgstr "El apodo de destino debe estar presente en el canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:42
 #, elixir-autogen, elixir-format
@@ -1731,49 +1628,37 @@ msgstr "Esto no se puede deshacer sin la cooperación del nuevo propietario"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:210
 #, elixir-autogen, elixir-format
 msgid "Transfer Ownership"
-msgstr "Propiedad de la transferencia"
+msgstr "Transferir propiedad"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_permissions.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Transfer ownership to another channel member"
-msgstr "Transfer ownership to another channel member"
+msgstr "Transferir la propiedad a otro miembro del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Use the commands while the channel is the active conversation."
-msgstr "Utilice los comandos mientras el canal es la conversación activa."
+msgstr "Usa los comandos mientras el canal sea la conversación activa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When invite-only is set, users cannot join unless they are invited by an operator. In Channel List, invite-only rows show a +i badge; non-members see Request Access... instead of Join and can send a knock request with an optional message."
-msgstr ""
-"Cuando sólo se establece la invitación, los usuarios no pueden unirse a "
-"menos que sean invitados por un operador. En la lista de canales, las filas "
-"sólo de invitación muestran una placa +i; los no miembros ven el acceso de "
-"solicitud... en lugar de unirse y puede enviar una solicitud de golpe con un"
-" mensaje opcional."
+msgstr "Cuando se activa el modo solo por invitación, los usuarios no pueden unirse a menos que un operador los invite. En la lista de canales, las filas de canales solo por invitación muestran una insignia +i; quienes no son miembros ven Solicitar acceso... en lugar de Unirse y pueden enviar una solicitud de llamada con un mensaje opcional."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_register.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ before ChanServ accepts changes."
-msgstr ""
-"Debes identificarte con NickServ antes de que ChanServ acepte cambios."
+msgstr "Debes identificarte con NickServ antes de que ChanServ acepte los cambios."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "button in the toolbar. Invite-only (+i) channels are marked with a +i badge; select one and choose Request Access... to send a knock request to its operators."
-msgstr ""
-"botón en la barra de herramientas. Únicamente los canales (+i) están "
-"marcados con una placa +i; seleccione uno y seleccione Solicitar acceso... "
-"para enviar una solicitud de golpe a sus operadores."
+msgstr "botón de la barra de herramientas. Los canales solo por invitación (+i) se marcan con una insignia +i; selecciona uno y elige Solicitar acceso... para enviar una solicitud de llamada a sus operadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Open Channel Central for a channel you have joined, then choose Registration after Access Lists. The status area shows whether the channel is registered and who the founder is."
-msgstr ""
-"Abrir Canal Central para un canal que se ha unido, luego elegir Registro "
-"después de Listas de Acceso. El área de estado muestra si el canal está "
-"registrado y quién es el fundador."
+msgstr "Abre Channel Central de un canal al que te hayas unido y elige Registro después de Listas de acceso. El área de estado muestra si el canal está registrado y quién es el fundador."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv.html.heex:110
 #, elixir-autogen, elixir-format
@@ -1783,127 +1668,127 @@ msgstr "%{window} de inactividad"
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_access.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "The Registration tab shows SOP, AOP, and VOP lists as selectable sub-tabs. Users with enough access choose Add to type a nickname into the list, and remove an entry with the button on its row."
-msgstr "La pestaña Registro muestra las listas SOP, AOP y VOP como subpestañas seleccionables. Quien tiene acceso suficiente elige Añadir para escribir un apodo en la lista y quita una entrada con el botón de su fila."
+msgstr "La pestaña Registro muestra las listas SOP, AOP y VOP como subpestañas seleccionables. Quienes tienen acceso suficiente eligen Añadir para escribir un apodo en la lista y quitan una entrada con el botón de su fila."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "A channel can refuse you because of a ban, a key, a user limit, invite-only mode or registered-only mode."
-msgstr "Un canal puede rechazarlo debido a una prohibición, una llave, un límite de usuario, un modo solo de invitación o un modo solo registrado."
+msgstr "Un canal puede rechazarte por un baneo, una clave, un límite de usuarios, el modo solo por invitación o el modo solo para registrados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "A channel name starts with # and has no spaces. It can be up to 50 characters long."
-msgstr "Un nombre de canal comienza con # y no tiene espacios. Puede ser de hasta 50 caracteres."
+msgstr "El nombre de un canal empieza por # y no tiene espacios. Puede tener hasta 50 caracteres."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "A guest, or a person using a registered nickname without identifying, is refused with a message that the channel needs a registered nickname."
-msgstr "Un invitado, o una persona que utiliza un apodo registrado sin identificar, se niega con un mensaje que el canal necesita un apodo registrado."
+msgstr "Un invitado, o una persona que usa un apodo registrado sin identificarse, es rechazado con un mensaje que indica que el canal requiere un apodo registrado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "A knock is a short request to join, sent to the operators of an invite-only channel. Turn knocks off when the channel is closed to new members, or when knock requests become noise or spam. Operators can still invite people directly."
-msgstr "Un golpe es una petición corta para unirse, enviado a los operadores de un canal sólo para invitar. Apaga cuando el canal está cerrado a nuevos miembros, o cuando las solicitudes de golpe se convierten en ruido o spam. Los operadores todavía pueden invitar a la gente directamente."
+msgstr "Una llamada es una breve solicitud para unirse, enviada a los operadores de un canal solo por invitación. Desactiva las llamadas cuando el canal esté cerrado a nuevos miembros o cuando las solicitudes se conviertan en ruido o spam. Los operadores aún pueden invitar directamente a las personas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "A knock is shown only to operators and owners who are in the channel. You can knock on the same channel once per minute."
-msgstr "Un golpe se muestra sólo a los operadores y propietarios que están en el canal. Puedes golpear el mismo canal una vez por minuto."
+msgstr "Una llamada solo se muestra a los operadores y propietarios que están en el canal. Puedes llamar al mismo canal una vez por minuto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "A new channel starts without the lock. In a registered channel the lock and the topic are saved and come back after a restart."
-msgstr "Un nuevo canal comienza sin la cerradura. En un canal registrado la cerradura y el tema se guardan y regresan después de un reinicio."
+msgstr "Un canal nuevo comienza sin el bloqueo. En un canal registrado, el bloqueo y el tema se guardan y se recuperan tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "A new channel starts without this mode. In a registered channel the mode is saved and comes back after a restart."
-msgstr "Un nuevo canal comienza sin este modo. En un canal registrado el modo se guarda y regresa después de un reinicio."
+msgstr "Un canal nuevo comienza sin este modo. En un canal registrado, el modo se guarda y se recupera tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "A new message replaces the old one. Members who are looking at the channel when a new message is set get a short notice."
-msgstr "Un nuevo mensaje reemplaza al viejo. Los miembros que están mirando el canal cuando se establece un nuevo mensaje reciben un breve aviso."
+msgstr "Un mensaje nuevo reemplaza al anterior. Los miembros que están viendo el canal cuando se establece un mensaje nuevo reciben un breve aviso."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "A person who joins sees the message as a line that starts with Welcome, visible only to them."
-msgstr "Una persona que se une ve el mensaje como una línea que comienza con Welcome, visible sólo para ellos."
+msgstr "Una persona que se une ve el mensaje como una línea que empieza con Welcome, visible solo para ella."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "A person who joins without the key, or with the wrong key, is refused with a bad key error."
-msgstr "Una persona que se une sin la llave, o con la llave equivocada, es rechazada con un error clave malo."
+msgstr "Una persona que se une sin la clave, o con una clave incorrecta, es rechazada con un error de clave incorrecta."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "A regular member who tries to speak gets an error that says they need voice."
-msgstr "Un miembro regular que intenta hablar recibe un error que dice que necesitan voz."
+msgstr "Un miembro normal que intenta hablar recibe un error que indica que necesita voz."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Add a second owner when you run a channel together with someone, so both of you have full control. A channel can have more than one owner at the same time. To hand the channel over and step down yourself, use a transfer instead."
-msgstr "Añade un segundo propietario cuando ejecutas un canal junto con alguien, así que ambos tienen el control completo. Un canal puede tener más de un propietario al mismo tiempo. Para entregar el canal y bajarse, utilice una transferencia en su lugar."
+msgstr "Añade un segundo propietario cuando gestionas un canal junto con otra persona, de modo que ambos tengáis el control total. Un canal puede tener más de un propietario al mismo tiempo. Para entregar el canal y dejar de ser propietario, usa una transferencia en su lugar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Allow 3 joins per minute"
-msgstr "Permitir 3 uniones por minuto"
+msgstr "Permitir 3 entradas por minuto"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Allow 5 joins per 10 seconds"
-msgstr "Permitir 5 uniones por 10 segundos"
+msgstr "Permitir 5 entradas cada 10 segundos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Allow 5 joins per 30 seconds"
-msgstr "Permitir 5 uniones por 30 segundos"
+msgstr "Permitir 5 entradas cada 30 segundos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "An invitation adds the nickname to the channel's invite exceptions. That nickname can then join for as long as the exception exists. An operator can remove it at any time."
-msgstr "Una invitación añade el apodo a las excepciones de invitación del canal. Ese apodo puede unirse durante tanto tiempo como exista la excepción. Un operador puede eliminarlo en cualquier momento."
+msgstr "Una invitación añade el apodo a las excepciones de invitación del canal. Ese apodo puede unirse mientras exista la excepción. Un operador puede quitarla en cualquier momento."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "An invitation does not get around the limit. Bots in the channel count as members."
-msgstr "Una invitación no se acerca al límite. Las botas en el canal cuentan como miembros."
+msgstr "Una invitación no evita el límite. Los bots del canal cuentan como miembros."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "An invitation does not replace a key or get around a user limit."
-msgstr "Una invitación no sustituye una llave o se desplaza alrededor de un límite de usuario."
+msgstr "Una invitación no sustituye una clave ni evita un límite de usuarios."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "An invitation does not replace the key. An invited person still needs it to join."
-msgstr "Una invitación no reemplaza la clave. Una persona invitada todavía necesita que se una."
+msgstr "Una invitación no sustituye la clave. Una persona invitada sigue necesitándola para unirse."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "An unregistered channel closes when the last person leaves, and its topic and modes are lost. Register it with ChanServ to keep it, its settings and its access list."
-msgstr "Un canal no registrado cierra cuando la última persona sale, y su tema y sus modos se pierden. Regístrelo con ChanServ para mantenerlo, sus configuraciones y su lista de acceso."
+msgstr "Un canal no registrado se cierra cuando sale la última persona, y se pierden su tema y sus modos. Regístralo con ChanServ para conservarlo, junto con sus ajustes y su lista de acceso."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Anyone else who tries to join is refused with a message that the channel is invite-only."
-msgstr "Cualquiera que trate de unirse se niega con un mensaje de que el canal es sólo de invitación."
+msgstr "Cualquier otra persona que intente unirse es rechazada con un mensaje que indica que el canal es solo por invitación."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Ask the operators to let you in"
-msgstr "Pídale a los operadores que le dejen entrar"
+msgstr "Pide a los operadores que te dejen entrar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Both numbers must be whole numbers greater than zero. If the value is not valid, the throttle does not change."
-msgstr "Ambos números deben ser números enteros mayores que cero. Si el valor no es válido, el acelerador no cambia."
+msgstr "Ambos números deben ser enteros mayores que cero. Si el valor no es válido, el límite de entradas no cambia."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Bots are never throttled, but their joins are counted."
-msgstr "Las botas nunca se rompen, pero sus uniones se cuentan."
+msgstr "Los bots nunca se limitan, pero sus entradas se cuentan."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:40
 #, elixir-autogen, elixir-format
@@ -1913,27 +1798,27 @@ msgstr "Cambiar el tema cuando el tema está bloqueado."
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Channel Central and the slow command always allow 5 joins in the number of seconds you choose. Use the mode command to pick a different count."
-msgstr "Channel Central and the slow command always allow 5 joins in the number of seconds you choose. Use the mode command to pick a different count."
+msgstr "Channel Central y el comando slow siempre permiten 5 entradas en el número de segundos que elijas. Usa el comando mode para elegir un número distinto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable color stripping"
-msgstr "Deshabilitación de color"
+msgstr "Desactivar el filtrado de colores"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable invite only"
-msgstr "Invitación deshabilitada solamente"
+msgstr "Desactivar solo por invitación"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable moderated mode"
-msgstr "Modo moderado deshabilitado"
+msgstr "Desactivar el modo moderado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable no external messages"
-msgstr "Desactivar mensajes externos"
+msgstr "Desactivar sin mensajes externos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:8
 #, elixir-autogen, elixir-format
@@ -1943,87 +1828,87 @@ msgstr "Desactivar el modo no-knock"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable registered-only mode"
-msgstr "Desactivar el modo solo registrado"
+msgstr "Desactivar el modo solo registrados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Disable topic lock"
-msgstr "Cierre de tema deshabilitado"
+msgstr "Desactivar el bloqueo del tema"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Each member holds one rank at a time. Half-operator sits above voice and below operator."
-msgstr "Cada miembro tiene un rango a la vez. Medio operador se sienta por encima de la voz y por debajo del operador."
+msgstr "Cada miembro tiene un solo rango a la vez. El semioperador está por encima de la voz y por debajo del operador."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Each member holds one rank at a time. Half-operators and above can kick, and operators and above can ban. Both only work on members of a lower rank."
-msgstr "Cada miembro tiene un rango a la vez. La mitad de los operadores y arriba pueden empezar, y los operadores y arriba pueden prohibir. Ambos sólo trabajan en miembros de rango inferior."
+msgstr "Cada miembro tiene un solo rango a la vez. Los semioperadores y superiores pueden expulsar, y los operadores y superiores pueden vetar. Ambas acciones solo funcionan con miembros de rango inferior."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Each member holds one rank at a time. Operator status given with this command is not kept when the person leaves."
-msgstr "Cada miembro tiene un rango a la vez. El estado del operador dado con este comando no se mantiene cuando la persona sale."
+msgstr "Cada miembro tiene un solo rango a la vez. El estado de operador otorgado con este comando no se conserva cuando la persona sale."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Each member holds one rank at a time. Voice sits above regular members and below half-operators."
-msgstr "Cada miembro tiene un rango a la vez. La voz se encuentra por encima de los miembros regulares y por debajo de los media-operadores."
+msgstr "Cada miembro tiene un solo rango a la vez. La voz está por encima de los miembros normales y por debajo de los semioperadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Each person sees it once per session. Leaving and joining again in the same session does not show it again."
-msgstr "Cada persona lo ve una vez por sesión. Salir y unirse de nuevo en el mismo período de sesiones no lo muestra de nuevo."
+msgstr "Cada persona lo ve una vez por sesión. Salir y volver a unirse en la misma sesión no lo muestra de nuevo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable color stripping"
-msgstr "Activar desnudamiento de color"
+msgstr "Activar el filtrado de colores"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable invite only"
-msgstr "Invitar sólo"
+msgstr "Activar solo por invitación"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable moderated mode"
-msgstr "Modo moderado"
+msgstr "Activar el modo moderado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable no external messages"
-msgstr "No se pueden enviar mensajes externos"
+msgstr "Activar «sin mensajes externos»"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Enable no-knock mode"
-msgstr "Activar el modo no-knock"
+msgstr "Activar el modo sin llamadas (no-knock)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable registered-only mode"
-msgstr "Activar el modo solo registrado"
+msgstr "Activar el modo solo usuarios registrados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Enable topic lock"
-msgstr "Cierre de tema enable"
+msgstr "Activar el bloqueo del tema"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Even with knocks allowed, each person can knock on the same channel only once per minute."
-msgstr "Incluso con golpes permitidos, cada persona puede golpear en el mismo canal sólo una vez por minuto."
+msgstr "Incluso con las llamadas permitidas, cada persona solo puede llamar al mismo canal una vez por minuto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Even without this mode, a person must be in the channel to send messages to it. Someone who is not a member is always refused."
-msgstr "Incluso sin este modo, una persona debe estar en el canal para enviarle mensajes. Alguien que no es miembro siempre es rechazado."
+msgstr "Incluso sin este modo, una persona debe estar en el canal para enviarle mensajes. A quien no es miembro siempre se le rechaza."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Everyone in a channel sees the same conversation. A channel usually has a theme, a topic shown at the top, and a few people who look after it."
-msgstr "Todo el mundo en un canal ve la misma conversación. Un canal generalmente tiene un tema, un tema mostrado en la parte superior, y algunas personas que lo cuidan."
+msgstr "Todos los que están en un canal ven la misma conversación. Un canal suele tener un tema, un asunto mostrado en la parte superior y algunas personas que se encargan de él."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:17
@@ -2035,7 +1920,7 @@ msgstr "Dar operador a Alice"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Give voice to Alice"
-msgstr "Dale voz a Alice"
+msgstr "Dar voz a Alice"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:18
@@ -2046,27 +1931,27 @@ msgstr "Dar voz a un usuario"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Give voice to the guests of a talk, the people asking questions, or trusted regulars. In a moderated channel they can speak while everyone else listens. Voice gives no other power. A voiced user cannot kick, ban or change modes."
-msgstr "Dar voz a los invitados de una charla, la gente haciendo preguntas, o los regulares de confianza. En un canal moderado pueden hablar mientras todo el mundo escucha. La voz no da otro poder. Un usuario con voz no puede patear, prohibir o cambiar los modos."
+msgstr "Da voz a los invitados de una charla, a quienes hacen preguntas o a habituales de confianza. En un canal moderado pueden hablar mientras los demás escuchan. La voz no da ningún otro poder. Un usuario con voz no puede expulsar, vetar ni cambiar modos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Half-operator is a helper rank. Give it to people who should keep a conversation in order but should not control the channel itself. They can remove a troublemaker and manage who speaks, while the settings stay with operators and owners."
-msgstr "El medio operador es un ayudante. Dáselo a la gente que debe mantener una conversación en orden pero no debe controlar el canal en sí. Pueden quitar un problemático y manejar quién habla, mientras que la configuración se queda con operadores y propietarios."
+msgstr "El semioperador es un rango de ayudante. Dáselo a quienes deban mantener el orden en una conversación pero no controlar el canal en sí. Pueden expulsar a un alborotador y gestionar quién habla, mientras que los ajustes quedan en manos de operadores y propietarios."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Half-operators can speak in a moderated channel without voice."
-msgstr "Half-operators can speak in a moderated channel without voice."
+msgstr "Los semioperadores pueden hablar en un canal moderado sin voz."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Half-operators cannot set or clear the welcome message."
-msgstr "Los media-operadores no pueden establecer ni aclarar el mensaje de bienvenida."
+msgstr "Los semioperadores no pueden establecer ni borrar el mensaje de bienvenida."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Half-operators, operators and owners can give voice to members who should speak."
-msgstr "Media-operadores, operadores y propietarios pueden dar voz a los miembros que deben hablar."
+msgstr "Los semioperadores, operadores y propietarios pueden dar voz a los miembros que deban hablar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:23
@@ -2085,7 +1970,7 @@ msgstr "Cómo funciona"
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "If the channel does not exist yet, joining creates it. The first person in a new channel becomes its owner and can set its modes."
-msgstr "Si el canal aún no existe, unirse lo crea. La primera persona en un nuevo canal se convierte en su propietario y puede establecer sus modos."
+msgstr "Si el canal aún no existe, al unirte se crea. La primera persona en un canal nuevo se convierte en su propietario y puede establecer sus modos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:45
 #, elixir-autogen, elixir-format
@@ -2095,17 +1980,17 @@ msgstr "Si la persona no está en el canal, la transferencia falla y nada cambia
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "In a registered channel the key is saved and comes back after a restart."
-msgstr "En un canal registrado la llave se salva y vuelve después de un reinicio."
+msgstr "En un canal registrado la clave se guarda y vuelve tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "In a registered channel the limit is saved and comes back after a restart."
-msgstr "En un canal registrado el límite se salva y vuelve después de un reinicio."
+msgstr "En un canal registrado el límite se guarda y vuelve tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "In a registered channel the mode and the invite exceptions are saved and come back after a restart."
-msgstr "En un canal registrado el modo y las excepciones de invitación se guardan y regresan después de un reinicio."
+msgstr "En un canal registrado el modo y las excepciones de invitación se guardan y vuelven tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:65
@@ -2115,47 +2000,47 @@ msgstr "En un canal registrado el modo y las excepciones de invitación se guard
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "In a registered channel the mode is saved and comes back after a restart."
-msgstr "In a registered channel the mode is saved and comes back after a restart."
+msgstr "En un canal registrado el modo se guarda y vuelve tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "In a registered channel the throttle is saved and comes back after a restart."
-msgstr "En un canal registrado el acelerador se salva y regresa después de un reinicio."
+msgstr "En un canal registrado la limitación de entradas se guarda y vuelve tras un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "In a registered channel, a transfer does not change the ChanServ founder or access list. Ranks given on joining still come from that list."
-msgstr "En un canal registrado, una transferencia no cambia el fundador de ChanServ o la lista de acceso. Los Ranks dados por unirse todavía vienen de esa lista."
+msgstr "En un canal registrado, una transferencia no cambia el fundador de ChanServ ni la lista de acceso. Los rangos otorgados al unirse siguen proviniendo de esa lista."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "In a registered channel, add people to the ChanServ voice list to give them voice each time they join."
-msgstr "En un canal registrado, agregue gente a la lista de voz ChanServ para darles voz cada vez que se unen."
+msgstr "En un canal registrado, añade personas a la lista de voz de ChanServ para darles voz cada vez que se unan."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "In a registered channel, people on the ChanServ operator list become operators each time they join."
-msgstr "En un canal registrado, las personas de la lista de operadores ChanServ se convierten en operadores cada vez que se unen."
+msgstr "En un canal registrado, las personas de la lista de operadores de ChanServ se convierten en operadores cada vez que se unen."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "In a registered channel, people on the ChanServ voice list receive voice when they join."
-msgstr "En un canal registrado, las personas en la lista de voz ChanServ reciben voz cuando se unen."
+msgstr "En un canal registrado, las personas de la lista de voz de ChanServ reciben voz cuando se unen."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "In a registered channel, the founder and the people on the ChanServ %{level} list become owners each time they join."
-msgstr "En un canal registrado, el fundador y la gente de la lista ChanServ %{level} se convierten en propietarios cada vez que se unen."
+msgstr "En un canal registrado, el fundador y las personas de la lista %{level} de ChanServ se convierten en propietarios cada vez que se unen."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "In an unregistered channel, the owner rank goes to whoever joins the empty channel first. Register the channel with ChanServ to keep it."
-msgstr "En un canal no registrado, el rango del propietario va a quien se une al canal vacío primero. Registrar el canal con ChanServ para mantenerlo."
+msgstr "En un canal no registrado, el rango de propietario va a quien primero se une al canal vacío. Registra el canal con ChanServ para conservarlo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "In the Channel List, people who are not in the channel see a placeholder row with the number of users. The name and the topic are not shown."
-msgstr "En la Lista de Canales, las personas que no están en el canal ven una fila con el número de usuarios. El nombre y el tema no se muestran."
+msgstr "En la lista de canales, las personas que no están en el canal ven una fila genérica con el número de usuarios. No se muestran el nombre ni el tema."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:17
 #, elixir-autogen, elixir-format
@@ -2165,84 +2050,84 @@ msgstr "Invitar a Alice al canal actual"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Invite people to an invite-only channel and see knock requests."
-msgstr "Invitar a la gente a un canal de invitación y ver las solicitudes de golpe."
+msgstr "Invita a personas a un canal solo por invitación y consulta las solicitudes de acceso (knock)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Join Throttle (+j)"
-msgstr "Únete a Throttle (+j)"
+msgstr "Límite de entradas (+j)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Join a channel that has a key"
-msgstr "Únete a un canal que tiene una clave"
+msgstr "Unirse a un canal que tiene clave"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Join with key"
-msgstr "Únase con llave"
+msgstr "Unirse con clave"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Kick and ban members of lower rank: half-operators, voiced users and regular members."
-msgstr "Kick and ban members of lower rank: half-operators, voiced users and regular members."
+msgstr "Expulsa y veta a miembros de rango inferior: semioperadores, usuarios con voz y miembros normales."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Knocking only works on invite-only channels. Without invite-only mode, this mode has no visible effect."
-msgstr "El golpe solo funciona en canales de invitación. Sin modo sólo de invitación, este modo no tiene efecto visible."
+msgstr "Llamar a la puerta (knock) solo funciona en canales solo por invitación. Sin el modo solo por invitación, este modo no tiene ningún efecto visible."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Limits how many users can join the channel within a time window. Format is count:seconds. For example, %{example} allows 5 joins per 10 seconds."
-msgstr "Limita cuántos usuarios pueden unirse al canal dentro de una ventana de tiempo. El formato es conteo: segundos. Por ejemplo, %{example} permite 5 uniones por 10 segundos."
+msgstr "Limita cuántos usuarios pueden unirse al canal dentro de un intervalo de tiempo. El formato es cantidad:segundos. Por ejemplo, %{example} permite 5 entradas cada 10 segundos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Lowering the limit never removes anyone. People already inside stay in the channel."
-msgstr "Bajar el límite nunca elimina a nadie. La gente ya está en el canal."
+msgstr "Bajar el límite nunca expulsa a nadie. Las personas que ya están dentro se quedan en el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Make Alice a half-operator"
-msgstr "Haz de Alice un medio operador"
+msgstr "Convertir a Alice en semioperadora"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Make Alice an owner"
-msgstr "Haz de Alice un propietario"
+msgstr "Convertir a Alice en propietaria"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:26
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "Make Alice the owner and become an operator"
-msgstr "Hacer de Alice el propietario y convertirse en un operador"
+msgstr "Convertir a Alice en propietaria y pasar a ser operador"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Make channel private"
-msgstr "Hacer el canal privado"
+msgstr "Hacer privado el canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Make channel secret"
-msgstr "Hacer el secreto del canal"
+msgstr "Hacer secreto el canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Make trusted people operators so the channel is looked after when you are away. Operators keep order, welcome newcomers and handle trouble. Give the rank only to people you trust, because operators can also make other operators."
-msgstr "Haga operadores de personas de confianza para que el canal se cuide cuando usted está lejos. Los operadores mantienen el orden, dan la bienvenida a los recién llegados y manejan problemas. Dar el rango sólo a las personas en las que confías, porque los operadores también pueden hacer otros operadores."
+msgstr "Nombra operadores a personas de confianza para que el canal esté atendido cuando no estés. Los operadores mantienen el orden, dan la bienvenida a los recién llegados y se ocupan de los problemas. Concede el rango solo a personas de confianza, porque los operadores también pueden nombrar a otros operadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Members are not affected. To limit what members can say, use moderated mode instead."
-msgstr "Los miembros no se ven afectados. Para limitar lo que los miembros pueden decir, use el modo moderado."
+msgstr "Los miembros no se ven afectados. Para limitar lo que pueden decir los miembros, usa el modo moderado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Members keep reading everything, and they can still join and leave."
-msgstr "Los miembros siguen leyendo todo, y todavía pueden unirse y salir."
+msgstr "Los miembros siguen leyéndolo todo y pueden seguir entrando y saliendo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:32
 #, elixir-autogen, elixir-format
@@ -2252,27 +2137,27 @@ msgstr "Los miembros del canal ven el nombre real y el tema como de costumbre."
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Messages sent before the mode was set keep their formatting. The channel topic is not changed."
-msgstr "Los mensajes enviados antes de que se estableciera el modo mantienen su formato. El tema del canal no se cambia."
+msgstr "Los mensajes enviados antes de activar el modo conservan su formato. El tema del canal no cambia."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Messages written in Markdown are also turned into plain text."
-msgstr "Los mensajes escritos en Markdown también se convierten en texto simple."
+msgstr "Los mensajes escritos en Markdown también se convierten en texto sin formato."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Only channel operators and owners can set or remove the key."
-msgstr "Sólo los operadores y propietarios de canales pueden establecer o eliminar la llave."
+msgstr "Solo los operadores y propietarios del canal pueden establecer o quitar la clave."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Only channel operators and owners can set or remove the limit."
-msgstr "Sólo los operadores y propietarios de canales pueden establecer o eliminar el límite."
+msgstr "Solo los operadores y propietarios del canal pueden establecer o quitar el límite."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Only channel operators and owners can set or remove the throttle."
-msgstr "Sólo los operadores y propietarios de canales pueden establecer o eliminar el acelerador."
+msgstr "Solo los operadores y propietarios del canal pueden establecer o quitar el límite de entradas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:56
@@ -2284,92 +2169,92 @@ msgstr "Sólo los operadores y propietarios de canales pueden establecer o elimi
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Only channel operators and owners can set or remove this mode."
-msgstr "Sólo los operadores y propietarios de canales pueden configurar o eliminar este modo."
+msgstr "Solo los operadores y propietarios del canal pueden establecer o quitar este modo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Only channel operators and owners can turn the lock on or off."
-msgstr "Sólo los operadores y propietarios de canales pueden encender o apagar la cerradura."
+msgstr "Solo los operadores y propietarios del canal pueden activar o desactivar el bloqueo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Only operators and owners can give or remove half-operator status. The person must be in the channel."
-msgstr "Sólo los operadores y propietarios pueden dar o eliminar el estatus de medio operador. La persona debe estar en el canal."
+msgstr "Solo los operadores y propietarios pueden dar o quitar el estado de semioperador. La persona debe estar en el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Only operators and owners can give or remove operator status. The person must be in the channel."
-msgstr "Sólo los operadores y propietarios pueden dar o eliminar el estado del operador. La persona debe estar en el canal."
+msgstr "Solo los operadores y propietarios pueden dar o quitar el estado de operador. La persona debe estar en el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Operators and owners can invite people. Half-operators cannot. The invited person must be online and not already in the channel."
-msgstr "Los operadores y propietarios pueden invitar a la gente. Los operarios no pueden. La persona invitada debe estar en línea y no ya en el canal."
+msgstr "Los operadores y propietarios pueden invitar a personas. Los semioperadores no. La persona invitada debe estar en línea y no estar ya en el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Operators can also open Channel Central, go to the Modes tab, tick Invite Only and choose Apply Modes."
-msgstr "Operators can also open Channel Central, go to the Modes tab, tick Invite Only and choose Apply Modes."
+msgstr "Los operadores también pueden abrir Channel Central, ir a la pestaña Modes, marcar Invite Only y elegir Apply Modes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Operators can also open Channel Central, go to the Modes tab, tick Key, type the key and choose Apply Modes."
-msgstr "Operators can also open Channel Central, go to the Modes tab, tick Key, type the key and choose Apply Modes."
+msgstr "Los operadores también pueden abrir Channel Central, ir a la pestaña Modes, marcar Key, escribir la clave y elegir Apply Modes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Operators can also open Channel Central, go to the Modes tab, tick Limit, type the number and choose Apply Modes."
-msgstr "Operators can also open Channel Central, go to the Modes tab, tick Limit, type the number and choose Apply Modes."
+msgstr "Los operadores también pueden abrir Channel Central, ir a la pestaña Modes, marcar Limit, escribir el número y elegir Apply Modes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Operators can also open Channel Central, go to the Modes tab, tick Moderated and choose Apply Modes."
-msgstr "Operators can also open Channel Central, go to the Modes tab, tick Moderated and choose Apply Modes."
+msgstr "Los operadores también pueden abrir Channel Central, ir a la pestaña Modes, marcar Moderated y elegir Apply Modes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Operators can also open Channel Central, go to the Modes tab, tick Topic Lock and choose Apply Modes."
-msgstr "Operators can also open Channel Central, go to the Modes tab, tick Topic Lock and choose Apply Modes."
+msgstr "Los operadores también pueden abrir Channel Central, ir a la pestaña Modes, marcar Topic Lock y elegir Apply Modes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Operators cannot give or remove owner status. Only owners can do that."
-msgstr "Los operadores no pueden dar o eliminar el estado del propietario. Sólo los propietarios pueden hacer eso."
+msgstr "Los operadores no pueden dar ni quitar el estado de propietario. Solo los propietarios pueden hacerlo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Owner status given with this command is not kept when the person leaves the channel."
-msgstr "El estado del propietario dado con este comando no se mantiene cuando la persona sale del canal."
+msgstr "El estado de propietario otorgado con este comando no se conserva cuando la persona sale del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "People already in the channel are not removed."
-msgstr "Las personas que ya están en el canal no son eliminadas."
+msgstr "Las personas que ya están en el canal no son expulsadas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "People already in the channel stay there when you set or change the key."
-msgstr "La gente ya en el canal se queda allí cuando se establece o cambia la llave."
+msgstr "Las personas que ya están en el canal se quedan en él cuando estableces o cambias la clave."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "People can still type formatting. The server removes it before anyone sees the message."
-msgstr "La gente todavía puede escribir formato. El servidor lo elimina antes de que alguien vea el mensaje."
+msgstr "Las personas aún pueden escribir con formato. El servidor lo elimina antes de que alguien vea el mensaje."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Private mode does not hide the channel from whois or the hover card. Use secret mode if the name must not appear there."
-msgstr "El modo privado no oculta el canal de whois o la tarjeta de hover. Utilice el modo secreto si el nombre no debe aparecer allí."
+msgstr "El modo privado no oculta el canal en whois ni en la tarjeta emergente. Usa el modo secreto si el nombre no debe aparecer ahí."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Private mode does not stop anyone from joining. A person who types the name can still enter."
-msgstr "El modo privado no impide que nadie se una. Una persona que escribe el nombre todavía puede entrar."
+msgstr "El modo privado no impide que nadie se una. Una persona que escriba el nombre aún puede entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Ranks last while people stay in the channel. In an unregistered channel, if you leave after the transfer while others are still inside, you come back as a regular member."
-msgstr "Los Ranks duran mientras la gente se queda en el canal. En un canal no registrado, si te vas después de la transferencia mientras otros todavía están dentro, vuelves como miembro regular."
+msgstr "Los rangos duran mientras las personas permanecen en el canal. En un canal no registrado, si sales después de la transferencia mientras otros siguen dentro, vuelves como miembro normal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:89
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:64
@@ -2385,24 +2270,24 @@ msgstr "Quitar la clave del canal"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Remove half-operator from Alice"
-msgstr "Quitar medio operador de Alice"
+msgstr "Quitar medio operador a Alice"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Remove join throttle"
-msgstr "Retire el acelerador"
+msgstr "Quitar el límite de entradas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Remove operator from Alice"
-msgstr "Quitar el operador de Alice"
+msgstr "Quitar operador a Alice"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_q.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Remove owner from Alice"
-msgstr "Eliminar propietario de Alice"
+msgstr "Quitar propietario a Alice"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:16
 #, elixir-autogen, elixir-format
@@ -2422,13 +2307,13 @@ msgstr "Quitar el mensaje de bienvenida"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Remove user limit"
-msgstr "Eliminar el límite de usuario"
+msgstr "Quitar el límite de usuarios"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Remove voice from Alice"
-msgstr "Retire la voz de Alice"
+msgstr "Quitar la voz a Alice"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:50
@@ -2453,22 +2338,22 @@ msgstr "Reglas y límites"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Saving an empty field also removes the message."
-msgstr "Salvar un campo vacío también elimina el mensaje."
+msgstr "Guardar un campo vacío también elimina el mensaje."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Secret channels are not listed for people outside them. Private channels are listed without their name."
-msgstr "Los canales secretos no están listados para personas fuera de ellos. Los canales privados se enumeran sin su nombre."
+msgstr "Los canales secretos no aparecen en la lista para quienes no están en ellos. Los canales privados aparecen sin su nombre."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Secret mode does not stop anyone from joining. A person who types the name can still enter."
-msgstr "El modo secreto no impide que nadie se una. Una persona que escribe el nombre todavía puede entrar."
+msgstr "El modo secreto no impide que nadie se una. Una persona que escriba el nombre aún puede entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Set and remove channel modes, and give or take operator, half-operator and voice."
-msgstr "Establecer y eliminar los modos de canal, y dar o tomar operador, medio operador y voz."
+msgstr "Establece y quita modos de canal, y da o quita operador, medio operador y voz."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:12
 #, elixir-autogen, elixir-format
@@ -2478,7 +2363,7 @@ msgstr "Establecer clave del canal"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Set limit to 25 users"
-msgstr "Establecer límite a 25 usuarios"
+msgstr "Establecer el límite en 25 usuarios"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:31
 #, elixir-autogen, elixir-format
@@ -2488,13 +2373,13 @@ msgstr "Establecer el mensaje de bienvenida"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Set the welcome message and pin messages."
-msgstr "Establecer el mensaje de bienvenida y los mensajes de pin."
+msgstr "Establecer el mensaje de bienvenida y fijar mensajes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Share links and link previews do not show the channel name."
-msgstr "Compartir enlaces y enlaces no muestran el nombre del canal."
+msgstr "Los enlaces para compartir y las vistas previas de enlaces no muestran el nombre del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:65
 #, elixir-autogen, elixir-format
@@ -2509,7 +2394,7 @@ msgstr "La lista de canales no muestra ninguna fila para el canal a las personas
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "The check runs only when someone joins."
-msgstr "El cheque solo funciona cuando alguien se une."
+msgstr "La comprobación solo se realiza cuando alguien se une."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:39
@@ -2534,17 +2419,17 @@ msgstr "El comando funciona en el canal que estás mirando. Todo el mundo en el 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "The key is one word. It must match exactly, so upper and lower case letters matter."
-msgstr "La clave es una palabra. Debe coincidir exactamente, así que las letras mayúsculas e inferiores importan."
+msgstr "La clave es una sola palabra. Debe coincidir exactamente, así que las mayúsculas y las minúsculas importan."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The letter is an upper case K. The command changes the channel you are looking at. You do not type the channel name."
-msgstr "La carta es un caso superior K. El comando cambia el canal que estás mirando. No escribes el nombre del canal."
+msgstr "La letra es una K mayúscula. El comando cambia el canal que estás viendo. No escribes el nombre del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "The letter is an upper case R. The command changes the channel you are looking at. You do not type the channel name."
-msgstr "La carta es un caso superior R. El comando cambia el canal que estás mirando. No escribes el nombre del canal."
+msgstr "La letra es una R mayúscula. El comando cambia el canal que estás viendo. No escribes el nombre del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:33
 #, elixir-autogen, elixir-format
@@ -2554,27 +2439,27 @@ msgstr "El límite debe ser un número entero mayor que cero. Si el número no e
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "The message is saved without its formatting. Turning the mode off later does not bring the colors back."
-msgstr "El mensaje se guarda sin su formato. Apagar el modo más tarde no trae los colores de vuelta."
+msgstr "El mensaje se guarda sin su formato. Desactivar el modo más tarde no devuelve los colores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "The message is saved, so it stays after a restart."
-msgstr "El mensaje se guarda, así que se queda después de un reinicio."
+msgstr "El mensaje se guarda, así que se conserva después de un reinicio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "The mode comes from classic IRC, where people outside a channel could send text into it. Set it when you want the channel modes to state clearly that only members may speak."
-msgstr "El modo viene del clásico IRC, donde la gente fuera de un canal podría enviar texto en él. Establecelo cuando desea que los modos de canal digan claramente que sólo los miembros pueden hablar."
+msgstr "El modo viene del IRC clásico, donde las personas ajenas a un canal podían enviar texto a él. Actívalo cuando quieras que los modos del canal indiquen claramente que solo los miembros pueden hablar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "The mode command changes the channel you are looking at. You do not type the channel name."
-msgstr "El comando modo cambia el canal que estás mirando. No escribes el nombre del canal."
+msgstr "El comando de modo cambia el canal que estás viendo. No escribes el nombre del canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "The operators see nothing. The person who knocks gets an error that says knocking is disabled for the channel."
-msgstr "Los operadores no ven nada. La persona que llama recibe un error que dice que golpear es deshabilitado para el canal."
+msgstr "Los operadores no ven nada. La persona que llama a la puerta recibe un error que dice que llamar está desactivado para el canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:28
 #, elixir-autogen, elixir-format
@@ -2589,147 +2474,147 @@ msgstr "La persona debe estar en el canal. El comando cambia el canal que estás
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "The person who set the message is not shown it when they join."
-msgstr "La persona que fijó el mensaje no se muestra cuando se unen."
+msgstr "A la persona que fijó el mensaje no se le muestra cuando se une."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "The rank is not kept when the person leaves the channel. ChanServ access lists have no half-operator level, so give it again with the command when needed."
-msgstr "El rango no se mantiene cuando la persona sale del canal. Las listas de acceso ChanServ no tienen un nivel de medio operador, así que de nuevo con el comando cuando sea necesario."
+msgstr "El rango no se conserva cuando la persona sale del canal. Las listas de acceso de ChanServ no tienen un nivel de semioperador, así que vuelve a otorgarlo con el comando cuando sea necesario."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The server counts the joins made within the chosen number of seconds. When the count reaches the limit, the next person is refused and asked to try again shortly."
-msgstr "El servidor cuenta los enlaces realizados dentro del número elegido de segundos. Cuando el conteo alcanza el límite, se rechaza a la siguiente persona y se le pide que vuelva a intentarlo en breve."
+msgstr "El servidor cuenta las entradas realizadas dentro del número de segundos elegido. Cuando el recuento alcanza el límite, se rechaza a la siguiente persona y se le pide que vuelva a intentarlo en breve."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "The throttle applies to every person who joins, operators and owners included. Only bots are exempt."
-msgstr "El acelerador se aplica a cada persona que se une, operadores y propietarios incluidos. Sólo los bots están exentos."
+msgstr "La limitación se aplica a todas las personas que se unen, incluidos operadores y propietarios. Solo los bots están exentos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "The topic is the line shown above the messages of a channel. Everyone who joins reads it first. Lock it when the topic carries rules, links or an announcement that should not be edited by any member."
-msgstr "El tema es la línea que se muestra por encima de los mensajes de un canal. Todo el que se une lo lee primero. Bloquee cuando el tema lleva reglas, enlaces o un anuncio que no debe ser editado por ningún miembro."
+msgstr "El tema es la línea que se muestra encima de los mensajes de un canal. Todo el que se une lo lee primero. Bloquéalo cuando el tema contenga reglas, enlaces o un anuncio que ningún miembro deba editar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_h.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "They cannot change a locked topic, invite people, set the welcome message or pin messages."
-msgstr "No pueden cambiar un tema cerrado, invitar a la gente, establecer el mensaje de bienvenida o mensajes de pin."
+msgstr "No pueden cambiar un tema bloqueado, invitar a personas, establecer el mensaje de bienvenida ni fijar mensajes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "To get in, register your nickname with NickServ, identify, and then join again."
-msgstr "Para entrar, registre su apodo con NickServ, identifique y luego únase de nuevo."
+msgstr "Para entrar, registra tu apodo con NickServ, identifícate y luego únete de nuevo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "To remove the key, you do not need to type it again."
-msgstr "Para eliminar la llave, no necesita escribirla de nuevo."
+msgstr "Para quitar la clave, no necesitas escribirla de nuevo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Transfer ownership when you hand a channel over to someone else, for example when you step back from running it. You keep operator status, so you can still help. If you only want to share control, give the other person owner status instead and stay an owner yourself."
-msgstr "Transfiera la propiedad cuando usted entrega un canal a otra persona, por ejemplo cuando usted retrocede de ejecutarlo. Usted mantiene el estado del operador, así que todavía puede ayudar. Si sólo quieres compartir el control, dale a la otra persona el estado de propietario y manténgase como propietario."
+msgstr "Transfiere la propiedad cuando entregues un canal a otra persona, por ejemplo cuando dejes de administrarlo. Conservas el estado de operador, así que aún puedes ayudar. Si solo quieres compartir el control, da a la otra persona el estado de propietario y sigue siendo propietario tú también."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Use a key when you want to share access with a word instead of inviting each person. Anyone who knows the key can join. Anyone who does not know it is turned away."
-msgstr "Utilice una clave cuando desea compartir el acceso con una palabra en lugar de invitar a cada persona. Cualquiera que sepa la llave puede unirse. Cualquiera que no sepa que es rechazado."
+msgstr "Usa una clave cuando quieras compartir el acceso con una palabra en lugar de invitar a cada persona. Cualquiera que conozca la clave puede unirse. Cualquiera que no la conozca es rechazado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Use a user limit to keep a room small. It helps when a channel is meant for a team, a class or a game group. It also slows down a crowd that arrives all at once."
-msgstr "Use a user limit to keep a room small. It helps when a channel is meant for a team, a class or a game group. It also slows down a crowd that arrives all at once."
+msgstr "Usa un límite de usuarios para mantener una sala pequeña. Ayuda cuando un canal está pensado para un equipo, una clase o un grupo de juego. También frena a una multitud que llega de golpe."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_j.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Use it against join floods, when many nicknames enter at once to spam or disrupt a channel. Normal visitors rarely notice it, because people usually arrive a few at a time."
-msgstr "Úsalo contra las inundaciones, cuando muchos apodos entren inmediatamente al spam o interrumpan un canal. Los visitantes normales rara vez lo notan, porque la gente generalmente llega unos pocos a la vez."
+msgstr "Úsalo contra las inundaciones de entradas, cuando muchos apodos entran a la vez para hacer spam o molestar en un canal. Los visitantes normales rara vez lo notan, porque la gente suele llegar de a pocos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_i.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it for a closed group, such as a team, a staff room or a private game table. Every new member needs an operator to say yes first."
-msgstr "Úsalo para un grupo cerrado, como un equipo, una sala de personal o una mesa de juego privada. Cada nuevo miembro necesita un operador para decir sí primero."
+msgstr "Úsalo para un grupo cerrado, como un equipo, una sala del personal o una mesa de juego privada. Cada nuevo miembro necesita que un operador diga que sí primero."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it for talks, interviews, question sessions and announcements. A few people speak and everyone else listens. It is also a quick way to calm a channel during a flood or a heated argument."
-msgstr "Úsalo para charlas, entrevistas, sesiones de preguntas y anuncios. Algunas personas hablan y todos los demás escuchan. También es una manera rápida de calmar un canal durante una inundación o un argumento calentado."
+msgstr "Úsalo para charlas, entrevistas, sesiones de preguntas y anuncios. Unas pocas personas hablan y todos los demás escuchan. También es una forma rápida de calmar un canal durante una inundación de mensajes o una discusión acalorada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Use it to greet newcomers with what they need to know: what the channel is about, its rules, or where to start. The topic stays visible to everyone all the time. The welcome message is a private note that each person reads once, as they arrive."
-msgstr "Úsalo para saludar a los recién llegados con lo que necesitan saber: de qué se trata el canal, de sus reglas o de dónde empezar. El tema permanece visible para todos todo el tiempo. El mensaje de bienvenida es una nota privada que cada persona lee una vez, cuando llegan."
+msgstr "Úsalo para dar la bienvenida a los recién llegados con lo que necesitan saber: de qué trata el canal, sus reglas o por dónde empezar. El tema permanece visible para todos todo el tiempo. El mensaje de bienvenida es una nota privada que cada persona lee una sola vez, al llegar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it to keep out guests and throwaway nicknames. A registered nickname is protected by a password, so the same name always belongs to the same person. This makes bans and access lists more reliable, and it slows down spam from new names."
-msgstr "Úsalo para mantener a los invitados y tirar apodos. Un apodo registrado está protegido por una contraseña, por lo que el mismo nombre siempre pertenece a la misma persona. Esto hace que las prohibiciones y las listas de acceso sean más fiables, y ralentiza el spam de nuevos nombres."
+msgstr "Úsalo para mantener fuera a los invitados y a los apodos desechables. Un apodo registrado está protegido por una contraseña, así que el mismo nombre siempre pertenece a la misma persona. Esto hace que los baneos y las listas de acceso sean más fiables, y frena el spam de nombres nuevos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_c.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it when colored or bold text makes a channel hard to read. It is also useful against people who abuse colors to draw attention. Every message then looks the same, as plain text."
-msgstr "Úsalo cuando el texto de color o negrita hace que un canal sea difícil de leer. También es útil contra personas que abusan de los colores para llamar la atención. Cada mensaje entonces se ve igual, como texto simple."
+msgstr "Úsalo cuando el texto de colores o en negrita dificulta la lectura de un canal. También es útil contra quienes abusan de los colores para llamar la atención. Así, todos los mensajes se ven iguales, como texto sin formato."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it when it is fine for people to know that a room exists, but its name and topic should not be advertised. If the channel should not appear in the list at all, use secret mode instead."
-msgstr "Use it when it is fine for people to know that a room exists, but its name and topic should not be advertised. If the channel should not appear in the list at all, use secret mode instead."
+msgstr "Úsalo cuando no importa que la gente sepa que una sala existe, pero su nombre y su tema no deben anunciarse. Si el canal no debe aparecer en la lista en absoluto, usa en su lugar el modo secreto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Use it when the existence of the channel itself should stay hidden. Only people who already know the exact name can find it. Combine it with invite-only mode or a key to also control who may enter."
-msgstr "Úsalo cuando la existencia del canal en sí debe permanecer oculta. Sólo las personas que ya saben el nombre exacto pueden encontrarlo. Combinelo con el modo sólo de invitación o una clave para también controlar quién puede entrar."
+msgstr "Úsalo cuando la existencia del propio canal deba permanecer oculta. Solo las personas que ya conocen el nombre exacto pueden encontrarlo. Combínalo con el modo solo por invitación o con una clave para controlar también quién puede entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Voice given with this command lasts while the person stays in the channel. It is not kept when they leave."
-msgstr "La voz dada con este comando dura mientras la persona permanece en el canal. No se guarda cuando se van."
+msgstr "La voz otorgada con este comando dura mientras la persona permanece en el canal. No se conserva cuando sale."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Voiced users are marked with a voice icon in the user list."
-msgstr "Los usuarios con voz están marcados con un icono de voz en la lista de usuarios."
+msgstr "Los usuarios con voz se marcan con un icono de voz en la lista de usuarios."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_o.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "What operators can do"
-msgstr "Qué operadores pueden hacer"
+msgstr "Qué pueden hacer los operadores"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "What others see"
-msgstr "Lo que otros ven"
+msgstr "Lo que ven los demás"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "What stays hidden"
-msgstr "Lo que queda escondido"
+msgstr "Lo que permanece oculto"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_nk.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "When %{mode} is set, every %{command} attempt is refused. This is useful for invite-only channels that do not want to receive join requests."
-msgstr "Cuando se establece %{mode}, se rechaza cada intento %{command}. Esto es útil para canales de invitación únicos que no quieren recibir solicitudes de ensamblaje."
+msgstr "Cuando %{mode} está activado, se rechaza todo intento de %{command}. Esto es útil para canales solo por invitación que no quieren recibir solicitudes de entrada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_m.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When a channel is moderated, only owners, operators, half-operators and voiced users can send messages. Regular members can still read but not write."
-msgstr "Cuando un canal se modera, sólo los propietarios, operadores, media-operadores y usuarios con voz pueden enviar mensajes. Los miembros regulares todavía pueden leer pero no escribir."
+msgstr "Cuando un canal está moderado, solo los propietarios, operadores, semioperadores y usuarios con voz pueden enviar mensajes. Los miembros normales pueden leer, pero no escribir."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "When someone looks up a member with whois or the hover card, the channel is left out unless the viewer is in it too."
-msgstr "Cuando alguien mira a un miembro con whois o la tarjeta de hover, el canal se deja fuera a menos que el espectador esté en él también."
+msgstr "Cuando alguien consulta a un miembro con whois o con la tarjeta emergente, el canal se omite a menos que quien consulta también esté en él."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_r.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "When someone tries to join, the server checks whether they are identified with NickServ right now."
-msgstr "Cuando alguien intenta unirse, el servidor comprueba si están identificados con NickServ ahora mismo."
+msgstr "Cuando alguien intenta unirse, el servidor comprueba si en ese momento está identificado con NickServ."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_l.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "When the channel has as many members as the limit, the next person who tries to join is refused with a message that the channel is full."
-msgstr "Cuando el canal tiene tantos miembros como el límite, la siguiente persona que intenta unirse es rechazada con un mensaje que el canal está lleno."
+msgstr "Cuando el canal tiene tantos miembros como el límite, a la siguiente persona que intente unirse se le rechaza con un mensaje que indica que el canal está lleno."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_transfer_ownership.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:8
@@ -2751,17 +2636,17 @@ msgstr "Cuando el canal tiene tantos miembros como el límite, la siguiente pers
 #: lib/retro_hex_chat_web/controllers/help_content/mode_v.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "When to use it"
-msgstr "Cuándo utilizarlo"
+msgstr "Cuándo usarlo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "With the lock, only owners and operators can change it. Half-operators, voiced users and regular members get an error."
-msgstr "Con la cerradura, sólo los propietarios y operadores pueden cambiarla. Media-operadores, usuarios con voz y miembros regulares reciben un error."
+msgstr "Con el bloqueo activado, solo los propietarios y operadores pueden cambiarlo. Los semioperadores, los usuarios con voz y los miembros normales reciben un error."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_n.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "With the mode set, the refusal says that the channel does not accept external messages."
-msgstr "Con el sistema de modo, la negativa dice que el canal no acepta mensajes externos."
+msgstr "Con el modo activado, el rechazo indica que el canal no acepta mensajes externos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:26
 #, elixir-autogen, elixir-format
@@ -2776,17 +2661,17 @@ msgstr "Puedes agregar un breve adiós después del nombre del canal. Todos en e
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "You can be in a limited number of channels at once. The default is 10, and the server administrator can change it."
-msgstr "Usted puede estar en un número limitado de canales a la vez. El predeterminado es 10, y el administrador del servidor puede cambiarlo."
+msgstr "Puedes estar en un número limitado de canales a la vez. El valor predeterminado es 10, y el administrador del servidor puede cambiarlo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_p.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "A channel cannot be private and secret at the same time. To switch, remove secret mode first, then set private mode:"
-msgstr "Un canal no puede ser privado y secreto al mismo tiempo. Para cambiar, eliminar el modo secreto primero, luego establecer el modo privado:"
+msgstr "Un canal no puede ser privado y secreto al mismo tiempo. Para cambiar, quita primero el modo secreto y luego establece el modo privado:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_s.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "A channel cannot be secret and private at the same time. To switch, remove private mode first, then set secret mode:"
-msgstr "Un canal no puede ser secreto y privado al mismo tiempo. Para cambiar, eliminar el modo privado primero, luego establecer el modo secreto:"
+msgstr "Un canal no puede ser secreto y privado al mismo tiempo. Para cambiar, quita primero el modo privado y luego establece el modo secreto:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/mode_t.html.heex:39
 #, elixir-autogen, elixir-format
@@ -2796,7 +2681,7 @@ msgstr "Cualquiera en el canal todavía puede leer el tema. El comando sin texto
 #: lib/retro_hex_chat_web/controllers/help_content/channels.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Join a public channel"
-msgstr "Únase a un canal público"
+msgstr "Unirse a un canal público"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_welcome_message.html.heex:34
 #, elixir-autogen, elixir-format
@@ -2806,22 +2691,22 @@ msgstr "El comando sin texto también elimina el mensaje:"
 #: lib/retro_hex_chat_web/controllers/help_content/mode_k.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "To join a keyed channel each time you connect, add it to your auto-join list with its key:"
-msgstr "Para unirte a un canal clave cada vez que conectas, añádalo a tu lista de contactos automáticos con su clave:"
+msgstr "Para unirte a un canal con clave cada vez que te conectes, añádelo a tu lista de unión automática con su clave:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "\"Alice\" and \"alice\" are the same nickname."
-msgstr "\"Alice\" y \"alicia\" son el mismo apodo."
+msgstr "\"Alice\" y \"alice\" son el mismo apodo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Capital letters do not matter"
-msgstr "Capital letters do not matter"
+msgstr "Las mayúsculas no importan"
 
 #: lib/retro_hex_chat_web/controllers/help_content/nickserv.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "It is shown as you type it."
-msgstr "Se muestra como lo escribes."
+msgstr "Se muestra tal como lo escribes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:74
@@ -2847,7 +2732,7 @@ msgstr "/cs category news"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "A channel nobody gave a category shows no plaque."
-msgstr "Un canal al que nadie dio categoría no muestra etiqueta."
+msgstr "Un canal al que nadie ha asignado una categoría no muestra etiqueta."
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:46
 #, elixir-autogen, elixir-format
@@ -2857,7 +2742,7 @@ msgstr "Categoría, que ve el fundador, hace lo mismo que /cs category. Los dem�
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "ChanServ in Channel Central"
-msgstr "ChanServ en Canal Central"
+msgstr "ChanServ en Central del canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/chanserv_ui.html.heex:78
 #, elixir-autogen, elixir-format
@@ -2867,7 +2752,7 @@ msgstr "Categorías de canal"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Only the founder can set it, and only on a registered channel. Dropping the registration takes it away."
-msgstr "Solo el fundador puede fijarla, y solo en un canal registrado. Anular el registro la quita."
+msgstr "Solo el fundador puede establecerla, y solo en un canal registrado. Eliminar el registro la quita."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:25
 #, elixir-autogen, elixir-format
@@ -2877,7 +2762,7 @@ msgstr "Reglas y límites"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Setting It"
-msgstr "Cómo fijarla"
+msgstr "Cómo establecerla"
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:17
 #, elixir-autogen, elixir-format
@@ -2887,14 +2772,14 @@ msgstr "Las categorías"
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "The Retro Games channels are about games."
-msgstr "Los canales de los Juegos retro tratan de juegos."
+msgstr "Los canales de Juegos retro tratan de juegos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "The founder of a registered channel chooses it with /cs category followed by one of the names below, or under Channel Central ▸ Registration ▸ Category. /cs category none takes it away, and /cs category alone shows the current one."
-msgstr "El fundador de un canal registrado la elige con /cs category seguido de uno de los nombres de abajo, o en Canal Central ▸ Registro ▸ Categoría. /cs category none la quita, y /cs category solo muestra la actual."
+msgstr "El fundador de un canal registrado la elige con /cs category seguido de uno de los nombres siguientes, o en Canal Central ▸ Registro ▸ Categoría. /cs category none la quita, y /cs category solo muestra la actual."
 
 #: lib/retro_hex_chat_web/controllers/help_content/channel_categories.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "A channel can carry a small coloured plaque beside its name that says what it is about — news, games, sport — so a list of rooms can be read at a glance. It sits ahead of the channel's language flag in its tab, the conversations list, the channel list and above the conversation."
-msgstr "Un canal puede llevar una pequeña etiqueta de color junto a su nombre que dice de qué trata — noticias, juegos, deportes —, para que una lista de salas se entienda de un vistazo. Va antes de la bandera de idioma del canal en su pestaña, en la lista de conversaciones, en la lista de canales y encima de la conversación."
+msgstr "Un canal puede llevar una pequeña etiqueta de color junto a su nombre que indica de qué trata — noticias, juegos, deportes —, para que una lista de salas se pueda leer de un vistazo. Va antes de la bandera de idioma del canal en su pestaña, en la lista de conversaciones, en la lista de canales y encima de la conversación."

@@ -1581,14 +1581,6 @@ msgstr "啟用自動 whois,即可在使用者上線時自動查詢其資訊。"
 msgid "Enhanced History"
 msgstr "進階歷史記錄"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
-#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Enter:"
@@ -6555,7 +6547,7 @@ msgstr "計數器只會顯示在較寬的螢幕上。在手機上為節省空間
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
-msgstr "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
+msgstr "計數器會告訴你,在撰寫長訊息之前還剩多少空間。你可以及時縮短內容,或是拆成兩則訊息,而不是等到最後才發現。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_paste_dialog.html.heex:48
 #, elixir-autogen, elixir-format
@@ -7097,3 +7089,12 @@ msgstr "效能與使用情況監控"
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
 "為了讓應用程式保持快速並捕捉錯誤，你的瀏覽器會向我們自己的伺服器傳送效能量測（頁面載入與回應速度）和未攔截的錯誤報告。使用情況透過 Google Analytics 統計。不會收集任何訊息內容。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"

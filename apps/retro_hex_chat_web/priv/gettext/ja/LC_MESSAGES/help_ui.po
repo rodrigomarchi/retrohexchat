@@ -3517,17 +3517,17 @@ msgstr "描画"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "ファイル > チャンネルに投稿… では、チャンネルに表示されるとおりのアートを確認できます。アートは 1 つのブロックとして届き、各文字は列の位置を保ちます。狭い画面ではブロックが横にスクロールします。編集 > コピーを選ぶと、カラーコード付きのアートがクリップボードにコピーされます。"
+msgstr "ファイル > チャンネルに投稿… を選ぶと、チャンネルに表示されるとおりのアートがそのまま確認できます。アートは1つのブロックとして届き、すべての文字が自分の桁に収まります。画面が狭い場合は、ブロックを横にスクロールします。編集 > コピー を選ぶと、アートがカラーコードつきでクリップボードにコピーされます。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
-msgstr "ファイル > チャンネルに投稿… では、絵、投稿先の参加中の会話、任意のテキスト 1 行を指定します。絵は画像として届き、すべてのピクセルがくっきりした正方形のままになるよう拡大されます。"
+msgstr "ファイル > チャンネルに投稿… では、絵、投稿先の会話、任意の一行テキストを指定できます。絵は画像として届き、すべてのピクセルが鮮明な正方形のまま見えるように拡大されます。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "File starts a new drawing of 32, 64 or 128 pixels a side, saves it to your computer as a PNG, posts it, or opens it in ASCII Art. Edit undoes and redoes each stroke and clears the drawing. View shows or hides the grid and zooms in and out."
-msgstr "ファイルは、32、64、128ピクセルの新たな描画を開始します。 PNG、投稿、またはアスキーアートで開きます。 各ストロークを編集し、描画をクリアします。 ショーを表示したり、グリッドとズームアウトを非表示にします。"
+msgstr "ファイル では、1辺が32、64、128ピクセルの新しい絵を作成したり、絵をPNGとしてお使いのコンピューターに保存したり、投稿したり、アスキーアート で開いたりできます。編集 では、ストロークごとに元に戻す・やり直すができ、絵を消去することもできます。表示 では、グリッドの表示と非表示、拡大と縮小を切り替えられます。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:25
 #, elixir-autogen, elixir-format
@@ -3548,7 +3548,7 @@ msgstr "知っておくべきこと"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
-msgstr "ヘックスペイントは16チャットカラーでピクセルアートを描き、チャンネルやプライベートな会話に写真を投稿します。 スタートから開く > アクセサリー > ヘックスペイント、デスクトップ上のアクセサリフォルダ、または/paintを入力することによって。"
+msgstr "ヘックスペイント は、チャットの16色を使ってドット絵を描き、その絵をチャンネルまたはプライベートな会話に投稿できます。スタート > アクセサリ > ヘックスペイント、デスクトップのアクセサリフォルダー、または /paint と入力して開きます。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
 #, elixir-autogen, elixir-format
@@ -3628,7 +3628,7 @@ msgstr "局を探す"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Hex Radio needs an account: visitors are asked to register"
-msgstr "Hex Radioを使うにはアカウントが必要です。訪問者は登録するよう案内されます"
+msgstr "Hex Radio にはアカウントが必要です。訪問者には登録をお願いしています"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:2
 #, elixir-autogen, elixir-format
@@ -3638,12 +3638,12 @@ msgstr "Hex Radioは、世界中のインターネットラジオ局を再生し
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Minimize the window and the music keeps playing; close it and it stops"
-msgstr "ウィンドウを最小化しても音楽は再生され続けます。閉じると停止します"
+msgstr "ウィンドウを最小化しても音楽は流れ続けます。閉じると止まります"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Space plays or stops and M mutes, while the window has the focus"
-msgstr "ウィンドウにフォーカスがあるとき、スペースキーで再生/停止、Mキーでミュートします"
+msgstr "ウィンドウにフォーカスがあるとき、Space で再生・停止、M でミュートできます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:91
 #, elixir-autogen, elixir-format
@@ -3663,7 +3663,7 @@ msgstr "プレーヤー"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "The star adds the station to your favorites, or takes it out; favorites are kept in this browser"
-msgstr "星をクリックすると、その局がお気に入りに追加されます。もう一度クリックすると外れます。お気に入りはこのブラウザーに保存されます"
+msgstr "星をクリックすると、放送局がお気に入りに追加され、もう一度クリックすると外れます。お気に入りはこのブラウザーに保存されます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:46
 #, elixir-autogen, elixir-format
@@ -3713,9 +3713,9 @@ msgstr "RetroHexChatのデスクトップは1つだけです。チャットも�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
-msgstr "直線、四角形、楕円（枠のみ・塗りつぶし）: 押してドラッグし、離します。ドラッグ中は図形が表示されます"
+msgstr "線、四角形、楕円を、枠のみまたは塗りつぶしで描けます。押してドラッグし、離すと確定します。ドラッグ中は図形が表示されます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "Hex Paint タブは、Hex Paint で開いている絵を 1 文字に 2 ピクセルで描きます。64 または 128 ピクセルの絵は 1 つのメッセージに収まるよう縮小されます。Hex Paint の「ファイル > アスキーアートで開く」から直接ここに来られます。"
+msgstr "ヘックスペイントタブでは、ヘックスペイントで開いている画像を1文字につき2ピクセルで描画します。64ピクセルまたは128ピクセルの絵は、1つのメッセージに収まるよう縮小されます。ヘックスペイントのアスキーアートで「ファイル > 開く」を選ぶと、ここに直接移動します"

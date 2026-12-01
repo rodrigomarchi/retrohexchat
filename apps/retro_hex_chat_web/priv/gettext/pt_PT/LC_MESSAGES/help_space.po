@@ -24,39 +24,32 @@ msgstr "Ciclo de Vida"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening Space"
-msgstr "Espaço de Abertura"
+msgstr "A Abrir o Espaço"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "A landed hit staggers the target and deals damage. Hurt characters show a slim health bar under their name; it disappears once they are back at full health."
-msgstr ""
-"Um ataque de terra abala o alvo e causa danos. Personagens feridos mostram "
-"uma barra de saúde fina sob seu nome; desaparece uma vez que eles estão de "
-"volta em plena saúde."
+msgstr "Um golpe certeiro faz o alvo cambalear e causa dano. As personagens feridas mostram uma barra de vida fina por baixo do nome; desaparece quando voltam à vida completa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "At zero HP a character is knocked down and stays on the ground for a few seconds — they cannot move, attack or be attacked while down. They then get back up on their own with full health, ready for the next round."
-msgstr ""
-"A zero HP, um personagem é derrubado e permanece no chão por alguns segundos"
-" — eles não podem se mover, atacar ou ser atacados enquanto estão no chão. "
-"Então eles voltam por conta própria com plena saúde, prontos para a próxima "
-"rodada."
+msgstr "Com zero PV, a personagem é derrubada e fica no chão durante alguns segundos — não pode mover-se, atacar nem ser atacada enquanto estiver caída. Depois levanta-se sozinha com a vida cheia, pronta para a ronda seguinte."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Attacking"
-msgstr "Ataque"
+msgstr "Atacar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Knockouts"
-msgstr "Nocautes"
+msgstr "Derrubes"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Taking hits and health"
-msgstr "Tomar golpes e saúde"
+msgstr "Receber golpes e vida"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_card.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_share.html.heex:23
@@ -107,7 +100,7 @@ msgstr "Porquê um separador próprio"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_tab.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "A space has no beginning and no end: it is a place, so bookmarking its address takes you back to it later. Opening it asks the same questions either way — a channel's space wants you in that channel, and a private space belongs to its two people. The tab always shows a way back to the chat along its bottom edge."
-msgstr "Um espaço não começa nem termina: é um lugar, por isso guardar o endereço nos favoritos leva-o de volta mais tarde. Abri-lo faz as mesmas perguntas de sempre — o espaço de um canal quer que esteja nesse canal, e um espaço privado é das suas duas pessoas. O separador mostra sempre um caminho de volta ao chat na margem inferior."
+msgstr "Um espaço não tem princípio nem fim: é um lugar, por isso guardar o seu endereço nos favoritos leva-o de volta mais tarde. Abri-lo faz as mesmas perguntas de qualquer forma — o espaço de um canal quer que esteja nesse canal, e um espaço privado é das suas duas pessoas. O separador mostra sempre um caminho de volta à conversa na margem inferior."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:2
 #, elixir-autogen, elixir-format
@@ -122,7 +115,7 @@ msgstr "O mapa é desenhado continuamente e, dentro da conversa, dividia o naveg
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:111
 #, elixir-autogen, elixir-format
 msgid "The world itself is runtime state: it wakes when the first person walks in and stops when the last one leaves. What outlives it is the card that walking into an empty one posts in the conversation, which becomes the record of how long the gathering ran and how many people came. The address is a place and never expires."
-msgstr "O mundo em si é estado de runtime: acorda quando a primeira pessoa entra e para quando a última sai. O que lhe sobrevive é o cartão que entrar num espaço vazio publica na conversa, e que se torna o registo de quanto tempo o encontro durou e quantas pessoas passaram. O endereço é um lugar e nunca expira."
+msgstr "O mundo em si é estado de execução: acorda quando a primeira pessoa entra e para quando a última sai. O que lhe sobrevive é o cartão que entrar num espaço vazio publica na conversa, e que se torna o registo de quanto tempo o encontro durou e quantas pessoas passaram. O endereço é um lugar e nunca expira."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_tab.html.heex:41
 #, elixir-autogen, elixir-format
@@ -132,7 +125,7 @@ msgstr "Quem está no espaço agora"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_card.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Once everybody has gone"
-msgstr "Depois de toda a gente ir embora"
+msgstr "Depois de toda a gente se ir embora"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_card.html.heex:26
 #, elixir-autogen, elixir-format
@@ -162,7 +155,7 @@ msgstr "Quem publica um"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_tab.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "A space always runs in a browser tab of its own. Space, beside the conversation's tabs, does not open it: it puts the space's card in the conversation, and Join on that card is what opens the tab. The map gets the whole window, and the conversation stays exactly where it was."
-msgstr "Um space corre sempre num separador próprio do navegador. O botão Space, ao lado dos separadores da conversa, não o abre: põe o cartão do space na conversa, e é o Entrar desse cartão que abre o separador. O mapa fica com a janela inteira, e a conversa continua exatamente onde estava."
+msgstr "Um espaço corre sempre num separador próprio do navegador. O botão Espaço, ao lado dos separadores da conversa, não o abre: põe o cartão do espaço na conversa, e é o Entrar desse cartão que abre o separador. O mapa fica com a janela inteira, e a conversa continua exatamente onde estava."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_tab.html.heex:25
 #, elixir-autogen, elixir-format
@@ -172,22 +165,22 @@ msgstr "Uma porta, e ela é o cartão"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_tab.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Pressing Space a second time does not post a second card: the conversation already has the one that matters, and the answer says so. Everything that leads into a space leads through that card, so nobody walks into a place the conversation was never told about."
-msgstr "Carregar em Space uma segunda vez não publica um segundo cartão: a conversa já tem o que importa, e a resposta di-lo. Tudo o que leva a um space passa por esse cartão, por isso ninguém entra num sítio de que a conversa nunca soube."
+msgstr "Carregar em Espaço uma segunda vez não publica um segundo cartão: a conversa já tem o que importa, e a resposta di-lo. Tudo o que leva a um espaço passa por esse cartão, por isso ninguém entra num sítio de que a conversa nunca soube."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_card.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "The same card becomes the record of what happened: how long the gathering ran, and how many different people came. The address itself does not expire — a space is a place — so the entry beside the tabs still posts a card for it, and the next person in starts a new gathering."
-msgstr "O mesmo cartão torna-se o registo do que aconteceu: quanto durou o encontro e quantas pessoas diferentes vieram. O endereço em si não expira — um espaço é um lugar —, por isso a entrada ao lado dos separadores continua a abri-lo, e a próxima pessoa a entrar começa um novo encontro com um cartão só dele."
+msgstr "O mesmo cartão torna-se o registo do que aconteceu: quanto durou o encontro e quantas pessoas diferentes vieram. O endereço em si não expira — um espaço é um lugar —, por isso a entrada ao lado dos separadores continua a publicar um cartão para ele, e a próxima pessoa a entrar começa um novo encontro."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "%{join} on the card asks first, then opens the map in a browser tab of its own."
-msgstr "%{join} no cartão pede primeiro, em seguida, abre o mapa em uma guia de navegador próprio."
+msgstr "%{join} no cartão pede confirmação primeiro e, em seguida, abre o mapa num separador próprio do navegador."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "The conversation stays exactly where it was, and %{chat} at the bottom of the space returns to it."
-msgstr "A conversa fica exatamente onde estava, e %{chat} no fundo do espaço retorna para ele."
+msgstr "A conversa fica exatamente onde estava, e %{chat} no fundo do espaço volta a ela."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:24
 #, elixir-autogen, elixir-format
@@ -197,7 +190,7 @@ msgstr "Não há comando para o mapa: o cartão é a porta."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "The %{space} button next to the tabs puts the space's card in the conversation."
-msgstr "O botão %{space} ao lado das abas coloca o cartão do espaço na conversa."
+msgstr "O botão %{space} ao lado dos separadores coloca o cartão do espaço na conversa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:14
 #, elixir-autogen, elixir-format
@@ -207,27 +200,27 @@ msgstr "/me works there too. Every other command is typed in the chat, where its
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "A Space has a line along its bottom edge for talking. What you type there is said in the conversation the space belongs to, and pops up as a speech bubble over your character for everyone standing in the space."
-msgstr "Um espaço tem uma linha ao longo de sua borda inferior para falar. O que você digita lá é dito na conversa a que o espaço pertence, e aparece como uma bolha de fala sobre seu personagem para todos em pé no espaço."
+msgstr "Um espaço tem uma linha ao longo da borda inferior para conversar. O que escreves lá é dito na conversa a que o espaço pertence, e aparece como um balão de fala sobre a tua personagem para todos os que estão no espaço."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Changing inside"
-msgstr "Mudar para dentro"
+msgstr "Mudar lá dentro"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Characters in a Space can spar with each other. Combat is friendly by design: a knockout never has any lasting effect."
-msgstr "Personagens num espaço podem lutar uns com os outros. Combate é amigável por design: um nocaute nunca tem qualquer efeito duradouro."
+msgstr "As personagens num espaço podem lutar umas com as outras. O combate é amigável por conceção: um nocaute nunca tem qualquer efeito duradouro."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Choose a character and you are in. Move with the arrow keys, WASD or the on-screen pad; the server validates every step, so the edges of the islands and the things standing on them block movement for everyone equally."
-msgstr "Escolha um personagem e você está dentro. Mova-se com as teclas de seta, WASD ou o bloco na tela; o servidor valida cada passo, de modo que as bordas das ilhas e as coisas em pé sobre elas bloqueiam o movimento para todos igualmente."
+msgstr "Escolhe uma personagem e já estás dentro. Move-te com as teclas de seta, WASD ou o bloco no ecrã; o servidor valida cada passo, pelo que as margens das ilhas e as coisas que estão sobre elas bloqueiam o movimento de todos por igual."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Saying something"
-msgstr "A dizer alguma coisa"
+msgstr "Dizer alguma coisa"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:46
 #, elixir-autogen, elixir-format
@@ -237,44 +230,44 @@ msgstr "Conversa"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Talking in a Space"
-msgstr "Falar num Espaço"
+msgstr "Conversar num Espaço"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "The channel's own rules still apply: in a moderated channel only voiced people and operators are heard, and a line that is refused stays in the field with the reason under it."
-msgstr "The channel's own rules still apply: in a moderated channel only voiced people and operators are heard, and a line that is refused stays in the field with the reason under it."
+msgstr "As regras do próprio canal continuam a aplicar-se: num canal moderado só se ouvem as pessoas com voz e os operadores, e uma linha recusada fica no campo com o motivo por baixo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "The line along the bottom of the space is where you talk: what you type there is said in the conversation and pops up over your character."
-msgstr "A linha ao longo do fundo do espaço é onde você fala: o que você digita lá é dito na conversa e aparece sobre o seu personagem."
+msgstr "A linha ao longo do fundo do espaço é onde falas: o que escreves ali é dito na conversa e aparece sobre a tua personagem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Type a line and press Enter, or click %{say}. In a channel's space the line goes to the channel; in a private space it goes to the other person. Either way it is in the conversation afterwards, like anything typed in the chat — and a line typed in the chat pops up over its author in the space the same way."
-msgstr "Digite uma linha e pressione Enter, ou clique em %{say}. No espaço de um canal a linha vai para o canal; em um espaço privado vai para a outra pessoa. De qualquer forma, é na conversa depois, como qualquer coisa digitada no chat — e uma linha digitada no chat aparece sobre seu autor no espaço da mesma forma."
+msgstr "Escreve uma linha e prime Enter, ou clica em %{say}. No espaço de um canal a linha vai para o canal; num espaço privado vai para a outra pessoa. De qualquer forma, fica depois na conversa, como tudo o que se escreve no chat — e uma linha escrita no chat aparece sobre o seu autor no espaço da mesma forma."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Typing and walking"
-msgstr "Datilografia e caminhada"
+msgstr "Escrever e andar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_talk.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "While the cursor is in the line, the arrow keys and WASD type instead of walking. Enter anywhere in the space puts the cursor in the line; Esc gives the keyboard back to the map."
-msgstr "Enquanto o cursor está na linha, as teclas de seta e tipo WASD em vez de andar. Digite em qualquer lugar do espaço coloca o cursor na linha; Esc devolve o teclado ao mapa."
+msgstr "Enquanto o cursor está na linha, as teclas de seta e WASD escrevem em vez de andar. Enter em qualquer lugar do espaço põe o cursor na linha; Esc devolve o teclado ao mapa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "Who is there"
-msgstr "Quem está aí?"
+msgstr "Quem lá está"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Going in and out"
-msgstr "Entrando e saindo"
+msgstr "Entrar e sair"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:58
@@ -289,51 +282,51 @@ msgstr "O Constructo"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Together"
-msgstr "Juntos"
+msgstr "Em conjunto"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Drag a placed piece to move it. Click a piece to select it: %{turn} or R turns it, and %{remove} or Delete removes it. A right-click removes a piece at once. On a touch screen, a tap places or selects a piece, and dragging moves it."
-msgstr "Arraste uma peça colocada para movê-la. Clique em uma peça para selecioná-lo: %{turn} ou R gira-lo, e %{remove} ou Delete remove-lo. Um clique direito remove uma peça de uma vez. Em uma tela sensível ao toque, um toque coloca ou seleciona uma peça, e arrastar move-a."
+msgstr "Arrasta uma peça colocada para a mover. Clica numa peça para a selecionar: %{turn} ou R roda-a, e %{remove} ou Delete remove-a. Um clique com o botão direito remove logo a peça. Num ecrã tátil, um toque coloca ou seleciona uma peça, e arrastar move-a."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Placing pieces"
-msgstr "Colocação de peças"
+msgstr "Colocar peças"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Every space has a Construct: an empty white room that the people of the conversation decorate together. A channel's Construct belongs to the channel, and a private conversation's Construct belongs to its two people. Nobody else can go in."
-msgstr "Cada espaço tem um Constructo: uma sala branca vazia que as pessoas da conversação decorar juntos. O Constructo de um canal pertence ao canal, e o Constructo de uma conversa privada pertence às suas duas pessoas. Mais ninguém pode entrar."
+msgstr "Cada espaço tem um Constructo: uma sala branca vazia que as pessoas da conversa decoram em conjunto. O Constructo de um canal pertence ao canal, e o Constructo de uma conversa privada pertence às suas duas pessoas. Mais ninguém pode entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:137
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Everyone inside sees each change at once."
-msgstr "Todos lá dentro vêem cada mudança ao mesmo tempo."
+msgstr "Todos os que estão lá dentro veem cada alteração de imediato."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "The Construct is an empty room that the people of the conversation decorate together."
-msgstr "O Constructo é uma sala vazia que as pessoas da conversação decorar juntos."
+msgstr "O Constructo é uma sala vazia que as pessoas da conversa decoram em conjunto."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:19
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "On a touch screen, the hand button of the on-screen controls does the same as E."
-msgstr "Em uma tela sensível ao toque, o botão mão dos controles na tela faz o mesmo que E."
+msgstr "Num ecrã tátil, o botão da mão dos controlos no ecrã faz o mesmo que E."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "On a touch screen, the hand button of the on-screen controls does what E and F do."
-msgstr "Em uma tela sensível ao toque, o botão mão dos controles na tela faz o que E e F fazem."
+msgstr "Num ecrã tátil, o botão da mão dos controlos no ecrã faz o que E e F fazem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:126
 #, elixir-autogen, elixir-format
 msgid "Painting the floor"
-msgstr "Pintando o chão"
+msgstr "Pintar o chão"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:68
 #, elixir-autogen, elixir-format
@@ -343,62 +336,62 @@ msgstr "Peças que fazem alguma coisa"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:139
 #, elixir-autogen, elixir-format
 msgid "Press F next to a chair or an armchair to sit down."
-msgstr "Pressione F ao lado de uma cadeira ou poltrona para se sentar."
+msgstr "Prime F junto a uma cadeira ou poltrona para te sentares."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Stand next to one of these pieces and press E, or the hand button on a touch screen."
-msgstr "Fique ao lado de uma dessas peças e pressione E, ou o botão mão em uma tela sensível ao toque."
+msgstr "Fica junto a uma destas peças e prime E, ou o botão da mão num ecrã tátil."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "The Construct is kept just as it was left."
-msgstr "O Constructo é mantido exatamente como foi deixado."
+msgstr "O Constructo mantém-se exatamente como foi deixado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Walls and corners turn like any other piece. A door in a wall lets people through."
-msgstr "Paredes e cantos giram como qualquer outra peça. Uma porta numa parede deixa as pessoas passar."
+msgstr "As paredes e os cantos rodam como qualquer outra peça. Uma porta numa parede deixa as pessoas passar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "In the %{floor} tab, pick a floor, then press and drag: the whole rectangle is painted. %{erase} makes it white again. You can walk on a painted floor and put pieces on it."
-msgstr "Na aba %{floor}, escolha um piso, pressione e arraste: todo o retângulo é pintado. %{erase} torna-o branco novamente. Você pode andar em um chão pintado e colocar peças sobre ele."
+msgstr "No separador %{floor}, escolhe um piso, depois prime e arrasta: o retângulo todo é pintado. %{erase} volta a deixá-lo branco. Podes andar num chão pintado e colocar peças sobre ele."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "Lists the games, and each one opens in a new tab."
-msgstr "Lista os jogos, e cada um abre em uma nova aba."
+msgstr "Lista os jogos, e cada um abre num novo separador."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Press E on one teleporter to arrive at the other one of its pair."
-msgstr "Pressione E em um teletransportador para chegar ao outro de seu par."
+msgstr "Prime E num teletransportador para chegares ao outro do par."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Press E to open the door, and again to close it. It stays open while someone is in the doorway."
-msgstr "Pressione E para abrir a porta, e novamente para fechá-la. Fica aberta enquanto alguém está na porta."
+msgstr "Prime E para abrir a porta, e outra vez para a fechar. Fica aberta enquanto alguém estiver na porta."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Press E. The result appears on the piece and in the chat."
-msgstr "Pressione E. O resultado aparece na peça e na conversa."
+msgstr "Prime E. O resultado aparece na peça e na conversa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "Shows a short text above it. Whoever put it up can change it, and the moderators can too."
-msgstr "Mostra um texto curto acima dele. Quem o colocou pode mudá-lo, e os moderadores também."
+msgstr "Mostra um texto curto por cima. Quem o colocou pode alterá-lo, e os moderadores também."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "Shows the channel's topic and the messages of its %{pinned} list. Only a channel's Construct has one."
-msgstr "Mostra o tópico do canal e as mensagens da sua lista %{pinned}. Apenas o Constructo de um canal tem um."
+msgstr "Mostra o tópico do canal e as mensagens da sua lista %{pinned}. Só o Constructo de um canal tem uma."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Shows the last picture posted in the conversation."
-msgstr "Mostra a última fotografia publicada na conversa."
+msgstr "Mostra a última imagem publicada na conversa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:77
 #, elixir-autogen, elixir-format
@@ -408,59 +401,59 @@ msgstr "Liga ou desliga a luz."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Some pieces, like a sofa or a long table, take up more floor than a chair. Turning one turns all of it, and only where it fits."
-msgstr "Algumas peças, como um sofá ou uma mesa longa, ocupam mais chão do que uma cadeira. Virar um vira tudo, e só onde cabe."
+msgstr "Algumas peças, como um sofá ou uma mesa comprida, ocupam mais chão do que uma cadeira. Rodar uma roda-a toda, e só onde couber."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "A see-through copy shows where it would go: green where it fits, red where it does not."
-msgstr "Uma cópia transparente mostra onde iria: verde onde se encaixa, vermelho onde não serve."
+msgstr "Uma cópia transparente mostra onde ficaria: verde onde cabe, vermelho onde não cabe."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Choose one and click the floor to place it."
-msgstr "Escolha um e clique no chão para colocá-lo."
+msgstr "Escolhe uma e clica no chão para a colocar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "It stays in your hand, so you can place a row of chairs with a row of clicks."
-msgstr "Ele fica em sua mão, para que você possa colocar uma fileira de cadeiras com uma fileira de cliques."
+msgstr "Fica na tua mão, para poderes colocar uma fila de cadeiras com uma fila de cliques."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Press %{build} in the top-left corner, or B, to see the pieces."
-msgstr "Pressione %{build} no canto superior esquerdo, ou B, para ver as peças."
+msgstr "Prime %{build} no canto superior esquerdo, ou B, para ver as peças."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "The piece in your hand is shown next to %{build}. %{drop} or Esc puts the piece away."
-msgstr "A peça na sua mão é mostrada ao lado do %{build}. %{drop} ou Esc guarda a peça."
+msgstr "A peça que tens na mão aparece junto a %{build}. %{drop} ou Esc guarda a peça."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "The pieces are in tabs, one for each theme and one for the End of Time."
-msgstr "As peças estão em abas, uma para cada tema e uma para o End of Time."
+msgstr "As peças estão em separadores, um para cada tema e um para o End of Time."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:148
 #, elixir-autogen, elixir-format
 msgid "When a piece cannot go somewhere, a note at the top of the screen says why."
-msgstr "Quando uma peça não pode ir para algum lugar, uma nota no topo da tela diz por quê."
+msgstr "Quando uma peça não pode ir para algum sítio, uma nota no topo do ecrã explica porquê."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Some places stay clear: the gate and the ground in front of it, the spots where people arrive, and the spot where somebody is standing. A chair stays where it is while somebody sits in it. A piece that would leave somebody with no way back to the gate is refused."
-msgstr "Alguns lugares ficam livres: o portão e o chão em frente dele, os pontos onde as pessoas chegam, e o local onde alguém está de pé. Uma cadeira fica onde está enquanto alguém se senta nela. Uma peça que deixaria alguém sem caminho de volta ao portão é recusada."
+msgstr "Alguns sítios ficam livres: o portão e o chão em frente dele, os pontos onde as pessoas chegam e o lugar onde alguém está de pé. Uma cadeira fica onde está enquanto alguém estiver sentado nela. Uma peça que deixasse alguém sem caminho de volta ao portão é recusada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "%{change} is next to the box you type in, under the map."
-msgstr "%{change} está ao lado da caixa que você digita, sob o mapa."
+msgstr "%{change} está ao lado da caixa onde escreves, por baixo do mapa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Cancel keeps the character you have."
-msgstr "Cancelar mantém a personagem que você tem."
+msgstr "Cancelar mantém a personagem que tens."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:76
 #, elixir-autogen, elixir-format
@@ -470,27 +463,27 @@ msgstr "Toda a gente vê a mudança ao mesmo tempo."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "In the chat, the new character appears beside your nickname."
-msgstr "No chat, o novo personagem aparece ao lado do seu apelido."
+msgstr "Na conversa, a nova personagem aparece ao lado da tua alcunha."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "On a small screen, it shows only the face of your character."
-msgstr "Em uma tela pequena, mostra apenas o rosto de seu personagem."
+msgstr "Num ecrã pequeno, mostra apenas o rosto da tua personagem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Change what you like, then press %{wear}."
-msgstr "Mude o que quiser e pressione %{wear}."
+msgstr "Muda o que quiseres e prime %{wear}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Entering"
-msgstr "Entrando"
+msgstr "A entrar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Press it to open the creator over the map."
-msgstr "Pressione-o para abrir o criador sobre o mapa."
+msgstr "Prime-o para abrir o criador sobre o mapa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_share.html.heex:2
 #, elixir-autogen, elixir-format
@@ -505,17 +498,17 @@ msgstr "As Partes"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "The Preview"
-msgstr "A Antevisão"
+msgstr "A Pré-visualização"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Under a piece that can be dyed, its colours are shown."
-msgstr "Sob uma peça que pode ser tingida, suas cores são mostradas."
+msgstr "Por baixo de uma peça que pode ser tingida, são mostradas as suas cores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "You can change any part of it afterwards."
-msgstr "Você pode mudar qualquer parte dela depois."
+msgstr "Depois podes mudar qualquer parte dela."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:25
 #, elixir-autogen, elixir-format
@@ -525,22 +518,22 @@ msgstr "%{bald} remove o cabelo. %{none} remove o chapéu."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "%{enter} takes you into the map."
-msgstr "%{enter} leva você para o mapa."
+msgstr "%{enter} leva-te para o mapa."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "%{surprise} picks every part at random."
-msgstr "%{surprise} escolhe cada parte aleatoriamente."
+msgstr "%{surprise} escolhe cada parte ao acaso."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "An outfit and a hat each have a %{main} and a %{trim}."
-msgstr "Uma roupa e um chapéu cada um tem um %{main} e um %{trim}."
+msgstr "Uma roupa e um chapéu têm, cada um, uma %{main} e uma %{trim}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Choose a piece to wear it."
-msgstr "Escolha uma peça para usá-lo."
+msgstr "Escolhe uma peça para a usar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:15
 #, elixir-autogen, elixir-format
@@ -550,32 +543,32 @@ msgstr "Cada aba é uma parte: %{parts}."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Here you put together who you will be in the Space."
-msgstr "Aqui você junta quem você será no Espaço."
+msgstr "Aqui crias quem vais ser no Espaço."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "In the chat, its face is shown beside your nickname."
-msgstr "No chat, seu rosto é mostrado ao lado de seu apelido."
+msgstr "No chat, o rosto dela é mostrado ao lado da tua alcunha."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Next time, the creator opens with this character."
-msgstr "Da próxima vez, o criador abre com este personagem."
+msgstr "Da próxima vez, o criador abre com esta personagem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "When you open a Space, you see the character creator first."
-msgstr "Quando você abre um espaço, você vê o criador do personagem primeiro."
+msgstr "Quando abres um Espaço, vês primeiro o criador de personagem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "You see the preview walk and turn."
-msgstr "Você vê a prévia andar e virar."
+msgstr "Vê a pré-visualização a andar e a rodar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "%{left} and %{right} rotate the preview."
-msgstr "%{left} e %{right} gire a visualização."
+msgstr "%{left} e %{right} rodam a pré-visualização."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:102
 #, elixir-autogen, elixir-format
@@ -590,12 +583,12 @@ msgstr "Num espaço privado, só lá estão as pessoas que entraram."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "They count among the people inside."
-msgstr "Eles contam entre as pessoas lá dentro."
+msgstr "Contam como pessoas lá dentro."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_combat.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Stand next to another character and press Space — or tap the sword button on the on-screen pad — to swing your weapon. The swing connects with the character on the tile you are facing, or with whoever is standing beside you."
-msgstr "Fique ao lado de outro personagem e pressione Espaço — ou toque no botão espada na almofada na tela — para balançar sua arma. O balanço conecta-se com o personagem na telha que você está enfrentando, ou com quem está ao seu lado."
+msgstr "Fique ao lado de outra personagem e prima Espaço — ou toque no botão da espada no comando do ecrã — para brandir a arma. O golpe atinge a personagem no quadrado para onde está virado, ou quem estiver ao seu lado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:21
 #, elixir-autogen, elixir-format
@@ -605,27 +598,27 @@ msgstr "Dançar não o impede de cumprimentar ou atacar."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Everybody in the space can see it."
-msgstr "Todos no espaço podem vê-lo."
+msgstr "Todos no espaço o podem ver."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "People who arrive later also see you dance."
-msgstr "As pessoas que chegam mais tarde também te vêem dançar."
+msgstr "As pessoas que chegam mais tarde também o veem dançar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Press Q to raise a hand and say hello."
-msgstr "Pressione Q para levantar a mão e dizer olá."
+msgstr "Prima Q para levantar a mão e dizer olá."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Press Z to start dancing, and Z again to stop."
-msgstr "Pressione Z para começar a dançar, e Z novamente para parar."
+msgstr "Prima Z para começar a dançar e Z novamente para parar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "The dance goes on until you stop it."
-msgstr "A dança continua até o parar."
+msgstr "A dança continua até a parar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:19
 #, elixir-autogen, elixir-format
@@ -635,18 +628,18 @@ msgstr "Andar ou sentar-se acaba com a dança."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "A seated character cannot say hello."
-msgstr "Um personagem sentado não pode dizer olá."
+msgstr "Uma personagem sentada não pode dizer olá."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "In a space, Q raises a hand to say hello. Z starts or stops a dance. Each one also has a button on the screen."
-msgstr "Num espaço, Q levanta a mão para dizer olá. Z começa ou pára uma dança. Cada um também tem um botão na tela."
+msgstr "Num espaço, Q levanta a mão para dizer olá. Z inicia ou pára uma dança. Cada uma tem também um botão no ecrã."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:11
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_emotes.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "There is also a button for it on the screen."
-msgstr "Há também um botão para ele na tela."
+msgstr "Também há um botão para isso no ecrã."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:39
 #, elixir-autogen, elixir-format
@@ -656,17 +649,17 @@ msgstr "%{beard} e %{moustache} usam as cores do cabelo."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "%{glasses} and %{patch} use the cloth colours."
-msgstr "%{glasses} e %{patch} usam as cores do pano."
+msgstr "%{glasses} e %{patch} usam as cores do tecido."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "On the %{tab} tab, %{none} removes %{beard}, %{moustache}, %{glasses} or %{patch}."
-msgstr "Na aba %{tab}, %{none} remove %{beard}, %{moustache}, %{glasses} ou %{patch}."
+msgstr "No separador %{tab}, %{none} remove %{beard}, %{moustache}, %{glasses} ou %{patch}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Each option shows how your character looks with it."
-msgstr "Cada opção mostra como seu personagem fica com ele."
+msgstr "Cada opção mostra como fica a tua personagem com ela."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:17
@@ -678,14 +671,14 @@ msgstr "Responda %{yes} para entrar."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Inside, the white gate in the far corner asks the same way and brings you back."
-msgstr "Dentro, o portão branco no canto mais distante pergunta da mesma forma e traz de volta."
+msgstr "No interior, o portão branco no canto mais distante pergunta da mesma forma e leva-o de volta."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "It asks if you want to enter."
-msgstr "Ele pergunta se você quer entrar."
+msgstr "Pergunta se quer entrar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:37
 #, elixir-autogen, elixir-format
@@ -695,7 +688,7 @@ msgstr "Coisas que pode usar"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Walk up to the gate and press E."
-msgstr "Caminhe até o portão e pressione E."
+msgstr "Caminhe até ao portão e prima E."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:58
 #, elixir-autogen, elixir-format
@@ -705,28 +698,28 @@ msgstr "Um portão verde na ilha central leva ao Constructo."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "The green gate stands on the central island of the End of Time, a few steps from where you arrive."
-msgstr "O portão verde fica na ilha central do End of Time, a poucos passos de onde você chega."
+msgstr "O portão verde fica na ilha central do End of Time, a poucos passos de onde chega."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "A label above it shows what will happen."
-msgstr "Uma etiqueta acima mostra o que vai acontecer."
+msgstr "Uma etiqueta por cima mostra o que vai acontecer."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "The hand button on the screen shines at the same time."
-msgstr "O botão mão na tela brilha ao mesmo tempo."
+msgstr "O botão da mão no ecrã brilha ao mesmo tempo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "When you stand next to a gate, an empty seat or a piece you can use, it gets a gold outline."
-msgstr "Quando você fica ao lado de um portão, um assento vazio ou uma peça que você pode usar, ele recebe um contorno dourado."
+msgstr "Quando estás junto a um portão, a um lugar vazio ou a uma peça que podes usar, esse elemento fica com um contorno dourado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Adding pieces"
-msgstr "Adição de peças"
+msgstr "Adicionar peças"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:2
 #, elixir-autogen, elixir-format
@@ -736,41 +729,41 @@ msgstr "Cada espaço também tem um escritório."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Press E next to the screen to see the last picture posted."
-msgstr "Pressione E ao lado da tela para ver a última foto postada."
+msgstr "Prima E junto ao ecrã para ver a última imagem publicada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:33
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Press F next to a chair to sit down."
-msgstr "Pressione F ao lado de uma cadeira para se sentar."
+msgstr "Prime F junto a uma cadeira para te sentares."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "There is a reception by the door, desks with computers, a meeting table and a small kitchen."
-msgstr "Há uma recepção à porta, mesas com computadores, uma mesa de reunião e uma pequena cozinha."
+msgstr "Há uma receção junto à porta, secretárias com computadores, uma mesa de reuniões e uma pequena cozinha."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "They are placed, moved and painted the same way."
-msgstr "Eles são colocados, movidos e pintados da mesma forma."
+msgstr "São colocadas, movidas e pintadas da mesma forma."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "This furniture is part of the office."
-msgstr "Esta mobília faz parte do escritório."
+msgstr "Este mobiliário faz parte do escritório."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Walk up to the door and press E."
-msgstr "Caminhe até a porta e pressione E."
+msgstr "Caminha até à porta e prime E."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "What is already there"
-msgstr "O que já lá está"
+msgstr "O que já existe"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:81
@@ -792,7 +785,7 @@ msgstr "Qualquer peça do Constructo também pode ser colocada no escritório."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "It already has furniture, and everyone in the conversation can add more."
-msgstr "Ele já tem móveis, e todos na conversa podem adicionar mais."
+msgstr "Já tem mobiliário, e todos na conversa podem adicionar mais."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:65
 #, elixir-autogen, elixir-format
@@ -802,17 +795,17 @@ msgstr "Como o Constructo, o escritório faz parte da reunião do espaço."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Press E next to a lamp to turn its light on or off."
-msgstr "Pressione E ao lado de uma lâmpada para acender ou desligar a luz."
+msgstr "Prime E junto a um candeeiro para acender ou apagar a luz."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "The Build menu shows the office pieces first."
-msgstr "O menu Construir mostra as peças do escritório primeiro."
+msgstr "O menu Construir mostra primeiro as peças do escritório."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "The office already has furniture, and everyone in the conversation can add more."
-msgstr "O escritório já tem móveis, e todos na conversa podem adicionar mais."
+msgstr "O escritório já tem mobiliário, e todos na conversa podem adicionar mais."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:7
@@ -824,32 +817,32 @@ msgstr "Só as pessoas da conversa podem entrar."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "This furniture cannot be moved, turned or removed."
-msgstr "Esta mobília não pode ser movida, virada ou removida."
+msgstr "Este mobiliário não pode ser movido, rodado nem removido."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Press E next to a glass door to open it, and again to close it."
-msgstr "Pressione E ao lado de uma porta de vidro para abri-la, e novamente para fechá-la."
+msgstr "Prime E junto a uma porta de vidro para a abrir e prime novamente para a fechar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "The meeting table and the kitchen are behind glass walls."
-msgstr "A mesa de reunião e a cozinha estão atrás das paredes de vidro."
+msgstr "A mesa de reuniões e a cozinha ficam atrás de paredes de vidro."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "The way out is the wooden door by the reception."
-msgstr "A saída é a porta de madeira perto da recepção."
+msgstr "A saída é a porta de madeira junto à receção."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "A wooden door next to the green gate leads to the office."
-msgstr "Uma porta de madeira ao lado do portão verde leva ao escritório."
+msgstr "Uma porta de madeira junto ao portão verde leva ao escritório."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "The wooden door stands on the central island of the End of Time, next to the green gate."
-msgstr "A porta de madeira fica na ilha central do End of Time, ao lado do portão verde."
+msgstr "A porta de madeira fica na ilha central do End of Time, junto ao portão verde."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:47
 #, elixir-autogen, elixir-format
@@ -870,7 +863,7 @@ msgstr "Como o Constructo, a sala de jogos faz parte da reunião do espaço."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "The game room already has arcade machines and tables to play, and everyone in the conversation can add more."
-msgstr "A sala de jogos já tem máquinas de arcade e mesas para jogar, e todos na conversa podem adicionar mais."
+msgstr "A sala de jogos já tem máquinas arcade e mesas para jogar, e todos na conversa podem adicionar mais."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:59
 #, elixir-autogen, elixir-format
@@ -880,7 +873,7 @@ msgstr "A sala de jogos guarda tudo o que lhe foi adicionado."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "This furniture is part of the game room."
-msgstr "Esta mobília faz parte da sala de jogos."
+msgstr "Este mobiliário faz parte da sala de jogos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:85
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:97
@@ -892,47 +885,47 @@ msgstr "A sala de jogos"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "The Build menu opens on the %{tab} tab."
-msgstr "O menu Construir abre na aba %{tab}."
+msgstr "O menu Construir abre no separador %{tab}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "There are arcade machines, a pool table, a ping-pong table and computers with gaming chairs."
-msgstr "Existem máquinas arcade, uma mesa de bilhar, uma mesa de ping-pong e computadores com cadeiras de jogo."
+msgstr "Há máquinas arcade, uma mesa de bilhar, uma mesa de pingue-pongue e computadores com cadeiras gaming."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:140
 #, elixir-autogen, elixir-format
 msgid "The Construct, the office and the game room are part of the space's gathering, which stays open while anybody is in one of them."
-msgstr "O Constructo, o escritório e a sala de jogos fazem parte da reunião do espaço, que fica aberta enquanto alguém está em um deles."
+msgstr "O Constructo, o escritório e a sala de jogos fazem parte da reunião do espaço, que fica aberta enquanto alguém estiver num deles."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "The way out is the neon door next to where you arrive."
-msgstr "A saída é a porta de néon ao lado de onde você chega."
+msgstr "A saída é a porta de néon junto ao local onde chegas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "A neon door next to the wooden door of the office leads to the game room."
-msgstr "Uma porta de néon ao lado da porta de madeira do escritório leva à sala de jogos."
+msgstr "Uma porta de néon junto à porta de madeira do escritório leva à sala de jogos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "The neon door stands on the central island of the End of Time, next to the wooden door of the office."
-msgstr "A porta de néon fica na ilha central do End of Time, ao lado da porta de madeira do escritório."
+msgstr "A porta de néon fica na ilha central do End of Time, junto à porta de madeira do escritório."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Press E next to an arcade machine to see which game it plays."
-msgstr "Pressione E ao lado de uma máquina de arcade para ver qual jogo ele joga."
+msgstr "Carregue em E junto de uma máquina de arcade para ver qual o jogo que ela tem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "The other games are listed below it."
-msgstr "Os outros jogos estão listados abaixo."
+msgstr "Os outros jogos estão listados por baixo."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Watching opens in a tab of its own."
-msgstr "Observar abre em uma aba própria."
+msgstr "Ver abre num separador próprio."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:117
 #, elixir-autogen, elixir-format

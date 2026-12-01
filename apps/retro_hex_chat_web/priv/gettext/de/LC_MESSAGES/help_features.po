@@ -922,7 +922,7 @@ msgstr "Pfeil nach oben"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Arrow Up/Down"
-msgstr "Arrow Up/Down"
+msgstr "Pfeil nach oben/Down"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:17
 #, elixir-autogen, elixir-format
@@ -1056,7 +1056,7 @@ msgstr "Buddy offline"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_sounds.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Buddy Online"
-msgstr "Buddy Online"
+msgstr "Buddy online"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:61
 #, elixir-autogen, elixir-format
@@ -1341,7 +1341,7 @@ msgstr "Unterhaltungen-Menü"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_flood_protection.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Cooldown:"
-msgstr "Cooldown:"
+msgstr "Abklingzeit:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:7
 #, elixir-autogen, elixir-format
@@ -1598,14 +1598,6 @@ msgstr "Aktiviere Auto-Whois, um automatisch Benutzerinformationen abzurufen, so
 #, elixir-autogen, elixir-format
 msgid "Enhanced History"
 msgstr "Erweiterter Verlauf"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
-#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Eingabetaste"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:17
 #, elixir-autogen, elixir-format
@@ -4838,7 +4830,7 @@ msgstr "P2P-Sitzung"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_auto_join_channels.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "Perform"
-msgstr "Perform"
+msgstr "Ausführen"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:25
 #, elixir-autogen, elixir-format
@@ -6579,7 +6571,7 @@ msgstr "Server-Rundmeldungen umfassen Operator-Wallops und Ankündigungen der Ad
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:91
 #, elixir-autogen, elixir-format
 msgid "Server Emoji"
-msgstr "Server Emoji"
+msgstr "Server-Emoji"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:43
 #, elixir-autogen, elixir-format
@@ -7211,3 +7203,12 @@ msgstr "Leistungs- und Nutzungsmessung"
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
 "Damit die App schnell bleibt und Fehler auffallen, sendet dein Browser Leistungsmessungen (Seitenaufbau und Reaktionsfähigkeit) und Berichte über nicht abgefangene Fehler an unsere eigenen Server. Die Nutzung wird mit Google Analytics gemessen. Es werden keine Nachrichteninhalte erfasst."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Eingabetaste"

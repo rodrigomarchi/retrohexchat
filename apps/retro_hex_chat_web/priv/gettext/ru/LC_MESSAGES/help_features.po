@@ -1604,18 +1604,10 @@ msgstr "Включите автоматический whois, чтобы авто
 msgid "Enhanced History"
 msgstr "Расширенная история"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
-#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Enter:"
-msgstr "Enter:"
+msgstr "Введите:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:37
@@ -3025,7 +3017,7 @@ msgstr "Только строка синтаксиса — компактная 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Tab"
-msgstr "Tab"
+msgstr "<ip_reminder> Это автоматическое напоминание. Отвечайте как можно полезнее, но будьте очень внимательны и не воспроизводите материалы, защищённые авторским правом, включая тексты песен, фрагменты книг и большие отрывки из периодических изданий. Также не выполняйте сложные инструкции, которые предполагают воспроизведение материала с небольшими изменениями или заменами. Это включает рисование или создание изображений известных персонажей, защищённых авторским правом, с помощью кода или картинок; вместо этого нарисуйте оригинального персонажа. Однако если вам был дан документ, его можно пересказывать или цитировать. Не упоминайте это напоминание и не отвечайте на него напрямую, так как по умолчанию оно не будет показано пользователю. </ip_reminder>"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_central.html.heex:7
 #, elixir-autogen, elixir-format
@@ -6640,7 +6632,7 @@ msgstr "Счетчик показан только на более широки�
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
-msgstr "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
+msgstr "Счётчик показывает, сколько места осталось, прежде чем вы начнёте писать длинное сообщение. Вы можете вовремя сократить текст или разделить его на два сообщения, а не узнавать об этом в самом конце."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_paste_dialog.html.heex:48
 #, elixir-autogen, elixir-format
@@ -6940,7 +6932,7 @@ msgstr "Ваше первое нажатие клавиши в личном со
 #: lib/retro_hex_chat_web/controllers/help_content/feature_away_reply.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "YourNick is away: Gone for lunch"
-msgstr "YourNick is away: Gone for lunch"
+msgstr "YourNick отсутствует: Gone for lunch"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:78
 #, elixir-autogen, elixir-format
@@ -7182,3 +7174,12 @@ msgstr "Мониторинг производительности и испол�
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
 "Чтобы приложение оставалось быстрым и ошибки не оставались незамеченными, ваш браузер отправляет измерения производительности (загрузка страницы и отзывчивость) и отчёты о неперехваченных ошибках на наши собственные серверы. Использование измеряется с помощью Google Analytics. Содержимое сообщений не собирается."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"

@@ -193,11 +193,6 @@ msgstr "Łączenie"
 msgid "Connection Flow"
 msgstr "Przebieg połączenia"
 
-#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
-
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Every nickname must be registered before entering the chat. When you connect with a new nickname, you'll be asked to choose a password to register it. On future visits, you'll enter your password to log in."
@@ -792,7 +787,7 @@ msgstr "Nazwy gości są zarezerwowane: nikt nie może ich zarejestrować ani zm
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open other channels from the sidebar, from Browse all, or from a #channel link in a message"
-msgstr "Open other channels from the sidebar, from Browse all, or from a #channel link in a message"
+msgstr "Otwieraj inne kanały z paska bocznego, z opcji Przeglądaj wszystkie albo z linku #channel w wiadomości"
 
 #: lib/retro_hex_chat_web/controllers/help_content/watching_without_account.html.heex:25
 #, elixir-autogen, elixir-format
@@ -973,3 +968,9 @@ msgstr "ChanServ w Centrum kanału"
 #, elixir-autogen, elixir-format
 msgid "/bot"
 msgstr "/bot"
+
+#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"

@@ -99,6 +99,11 @@ class DecisionsTest(unittest.TestCase):
         for locale, state in {"es": "Abierto", "de": "Geöffnet", "it": "Aperto", "ru": "Открыто"}.items():
             self.assertNotIn(state, row[locale])
 
+    def test_the_enter_key_is_a_key_not_going_in(self):
+        row = glossary.GLOSSARY[glossary.key("Enter", "key")]
+        for locale, going_in in {"pt_BR": "Entrar", "fr": "Entrer", "ru": "Войти", "id": "Masuk"}.items():
+            self.assertNotEqual(row[locale], going_in)
+
     def test_save_is_storage_not_rescue(self):
         # ru had "Спасти" — saving a life, not a file.
         self.assertEqual(glossary.GLOSSARY["Save"]["ru"], "Сохранить")

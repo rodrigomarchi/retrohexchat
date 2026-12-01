@@ -615,7 +615,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/live/chat_live/arrival.ex:115
 #, elixir-autogen
 msgid "Access hierarchy: Owner > SOP > AOP > VOP"
-msgstr "Jerarquía de acceso: Propietario \" SOP \""
+msgstr "Jerarquía de acceso: Propietario > SOP > AOP > VOP"
 
 #: lib/retro_hex_chat_web/components/ui/chat/emoji_picker.ex:204
 #, elixir-autogen, elixir-format
@@ -788,7 +788,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:164
 #, elixir-autogen, elixir-format
 msgid "Brown"
-msgstr "Brown"
+msgstr "Castaño"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:549
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:57
@@ -885,7 +885,7 @@ msgstr "Información del canal"
 #: lib/retro_hex_chat_web/components/ui/chat/conversations_context_menu.ex:129
 #, elixir-autogen, elixir-format
 msgid "Channel Settings"
-msgstr "Ajustes de canales"
+msgstr "Ajustes del canal"
 
 #: lib/retro_hex_chat_web/live/chat_live/autorespond_events.ex:114
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/scripting.ex:226
@@ -1201,7 +1201,7 @@ msgstr "Verde"
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:173
 #, elixir-autogen, elixir-format
 msgid "Grey"
-msgstr "Grey"
+msgstr "Canoso"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:253
 #: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:447
@@ -1391,17 +1391,17 @@ msgstr "Saliendo"
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:170
 #, elixir-autogen, elixir-format
 msgid "Light Cyan"
-msgstr "Light Cyan"
+msgstr "Cian claro"
 
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:168
 #, elixir-autogen, elixir-format
 msgid "Light Green"
-msgstr "Light Green"
+msgstr "Verde claro"
 
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:174
 #, elixir-autogen, elixir-format
 msgid "Light Grey"
-msgstr "Light Grey"
+msgstr "Gris claro"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:110
 #, elixir-autogen, elixir-format
@@ -1468,7 +1468,7 @@ msgstr "Naturaleza"
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:161
 #, elixir-autogen, elixir-format
 msgid "Navy"
-msgstr "Marina"
+msgstr "Azul marino"
 
 #: lib/retro_hex_chat_web/components/ui/chat/search_bar.ex:112
 #, elixir-autogen, elixir-format
@@ -1642,7 +1642,7 @@ msgstr "Por favor, espere antes de golpear %{channel} de nuevo"
 #: lib/retro_hex_chat_web/components/ui/chat/search_bar.ex:102
 #, elixir-autogen, elixir-format
 msgid "Prev"
-msgstr "Prev"
+msgstr "Anterior"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:83
 #, elixir-autogen, elixir-format
@@ -1652,7 +1652,7 @@ msgstr "Mensaje privado"
 #: lib/retro_hex_chat_web/components/ui/chat/color_picker.ex:165
 #, elixir-autogen, elixir-format
 msgid "Purple"
-msgstr "Púrpura"
+msgstr "Morado"
 
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:64
 #, elixir-autogen, elixir-format
@@ -1948,7 +1948,7 @@ msgstr "Tipo /help nickserv para detalles completos."
 #: lib/retro_hex_chat_web/live/app/chat_helpers.ex:246
 #, elixir-autogen, elixir-format
 msgid "Type a command — / for list"
-msgstr "Escriba un comando — / para lista"
+msgstr "Escribe un comando — / para ver la lista"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:80
 #, elixir-autogen, elixir-format
@@ -2440,7 +2440,7 @@ msgstr "Cancelación"
 #: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:265
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
-msgstr "Canal Central"
+msgstr "Centro de canales"
 
 #: lib/retro_hex_chat_web/live/desktop_live.html.heex:760
 #, elixir-autogen, elixir-format
@@ -2812,7 +2812,7 @@ msgstr "Unmute (canal)"
 #: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:306
 #, elixir-autogen, elixir-format
 msgid "User Lookup"
-msgstr "Búsqueda de usuario"
+msgstr "Búsqueda de usuarios"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:101
 #, elixir-autogen, elixir-format
@@ -3260,7 +3260,7 @@ msgstr "Lista de ignorados"
 #: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:284
 #, elixir-autogen, elixir-format
 msgid "Nick Colors"
-msgstr "Colores de apodo"
+msgstr "Colores de apodos"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_taskbar.ex:284
 #, elixir-autogen, elixir-format
@@ -3702,7 +3702,7 @@ msgstr "Asignadores de memoria"
 #: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:497
 #, elixir-autogen, elixir-format
 msgid "Metrics"
-msgstr "Metrices"
+msgstr "Métricas"
 
 #: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:539
 #, elixir-autogen, elixir-format

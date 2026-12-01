@@ -192,11 +192,6 @@ msgstr "连接中"
 msgid "Connection Flow"
 msgstr "连接流程"
 
-#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
-
 #: lib/retro_hex_chat_web/controllers/help_content/connecting.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Every nickname must be registered before entering the chat. When you connect with a new nickname, you'll be asked to choose a password to register it. On future visits, you'll enter your password to log in."
@@ -972,3 +967,9 @@ msgstr "频道中心中的ChanServ"
 #, elixir-autogen, elixir-format
 msgid "/bot"
 msgstr "/bot"
+
+#: lib/retro_hex_chat_web/controllers/help_content/welcome.html.heex:20
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "回车"

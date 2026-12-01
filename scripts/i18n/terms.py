@@ -281,9 +281,10 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # A Space character is a figure somebody plays, never a letter: Portuguese
     # gave "caractere", the glyph, in a sentence otherwise right. Only the
     # figure's own phrasings are held to it; "5 characters", "special
-    # characters" and the character counter are letters, and say so.
-    r"\b(?:(?:your|the|this|a|new|another|standing)\s+(?:[a-z]+\s+){0,2}?characters?"
-    r"(?!\s+(?:counter|count|set|limit|long|class))"
+    # characters" and the character counter are letters, and say so; so are
+    # text art's ("two pixels to a character", "the characters are posted").
+    r"\b(?<!pixels to )(?:(?:your|the|this|a|new|another|standing)\s+(?:[a-z]+\s+){0,2}?characters?"
+    r"(?!\s+(?:counter|count|set|limit|long|class|are\s+posted))"
     r"|characters?\s+(?:creator|portraits?|in\s+a\s+space)"
     r"|(?:make|change|making)\s+(?:a\s+|your\s+)?character)\b": {
         "pt": ("personage",),
@@ -301,8 +302,9 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hant": ("角色",),
     },
     # A room of the chat; the Game Room is its own term below, and a word for
-    # it ("Spielzimmer", "游戏室") need not also be the chat's room.
-    r"(?<!\bgame )\brooms?\b": {
+    # it ("Spielzimmer", "游戏室") need not also be the chat's room. Room as
+    # space ("how much room is left", "more room") is not a room of the chat.
+    r"(?<!\bgame )(?<!\bmuch )(?<!\bmore )(?<!\benough )(?<!\bno )\brooms?\b": {
         "pt": ("sala",),
         "es": ("sala",),
         "fr": ("salon", "salle"),
@@ -316,7 +318,9 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hans": ("房间", "聊天室"),
         "zh_hant": ("房間", "聊天室"),
     },
-    r"\bchannels?\b": {
+    # A channel of the chat, not the name of the window that runs one: Channel
+    # Central is a window's name, which each language writes its own way.
+    r"\bchannels?\b(?! Central)": {
         "pt": ("canal", "canais"),
         "es": ("canal",),
         "fr": ("canal", "canaux"),

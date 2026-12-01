@@ -1599,18 +1599,10 @@ msgstr "Włącz auto-whois, aby automatycznie sprawdzać informacje o użytkowni
 msgid "Enhanced History"
 msgstr "Ulepszona historia"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
-#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
-#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
-#, elixir-autogen, elixir-format
-msgid "Enter"
-msgstr "Enter"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Enter:"
-msgstr "Enter:"
+msgstr "Wejdź:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:37
@@ -3567,7 +3559,7 @@ msgstr "kombinacje, aby uniknąć konfliktów ze skrótami przeglądarki."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "current/maximum"
-msgstr "current/maximum"
+msgstr "bieżący /maximum"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_invites.html.heex:18
 #, elixir-autogen, elixir-format
@@ -6654,7 +6646,7 @@ msgstr "Licznik jest wyświetlany tylko na szerszych ekranach. Na telefonie jest
 #: lib/retro_hex_chat_web/controllers/help_content/feature_char_counter.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
-msgstr "The counter tells you how much room is left before you write a long message. You can shorten your text in time, or split it into two messages, instead of finding out at the end."
+msgstr "Licznik pokazuje, ile miejsca zostało, zanim napiszesz długą wiadomość. Możesz w porę skrócić tekst albo podzielić go na dwie wiadomości, zamiast dowiadywać się o tym dopiero na końcu."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_paste_dialog.html.heex:48
 #, elixir-autogen, elixir-format
@@ -7196,3 +7188,12 @@ msgstr "Monitorowanie wydajności i użycia"
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
 "Aby aplikacja działała szybko i aby wychwytywać błędy, Twoja przeglądarka wysyła na nasze własne serwery pomiary wydajności (ładowanie strony i responsywność) oraz raporty o nieobsłużonych błędach. Użycie jest mierzone za pomocą Google Analytics. Nie zbieramy treści wiadomości."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_smart_input.html.heex:32
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"

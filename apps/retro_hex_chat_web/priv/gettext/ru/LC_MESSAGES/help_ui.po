@@ -1688,7 +1688,7 @@ msgstr "Где показан ваш статус"
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_message_formats.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "**bold** _italic_ `code` [label](https://example.com)"
-msgstr "**bold** _italic_ `code` [label](https://example.com)"
+msgstr "**жирный** _курсив_ `code` [метка](https://example.com)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_message_formats.html.heex:10
 #, elixir-autogen, elixir-format
@@ -2343,7 +2343,7 @@ msgstr "Поиск не из их числа — он находится в «И
 #: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Space"
-msgstr "Space"
+msgstr "Пробел"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:33
 #, elixir-autogen, elixir-format
@@ -2961,7 +2961,7 @@ msgstr "Откройте канал, тему которого вы хотите
 #: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Operators can also edit the topic in Channel Central, on the General tab, and press Save Topic."
-msgstr "Operators can also edit the topic in Channel Central, on the General tab, and press Save Topic."
+msgstr "Операторы также могут изменить тему в Центре канала на вкладке «Общие» и нажать «Сохранить тему»."
 
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_colors.html.heex:48
 #, elixir-autogen, elixir-format
@@ -3370,7 +3370,7 @@ msgstr "Удалите выбранную деталь в Конструкт, о
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Turning a piece in the Construct, the office and the game room"
-msgstr "Turning a piece in the Construct, the office and the game room"
+msgstr "Поворот фигуры в Конструкт, в офисе и в игровой комнате"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:47
 #, elixir-autogen, elixir-format
@@ -3575,17 +3575,17 @@ msgstr "Рисование"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "Файл > Отправить в канал… показывает рисунок именно так, как его увидит канал. Он приходит одним блоком, каждый символ в своей колонке; на узком экране блок прокручивается вбок. Изменить > Копировать помещает рисунок в буфер обмена вместе с кодами цветов."
+msgstr "В меню «Файл > Отправить в канал…» арт показан именно так, как его увидит канал. Он приходит одним блоком, каждый символ на своём месте в столбце; на узком экране блок прокручивается в сторону. «Правка > Копировать» помещает арт в буфер обмена вместе с цветовыми кодами."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
-msgstr "Файл > Отправить в канал… показывает картинку, собеседников, которым её можно отправить, и необязательную строку текста. Картинка приходит как изображение, увеличенное так, что каждый пиксель остаётся чётким квадратом."
+msgstr "В меню «Файл > Отправить в канал…» показаны рисунок, беседа, в которую вы его отправляете, и необязательная строка текста. Рисунок приходит как изображение, увеличенное так, что каждый пиксель остаётся чётким квадратом."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "File starts a new drawing of 32, 64 or 128 pixels a side, saves it to your computer as a PNG, posts it, or opens it in ASCII Art. Edit undoes and redoes each stroke and clears the drawing. View shows or hides the grid and zooms in and out."
-msgstr "Файл начинает новый рисунок с 32, 64 или 128 пикселей сбоку, сохраняет его на компьютере в виде PNG, публикует его или открывает в ASCII-арт. Редактирует и переделывает каждый удар и очищает рисунок. Вид показывает или скрывает сетку и масштабирует внутри и снаружи."
+msgstr "Меню «Файл» позволяет начать новый рисунок со стороной 32, 64 или 128 пикселей, сохранить его на компьютер в формате PNG, отправить или открыть в ASCII-арт. Меню «Правка» отменяет и повторяет каждый штрих и очищает рисунок. Меню «Вид» показывает или скрывает сетку и изменяет масштаб."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:25
 #, elixir-autogen, elixir-format
@@ -3606,7 +3606,7 @@ msgstr "Полезно знать"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
-msgstr "Hex Paint рисует пиксель-арт в шестнадцати цветах чата и отправляет рисунок в канал или личный разговор. Откройте его через Пуск > Стандартные > Hex Paint, папку «Стандартные» на рабочем столе или командой /paint."
+msgstr "Hex Paint рисует пиксель-арт в шестнадцати цветах чата и отправляет картинку в канал или личную беседу. Откройте программу через «Пуск > Стандартные > Hex Paint», папку «Стандартные» на рабочем столе или командой /paint."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
 #, elixir-autogen, elixir-format
@@ -3696,12 +3696,12 @@ msgstr "Hex Radio воспроизводит интернет-радиостан
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Minimize the window and the music keeps playing; close it and it stops"
-msgstr "Если свернуть окно, музыка продолжит играть; если закрыть его, она остановится"
+msgstr "Если свернуть окно, музыка продолжит играть; если закрыть, остановится"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Space plays or stops and M mutes, while the window has the focus"
-msgstr "Пробел запускает или останавливает воспроизведение, а M отключает звук, пока окно в фокусе"
+msgstr "Пробел включает и останавливает воспроизведение, M отключает звук, пока окно в фокусе"
 
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:91
 #, elixir-autogen, elixir-format
@@ -3771,9 +3771,9 @@ msgstr "В RetroHexChat один рабочий стол. На нём живёт
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
-msgstr "Линия, Прямоугольник и Эллипс, пустые или залитые: нажмите, перетащите и отпустите; фигура видна, пока вы тянете"
+msgstr "Линия, прямоугольник и эллипс, пустые или закрашенные: нажмите, потяните и отпустите; фигура видна, пока вы тянете"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "Вкладка Hex Paint рисует картинку, открытую в Hex Paint, по два пикселя на символ; рисунок размером 64 или 128 пикселей уменьшается, чтобы поместиться в одно сообщение. Файл > Открыть в ASCII-арт в Hex Paint ведёт прямо сюда."
+msgstr "Вкладка Hex Paint рисует картинку, открытую в Hex Paint, по два пикселя на символ; рисунок размером 64 или 128 пикселей уменьшается, чтобы уместиться в одно сообщение. Команда «Файл > Открыть в ASCII-арт в Hex Paint» ведёт сюда напрямую."

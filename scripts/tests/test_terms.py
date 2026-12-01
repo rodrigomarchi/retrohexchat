@@ -10,6 +10,44 @@ MODES = "+m lets only voiced users speak, +i lets in only who is invited."
 
 
 class MissingTermsTest(unittest.TestCase):
+    def test_a_character_of_text_art_is_a_letter_not_a_figure(self):
+        drawn = "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+        self.assertEqual(
+            missing_terms(drawn, "El dibujo abierto en Hex Paint, dos píxeles por carácter; uno más grande se reduce.", "es"),
+            [],
+        )
+        posted = "A picture you turn into art stays on your computer: only the characters are posted."
+        self.assertEqual(
+            missing_terms(posted, "Uma imagem fica no seu computador: só os caracteres são publicados.", "pt_BR"),
+            [],
+        )
+        # A Space character is still a figure.
+        self.assertTrue(missing_terms("Change your character.", "Mude o seu caractere.", "pt_BR"))
+
+    def test_room_as_space_is_not_a_room_of_the_chat(self):
+        source = "The counter tells you how much room is left before you write a long message."
+        self.assertEqual(
+            missing_terms(source, "Der Zähler zeigt, wie viel Platz noch bleibt, bevor du eine lange Nachricht schreibst.", "de"),
+            [],
+        )
+        # A room of the chat still needs the chat's word.
+        self.assertTrue(missing_terms("Join the room.", "Tritt dem Zimmer bei.", "de"))
+
+    def test_channel_central_is_a_window_not_a_channel(self):
+        source = "Channel Central and the slow command always allow 5 joins."
+        self.assertEqual(
+            missing_terms(source, "Die Kanalzentrale und der Befehl slow erlauben immer 5 Beitritte.", "de"),
+            [],
+        )
+        self.assertEqual(
+            missing_terms(source, "Channel Central y el comando slow siempre permiten 5 entradas.", "es"),
+            [],
+        )
+        # A channel of its own in the same sentence still needs the word.
+        self.assertTrue(
+            missing_terms("Open Channel Central for the channel.", "Öffne die Zentrale für den Raum.", "de")
+        )
+
     def test_a_radio_station_is_not_a_train_station(self):
         source = "No favorites yet. Press the star beside a station to keep it here."
         self.assertTrue(missing_terms(source, "駅の横にある星を押下して、ここを保ちましょう。", "ja"))

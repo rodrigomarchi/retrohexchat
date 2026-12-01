@@ -90,7 +90,7 @@ msgstr "Ajuda do !BotName"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "!BotName roll <notation> !BotName roll (uses default notation)"
-msgstr "!BotName rolar <notation>!Bot Rolo de nomes (usa notação padrão)"
+msgstr "!BotName roll <notation> !BotName roll (usa a notação predefinida)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:27
@@ -111,9 +111,7 @@ msgstr "Regras da FAQ"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "!MyBot roll 2d6+3 → [4, 2] + 3 = 9 !MyBot roll 4d6kh3 → [6, 4, 3, 1] keep [6, 4, 3] = 13 !MyBot roll d20 → [17] = 17 !MyBot roll → (uses default notation)"
-msgstr ""
-"!MyBot roll 2d6+3 → [4, 2] + 3 = 9!MyBot roll 4d6kh3 → [6, 4, 3, 1] manter "
-"[6, 4, 3] = 13!MyBot roll d20 → [17] = 17!MyBot roll → (usa notação padrão)"
+msgstr "!MyBot roll 2d6+3 → [4, 2] + 3 = 9 !MyBot roll 4d6kh3 → [6, 4, 3, 1] keep [6, 4, 3] = 13 !MyBot roll d20 → [17] = 17 !MyBot roll → (usa a notação predefinida)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:83
 #, elixir-autogen, elixir-format
@@ -126,30 +124,27 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "!MyBot schedule add interval 60 #general Take a break! !MyBot schedule add daily 09:00 #general Good morning, team! !MyBot schedule list !MyBot schedule remove s1a2b3"
-msgstr ""
-"!A minha agenda do Bot adiciona intervalo 60 #general Faz uma pausa! !A "
-"programação MyBot adiciona diariamente 09:00 #general Bom dia, equipe!! "
-"MyBot agenda lista!MyBot agenda remover s1a2b3"
+msgstr "!MyBot schedule add interval 60 #general Façam uma pausa! !MyBot schedule add daily 09:00 #general Bom dia, malta! !MyBot schedule list !MyBot schedule remove s1a2b3"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "(default: warn)"
-msgstr "(padrão: alerta)"
+msgstr "(predefinição: warn)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "(the word users type) and a"
-msgstr "(tipo de utilizador da palavra) e"
+msgstr "(a palavra que os utilizadores escrevem) e uma"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "(what the bot says). An optional description is shown in the"
-msgstr "(o que o bot diz). Uma descrição facultativa é apresentada no"
+msgstr "(o que o bot diz). É apresentada uma descrição opcional no"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "), select a bot, and click the"
-msgstr "), selecione um bot, e clique no"
+msgstr "), selecione um bot e clique em"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:49
 #, elixir-autogen, elixir-format
@@ -159,7 +154,7 @@ msgstr ", ou"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:47
 #, elixir-autogen, elixir-format
 msgid ", welcome to"
-msgstr ", Bem-vindo a"
+msgstr ", bem-vindo a"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:2
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:116
@@ -269,7 +264,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "Actions"
-msgstr "Acções"
+msgstr "Ações"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:81
 #, elixir-autogen, elixir-format
@@ -279,17 +274,17 @@ msgstr "Adicionar comando..."
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Add a daily schedule (UTC)"
-msgstr "Adicionar um esquema diário (UTC)"
+msgstr "Adicionar uma agenda diária (UTC)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Add a recurring schedule"
-msgstr "Adicionar um escalonamento recorrente"
+msgstr "Adicionar uma agenda recorrente"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Add an RSS/Atom feed"
-msgstr "Adicionar uma fonte RSS/Atom"
+msgstr "Adicionar um feed RSS/Atom"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:33
 #, elixir-autogen, elixir-format
@@ -299,7 +294,7 @@ msgstr "Adicionar modificador M"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Admins can configure the Dice capability using"
-msgstr "Os administradores podem configurar a capacidade de Dados usando"
+msgstr "Os administradores podem configurar a funcionalidade de dados através de"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:65
@@ -307,38 +302,38 @@ msgstr "Os administradores podem configurar a capacidade de Dados usando"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Admins can configure via"
-msgstr "Os administradores podem configurar via"
+msgstr "Os administradores podem configurar através de"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "All times are in UTC"
-msgstr "Todos os tempos estão em UTC"
+msgstr "Todas as horas estão em UTC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Answer the current question"
-msgstr "Responder à pergunta actual"
+msgstr "Responder à pergunta atual"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "Answers are case-insensitive"
-msgstr "As respostas são insensíveis a maiúsculas"
+msgstr "As respostas não distinguem maiúsculas de minúsculas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Available trivia categories:"
-msgstr "Categorias de trivias disponíveis:"
+msgstr "Categorias de perguntas disponíveis:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:129
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:201
 #, elixir-autogen, elixir-format
 msgid "Bot Custom Commands"
-msgstr "Comandos Personalizados do Bot"
+msgstr "Comandos personalizados do bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Bot Dice"
-msgstr "Dados do Bot"
+msgstr "Bot Dados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:97
 #, elixir-autogen, elixir-format
@@ -348,24 +343,22 @@ msgstr "Bot RSS"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "Bot Scheduler"
-msgstr "Agendador de Bots"
+msgstr "Bot Agendador"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Bot Trivia"
-msgstr "Trivia Botânica"
+msgstr "Bot Perguntas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Bot cooldown applies — rapid invocations may be ignored"
-msgstr ""
-"Aplica-se o sistema de arrefecimento do bot — podem ser ignoradas invocações"
-" rápidas"
+msgstr "Aplica-se o tempo de espera do bot — invocações rápidas podem ser ignoradas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "Bot names must be 2–16 characters, unique"
-msgstr "Os nomes de bots devem ser 2-16 caracteres, únicos"
+msgstr "Os nomes de bots têm de ter 2–16 caracteres e ser únicos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:126
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:93
@@ -381,15 +374,12 @@ msgstr "Visão Geral do BotService"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Bots can have custom commands that respond to specific triggers. When a user types the bot's command prefix followed by the bot name and a trigger word, the bot replies with the configured response."
-msgstr ""
-"Bots podem ter comandos personalizados que respondem a gatilhos específicos."
-" Quando um usuário digita o prefixo de comando do bot seguido do nome do bot"
-" e de uma palavra gatilho, o bot responde com a resposta configurada."
+msgstr "Os bots podem ter comandos personalizados que respondem a determinados gatilhos. Quando um utilizador escreve o prefixo de comando do bot seguido do nome do bot e de uma palavra-gatilho, o bot responde com a resposta configurada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Built-in Help Command"
-msgstr "Comando de Ajuda incorporado"
+msgstr "Comando de ajuda integrado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:29
 #, elixir-autogen, elixir-format
@@ -417,12 +407,12 @@ msgstr "Comando"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "Command prefix can be 1–3 characters (default:"
-msgstr "Prefixo de comando pode ser 1-3 caracteres (padrão:"
+msgstr "O prefixo de comando pode ter 1–3 caracteres (predefinição:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Command responses support dynamic placeholders:"
-msgstr "Respostas de comando suportam espaços dinâmicos:"
+msgstr "As respostas dos comandos suportam marcadores dinâmicos:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:8
@@ -445,12 +435,12 @@ msgstr "Configuração"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:108
 #, elixir-autogen, elixir-format
 msgid "Cooldown minimum is 500ms (default: 2000ms)"
-msgstr "Cooldown mínimo é 500ms (padrão: 2000ms)"
+msgstr "O tempo de espera mínimo é 500ms (predefinição: 2000ms)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Creating Commands"
-msgstr "Criando comandos"
+msgstr "Criar comandos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:59
 #, elixir-autogen, elixir-format
@@ -468,7 +458,7 @@ msgstr "Descrição"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Detection Types"
-msgstr "Tipos de detecção"
+msgstr "Tipos de deteção"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:131
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:36
@@ -481,7 +471,7 @@ msgstr "Dados"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:117
 #, elixir-autogen, elixir-format
 msgid "Dice Notation"
-msgstr "Notação de Dados"
+msgstr "Notação de dados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:28
 #, elixir-autogen, elixir-format
@@ -491,12 +481,12 @@ msgstr "Cada comando tem um"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Each question has a time limit — unanswered questions are skipped"
-msgstr "Cada pergunta tem um prazo — perguntas sem resposta são ignoradas"
+msgstr "Cada pergunta tem um limite de tempo — as perguntas sem resposta são ignoradas"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Each schedule has a unique ID shown in the list command"
-msgstr "Cada agenda tem um ID único mostrado no comando lista"
+msgstr "Cada agendamento tem um ID único apresentado no comando lista"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:17
 #, elixir-autogen, elixir-format
@@ -528,18 +518,17 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "Fetch errors are logged but do not stop future polls"
-msgstr ""
-"Os erros de busca estão registrados, mas não param as pesquisas futuras"
+msgstr "Os erros de obtenção são registados, mas não interrompem as consultas seguintes"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Flood Detection"
-msgstr "Detecção de Inundações"
+msgstr "Deteção de Flood"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Force-check a feed immediately"
-msgstr "Obrigar a verificar um feed imediatamente"
+msgstr "Forçar a verificação imediata de um feed"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:42
@@ -550,7 +539,7 @@ msgstr "Como Funciona"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "If the Help capability is enabled, typing"
-msgstr "Se a capacidade de Ajuda estiver habilitada, digitando"
+msgstr "Se a capacidade de Ajuda estiver ativada, ao escrever"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:53
 #, elixir-autogen, elixir-format
@@ -560,12 +549,12 @@ msgstr "Intervalo"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "It does not consume the message — other capabilities still process it"
-msgstr "Não consome a mensagem — outras capacidades ainda a processam"
+msgstr "Não consome a mensagem — as outras capacidades continuam a processá-la"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "It runs even during cooldown periods"
-msgstr "Funciona mesmo durante períodos de arrefecimento"
+msgstr "Funciona mesmo durante os períodos de espera"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:43
 #, elixir-autogen, elixir-format
@@ -580,17 +569,17 @@ msgstr "Manter os dados K mais baixos"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "List all active schedules"
-msgstr "Listar todos os escalonamentos ativos"
+msgstr "Listar todos os agendamentos ativos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "List all configured feeds"
-msgstr "Listar todas as fontes configuradas"
+msgstr "Listar todos os feeds configurados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Managing via Dialog"
-msgstr "Gerenciar através da Janela"
+msgstr "Gerir através da Janela"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:135
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:44
@@ -607,7 +596,7 @@ msgstr "A moderação é executada como um"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Multiple violations in one message trigger only one action"
-msgstr "Múltiplas violações em uma mensagem disparam apenas uma ação"
+msgstr "Várias violações numa só mensagem desencadeiam apenas uma ação"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:121
@@ -653,19 +642,17 @@ msgstr "Notas"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Only admins and server operators can add or remove commands"
-msgstr ""
-"Somente administradores e operadores de servidor podem adicionar ou remover "
-"comandos"
+msgstr "Apenas os administradores e os operadores do servidor podem adicionar ou remover comandos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Only new items since the last check are posted"
-msgstr "Apenas novos itens desde a última verificação são postados"
+msgstr "Apenas os itens novos desde a última verificação são publicados"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Only one round can be active per channel at a time"
-msgstr "Apenas uma rodada pode ser ativa por canal de cada vez"
+msgstr "Só pode estar ativa uma ronda por canal de cada vez"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:77
 #, elixir-autogen, elixir-format
@@ -675,8 +662,7 @@ msgstr "Abrir a janela de Gestão de Bots ("
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Polling timers automatically reschedule after each poll"
-msgstr ""
-"Temporizadores de votação remarcados automaticamente após cada votação"
+msgstr "Os temporizadores de consulta são reagendados automaticamente após cada consulta"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:134
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:67
@@ -693,7 +679,7 @@ msgstr "Remover"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Remove a feed by ID"
-msgstr "Remover uma fonte por ID"
+msgstr "Remover um feed pelo ID"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:45
 #, elixir-autogen, elixir-format
@@ -703,12 +689,12 @@ msgstr "Remover um agendamento pelo ID"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Roll 1 die with S sides"
-msgstr "Roll 1 morre com S lados"
+msgstr "Lançar 1 dado com S faces"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Roll N dice with S sides"
-msgstr "Jogue N dados com S lados"
+msgstr "Lançar N dados com S faces"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:74
 #, elixir-autogen, elixir-format
@@ -719,7 +705,7 @@ msgstr "Regras"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Rules & Limits"
-msgstr "Regras & Limites"
+msgstr "Regras e Limites"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:116
 #, elixir-autogen, elixir-format
@@ -729,7 +715,7 @@ msgstr "Em execução"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Schedule Types"
-msgstr "Tipos de Calendário"
+msgstr "Tipos de Agendamento"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:133
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:61
@@ -741,12 +727,12 @@ msgstr "Agendador"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Schedules persist across bot restarts"
-msgstr "Os escalonamentos persistem nas reiniciagens de bots"
+msgstr "Os agendamentos persistem após os reinícios do bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Scores reset when a new round starts"
-msgstr "Pontuações reiniciadas quando uma nova rodada começa"
+msgstr "As pontuações são repostas quando começa uma nova ronda"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:121
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:91
@@ -763,12 +749,12 @@ msgstr "Ver também"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Show current scores"
-msgstr "Mostrar os resultados actuais"
+msgstr "Mostrar as pontuações atuais"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Spam Detection"
-msgstr "Detecção de Spam"
+msgstr "Deteção de Spam"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:19
 #, elixir-autogen, elixir-format
@@ -783,7 +769,7 @@ msgstr "Iniciar com uma categoria específica"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "Stop the current round"
-msgstr "Parar a rodada atual"
+msgstr "Parar a ronda atual"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:12
 #, elixir-autogen, elixir-format
@@ -805,56 +791,43 @@ msgstr "Sintaxe"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Template Placeholders"
-msgstr "Template Placeholders"
+msgstr "Marcadores de Modelo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:2
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "The"
-msgstr "A"
+msgstr "O"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "The Custom Commands capability must be enabled on the bot"
-msgstr "A capacidade de comandos personalizados deve ser ativada no bot"
+msgstr "A capacidade de Comandos Personalizados tem de estar ativada no bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Dice capability adds RPG-style dice rolling to your bot. Users can roll dice using standard tabletop notation with modifiers and keep-highest/keep-lowest options."
-msgstr ""
-"A capacidade Dice adiciona dados estilo RPG rolando para o seu bot. Os "
-"usuários podem rolar dados usando notação de mesa padrão com modificadores e"
-" opções de manter-mais alta/keep-lowest."
+msgstr "A capacidade Dice adiciona ao seu bot o lançamento de dados ao estilo RPG. Os utilizadores podem lançar dados com a notação padrão de jogos de mesa, com modificadores e opções de manter os mais altos/keep-lowest."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Moderation capability provides automatic chat moderation. It runs as a passive capability, processing every message without blocking other bot features."
-msgstr ""
-"A capacidade de Moderação proporciona moderação automática de chat. Ele "
-"funciona como uma capacidade passiva, processando cada mensagem sem bloquear"
-" outros recursos de bot."
+msgstr "A capacidade de Moderação proporciona moderação automática da conversa. Funciona como uma capacidade passiva, processando cada mensagem sem bloquear as outras funcionalidades do bot."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The RSS capability monitors RSS and Atom feeds and automatically posts new items to designated channels."
-msgstr ""
-"A capacidade RSS monitora RSS e Atom feeds e posta automaticamente novos "
-"itens para canais designados."
+msgstr "A capacidade RSS monitoriza feeds RSS e Atom e publica automaticamente os novos itens nos canais designados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Scheduler capability lets bots send messages on a schedule. Supports both recurring interval schedules and daily schedules at specific times."
-msgstr ""
-"A capacidade do Scheduler permite que os bots enviem mensagens em um "
-"cronograma. Suporta horários de intervalo recorrentes e horários diários em "
-"horários específicos."
+msgstr "A capacidade Scheduler permite que os bots enviem mensagens de forma agendada. Suporta agendamentos com intervalo recorrente e agendamentos diários a horas específicas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Trivia capability adds interactive quiz games to your bot. Start a round, answer questions, and compete for the highest score."
-msgstr ""
-"A capacidade de Trivia adiciona jogos de questionário interativos ao seu "
-"bot. Comece uma rodada, responda perguntas, e competir pela maior pontuação."
+msgstr "A capacidade de Trivia adiciona ao seu bot jogos de perguntas e respostas interativos. Inicie uma ronda, responda às perguntas e dispute a maior pontuação."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:82
 #, elixir-autogen, elixir-format
@@ -869,7 +842,7 @@ msgstr "O prefixo ("
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "Timers automatically reschedule after firing"
-msgstr "Os timers remarcam automaticamente após o disparo"
+msgstr "Os temporizadores são reagendados automaticamente após dispararem"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:77
 #, elixir-autogen, elixir-format
@@ -879,7 +852,7 @@ msgstr "Ferramentas → Gestão de Bots"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Triggers must be unique per bot (case-sensitive)"
-msgstr "Os gatilhos devem ser únicos por bot (sensível à caixa)"
+msgstr "Os gatilhos têm de ser únicos por bot (distinguem maiúsculas de minúsculas)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:132
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:51
@@ -896,13 +869,12 @@ msgstr "URLs devem começar com"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Use the"
-msgstr "Utilizar o"
+msgstr "Usar o"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Uses HTTP conditional requests (ETag/Last-Modified) for efficiency"
-msgstr ""
-"Usa requisições condicionais HTTP (ETag/Last-Modified) para eficiência"
+msgstr "Usa pedidos condicionais HTTP (ETag/Last-Modified) para maior eficiência"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:11
 #, elixir-autogen, elixir-format
@@ -917,21 +889,17 @@ msgstr "addcmd / delcmd"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "badword1,badword2"
-msgstr "palavrão1, palavrão2"
+msgstr "palavrão1,palavrão2"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "by default) and bot name are required before the trigger word. For example, if a bot named \"FAQ\" has a command \"rules\":"
-msgstr ""
-"por padrão) e nome bot são necessários antes da palavra gatilho. Por "
-"exemplo, se um bot chamado \"FAQ\" tem um comando \"regras\":"
+msgstr "por predefinição) e o nome do bot são necessários antes da palavra de ativação. Por exemplo, se um bot chamado \"FAQ\" tiver um comando \"regras\":"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "capability — it processes every message before active capabilities (like dice or trivia). This means:"
-msgstr ""
-"capacidade — processa todas as mensagens antes das capacidades activas (como"
-" dados ou trivias). Isto significa:"
+msgstr "capacidade — processa todas as mensagens antes das capacidades ativas (como dados ou trivia). Isto significa:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:21
 #, elixir-autogen, elixir-format
@@ -954,7 +922,7 @@ msgstr "dS"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "enable / disable"
-msgstr "activar/ desactivar"
+msgstr "ativar / desativar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:89
 #, elixir-autogen, elixir-format
@@ -969,19 +937,17 @@ msgstr "https://"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "join / part"
-msgstr "juntar / parte"
+msgstr "entrar / sair"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "listing."
-msgstr "Lista."
+msgstr "listagem."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "lists all available commands with their descriptions. This is automatic — no setup required."
-msgstr ""
-"lista todos os comandos disponíveis com suas descrições. Isto é automático —"
-" não é necessário configurar."
+msgstr "lista todos os comandos disponíveis com as respetivas descrições. Isto é automático — não é necessária configuração."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:94
 #, elixir-autogen, elixir-format
@@ -991,7 +957,7 @@ msgstr "prefixo nos nomes dos canais é adicionado automaticamente se faltar"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "tab. Use"
-msgstr "tab. Utilização"
+msgstr "separador. Use"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:81
 #, elixir-autogen, elixir-format
@@ -1001,12 +967,12 @@ msgstr "para criar novos comandos ou"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "to delete existing ones."
-msgstr "para apagar os existentes."
+msgstr "para eliminar os existentes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "— Action on violation:"
-msgstr "— Acção relativa à violação:"
+msgstr "— Ação em caso de violação:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:92
 #, elixir-autogen, elixir-format
@@ -1016,19 +982,17 @@ msgstr "— Adicionar ou remover um comando personalizado."
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:97
 #, elixir-autogen, elixir-format
 msgid "— Bot requests the user be kicked (requires channel operator)"
-msgstr ""
-"— Bot solicita que o utilizador seja chutado (requer operador do canal)"
+msgstr "— O bot pede que o utilizador seja expulso (requer operador do canal)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:91
 #, elixir-autogen, elixir-format
 msgid "— Bot requests the user be muted (requires channel operator)"
-msgstr ""
-"— Bot solicita que o utilizador seja silenciado (requer operador do canal)"
+msgstr "— O bot pede que o utilizador seja silenciado (requer operador do canal)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "— Bot sends a warning message to the channel"
-msgstr "— Bot envia uma mensagem de aviso ao canal"
+msgstr "— O bot envia uma mensagem de aviso para o canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:42
 #, elixir-autogen, elixir-format
@@ -1038,24 +1002,22 @@ msgstr "— Lista separada por vírgulas de palavras bloqueadas (por exemplo,"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "— Computers, software, and tech"
-msgstr "— Computadores, informática e tecnologia"
+msgstr "— Computadores, software e tecnologia"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "— Countries, capitals, and landmarks"
-msgstr "— Países, capitais e pontos de referência"
+msgstr "— Países, capitais e monumentos"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "— Create a new bot. The name must be 2–16 characters. An optional description follows the name."
-msgstr ""
-"— Criar um novo bot. O nome deve ser 2-16 caracteres. Uma descrição opcional"
-" segue o nome."
+msgstr "— Criar um novo bot. O nome deve ter 2–16 caracteres. Uma descrição opcional vem a seguir ao nome."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "— Default category (default: general)"
-msgstr "— Categoria por omissão (por omissão: geral)"
+msgstr "— Categoria predefinida (predefinição: geral)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:69
 #, elixir-autogen, elixir-format
@@ -1067,48 +1029,37 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "— Detects messages containing blocked words or phrases. Matches are case-insensitive."
-msgstr ""
-"— Detecta mensagens com palavras ou frases bloqueadas. Os fósforos são "
-"insensíveis."
+msgstr "— Detecta mensagens com palavras ou frases bloqueadas. As correspondências não distinguem maiúsculas de minúsculas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "— Detects messages that are mostly uppercase (potential shouting)."
-msgstr ""
-"— Detecta mensagens que são na sua maioria maiúsculas (gritos potenciais)."
+msgstr "— Detecta mensagens que estão maioritariamente em maiúsculas (possíveis gritos)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "— Detects repeated identical messages from the same user. Configurable threshold (default: 3 messages)."
-msgstr ""
-"— Detecta repetidas mensagens idênticas do mesmo utilizador. Limiar "
-"configurável (padrão: 3 mensagens)."
+msgstr "— Detecta mensagens idênticas repetidas do mesmo utilizador. Limite configurável (por omissão: 3 mensagens)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "— Detects too many messages in a short time from one user. Configurable threshold (default: 5 messages)."
-msgstr ""
-"— Detecta demasiadas mensagens num curto espaço de tempo de um utilizador. "
-"Limite configurável (padrão: 5 mensagens)."
+msgstr "— Detecta demasiadas mensagens de um utilizador num curto espaço de tempo. Limite configurável (por omissão: 5 mensagens)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "— Fires every N minutes (e.g., every 30 minutes). The minimum interval is configurable (default: 5 minutes)."
-msgstr ""
-"— Fogos de cada minuto N (por exemplo, de 30 em 30 minutos). O intervalo "
-"mínimo é configurável (padrão: 5 minutos)."
+msgstr "— Dispara de N em N minutos (e.g., de 30 em 30 minutos). O intervalo mínimo é configurável (por omissão: 5 minutos)."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "— Fires once per day at a specific time in UTC (e.g., 09:00). Uses 24-hour format."
-msgstr ""
-"— Incêndios uma vez por dia, numa hora específica, em UTC (por exemplo, "
-"09:00). Usa o formato de 24 horas."
+msgstr "— Dispara uma vez por dia a uma hora específica em UTC (e.g., 09:00). Usa o formato de 24 horas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "— Flood detection threshold (default: 5)"
-msgstr "— Limiar de detecção de inundações (padrão: 5)"
+msgstr "— Limite de deteção de flood (por omissão: 5)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:45
 #, elixir-autogen, elixir-format
@@ -1118,39 +1069,37 @@ msgstr "— Eventos e números históricos"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "— List custom commands for a bot. Available to all users."
-msgstr ""
-"— Listar comandos personalizados para um bot. Disponível para todos os "
-"usuários."
+msgstr "— Lista os comandos personalizados de um bot. Disponível para todos os utilizadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "— Make a bot join or leave a channel."
-msgstr "— Fazer um bot juntar ou deixar um canal."
+msgstr "— Faz um bot entrar num canal ou sair dele."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "— Maximum active schedules (default: 10)"
-msgstr "— Programações máximas activas (por omissão: 10)"
+msgstr "— Máximo de agendamentos ativos (por omissão: 10)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "— Maximum feeds per bot (default: 5)"
-msgstr "— Máximo de feeds por bot (padrão: 5)"
+msgstr "— Máximo de feeds por bot (por omissão: 5)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "— Maximum items posted per poll (default: 3)"
-msgstr "— Número máximo de publicações por sondagem (padrão: 3)"
+msgstr "— Número máximo de itens publicados por consulta (por omissão: 3)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "— Maximum number of dice per roll (default: 100)"
-msgstr "— Número máximo de dados por rolo (padrão: 100)"
+msgstr "— Número máximo de dados por lançamento (por omissão: 100)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_dice.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "— Maximum sides per die (default: 1000)"
-msgstr "— Lados máximos por dia (por omissão: 1000)"
+msgstr "— Máximo de lados por dado (por omissão: 1000)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:75
 #, elixir-autogen, elixir-format
@@ -1170,7 +1119,7 @@ msgstr "— Filmes, música e cultura pop"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "— Permanently delete a bot and all its data."
-msgstr "— eliminar permanentemente um bot e todos os seus dados."
+msgstr "— Elimina permanentemente um bot e todos os seus dados."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:70
 #, elixir-autogen, elixir-format
@@ -1180,7 +1129,7 @@ msgstr "— Pontos por resposta correcta (por omissão: 10)"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "— Poll interval in minutes (default: 30)"
-msgstr "— Intervalo de sondagem em minutos (por omissão: 30)"
+msgstr "— Intervalo de consulta em minutos (por omissão: 30)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_trivia.html.heex:67
 #, elixir-autogen, elixir-format
@@ -1200,36 +1149,32 @@ msgstr "— Segundos por pergunta (por omissão: 30)"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "— Show all registered bots with their status. Available to all users."
-msgstr ""
-"— Mostrar todos os bots registrados com seu status. Disponível para todos os"
-" usuários."
+msgstr "— Mostra todos os bots registados com o respetivo estado. Disponível para todos os utilizadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "— Show detailed information about a bot. Available to all users."
-msgstr ""
-"— Mostrar informações detalhadas sobre um bot. Disponível para todos os "
-"usuários."
+msgstr "— Mostra informações detalhadas sobre um bot. Disponível para todos os utilizadores."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_moderation.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "— Spam detection threshold (default: 3)"
-msgstr "— Limiar de detecção de spam (padrão: 3)"
+msgstr "— Limite de deteção de spam (por omissão: 3)"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "— the bot's command prefix"
-msgstr "— prefixo de comando do bot"
+msgstr "— o prefixo de comandos do bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "— the bot's name"
-msgstr "— nome do bot"
+msgstr "— o nome do bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "— the channel where the command was used"
-msgstr "— o canal em que foi utilizado o comando"
+msgstr "— o canal onde o comando foi utilizado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:39
 #, elixir-autogen, elixir-format
@@ -1254,33 +1199,27 @@ msgstr "!Começo de trivias do BotName"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "). Use"
-msgstr "). Utilização"
+msgstr "). Usar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "Available trivia categories: general, science, history, geography, technology, entertainment."
-msgstr ""
-"Categorias triviais disponíveis: geral, ciência, história, geografia, "
-"tecnologia, entretenimento."
+msgstr "Categorias de trivia disponíveis: geral, ciência, história, geografia, tecnologia, entretenimento."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "Bot responses support these placeholders:"
-msgstr "As respostas bot suportam estes placeholders:"
+msgstr "As respostas dos bots suportam estes marcadores:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "BotService lets you create and manage extensible bots that live in channels, respond to messages, greet users, and execute custom commands. Bots are built on a pluggable capability system — each bot can be configured with different behaviors."
-msgstr ""
-"BotService permite criar e gerenciar bots extensíveis que vivem em canais, "
-"responder às mensagens, cumprimentar usuários e executar comandos "
-"personalizados. Bots são construídos em um sistema de capacidade pluggável -"
-" cada bot pode ser configurado com comportamentos diferentes."
+msgstr "O BotService permite criar e gerir bots extensíveis que vivem em canais, respondem a mensagens, cumprimentam utilizadores e executam comandos personalizados. Os bots assentam num sistema de capacidades modular — cada bot pode ser configurado com comportamentos diferentes."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "Bots appear in the channel nicklist with a"
-msgstr "Os bots aparecem no nicklist do canal com uma"
+msgstr "Os bots aparecem na lista de alcunhas do canal com o"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:8
 #, elixir-autogen, elixir-format
@@ -1300,18 +1239,12 @@ msgstr "Comandos Personalizados"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Each bot can have one or more capabilities enabled:"
-msgstr "Cada bot pode ter uma ou mais capacidades habilitadas:"
+msgstr "Cada bot pode ter uma ou mais capacidades ativadas:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "Each bot runs as its own process on the server. When a message arrives in a channel the bot has joined, the bot checks each capability in order. Passive capabilities (like Moderation) run on every message, while active capabilities use first-match-wins. A cooldown timer prevents the bot from responding too frequently."
-msgstr ""
-"Cada bot é executado como seu próprio processo no servidor. Quando uma "
-"mensagem chega em um canal o bot se juntou, o bot verifica cada capacidade "
-"em ordem. As capacidades passivas (como a Moderação) são executadas em cada "
-"mensagem, enquanto as capacidades activas usam os primeiros ganhos. Um "
-"temporizador de arrefecimento impede que o bot responda com demasiada "
-"frequência."
+msgstr "Cada bot corre como um processo próprio no servidor. Quando chega uma mensagem a um canal em que o bot entrou, o bot verifica cada capacidade por ordem. As capacidades passivas (como a Moderação) correm em todas as mensagens, enquanto as capacidades ativas usam a primeira que corresponder. Um temporizador de espera impede que o bot responda com demasiada frequência."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:18
 #, elixir-autogen, elixir-format
@@ -1341,12 +1274,12 @@ msgstr "Menções"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "Only"
-msgstr "Apenas"
+msgstr "Só"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:183
 #, elixir-autogen, elixir-format
 msgid "Open the Bot Management dialog from the"
-msgstr "Abrir a janela de Gestão de Bots a partir da"
+msgstr "Abra a janela de Gestão de Bots a partir do"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:107
 #, elixir-autogen, elixir-format
@@ -1371,7 +1304,7 @@ msgstr "Categorias de Trivia"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "command that lists available commands"
-msgstr "comando que lista comandos disponíveis"
+msgstr "comando que lista os comandos disponíveis"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:28
 #, elixir-autogen, elixir-format
@@ -1381,9 +1314,7 @@ msgstr "comandos com respostas configuráveis"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "prefix and are grouped below regular users. They can be kicked or banned from channels like normal users."
-msgstr ""
-"prefixo e são agrupados abaixo dos usuários regulares. Eles podem ser "
-"chutados ou banidos de canais como usuários normais."
+msgstr "prefixo e são agrupados abaixo dos utilizadores normais. Podem ser expulsos ou banidos dos canais como os utilizadores normais."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:110
 #, elixir-autogen, elixir-format
@@ -1393,12 +1324,12 @@ msgstr "operadores de servidor"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "to add a feed"
-msgstr "adicionar um feed"
+msgstr "para adicionar um feed"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "to begin a round"
-msgstr "para começar uma rodada"
+msgstr "para iniciar uma ronda"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:41
 #, elixir-autogen, elixir-format
@@ -1408,15 +1339,12 @@ msgstr "para lançar dados"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:187
 #, elixir-autogen, elixir-format
 msgid "with no arguments (admin only). The dialog shows all bots with a split-view: select a bot on the left to see its details, channels, commands, and event hooks on the right."
-msgstr ""
-"sem argumentos (apenas administração). A janela mostra todos os bots com uma"
-" visão dividida: selecione um bot à esquerda para ver seus detalhes, canais,"
-" comandos e ganchos de eventos à direita."
+msgstr "sem argumentos (apenas administração). A janela mostra todos os bots numa vista dividida: selecione um bot à esquerda para ver os seus detalhes, canais, comandos e ganchos de eventos à direita."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "— RPG dice rolling with standard notation ("
-msgstr "— dados RPG a rolar com notação normalizada ("
+msgstr "— lançamento de dados de RPG com notação padrão ("
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:133
 #, elixir-autogen, elixir-format
@@ -1426,22 +1354,17 @@ msgstr "— adicionar um modificador (por exemplo,"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "— auto-moderation that monitors all messages for blocked words, spam, flood, and caps lock abuse. Configurable actions: warn, mute, or kick"
-msgstr ""
-"— auto-moderação que monitora todas as mensagens para palavras bloqueadas, "
-"spam, inundação, e caps bloquear abuso. Acções configuráveis: alertar, "
-"silenciar ou chutar"
+msgstr "— moderação automática que monitoriza todas as mensagens à procura de palavras bloqueadas, spam, flood e abuso de maiúsculas. Ações configuráveis: avisar, silenciar ou expulsar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "— built-in"
-msgstr "— embutidos"
+msgstr "— integrado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "— interactive quiz with 6 categories, scoring, and timers. Use"
-msgstr ""
-"— questionário interactivo com 6 categorias, pontuação e temporizadores. "
-"Utilização"
+msgstr "— quiz interativo com 6 categorias, pontuação e temporizadores. Use"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:142
 #, elixir-autogen, elixir-format
@@ -1456,8 +1379,7 @@ msgstr "— manter os dados K mais baixos (por exemplo,"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "— monitors RSS/Atom feeds and posts new items to channels. Use"
-msgstr ""
-"— monitora feeds RSS/Atom e publica novos itens nos canais. Utilização"
+msgstr "— monitoriza feeds RSS/Atom e publica novos itens nos canais. Use"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:61
 #, elixir-autogen, elixir-format
@@ -1494,22 +1416,22 @@ msgstr "— prefixo de comando do bot (por exemplo,"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "— the bot's display name"
-msgstr "— o nome de exposição do bot"
+msgstr "— o nome de apresentação do bot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:173
 #, elixir-autogen, elixir-format
 msgid "— the current channel name"
-msgstr "— o nome do canal actual"
+msgstr "— o nome do canal atual"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:174
 #, elixir-autogen, elixir-format
 msgid "— the current channel topic"
-msgstr "— o tema actual do canal"
+msgstr "— o tópico atual do canal"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "— the user who triggered the response"
-msgstr "— o utilizador que deu início à resposta"
+msgstr "— o utilizador que desencadeou a resposta"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:26
 #, elixir-autogen, elixir-format
@@ -1519,9 +1441,7 @@ msgstr "— definido pelo utilizador"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "— welcomes users when they join a channel, optionally says goodbye on part"
-msgstr ""
-"— acolhe os utilizadores quando se juntam a um canal, opcionalmente diz "
-"adeus em parte"
+msgstr "— dá as boas-vindas aos utilizadores quando entram num canal e, opcionalmente, despede-se quando saem"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:10
 #, elixir-autogen, elixir-format
@@ -1546,7 +1466,7 @@ msgstr "Janela de Gestão de Bots"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:185
 #, elixir-autogen, elixir-format
 msgid "menu, the toolbar Options dropdown, or by typing"
-msgstr "menu, a barra de ferramentas Opções dropdown, ou digitando"
+msgstr "menu, o menu pendente Opções da barra de ferramentas, ou escrevendo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:53
 #, elixir-autogen, elixir-format
@@ -1578,12 +1498,12 @@ msgstr "/bot set GreeterBot greeting \\c03\\bWelcome\\o"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Bot chat text accepts IRC formatting escapes:"
-msgstr "O texto do bot no chat aceita escapes de formatação IRC:"
+msgstr "O texto do bot no chat aceita sequências de formatação IRC:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Responses can also use IRC formatting escapes such as"
-msgstr "As respostas também podem usar escapes de formatação IRC, como"
+msgstr "As respostas também podem usar sequências de formatação IRC, como"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_custom_commands.html.heex:52
 #, elixir-autogen, elixir-format
@@ -1618,25 +1538,22 @@ msgstr "para repor a formatação."
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "toggles bold,"
-msgstr "alterna negrito,"
+msgstr "alterna o negrito,"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "underline, and"
-msgstr "sublinhado, e"
+msgstr "sublinhado e"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "— Change a bot setting. Valid keys include:"
-msgstr "— Alterar uma configuração bot. Chaves válidas:"
+msgstr "— Alterar uma definição de um bot. Chaves válidas:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "All of these require server administrator or operator privilege, reading the list included: a feed address is something the server itself goes out and fetches."
-msgstr ""
-"Todos exigem privilégio de administrador ou operador do servidor, incluindo "
-"apenas ler a lista: um endereço de feed é algo que o próprio servidor vai "
-"buscar."
+msgstr "Todos exigem privilégio de administrador ou operador do servidor, mesmo apenas para ler a lista: um endereço de feed é algo que o próprio servidor vai buscar."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_scheduler.html.heex:10
 #, elixir-autogen, elixir-format
@@ -1649,28 +1566,17 @@ msgstr ""
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "Only admins and server operators can use /bot at all — listing bots, reading a bot's info or its feeds included"
-msgstr ""
-"Apenas administradores e operadores de servidor podem usar /bot, para o que "
-"quer que seja — incluindo listar bots, ver as informações de um bot ou os "
-"seus feeds"
+msgstr "Apenas administradores e operadores de servidor podem usar /bot, seja para o que for — incluindo listar bots, ver a informação de um bot ou os seus feeds"
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:111
 #, elixir-autogen, elixir-format
 msgid "can create, modify, delete or inspect bots — a bot is server configuration, so managing one is not something channel ops inherit. Everyone can still talk to a bot: its dice, trivia and custom commands are open to the room."
-msgstr ""
-"podem criar, modificar, eliminar ou inspecionar bots — um bot é configuração"
-" do servidor, por isso geri-lo não é algo que os operadores de canal herdem."
-" Todos continuam a poder falar com um bot: a sua rolagem de dados, o seu "
-"quiz e os seus comandos personalizados estão abertos à sala."
+msgstr "podem criar, modificar, eliminar ou inspecionar bots — um bot é configuração do servidor, por isso geri-lo não é algo que os operadores de canal herdem. Todos continuam a poder conversar com um bot: os seus dados, o quiz e os comandos personalizados estão abertos à sala."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "command lets admins and server operators create, configure, and manage bots. Every subcommand is administrative, including the ones that only read: running /bot with no arguments opens Bot Management, and anyone else is refused."
-msgstr ""
-"permite que administradores e operadores de servidor criem, configurem e "
-"façam a gestão de bots. Todos os subcomandos são administrativos, incluindo "
-"os que apenas leem: executar /bot sem argumentos abre a Gestão de Bots, e "
-"qualquer outra pessoa é recusada."
+msgstr "permite que administradores e operadores de servidor criem, configurem e giram bots. Todos os subcomandos são administrativos, incluindo os que apenas leem: executar /bot sem argumentos abre a Gestão de Bots, e qualquer outra pessoa é recusada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:117
 #, elixir-autogen, elixir-format
@@ -1690,7 +1596,7 @@ msgstr "Os metadados da pré-visualização vêm de normas de página como Open 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Items are posted as rich Markdown link previews with a source label, linked title, optional local thumbnail or unavailable-image placeholder, optional description, and article details when the publisher exposes them"
-msgstr "Os itens são publicados como pré-visualizações de ligação em Markdown rico, com etiqueta de fonte, título com ligação, miniatura local opcional ou marcador de imagem indisponível, descrição opcional e detalhes do artigo quando o editor os expõe"
+msgstr "Os itens são publicados como pré-visualizações de link em Markdown rico, com etiqueta de fonte, título com link, miniatura local opcional ou marcador de imagem indisponível, descrição opcional e detalhes do artigo quando o editor os disponibiliza"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:110
 #, elixir-autogen, elixir-format
@@ -1715,7 +1621,7 @@ msgstr "Um aviso no canal. Fica no histórico."
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "A notice only the newcomer sees, in that channel's view. It is not kept in the history."
-msgstr "Um aviso que só quem chegou vê, na vista daquele canal. Não fica no histórico."
+msgstr "Um aviso que só quem chegou vê, na vista desse canal. Não fica no histórico."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:130
 #, elixir-autogen, elixir-format
@@ -1725,12 +1631,12 @@ msgstr "Uma janela de repetição de 0 significa que não há janela: as linhas 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Any of them takes none to clear it. A cleared line is skipped, so a bot with only a greeting behaves exactly as it always did. Onboarding is numbered rather than appended: setting onboarding_2 twice replaces it, which is what lets a provisioning script be pasted more than once."
-msgstr "Qualquer uma delas aceita none para apagar. Uma linha apagada é saltada, portanto um bot só com saudação comporta-se exatamente como sempre. As linhas de boas-vindas são numeradas em vez de acumuladas: definir onboarding_2 duas vezes substitui, e é isso que permite colar um script de aprovisionamento mais de uma vez."
+msgstr "Qualquer uma delas aceita none para a limpar. Uma linha limpa é ignorada, portanto um bot só com saudação comporta-se exatamente como sempre. As linhas de boas-vindas são numeradas em vez de acumuladas: definir onboarding_2 duas vezes substitui-a, e é isso que permite colar um script de aprovisionamento mais de uma vez."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Delivery"
-msgstr "Entrega"
+msgstr "Envio"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:42
 #, elixir-autogen, elixir-format
@@ -1756,7 +1662,7 @@ msgstr "Toda a gente no canal"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Keeping a room readable"
-msgstr "Manter a sala legível"
+msgstr "Manter uma sala legível"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:85
 #, elixir-autogen, elixir-format
@@ -1776,7 +1682,7 @@ msgstr "Ao sair"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:146
 #, elixir-autogen, elixir-format
 msgid "Only one bot per channel should greet. Two greeters welcome every newcomer twice, which is why a bot that stands in every room is set to greeting none. Keep the public line to one sentence: it is the only part of a welcome the whole room reads and the only part that persists. Everything a newcomer needs to learn belongs in the private half."
-msgstr "Só um bot por canal deve saudar. Dois saudadores recebem cada novato duas vezes, e é por isso que um bot que fica em todas as salas tem greeting none. Mantenha a linha pública numa frase: é a única parte das boas-vindas que a sala inteira lê e a única que persiste. Tudo o que quem chega precisa de aprender pertence à metade privada."
+msgstr "Só um bot por canal deve cumprimentar. Dois bots a cumprimentar recebem cada recém-chegado duas vezes, e é por isso que um bot que está em todas as salas tem greeting none. Mantenha a linha pública numa frase: é a única parte das boas-vindas que a sala inteira lê e a única que persiste. Tudo o que quem chega precisa de aprender pertence à metade privada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:21
 #, elixir-autogen, elixir-format
@@ -1786,7 +1692,7 @@ msgstr "Só na primeira vez que este bot encontra esta alcunha aqui"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:136
 #, elixir-autogen, elixir-format
 msgid "Placeholders"
-msgstr "Marcadores"
+msgstr "Variáveis"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:12
 #, elixir-autogen, elixir-format
@@ -1801,12 +1707,12 @@ msgstr "Como definir"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The Greeter capability welcomes people into a channel. A welcome has two halves with different audiences: one short line the whole room reads, and the private lines that orient the newcomer without anyone else seeing them."
-msgstr "A capacidade de saudação recebe as pessoas num canal. Uma boas-vindas tem duas metades com públicos diferentes: uma linha curta que a sala inteira lê, e as linhas privadas que orientam quem chegou sem mais ninguém ver."
+msgstr "A capacidade Greeter dá as boas-vindas às pessoas num canal. As boas-vindas têm duas metades com públicos diferentes: uma linha curta que a sala inteira lê, e as linhas privadas que orientam quem chegou sem que mais ninguém as veja."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:123
 #, elixir-autogen, elixir-format
 msgid "The bot records who it has welcomed into each channel, and that record survives a restart. Somebody it has never met gets the public line and the private ones. Somebody it met longer ago than greeter_repeat_window seconds gets the private ones again, but the room is not told twice. Somebody who was just here gets nothing."
-msgstr "O bot regista quem já recebeu em cada canal, e esse registo sobrevive a um reinício. Quem ele nunca encontrou recebe a linha pública e as privadas. Quem ele encontrou há mais de greeter_repeat_window segundos recebe as privadas de novo, mas a sala não é avisada duas vezes. Quem acabou de estar aqui não recebe nada."
+msgstr "O bot regista quem já cumprimentou em cada canal, e esse registo sobrevive a um reinício. Quem nunca encontrou recebe a linha pública e as privadas. Quem encontrou há mais de greeter_repeat_window segundos recebe as privadas de novo, mas a sala não é avisada duas vezes. Quem acabou de estar aqui não recebe nada."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:32
@@ -1837,7 +1743,7 @@ msgstr "Quem lê"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "greeting_delivery covers the greeting; onboarding_delivery covers the numbered lines and falls back to greeting_delivery when it is not set. public_greeting is always public — that is what it is for."
-msgstr "greeting_delivery cobre a saudação; onboarding_delivery cobre as linhas numeradas e recai em greeting_delivery quando não está definido. public_greeting é sempre pública — é para isso que existe."
+msgstr "greeting_delivery abrange a saudação; onboarding_delivery abrange as linhas numeradas e usa greeting_delivery quando não está definido. public_greeting é sempre pública — é para isso que existe."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:138
 #, elixir-autogen, elixir-format
@@ -1852,12 +1758,12 @@ msgstr "Cada vez que o visitante abre o canal"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "No bot greets visitors until it is set."
-msgstr "Nenhum bot cumprimenta visitantes até que esteja definido."
+msgstr "Nenhum bot cumprimenta visitantes até ser configurado."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Set %{setting} to welcome them."
-msgstr "Defina %{setting} para recebê-los."
+msgstr "Defina %{setting} para lhes dar as boas-vindas."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:37
 #, elixir-autogen, elixir-format
@@ -1877,12 +1783,12 @@ msgstr "Como um bot cumprimenta os visitantes"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "They cannot join it or type in it."
-msgstr "Eles não podem se juntar ou digitar."
+msgstr "Não podem entrar nele nem escrever nele."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "A visitor does not get %{greeting} or %{onboarding}."
-msgstr "Um visitante não recebe %{greeting} ou %{onboarding}."
+msgstr "Um visitante não recebe %{greeting} nem %{onboarding}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:73
 #, elixir-autogen, elixir-format
@@ -1892,7 +1798,7 @@ msgstr "Nada é dito no canal quando um visitante chega."
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "It is sent each time they open the channel."
-msgstr "Ele é enviado cada vez que eles abrem o canal."
+msgstr "É enviada sempre que o visitante abre o canal."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:75
 #, elixir-autogen, elixir-format
@@ -1917,7 +1823,7 @@ msgstr "— a língua que o bot fala, como pt_BR ou ja. A sua bandeira aparece a
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Additional capabilities (LLM, Script) are planned for future releases."
-msgstr "Recursos adicionais (LLM, Script) são planejados para futuras versões."
+msgstr "Estão previstas capacidades adicionais (LLM, Script) para versões futuras."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:77
 #, elixir-autogen, elixir-format
@@ -1927,14 +1833,14 @@ msgstr "Jogo"
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "— announces the public Retro Games matches in the bot's channels, the daily digest and the weekly challenge. Turn it on with %{command}."
-msgstr "— anuncia os jogos públicos Retro Games nos canais do bot, o digest diário e o desafio semanal. Ligue-o com %{command}."
+msgstr "— anuncia as partidas públicas dos Jogos Retro nos canais do bot, o resumo diário e o desafio semanal. Ative-o com %{command}."
 
 #: lib/retro_hex_chat_web/controllers/help_content/botservice.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "The bot also announces the arcade games that people start."
-msgstr "O bot também anuncia os jogos arcade que as pessoas começam."
+msgstr "O bot também anuncia os jogos arcade que as pessoas iniciam."
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_rss.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "A feed can only post to a channel the bot has joined"
-msgstr "Um feed só pode postar em um canal que o bot se juntou"
+msgstr "Um feed só pode publicar num canal em que o bot entrou"
