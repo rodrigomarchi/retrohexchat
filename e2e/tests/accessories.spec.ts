@@ -6,6 +6,9 @@
  * @flow AC4 [done] Hex Paint's File > Open in ASCII Art opens ASCII Art on the drawing
  * @flow AC5 [done] A visitor who picks Start > Accessories > Hex Paint is asked to register
  * @flow AC6 [done] Both windows fit a phone, their menus on the rail
+ * @flow AC13 [done] ASCII Art's banner: Solid blocks, Hash marks and With a shadow draw the letters differently; One colour, On a background, Rainbow and Two tones colour them, the letters in the colour clicked and the background in the one right-clicked; a long text wraps onto another banner; Edit > Copy puts the art on the clipboard with its colour codes
+ * @flow AC14 [done] ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees
+ * @flow AC15 [done] ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block that scrolls sideways
  * @flow AC12 [done] Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape
  * @flow AC11 [done] Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded
  *
@@ -462,6 +465,197 @@ test("Hex Paint by touch on a phone (AC12)", async ({ browser }) => {
     expect(at(await draft(page), 23, 8)).toBe("c");
     expect(at(await draft(page), 16, 20)).toBe(".");
     await shot(page, "hex paint by touch");
+  } finally {
+    await ctx.close();
+  }
+});
+
+// A select of ASCII Art's, opened and set to one of its options.
+async function choose(page: Page, name: string, option: string) {
+  const select = page.getByTestId(name);
+  await select.locator("button").first().click();
+  await select.getByRole("option", { name: option }).click();
+  await expect(select.locator(".select-value")).toHaveAttribute(
+    "data-content",
+    option,
+  );
+}
+
+test("ASCII Art's banner: styles, colours, wrapping and Copy (AC13)", async ({
+  browser,
+}) => {
+  const ana = await newSignedInUser(browser, "ascc");
+  try {
+    await ana.ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openFromAccessories(ana, "open_ascii_art");
+    const art = ana.page
+      .getByTestId("ascii-art-preview")
+      .locator("pre.irc-art");
+    await ana.page.getByTestId("ascii-art-text").fill("PARTY");
+
+    // The three styles draw the same letters with different characters.
+    const drawn: Record<string, string> = {};
+    for (const style of ["Solid blocks", "Hash marks", "With a shadow"]) {
+      await choose(ana.page, "ascii-style", style);
+      await expect
+        .poll(() => art.innerText())
+        .not.toBe(drawn["Solid blocks"] ?? "");
+      drawn[style] = await art.innerText();
+    }
+    expect(drawn["Solid blocks"]).toContain("█");
+    expect(drawn["Hash marks"]).toContain("#");
+    expect(new Set(Object.values(drawn)).size).toBe(3);
+    await choose(ana.page, "ascii-style", "Solid blocks");
+
+    // The letters take the colour clicked; On a background adds the one right-clicked.
+    const swatches = ana.page.locator("#ascii-art-palette-colours label");
+    await swatches.nth(12).click();
+    await expect(art.locator("span.irc-fg-12").first()).toBeVisible();
+    await swatches.nth(8).click({ button: "right" });
+    await choose(ana.page, "ascii-scheme", "On a background");
+    await expect(art.locator("span[class*='irc-bg-8']").first()).toBeVisible();
+    // A rainbow paints the letters in several colours; two tones in two.
+    await choose(ana.page, "ascii-scheme", "Rainbow");
+    const colours = () =>
+      art.evaluate(
+        (el) =>
+          new Set(
+            [...el.querySelectorAll("span")].flatMap((s) =>
+              [...s.classList].filter((c) => c.startsWith("irc-fg-")),
+            ),
+          ).size,
+      );
+    await expect.poll(colours).toBeGreaterThan(3);
+    await choose(ana.page, "ascii-scheme", "Two tones");
+    await expect.poll(colours).toBe(2);
+    await shot(ana.page.getByTestId("ascii-art-window"), "ascii art two tones");
+
+    // A text too wide for one banner goes on to another, under it.
+    const lines = async () => (await art.innerText()).split("\n").length;
+    const one = await lines();
+    await ana.page.getByTestId("ascii-art-text").fill("HAPPY BIRTHDAY");
+    await expect.poll(lines).toBeGreaterThan(one + 4);
+
+    // Edit > Copy: the art on the clipboard, with its colour codes.
+    await menu(ana.page, "ascii-art", "Edit", "ascii-art-menu-copy");
+    await expect
+      .poll(() => ana.page.evaluate(() => navigator.clipboard.readText()))
+      .toContain("\u0003");
+  } finally {
+    await closeUsers([ana]);
+  }
+});
+
+test("ASCII Art turns a picture into art and posts it (AC14)", async ({
+  browser,
+}) => {
+  const ana = await newSignedInUser(browser, "ascd");
+  const beto = await newSignedInUser(browser, "asce");
+  const channel = uniqueChannel("ascp");
+  try {
+    for (const user of [ana, beto])
+      await user.chat.sendMessage(`/join ${channel}`);
+    await openFromAccessories(ana, "open_ascii_art");
+    await ana.page.getByTestId("ascii-art-source-image").click();
+    await ana.page
+      .getByTestId("ascii-art-file")
+      .setInputFiles("fixtures/birthday-cake.png");
+    const art = ana.page
+      .getByTestId("ascii-art-preview")
+      .locator("pre.irc-art");
+    // Colour blocks: half blocks in the chat's colours, sixty columns wide.
+    await expect(art).toContainText(/[▀▄█]/);
+    const width = async () =>
+      Math.max(...(await art.innerText()).split("\n").map((l) => l.length));
+    expect(await width()).toBe(60);
+    await expect(art.locator("span[class*='irc-fg-']").first()).toBeVisible();
+    await shot(ana.page.getByTestId("ascii-art-window"), "the cake in blocks");
+
+    // Characters alone: the brightness ramp, no colour.
+    await choose(ana.page, "ascii-mode", "Characters");
+    await expect(art).not.toContainText(/[▀▄█]/);
+    await expect(art).toContainText(/[@%#*+=:.-]/);
+    await expect(art.locator("span[class*='irc-fg-']")).toHaveCount(0);
+
+    // The Width slider: narrower art.
+    const before = await width();
+    const slider = ana.page.getByTestId("ascii-art-columns");
+    await slider.focus();
+    for (let i = 0; i < 10; i++) await ana.page.keyboard.press("ArrowLeft");
+    await expect.poll(width).toBeLessThan(before);
+
+    // Back to colour, and posted as one block.
+    await choose(ana.page, "ascii-mode", "Colour blocks");
+    await menu(ana.page, "ascii-art", "File", "ascii-art-menu-post");
+    await ana.page.getByTestId("ascii-art-post-submit").click();
+    const block = beto.chat.messageList.locator("pre.irc-art").last();
+    await expect(block).toBeVisible();
+    await expect(block).toContainText(/[▀▄█]/);
+    await expect(
+      beto.chat.messageRows.filter({ has: beto.page.locator("pre.irc-art") }),
+    ).toHaveCount(1);
+    await shot(beto.page, "the cake in the channel");
+  } finally {
+    await closeUsers([ana, beto]);
+  }
+});
+
+test("ASCII Art posts a banner from a phone (AC15)", async ({ browser }) => {
+  const PIXEL_5 = devices["Pixel 5"];
+  const ctx = await browser.newContext({
+    viewport: PIXEL_5.viewport,
+    userAgent: PIXEL_5.userAgent,
+    deviceScaleFactor: PIXEL_5.deviceScaleFactor,
+    isMobile: PIXEL_5.isMobile,
+    hasTouch: PIXEL_5.hasTouch,
+    baseURL: e2eBaseURL(),
+  });
+  try {
+    const page = await ctx.newPage();
+    const connect = new ConnectPage(page);
+    await connect.open();
+    await connect.enterNickname(uniqueNickname("ascm"));
+    await connect.registerWithPassword("pass12345");
+    const chat = new ChatPage(page);
+    await chat.waitUntilConnected();
+
+    await chat.sendMessage("/ascii");
+    const window = page.getByTestId("ascii-art-window");
+    await expect(window).toBeInViewport({ ratio: 0.95 });
+    await page.getByTestId("ascii-art-text").fill("HOORAY");
+    const scheme = page.getByTestId("ascii-scheme");
+    await scheme.locator("button").first().tap();
+    await scheme.getByRole("option", { name: "Rainbow" }).tap();
+    await expect(scheme.locator(".select-value")).toHaveAttribute(
+      "data-content",
+      "Rainbow",
+    );
+
+    // File, on the window's rail, then Post to channel… in its drawer.
+    const bar = page.getByTestId("ascii-art-menu-bar");
+    await bar.getByTestId("app-mobile-menu-rail-file").tap();
+    const drawer = bar.locator("[data-menubar-dropdown]:not(.u-hidden)");
+    await drawer.getByTestId("ascii-art-menu-post").tap();
+    const submit = page.getByTestId("ascii-art-post-submit");
+    await expect(submit).toBeInViewport();
+    await submit.tap();
+    await expect(submit).toBeHidden();
+    await window.locator("[data-window-control='close']").tap();
+
+    const block = chat.messageList.locator("pre.irc-art").last();
+    await expect(block).toBeVisible();
+    await expect(block.locator("span[class*='irc-fg-']").first()).toBeVisible();
+    // Wider than the phone: the block scrolls inside itself, the page does not.
+    const scrolls = await block.evaluate(
+      (el) =>
+        el.scrollWidth > el.clientWidth ||
+        el.parentElement!.scrollWidth > el.parentElement!.clientWidth,
+    );
+    expect(scrolls).toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(PIXEL_5.viewport.width + 1);
+    await shot(page, "ascii banner from a phone");
   } finally {
     await ctx.close();
   }

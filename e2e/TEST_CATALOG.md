@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **291 spec files** under `e2e/tests/`.
-- **742 Playwright `test()` cases**.
-- **688 documented flows**, 687 done, 1 not done.
+- **745 Playwright `test()` cases**.
+- **691 documented flows**, 690 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -955,6 +955,9 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC10 | Hex Radio fits a phone, the transport and the stations in view | `tests/hex-radio.spec.ts` | done |
 | AC11 | Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded | `tests/accessories.spec.ts` | done |
 | AC12 | Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape | `tests/accessories.spec.ts` | done |
+| AC13 | ASCII Art's banner: Solid blocks, Hash marks and With a shadow draw the letters differently; One colour, On a background, Rainbow and Two tones colour them, the letters in the colour clicked and the background in the one right-clicked; a long text wraps onto another banner; Edit > Copy puts the art on the clipboard with its colour codes | `tests/accessories.spec.ts` | done |
+| AC14 | ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees | `tests/accessories.spec.ts` | done |
+| AC15 | ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block that scrolls sideways | `tests/accessories.spec.ts` | done |
 
 ### Dialog Gallery
 
