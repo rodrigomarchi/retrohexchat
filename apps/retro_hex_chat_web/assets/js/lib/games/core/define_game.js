@@ -623,8 +623,8 @@ export function defineGame(def) {
       this.autopilot = createAutopilot({
         controller,
         // A game that reads its keys as presses, not as held inputs, names
-        // the keys its AI presses (`ai.keys`).
-        inputs: def.ai?.keys ?? def.inputs,
+        // the keys its AI presses (`ai.keys`), or its player does (`keys`).
+        inputs: controller.keys ?? def.ai?.keys ?? def.inputs,
         target: this._keyboardTarget,
         report: reportSeen,
         observe: () => ({
