@@ -247,4 +247,13 @@ describe("createRadio", () => {
     el.dispatchEvent(new KeyboardEvent("keydown", { key: "m", bubbles: true }));
     expect(radio.state().muted).toBe(true);
   });
+
+  it("says which picture the display draws, the bars or the oscilloscope", () => {
+    const { el } = mountRadio();
+    expect(el.getAttribute("data-radio-visual")).toBe("spectrum");
+    el.dispatchEvent(new CustomEvent("radio:command", { detail: { command: "visual" } }));
+    expect(el.getAttribute("data-radio-visual")).toBe("scope");
+    el.dispatchEvent(new CustomEvent("radio:command", { detail: { command: "visual" } }));
+    expect(el.getAttribute("data-radio-visual")).toBe("spectrum");
+  });
 });

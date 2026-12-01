@@ -367,6 +367,7 @@ export function createRadio(el, ports) {
     visual: ({ visual: next }) => {
       if (next === "spectrum" || next === "scope") visual = next;
       else visual = visual === "spectrum" ? "scope" : "spectrum";
+      mark(el, "data-radio-visual", visual);
       peaks = [];
       paint();
     },
@@ -427,6 +428,7 @@ export function createRadio(el, ports) {
         if (state === "playing" || state === "connecting") stop();
       });
       showState("stopped");
+      mark(el, "data-radio-visual", visual);
       paint();
     },
     /** Plays `next`, the station the server chose. */

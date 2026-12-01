@@ -3,6 +3,7 @@
  * @flow AC7 [done] Hex Radio opens from Start > Accessories on the most played stations; Play and Next walk the list; a genre from the footer menu and a search list theirs
  * @flow AC8 [done] A station that shares its sound plays with the live spectrum; one that does not still plays, with the SIM lamp lit and the equalizer saying it cannot change it; the equalizer switches off and on
  * @flow AC9 [done] A starred station is kept in the browser and listed under Favorites after the window is opened again; closing the window stops the music
+ * @flow AC16 [done] Hex Radio's knobs: the volume slider sets the volume and keeps it, the speaker and M mute the sound without stopping the station, a click on the display turns the bars into the oscilloscope and back, FLAT puts every slider of the equalizer back in the middle, and a minimized window keeps playing
  * @flow AC10 [done] Hex Radio fits a phone, the transport and the stations in view
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -10,54 +11,12 @@
  */
 import { expect, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser, TestUser } from "../helpers/chatUsers";
+import {
+  answerStreams,
+  mediaPlaying,
+  watchMedia,
+} from "../helpers/radioStreams";
 import { shot } from "../helpers/screenshots";
-
-// Radio.Fixture's streams live on radio.e2e.test: answered here with a
-// second of tone, repeated by the player, with or without the header that lets
-// the page read the sound.
-function tone(): Buffer {
-  const rate = 8000;
-  const samples = rate * 4;
-  const data = Buffer.alloc(44 + samples * 2);
-  data.write("RIFF", 0);
-  data.writeUInt32LE(36 + samples * 2, 4);
-  data.write("WAVEfmt ", 8);
-  data.writeUInt32LE(16, 16);
-  data.writeUInt16LE(1, 20);
-  data.writeUInt16LE(1, 22);
-  data.writeUInt32LE(rate, 24);
-  data.writeUInt32LE(rate * 2, 28);
-  data.writeUInt16LE(2, 32);
-  data.writeUInt16LE(16, 34);
-  data.write("data", 36);
-  data.writeUInt32LE(samples * 2, 40);
-  for (let i = 0; i < samples; i++) {
-    const value = Math.sin((2 * Math.PI * 440 * i) / rate) * 0.5;
-    data.writeInt16LE(Math.round(value * 32767), 44 + i * 2);
-  }
-  return data;
-}
-
-async function answerStreams(page: Page) {
-  const body = tone();
-  await page.route("https://radio.e2e.test/**", (route) => {
-    // Neon Highway keeps its sound to itself: a request that asks to read it
-    // (the shared element's, sent with an Origin) is refused, as the browser
-    // refuses a stream without the header; the plain one is answered.
-    const asksToRead = !!route.request().headers()["origin"];
-    if (route.request().url().includes("e2e-neon") && asksToRead) {
-      return route.abort("accessdenied");
-    }
-    return route.fulfill({
-      status: 200,
-      headers: {
-        "content-type": "audio/wav",
-        "access-control-allow-origin": "*",
-      },
-      body,
-    });
-  });
-}
 
 async function openRadio(user: TestUser) {
   const trigger = user.page.getByTestId("start-menu-accessories-submenu");
@@ -80,6 +39,7 @@ test("Hex Radio lists stations, plays them and keeps the favorites (AC7, AC8, AC
   try {
     await answerStreams(page);
     const radio = await openRadio(user);
+    await watchMedia(page);
     await expect(page.getByTestId("hex-radio-station")).toHaveCount(6);
     await shot(page, "hex radio on the most played");
 
@@ -187,17 +147,11 @@ test("Hex Radio lists stations, plays them and keeps the favorites (AC7, AC8, AC
         ),
       )
       .toContain("e2e-pixel");
+    // Playing until the window closes; closed, nothing plays.
+    await expect.poll(() => mediaPlaying(page)).toBe(true);
     await radio.locator("[data-window-control='close']").click();
     await expect(radio).toBeHidden();
-    await expect
-      .poll(() =>
-        page.evaluate(() =>
-          [...document.querySelectorAll("audio")].some(
-            (audio) => !audio.paused,
-          ),
-        ),
-      )
-      .toBe(false);
+    await expect.poll(() => mediaPlaying(page)).toBe(false);
 
     await openRadio(user);
     await page.getByTestId("hex-radio-section-favorites").click();
@@ -240,6 +194,78 @@ test("Hex Radio fits a phone (AC10)", async ({ browser }) => {
       phone.getByTestId("hex-radio-station-e2e-pixel"),
     ).toBeInViewport();
     await shot(phone, "hex radio on a phone");
+  } finally {
+    await closeUsers([user]);
+  }
+});
+
+test("Hex Radio's volume, mute, display, FLAT and a minimized window (AC16)", async ({
+  browser,
+}) => {
+  const user = await newSignedInUser(browser, "radk");
+  const page = user.page;
+  try {
+    await answerStreams(page);
+    const radio = await openRadio(user);
+    const root = page.getByTestId("hex-radio");
+    const state = page.getByTestId("hex-radio-status-state");
+    await watchMedia(page);
+    const playing = () => mediaPlaying(page);
+    await page.getByTestId("hex-radio-station-e2e-pixel").click();
+    await expect(state).toHaveText("Playing");
+
+    // The volume: the slider sets it, and it is kept for next time.
+    const volume = page.getByTestId("hex-radio-volume");
+    await volume.fill("35");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          window.localStorage.getItem("retrohex.radio.volume"),
+        ),
+      )
+      .toBe("35");
+
+    // The speaker mutes the sound; the station goes on.
+    await page.getByTestId("hex-radio-mute").click();
+    await expect(page.getByTestId("hex-radio-mute")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(state).toHaveText("Sound muted");
+    expect(await playing()).toBe(true);
+    // M, with the window's focus, brings the sound back.
+    await root.focus();
+    await page.keyboard.press("m");
+    await expect(page.getByTestId("hex-radio-mute")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await expect(state).toHaveText("Playing");
+
+    // A click on the display: the oscilloscope, and the bars again.
+    await expect(root).toHaveAttribute("data-radio-visual", "spectrum");
+    await page.getByTestId("hex-radio-scope").click();
+    await expect(root).toHaveAttribute("data-radio-visual", "scope");
+    await shot(radio, "hex radio oscilloscope");
+    await page.getByTestId("hex-radio-scope").click();
+    await expect(root).toHaveAttribute("data-radio-visual", "spectrum");
+
+    // FLAT: the bands and the preamp back in the middle.
+    await page.getByTestId("hex-radio-equalizer-toggle").click();
+    await expect(page.getByTestId("hex-radio-equalizer")).toBeVisible();
+    await page.getByTestId("hex-radio-band-0").fill("8");
+    await page.getByTestId("hex-radio-band-9").fill("-8");
+    await expect(page.getByTestId("hex-radio-band-0")).not.toHaveValue("0");
+    await page.getByTestId("hex-radio-eq-flat").click();
+    for (const band of [0, 9]) {
+      await expect(page.getByTestId(`hex-radio-band-${band}`)).toHaveValue("0");
+    }
+
+    // Minimized, the window still plays.
+    await radio.locator("[data-window-control='minimize']").click();
+    await expect(radio).toBeHidden();
+    await page.waitForTimeout(1500);
+    expect(await playing()).toBe(true);
   } finally {
     await closeUsers([user]);
   }
