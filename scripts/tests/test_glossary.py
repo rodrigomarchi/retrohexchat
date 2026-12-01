@@ -94,6 +94,11 @@ class DecisionsTest(unittest.TestCase):
         self.assertEqual(glossary.GLOSSARY["Mute"]["fr"], "Couper le son")
         self.assertEqual(glossary.GLOSSARY["Mute"]["de"], "Stummschalten")
 
+    def test_open_in_another_program_is_the_action_not_a_state(self):
+        row = glossary.GLOSSARY["Open in ASCII Art"]
+        for locale, state in {"es": "Abierto", "de": "Geöffnet", "it": "Aperto", "ru": "Открыто"}.items():
+            self.assertNotIn(state, row[locale])
+
     def test_save_is_storage_not_rescue(self):
         # ru had "Спасти" — saving a life, not a file.
         self.assertEqual(glossary.GLOSSARY["Save"]["ru"], "Сохранить")

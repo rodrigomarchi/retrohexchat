@@ -891,7 +891,7 @@ msgstr "单色"
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
-msgstr "在 ASCII 艺术 中打开"
+msgstr "在 ASCII 艺术中打开"
 
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
 #, elixir-autogen, elixir-format
@@ -908,7 +908,7 @@ msgstr "铅笔(P)"
 msgid "Pick colour (I)"
 msgstr "取色器(I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "图片"
@@ -970,15 +970,10 @@ msgid "Style:"
 msgstr "样式:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "文本"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "The drawing open in Hex Paint, two pixels to a character."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1010,7 +1005,7 @@ msgstr "输入一两个词"
 msgid "Undo"
 msgstr "撤销"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "最多 %{lines} 行,每行 %{columns} 个字符"
@@ -1327,3 +1322,8 @@ msgstr "暂停"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "位置"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "在 Hex Paint 中打开的图画，每个字符两个像素；较大的图画会缩小，以放进一条消息。"

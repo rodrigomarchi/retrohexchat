@@ -3555,11 +3555,6 @@ msgstr "ヘックスペイントは16チャットカラーでピクセルアー�
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "ヘックスペイント はアカウントが必要です: 訪問者は登録を求められる"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "直線、四角形、楕円: 押してドラッグし、離します。ドラッグ中は図形が表示されます"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Pencil and Eraser: draw and clear one pixel at a time"
@@ -3589,11 +3584,6 @@ msgstr "投稿とコピー"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "テキスト"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -3719,3 +3709,13 @@ msgstr "メッセージの音声や動画が始まると、Hex Radioは停止し
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChatのデスクトップは1つだけです。チャットもサイトのすべてのページも、その上にあります。ページは、チャットの上にセクションごとのウィンドウとして開き、ページの最初のウィンドウを手前にしてカスケード状に並びます。ヘルプ、招待、接続ウィンドウは、それぞれ1つのウィンドウで開きます。それらの間を移動しても、ページが再読み込みされることはありません。読んでいる画面の裏で、チャットは動き続けます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "直線、四角形、楕円（枠のみ・塗りつぶし）: 押してドラッグし、離します。ドラッグ中は図形が表示されます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "Hex Paint タブは、Hex Paint で開いている絵を 1 文字に 2 ピクセルで描きます。64 または 128 ピクセルの絵は 1 つのメッセージに収まるよう縮小されます。Hex Paint の「ファイル > アスキーアートで開く」から直接ここに来られます。"

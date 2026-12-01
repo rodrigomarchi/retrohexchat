@@ -3599,11 +3599,6 @@ msgstr "Hex Paint rysuje pixel art w szesnastu kolorach czatu i publikuje obraz 
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint potrzebuje konta: odwiedzający proszeni są o rejestrację"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "Linia, Prostokąt i Elipsa: naciśnij, przeciągnij i puść; kształt widać podczas przeciągania"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Pencil and Eraser: draw and clear one pixel at a time"
@@ -3633,11 +3628,6 @@ msgstr "Publikowanie i kopiowanie"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Tekst"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -3763,3 +3753,13 @@ msgstr "Hex Radio jest wyłączane, gdy zaczyna się dźwięk lub wideo z wiadom
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChat ma jeden pulpit. Czat działa na nim, tak samo jak każda podstrona serwisu. Podstrona otwiera się jako zestaw okien nad czatem, po jednym dla każdej z jej sekcji, ułożonych kaskadowo, z pierwszym oknem strony na wierzchu; pomoc, zaproszenie i okno Połącz otwierają się jako jedno okno. Przechodzenie między nimi nigdy nie przeładowuje strony — czat działa dalej w tle, cokolwiek czytasz."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "Linia, Prostokąt i Elipsa, puste lub wypełnione: naciśnij, przeciągnij i puść; kształt widać podczas przeciągania"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "Karta Hex Paint rysuje obraz otwarty w Hex Paint, dwa piksele na znak; rysunek o boku 64 lub 128 pikseli jest pomniejszany, aby zmieścił się w jednej wiadomości. Plik > Otwórz w ASCII Art w Hex Paint prowadzi prosto tutaj."

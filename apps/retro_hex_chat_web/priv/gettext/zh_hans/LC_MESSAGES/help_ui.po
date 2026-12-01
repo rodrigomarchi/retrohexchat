@@ -3510,11 +3510,6 @@ msgstr "Hex Paint 使用十六种聊天颜色绘制像素画,并把图片发布�
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint 需要账户:访客会被要求注册"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "直线、矩形和椭圆:按下、拖动,然后松开;拖动时会显示形状"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Pencil and Eraser: draw and clear one pixel at a time"
@@ -3544,11 +3539,6 @@ msgstr "发布与复制"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "文本"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -3674,3 +3664,13 @@ msgstr "当消息中的声音或视频开始播放时,Hex Radio 会关闭"
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChat 只有一个桌面。聊天在其中,网站的每个页面也在其中。页面会以一组窗口的形式在聊天上方打开,每个部分一个窗口,层叠排列,页面的第一个窗口位于最前;帮助、邀请和连接窗口则各自作为一个窗口打开。在它们之间切换不会重新加载页面——聊天会在你阅读的内容后面继续运行。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "直线、矩形和椭圆，空心或实心：按下、拖动再松开；拖动时会显示形状"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "Hex Paint 标签页绘制在 Hex Paint 中打开的图片，每个字符两个像素；64 或 128 像素的图画会缩小，以放进一条消息。在 Hex Paint 中选择“文件 > 在 ASCII 艺术中打开”可直接来到这里。"

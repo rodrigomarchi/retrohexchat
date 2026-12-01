@@ -4056,11 +4056,6 @@ msgstr "Hex Paint menggambar gambar pixel dalam warna chat enam belas, dan posti
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint membutuhkan akun: pengunjung diminta untuk mendaftar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "Baris, Rectangle dan Elipse: tekan, tarik dan lepaskan; bentuk menunjukkan ketika Anda menyeret"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Pencil and Eraser: draw and clear one pixel at a time"
@@ -4090,11 +4085,6 @@ msgstr "Posting dan Menyalin"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Teks"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "Tab Hex Paint menarik gambar terbuka dalam Hex Paint, dua piksel ke karakter. Berkas > Terbuka di Seni ASCII di Hex Paint datang ke sini langsung."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -4220,3 +4210,13 @@ msgstr "Radio Hex dimatikan ketika suara atau video dari pesan dimulai"
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChat memiliki satu desktop. chat hidup di atasnya, dan begitu juga setiap halaman situs. Sebuah halaman terbuka sebagai satu set jendela di atas obrolan, satu untuk setiap bagiannya, ditata dalam cascade dengan jendela pertama halaman di depan; bantuan, undangan dan jendela koneksi terbuka sebagai satu jendela masing-masing. Bergerak di antara mereka tidak pernah mengisi halaman - chatting terus berjalan di belakang apa pun yang Anda baca."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "Garis, Persegi panjang, dan Elips, kosong atau terisi: tekan, seret, lalu lepas; bentuknya terlihat selama Anda menyeret"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "Tab Hex Paint menggambar gambar yang terbuka di Hex Paint, dua piksel per karakter; gambar berukuran 64 atau 128 piksel diperkecil agar muat dalam satu pesan. Berkas > Buka di Seni ASCII di Hex Paint langsung menuju ke sini."

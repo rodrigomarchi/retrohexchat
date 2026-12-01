@@ -908,7 +908,7 @@ msgstr "鉛筆(P)"
 msgid "Pick colour (I)"
 msgstr "スポイト(I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "画像"
@@ -970,15 +970,10 @@ msgid "Style:"
 msgstr "スタイル:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "テキスト"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "The drawing open in Hex Paint, two pixels to a character."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1010,7 +1005,7 @@ msgstr "単語を1つか2つ入力してください"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "1行%{columns}文字で最大%{lines}行"
@@ -1327,3 +1322,8 @@ msgstr "一時停止"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "位置"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Hex Paint で開いている絵を 1 文字に 2 ピクセルで描きます。大きな絵は 1 つのメッセージに収まるよう縮小されます。"

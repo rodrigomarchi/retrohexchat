@@ -914,7 +914,7 @@ msgstr "Ołówek (P)"
 msgid "Pick colour (I)"
 msgstr "Pipeta (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Obraz"
@@ -976,15 +976,10 @@ msgid "Style:"
 msgstr "Styl:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Tekst"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "Rysunek otwarty w Hex Paint, dwa piksele do postaci."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1016,7 +1011,7 @@ msgstr "Wpisz słowo lub dwa"
 msgid "Undo"
 msgstr "Cofnij"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "Do %{lines} linii po %{columns} znaków"
@@ -1333,3 +1328,8 @@ msgstr "Wstrzymaj"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "Pozycja"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Rysunek otwarty w Hex Paint, dwa piksele na znak; większy jest pomniejszany, aby zmieścił się w jednej wiadomości."

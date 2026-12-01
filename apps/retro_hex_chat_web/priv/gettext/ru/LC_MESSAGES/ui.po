@@ -897,7 +897,7 @@ msgstr "Один цвет"
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
-msgstr "Открыто в ASCII-арт"
+msgstr "Открыть в ASCII-арт"
 
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
 #, elixir-autogen, elixir-format
@@ -914,7 +914,7 @@ msgstr "Карандаш (P)"
 msgid "Pick colour (I)"
 msgstr "Пипетка (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Изображение"
@@ -976,15 +976,10 @@ msgid "Style:"
 msgstr "Стиль:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Текст"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "The drawing open in Hex Paint, two pixels to a character."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1016,7 +1011,7 @@ msgstr "Введите слово или два"
 msgid "Undo"
 msgstr "Отменить"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "До %{lines} строк по %{columns} символов"
@@ -1333,3 +1328,8 @@ msgstr "Пауза"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "Позиция"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Рисунок, открытый в Hex Paint, по два пикселя на символ; рисунок побольше уменьшается, чтобы поместиться в одно сообщение."

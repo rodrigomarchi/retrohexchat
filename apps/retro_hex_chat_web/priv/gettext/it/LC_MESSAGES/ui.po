@@ -894,7 +894,7 @@ msgstr "Un colore"
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
-msgstr "Aperto in Arte ASCII"
+msgstr "Apri in Arte ASCII"
 
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
 #, elixir-autogen, elixir-format
@@ -911,7 +911,7 @@ msgstr "Matita (P)"
 msgid "Pick colour (I)"
 msgstr "Contagocce (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Immagine"
@@ -973,15 +973,10 @@ msgid "Style:"
 msgstr "Stile:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Testo"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "Il disegno si apre in Hex Paint, due pixel a un personaggio."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1013,7 +1008,7 @@ msgstr "Scrivi una o due parole"
 msgid "Undo"
 msgstr "Annulla"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "Fino a %{lines} righe di %{columns} caratteri"
@@ -1330,3 +1325,8 @@ msgstr "Pausa"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "Posizione"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Il disegno aperto in Hex Paint, due pixel per carattere; uno più grande viene ridotto per stare in un solo messaggio."

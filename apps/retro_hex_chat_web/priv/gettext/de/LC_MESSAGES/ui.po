@@ -894,7 +894,7 @@ msgstr "Eine Farbe"
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
-msgstr "Geöffnet in ASCII-Art"
+msgstr "In ASCII-Art öffnen"
 
 #: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
 #, elixir-autogen, elixir-format
@@ -911,7 +911,7 @@ msgstr "Stift (P)"
 msgid "Pick colour (I)"
 msgstr "Pipette (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Bild"
@@ -973,15 +973,10 @@ msgid "Style:"
 msgstr "Stil:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Text"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "The drawing open in Hex Paint, two pixels to a character."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1013,7 +1008,7 @@ msgstr "Gib ein oder zwei Wörter ein"
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "Bis zu %{lines} Zeilen mit je %{columns} Zeichen"
@@ -1330,3 +1325,8 @@ msgstr "Pause"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "Position"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Die in Hex Paint geöffnete Zeichnung, zwei Pixel pro Zeichen; eine größere wird verkleinert, damit sie in eine Nachricht passt."

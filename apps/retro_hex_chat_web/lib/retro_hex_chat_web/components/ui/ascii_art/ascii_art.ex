@@ -194,7 +194,10 @@ defmodule RetroHexChatWeb.Components.UI.AsciiArt do
 
         <.tabs_content builder={builder} value="paint">
           <.form_description>
-            {dgettext("ui", "The drawing open in Hex Paint, two pixels to a character.")}
+            {dgettext(
+              "ui",
+              "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+            )}
           </.form_description>
         </.tabs_content>
       </.tabs>

@@ -4101,12 +4101,12 @@ msgstr "Dessin"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Fichier > Publier sur le canal… montre l'art exactement comme le canal le verra. Il arrive en un seul bloc, chaque caractère dans sa colonne ; sur un écran étroit, le bloc défile sur le côté. Modifier > Copier place l'art dans le presse-papiers avec ses codes de couleur."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
-msgstr "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
+msgstr "Fichier > Publier sur le canal… affiche l'image, une conversation dont vous faites partie où la publier, et une ligne de texte facultative. L'image arrive comme une image, agrandie pour que chaque pixel reste un carré net."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:27
 #, elixir-autogen, elixir-format
@@ -4132,17 +4132,12 @@ msgstr "Bon à savoir"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
-msgstr "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
+msgstr "Hex Paint dessine du pixel art dans les seize couleurs du chat et publie l'image sur un canal ou dans une conversation privée. Ouvrez-le depuis Démarrer > Accessoires > Hex Paint, le dossier Accessoires du bureau, ou en tapant /paint."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint a besoin d'un compte : les visiteurs sont invités à s'inscrire"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "Ligne, rectangle et ellipse: appuyez, faites glisser et relâchez; la forme montre pendant que vous faites glisser"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
@@ -4173,11 +4168,6 @@ msgstr "Affichage et copie"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Texte"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -4303,3 +4293,13 @@ msgstr "Hex Radio est éteint quand un son ou une vidéo d'un message commence"
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChat a un bureau. Le chat vit dessus, et chaque page du site aussi. Une page s'ouvre comme un ensemble de fenêtres sur le chat, une pour chacune de ses sections, disposée dans une cascade avec la première fenêtre de la page devant; l'aide, une invitation et la fenêtre Connect ouverte comme une fenêtre chacun. Se déplacer entre eux ne recharge jamais la page — le chat continue à courir derrière tout ce que vous lisez."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "Ligne, Rectangle et Ellipse, vides ou pleins : appuyez, faites glisser et relâchez ; la forme s'affiche pendant que vous faites glisser"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "L'onglet Hex Paint dessine l'image ouverte dans Hex Paint, deux pixels par caractère ; un dessin de 64 ou 128 pixels est réduit pour tenir dans un seul message. Fichier > Ouvrir dans Art ASCII, dans Hex Paint, mène directement ici."

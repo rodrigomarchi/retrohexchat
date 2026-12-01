@@ -358,6 +358,9 @@ _ROWS = {
     # and a glossary entry is global — adding one here would rewrite the word
     # in every catalog that already chose it, which is the mistake "Enter"
     # nearly made above.
+    # A menu item that opens the drawing in another program is an action: es, de,
+    # it and ru once read it as a state ("Abierto en", "Geöffnet in"…).
+    "Open in ASCII Art": ("Abrir em Arte ASCII", "Abrir em Arte ASCII", "Abrir en Arte ASCII", "Ouvrir dans Art ASCII", "In ASCII-Art öffnen", "Apri in Arte ASCII", "Openen in ASCII-art", "Otwórz w ASCII Art", "Открыть в ASCII-арт", "Buka di Seni ASCII", "アスキーアートで開く", "在 ASCII 艺术中打开", "在 ASCII 藝術中打開"),
     "Open in a tab": ("Abrir em uma aba", "Abrir num separador", "Abrir en una pestaña", "Ouvrir dans un onglet", "In einem Tab öffnen", "Apri in una scheda", "In een tabblad openen", "Otwórz w karcie", "Открыть во вкладке", "Buka di tab", "タブで開く", "在标签页中打开", "在分頁中開啟"),
     "Already inside": ("Já estão dentro", "Já estão dentro", "Ya están dentro", "Déjà dans la salle", "Bereits im Raum", "Già dentro", "Al binnen", "Już w środku", "Уже внутри", "Sudah di dalam", "すでに参加中", "已在房间内", "已在房間內"),
 

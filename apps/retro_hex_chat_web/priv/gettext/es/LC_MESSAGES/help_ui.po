@@ -4051,7 +4051,7 @@ msgstr "Archivo Post to channel... muestra el arte exactamente como el canal lo 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
-msgstr "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
+msgstr "Archivo > Publicar en el canal… muestra la imagen, una conversación en la que estás para publicarla y una línea de texto opcional. La imagen llega como una imagen, ampliada para que cada píxel siga siendo un cuadrado nítido."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:27
 #, elixir-autogen, elixir-format
@@ -4084,11 +4084,6 @@ msgstr "Hex Paint dibuja el arte del píxel en los dieciséis colores del chat, 
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint necesita una cuenta: se pide a los visitantes que se registren"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
-#, elixir-autogen, elixir-format
-msgid "Line, Rectangle and Ellipse: press, drag and let go; the shape shows while you drag"
-msgstr "Línea, rectángulo y elipse: presionar, arrastrar y soltar; la forma muestra mientras arrastras"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Pencil and Eraser: draw and clear one pixel at a time"
@@ -4118,11 +4113,6 @@ msgstr "Publicación y copia"
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Texto"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
-#, elixir-autogen, elixir-format
-msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character. File > Open in ASCII Art in Hex Paint comes here directly."
-msgstr "La pestaña Hex Paint dibuja la imagen abierta en Hex Paint, dos píxeles a un personaje. Archivo Abierto en Arte ASCII en Hex Paint viene aquí directamente."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:9
 #, elixir-autogen, elixir-format
@@ -4248,3 +4238,13 @@ msgstr "Hex Radio se apaga cuando un sonido o un vídeo de un mensaje comienza"
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat has one desktop. The chat lives on it, and so does every page of the site. A page opens as a set of windows over the chat, one for each of its sections, laid out in a cascade with the page's first window in front; the help, an invitation and the Connect window open as one window each. Moving between them never reloads the page — the chat keeps running behind whatever you are reading."
 msgstr "RetroHexChat tiene un escritorio. El chat vive en él, y también lo hace cada página del sitio. Una página se abre como un conjunto de ventanas sobre el chat, una para cada una de sus secciones, colocada en una cascada con la primera ventana de la página delante; la ayuda, una invitación y la ventana Connect se abre como una ventana cada una. Mover entre ellos nunca vuelve a cargar la página — el chat sigue corriendo detrás de todo lo que estás leyendo."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Line, Rectangle and Ellipse, empty or filled: press, drag and let go; the shape shows while you drag"
+msgstr "Línea, Rectángulo y Elipse, vacíos o rellenos: pulsa, arrastra y suelta; la forma se ve mientras arrastras"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
+msgstr "La pestaña Hex Paint dibuja la imagen abierta en Hex Paint, dos píxeles por carácter; un dibujo de 64 o 128 píxeles se reduce para que quepa en un mensaje. Archivo > Abrir en Arte ASCII, en Hex Paint, lleva directamente aquí."

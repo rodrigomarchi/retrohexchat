@@ -908,7 +908,7 @@ msgstr "Pensil (P)"
 msgid "Pick colour (I)"
 msgstr "Pengambil warna (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:276
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Gambar"
@@ -970,15 +970,10 @@ msgid "Style:"
 msgstr "Gaya:"
 
 #: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Teks"
-
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
-#, elixir-autogen, elixir-format
-msgid "The drawing open in Hex Paint, two pixels to a character."
-msgstr "Gambar yang terbuka di Hex Paint, dua piksel per karakter."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:150
 #, elixir-autogen, elixir-format
@@ -1010,7 +1005,7 @@ msgstr "Ketik satu atau dua kata"
 msgid "Undo"
 msgstr "Urungkan"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:265
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "Hingga %{lines} baris, masing-masing %{columns} karakter"
@@ -1327,3 +1322,8 @@ msgstr "Jeda"
 #, elixir-autogen, elixir-format
 msgid "Position"
 msgstr "Posisi"
+
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#, elixir-autogen, elixir-format
+msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
+msgstr "Gambar yang terbuka di Hex Paint, dua piksel per karakter; gambar yang lebih besar diperkecil agar muat dalam satu pesan."
