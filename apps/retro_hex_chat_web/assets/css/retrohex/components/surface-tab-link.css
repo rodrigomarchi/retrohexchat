@@ -9,3 +9,40 @@
 .surface-tab-note[data-visible="false"] {
   display: none;
 }
+
+/*
+ * `← Chat` along a surface's bottom edge. A status message beside it gives way
+ * instead: the field holding the way back keeps its whole width, and the
+ * message is the one cut short.
+ */
+.surface-back-to-chat {
+  white-space: nowrap;
+}
+
+[data-window-status] > :has(.surface-back-to-chat) {
+  flex-shrink: 0;
+}
+
+/*
+ * A finger needs more than a line of text to land on. The link becomes a
+ * block as tall as a dock button, and the fields beside it share its line so
+ * the bar reads as one row.
+ */
+@media (pointer: coarse) {
+  .surface-back-to-chat {
+    display: inline-block;
+    min-width: 3.5rem;
+    padding: 0 0.5rem;
+    line-height: 2.25rem;
+    text-align: center;
+  }
+
+  [data-window-status]:has(.surface-back-to-chat) > * {
+    line-height: 2.25rem;
+  }
+
+  /* On the space's say bar the chip is the line, and it is already a key. */
+  .space-ui-chip .surface-back-to-chat {
+    line-height: 2rem;
+  }
+}

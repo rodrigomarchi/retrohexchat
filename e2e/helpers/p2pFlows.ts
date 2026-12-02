@@ -29,6 +29,8 @@ type NewP2PUserOptions = {
     | "mic-missing"
     | "mic-busy";
   permissions?: BrowserContextOptions["permissions"];
+  /** Extra context options — a phone's viewport and touch, say. */
+  context?: BrowserContextOptions;
   /** Runs against the fresh context, before the first navigation. */
   instrument?: (ctx: BrowserContext) => Promise<void>;
 };
@@ -347,7 +349,7 @@ export async function newP2PUser(
   prefix = "p2p",
   options: NewP2PUserOptions = {},
 ): Promise<P2PTestUser> {
-  const contextOptions: BrowserContextOptions = {};
+  const contextOptions: BrowserContextOptions = { ...options.context };
 
   if (options.acceptDownloads !== undefined) {
     contextOptions.acceptDownloads = options.acceptDownloads;

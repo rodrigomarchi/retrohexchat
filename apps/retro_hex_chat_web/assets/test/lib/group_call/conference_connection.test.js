@@ -1051,6 +1051,41 @@ describe("GroupCallWebRTCHook media fallback", () => {
     expect(tile.dataset.focused).toBe("true");
   });
 
+  // The raiser's own button lights up on their screen; everybody else learns of
+  // the hand from the tile, so the tile has to carry it and drop it again.
+  it("marks a participant's tile while their hand is up, and clears it when lowered", () => {
+    const hook = setupLayoutHook();
+    const participant = (handRaised) => ({
+      id: 456,
+      nickname: "Ada",
+      status: "connected",
+      media_state: { audio: true, video: true, hand_raised: handRaised },
+    });
+    const track = {
+      id: 1,
+      participant_id: 456,
+      kind: "video",
+      status: "active",
+      stream_id: "stream-456",
+      webrtc_track_id: "track-456",
+    };
+
+    fireServer(hook, "group_call_layout_state", {
+      participants: [participant(false)],
+      tracks: [track],
+    });
+    hook._attachRemoteStream({ id: "stream-456" }, { id: "track-456" });
+
+    const tile = hook.el.querySelector('[data-stream-id="stream-456"]');
+    expect(tile.dataset.handRaised).toBe("false");
+
+    fireServer(hook, "group_call_layout_state", { participants: [participant(true)] });
+    expect(tile.dataset.handRaised).toBe("true");
+
+    fireServer(hook, "group_call_layout_state", { participants: [participant(false)] });
+    expect(tile.dataset.handRaised).toBe("false");
+  });
+
   it("watches remote video tiles for stalled rendering and requests recovery", async () => {
     vi.useFakeTimers();
     const hook = setupLayoutHook();

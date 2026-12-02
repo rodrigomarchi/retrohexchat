@@ -231,6 +231,43 @@ defmodule RetroHexChatWeb.App.P2PLiveTest do
       assert %{role: :peer} = assigns(peer_view).p2p_session
     end
 
+    # On a phone the panels above are taller than the screen; the row with
+    # Ready and Start is the one that stays put while they scroll.
+    test "Ready and Start sit in the row that stays on screen", ctx do
+      assert has_element?(ctx.view, ~s([data-testid="p2p-room-actions"].sticky))
+
+      assert has_element?(
+               ctx.view,
+               ~s([data-testid="p2p-room-actions"] [data-testid="p2p-room-ready"])
+             )
+
+      assert has_element?(
+               ctx.view,
+               ~s([data-testid="p2p-room-actions"] [data-testid="p2p-room-start"])
+             )
+    end
+
+    # The page a session ends on says what happened and where to go next:
+    # the conversation it came from, in the chat — never a blank page with a
+    # line in the middle of it.
+    test "the page it ends on says what happened and leads back to the conversation", ctx do
+      render_click(ctx.view, "p2p_end_session", %{})
+      html = render(ctx.view)
+
+      assert has_element?(ctx.view, ~s([data-testid="p2p-left-reason"]), "invite was cancelled")
+
+      assert has_element?(
+               ctx.view,
+               ~s([data-testid="p2p-left-detail"]),
+               "Your private conversation with #{ctx.peer.nickname} is in the chat."
+             )
+
+      assert has_element?(ctx.view, ~s([data-testid="p2p-left-back-to-chat"]), "Back to chat")
+      # The status bar keeps its own way back; the two never share an id.
+      assert has_element?(ctx.view, ~s([data-testid="p2p-back-to-chat"]))
+      assert html =~ "P2P · #{ctx.peer.nickname}"
+    end
+
     test "the host cancelling before Start kills the session and the link", ctx do
       {:ok, link} =
         ShareLinks.create(%{

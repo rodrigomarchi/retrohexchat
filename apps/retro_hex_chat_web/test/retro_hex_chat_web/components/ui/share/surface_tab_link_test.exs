@@ -47,6 +47,35 @@ defmodule RetroHexChatWeb.Components.UI.SurfaceTabLinkTest do
       assert html =~ ~s(data-visible="false")
     end
 
+    # The status bar's face is the one a finger has to find: the stylesheet
+    # sizes it for touch and keeps a status message from cutting it short,
+    # through this class.
+    test "the status bar's link carries the class its touch size hangs on" do
+      for open? <- [true, false] do
+        html = render_component(&back_to_chat/1, open?: open?, testid: "play-back-to-chat")
+        assert html =~ ~s(class="surface-back-to-chat")
+      end
+    end
+
+    # A page whose session is over shows a second way back in its middle. Two
+    # on one page need two ids, or LiveView crashes on the duplicate, and each
+    # needs a note of its own for the hook to find.
+    test "a button face with its own id, still asking the open tab first" do
+      html =
+        render_component(&back_to_chat/1,
+          open?: true,
+          button: true,
+          id: "p2p-left-back-to-chat",
+          testid: "p2p-left-back-to-chat"
+        )
+
+      assert html =~ ~s(id="p2p-left-back-to-chat")
+      assert html =~ ~s(id="p2p-left-back-to-chat-note")
+      assert html =~ ~s(phx-hook="SurfaceTabLinkHook")
+      assert html =~ "Back to chat"
+      refute html =~ ~s(id="surface-back-to-chat")
+    end
+
     test "has no note to show when there is no tab to fail to reach" do
       html = render_component(&back_to_chat/1, open?: false, testid: "play-back-to-chat")
 

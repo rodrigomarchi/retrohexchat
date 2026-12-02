@@ -1,4 +1,4 @@
-import { Browser, expect, Page } from "@playwright/test";
+import { Browser, BrowserContextOptions, expect, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 import { enterThroughNewCard } from "./surfaceEntry";
 import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
@@ -10,8 +10,10 @@ export type GroupCallUser = TestUser;
 export async function newGroupCallUser(
   browser: Browser,
   prefix = "gcu",
+  context: BrowserContextOptions = {},
 ): Promise<GroupCallUser> {
   const ctx = await browser.newContext({
+    ...context,
     permissions: ["microphone", "camera"],
   });
 

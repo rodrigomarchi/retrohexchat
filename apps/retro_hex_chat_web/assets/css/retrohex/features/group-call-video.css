@@ -306,17 +306,33 @@
   display: none;
 }
 
-.group-call-video-tile[data-media-audio="false"] [data-group-call-audio-badge] .group-call-video-badge__on,
-.group-call-video-tile[data-media-audio="false"] [data-group-call-local-audio-badge] .group-call-video-badge__on,
-.group-call-video-tile[data-media-video="false"] [data-group-call-video-badge] .group-call-video-badge__on,
-.group-call-video-tile[data-media-video="false"] [data-group-call-local-video-badge] .group-call-video-badge__on {
+.group-call-video-tile[data-media-audio="false"]
+  [data-group-call-audio-badge]
+  .group-call-video-badge__on,
+.group-call-video-tile[data-media-audio="false"]
+  [data-group-call-local-audio-badge]
+  .group-call-video-badge__on,
+.group-call-video-tile[data-media-video="false"]
+  [data-group-call-video-badge]
+  .group-call-video-badge__on,
+.group-call-video-tile[data-media-video="false"]
+  [data-group-call-local-video-badge]
+  .group-call-video-badge__on {
   display: none;
 }
 
-.group-call-video-tile[data-media-audio="false"] [data-group-call-audio-badge] .group-call-video-badge__off,
-.group-call-video-tile[data-media-audio="false"] [data-group-call-local-audio-badge] .group-call-video-badge__off,
-.group-call-video-tile[data-media-video="false"] [data-group-call-video-badge] .group-call-video-badge__off,
-.group-call-video-tile[data-media-video="false"] [data-group-call-local-video-badge] .group-call-video-badge__off {
+.group-call-video-tile[data-media-audio="false"]
+  [data-group-call-audio-badge]
+  .group-call-video-badge__off,
+.group-call-video-tile[data-media-audio="false"]
+  [data-group-call-local-audio-badge]
+  .group-call-video-badge__off,
+.group-call-video-tile[data-media-video="false"]
+  [data-group-call-video-badge]
+  .group-call-video-badge__off,
+.group-call-video-tile[data-media-video="false"]
+  [data-group-call-local-video-badge]
+  .group-call-video-badge__off {
   display: inline-block;
 }
 
@@ -334,6 +350,17 @@
 
 [data-group-call-active-speaker-badge] {
   display: none;
+}
+
+/* A raised hand, on the person's own picture, for the whole room. */
+[data-group-call-hand-badge] {
+  display: none;
+}
+
+.group-call-video-tile[data-hand-raised="true"] [data-group-call-hand-badge] {
+  display: inline-flex;
+  background: #ffd700;
+  color: #000080;
 }
 
 .group-call-video-tile[data-active-speaker="true"] [data-group-call-active-speaker-badge] {
@@ -454,6 +481,64 @@
 @media (prefers-reduced-motion: reduce) {
   .group-call-room [data-group-call-local-tile] {
     transition: none;
+  }
+}
+
+/*
+ * A phone holds the stage upright, and a camera is usually wider than tall:
+ * cropping it to fill a portrait tile threw most of the picture away. Below the
+ * mobile breakpoint every picture is shown whole, letterboxed on the tile's
+ * black; the desktop keeps filling its tiles.
+ */
+@media (max-width: 767px) {
+  .group-call-video-tile__video,
+  .group-call-remote-video {
+    object-fit: contain;
+  }
+
+  /* The corner is wider on a phone, where 30% of the stage is narrower than
+     a nickname. Its badges take a line of their own if they must, so the
+     name keeps the width. */
+  .group-call-room[data-layout-mode="auto"][data-self-view="tile"]
+    .group-call-video-surface[data-remote-count="1"]
+    [data-group-call-local-tile],
+  .group-call-room[data-self-view="pip"] [data-group-call-local-tile] {
+    width: min(12rem, 40%);
+  }
+
+  .group-call-room[data-layout-mode="auto"][data-self-view="tile"]
+    .group-call-video-surface[data-remote-count="1"]
+    [data-group-call-local-tile]
+    .group-call-video-tile__nameplate,
+  .group-call-room[data-self-view="pip"]
+    [data-group-call-local-tile]
+    .group-call-video-tile__nameplate {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    left: 3px;
+    top: 3px;
+    max-width: calc(100% - 6px);
+    padding: 1px 3px;
+  }
+
+  /* In the corner your own microphone and camera say only what is off: the
+     dock under it already shows them on, and a second row of badges would
+     cover half of the little picture. */
+  .group-call-room[data-layout-mode="auto"][data-self-view="tile"]
+    .group-call-video-surface[data-remote-count="1"]
+    [data-group-call-local-tile][data-media-audio="true"]
+    [data-group-call-local-audio-badge],
+  .group-call-room[data-layout-mode="auto"][data-self-view="tile"]
+    .group-call-video-surface[data-remote-count="1"]
+    [data-group-call-local-tile][data-media-video="true"]
+    [data-group-call-local-video-badge],
+  .group-call-room[data-self-view="pip"]
+    [data-group-call-local-tile][data-media-audio="true"]
+    [data-group-call-local-audio-badge],
+  .group-call-room[data-self-view="pip"]
+    [data-group-call-local-tile][data-media-video="true"]
+    [data-group-call-local-video-badge] {
+    display: none;
   }
 }
 

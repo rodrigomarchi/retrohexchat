@@ -17,7 +17,7 @@ msgid "Call"
 msgstr "通話"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1451
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:258
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:278
 #, elixir-autogen, elixir-format
 msgid "Camera off"
 msgstr "カメラオフ"
@@ -579,7 +579,7 @@ msgstr "モデレーターによりカメラが無効にされています"
 msgid "Camera preview is off"
 msgstr "カメラのプレビューはオフです"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:259
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:279
 #, elixir-autogen, elixir-format
 msgid "Camera preview starting"
 msgstr "カメラのプレビューを開始しています"
@@ -784,8 +784,8 @@ msgstr "フォーカスレイアウト"
 msgid "Focus participant"
 msgstr "参加者にフォーカス"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:89
 #: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:90
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:91
 #, elixir-autogen, elixir-format
 msgid "Focus your video"
 msgstr "自分のビデオにフォーカス"
@@ -835,6 +835,8 @@ msgstr "グループ通話のメディアに接続中です。"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:761
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:762
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:244
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:245
 #, elixir-autogen, elixir-format
 msgid "Hand raised"
 msgstr "挙手中"
@@ -1044,8 +1046,8 @@ msgstr "なし"
 msgid "Not sharing screen"
 msgstr "画面を共有しない"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:191
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:192
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:195
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:196
 #, elixir-autogen, elixir-format
 msgid "Not speaking"
 msgstr "発言していません"
@@ -1118,8 +1120,8 @@ msgid "Preview"
 msgstr "プレビュー"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/participant_quality_badge.ex:43
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:201
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:202
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:205
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:206
 #, elixir-autogen, elixir-format
 msgid "Quality unknown"
 msgstr "品質 不明"
@@ -1135,7 +1137,7 @@ msgstr "RTCPフィードバック"
 msgid "Raise hand"
 msgstr "挙手"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:257
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:277
 #, elixir-autogen, elixir-format
 msgid "Receive-only mode"
 msgstr "受信のみモード"
@@ -1151,13 +1153,13 @@ msgstr "再接続中"
 msgid "Reconnecting media"
 msgstr "メディアの再接続"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:158
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:161
 #, elixir-autogen, elixir-format
 msgid "Remote"
 msgstr "リモート参加者"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:174
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:175
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:177
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:178
 #, elixir-autogen, elixir-format
 msgid "Remote camera"
 msgstr "リモートカメラ"
@@ -1167,14 +1169,14 @@ msgstr "リモートカメラ"
 msgid "Remote cameras and shared screens appear here as people join."
 msgstr "参加者が加わると、リモートカメラと共有画面がここに表示されます。"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:165
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:166
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:168
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:169
 #, elixir-autogen, elixir-format
 msgid "Remote microphone"
 msgstr "リモートマイク"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:183
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:184
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:186
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:187
 #, elixir-autogen, elixir-format
 msgid "Remote screen share"
 msgstr "リモート画面共有"
@@ -1311,7 +1313,7 @@ msgid "Share screen"
 msgstr "スクリーンを共有"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1461
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:256
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:276
 #, elixir-autogen, elixir-format
 msgid "Sharing screen"
 msgstr "画面共有中"
@@ -1456,7 +1458,7 @@ msgstr "ビデオトラック"
 msgid "Waiting for participants"
 msgstr "参加者を待っています"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:272
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:292
 #, elixir-autogen, elixir-format
 msgid "Your camera is not being sent."
 msgstr "カメラは送信されていません。"
@@ -1466,12 +1468,12 @@ msgstr "カメラは送信されていません。"
 msgid "Your camera was disabled by a moderator."
 msgstr "モデレーターによってカメラが無効にされました。"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:275
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:295
 #, elixir-autogen, elixir-format
 msgid "Your local preview appears here when the camera is ready."
 msgstr "カメラの準備ができると、ここにローカルプレビューが表示されます。"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:269
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:289
 #, elixir-autogen, elixir-format
 msgid "Your microphone and camera are off."
 msgstr "マイクとカメラがオフです。"
@@ -1481,7 +1483,7 @@ msgstr "マイクとカメラがオフです。"
 msgid "Your microphone was muted by a moderator."
 msgstr "モデレーターがマイクをミュートしました。"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:266
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:286
 #, elixir-autogen, elixir-format
 msgid "Your screen is replacing the camera feed."
 msgstr "あなたの画面がカメラのフィードに置き換わっています。"

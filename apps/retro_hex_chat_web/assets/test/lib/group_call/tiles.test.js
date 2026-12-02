@@ -58,6 +58,16 @@ describe("participantTileMedia", () => {
     expect(m.label).toBe("Focus Ana");
   });
 
+  it("reads a raised hand, and nothing else as one", () => {
+    expect(participantTileMedia({ nickname: "Ana" }).hand).toBe(false);
+    expect(participantTileMedia({ nickname: "Ana", media_state: { hand_raised: true } }).hand).toBe(
+      true,
+    );
+    expect(
+      participantTileMedia({ nickname: "Ana", media_state: { hand_raised: false } }).hand,
+    ).toBe(false);
+  });
+
   it("reads explicit false flags", () => {
     const m = participantTileMedia({
       nickname: "Ana",

@@ -37,7 +37,7 @@ msgid "0 B/s"
 msgstr "0 B/s"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:149
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Accept"
 msgstr "Aceptar"
@@ -49,8 +49,8 @@ msgstr "Llamada de audio"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:167
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:163
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:349
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:29
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:364
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Cancelar"
@@ -100,6 +100,7 @@ msgstr "Falló"
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:472
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:680
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:231
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "File"
 msgstr "Archivo"
@@ -118,7 +119,7 @@ msgstr "Pending..."
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:190
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:331
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:256
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:578
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:595
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:262
 #, elixir-autogen, elixir-format
 msgid "Ready"
@@ -247,6 +248,7 @@ msgstr "Activo"
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:266
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:639
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:669
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:89
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:259
 #, elixir-autogen, elixir-format
 msgid "Audio"
@@ -285,12 +287,12 @@ msgstr "Llamada %{duration}"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:660
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:959
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:267
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:269
 #, elixir-autogen, elixir-format
 msgid "Camera"
 msgstr "Cámara"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:474
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:491
 #, elixir-autogen, elixir-format
 msgid "Camera preview is off"
 msgstr "La vista previa de la cámara está apagada"
@@ -306,7 +308,7 @@ msgstr "Capacidad"
 msgid "Change self view"
 msgstr "Cambio de opinión"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:453
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:470
 #, elixir-autogen, elixir-format
 msgid "Checking devices"
 msgstr "Control de dispositivos"
@@ -371,6 +373,7 @@ msgid "Fair"
 msgstr "Feria"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:406
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:63
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:51
 #, elixir-autogen, elixir-format
 msgid "Files"
@@ -381,7 +384,7 @@ msgstr "Archivos"
 msgid "Focus peer video"
 msgstr "Focus peer video"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:618
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:635
 #, elixir-autogen, elixir-format
 msgid "Force WebRTC through the relay to hide peer IPs. Latency can increase."
 msgstr ""
@@ -398,7 +401,7 @@ msgid "Frames per second of the received video. Higher is smoother."
 msgstr "Marcos por segundo del vídeo recibido. Más alto es más suave."
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:371
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Freezes"
 msgstr "Congela"
@@ -406,11 +409,13 @@ msgstr "Congela"
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:106
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:479
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:679
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Game"
 msgstr "Juego"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:390
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:64
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:54
 #, elixir-autogen, elixir-format
 msgid "Games"
@@ -494,13 +499,14 @@ msgstr "Mensajes"
 msgid "Mic"
 msgstr "Mic"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:258
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:260
 #, elixir-autogen, elixir-format
 msgid "Microphone"
 msgstr "Micrófono"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:581
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:62
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:63
 #, elixir-autogen, elixir-format
 msgid "Mini call window"
@@ -512,6 +518,7 @@ msgid "Move self view to picture-in-picture"
 msgstr "Mueva la vista hacia la imagen en la imagen"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:83
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Network"
 msgstr "Red"
@@ -593,12 +600,13 @@ msgstr ""
 msgid "Poor"
 msgstr "Pobre"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:444
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:461
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Vista previa"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:322
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:324
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:21
 #, elixir-autogen, elixir-format
@@ -620,7 +628,7 @@ msgstr "Recibidos"
 msgid "Relay"
 msgstr "Relay"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:622
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:639
 #, elixir-autogen, elixir-format
 msgid "Relay privacy is unavailable until TURN is configured on this server."
 msgstr ""
@@ -637,8 +645,8 @@ msgstr "Resolución"
 msgid "Resolution of the received video, in pixels."
 msgstr "Resolución del vídeo recibido, en píxeles."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:483
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:43
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:500
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:53
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:304
 #, elixir-autogen, elixir-format
 msgid "Retry"
@@ -713,12 +721,12 @@ msgid "Show self view as tile"
 msgstr "Mostrar auto vista como azulejo"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:336
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Source"
 msgstr "Fuente"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:276
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:278
 #, elixir-autogen, elixir-format
 msgid "Speaker"
 msgstr "Altavoz"
@@ -733,14 +741,14 @@ msgstr "Split"
 msgid "Start P2P media"
 msgstr "Inicio P2P media"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:233
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:39
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:235
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Start with camera"
 msgstr "Empieza con cámara"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:226
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:38
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:228
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Start with microphone"
 msgstr "Empieza con el micrófono"
@@ -759,7 +767,7 @@ msgstr ""
 "Los mensajes totales intercambiados sobre el canal de datos de esta "
 "característica."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:239
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:241
 #, elixir-autogen, elixir-format
 msgid "Turn both off to join receive-only and start media later."
 msgstr ""
@@ -782,6 +790,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:314
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:638
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:670
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:90
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:258
 #, elixir-autogen, elixir-format
 msgid "Video"
@@ -820,25 +829,25 @@ msgid "Your screen"
 msgstr "Tu pantalla"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:903
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:539
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:576
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:556
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:593
 #, elixir-autogen, elixir-format
 msgid "peer"
 msgstr "peer"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:301
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:303
 #, elixir-autogen, elixir-format
 msgid "Direct P2P topology"
 msgstr "Topología P2P directa"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:54
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:313
 #, elixir-autogen, elixir-format
 msgid "End"
 msgstr "Terminar"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:270
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:332
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:359
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "Sesión P2P"
@@ -869,19 +878,20 @@ msgstr "Controles de ventanas P2P"
 msgid "Reactions"
 msgstr "Reacciones"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:65
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:57
 #, elixir-autogen, elixir-format
 msgid "Stats"
 msgstr "Stats"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:590
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:607
 #, elixir-autogen, elixir-format
 msgid "When the network allows it, packets travel browser-to-browser instead of through the conference server."
 msgstr ""
 "Cuando la red lo permite, los paquetes viajan navegador a navegador en lugar"
 " de a través del servidor de conferencias."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:583
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:600
 #, elixir-autogen, elixir-format
 msgid "Your browser uses the relay path for this session, while the session still stays one-to-one."
 msgstr ""
@@ -940,7 +950,7 @@ msgstr "Ambos viven"
 msgid "Cancel file transfer"
 msgstr "Cancel file transfer"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:52
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:340
 #, elixir-autogen, elixir-format
 msgid "Connection needs attention"
@@ -951,11 +961,13 @@ msgstr "La conexión necesita atención"
 msgid "Data"
 msgstr "Datos"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:628
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:645
 #, elixir-autogen, elixir-format
 msgid "Direct preferred"
 msgstr "Preferencia directa"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:36
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:80
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:81
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:307
@@ -998,7 +1010,7 @@ msgstr "Oferta de archivo entrante"
 msgid "Media"
 msgstr "Media"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:218
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:220
 #, elixir-autogen, elixir-format
 msgid "Media defaults"
 msgstr "Medios predeterminados"
@@ -1029,12 +1041,13 @@ msgstr "Secciones del período de sesiones P2P"
 msgid "Peer media state"
 msgstr "Peer media state"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:626
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:643
 #, elixir-autogen, elixir-format
 msgid "Relay on"
 msgstr "Relay on"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:627
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:644
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Relay unavailable"
 msgstr "Relé no disponible"
@@ -1054,7 +1067,9 @@ msgstr "Retry Conexión P2P"
 msgid "Retrying the peer connection, attempt %{attempt} of 3."
 msgstr "Reintentando la conexión con el par, intento %{attempt} de 3."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:288
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:290
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:26
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Route and privacy"
@@ -1127,7 +1142,7 @@ msgstr "Invitación pendiente"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:140
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:148
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:370
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:387
 #, elixir-autogen, elixir-format
 msgid "Start"
 msgstr "Iniciar"
@@ -1222,6 +1237,7 @@ msgid "Reason"
 msgstr "Motivo"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:211
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Recovery"
 msgstr "Recuperación"
@@ -1258,124 +1274,125 @@ msgstr ""
 msgid "Trigger"
 msgstr "Origen"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:355
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:21
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:382
 #, elixir-autogen, elixir-format
 msgid "Bring it back here"
 msgstr "Traerla aquí"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:557
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:574
 #, elixir-autogen, elixir-format
 msgid "Choose your devices, then press Ready."
 msgstr "Elige tus dispositivos y pulsa Listo."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:570
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:587
 #, elixir-autogen, elixir-format
 msgid "Everyone is ready. Start when you like."
 msgstr "Todos están listos. Inicia cuando quieras."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:579
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:596
 #, elixir-autogen, elixir-format
 msgid "I am ready"
 msgstr "Estoy listo"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:105
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:393
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:410
 #, elixir-autogen, elixir-format
 msgid "In the room"
 msgstr "En la sala"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:584
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:611
 #, elixir-autogen, elixir-format
 msgid "This P2P session is no longer available."
 msgstr "Esta sesión P2P ya no está disponible."
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:345
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:372
 #, elixir-autogen, elixir-format
 msgid "This session is open in another window of yours."
 msgstr "Esta sesión está abierta en otra ventana tuya."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:565
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:582
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to accept the invite."
 msgstr "Esperando a que %{peer} acepte la invitación."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:568
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:585
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to be ready."
 msgstr "Esperando a que %{peer} esté listo."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:573
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:590
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to start."
 msgstr "Esperando a que %{peer} inicie."
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:577
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:604
 #, elixir-autogen, elixir-format
 msgid "You must be registered with NickServ to use P2P sessions."
 msgstr "Debes estar registrado en NickServ para usar sesiones P2P."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:543
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:551
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:560
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:568
 #, elixir-autogen, elixir-format
 msgid "choosing devices"
 msgstr "eligiendo dispositivos"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:116
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:406
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:423
 #, elixir-autogen, elixir-format
 msgid "host"
 msgstr "anfitrión"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:548
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:565
 #, elixir-autogen, elixir-format
 msgid "invited"
 msgstr "invitado"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:541
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:549
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:558
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:566
 #, elixir-autogen, elixir-format
 msgid "ready"
 msgstr "listo"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:177
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:570
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:597
 #: lib/retro_hex_chat_web/live/app/play_live.ex:336
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use P2P sessions."
 msgstr "Debes estar identificado con NickServ para usar sesiones P2P."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:555
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:572
 #, elixir-autogen, elixir-format
 msgid "Press Ready when the game has your attention."
 msgstr "Pulsa Listo cuando el juego tenga tu atención."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:562
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:579
 #, elixir-autogen, elixir-format
 msgid "Share the link — the match starts when somebody takes the seat."
 msgstr "Comparte el enlace: la partida empieza cuando alguien ocupe la plaza."
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:589
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:616
 #, elixir-autogen, elixir-format
 msgid "This match is already full."
 msgstr "Esta partida ya está completa."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:542
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:550
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:559
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:567
 #, elixir-autogen, elixir-format
 msgid "getting ready"
 msgstr "preparándose"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:546
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:563
 #, elixir-autogen, elixir-format
 msgid "seat open"
 msgstr "plaza libre"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:538
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:555
 #, elixir-autogen, elixir-format
 msgid "whoever joins"
 msgstr "quien se una"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:333
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:360
 #, elixir-autogen, elixir-format
 msgid "Taking your seat..."
 msgstr "Ocupando tu asiento..."
@@ -1396,6 +1413,7 @@ msgid "Leave"
 msgstr "Salir"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:523
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Leave call"
 msgstr "Salir de la llamada"
@@ -1440,17 +1458,17 @@ msgstr "Sigues en ello. Pueden unirse de nuevo, o pueden irse también."
 msgid "Playing %{game}"
 msgstr "Jugando %{game}"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:295
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "Back to the game"
 msgstr "Volver al juego"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:287
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr "Jugar de nuevo"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:278
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "The match did not start."
 msgstr "El partido no comenzó."
@@ -1461,7 +1479,17 @@ msgid "Send the file again"
 msgstr "Vuelve a enviar el archivo"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:158
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr "Reintentar"
+
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:337
+#, elixir-autogen, elixir-format
+msgid "Your private conversation is in the chat."
+msgstr "Tu conversación privada está en el chat."
+
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:335
+#, elixir-autogen, elixir-format
+msgid "Your private conversation with %{peer} is in the chat."
+msgstr "Tu conversación privada con %{peer} está en el chat."

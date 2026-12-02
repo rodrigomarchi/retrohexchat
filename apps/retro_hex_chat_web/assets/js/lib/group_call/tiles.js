@@ -3,8 +3,9 @@
  *
  * The hook owns the tile elements and the participant maps; the decisions it
  * used to make inline while writing them — which empty state the local tile is
- * in, what that state reads, and the media flags and labels a participant tile
- * shows — live here so they can be tested without a grid.
+ * in, what that state reads, and the media flags (a raised hand among them)
+ * and labels a participant tile shows — live here so they can be tested
+ * without a grid.
  *
  * Strings that were translated in the hook stay translated; the aria labels
  * that were literal template strings stay literal.
@@ -65,17 +66,18 @@ export function localEmptyStateCopy(state) {
  *
  * @param {object} participant the participant record
  * @param {string|null} [screenSource] the tile's `data-track-source`
- * @returns {{audio: boolean, video: boolean, screen: boolean, name: string, label: string}}
+ * @returns {{audio: boolean, video: boolean, screen: boolean, hand: boolean, name: string, label: string}}
  */
 export function participantTileMedia(participant, screenSource = null) {
   const media = participant.media_state || {};
   const audio = media.audio !== false;
   const video = media.video !== false;
   const screen = media.screen === true || screenSource === "screen";
+  const hand = media.hand_raised === true;
   const nickname = participant.nickname || t("Remote");
 
   const name = screen ? t("%{nickname}'s screen", { nickname }) : nickname;
   const label = screen ? `Focus ${nickname}'s shared screen` : `Focus ${nickname}`;
 
-  return { audio, video, screen, name, label };
+  return { audio, video, screen, hand, name, label };
 }

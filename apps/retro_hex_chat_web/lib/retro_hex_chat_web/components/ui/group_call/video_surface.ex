@@ -84,6 +84,7 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.VideoSurface do
           data-active-speaker="false"
           data-quality-level="unknown"
           data-pinned="false"
+          data-hand-raised="false"
           role="button"
           tabindex="0"
           aria-label={dgettext("group_call", "Focus your video")}
@@ -132,6 +133,7 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.VideoSurface do
               <span class="group-call-video-badge" data-group-call-local-screen-badge>
                 <CallControls.icon_call_screen_share class="h-4 w-4" />
               </span>
+              <.hand_badge />
             </span>
           </div>
         </div>
@@ -147,6 +149,7 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.VideoSurface do
             data-active-speaker="false"
             data-quality-level="unknown"
             data-pinned="false"
+            data-hand-raised="false"
             data-local="false"
             role="button"
             tabindex="0"
@@ -185,6 +188,7 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.VideoSurface do
                 >
                   <CallControls.icon_call_screen_share class="h-4 w-4" />
                 </span>
+                <.hand_badge />
                 <span
                   class="group-call-video-badge"
                   data-group-call-active-speaker-badge
@@ -226,6 +230,22 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.VideoSurface do
         </template>
       </div>
     </div>
+    """
+  end
+
+  # A raised hand is said on the person's own picture, for everyone in the
+  # room: the queue under People is where a moderator answers it, not where the
+  # rest of the room finds out. Shown by `data-hand-raised` on the tile.
+  defp hand_badge(assigns) do
+    ~H"""
+    <span
+      class="group-call-video-badge"
+      data-group-call-hand-badge
+      title={dgettext("group_call", "Hand raised")}
+      aria-label={dgettext("group_call", "Hand raised")}
+    >
+      <CallControls.icon_call_raise_hand class="h-4 w-4" />
+    </span>
     """
   end
 

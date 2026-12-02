@@ -17,7 +17,7 @@ msgid "Call"
 msgstr "Gespräch"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1451
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:258
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:278
 #, elixir-autogen, elixir-format
 msgid "Camera off"
 msgstr "Kamera aus"
@@ -583,7 +583,7 @@ msgstr "Kamera vom Moderator deaktiviert"
 msgid "Camera preview is off"
 msgstr "Kamera-Vorschau ist aus"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:259
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:279
 #, elixir-autogen, elixir-format
 msgid "Camera preview starting"
 msgstr "Kamera-Vorschau wird gestartet"
@@ -788,8 +788,8 @@ msgstr "Fokus-Layout"
 msgid "Focus participant"
 msgstr "Teilnehmer fokussieren"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:89
 #: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:90
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:91
 #, elixir-autogen, elixir-format
 msgid "Focus your video"
 msgstr "Dein Video fokussieren"
@@ -839,6 +839,8 @@ msgstr "Die Medienverbindung des Gruppengesprächs wird hergestellt."
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:761
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:762
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:244
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:245
 #, elixir-autogen, elixir-format
 msgid "Hand raised"
 msgstr "Hand gehoben"
@@ -1048,8 +1050,8 @@ msgstr "Keine"
 msgid "Not sharing screen"
 msgstr "Bildschirm wird nicht geteilt"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:191
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:192
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:195
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:196
 #, elixir-autogen, elixir-format
 msgid "Not speaking"
 msgstr "Spricht nicht"
@@ -1122,8 +1124,8 @@ msgid "Preview"
 msgstr "Vorschau"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/participant_quality_badge.ex:43
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:201
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:202
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:205
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:206
 #, elixir-autogen, elixir-format
 msgid "Quality unknown"
 msgstr "Qualität unbekannt"
@@ -1139,7 +1141,7 @@ msgstr "RTCP Feedback"
 msgid "Raise hand"
 msgstr "Hand heben"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:257
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:277
 #, elixir-autogen, elixir-format
 msgid "Receive-only mode"
 msgstr "Modus „Nur Empfang“"
@@ -1155,13 +1157,13 @@ msgstr "Erneut verbinden"
 msgid "Reconnecting media"
 msgstr "Medienverbindung wird erneut hergestellt"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:158
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:161
 #, elixir-autogen, elixir-format
 msgid "Remote"
 msgstr "Entfernter Teilnehmer"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:174
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:175
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:177
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:178
 #, elixir-autogen, elixir-format
 msgid "Remote camera"
 msgstr "Kamera des entfernten Teilnehmers"
@@ -1171,14 +1173,14 @@ msgstr "Kamera des entfernten Teilnehmers"
 msgid "Remote cameras and shared screens appear here as people join."
 msgstr "Kameras und geteilte Bildschirme entfernter Teilnehmer erscheinen hier, sobald sie beitreten."
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:165
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:166
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:168
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:169
 #, elixir-autogen, elixir-format
 msgid "Remote microphone"
 msgstr "Mikrofon des entfernten Teilnehmers"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:183
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:184
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:186
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:187
 #, elixir-autogen, elixir-format
 msgid "Remote screen share"
 msgstr "Geteilter Bildschirm des entfernten Teilnehmers"
@@ -1315,7 +1317,7 @@ msgid "Share screen"
 msgstr "Bildschirm teilen"
 
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1461
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:256
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:276
 #, elixir-autogen, elixir-format
 msgid "Sharing screen"
 msgstr "Bildschirm wird geteilt"
@@ -1460,7 +1462,7 @@ msgstr "Videospuren"
 msgid "Waiting for participants"
 msgstr "Warte auf Teilnehmer"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:272
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:292
 #, elixir-autogen, elixir-format
 msgid "Your camera is not being sent."
 msgstr "Deine Kamera wird nicht gesendet."
@@ -1470,12 +1472,12 @@ msgstr "Deine Kamera wird nicht gesendet."
 msgid "Your camera was disabled by a moderator."
 msgstr "Deine Kamera wurde von einem Moderator deaktiviert."
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:275
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:295
 #, elixir-autogen, elixir-format
 msgid "Your local preview appears here when the camera is ready."
 msgstr "Deine lokale Vorschau erscheint hier, sobald die Kamera bereit ist."
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:269
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:289
 #, elixir-autogen, elixir-format
 msgid "Your microphone and camera are off."
 msgstr "Dein Mikrofon und deine Kamera sind aus."
@@ -1485,7 +1487,7 @@ msgstr "Dein Mikrofon und deine Kamera sind aus."
 msgid "Your microphone was muted by a moderator."
 msgstr "Dein Mikrofon wurde von einem Moderator stummgeschaltet."
 
-#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:266
+#: lib/retro_hex_chat_web/components/ui/group_call/video_surface.ex:286
 #, elixir-autogen, elixir-format
 msgid "Your screen is replacing the camera feed."
 msgstr "Dein Bildschirm ersetzt den Kamera-Feed."

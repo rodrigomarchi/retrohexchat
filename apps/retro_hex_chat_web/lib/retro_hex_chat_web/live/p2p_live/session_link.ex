@@ -19,7 +19,7 @@ defmodule RetroHexChatWeb.P2PLive.SessionLink do
   alias RetroHexChatWeb.Live.Surface
   alias RetroHexChatWeb.MediaDevices
   alias RetroHexChatWeb.P2PLive.Components.P2PGameIsland
-  alias RetroHexChatWeb.P2PLive.{SessionStatus, SetupPreferences}
+  alias RetroHexChatWeb.P2PLive.{SessionStatus, SessionTitle, SetupPreferences}
   alias RetroHexChatWeb.SEO
 
   @pubsub RetroHexChat.PubSub
@@ -233,6 +233,10 @@ defmodule RetroHexChatWeb.P2PLive.SessionLink do
       peer: p2p.peer_nick,
       started: p2p.session_started
     })
+    |> Phoenix.Component.assign(
+      :page_title,
+      SessionTitle.title(%{peer_nick: p2p.peer_nick}, socket.assigns[:match_game])
+    )
     |> Surface.close()
   end
 

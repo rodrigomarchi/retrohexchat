@@ -1388,6 +1388,11 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
             " " <>
             dgettext(
               "help",
+              "Everyone in the call sees a hand on your picture until you lower it or are allowed to speak."
+            ) <>
+            " " <>
+            dgettext(
+              "help",
               "The compact button shrinks the conference to a small window that keeps the microphone, camera, expand and Leave, so the call stays with you while you look at something else."
             ),
         see_also: [
@@ -1664,7 +1669,13 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
               "it says so and offers Bring it back here, which is why the chat offers a " <>
               "way to the tab you already have instead of a second one. Closing the tab is " <>
               "not ending the session; only End P2P session, which asks first, is final."
-          ),
+          ) <>
+            " " <>
+            dgettext(
+              "help",
+              "When a session ends, its tab says why and offers Back to chat, which brings " <>
+                "you back to the chat where your private conversation is."
+            ),
         see_also: ["feature-p2p-in-chat", "feature-p2p-starting-room"]
       },
       %{

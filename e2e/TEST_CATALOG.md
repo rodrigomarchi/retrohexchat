@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **292 spec files** under `e2e/tests/`.
-- **756 Playwright `test()` cases**.
-- **698 documented flows**, 697 done, 1 not done.
+- **293 spec files** under `e2e/tests/`.
+- **759 Playwright `test()` cases**.
+- **703 documented flows**, 702 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -847,6 +847,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB16 | Tapping or clicking the topic opens it whole under the topic bar; Escape closes it | `tests/chat-mobile-fit.spec.ts` | done |
 | MB17 | A P2P invite on a phone opens a toast whose Open button leads into the private message | `tests/chat-mobile-fit.spec.ts` | done |
 | MB18 | On a phone a tip opens at the top, away from the message box, and keyboard tips say how to do it by touch | `tests/chat-mobile-fit.spec.ts` | done |
+| MB19 | A P2P starting room on a phone keeps Ready and Start on screen for both people, clear of the ← Chat bar, while the panels above scroll | `tests/call-mobile-fit.spec.ts` | done |
+| MB20 | A P2P call on a phone shows each camera whole, the self view keeps its name, and ← Chat stays whole and finger-sized beside the status message | `tests/call-mobile-fit.spec.ts` | done |
+| MB21 | A P2P session that ends says what happened and offers Back to chat, on a phone and on a desk | `tests/call-mobile-fit.spec.ts` | done |
+| MB22 | In a group call a raised hand shows on the raiser's picture for everyone and goes away when lowered; on a phone the reactions open clear of the self view and cameras are shown whole | `tests/call-mobile-fit.spec.ts` | done |
+| MB23 | On a desk the P2P starting room, the P2P call and the group call keep filling their tiles as before | `tests/call-mobile-fit.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

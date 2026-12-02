@@ -127,7 +127,7 @@ defmodule RetroHexChatWeb.App.P2PLive do
       <.desktop id="p2p-desktop" persist_key="p2p" class="flex-1" data-testid="p2p-desktop">
         <.desktop_window
           id="p2p-call"
-          title={window_title(@p2p_session, SessionTitle.game(assigns))}
+          title={shown_title(assigns)}
           pinned
           default_maximized
           body_class="h-full min-h-0 overflow-hidden p-1"
@@ -172,7 +172,12 @@ defmodule RetroHexChatWeb.App.P2PLive do
     ~H"""
     <div class="flex h-full min-h-0 flex-col">
       <.p2p_denied :if={@denied} message={@denied} />
-      <.p2p_left :if={@surface_left} ended={@ended} game={@match_game} />
+      <.p2p_left
+        :if={@surface_left}
+        ended={@ended}
+        game={@match_game}
+        chat_open?={OpenSurfaces.open?(@open_surface_paths, Paths.chat_path())}
+      />
 
       <%!-- The first render of a match whose seat is still empty: the seat is
             taken by the mount that can hold it, so until the socket joins there
@@ -261,9 +266,11 @@ defmodule RetroHexChatWeb.App.P2PLive do
   # The session is over, and the middle of the window says why — a room that
   # timed out reads differently from one somebody left, and a status-bar line
   # is not where anybody looks. A match offers the way on: a new room for the
-  # same game, or the game's own page. `← Chat` stays the way back to the chat.
+  # same game, or the game's own page. A plain session offers the way back to
+  # the conversation it came from, which lives in the chat.
   attr :ended, :map, default: nil
   attr :game, :map, default: nil
+  attr :chat_open?, :boolean, default: false
 
   defp p2p_left(%{game: %{}} = assigns) do
     ~H"""
@@ -305,9 +312,29 @@ defmodule RetroHexChatWeb.App.P2PLive do
     ~H"""
     <.session_notice icon={:icon_protocol_p2p_compact} testid="p2p-left">
       <span data-testid="p2p-left-reason">{ended_text(@ended, @game)}</span>
+      <:note>
+        <span class="grid justify-items-start gap-2">
+          <span data-testid="p2p-left-detail">{left_detail(@ended)}</span>
+          <%!-- Its own id: `← Chat` along the bottom edge is the page's
+                first way back, and both ask the same tab to come forward. --%>
+          <.back_to_chat
+            button
+            id="p2p-left-back-to-chat"
+            open?={@chat_open?}
+            testid="p2p-left-back-to-chat"
+          />
+        </span>
+      </:note>
     </.session_notice>
     """
   end
+
+  # Where the person goes from here: the private conversation the invite was
+  # written into keeps the session's card and everything said around it.
+  defp left_detail(%{peer: peer}) when is_binary(peer) and peer != "",
+    do: dgettext("p2p", "Your private conversation with %{peer} is in the chat.", peer: peer)
+
+  defp left_detail(_ended), do: dgettext("p2p", "Your private conversation is in the chat.")
 
   # A match room that nobody started is a game that never happened; any other
   # session that expired is just a session.
@@ -636,4 +663,11 @@ defmodule RetroHexChatWeb.App.P2PLive do
   defp panel_status(_p2p), do: "lobby"
 
   defp window_title(p2p, game), do: SessionTitle.title(p2p, game)
+
+  # A finished session keeps its peer's name in the title; the game played in
+  # it is over with it, so only the game a match was made for stays.
+  defp shown_title(%{surface_left: true, ended: %{peer: peer}, match_game: game}),
+    do: window_title(%{peer_nick: peer}, game)
+
+  defp shown_title(assigns), do: window_title(assigns.p2p_session, SessionTitle.game(assigns))
 end

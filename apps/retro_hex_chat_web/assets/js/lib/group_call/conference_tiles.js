@@ -264,7 +264,7 @@ export function tileMethods(el, ports) {
       if (!participant) return;
 
       const nameEl = tile.querySelector("[data-group-call-tile-name]");
-      const { audio, video, screen, name, label } = participantTileMedia(
+      const { audio, video, screen, hand, name, label } = participantTileMedia(
         participant,
         tile.dataset.trackSource || null,
       );
@@ -276,6 +276,7 @@ export function tileMethods(el, ports) {
       tile.dataset.mediaAudio = String(audio);
       tile.dataset.mediaVideo = String(video);
       tile.dataset.mediaScreen = String(screen);
+      tile.dataset.handRaised = String(hand);
       this._applyParticipantQualityToTile(tile, participantId);
 
       tile.setAttribute("aria-label", label);

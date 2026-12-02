@@ -183,10 +183,12 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
 
     ~H"""
     <%!-- A dialog promoted to a page: capped and centred, because a room for two
-          people stretched across a maximised window is mostly empty window. --%>
+          people stretched across a maximised window is mostly empty window.
+          It takes the height left beside its siblings rather than the whole
+          window body's, so its last line never sits under the status bar. --%>
     <div
       id={@id}
-      class="flex h-full min-h-0 flex-col items-center overflow-auto p-1 text-xs"
+      class="flex min-h-0 flex-1 flex-col items-center overflow-auto p-1 text-xs"
       data-testid="p2p-starting-room"
     >
       <.form
@@ -331,9 +333,21 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
           </section>
         </div>
 
-        <div class="flex shrink-0 flex-wrap items-center gap-2 border-t border-border pt-1">
+        <%!-- Ready and Start stay on screen while the panels above scroll, as
+              the conference's device check keeps Join: on a phone the panels
+              are taller than the window, and a decision below the fold is one
+              nobody finds. Where everything fits, sticking changes nothing.
+              It sticks over the room's own padding too, so nothing scrolls
+              past underneath it. --%>
+        <div
+          class="sticky -bottom-1 z-10 flex shrink-0 flex-wrap items-center gap-2 border-t border-border bg-surface pb-1 pt-1 md:pb-0"
+          data-testid="p2p-room-actions"
+        >
           {render_slot(@footer)}
-          <div class="ml-auto flex shrink-0 items-center gap-2">
+          <%!-- On a phone the three buttons only just fit beside each other:
+                they draw a little narrower there, and wrap rather than leave
+                the screen when a language spells them longer. --%>
+          <div class="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
             <%!-- P7: a room does not outlive the person waiting in it. Without
                   this the only way to stop waiting is to walk away and let the
                   deadline do it, which leaves the address working for the rest
@@ -343,6 +357,7 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
               type="button"
               variant="outline"
               phx-click={@on_cancel}
+              class="px-2 md:px-4"
               data-testid="p2p-room-cancel"
             >
               <:icon><Icons.icon_close class="h-4 w-4" /></:icon>
@@ -351,6 +366,7 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
             <.button
               type="submit"
               disabled={@room.ready?}
+              class="px-2 md:px-4"
               data-testid="p2p-room-ready"
             >
               <:icon><Icons.icon_btn_join class="h-4 w-4" /></:icon>
@@ -364,6 +380,7 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
               type="button"
               phx-click={@on_start}
               disabled={not @room.can_start?}
+              class="px-2 md:px-4"
               data-testid="p2p-room-start"
             >
               <:icon><Icons.icon_protocol_p2p_compact class="h-4 w-4" /></:icon>

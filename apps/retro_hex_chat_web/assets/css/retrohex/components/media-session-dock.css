@@ -38,6 +38,17 @@
   }
 }
 
+/*
+ * On a phone the dock's popovers (reactions, devices) open over the corner the
+ * call's own camera sits in. While one is open the corner rises above it, so
+ * the person can still see themselves while choosing.
+ */
+@media (max-width: 767px) {
+  .media-dock-host:has(.media-dock details[open]) {
+    --media-dock-clearance: 110px;
+  }
+}
+
 .media-dock {
   position: absolute;
   left: 0;

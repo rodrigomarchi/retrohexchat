@@ -20,3 +20,15 @@
     transition: none;
   }
 }
+
+/* On a phone 30% of the stage is a sliver: the corner takes a little more,
+   and the picture is shown whole rather than cropped to the corner's shape. */
+@media (max-width: 767px) {
+  .p2p-call-pip {
+    width: min(12rem, 40%);
+  }
+
+  .p2p-call-pip video {
+    object-fit: contain;
+  }
+}

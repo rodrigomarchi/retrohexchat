@@ -53,6 +53,7 @@ export function createTileView(el, { onToggleFocus } = {}) {
     tile.dataset.activeSpeaker = "false";
     tile.dataset.qualityLevel = "unknown";
     tile.dataset.pinned = "false";
+    tile.dataset.handRaised = "false";
     tile.tabIndex = 0;
     tile.role = "button";
     tile.dataset.testid = `group-call-remote-tile-${streamId}`;
