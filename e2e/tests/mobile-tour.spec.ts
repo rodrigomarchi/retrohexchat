@@ -1,0 +1,871 @@
+/**
+ * @section MB - Mobile & Touch
+ * @flow MB29 [done] Tour on a phone, the cold open: in a busy channel the people button opens the list of people, and Start ▸ Games offers the Retro Games and the Arcade
+ * @flow MB30 [done] Tour on a phone, signing up: a nickname and a password typed with the on-screen keyboard up, Register, and the desktop shows one window and the taskbar
+ * @flow MB31 [done] Tour on a phone, real IRC: the people grouped by rank, /join with the message box growing to two lines, /me, a coloured line from the toolbar, and the command list filtered as /jo is typed
+ * @flow MB32 [done] Tour on a phone, running a channel: Channel Central from the tab row, Moderated and Topic lock applied and shown in the topic bar, the access lists, and registration with ChanServ
+ * @flow MB33 [done] Tour on a phone, a bot: it greets someone who walks in, answers a dice roll and asks the first trivia question
+ * @flow MB34 [done] Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen
+ * @flow MB35 [done] Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent
+ * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
+ * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus and in play
+ * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
+ * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
+ *
+ * The phone tour: every beat of the "tour on a phone" episode, walked on a
+ * 360x640 touch phone, one test per scene. The video director for that
+ * episode (e2e/director/ep37-tour-on-a-phone.director.ts) films these steps.
+ *
+ * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
+ * Edit them here, then run `make e2e.catalog` to regenerate the index.
+ */
+import {
+  Browser,
+  BrowserContext,
+  devices,
+  expect,
+  Locator,
+  Page,
+  test,
+} from "@playwright/test";
+import { closeUsers, TestUser } from "../helpers/chatUsers";
+import { enterAs } from "../helpers/characters";
+import { adminNick, adminPassword, e2eURL } from "../helpers/env";
+import { remoteVideoLive } from "../helpers/p2pFlows";
+import { shot } from "../helpers/screenshots";
+import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
+import { installSyntheticMedia } from "../helpers/syntheticMedia";
+import {
+  holdTouch,
+  installOnScreenKeyboard,
+  ON_SCREEN_KEYBOARD,
+  setOnScreenKeyboard,
+} from "../helpers/touch";
+import { ChatPage } from "../pages/ChatPage";
+import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const PHONE = { width: 360, height: 640 };
+const PHONE_CONTEXT = {
+  viewport: PHONE,
+  userAgent: devices["Pixel 5"].userAgent,
+  isMobile: true,
+  hasTouch: true,
+};
+const PASSWORD = "pass12345";
+
+test.use(PHONE_CONTEXT);
+test.describe.configure({ mode: "serial" });
+
+/** Someone signed in, on a phone unless `desk`; with a camera when `media`. */
+async function person(
+  browser: Browser,
+  prefix: string,
+  { desk = false, media = false } = {},
+): Promise<TestUser> {
+  const ctx: BrowserContext = await browser.newContext({
+    ...(desk ? {} : PHONE_CONTEXT),
+    ...(media ? { permissions: ["microphone", "camera"] } : {}),
+  });
+  if (media) await installSyntheticMedia(ctx);
+  await ctx.addInitScript(installOnScreenKeyboard);
+  const page = await ctx.newPage();
+  const connect = new ConnectPage(page);
+  const chat = new ChatPage(page);
+  const nick = uniqueNickname(prefix);
+  await connect.open();
+  await connect.enterNickname(nick);
+  await connect.registerWithPassword(PASSWORD);
+  await chat.waitUntilConnected();
+  return { chat, connect, ctx, page, nick, password: PASSWORD };
+}
+
+/** The server operator, who alone can make a bot. */
+async function operator(browser: Browser): Promise<TestUser> {
+  const ctx = await browser.newContext({});
+  const page = await ctx.newPage();
+  const connect = new ConnectPage(page);
+  const chat = new ChatPage(page);
+  await connect.open();
+  await connect.signIn(adminNick(), adminPassword());
+  await chat.waitUntilConnected();
+  return {
+    chat,
+    connect,
+    ctx,
+    page,
+    nick: adminNick(),
+    password: adminPassword(),
+  };
+}
+
+function channel(prefix: string): string {
+  return `#${prefix}${Math.random().toString(36).slice(2, 7)}`;
+}
+
+/** The phone's drawers put away: the conversation itself on screen. */
+async function chatInView(page: Page) {
+  for (const drawer of ["conversations", "nicklist"]) {
+    const toggle = page.getByTestId(`conversation-toolbar-${drawer}`);
+    if ((await toggle.getAttribute("aria-pressed")) === "true") {
+      await toggle.tap();
+      await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    }
+  }
+}
+
+/** Taps the message box, types with the keyboard up, taps Send. */
+async function send(chat: ChatPage, text: string) {
+  await chat.chatInput.tap();
+  await setOnScreenKeyboard(chat.page, ON_SCREEN_KEYBOARD);
+  await chat.chatInput.fill(text);
+  await chat.chatSendButton.tap();
+  await expect(chat.chatInput).toHaveValue("");
+  await setOnScreenKeyboard(chat.page, 0);
+}
+
+/** Joins `name` from the message box, and puts the drawers away. */
+async function join(chat: ChatPage, name: string) {
+  await send(chat, `/join ${name}`);
+  await chat.expectTabSelected(name);
+  await chatInView(chat.page);
+}
+
+/** Opens a phone's menu-bar drawer on the section holding `action`, and taps it. */
+async function tapMenuAction(page: Page, action: string) {
+  const rail = page.getByTestId("app-mobile-menu-rail");
+  const drawer = page
+    .getByTestId("menu-bar")
+    .locator("[data-menubar-dropdown]:not(.u-hidden)");
+  for (const section of await rail.locator("[data-mobile-menu-open]").all()) {
+    await section.tap();
+    const item = drawer.getByTestId(`context-menu-item-${action}`);
+    if (await item.isVisible().catch(() => false)) {
+      await item.tap();
+      return;
+    }
+    if (await drawer.isVisible().catch(() => false)) await section.tap();
+  }
+  throw new Error(`no section of the phone's menu holds ${action}`);
+}
+
+/** A window's own close control. */
+async function closeWindow(window: Locator) {
+  await window.locator('[data-window-control="close"]').first().tap();
+  await expect(window).toBeHidden();
+}
+
+/** `inner` lies whole inside `outer`'s box. */
+async function expectInside(inner: Locator, outer: Locator) {
+  const a = (await inner.boundingBox())!;
+  const b = (await outer.boundingBox())!;
+  expect(a.x).toBeGreaterThanOrEqual(b.x - 1);
+  expect(a.y).toBeGreaterThanOrEqual(b.y - 1);
+  expect(a.x + a.width).toBeLessThanOrEqual(b.x + b.width + 1);
+  expect(a.y + a.height).toBeLessThanOrEqual(b.y + b.height + 1);
+}
+
+/** A picture of a canvas, to tell whether what it draws has changed. */
+function canvasPicture(canvas: Locator): Promise<Buffer> {
+  return canvas.screenshot({ animations: "allow" });
+}
+
+test.describe("The tour on a 360x640 phone", () => {
+  test("00 cold open: the people button and Start ▸ Games", async ({
+    browser,
+  }) => {
+    const room = channel("lobby");
+    const me = await person(browser, "mbcold");
+    const pal = await person(browser, "mbpal", { desk: true });
+    try {
+      await join(me.chat, room);
+      await pal.chat.sendMessage(`/join ${room}`);
+      await pal.chat.sendMessage("anyone up for a deathmatch later?");
+      await me.chat.expectMessageVisible("anyone up for a deathmatch later?");
+
+      await me.page.getByTestId("conversation-toolbar-nicklist").tap();
+      await expect(me.chat.nicklist).toBeVisible();
+      await expect(me.chat.nicklistItem(pal.nick)).toBeVisible();
+      await shot(me.page, "people");
+      await chatInView(me.page);
+
+      await me.chat.startButton.tap();
+      await expect(me.chat.startMenu).toBeVisible();
+      await me.chat.startGamesSubmenuTrigger.tap();
+      for (const folder of ["games", "arcade"]) {
+        await expect(
+          me.page.getByTestId(`start-menu-folder-${folder}`),
+        ).toBeInViewport();
+      }
+      await shot(me.page, "start-games");
+    } finally {
+      await closeUsers([me, pal]);
+    }
+  });
+
+  test("01 signing up with the keyboard up, onto the phone desktop", async ({
+    page,
+  }) => {
+    await page.addInitScript(installOnScreenKeyboard);
+    const connect = new ConnectPage(page);
+    const chat = new ChatPage(page);
+    await connect.open();
+    const nickname = page.locator("#nickname");
+    await nickname.tap();
+    await setOnScreenKeyboard(page, ON_SCREEN_KEYBOARD);
+    await nickname.fill(uniqueNickname("mbjoin"));
+    await expect(connect.connectButton).toBeInViewport();
+    await connect.connectButton.tap();
+
+    const password = page.locator("#reg-password");
+    await expect(password).toBeVisible({ timeout: 15_000 });
+    await password.tap();
+    await password.fill(PASSWORD);
+    const confirm = page.locator("#reg-password-confirm");
+    await confirm.tap();
+    await confirm.fill(PASSWORD);
+    // The window shrinks to the space above the keyboard; Register is
+    // scrolled to, the way the browser brings a focused form's button up.
+    const register = page.getByTestId("register-btn");
+    await register.scrollIntoViewIfNeeded();
+    await expect(register).toBeInViewport();
+    expect(
+      (await register.boundingBox())!.y +
+        (await register.boundingBox())!.height,
+    ).toBeLessThanOrEqual(PHONE.height - ON_SCREEN_KEYBOARD);
+    await shot(page, "register-keyboard-up");
+    await register.tap();
+    await setOnScreenKeyboard(page, 0);
+
+    await chat.waitUntilConnected();
+    // One window at a time, the whole screen, and the taskbar under it.
+    const window = page.getByTestId("chat-window");
+    await expect(window).toBeVisible();
+    const box = (await window.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(PHONE.width - 2);
+    await expect(chat.startButton).toBeInViewport();
+    await shot(page, "desktop");
+  });
+
+  test("02 real IRC with a thumb", async ({ browser }) => {
+    const lobby = channel("lobby");
+    const retro = channel("retro");
+    const owner = await person(browser, "mbown", { desk: true });
+    const op = await person(browser, "mbop", { desk: true });
+    const voice = await person(browser, "mbvce", { desk: true });
+    const me = await person(browser, "mbirc");
+    const { chat, page } = me;
+    try {
+      for (const u of [owner, op, voice]) {
+        await u.chat.sendMessage(`/join ${lobby}`);
+        await u.chat.expectTabSelected(lobby);
+      }
+      await owner.chat.sendMessage(`/op ${op.nick}`);
+      await owner.chat.sendMessage(`/voice ${voice.nick}`);
+      await owner.chat.sendMessage(`/join ${retro}`);
+      await owner.chat.expectTabSelected(retro);
+      await join(chat, lobby);
+
+      // The people, grouped by rank.
+      await page.getByTestId("conversation-toolbar-nicklist").tap();
+      const section = (label: string) =>
+        chat.nicklist.locator(".chat-nicklist-section").filter({
+          has: page.locator(".chat-nicklist-section__label", {
+            hasText: new RegExp(`^${label}$`),
+          }),
+        });
+      await expect(section("Owner")).toContainText(owner.nick);
+      await expect(section("Operator")).toContainText(op.nick);
+      await expect(section("Voiced")).toContainText(voice.nick);
+      await shot(page, "people-by-rank");
+      await chatInView(page);
+
+      // The box grows to two lines while a command is typed.
+      await chat.chatInput.tap();
+      await setOnScreenKeyboard(page, ON_SCREEN_KEYBOARD);
+      const oneLine = (await chat.chatInput.boundingBox())!.height;
+      await chat.chatInput.pressSequentially(
+        `/join ${retro} — the room for old machines`,
+      );
+      await expect
+        .poll(async () => (await chat.chatInput.boundingBox())!.height)
+        .toBeGreaterThan(oneLine + 8);
+      await shot(page, "box-grown");
+      await chat.chatInput.fill(`/join ${retro}`);
+      await chat.chatSendButton.tap();
+      await setOnScreenKeyboard(page, 0);
+      await chat.expectTabSelected(retro);
+      await chatInView(page);
+
+      await send(chat, "/me waves");
+      await expect(chat.messageList).toContainText("* waves");
+
+      // A red line from the formatting toolbar.
+      await chat.formattingToolbarToggle.tap();
+      await expect(chat.formattingToolbarPanel).toBeVisible();
+      await chat.formatColorButton.tap();
+      await chat.formatColorSwatch(4).tap();
+      await chat.chatInput.tap();
+      await chat.chatInput.pressSequentially("colors work like it's 1999");
+      await chat.chatSendButton.tap();
+      await chat.expectMessageVisible("colors work like it's 1999");
+      await expect(
+        chat
+          .messageRowByText("colors work like it's 1999")
+          .locator("[style*='color'], [class*='irc-fg'], [class*='mirc']")
+          .first(),
+      ).toBeVisible();
+      await shot(page, "coloured-line");
+      // On a phone the toolbar folds away once the line is sent.
+      await expect(chat.formattingToolbarPanel).toBeHidden();
+
+      // Every command, one slash away, filtered as you type.
+      await chat.chatInput.tap();
+      await chat.chatInput.pressSequentially("/");
+      await expect(chat.autocompleteDropdown).toBeVisible();
+      await expect(chat.autocompleteDropdown).toBeInViewport();
+      await chat.chatInput.pressSequentially("jo");
+      await chat.expectAutocompleteContains("/join");
+      await shot(page, "commands-filtered");
+      await chat.chatInput.fill("");
+    } finally {
+      await closeUsers([owner, op, voice, me]);
+    }
+  });
+
+  test("03 Channel Central from the tab row", async ({ browser }) => {
+    const me = await person(browser, "mbcc");
+    const { chat, page } = me;
+    const haven = channel("haven");
+    try {
+      await join(chat, haven);
+      const button = page.getByTestId("conversation-toolbar-channel-central");
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await button.tap();
+      await expect(chat.channelCentralDialog).toBeVisible();
+      await expect(chat.channelCentralPanel("general")).toBeVisible();
+      await shot(page, "cc-general");
+
+      const tab = (name: string) =>
+        chat.channelCentralDialog
+          .locator(
+            `button[data-target="${name}"], button[phx-value-tab="${name}"]`,
+          )
+          .first();
+      await tab("modes").tap();
+      const modes = chat.channelCentralPanel("modes");
+      await expect(modes).toBeVisible();
+      await modes.getByLabel("Moderated (+m)").tap();
+      await modes.getByLabel("Topic Lock (+t)").tap();
+      const apply = modes.getByRole("button", { name: "Apply Modes" });
+      await apply.scrollIntoViewIfNeeded();
+      await apply.tap();
+      await expect(modes.getByLabel("Moderated (+m)")).toBeChecked();
+      await expect(modes.getByLabel("Topic Lock (+t)")).toBeChecked();
+      await shot(page, "cc-modes-applied");
+
+      await tab("access_lists").tap();
+      await expect(chat.channelCentralPanel("access_lists")).toBeVisible();
+      await shot(page, "cc-access-lists");
+
+      const registration = tab("registration");
+      await registration.scrollIntoViewIfNeeded();
+      await registration.tap();
+      const status = chat.channelCentralDialog.getByTestId("cc-cs-status");
+      await expect(status).toContainText("Not registered");
+      await page.getByTestId("cc-cs-register").tap();
+      await expect(status).toContainText("Registered");
+      await shot(page, "cc-registered");
+
+      await closeWindow(chat.channelCentralDialog);
+      // The topic bar says the channel is moderated with its topic locked.
+      await expect(chat.topicBar).toContainText(/\+[a-z]*m[a-z]*/);
+      await expect(chat.topicBar).toContainText(/\+[a-z]*t[a-z]*/);
+      await shot(chat.topicBar, "topic-bar-modes");
+    } finally {
+      await closeUsers([me]);
+    }
+  });
+
+  test("04 a bot greets, rolls and asks", async ({ browser }) => {
+    const bot = `Patch${Math.random().toString(36).slice(2, 6)}`;
+    const room = channel("bots");
+    const admin = await operator(browser);
+    let me: TestUser | undefined;
+    let newcomer: TestUser | undefined;
+    try {
+      for (const command of [
+        `/join ${room}`,
+        `/bot create ${bot} Lobby attendant`,
+        `/bot set ${bot} cooldown 1000`,
+        `/bot set ${bot} greeting_delivery public`,
+        `/bot set ${bot} greeting Welcome to ${room}, {nickname}!`,
+        `/bot set ${bot} dice_default 1d20`,
+        `/bot set ${bot} trivia_category general`,
+        `/bot set ${bot} trivia_questions 3`,
+        `/bot join ${bot} ${room}`,
+      ])
+        await admin.chat.sendMessage(command);
+      await expect(admin.chat.nicklist).toContainText(bot, { timeout: 15_000 });
+
+      me = await person(browser, "mbbot");
+      const { chat, page } = me;
+      await join(chat, room);
+
+      newcomer = await person(browser, "mbnew", { desk: true });
+      await newcomer.chat.sendMessage(`/join ${room}`);
+      await chat.expectMessageVisible(`Welcome to ${room}, ${newcomer.nick}!`);
+      await shot(page, "greeting");
+
+      // The bot answers once a second at most, and it has just greeted.
+      await page.waitForTimeout(1100);
+      await send(chat, `!${bot} roll 2d6`);
+      await chat.expectMessageVisible("Rolling 2d6");
+      await shot(page, "roll");
+
+      await page.waitForTimeout(1100);
+      await send(chat, `!${bot} trivia start`);
+      await chat.expectMessageVisible("Q1/", 20_000);
+      await expect(chat.messageList.getByText("Q1/").last()).toBeInViewport();
+      await shot(page, "trivia");
+      await page.waitForTimeout(1100);
+      await send(chat, `!${bot} trivia stop`);
+    } finally {
+      await admin.chat.sendMessage(`/bot destroy ${bot}`).catch(() => {});
+      await closeUsers([
+        admin,
+        ...(me ? [me] : []),
+        ...(newcomer ? [newcomer] : []),
+      ]);
+    }
+  });
+
+  test("05 a private session between two phones", async ({ browser }) => {
+    test.setTimeout(4 * 60_000);
+    const host = await person(browser, "mbph", { media: true });
+    const guest = await person(browser, "mbpg", { media: true });
+    const file = path.join(tmpdir(), "mobile-tour-pack.zip");
+    writeFileSync(file, Buffer.alloc(20 * 1024 * 1024, 7));
+    try {
+      await send(host.chat, `/query ${guest.nick}`);
+      await host.chat.expectTabSelected(guest.nick);
+      await chatInView(host.page);
+      await send(host.chat, `/p2p ${guest.nick}`);
+
+      // The invite reaches the other phone as a toast that opens the chat.
+      const toast = guest.page.locator(
+        ".toast-notification[data-toast-action]",
+      );
+      await expect(toast).toBeVisible({ timeout: 20_000 });
+      await expect(toast).toContainText(host.nick);
+      await shot(guest.page, "invite-toast");
+      await toast.getByRole("button", { name: "Open" }).tap();
+      await guest.chat.expectTabSelected(host.nick);
+
+      const hostTab = await enterViaCard(host.page, host.ctx);
+      const guestTab = await enterViaCard(guest.page, guest.ctx);
+      for (const tab of [hostTab, guestTab]) {
+        await expect(tab.getByTestId("p2p-starting-room")).toBeVisible();
+        await expect(tab.getByTestId("p2p-room-ready")).toBeInViewport({
+          ratio: 1,
+        });
+      }
+      await expect(hostTab.getByTestId("p2p-room-start")).toBeInViewport({
+        ratio: 1,
+      });
+      await shot(hostTab, "starting-room-host");
+      await shot(guestTab, "starting-room-guest");
+      await hostTab.getByTestId("p2p-room-ready").tap();
+      await guestTab.getByTestId("p2p-room-ready").tap();
+      const start = hostTab.getByTestId("p2p-room-start");
+      await expect(start).toBeEnabled({ timeout: 20_000 });
+      await start.tap();
+
+      for (const tab of [hostTab, guestTab]) {
+        await expect(tab.getByTestId("p2p-session-console")).toBeVisible({
+          timeout: 20_000,
+        });
+        await expect
+          .poll(() => remoteVideoLive(tab), { timeout: 30_000 })
+          .toBe(true);
+        // Each camera whole: the picture is fitted, never cropped.
+        await expect
+          .poll(() =>
+            tab
+              .locator("#lobby-remote-video")
+              .evaluate((v) => getComputedStyle(v).objectFit),
+          )
+          .toBe("contain");
+      }
+      await shot(hostTab, "call-host");
+      await shot(guestTab, "call-guest");
+
+      // The guest sends a file; the host takes it; it arrives whole.
+      const section = async (tab: Page, name: string) => {
+        const nav = tab.getByTestId(`p2p-console-nav-${name}`);
+        await nav.scrollIntoViewIfNeeded();
+        await nav.tap();
+        await expect(
+          tab.getByTestId(`p2p-console-section-${name}`),
+        ).toBeVisible();
+      };
+      await section(guestTab, "files");
+      await section(hostTab, "files");
+      await guestTab.locator("#lobby-file-input").setInputFiles(file);
+      const panel = hostTab.getByTestId("lobby-file-panel");
+      await expect(panel.getByTestId("file-transfer")).toContainText(
+        "mobile-tour-pack.zip",
+        { timeout: 15_000 },
+      );
+      const accept = panel.getByTestId("file-transfer-accept");
+      await accept.scrollIntoViewIfNeeded();
+      await accept.tap();
+      await expect(panel.getByTestId("file-transfer-status")).toHaveText(
+        /\d+%/,
+      );
+      await shot(hostTab, "file-progress");
+      // Once it is whole, the private chat keeps the transfer as a line.
+      await host.chat.expectMessageVisible("File transfer completed", 60_000);
+      await shot(host.page, "file-complete");
+
+      // Hex Pong, both playing with the pad on screen.
+      await section(hostTab, "games");
+      await section(guestTab, "games");
+      await hostTab
+        .getByTestId("lobby-game-panel")
+        .getByRole("button", { name: "Hex Pong" })
+        .tap();
+      const consent = guestTab.getByTestId("lobby-game-consent");
+      await expect(consent).toBeVisible({ timeout: 15_000 });
+      await consent.getByRole("button", { name: "Accept" }).tap();
+      for (const tab of [hostTab, guestTab]) {
+        await expect(tab.locator("#lobby-game-canvas canvas")).toBeVisible({
+          timeout: 20_000,
+        });
+        await expect(tab.locator('[data-pad-dir="up"]')).toBeInViewport();
+      }
+      // Past the countdown, the match runs and the pad moves the paddle.
+      await hostTab.waitForTimeout(3500);
+      const canvas = hostTab.locator("#lobby-game-canvas canvas");
+      const before = await canvasPicture(canvas);
+      await holdTouch(hostTab, hostTab.locator('[data-pad-dir="up"]'), 700);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(hostTab, "hex-pong-host");
+      await shot(guestTab, "hex-pong-guest");
+
+      await section(hostTab, "call");
+      const end = hostTab.getByTestId("p2p-console-end-session");
+      await end.scrollIntoViewIfNeeded();
+      await end.tap();
+      await hostTab.getByTestId("p2p-confirm-dialog-confirm").tap();
+      await expect(hostTab.getByTestId("p2p-left")).toBeVisible({
+        timeout: 15_000,
+      });
+    } finally {
+      await closeUsers([host, guest]);
+    }
+  });
+
+  test("06 a group call on two phones", async ({ browser }) => {
+    test.setTimeout(3 * 60_000);
+    const room = channel("conf");
+    const a = await person(browser, "mbga", { media: true });
+    const b = await person(browser, "mbgb", { media: true });
+    try {
+      await join(a.chat, room);
+      await join(b.chat, room);
+
+      const callA = await enterThroughNewCard(a.page, a.ctx, "group-call-open");
+      await expect(callA.getByTestId("group-call-prejoin")).toBeVisible({
+        timeout: 20_000,
+      });
+      await shot(callA, "device-check");
+      const joinA = callA.getByTestId("group-call-prejoin-join");
+      await expect(joinA).toBeInViewport();
+      await joinA.tap();
+      await expect(callA.getByTestId("group-call-webrtc")).toBeVisible({
+        timeout: 20_000,
+      });
+
+      const callB = await enterViaCard(b.page, b.ctx);
+      await callB.getByTestId("group-call-prejoin-join").tap();
+      await expect(callB.getByTestId("group-call-webrtc")).toBeVisible({
+        timeout: 20_000,
+      });
+      const remote = '[data-group-call-video-tile][data-local="false"]';
+      for (const call of [callA, callB])
+        await expect(call.locator(remote)).toHaveCount(1, { timeout: 20_000 });
+      await shot(callA, "grid-a");
+
+      // B raises a hand: A sees it on B's picture.
+      const hand = callB.getByTestId("group-call-hand-toggle");
+      await hand.scrollIntoViewIfNeeded();
+      await hand.tap();
+      const seen = callA.locator(`${remote} [data-group-call-hand-badge]`);
+      await expect(seen).toBeVisible({ timeout: 10_000 });
+      await expect(seen).toBeInViewport();
+      await shot(callA, "hand-on-a-tile");
+
+      // A sends a heart.
+      const reactions = callA.getByTestId("group-call-reactions-toggle");
+      await reactions.scrollIntoViewIfNeeded();
+      await reactions.tap();
+      const heart = callA.getByTestId("group-call-reaction-heart");
+      await expect(heart).toBeInViewport();
+      await heart.tap();
+      await shot(callB, "heart-seen");
+
+      for (const call of [callA, callB]) await call.close();
+    } finally {
+      await closeUsers([a, b]);
+    }
+  });
+
+  test("07 a Space with the pad on screen", async ({ browser }) => {
+    test.setTimeout(3 * 60_000);
+    const room = channel("space");
+    const me = await person(browser, "mbsp");
+    const pal = await person(browser, "mbfr", { desk: true });
+    try {
+      await join(me.chat, room);
+      await pal.chat.sendMessage(`/join ${room}`);
+      await pal.chat.expectTabSelected(room);
+
+      const space = await enterThroughNewCard(me.page, me.ctx, "space-open");
+      await expect(space.getByTestId("space-character-creator")).toBeVisible({
+        timeout: 15_000,
+      });
+      await shot(space, "creator");
+      await enterAs(space, "monk");
+      await expect(space.getByTestId("channel-space-shell")).toBeVisible({
+        timeout: 15_000,
+      });
+      await expect(space.getByTestId("space-loading")).toBeHidden({
+        timeout: 20_000,
+      });
+
+      const right = space.locator('[data-pad-dir="right"]');
+      await expect(right).toBeInViewport();
+      const canvas = space
+        .locator('[data-testid="channel-space-shell"] canvas')
+        .first();
+      const before = await canvasPicture(canvas);
+      await holdTouch(space, right, 900);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(space, "walked");
+
+      const say = space.getByTestId("space-say-input");
+      await say.tap();
+      await setOnScreenKeyboard(space, ON_SCREEN_KEYBOARD);
+      await say.fill("hello from my phone");
+      await say.press("Enter");
+      await setOnScreenKeyboard(space, 0);
+      await expect(space.getByTestId("space-said")).toHaveText(
+        `${me.nick}: hello from my phone`,
+      );
+      await pal.chat.expectMessageVisible("hello from my phone");
+      await shot(space, "said");
+      await space.close();
+    } finally {
+      await closeUsers([me, pal]);
+    }
+  });
+
+  test("08 DOOM from the Start menu, played with its pad", async ({
+    browser,
+  }) => {
+    test.setTimeout(4 * 60_000);
+    const me = await person(browser, "mbar");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-fps"),
+      ]);
+      const doomItem = page.getByTestId("start-menu-item-game-doom_shareware");
+      await expect(doomItem).toBeInViewport();
+      await shot(page, "start-arcade-fps");
+      await doomItem.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "doom-sheet");
+
+      const play = page.getByTestId("solo-game-start-doom_shareware");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      await expect(confirm).toBeVisible();
+      const [doom] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      await doom.waitForLoadState("domcontentloaded");
+      expect(new URL(doom.url()).host).toBe("static.retrohexchat.app");
+
+      // The pad, over the bottom of the screen, under the picture.
+      const pad = doom.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      for (const label of ["Fire", "Use", "Enter", "Esc"]) {
+        await expect(
+          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+        ).toBeInViewport();
+      }
+      await expect(pad.locator(".rhc-dpad")).toBeInViewport();
+      const canvas = doom.locator("#canvas");
+      await expect(canvas).toBeVisible({ timeout: 60_000 });
+      await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
+        timeout: 90_000,
+      });
+      // The engine ignores input while it sets up.
+      await doom.waitForTimeout(4000);
+      await shot(doom, "doom-title");
+
+      // Through the menus with the pad's Enter: main menu, New Game, the
+      // episode, the skill — into the first level.
+      const enter = pad.locator(".rhc-btn", { hasText: /^Enter$/ });
+      for (let i = 0; i < 4; i++) {
+        await holdTouch(doom, enter, 150);
+        await doom.waitForTimeout(700);
+      }
+      await doom.waitForTimeout(2500);
+      await shot(doom, "doom-in-level");
+
+      // Walking forward with the d-pad changes the picture.
+      const before = await canvasPicture(canvas);
+      const dpad = pad.locator(".rhc-dpad");
+      const box = (await dpad.boundingBox())!;
+      const cdp = await doom.context().newCDPSession(doom);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [
+          { x: box.x + box.width / 2, y: box.y + box.height * 0.15, id: 1 },
+        ],
+      });
+      await doom.waitForTimeout(1200);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await holdTouch(
+        doom,
+        pad.locator(".rhc-btn", { hasText: /^Fire$/ }),
+        250,
+      );
+      await shot(doom, "doom-played");
+
+      await doom.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+    }
+  });
+
+  test("09 the small things", async ({ browser }) => {
+    test.setTimeout(3 * 60_000);
+    const room = channel("small");
+    const me = await person(browser, "mbsm");
+    const pal = await person(browser, "mbpl", { desk: true });
+    const friend = await person(browser, "mbfn", { desk: true });
+    const { chat, page } = me;
+    const users = [me, pal];
+    try {
+      // The friend is registered, and offline.
+      await friend.ctx.close();
+      await join(chat, room);
+      await pal.chat.sendMessage(`/join ${room}`);
+      await pal.chat.expectTabSelected(room);
+      const link = e2eURL("/games");
+      await pal.chat.sendMessage(`and every game we have: ${link}`);
+      await pal.chat.sendMessage("IRQ 5 is the one you want");
+      // A few more lines, paced like a person: a burst would be ignored as
+      // flooding.
+      for (let i = 1; i <= 3; i++) {
+        await pal.page.waitForTimeout(800);
+        await pal.chat.sendMessage(`still here, line ${i}`);
+      }
+
+      // A link preview under the line.
+      const card = chat.messageRowByText(link).locator(".chat-link-card");
+      await expect(card).toBeVisible({ timeout: 30_000 });
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeInViewport({ ratio: 1 });
+      await expect(chat.messageList).not.toContainText("auto-ignored");
+      await shot(page, "link-preview");
+
+      // The URL Catcher holds it.
+      await tapMenuAction(page, "toggle_url_catcher");
+      await expect(chat.urlCatcherDialog).toBeVisible();
+      await expect(chat.urlCatcherRowByUrl(link)).toBeVisible();
+      await shot(page, "url-catcher");
+      await closeWindow(chat.urlCatcherDialog);
+
+      // The Notify list sees the friend come online.
+      await send(chat, `/notify add ${friend.nick}`);
+      await chat.openNotifyListFromMenu();
+      await expect(chat.notifyListRow(friend.nick)).toBeVisible();
+      const back = await browser.newContext({});
+      const backPage = await back.newPage();
+      await new ConnectPage(backPage).open();
+      await new ConnectPage(backPage).signIn(friend.nick, PASSWORD);
+      await new ChatPage(backPage).waitUntilConnected();
+      await expect(chat.notifyListRow(friend.nick)).toContainText("Online", {
+        timeout: 30_000,
+      });
+      await shot(page, "notify-online");
+      await back.close();
+      await closeWindow(chat.notifyListDialog);
+
+      // Find, with the keyboard up: the match stays in view above it.
+      await chat.openSearchFromMobileMenu();
+      await chat.searchBarInput.tap();
+      await setOnScreenKeyboard(page, ON_SCREEN_KEYBOARD);
+      await chat.searchBarInput.fill("IRQ");
+      const match = page.locator("mark.search-highlight-active");
+      await expect(match).toHaveCount(1);
+      await expect
+        .poll(async () => {
+          const m = (await match.boundingBox())!;
+          return m.y + m.height <= PHONE.height - ON_SCREEN_KEYBOARD;
+        })
+        .toBe(true);
+      await shot(page, "find-keyboard-up");
+      await setOnScreenKeyboard(page, 0);
+      await closeWindow(chat.searchBar);
+
+      // Help for everything.
+      await tapMenuAction(page, "help_topics");
+      await expect(page).toHaveURL(/\/chat\/help/);
+      await expect(chat.helpContentPane).toBeVisible();
+      await shot(page, "help");
+    } finally {
+      await closeUsers(users);
+    }
+  });
+
+  test("10 open source, from Start ▸ Help", async ({ browser }) => {
+    const me = await person(browser, "mbos");
+    const { chat, page } = me;
+    try {
+      await chat.openStartGroup(chat.helpSubmenuTrigger, chat.startAboutItem);
+      const github = page.getByTestId("start-menu-item-github");
+      const license = page.getByTestId("start-menu-item-license");
+      await expect(github).toBeInViewport();
+      await expect(license).toBeInViewport();
+      await expect(license).toContainText("MIT");
+      await shot(page, "start-help");
+
+      await chat.startAboutItem.tap();
+      await expect(chat.aboutDialog).toBeVisible();
+      await shot(page, "about");
+      await chat.aboutOkButton.tap();
+      await expect(chat.aboutDialog).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+    }
+  });
+});

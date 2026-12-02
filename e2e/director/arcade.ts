@@ -1,4 +1,4 @@
-import { BrowserContext, expect, Page } from "@playwright/test";
+import { BrowserContext, expect, Locator, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 
 /**
@@ -11,6 +11,10 @@ import { ChatPage } from "../pages/ChatPage";
  */
 const DOOM_E1M1 =
   "https://static.retrohexchat.app/arcade/doom_shareware/index.html?-warp&1&1&-skill&3";
+
+/** DOOM as Play opens it: the title screen, then its menus. */
+export const DOOM_TITLE =
+  "https://static.retrohexchat.app/arcade/doom_shareware/index.html";
 
 /** The window of the Arcade's First-Person Shooters folder, where DOOM is. */
 export function shootersFolder(page: Page) {
@@ -43,12 +47,15 @@ export async function previewDoom(page: Page) {
 export async function startDoom(
   page: Page,
   ctx: BrowserContext,
+  options: { touch?: boolean; at?: "e1m1" | "title" } = {},
 ): Promise<Page> {
-  await page.getByTestId("solo-game-start-doom_shareware").click();
+  const press = (target: Locator) =>
+    options.touch ? target.tap() : target.click();
+  await press(page.getByTestId("solo-game-start-doom_shareware"));
   const popup = ctx.waitForEvent("page");
-  await page.getByTestId("open-tab-confirm-open").click();
+  await press(page.getByTestId("open-tab-confirm-open"));
   const doom = await popup;
-  await doom.goto(DOOM_E1M1);
+  if ((options.at ?? "e1m1") === "e1m1") await doom.goto(DOOM_E1M1);
   return doom;
 }
 
@@ -129,9 +136,9 @@ export async function closeArcade(page: Page) {
  * Loads DOOM's 7.5 MB into the context's cache straight from the static host,
  * without an Arcade session, so Play on camera opens the game quickly.
  */
-export async function warmDoom(ctx: BrowserContext) {
+export async function warmDoom(ctx: BrowserContext, at = DOOM_E1M1) {
   const doom = await ctx.newPage();
-  await doom.goto(DOOM_E1M1);
+  await doom.goto(at);
   await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: 60_000,
@@ -166,5 +173,115 @@ export async function resetArcade(page: Page, chat: ChatPage) {
       await folder.locator('[data-window-control="close"]').click();
       await expect(folder).toBeHidden();
     }
+  }
+}
+
+// ── On a phone ───────────────────────────────────────────────────────────
+//
+// On a touch screen the static host's page draws its own pad (touchpad.js:
+// `.rhc-pad`, a `.rhc-dpad` whose up walks forward, `.rhc-btn` buttons named
+// Fire, Use, Esc, Enter) and lays the picture out above it, so the canvas is
+// left as the page sizes it.
+
+/** Waits until DOOM on a phone takes input: its data in, its pad drawn. */
+export async function readyDoomOnPhone(doom: Page) {
+  await expect(doom.locator(".rhc-pad")).toBeVisible({ timeout: 60_000 });
+  await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
+  await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
+    timeout: 60_000,
+  });
+  await doom.waitForTimeout(ENGINE_WARM_UP_MS);
+}
+
+/** A button of the pad, by its label. */
+export function padButton(doom: Page, label: string): Locator {
+  return doom
+    .locator(".rhc-pad .rhc-btn")
+    .filter({ hasText: new RegExp(`^${label}$`) });
+}
+
+/**
+ * A thumb on the pad for `ms`: a button by its label, or the d-pad pressed
+ * towards one edge. A real touch, so the drawn fingertip shows on film and the
+ * pad captures its pointer.
+ */
+export async function thumbOnPad(
+  doom: Page,
+  where: "up" | "down" | "left" | "right" | string,
+  ms: number,
+) {
+  const dpad = ["up", "down", "left", "right"].includes(where);
+  const target = dpad
+    ? doom.locator(".rhc-pad .rhc-dpad")
+    : padButton(doom, where);
+  const box = await target.boundingBox();
+  if (!box) throw new Error(`DOOM's pad has no ${where} on screen`);
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const reach = 0.36;
+  const x =
+    where === "left"
+      ? cx - box.width * reach
+      : where === "right"
+        ? cx + box.width * reach
+        : cx;
+  const y =
+    where === "up"
+      ? cy - box.height * reach
+      : where === "down"
+        ? cy + box.height * reach
+        : cy;
+  const cdp = await doom.context().newCDPSession(doom);
+  try {
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x, y, id: 1 }],
+    });
+    await doom.waitForTimeout(ms);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  } finally {
+    await cdp.detach().catch(() => {});
+  }
+}
+
+/**
+ * Opens DOOM's main menu with the pad's Esc — on the title or over the demo
+ * the title plays — with its cursor on New Game.
+ */
+export async function mainMenuOnPad(doom: Page) {
+  await thumbOnPad(doom, "Esc", 140);
+  await doom.waitForTimeout(400);
+}
+
+/** From the main menu, the pad's Enter three times — New Game, the episode, the skill — into E1M1. */
+export async function newGameOnPad(doom: Page) {
+  for (let i = 0; i < 3; i++) {
+    await thumbOnPad(doom, "Enter", 140);
+    await doom.waitForTimeout(260);
+  }
+}
+
+/** Plays for about `ms` with the pad: walk, turn, fire, in a loop. */
+export async function playDoomOnPad(doom: Page, ms: number) {
+  const moves: [string, number][] = [
+    ["up", 1100],
+    ["left", 420],
+    ["Fire", 220],
+    ["up", 800],
+    ["right", 520],
+    ["Fire", 220],
+  ];
+  const until = Date.now() + ms;
+  for (let i = 0; Date.now() < until; i++) {
+    const [where, hold] = moves[i % moves.length];
+    await thumbOnPad(
+      doom,
+      where,
+      Math.max(60, Math.min(hold, until - Date.now())),
+    );
+    await doom.waitForTimeout(90);
   }
 }

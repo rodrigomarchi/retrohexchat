@@ -5,46 +5,24 @@
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
-import { Page, expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
 import { shot } from "../helpers/screenshots";
+import {
+  installOnScreenKeyboard,
+  ON_SCREEN_KEYBOARD,
+  setOnScreenKeyboard,
+} from "../helpers/touch";
 
 const PHONE = { width: 360, height: 640 };
-/** A phone keyboard's height, about the audit's: half the screen and a bit. */
-const KEYBOARD = 290;
-
-/**
- * A browser whose on-screen keyboard can be raised: `visualViewport` reports
- * the page's height less `window.__e2eKeyboard`, the way a phone's does while
- * its keyboard is up, and fires `resize` when the test changes it.
- */
-function fakeKeyboard() {
-  // Getters, not values: the page's size and the keyboard are read live.
-  const viewport = Object.defineProperties(new EventTarget(), {
-    width: { get: () => window.innerWidth },
-    height: {
-      get: () => window.innerHeight - ((window as any).__e2eKeyboard || 0),
-    },
-    offsetTop: { value: 0 },
-    offsetLeft: { value: 0 },
-    scale: { value: 1 },
-  });
-  Object.defineProperty(window, "visualViewport", { get: () => viewport });
-}
-
-async function setKeyboard(page: Page, height: number) {
-  await page.evaluate((h) => {
-    (window as any).__e2eKeyboard = h;
-    window.visualViewport!.dispatchEvent(new Event("resize"));
-  }, height);
-}
+const KEYBOARD = ON_SCREEN_KEYBOARD;
 
 test.describe("Find on a 360px phone with the keyboard up", () => {
   test.use({ viewport: PHONE, isMobile: true, hasTouch: true });
 
   test("keeps the line found in view above the keyboard", async ({ page }) => {
-    await page.addInitScript(fakeKeyboard);
+    await page.addInitScript(installOnScreenKeyboard);
     const connect = new ConnectPage(page);
     const chat = new ChatPage(page);
     await connect.open();
@@ -61,7 +39,7 @@ test.describe("Find on a 360px phone with the keyboard up", () => {
 
     await chat.openSearchFromMobileMenu();
     await chat.searchBarInput.focus();
-    await setKeyboard(page, KEYBOARD);
+    await setOnScreenKeyboard(page, KEYBOARD);
     await expect(page.locator("html")).toHaveClass(/rhc-keyboard-open/);
 
     await chat.searchBarInput.fill("IRQ");
@@ -93,7 +71,7 @@ test.describe("Find on a 360px phone with the keyboard up", () => {
     );
 
     // The keyboard going down brings back what the search folded away.
-    await setKeyboard(page, 0);
+    await setOnScreenKeyboard(page, 0);
     await expect(page.locator("html")).not.toHaveClass(/rhc-keyboard-open/);
     await expect(page.locator(".search-bar__filters")).toBeVisible();
     await expect(chat.chatInput).toBeVisible();

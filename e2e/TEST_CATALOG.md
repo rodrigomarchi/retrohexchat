@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **297 spec files** under `e2e/tests/`.
-- **766 Playwright `test()` cases**.
-- **708 documented flows**, 707 done, 1 not done.
+- **298 spec files** under `e2e/tests/`.
+- **777 Playwright `test()` cases**.
+- **719 documented flows**, 718 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -857,6 +857,17 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB26 | On a desk the taskbar keeps a named button for every window and no arrows | `tests/taskbar-mobile.spec.ts` | done |
 | MB27 | Find on a phone with the on-screen keyboard up keeps the line found in view above the keyboard; the message box, tabs and Find's options come back when the keyboard goes down | `tests/chat-mobile-find.spec.ts` | done |
 | MB28 | A Retro Game's page tells a touch screen how to play with the on-screen pad, and a desk how to play with the keys | `tests/games-controls-mobile.spec.ts` | done |
+| MB29 | Tour on a phone, the cold open: in a busy channel the people button opens the list of people, and Start ▸ Games offers the Retro Games and the Arcade | `tests/mobile-tour.spec.ts` | done |
+| MB30 | Tour on a phone, signing up: a nickname and a password typed with the on-screen keyboard up, Register, and the desktop shows one window and the taskbar | `tests/mobile-tour.spec.ts` | done |
+| MB31 | Tour on a phone, real IRC: the people grouped by rank, /join with the message box growing to two lines, /me, a coloured line from the toolbar, and the command list filtered as /jo is typed | `tests/mobile-tour.spec.ts` | done |
+| MB32 | Tour on a phone, running a channel: Channel Central from the tab row, Moderated and Topic lock applied and shown in the topic bar, the access lists, and registration with ChanServ | `tests/mobile-tour.spec.ts` | done |
+| MB33 | Tour on a phone, a bot: it greets someone who walks in, answers a dice roll and asks the first trivia question | `tests/mobile-tour.spec.ts` | done |
+| MB34 | Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen | `tests/mobile-tour.spec.ts` | done |
+| MB35 | Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent | `tests/mobile-tour.spec.ts` | done |
+| MB36 | Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel | `tests/mobile-tour.spec.ts` | done |
+| MB37 | Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus and in play | `tests/mobile-tour.spec.ts` | done |
+| MB38 | Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window | `tests/mobile-tour.spec.ts` | done |
+| MB39 | Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

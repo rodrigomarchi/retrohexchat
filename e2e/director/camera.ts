@@ -26,12 +26,20 @@ const PHONE = {
 
 /**
  * The screen this run films, from the shot list's `frame` (`make e2e.director`
- * reads it into DIRECTOR_FRAME): one browser films one frame size.
+ * reads it into DIRECTOR_FRAME): one browser films one frame size. A
+ * `handheld` episode is filmed on a phone too; the edit stands the phone in
+ * a frame lying down.
  */
-export const DIRECTOR_FRAME: "desktop" | "phone" =
-  process.env.DIRECTOR_FRAME === "phone" ? "phone" : "desktop";
+export const DIRECTOR_FRAME: "desktop" | "phone" | "handheld" =
+  process.env.DIRECTOR_FRAME === "phone" ||
+  process.env.DIRECTOR_FRAME === "handheld"
+    ? process.env.DIRECTOR_FRAME
+    : "desktop";
 
-export const CAMERA = DIRECTOR_FRAME === "phone" ? PHONE : DESKTOP;
+/** Whether this run films a phone, for a Short or a handheld episode. */
+export const ON_PHONE = DIRECTOR_FRAME !== "desktop";
+
+export const CAMERA = ON_PHONE ? PHONE : DESKTOP;
 
 export const CAMERA_LAUNCH_ARGS = [
   `--force-device-scale-factor=${CAMERA.scale}`,

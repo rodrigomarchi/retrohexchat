@@ -1,7 +1,7 @@
 import { Browser, BrowserContext, Locator, Page, test } from "@playwright/test";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { CAMERA, DIRECTOR_FRAME } from "./camera";
+import { CAMERA, ON_PHONE } from "./camera";
 import { drawCursor, drawTouches } from "./cursor";
 import { installCharacterCamera, installTestCard } from "./media";
 import { Box, Frame, Mark, Recorder, Take } from "./recorder";
@@ -98,7 +98,7 @@ export async function cameraContext(
   } = {},
 ): Promise<BrowserContext> {
   // viewport: null — the page takes the window, so the launch flags' scale holds.
-  const phone = DIRECTOR_FRAME === "phone";
+  const phone = ON_PHONE;
   const ctx = await browser.newContext({
     viewport: null,
     hasTouch: phone,
