@@ -21,7 +21,7 @@
  */
 import { BrowserContext, expect, Locator, Page, test } from "@playwright/test";
 import { TestUser } from "../helpers/chatUsers";
-import { adminNick, adminPassword, e2eURL } from "../helpers/env";
+import { adminNick, adminPassword } from "../helpers/env";
 import { remoteVideoLive, statusBarP2P } from "../helpers/p2pFlows";
 import {
   enterThroughNewCard,
@@ -116,8 +116,10 @@ const SPACE_CROWD: [string, Look][] = [
   ["m0dem", "rogue"],
 ];
 
-// Scene 9: a link that goes by, and a friend Pixel watches for.
-const LINK = e2eURL("/games");
+// Scene 9: a link that goes by, and a friend Pixel watches for. The public
+// page, not the e2e server's own address: the server reads its preview from
+// the site, and no test-server URL reaches the screen.
+const LINK = "https://retrohexchat.app/games";
 const FRIEND = "orbit";
 
 // Scene 0: #lobby talking — the first two just before the camera arrives,
@@ -993,6 +995,7 @@ test.describe("EP37 tour on a phone", () => {
           await focus(null);
           await tapMenu(page, "tools", "toggle_url_catcher");
           await expect(chat.urlCatcherDialog).toBeVisible();
+          await focus(chat.urlCatcherRowByUrl(LINK));
 
           await cue("when friends come online");
           await chat.urlCatcherDialog
