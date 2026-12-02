@@ -486,7 +486,7 @@ msgstr "セクション"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -629,7 +629,7 @@ msgstr "UIの概要"
 msgid "URL Catcher"
 msgstr "URLキャッチャー"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:126
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:206
@@ -1102,7 +1102,7 @@ msgstr "ヘルプ > 今日のメッセージ"
 msgid "Identity & Presence"
 msgstr "アイデンティティとプレゼンス"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Layout Persistence"
 msgstr "レイアウトの永続化"
@@ -1150,7 +1150,7 @@ msgstr "NickServの概要"
 msgid "Notify List"
 msgstr "通知リスト"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "On a Phone"
 msgstr "スマホでは"
@@ -1213,7 +1213,7 @@ msgstr "タスクバーボタンを右クリックするとウィンドウのコ
 msgid "Special Messages"
 msgstr "特別メッセージ"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:86
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:69
 #, elixir-autogen, elixir-format
@@ -1265,7 +1265,7 @@ msgstr "このメニュー項目は次を実行します"
 msgid "The table shows each active timer name, interval, repeat mode, next fire estimate, and command. Select a row to edit or stop that timer."
 msgstr "テーブルには、各アクティブなタイマーの名前、間隔、繰り返しモード、次回実行の目安、コマンドが表示されます。行を選択すると、そのタイマーを編集または停止できます。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "The tray at the right end of the taskbar shows a clock."
 msgstr "タスクバーの右端にあるトレイには時計が表示されます。"
@@ -1305,7 +1305,7 @@ msgid "Timers are lost on disconnect or page reload"
 msgstr "タイマーは切断やページの再読み込みで失われます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:115
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:53
 #, elixir-autogen, elixir-format
@@ -1418,7 +1418,7 @@ msgid "— The chat window cannot be closed; it only minimizes or restores."
 msgstr "— チャットウィンドウは閉じることができません。最小化または元のサイズに戻すことのみ可能です。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "P2Pセッション"
@@ -1848,7 +1848,7 @@ msgstr "グループ"
 msgid "The Listings"
 msgstr "一覧"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:103
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "The Start Menu"
 msgstr "スタートメニュー"
@@ -2157,7 +2157,7 @@ msgstr "ウィンドウで開きます"
 msgid "The chat runs on a Windows-style desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a Windows 98 program carried its own; the desktop itself has no chrome."
 msgstr "チャットは Windows 風のデスクトップ上で動きます。会話、タブ、メッセージ、ユーザー一覧、入力欄といったチャットの画面全体が、タスクバーの上にある1つのウィンドウに収まっています。メニューはそのウィンドウ自身のタイトルバーの下に、ステータスバーは下端に沿って表示されます。これは Windows 98 のプログラムが自前で持っていたのと同じ形で、デスクトップ自体には何も装飾がありません。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:94
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "The window layout — position, size, maximized state — is remembered while the page is open, so moving between screens keeps it. Reloading starts from the default layout again."
 msgstr ""
@@ -2168,22 +2168,22 @@ msgstr ""
 msgid "— The chat opens centred, taking most of the desktop but never all of it, so the taskbar and anything else open stay in sight. Maximize (or double-clicking the title bar) fills the screen; you can also drag it by the title bar and resize it from any edge or corner."
 msgstr "— チャットはデスクトップの中央に開き、大部分を占めますが全面は占めないため、タスクバーやほかに開いているものが見えたままになります。最大化（またはタイトルバーのダブルクリック）で画面いっぱいに広がります。タイトルバーをドラッグして動かしたり、どの辺や角からでもサイズを変えたりできます。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:86
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "On a narrow screen the desktop shows one window at a time: the current window fills the screen like a phone app. Its menu bar shrinks to a row of icons — one per menu, tapping one opens it — and the Start button and taskbar stay put; tap a taskbar button to switch between your open windows. The same happens on a wide screen if you drag the window narrower than its menus need. Windows can't be dragged, resized, minimized or maximized on a phone; you just open, switch and close them. Dialogs and forms fill the screen too, so they always fit."
 msgstr "狭い画面では、デスクトップは一度に1つのウィンドウだけを表示します。現在のウィンドウがスマホアプリのように画面いっぱいに表示されます。メニューバーはアイコンの列に縮み、メニューごとに1つのアイコンをタップすると開きます。スタートボタンとタスクバーはそのまま残り、タスクバーのボタンをタップすると開いているウィンドウを切り替えられます。広い画面でも、メニューに必要な幅より狭くウィンドウをドラッグすると同じ表示になります。スマホではウィンドウの移動、サイズ変更、最小化、最大化はできません。開く、切り替える、閉じるだけです。ダイアログやフォームも画面いっぱいに開くので、常に画面に収まります。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Desktop App Folders"
 msgstr "デスクトップのアプリフォルダー"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Inside the chat, those folder icons launch the same windows, actions and links as the Start menu. On Landing, Connect, Help and Showcase, Language and Help stay available; the other desktop app folders show a dialog explaining that you need to connect before those desktop apps can run."
 msgstr "チャット内では、これらのフォルダーアイコンはスタートメニューと同じウィンドウ、操作、リンクを開きます。ランディング、Connect、ヘルプ、ショーケースでは言語とヘルプが引き続き利用でき、その他のデスクトップのアプリフォルダーは、アプリを実行するには接続が必要であることを説明するダイアログを表示します。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The Start button opens the same base menu on every screen, grouped into View, Tools, Automation, P2P, Games, Account, Windows, Navigate, Language and Help, with Disconnect at the bottom. Entries you cannot use right now are grayed out rather than hidden. Admin and System are shown only in the chat when you are an admin."
 msgstr "スタートボタンは、どの画面でも同じ基本メニューを開きます。表示、ツール、自動化、P2P、ゲーム、アカウント、ウィンドウ、移動、言語、ヘルプにグループ分けされ、最下部に切断があります。いま使えない項目は非表示ではなくグレー表示になります。管理とシステムは、チャット内で管理者の場合にのみ表示されます。"
@@ -3545,12 +3545,12 @@ msgstr "単語を1つか2つ入力して、スタイル(ブロック、ハッシ
 msgid "Your drawing is kept in this browser while the window is closed"
 msgstr "ウィンドウを閉じても、描いた絵はこのブラウザーに保存されます"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "フォルダの中には、さらにフォルダを入れることができます。レトロゲームと%{arcade}には、ゲームのカテゴリごとにフォルダがあります。それぞれが専用のウィンドウで開き、すべてのゲームがスクリーンショット付きで表示され、他のウィンドウと同様にタスクバーにボタンが表示されます。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
 msgstr "デスクトップ表示では、壁紙にフォルダアイコンが表示されます。サイトのすべてのページをまとめた「このサイトについて」と、アプリの主なグループである「表示」「ツール」「自動化」「P2P」「ゲーム」「アカウント」「言語」「ヘルプ」です。「管理」と「システム」は管理者にだけ表示されます。「ウィンドウ」と「移動」はスタートメニューにあります。フォルダアイコンをダブルクリックすると、そのグループのアイコンが並んだWindows風のフォルダウィンドウが開きます。シングルクリックではデスクトップアイコンが選択されるだけです。"
@@ -3744,3 +3744,8 @@ msgstr "スマホでは、ボタンがタブと横に並びきらなくなると
 #, elixir-autogen, elixir-format
 msgid "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
 msgstr "トピックバーはメッセージの上に表示され、現在のチャンネル名、有効なモード、トピックのテキストを表示します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
+msgstr "スマホでは、画面上のウィンドウのボタンには名前が表示され、それ以外のウィンドウはアイコンで表示されます。ボタンがすべて収まらないときは、ストリップを横にスワイプしてください。端に矢印が表示されている側に、まだボタンがあります。"

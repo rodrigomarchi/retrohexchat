@@ -75,6 +75,7 @@ import { cssEscape } from "../ui/dom.js";
 import { repositionWithinViewport } from "../ui/floating_box.js";
 import { handleCopySelectionClick, refreshCopySelectionItems } from "../ui/copy_selection";
 import { groupsToLayOut, lastOpenOfSlot, opensAtStart, planOpenGroup } from "./window_groups";
+import { overflowEdges, revealScrollLeft } from "./taskbar_strip";
 
 const rememberedLayouts = new Map();
 // What Phoenix's own focus_wrap considers reachable, minus the sentinel spans
@@ -112,6 +113,10 @@ const CASCADE_STEP = 26;
 const CASCADE_SIZE_RATIO = 0.6;
 const ZOOM_FALLBACK_MS = 400;
 
+// The arrow drawn over each edge of a scrolling taskbar strip covers this much
+// of it; a button scrolled into view lands clear of it.
+const TASKBAR_ARROW_WIDTH = 16;
+
 // Overlays that own the Escape key while open — the hook must not close a
 // window when one is visible. Modal dialogs flip data-state; other overlays
 // (menu-bar dropdowns, context menus, the emoji picker) carry
@@ -129,6 +134,7 @@ const WindowManagerCore = {
     this._wsSize = null;
     this.focusedId = null;
     this.stacked = false;
+    this.taskbarRevealedId = null;
     this.startMenuRootScroll = 0;
     this.startMenuDepth = 0;
     this.drag = null;
@@ -398,6 +404,10 @@ const WindowManagerCore = {
     this._onPointerUp = (e) => this.onPointerUp(e);
     this._onDocPointerDown = (e) => this.onDocPointerDown(e);
     this._onResize = () => this.onViewportResize();
+    // Scrolling does not bubble; the capture phase still passes through here.
+    this._onScroll = (e) => {
+      if (e.target?.classList?.contains("desktop-taskbar__buttons")) this.syncTaskbarStrips();
+    };
 
     this.el.addEventListener("pointerdown", this._onPointerDown);
     this.el.addEventListener("click", this._onClick);
@@ -409,6 +419,7 @@ const WindowManagerCore = {
     document.addEventListener("pointerup", this._onPointerUp);
     document.addEventListener("pointerdown", this._onDocPointerDown, true);
     window.addEventListener("resize", this._onResize);
+    this.el.addEventListener("scroll", this._onScroll, true);
 
     // A ResizeObserver on the workspace catches container size changes the window
     // `resize` event misses (e.g. the lobby becoming visible from zero width), and
@@ -430,6 +441,7 @@ const WindowManagerCore = {
     document.removeEventListener("pointerup", this._onPointerUp);
     document.removeEventListener("pointerdown", this._onDocPointerDown, true);
     window.removeEventListener("resize", this._onResize);
+    this.el.removeEventListener("scroll", this._onScroll, true);
     if (this._resizeObserver) this._resizeObserver.disconnect();
     if (this._rafResize) cancelAnimationFrame(this._rafResize);
     for (const ghost of this._ghosts) ghost.remove();
@@ -1633,6 +1645,7 @@ const WindowManagerCore = {
 
   applyAll() {
     for (const id in this.windows) this.applyWindow(id);
+    this.syncTaskbarStrips();
   },
 
   applyWindow(id) {
@@ -1746,7 +1759,40 @@ const WindowManagerCore = {
       this.setClass(btn, "u-hidden", !st.open);
       this.setClass(btn, "is-active", active);
       if (active) this.setClass(btn, "is-flashing", false);
+      // Once per change of the window in front: a later redraw must not pull
+      // the strip back from under a finger scrolling it.
+      if (active && this.stacked && this.taskbarRevealedId !== id) {
+        this.taskbarRevealedId = id;
+        this.revealTaskbarButton(btn);
+      }
     }
+  },
+
+  // A strip with buttons beyond an edge shows an arrow on that edge
+  // (`desktop-taskbar__strip--more-start/--more-end`), so no window is out of
+  // sight without the strip saying so.
+  syncTaskbarStrips() {
+    for (const strip of this.ownedElements(".desktop-taskbar__strip")) {
+      const buttons = strip.querySelector(".desktop-taskbar__buttons");
+      if (!buttons) continue;
+      const edges = overflowEdges(buttons);
+      this.setClass(strip, "desktop-taskbar__strip--more-start", edges.start);
+      this.setClass(strip, "desktop-taskbar__strip--more-end", edges.end);
+    }
+  },
+
+  // On a phone the window in front is the one the reader is looking at, and
+  // its button is scrolled into view, clear of the edge arrows.
+  revealTaskbarButton(btn) {
+    const buttons = btn.closest(".desktop-taskbar__buttons");
+    if (!buttons || btn.closest(".desktop-taskbar__group-panel")) return;
+    const target = revealScrollLeft(
+      btn.getBoundingClientRect(),
+      buttons.getBoundingClientRect(),
+      buttons.scrollLeft,
+      TASKBAR_ARROW_WIDTH,
+    );
+    if (target !== null) buttons.scrollLeft = target;
   },
 
   // ── Start menu ─────────────────────────────────────────────
@@ -2012,6 +2058,7 @@ const WindowManagerCore = {
     // the desktop root from its server class list, which never carries this
     // client-owned class — so it must be reapplied after every patch.
     this.el.classList.toggle("desktop--stacked", this.stacked);
+    if (this.stacked !== wasStacked) this.taskbarRevealedId = null;
     // Stacked mode shows only the focused window; if none is focused (or the
     // focused one is closed/minimized), fall back to the topmost open window so
     // the mobile viewport is never blank.

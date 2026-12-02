@@ -83,7 +83,7 @@ msgstr ") per attivarla solo in quel canale."
 msgid "), a tooltip appears above the input showing the command syntax with the current parameter highlighted in bold."
 msgstr "), sopra il campo di input compare un suggerimento con la sintassi del comando, con il parametro corrente evidenziato in grassetto."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "). Invalid regex patterns show an inline error."
 msgstr "). I pattern regex non validi mostrano un errore in linea."
@@ -1079,12 +1079,12 @@ msgstr "Annulla"
 msgid "Cancel the edit and restore the input to its previous state."
 msgstr "Annulla la modifica e ripristina il campo di input al suo stato precedente."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Case-sensitive matching (default: case-insensitive)."
 msgstr "Corrispondenza con distinzione tra maiuscole e minuscole (predefinito: senza distinzione)."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Case:"
 msgstr "Maiuscole/minuscole:"
@@ -1222,7 +1222,7 @@ msgstr "Link cliccabili:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:34
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Closing"
 msgstr "Chiusura"
@@ -1614,7 +1614,7 @@ msgstr "Invio:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:37
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Escape"
 msgstr "Esc"
@@ -1644,7 +1644,7 @@ msgstr "Esenzioni"
 msgid "Expert:"
 msgstr "Esperto:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Extend search into the database beyond currently loaded messages."
 msgstr "Estendi la ricerca al database, oltre i messaggi attualmente caricati."
@@ -1786,7 +1786,7 @@ msgstr "Parole in evidenza"
 msgid "Highlighting"
 msgstr "Evidenziazione"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "History:"
 msgstr "Cronologia:"
@@ -2018,7 +2018,7 @@ msgstr "Navigazione da tastiera"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_delete.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_reply.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
@@ -2187,7 +2187,7 @@ msgstr "Espulsioni multiple"
 msgid "Mute"
 msgstr "Disattiva audio"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "My nick:"
 msgstr "Il mio nick:"
@@ -2362,7 +2362,7 @@ msgstr "Una tantum"
 msgid "Only channel operators can send invites. The channel must have +i (invite-only) mode set. The target user must be online and not already in the channel."
 msgstr "Solo gli operatori del canale possono inviare inviti. Il canale deve avere la modalità +i (solo su invito) attiva. L'utente invitato deve essere online e non già nel canale."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Only search messages that mention your nickname."
 msgstr "Cerca solo i messaggi che menzionano il tuo nickname."
@@ -2488,7 +2488,7 @@ msgstr "Persistenza:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:11
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:9
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Press"
@@ -2565,7 +2565,7 @@ msgstr "Riconnessione"
 msgid "Recursion detection"
 msgstr "Rilevamento della ricorsione"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Regex:"
 msgstr "Regex:"
@@ -2595,7 +2595,7 @@ msgstr "Registrazione di un nuovo nickname (avvia subito il conto alla rovescia 
 msgid "Regular"
 msgstr "Normale"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Regular expression matching (e.g.,"
 msgstr "Corrispondenza regolare (ad esempio,"
@@ -2710,7 +2710,7 @@ msgstr "Funzioni di sicurezza"
 msgid "Search"
 msgstr "Cerca"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Search Filters"
 msgstr "Filtri di ricerca"
@@ -2785,7 +2785,7 @@ msgstr "Cerca tra i messaggi del canale o del PM corrente con evidenziazione in 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/feature_saved_messages.html.heex:30
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_broadcasts.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_emoji.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:44
@@ -2845,7 +2845,7 @@ msgstr "Gli amministratori del server possono impostare un MOTD che tutti gli ut
 msgid "Server operators can send wallops messages to users who opt in with"
 msgstr "Gli operator del server possono inviare messaggi wallops agli utenti che li attivano con"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Session Memory"
 msgstr "Memoria di sessione"
@@ -2888,7 +2888,7 @@ msgid "Shift+Enter"
 msgstr "Shift+ Inserisci"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Shortcut Cheatsheet"
 msgstr "Prontuario scorciatoie"
@@ -3096,7 +3096,7 @@ msgstr "La pulizia viene eseguita automaticamente ogni 6 ore"
 msgid "The registration is permanently deleted"
 msgstr "La registrazione viene eliminata definitivamente"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "The search bar remembers your last search term. When you reopen it, the previous query is restored and matches are re-highlighted."
 msgstr "La barra di ricerca ricorda l'ultimo termine cercato. Quando la riapri, la ricerca precedente viene ripristinata e le corrispondenze vengono evidenziate di nuovo."
@@ -3535,7 +3535,7 @@ msgstr "corrente"
 msgid "dismisses the dialog."
 msgstr "chiude la finestra di dialogo."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "error|warn"
 msgstr "errore|avviso"
@@ -3606,7 +3606,7 @@ msgstr "messaggio."
 msgid "once per unique sender"
 msgstr "una volta per ogni mittente"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "or click the close button. All highlights are removed."
 msgstr "oppure fai clic sul pulsante di chiusura. Tutte le evidenziazioni vengono rimosse."
@@ -4170,7 +4170,7 @@ msgid "Edit > Find"
 msgstr "Modifica > Trova"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:85
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Edit Menu"
 msgstr "Menu Modifica"
@@ -7240,3 +7240,8 @@ msgstr "Un suggerimento non copre mai la casella dei messaggi. Sul telefono si a
 #, elixir-autogen, elixir-format
 msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
 msgstr "Su uno schermo touch, un suggerimento che cita un tasto o il pannello di sinistra spiega come fare la stessa cosa al tocco: tieni premuto il tuo ultimo messaggio per modificarlo e trova i tuoi canali e i messaggi privati sotto il pulsante Conversazioni accanto alle schede."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "On a phone, while you type in Find, the topic, the message box, the tabs and the search filters step aside so the line found stays in view above the keyboard. Put the keyboard away to bring them back."
+msgstr "Su un telefono, mentre scrivi in Trova, l'argomento, la casella dei messaggi, le schede e i filtri di ricerca si spostano per lasciare in vista la riga trovata sopra la tastiera. Chiudi la tastiera per farli riapparire."

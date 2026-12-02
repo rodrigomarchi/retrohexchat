@@ -160,7 +160,7 @@ defmodule RetroHexChatWeb.Components.UI.ToolButton do
   end
 
   defp size_class("title", _captioned?),
-    do: "h-[14px] min-h-[14px] w-[16px] min-w-[16px]"
+    do: "tool-button--title h-[14px] min-h-[14px] w-[16px] min-w-[16px]"
 
   defp size_class("xs", captioned?),
     do: [

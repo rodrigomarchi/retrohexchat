@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **293 spec files** under `e2e/tests/`.
-- **759 Playwright `test()` cases**.
-- **703 documented flows**, 702 done, 1 not done.
+- **297 spec files** under `e2e/tests/`.
+- **766 Playwright `test()` cases**.
+- **708 documented flows**, 707 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -852,6 +852,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB21 | A P2P session that ends says what happened and offers Back to chat, on a phone and on a desk | `tests/call-mobile-fit.spec.ts` | done |
 | MB22 | In a group call a raised hand shows on the raiser's picture for everyone and goes away when lowered; on a phone the reactions open clear of the self view and cameras are shown whole | `tests/call-mobile-fit.spec.ts` | done |
 | MB23 | On a desk the P2P starting room, the P2P call and the group call keep filling their tiles as before | `tests/call-mobile-fit.spec.ts` | done |
+| MB24 | On a touch screen every control of the main windows (chat, Channel Central, Help, About, Notify list, Find, URL Catcher, Start menu, a dialog) is at least a 32px fingertip square, counting the label of a box | `tests/touch-targets-mobile.spec.ts` | done |
+| MB25 | On a phone with many windows open the taskbar names the window in front and shows every other as its icon; when the strip runs past an edge an arrow says so, and every window is reached by swiping and tapping its button — nothing slides under the tray | `tests/taskbar-mobile.spec.ts` | done |
+| MB26 | On a desk the taskbar keeps a named button for every window and no arrows | `tests/taskbar-mobile.spec.ts` | done |
+| MB27 | Find on a phone with the on-screen keyboard up keeps the line found in view above the keyboard; the message box, tabs and Find's options come back when the keyboard goes down | `tests/chat-mobile-find.spec.ts` | done |
+| MB28 | A Retro Game's page tells a touch screen how to play with the on-screen pad, and a desk how to play with the keys | `tests/games-controls-mobile.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

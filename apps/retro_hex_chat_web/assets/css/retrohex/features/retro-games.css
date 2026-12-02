@@ -9,3 +9,19 @@
 .game-canvas--pointer {
   touch-action: none;
 }
+
+/* A game's home names its keys for a keyboard; on a touch screen the same
+   controls read in the words of the on-screen pad instead. */
+.game-controls--touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .game-controls--keys {
+    display: none;
+  }
+
+  .game-controls--touch {
+    display: block;
+  }
+}

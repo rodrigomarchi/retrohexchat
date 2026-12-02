@@ -83,7 +83,7 @@ msgstr ")則只會在該頻道觸發。"
 msgid "), a tooltip appears above the input showing the command syntax with the current parameter highlighted in bold."
 msgstr "),輸入框上方會出現提示,顯示指令語法,並以粗體標出目前的參數。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "). Invalid regex patterns show an inline error."
 msgstr ")。無效的正規表示式會顯示行內錯誤。"
@@ -1063,12 +1063,12 @@ msgstr "取消"
 msgid "Cancel the edit and restore the input to its previous state."
 msgstr "取消編輯,並將輸入框還原為先前的狀態。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Case-sensitive matching (default: case-insensitive)."
 msgstr "區分大小寫的比對(預設:不區分大小寫)。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Case:"
 msgstr "大小寫:"
@@ -1206,7 +1206,7 @@ msgstr "可點擊的連結:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:34
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Closing"
 msgstr "結尾"
@@ -1592,7 +1592,7 @@ msgstr "Enter:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:37
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Escape"
 msgstr "Esc"
@@ -1622,7 +1622,7 @@ msgstr "豁免"
 msgid "Expert:"
 msgstr "進階:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Extend search into the database beyond currently loaded messages."
 msgstr "將搜尋範圍擴大到目前已載入訊息以外的資料庫。"
@@ -1764,7 +1764,7 @@ msgstr "醒目提示字詞"
 msgid "Highlighting"
 msgstr "醒目提示"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "History:"
 msgstr "歷史:"
@@ -1990,7 +1990,7 @@ msgstr "鍵盤操作"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_delete.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_reply.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
@@ -2159,7 +2159,7 @@ msgstr "多次踢出"
 msgid "Mute"
 msgstr "靜音"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "My nick:"
 msgstr "我的暱稱:"
@@ -2334,7 +2334,7 @@ msgstr "單次"
 msgid "Only channel operators can send invites. The channel must have +i (invite-only) mode set. The target user must be online and not already in the channel."
 msgstr "只有頻道管理員可以傳送邀請。頻道必須設定 +i(僅限邀請)模式。目標使用者必須在線上,且尚未在該頻道中。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Only search messages that mention your nickname."
 msgstr "只搜尋提到你暱稱的訊息。"
@@ -2459,7 +2459,7 @@ msgstr "持久化:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:11
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:9
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Press"
@@ -2536,7 +2536,7 @@ msgstr "重新連線中"
 msgid "Recursion detection"
 msgstr "遞迴偵測"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Regex:"
 msgstr "正規表達式:"
@@ -2566,7 +2566,7 @@ msgstr "註冊新暱稱(會立即開始 7 天計時)"
 msgid "Regular"
 msgstr "一般成員"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Regular expression matching (e.g.,"
 msgstr "正則表達式匹配(例如,"
@@ -2677,7 +2677,7 @@ msgstr "安全機制"
 msgid "Search"
 msgstr "搜尋"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Search Filters"
 msgstr "搜尋篩選器"
@@ -2752,7 +2752,7 @@ msgstr "在目前頻道或私訊中搜尋訊息,並即時醒目標示。"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/feature_saved_messages.html.heex:30
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_broadcasts.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_emoji.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:44
@@ -2812,7 +2812,7 @@ msgstr "伺服器管理員可以設定 MOTD,所有使用者連線時都會看到
 msgid "Server operators can send wallops messages to users who opt in with"
 msgstr "伺服器操作員可以向選擇加入的使用者傳送 Wallops 訊息,選擇加入的方式為"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Session Memory"
 msgstr "工作階段記憶"
@@ -2853,7 +2853,7 @@ msgid "Shift+Enter"
 msgstr "移動+ 輸入"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Shortcut Cheatsheet"
 msgstr "快速鍵速查表"
@@ -3058,7 +3058,7 @@ msgstr "清除作業每 6 小時自動執行一次"
 msgid "The registration is permanently deleted"
 msgstr "註冊資料會被永久刪除"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "The search bar remembers your last search term. When you reopen it, the previous query is restored and matches are re-highlighted."
 msgstr "搜尋列會記住你上次的搜尋字詞。重新開啟時,會還原先前的查詢並重新醒目標示符合的結果。"
@@ -3483,7 +3483,7 @@ msgstr "目前/maximum"
 msgid "dismisses the dialog."
 msgstr "會忽略此對話方塊。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "error|warn"
 msgstr "error|warn"
@@ -3554,7 +3554,7 @@ msgstr "訊息。"
 msgid "once per unique sender"
 msgstr "每位不同的傳送者只回覆一次"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "or click the close button. All highlights are removed."
 msgstr "或點擊關閉按鈕。所有醒目標示都會被移除。"
@@ -4116,7 +4116,7 @@ msgid "Edit > Find"
 msgstr "編輯 > 尋找"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:85
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Edit Menu"
 msgstr "編輯選單"
@@ -7153,3 +7153,8 @@ msgstr "提示永遠不會遮住訊息輸入框。在手機上,提示會顯示�
 #, elixir-autogen, elixir-format
 msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
 msgstr "在觸控螢幕上,若提示提到某個按鍵或左側面板,會說明如何用觸控完成相同的操作:長按你最後一則訊息即可編輯,並在分頁旁的「對話」按鈕下找到你的頻道與私人訊息。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "On a phone, while you type in Find, the topic, the message box, the tabs and the search filters step aside so the line found stays in view above the keyboard. Put the keyboard away to bring them back."
+msgstr "在手機上,當你在「搜尋」中輸入時,主題、訊息輸入框、分頁和搜尋篩選器會自動讓開,讓找到的那一行留在鍵盤上方的視野內。收起鍵盤即可讓它們恢復顯示。"

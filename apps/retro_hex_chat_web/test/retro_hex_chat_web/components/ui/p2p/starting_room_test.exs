@@ -68,6 +68,9 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoomTest do
     assert html =~ ~s(data-testid="p2p-room-game")
     assert html =~ "Hex Pong"
     assert html =~ "Arrow keys"
+    # A touch screen reads the same controls in the words of the pad.
+    assert html =~ ~s(data-testid="p2p-room-touch-controls")
+    assert html =~ "Move: ↑ ↓ on screen"
     refute html =~ ~s(data-testid="p2p-setup-preview")
     refute html =~ ~s(data-testid="p2p-setup-audio-input")
     refute html =~ ~s(data-testid="p2p-setup-advanced")

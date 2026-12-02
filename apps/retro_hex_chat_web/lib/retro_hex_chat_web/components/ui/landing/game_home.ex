@@ -30,6 +30,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
   import RetroHexChatWeb.Components.UI.Landing.GameCommunity
   import RetroHexChatWeb.Components.UI.Tabs
 
+  alias RetroHexChatWeb.Components.UI.RetroGamesPanel
   alias RetroHexChatWeb.Icons
 
   @doc "The home window's body."
@@ -92,6 +93,8 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
   # link to hand over. A visitor gets one way in per mode, which asks for an
   # account first and comes back to the game.
   defp play_tab(assigns) do
+    assigns = assign(assigns, :touch_controls, RetroGamesPanel.touch_controls(assigns.game))
+
     ~H"""
     <div class="flex flex-col gap-retro-12 sm:flex-row">
       <div class="shadow-retro-field shrink-0 self-start sm:w-[240px]">
@@ -219,7 +222,21 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
         <p class="text-sm mb-3">{@game.description}</p>
 
         <h2 class="text-sm font-bold mb-1">{dgettext("landing", "Controls")}</h2>
-        <p class="text-sm mb-3" data-testid="game-controls">{@game.controls}</p>
+        <%!-- The keys for a keyboard; a touch screen reads the same in the
+              words of the game's on-screen pad. --%>
+        <p
+          class={["text-sm mb-3", @touch_controls && "game-controls--keys"]}
+          data-testid="game-controls"
+        >
+          {@game.controls}
+        </p>
+        <p
+          :if={@touch_controls}
+          class="game-controls--touch text-sm mb-3"
+          data-testid="game-controls-touch"
+        >
+          {@touch_controls}
+        </p>
 
         <.button variant="outline" size="sm" patch={@how_to_play_path} data-testid="game-how-to-play">
           <:icon><Icons.icon_question class="w-4 h-4" /></:icon>

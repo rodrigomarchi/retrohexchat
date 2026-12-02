@@ -83,7 +83,7 @@ msgstr ") agar hanya terpicu di kanal itu."
 msgid "), a tooltip appears above the input showing the command syntax with the current parameter highlighted in bold."
 msgstr "), tooltip muncul di atas kolom input yang menampilkan sintaks perintah dengan parameter saat ini dicetak tebal."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "). Invalid regex patterns show an inline error."
 msgstr "). Pola regex yang tidak valid menampilkan pesan kesalahan inline."
@@ -1078,12 +1078,12 @@ msgstr "Batal"
 msgid "Cancel the edit and restore the input to its previous state."
 msgstr "Batalkan penyuntingan dan kembalikan masukan ke keadaan sebelumnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Case-sensitive matching (default: case-insensitive)."
 msgstr "Pencocokan peka huruf besar/kecil (baku: tidak peka huruf besar/kecil)."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Case:"
 msgstr "Huruf besar/kecil:"
@@ -1221,7 +1221,7 @@ msgstr "Tautan yang Dapat Diklik:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:34
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Closing"
 msgstr "Penutup"
@@ -1609,7 +1609,7 @@ msgstr "Enter:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_emoji.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:37
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Escape"
 msgstr "Esc"
@@ -1639,7 +1639,7 @@ msgstr "Pengecualian"
 msgid "Expert:"
 msgstr "Ahli:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Extend search into the database beyond currently loaded messages."
 msgstr "Perluas pencarian ke basis data di luar pesan yang sedang dimuat."
@@ -1781,7 +1781,7 @@ msgstr "Sorot Kata"
 msgid "Highlighting"
 msgstr "Penyorotan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "History:"
 msgstr "Riwayat:"
@@ -2011,7 +2011,7 @@ msgstr "Navigasi Papan Ketik"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_delete.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_edit.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_message_reply.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_user_lookup.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
@@ -2180,7 +2180,7 @@ msgstr "Beberapa Kick"
 msgid "Mute"
 msgstr "Bisukan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "My nick:"
 msgstr "Nama panggilan saya:"
@@ -2355,7 +2355,7 @@ msgstr "Sekali jalan"
 msgid "Only channel operators can send invites. The channel must have +i (invite-only) mode set. The target user must be online and not already in the channel."
 msgstr "Hanya operator kanal yang bisa mengirim undangan. Kanal harus menggunakan mode +i (khusus undangan). Pengguna target harus daring dan belum berada di kanal."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Only search messages that mention your nickname."
 msgstr "Hanya cari pesan yang menyebut nama panggilan Anda."
@@ -2480,7 +2480,7 @@ msgstr "Persistensi:"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:11
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:9
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/feature_url_catcher.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Press"
@@ -2557,7 +2557,7 @@ msgstr "Menghubungkan ulang"
 msgid "Recursion detection"
 msgstr "Deteksi rekursi"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Regex:"
 msgstr "Regex:"
@@ -2587,7 +2587,7 @@ msgstr "Mendaftarkan nama panggilan baru (hitungan 7 hari langsung dimulai)"
 msgid "Regular"
 msgstr "Reguler"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Regular expression matching (e.g.,"
 msgstr "Ekspresi reguler yang cocok (misalnya,"
@@ -2698,7 +2698,7 @@ msgstr "Fitur Keamanan"
 msgid "Search"
 msgstr "Cari"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Search Filters"
 msgstr "Filter Pencarian"
@@ -2773,7 +2773,7 @@ msgstr "Cari pesan di kanal atau PM saat ini dengan penyorotan real-time."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/feature_saved_messages.html.heex:30
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_broadcasts.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_server_emoji.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:44
@@ -2833,7 +2833,7 @@ msgstr "Administrator server dapat mengatur MOTD yang dilihat semua pengguna saa
 msgid "Server operators can send wallops messages to users who opt in with"
 msgstr "Operator server dapat mengirim pesan wallops kepada pengguna yang memilih ikut serta dengan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Session Memory"
 msgstr "Memori Sesi"
@@ -2875,7 +2875,7 @@ msgid "Shift+Enter"
 msgstr "Shift + Masuk"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Shortcut Cheatsheet"
 msgstr "Contekan Pintasan"
@@ -3080,7 +3080,7 @@ msgstr "Pembersihan berjalan otomatis setiap 6 jam"
 msgid "The registration is permanently deleted"
 msgstr "Pendaftaran dihapus permanen"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "The search bar remembers your last search term. When you reopen it, the previous query is restored and matches are re-highlighted."
 msgstr "Bilah pencarian mengingat kata pencarian terakhir Anda. Saat dibuka kembali, kueri sebelumnya dipulihkan dan hasil yang cocok disorot ulang."
@@ -3503,7 +3503,7 @@ msgstr "recreat/maximum"
 msgid "dismisses the dialog."
 msgstr "menutup dialog."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "error|warn"
 msgstr "kesalahan|peringatan"
@@ -3574,7 +3574,7 @@ msgstr "pesan."
 msgid "once per unique sender"
 msgstr "sekali untuk setiap pengirim unik"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "or click the close button. All highlights are removed."
 msgstr "atau klik tombol tutup. Semua sorotan dihapus."
@@ -4139,7 +4139,7 @@ msgid "Edit > Find"
 msgstr "Sunting > Temukan"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:85
-#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:82
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Edit Menu"
 msgstr "Menu Sunting"
@@ -7219,3 +7219,8 @@ msgstr "Sebuah tips tidak pernah menutupi kotak pesan. Di ponsel, tips muncul di
 #, elixir-autogen, elixir-format
 msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
 msgstr "Di layar sentuh, tips yang menyebut sebuah tombol atau panel kiri akan menjelaskan cara melakukan hal yang sama dengan sentuhan: tekan lama pesan terakhirmu untuk menyuntingnya, dan temukan kanal serta pesan pribadimu di bawah tombol Conversations di samping tab."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_search.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "On a phone, while you type in Find, the topic, the message box, the tabs and the search filters step aside so the line found stays in view above the keyboard. Put the keyboard away to bring them back."
+msgstr "Di ponsel, saat Anda mengetik di Cari, topik, kotak pesan, tab, dan filter pencarian akan menyingkir agar baris yang ditemukan tetap terlihat di atas keyboard. Tutup keyboard untuk memunculkannya kembali."

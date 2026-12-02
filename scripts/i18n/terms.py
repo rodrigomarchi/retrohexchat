@@ -82,6 +82,22 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hans": ("点按", "轻触", "点击", "轻点"),
         "zh_hant": ("點按", "輕觸", "點擊", "輕點"),
     },
+    # A control drawn on the device's own screen: Brazilian Portuguese made it a
+    # big screen at a venue ("o botão dele no telão").
+    r"\bon\s+screen\b": {
+        "pt": ("tela", "ecrã"),
+        "es": ("pantalla",),
+        "fr": ("écran",),
+        "de": ("bildschirm",),
+        "it": ("schermo",),
+        "nl": ("scherm",),
+        "pl": ("ekran",),
+        "ru": ("экран",),
+        "id": ("layar",),
+        "ja": ("画面",),
+        "zh_hans": ("屏幕",),
+        "zh_hant": ("螢幕",),
+    },
     # Drawing a card from the deck, never drawing a picture: Portuguese gave
     # "Desenhar a sua próxima carta", Spanish "dibuja".
     r"\b(?:draws?\s+(?:its\s+next\s+card|one\s+card|three|from\s+the\s+deck)"

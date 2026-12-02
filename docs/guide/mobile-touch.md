@@ -30,6 +30,17 @@ must stay the same. Never build two visual systems inside one surface.
 - `overflow-hidden` on the root can still accumulate programmatic `scrollLeft` in stacked mode:
   when a window looks offset, inspect ancestor `scrollLeft` and rects, not just the window's own CSS.
 
+- **The phone taskbar names only the window in front.** Every other window's button is its icon
+  (the label stays for assistive tech); past what fits the strip scrolls, and the
+  `WindowManagerHook` sets `desktop-taskbar__strip--more-start/--more-end` so a chevron gutter (the
+  dialog tab strip's look) says which way more buttons lie. The front window's button is scrolled
+  into view once per change of front window — never on a redraw, which would yank the strip from
+  under a swiping finger.
+- **A search typed with the keyboard up folds the chat's chrome.** While Find's field has focus and
+  `rhc-keyboard-open` is on, the topic, composer, tabs and Find's filters hide, so the line found
+  has room above the keyboard. Specs raise a keyboard by stubbing `visualViewport`
+  (`e2e/tests/chat-mobile-find.spec.ts`), not by adding the class by hand.
+
 ### 18.2 Dialog patterns (established across every dialog in `components/ui/dialogs/`)
 
 - **Tabs:** a horizontal `overflow-x` strip with a fade + chevron affordance on whichever side has
@@ -54,3 +65,20 @@ must stay the same. Never build two visual systems inside one surface.
   (`min-h-0`, `flex-1`) so titlebar and footer survive and only the body scrolls.
 - **Shared adjustments only land in global components once the other dialogs' tests are ready for
   them.** And a functional test never substitutes for a screenshot — validate behavior *and* pixels.
+
+### 18.3 Controls sized for a finger
+
+`base/touch-targets.css` is the one rule for touch: under `@media (pointer: coarse)` every button,
+link, field, select, summary, tab and menu item grows to `--rhc-touch-target` (36px), and a check box
+or option button is hit through its label row at the same height. A mouse never sees any of it.
+
+- The general rule weighs nothing (`:where`), so a component that sizes its own control for touch
+  wins. Where a component pins a size with a utility or its own `min-height`, the touch file
+  carries a class-level override (`.tool-button`, the title-bar boxes, reactions, the up-down arrows).
+- `--rhc-touch-target-dense` (32px) is the floor for controls that sit inside a line already set by
+  text or a bar — the title bar's boxes, a reaction under a message, links in a message line.
+- A link inside a sentence keeps the sentence's height (WCAG's inline exception).
+- The Virtual Space (`.space-ui`) and the Retro Games' stage (`.arcade-ui`) are left alone: their
+  pixel kits are sized for a thumb already.
+- `e2e/tests/touch-targets-mobile.spec.ts` measures every visible control of the main windows on a
+  360px phone and lists each one under 32px. Add a window there when it gets new controls.

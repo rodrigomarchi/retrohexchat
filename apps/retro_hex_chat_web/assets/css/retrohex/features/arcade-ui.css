@@ -231,9 +231,19 @@
   color: var(--arcade-ui-cyan);
 }
 
+/* On a touch screen the keys give way to the same controls in the words of
+   the on-screen pad. */
+.arcade-touch-keys {
+  display: none;
+}
+
 @media (hover: none) and (pointer: coarse) {
   .arcade-keys {
     display: none;
+  }
+
+  .arcade-touch-keys {
+    display: block;
   }
 }
 

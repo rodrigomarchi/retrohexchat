@@ -199,6 +199,35 @@ defmodule RetroHexChatWeb.Components.UI.Games.RetroGamesPanelTest do
     end
   end
 
+  describe "touch_controls/1" do
+    test "names the pad's arrows a row uses, in the row's own words" do
+      assert touch_controls(@game) == "Move: ↑ ↓ on screen"
+    end
+
+    test "names a row with a key of its own by the button the pad gives it" do
+      tanks = %{@game | id: "pixel_tanks", name: "Pixel Tanks"}
+
+      assert touch_controls(tanks) ==
+               "Rotate: ← → on screen; Forward: ↑ on screen; Fire: its button on screen"
+
+      blocks = %{@game | id: "hex_blocks", name: "Hex Blocks"}
+      assert touch_controls(blocks) =~ "Turn: ↑ or its button on screen"
+    end
+
+    test "is nil for a game played by touch on its own canvas" do
+      assert touch_controls(%{@game | id: "hex_mines"}) == nil
+      assert touch_controls(%{@game | id: "hex_solitaire"}) == nil
+    end
+
+    test "has words for every game whose controls name keys" do
+      for game <- Catalog.list_games(), game_pad(game) != nil do
+        words = touch_controls(game)
+        assert is_binary(words) and words =~ "on screen", game.id
+        refute words =~ ~r/\bW\/S\b|WASD|Space|Shift/, game.id
+      end
+    end
+  end
+
   test "Hex Mines is played by clicks, flags and taps, with no pad" do
     mines = %{@jungle | id: "hex_mines", name: "Hex Mines", icon: "game_mines"}
 

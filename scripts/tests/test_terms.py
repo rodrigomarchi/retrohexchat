@@ -60,6 +60,12 @@ class MissingTermsTest(unittest.TestCase):
             [],
         )
 
+    def test_a_control_on_screen_is_on_the_devices_screen(self):
+        source = "%{action}: its button on screen"
+        self.assertTrue(missing_terms(source, "%{action}: o botão dele no telão", "pt_BR"))
+        self.assertEqual(missing_terms(source, "%{action}: o botão dele na tela", "pt_BR"), [])
+        self.assertEqual(missing_terms(source, "%{action}: o respetivo botão no ecrã", "pt_PT"), [])
+
     def test_a_fuel_station_is_the_games(self):
         source = "An empty tank slows you to a crawl until you reach a fuel station"
         self.assertEqual(missing_terms(source, "燃料スタンドに着くまで遅くなる", "ja"), [])

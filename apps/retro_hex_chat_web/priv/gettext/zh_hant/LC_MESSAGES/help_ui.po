@@ -486,7 +486,7 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -629,7 +629,7 @@ msgstr "介面概覽"
 msgid "URL Catcher"
 msgstr "網址擷取器"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:126
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:206
@@ -1102,7 +1102,7 @@ msgstr "說明 > 每日訊息"
 msgid "Identity & Presence"
 msgstr "身分與在線狀態"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Layout Persistence"
 msgstr "版面配置持久化"
@@ -1150,7 +1150,7 @@ msgstr "NickServ 概覽"
 msgid "Notify List"
 msgstr "通知清單"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "On a Phone"
 msgstr "在手機上"
@@ -1213,7 +1213,7 @@ msgstr "在工作列按鈕上按右鍵可使用視窗指令(還原、最小化�
 msgid "Special Messages"
 msgstr "特殊訊息"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:86
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:69
 #, elixir-autogen, elixir-format
@@ -1265,7 +1265,7 @@ msgstr "此選單項目會執行"
 msgid "The table shows each active timer name, interval, repeat mode, next fire estimate, and command. Select a row to edit or stop that timer."
 msgstr "表格會顯示每個執行中計時器的名稱、間隔、重複模式、預估下次觸發時間和指令。選取一列即可編輯或停止該計時器。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "The tray at the right end of the taskbar shows a clock."
 msgstr "工作列右端的系統匣會顯示時鐘。"
@@ -1303,7 +1303,7 @@ msgid "Timers are lost on disconnect or page reload"
 msgstr "斷線或重新載入頁面時,計時器會遺失"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:115
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:53
 #, elixir-autogen, elixir-format
@@ -1416,7 +1416,7 @@ msgid "— The chat window cannot be closed; it only minimizes or restores."
 msgstr "— 聊天視窗無法關閉；只能最小化或還原。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "P2P 工作階段"
@@ -1842,7 +1842,7 @@ msgstr "各群組"
 msgid "The Listings"
 msgstr "列表"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:103
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "The Start Menu"
 msgstr "開始選單"
@@ -2142,7 +2142,7 @@ msgstr ""
 "風格的桌面上。整個聊天介面——對話、分頁、訊息、使用者清單和輸入框——都裝在工作列之上的一個視窗裡。功能表掛在這個視窗自己的標題列下方，狀態列沿著它的下緣展開，就像"
 " Windows 98 的程式各自帶著自己的一樣；桌面本身沒有任何外框。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:94
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "The window layout — position, size, maximized state — is remembered while the page is open, so moving between screens keeps it. Reloading starts from the default layout again."
 msgstr "視窗版面——位置、大小、最大化狀態——在頁面開啟期間會被記住，所以在畫面之間切換不會遺失。重新載入則從預設版面開始。"
@@ -2152,22 +2152,22 @@ msgstr "視窗版面——位置、大小、最大化狀態——在頁面開啟
 msgid "— The chat opens centred, taking most of the desktop but never all of it, so the taskbar and anything else open stay in sight. Maximize (or double-clicking the title bar) fills the screen; you can also drag it by the title bar and resize it from any edge or corner."
 msgstr "— 聊天視窗會置中開啟，佔據桌面的大部分但不會佔滿，好讓工作列和其他已開啟的視窗保持可見。最大化（或按兩下標題列）會鋪滿螢幕；你也可以拖曳標題列移動視窗，並從任一邊或角調整大小。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:86
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "On a narrow screen the desktop shows one window at a time: the current window fills the screen like a phone app. Its menu bar shrinks to a row of icons — one per menu, tapping one opens it — and the Start button and taskbar stay put; tap a taskbar button to switch between your open windows. The same happens on a wide screen if you drag the window narrower than its menus need. Windows can't be dragged, resized, minimized or maximized on a phone; you just open, switch and close them. Dialogs and forms fill the screen too, so they always fit."
 msgstr "在窄螢幕上，桌面一次只顯示一個視窗：目前的視窗像手機應用程式一樣鋪滿螢幕。選單列會縮成一排圖示——每個選單一個，點按即可開啟——「開始」按鈕和工作列仍留在原處；點按工作列按鈕可以在已開啟的視窗之間切換。在寬螢幕上，如果你把視窗拖得比選單所需的寬度還窄，也會出現同樣的情況。在手機上視窗不能拖曳、調整大小、最小化或最大化；你只能開啟、切換和關閉。對話方塊和表單也會鋪滿螢幕，所以一定放得下。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Desktop App Folders"
 msgstr "桌面應用程式資料夾"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Inside the chat, those folder icons launch the same windows, actions and links as the Start menu. On Landing, Connect, Help and Showcase, Language and Help stay available; the other desktop app folders show a dialog explaining that you need to connect before those desktop apps can run."
 msgstr "在聊天中，這些資料夾圖示會開啟與「開始」選單相同的視窗、動作和連結。在 Landing、Connect、說明和展示頁中，語言和說明仍然可用；其餘桌面應用程式資料夾會顯示一個對話方塊，說明你需要先連線才能執行這些應用程式。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The Start button opens the same base menu on every screen, grouped into View, Tools, Automation, P2P, Games, Account, Windows, Navigate, Language and Help, with Disconnect at the bottom. Entries you cannot use right now are grayed out rather than hidden. Admin and System are shown only in the chat when you are an admin."
 msgstr "「開始」按鈕在每個畫面上都會開啟相同的基本選單，分為檢視、工具、自動化、P2P、遊戲、帳號、視窗、導覽、語言和說明，底部是斷線。目前無法使用的項目會顯示為灰色，而不是被隱藏。管理和系統僅在聊天中且你是管理員時顯示。"
@@ -3502,12 +3502,12 @@ msgstr "輸入一兩個字,選擇一種樣式——方塊、井字號或陰影�
 msgid "Your drawing is kept in this browser while the window is closed"
 msgstr "視窗關閉時,你的畫作會保存在這個瀏覽器中"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "資料夾裡可以再放資料夾:Retro Games 和 %{arcade} 各依遊戲類別分別存放。每個資料夾都會開啟自己的視窗,每款遊戲都附有螢幕截圖,並且和其他視窗一樣在工作列上有一個按鈕。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
 msgstr "在桌面版畫面上,桌布會顯示資料夾圖示:關於本站(包含網站的每個頁面),接著是主要的應用程式群組——檢視、工具、自動化、P2P、遊戲、帳號、語言和說明。管理和系統只有管理員才看得到。視窗和導覽則保留在「開始」選單中。按兩下資料夾圖示會開啟 Windows 風格的資料夾視窗,內有該群組的圖示。只點一下則只會選取桌面圖示。"
@@ -3701,3 +3701,8 @@ msgstr "在手機上，當兩者無法並排顯示時，按鈕會移到分頁標
 #, elixir-autogen, elixir-format
 msgid "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
 msgstr "主題列會顯示在訊息上方，並顯示目前的頻道名稱、啟用中的模式與主題文字。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
+msgstr "在手機上,螢幕上的視窗按鈕會顯示視窗名稱,其他視窗則只顯示圖示。當按鈕放不下時,可以左右滑動這一列:邊緣出現箭頭,表示那個方向還有更多按鈕。"

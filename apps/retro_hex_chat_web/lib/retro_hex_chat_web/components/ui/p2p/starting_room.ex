@@ -40,6 +40,7 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
 
   alias RetroHexChatWeb.Components.UI.GroupCall.DeviceSelect
   alias RetroHexChatWeb.Components.UI.MediaSession.PermissionNotice
+  alias RetroHexChatWeb.Components.UI.RetroGamesPanel
   alias RetroHexChatWeb.Icons
   alias RetroHexChatWeb.MediaDevices
 
@@ -67,7 +68,8 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
     assigns =
       assign(assigns,
         occupants: occupants(assigns.room),
-        turn_only: turn_configured?(assigns.setup) and turn_only?(assigns.setup)
+        turn_only: turn_configured?(assigns.setup) and turn_only?(assigns.setup),
+        touch_controls: assigns.game[:controls] && RetroGamesPanel.touch_controls(assigns.game)
       )
 
     ~H"""
@@ -100,6 +102,13 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
             <p :if={@game[:tagline]} class="arcade-muted">{@game.tagline}</p>
           </header>
           <p :if={@game[:controls]} class="arcade-keys arcade-muted">{@game.controls}</p>
+          <p
+            :if={@touch_controls}
+            class="arcade-touch-keys arcade-muted"
+            data-testid="p2p-room-touch-controls"
+          >
+            {@touch_controls}
+          </p>
 
           <section class="grid gap-retro-4 text-left" data-testid="p2p-room-roster">
             <p class="arcade-muted">{dgettext("p2p", "In the room")}</p>

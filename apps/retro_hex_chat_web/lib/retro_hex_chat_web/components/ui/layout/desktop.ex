@@ -418,9 +418,12 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
       {render_slot(@start)}
       <%!-- min-w-0: without it a flex item refuses to shrink below its content,
             so a full button strip pushes the tray off the bar instead of
-            scrolling. --%>
-      <div class="desktop-taskbar__buttons flex min-w-0 flex-1 items-center gap-[3px] overflow-x-auto">
-        {render_slot(@inner_block)}
+            scrolling. The strip around the scroller carries the arrows that
+            say more buttons lie past an edge (`WindowManagerHook`). --%>
+      <div class="desktop-taskbar__strip relative flex min-w-0 flex-1">
+        <div class="desktop-taskbar__buttons flex min-w-0 flex-1 items-center gap-[3px] overflow-x-auto">
+          {render_slot(@inner_block)}
+        </div>
       </div>
       {render_slot(@tray)}
       <.taskbar_window_menu id={"#{@id || "desktop-taskbar"}-window-menu"} />
@@ -520,7 +523,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
       </span>
       <%!-- 16ch: a window titled after its conversation ("#lobby[Troll]") must
             fit without an ellipsis. --%>
-      <span class="max-w-[16ch] truncate">{@label}</span>
+      <span class="desktop-taskbar__label max-w-[16ch] truncate">{@label}</span>
       <span :if={@badge} class="text-primary shrink-0 font-bold tabular-nums">{@badge}</span>
     </.chrome_control>
     """
@@ -581,7 +584,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
         <span class="icon-slot-16">
           {render_slot(@icon)}
         </span>
-        <span class="max-w-[12ch] truncate">{@label}</span>
+        <span class="desktop-taskbar__label max-w-[12ch] truncate">{@label}</span>
         <span class="text-primary shrink-0 font-bold tabular-nums">{@count}</span>
       </button>
 

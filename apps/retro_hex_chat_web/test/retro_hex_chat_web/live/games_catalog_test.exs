@@ -112,6 +112,23 @@ defmodule RetroHexChatWeb.GamesCatalogTest do
       assert title.("/games/hex-blocks") =~ "Falling blocks puzzle"
     end
 
+    # The keys are for a keyboard; a phone plays Hex Pong with the pad, and
+    # the stylesheet shows one paragraph or the other by the pointer.
+    test "says how to play with the keys and, for a touch screen, with the pad", %{conn: conn} do
+      document = document(conn, "/games/hex-pong")
+
+      assert [keys] = Floki.find(document, ~s([data-testid="game-controls"]))
+      assert Floki.text(keys) =~ "Arrow keys or W/S"
+      assert Floki.attribute(keys, "class") |> hd() =~ "game-controls--keys"
+
+      assert [touch] = Floki.find(document, ~s([data-testid="game-controls-touch"]))
+      assert Floki.text(touch) =~ "Move: ↑ ↓ on screen"
+
+      # A game played on its own canvas already says how in its words.
+      solitaire = document(conn, "/games/hex-solitaire")
+      assert Floki.find(solitaire, ~s([data-testid="game-controls-touch"])) == []
+    end
+
     test "is titled for the search it answers and canonical to itself", %{conn: conn} do
       document = document(conn, "/games/doom-shareware")
 

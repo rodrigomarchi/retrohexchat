@@ -505,7 +505,7 @@
 .desktop--stacked .chat-nick,
 .desktop--stacked .chat-channel-link,
 .desktop--stacked .chat-link {
-  min-height: 30px;
+  min-height: var(--rhc-touch-target-dense);
   display: inline-flex;
   align-items: center;
 }
@@ -584,6 +584,18 @@
   overflow-y: auto;
 }
 
+/* Find with the on-screen keyboard up. The keyboard takes half the phone, and
+   the conversation must keep room for the line found: while the search field
+   is typed in, the chat window folds away what a search does not use — the
+   topic, the message box, the tabs and Find's own options. Putting the
+   keyboard away brings them back. */
+.rhc-keyboard-open
+  .desktop--stacked
+  [data-window-id="chat"]:has([data-testid="search-bar-input"]:focus)
+  :is([data-testid="topic-bar"], .chat-composer, [data-testid="tab-bar"], .search-bar__filters) {
+  display: none;
+}
+
 .desktop--stacked [data-testid="search-bar-input"] {
   min-height: 40px;
   font-size: 16px;
@@ -650,18 +662,73 @@
   min-width: 0;
 }
 
-/* The phone runs the desktop's taskbar, not a launcher standing in for it:
-   the buttons squeeze to share the strip the way Win98 squeezed them, down to
-   a floor wide enough to read an icon and a few characters — past that the
-   strip scrolls, exactly as it does on a crowded desktop. */
+/* The phone runs the desktop's taskbar, not a launcher standing in for it.
+   One window shows at a time, so its button carries the name and takes the
+   room; every other window is its icon, a square a finger can hit. Past what
+   fits, the strip scrolls, and an arrow at the edge says more lies that way. */
 .desktop--stacked .desktop-taskbar__window-button,
 .desktop--stacked .desktop-taskbar__group {
-  min-width: 72px;
-  flex: 1 1 0;
+  flex: 0 0 auto;
 }
 
+.desktop--stacked .desktop-taskbar__window-button.is-active {
+  flex: 1 1 auto;
+  min-width: 88px;
+}
+
+.desktop--stacked .desktop-taskbar__window-button:not(.is-active),
 .desktop--stacked .desktop-taskbar__group [data-taskbar-group-trigger] {
-  width: 100%;
+  min-width: 40px;
+  justify-content: center;
+}
+
+/* The name stays for whoever hears the button rather than sees it. */
+.desktop--stacked .desktop-taskbar__window-button:not(.is-active) .desktop-taskbar__label,
+.desktop--stacked .desktop-taskbar__group [data-taskbar-group-trigger] .desktop-taskbar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The arrows are the dialog tab strip's (`dialog-grammar.css`): a silver
+   gutter over the edge, navy chevron, shown only while buttons lie past it
+   (`WindowManagerHook` sets the `--more-*` classes).
+   A finger swipes the strip; the arrow is a sign, not a control. */
+.desktop--stacked .desktop-taskbar__strip::before,
+.desktop--stacked .desktop-taskbar__strip::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: none;
+  width: 16px;
+  align-items: center;
+  justify-content: center;
+  color: #000080;
+  font-weight: 700;
+  pointer-events: none;
+  background: #c0c0c0;
+  text-shadow: 1px 1px #ffffff;
+}
+
+.desktop--stacked .desktop-taskbar__strip::before {
+  content: "<";
+  left: 0;
+  box-shadow: inset -1px 0 #808080;
+}
+
+.desktop--stacked .desktop-taskbar__strip::after {
+  content: ">";
+  right: 0;
+  box-shadow: inset 1px 0 #808080;
+}
+
+.desktop--stacked .desktop-taskbar__strip--more-start::before,
+.desktop--stacked .desktop-taskbar__strip--more-end::after {
+  display: flex;
 }
 
 .desktop--stacked .desktop-start-button,

@@ -689,4 +689,56 @@ defmodule RetroHexChatWeb.Components.UI.RetroGamesPanel do
   defp verdict_label(%Result{outcome: :coop_win}), do: dgettext("games", "Board cleared")
   defp verdict_label(%Result{outcome: :coop_loss}), do: dgettext("games", "Out of lives")
   defp verdict_label(_unknown), do: dgettext("games", "No winner reported")
+
+  @doc """
+  How `game` is played on a touch screen, in the words of its on-screen pad:
+  one clause per row of its keys (`control_rows/1`), naming the pad's arrows
+  that row uses and whether it has a button of its own — the button the pad
+  labels with the row's name. Nil for a game with no pad: one played by
+  touch on its own canvas already says so in its controls text.
+  """
+  @spec touch_controls(%{required(:id) => String.t(), optional(atom()) => term()}) ::
+          String.t() | nil
+  def touch_controls(game) do
+    case game_pad(game) do
+      nil ->
+        nil
+
+      pad ->
+        buttons = MapSet.new(pad.actions, & &1.label)
+
+        game
+        |> control_rows()
+        |> Enum.flat_map(&touch_clause(&1, &1.label in buttons))
+        |> Enum.join("; ")
+    end
+  end
+
+  defp touch_clause(%{label: label, keys: keys}, button?) do
+    arrows = for {arrow, _dir} <- @arrows, arrow in keys, do: arrow
+
+    case {arrows, button?} do
+      {[], false} ->
+        []
+
+      {[], true} ->
+        [dgettext("games", "%{action}: its button on screen", action: label)]
+
+      {arrows, false} ->
+        [
+          dgettext("games", "%{action}: %{arrows} on screen",
+            action: label,
+            arrows: Enum.join(arrows, " ")
+          )
+        ]
+
+      {arrows, true} ->
+        [
+          dgettext("games", "%{action}: %{arrows} or its button on screen",
+            action: label,
+            arrows: Enum.join(arrows, " ")
+          )
+        ]
+    end
+  end
 end

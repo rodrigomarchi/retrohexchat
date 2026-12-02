@@ -1,0 +1,118 @@
+/* ── Controls sized for a finger ──
+   The Win98 desktop is drawn for a mouse: a 16×14 close box, a 13px check
+   box, a link one line of text tall. A fingertip covers about a centimetre,
+   so on a screen driven by touch (`pointer: coarse`) every control grows to a
+   square a finger can hit. With a mouse nothing here applies, and the desktop
+   keeps its pixel sizes.
+
+   `--rhc-touch-target` is the size a control grows to; `--rhc-touch-target-dense`
+   is for the few that sit inside a line already set by text or a bar (a
+   reaction under a message, the title bar's boxes, the tray), where a full
+   size would push the line apart. Nothing is allowed under the dense size.
+
+   The general rule weighs nothing (`:where`), so a component that sizes its
+   own control for touch keeps its size. The Virtual Space and the Retro Games'
+   stage draw their own pixel kits, sized for a thumb already, and are left
+   alone. */
+:root {
+  --rhc-touch-target: 36px;
+  --rhc-touch-target-dense: 32px;
+}
+
+@media (pointer: coarse) {
+  :where(
+    button,
+    summary,
+    select,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    .tool-button,
+    input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"], [type="file"])
+  ):where(:not(.space-ui *, .arcade-ui *)) {
+    min-height: var(--rhc-touch-target);
+  }
+
+  :where(button, [role="button"], .tool-button):where(:not(.space-ui *, .arcade-ui *)) {
+    min-width: var(--rhc-touch-target);
+  }
+
+  /* A link drawn as a block (a tree row, a menu entry) takes the height
+     outright; a link that sits in a sentence is the sentence's height, and a
+     finger aims at the words around it too. */
+  :where(a[href]):where(:not(.space-ui *, .arcade-ui *)) {
+    min-width: var(--rhc-touch-target-dense);
+    min-height: var(--rhc-touch-target);
+  }
+
+  /* A link that stands alone — the only thing in a list item, a row of links
+     with nothing but gaps between them — is a button in all but looks, and
+     gets a button's height. */
+  :where(li > a[href]:only-child, nav a[href]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--rhc-touch-target-dense);
+  }
+
+  /* A check box or option button is hit through its caption: the label row is
+     the target, at full height. */
+  :where(label:has(input:is([type="checkbox"], [type="radio"]))):where(
+    :not(.space-ui *, .arcade-ui *)
+  ) {
+    min-height: var(--rhc-touch-target);
+  }
+  :where(label:has(input:is([type="checkbox"], [type="radio"])):not(.flex, .inline-flex, .grid)) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* A tool button states its own size in pixels (22, 24, 34): on touch it is
+     the full square whatever size the toolbar asked for. The title bar's
+     boxes have a size of their own, below. */
+  .tool-button:not(.space-pixel-tool, .tool-button--title) {
+    min-width: var(--rhc-touch-target);
+    min-height: var(--rhc-touch-target);
+  }
+
+  /* A reaction under a message: a chip as tall as the dense size, with room
+     either side so two chips are two targets. */
+  .message-reactions .message-reaction {
+    min-height: var(--rhc-touch-target-dense);
+    padding-inline: 6px;
+  }
+
+  /* The Hex Radio look every player shares (`hex-device.css`): its keys and
+     trackbars are drawn small and pinned by the kit, so they are named here. */
+  .hex-device .hex-device__key {
+    min-height: var(--rhc-touch-target-dense);
+  }
+  .hex-device input[type="range"].hex-device__slider {
+    height: var(--rhc-touch-target-dense);
+  }
+
+  /* The title bar's minimise, maximise and close boxes, and a tab's close
+     box: wider than tall, as Win98 drew them, and spaced so two neighbours
+     never share a fingertip. */
+  .tool-button.tool-button--title {
+    min-width: 40px;
+    min-height: var(--rhc-touch-target-dense);
+  }
+  .tool-button.tool-button--title + .tool-button.tool-button--title {
+    margin-left: 4px;
+  }
+
+  /* The up-down arrows of a number field stand side by side, each the
+     field's height, instead of splitting it in two. */
+  .retro-updown__buttons {
+    flex-direction: row;
+    width: auto;
+  }
+  .retro-updown__button {
+    flex: none;
+    width: var(--rhc-touch-target-dense);
+  }
+  .retro-updown > input {
+    min-height: var(--rhc-touch-target);
+  }
+}

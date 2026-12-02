@@ -488,7 +488,7 @@ msgstr "Sekcje"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -631,7 +631,7 @@ msgstr "Przegląd interfejsu"
 msgid "URL Catcher"
 msgstr "Łapacz adresów URL"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:126
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:206
@@ -1109,7 +1109,7 @@ msgstr "Pomoc > Wiadomość dnia"
 msgid "Identity & Presence"
 msgstr "Tożsamość i obecność"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Layout Persistence"
 msgstr "Trwałość układu"
@@ -1157,7 +1157,7 @@ msgstr "Przegląd NickServ"
 msgid "Notify List"
 msgstr "Lista powiadomień"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "On a Phone"
 msgstr "Na telefonie"
@@ -1220,7 +1220,7 @@ msgstr "Kliknij prawym przyciskiem przycisk na pasku zadań, aby użyć poleceń
 msgid "Special Messages"
 msgstr "Wiadomości specjalne"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:86
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:69
 #, elixir-autogen, elixir-format
@@ -1272,7 +1272,7 @@ msgstr "Ta pozycja menu uruchamia"
 msgid "The table shows each active timer name, interval, repeat mode, next fire estimate, and command. Select a row to edit or stop that timer."
 msgstr "Tabela pokazuje dla każdego aktywnego licznika nazwę, interwał, tryb powtarzania, szacowany czas następnego wyzwolenia i polecenie. Wybierz wiersz, aby edytować lub zatrzymać ten licznik."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "The tray at the right end of the taskbar shows a clock."
 msgstr "Zasobnik po prawej stronie paska zadań pokazuje zegar."
@@ -1310,7 +1310,7 @@ msgid "Timers are lost on disconnect or page reload"
 msgstr "Liczniki są tracone po rozłączeniu lub ponownym załadowaniu strony"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:115
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:53
 #, elixir-autogen, elixir-format
@@ -1423,7 +1423,7 @@ msgid "— The chat window cannot be closed; it only minimizes or restores."
 msgstr "— Okna czatu nie można zamknąć; można je tylko zminimalizować lub przywrócić."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:112
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "Sesja P2P"
@@ -1883,7 +1883,7 @@ msgstr "Grupy"
 msgid "The Listings"
 msgstr "Listy"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:103
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "The Start Menu"
 msgstr "Menu Start"
@@ -2208,7 +2208,7 @@ msgstr ""
 "pasek stanu biegnie wzdłuż dolnej krawędzi, tak jak program z Windows 98 "
 "nosił własne; sam pulpit nie ma żadnej oprawy."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:94
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "The window layout — position, size, maximized state — is remembered while the page is open, so moving between screens keeps it. Reloading starts from the default layout again."
 msgstr ""
@@ -2221,17 +2221,17 @@ msgstr ""
 msgid "— The chat opens centred, taking most of the desktop but never all of it, so the taskbar and anything else open stay in sight. Maximize (or double-clicking the title bar) fills the screen; you can also drag it by the title bar and resize it from any edge or corner."
 msgstr "— Czat otwiera się wyśrodkowany, zajmując większość pulpitu, ale nigdy całość, dzięki czemu pasek zadań i inne otwarte okna pozostają widoczne. Maksymalizacja (lub dwukrotne kliknięcie paska tytułu) wypełnia ekran; okno można też przeciągać za pasek tytułu i zmieniać jego rozmiar od dowolnej krawędzi lub narożnika."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:86
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "On a narrow screen the desktop shows one window at a time: the current window fills the screen like a phone app. Its menu bar shrinks to a row of icons — one per menu, tapping one opens it — and the Start button and taskbar stay put; tap a taskbar button to switch between your open windows. The same happens on a wide screen if you drag the window narrower than its menus need. Windows can't be dragged, resized, minimized or maximized on a phone; you just open, switch and close them. Dialogs and forms fill the screen too, so they always fit."
 msgstr "Na wąskim ekranie pulpit pokazuje jedno okno naraz: bieżące okno wypełnia ekran jak aplikacja na telefonie. Jego pasek menu zmniejsza się do rzędu ikon — po jednej na menu, dotknięcie otwiera je — a przycisk Start i pasek zadań zostają na miejscu; dotknij przycisku na pasku zadań, aby przełączać się między otwartymi oknami. To samo dzieje się na szerokim ekranie, gdy zwęzisz okno bardziej, niż potrzebują jego menu. Na telefonie okien nie można przeciągać, zmieniać ich rozmiaru, minimalizować ani maksymalizować; można je tylko otwierać, przełączać i zamykać. Okna dialogowe i formularze też wypełniają ekran, więc zawsze się mieszczą."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Desktop App Folders"
 msgstr "Foldery aplikacji na pulpicie"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Inside the chat, those folder icons launch the same windows, actions and links as the Start menu. On Landing, Connect, Help and Showcase, Language and Help stay available; the other desktop app folders show a dialog explaining that you need to connect before those desktop apps can run."
 msgstr ""
@@ -2240,7 +2240,7 @@ msgstr ""
 "pozostają dostępne; pozostałe foldery aplikacji pokazują okno wyjaśniające, "
 "że musisz się połączyć, zanim te aplikacje będą mogły działać."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The Start button opens the same base menu on every screen, grouped into View, Tools, Automation, P2P, Games, Account, Windows, Navigate, Language and Help, with Disconnect at the bottom. Entries you cannot use right now are grayed out rather than hidden. Admin and System are shown only in the chat when you are an admin."
 msgstr "Przycisk Start otwiera to samo podstawowe menu na każdym ekranie, pogrupowane na Widok, Narzędzia, Automatyzacja, P2P, Gry, Konto, Okna, Nawigacja, Język i Pomoc, z pozycją Rozłącz na dole. Pozycje, z których nie możesz teraz skorzystać, są wyszarzone, a nie ukryte. Admin i System są widoczne tylko na czacie, gdy jesteś administratorem."
@@ -3589,12 +3589,12 @@ msgstr "Wpisz słowo lub dwa i wybierz styl — bloki, kratki lub cień — oraz
 msgid "Your drawing is kept in this browser while the window is closed"
 msgstr "Twój rysunek jest zachowywany w tej przeglądarce, gdy okno jest zamknięte"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "Folder może zawierać własne foldery: Gry retro i %{arcade} zawierają po jednym na każdą kategorię gier. Każdy otwiera się we własnym oknie, w którym każda gra jest pokazana ze zrzutem ekranu, i dostaje przycisk na pasku zadań jak każde inne okno."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
 msgstr "Na pulpicie tapeta pokazuje ikony folderów: O tej witrynie, ze wszystkimi stronami witryny, a następnie główne grupy aplikacji — Widok, Narzędzia, Automatyzacja, P2P, Gry, Konto, Język i Pomoc. Admin i System pojawiają się tam tylko dla administratorów. Okna i Nawigacja pozostają w menu Start. Kliknij dwukrotnie ikonę folderu, aby otworzyć okno folderu w stylu Windows z ikonami tej grupy. Pojedyncze kliknięcie tylko zaznacza ikonę na pulpicie."
@@ -3788,3 +3788,8 @@ msgstr "Na telefonie przyciski przechodzą do osobnego wiersza pod kartami, gdy 
 #, elixir-autogen, elixir-format
 msgid "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
 msgstr "Pasek tematu pojawia się nad wiadomościami i pokazuje nazwę bieżącego kanału, aktywne tryby oraz tekst tematu."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
+msgstr "Na telefonie przycisk okna na ekranie ma jego nazwę, a każde inne okno jest oznaczone swoją ikoną. Gdy wszystkie przyciski się nie mieszczą, przesuń pasek palcem w bok: strzałka przy jego krawędzi pokazuje, że w tę stronę jest więcej przycisków."

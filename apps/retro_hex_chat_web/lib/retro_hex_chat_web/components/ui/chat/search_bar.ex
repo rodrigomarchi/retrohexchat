@@ -114,7 +114,7 @@ defmodule RetroHexChatWeb.Components.UI.SearchBar do
         </div>
 
         <%!-- Filter checkboxes --%>
-        <div class="grid grid-cols-2 gap-retro-4">
+        <div class="search-bar__filters grid grid-cols-2 gap-retro-4">
           <label class="flex items-center gap-retro-4 text-xs cursor-pointer">
             <.checkbox
               name="case_sensitive"

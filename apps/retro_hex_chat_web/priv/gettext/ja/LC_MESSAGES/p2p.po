@@ -48,8 +48,8 @@ msgid "Audio Call"
 msgstr "音声通話"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:167
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:163
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:364
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:172
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:373
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Cancel"
@@ -119,7 +119,7 @@ msgstr "保留中..."
 #: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:190
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:331
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:256
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:595
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:604
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:262
 #, elixir-autogen, elixir-format
 msgid "Ready"
@@ -287,12 +287,12 @@ msgstr "通話 %{duration}"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:660
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:959
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:269
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:278
 #, elixir-autogen, elixir-format
 msgid "Camera"
 msgstr "カメラ"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:491
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:500
 #, elixir-autogen, elixir-format
 msgid "Camera preview is off"
 msgstr "カメラのプレビューはオフです"
@@ -308,7 +308,7 @@ msgstr "定員"
 msgid "Change self view"
 msgstr "自分の表示を変更"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:470
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:479
 #, elixir-autogen, elixir-format
 msgid "Checking devices"
 msgstr "デバイスを確認しています"
@@ -382,7 +382,7 @@ msgstr "ファイル"
 msgid "Focus peer video"
 msgstr "ピアのビデオにフォーカス"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:635
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:644
 #, elixir-autogen, elixir-format
 msgid "Force WebRTC through the relay to hide peer IPs. Latency can increase."
 msgstr "WebRTC をリレー経由に強制して、ピアの IP アドレスを隠します。レイテンシが増える場合があります。"
@@ -493,7 +493,7 @@ msgstr "メッセージ"
 msgid "Mic"
 msgstr "マイク"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:260
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:269
 #, elixir-autogen, elixir-format
 msgid "Microphone"
 msgstr "マイク"
@@ -590,12 +590,12 @@ msgstr "届かなかったパケットの割合です。約3%を超えると品�
 msgid "Poor"
 msgstr "悪い"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:461
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:470
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "プレビュー"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:324
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:333
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:21
@@ -618,7 +618,7 @@ msgstr "受信"
 msgid "Relay"
 msgstr "リレー"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:639
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:648
 #, elixir-autogen, elixir-format
 msgid "Relay privacy is unavailable until TURN is configured on this server."
 msgstr "このサーバーでTURNが設定されるまで、リレープライバシーは利用できません。"
@@ -633,7 +633,7 @@ msgstr "解像度"
 msgid "Resolution of the received video, in pixels."
 msgstr "受信したビデオの解像度(ピクセル単位)です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:500
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:509
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:53
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:304
 #, elixir-autogen, elixir-format
@@ -712,7 +712,7 @@ msgstr "自分の映像をタイルで表示"
 msgid "Source"
 msgstr "ソース"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:278
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:287
 #, elixir-autogen, elixir-format
 msgid "Speaker"
 msgstr "スピーカー"
@@ -727,13 +727,13 @@ msgstr "分割"
 msgid "Start P2P media"
 msgstr "P2Pメディアを開始"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:235
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:244
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Start with camera"
 msgstr "カメラをオンにして開始"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:228
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:237
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Start with microphone"
@@ -751,7 +751,7 @@ msgstr "ステータス"
 msgid "Total messages exchanged over this feature's data channel."
 msgstr "この機能のデータチャンネルでやり取りされたメッセージの合計数です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:241
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:250
 #, elixir-autogen, elixir-format
 msgid "Turn both off to join receive-only and start media later."
 msgstr "両方をオフにすると受信のみで参加でき、メディアは後から開始できます。"
@@ -808,13 +808,13 @@ msgid "Your screen"
 msgstr "あなたの画面"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:903
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:556
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:593
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:565
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:602
 #, elixir-autogen, elixir-format
 msgid "peer"
 msgstr "相手"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:303
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:312
 #, elixir-autogen, elixir-format
 msgid "Direct P2P topology"
 msgstr "ダイレクトP2Pトポロジー"
@@ -863,12 +863,12 @@ msgstr "リアクション"
 msgid "Stats"
 msgstr "統計情報"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:607
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:616
 #, elixir-autogen, elixir-format
 msgid "When the network allows it, packets travel browser-to-browser instead of through the conference server."
 msgstr "ネットワークが許可する場合、パケットは会議サーバーを経由せず、ブラウザー間で直接送受信されます。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:600
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:609
 #, elixir-autogen, elixir-format
 msgid "Your browser uses the relay path for this session, while the session still stays one-to-one."
 msgstr "お使いのブラウザーはこのセッションでリレー経路を使用しますが、セッションは引き続き1対1のままです。"
@@ -934,7 +934,7 @@ msgstr "接続に注意が必要です"
 msgid "Data"
 msgstr "データ"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:645
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:654
 #, elixir-autogen, elixir-format
 msgid "Direct preferred"
 msgstr "直接接続を優先"
@@ -983,7 +983,7 @@ msgstr "ファイル受信の通知"
 msgid "Media"
 msgstr "メディア"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:220
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:229
 #, elixir-autogen, elixir-format
 msgid "Media defaults"
 msgstr "メディアのデフォルト"
@@ -1014,12 +1014,12 @@ msgstr "P2Pセッションのセクション"
 msgid "Peer media state"
 msgstr "相手のメディアの状態"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:643
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:652
 #, elixir-autogen, elixir-format
 msgid "Relay on"
 msgstr "リレー: オン"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:644
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:653
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Relay unavailable"
@@ -1040,7 +1040,7 @@ msgstr "P2P接続を再試行"
 msgid "Retrying the peer connection, attempt %{attempt} of 3."
 msgstr "ピア接続を再試行中、3 回中 %{attempt} 回目です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:290
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:299
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:26
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
@@ -1110,8 +1110,8 @@ msgid "Invite pending"
 msgstr "招待は保留中"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:140
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:148
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:387
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:157
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:396
 #, elixir-autogen, elixir-format
 msgid "Start"
 msgstr "開始"
@@ -1239,23 +1239,23 @@ msgstr "トリガー"
 msgid "Bring it back here"
 msgstr "ここに呼び戻す"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:574
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:583
 #, elixir-autogen, elixir-format
 msgid "Choose your devices, then press Ready."
 msgstr "デバイスを選んでから「準備完了」を押してください。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:587
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:596
 #, elixir-autogen, elixir-format
 msgid "Everyone is ready. Start when you like."
 msgstr "全員の準備が整いました。好きなときに開始できます。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:596
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:605
 #, elixir-autogen, elixir-format
 msgid "I am ready"
 msgstr "準備完了"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:105
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:410
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:114
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:419
 #, elixir-autogen, elixir-format
 msgid "In the room"
 msgstr "部屋にいる人"
@@ -1270,17 +1270,17 @@ msgstr "このP2Pセッションはすでに利用できません。"
 msgid "This session is open in another window of yours."
 msgstr "このセッションは別のウィンドウで開いています。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:582
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:591
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to accept the invite."
 msgstr "%{peer} が招待を承諾するのを待っています。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:585
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:594
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to be ready."
 msgstr "%{peer} の準備が整うのを待っています。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:590
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:599
 #, elixir-autogen, elixir-format
 msgid "Waiting for %{peer} to start."
 msgstr "%{peer} が開始するのを待っています。"
@@ -1290,42 +1290,42 @@ msgstr "%{peer} が開始するのを待っています。"
 msgid "You must be registered with NickServ to use P2P sessions."
 msgstr "P2P セッションを使うには NickServ への登録が必要です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:560
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:568
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:569
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:577
 #, elixir-autogen, elixir-format
 msgid "choosing devices"
 msgstr "デバイスを選択中"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:116
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:423
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:125
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:432
 #, elixir-autogen, elixir-format
 msgid "host"
 msgstr "ホスト"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:565
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:574
 #, elixir-autogen, elixir-format
 msgid "invited"
 msgstr "招待済み"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:558
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:566
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:567
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:575
 #, elixir-autogen, elixir-format
 msgid "ready"
 msgstr "準備完了"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:177
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:180
 #: lib/retro_hex_chat_web/live/app/p2p_live.ex:597
 #: lib/retro_hex_chat_web/live/app/play_live.ex:336
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use P2P sessions."
 msgstr "P2P セッションを使うには NickServ で本人確認が必要です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:572
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:581
 #, elixir-autogen, elixir-format
 msgid "Press Ready when the game has your attention."
 msgstr "ゲームに集中できたら「準備完了」を押してください。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:579
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:588
 #, elixir-autogen, elixir-format
 msgid "Share the link — the match starts when somebody takes the seat."
 msgstr "リンクを共有してください。誰かが席に着いたら試合が始まります。"
@@ -1335,18 +1335,18 @@ msgstr "リンクを共有してください。誰かが席に着いたら試合
 msgid "This match is already full."
 msgstr "この試合はすでに満員です。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:559
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:567
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:568
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:576
 #, elixir-autogen, elixir-format
 msgid "getting ready"
 msgstr "準備中"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:563
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:572
 #, elixir-autogen, elixir-format
 msgid "seat open"
 msgstr "空席あり"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:555
+#: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:564
 #, elixir-autogen, elixir-format
 msgid "whoever joins"
 msgstr "参加する人"
