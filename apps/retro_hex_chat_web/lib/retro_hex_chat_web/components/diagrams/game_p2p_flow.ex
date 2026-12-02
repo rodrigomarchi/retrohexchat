@@ -385,7 +385,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameP2pFlow do
         font-size="9"
         font-family="Tahoma,sans-serif"
       >
-        {dgettext("diagrams", "34 games · Real-time sync · No server")}
+        {dgettext("diagrams", "Two-player games · Real-time sync · Direct")}
       </text>
 
       <%!-- Dashed lines from nodes to game window --%>

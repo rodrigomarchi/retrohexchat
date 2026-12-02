@@ -87,7 +87,7 @@ defmodule RetroHexChatWeb.Components.UI.Lobby.FilePanel do
       <.inset
         :if={
           @file_transfer && @file_transfer[:status] in ["ready", "validation_error"] &&
-            !@file_transfer[:file_name]
+            !@file_transfer[:active]
         }
         class="flex min-h-[220px] flex-1 items-center justify-center p-4 text-center text-xs sm:min-h-[300px]"
         data-testid="p2p-files-dropzone"
@@ -122,21 +122,20 @@ defmodule RetroHexChatWeb.Components.UI.Lobby.FilePanel do
       </.inset>
 
       <div
-        :if={@file_transfer && @file_transfer[:file_name]}
+        :if={@file_transfer && @file_transfer[:active]}
         class="flex min-h-[220px] flex-1 items-center justify-center overflow-auto p-3 sm:min-h-[300px]"
         data-testid="p2p-files-transfer-stage"
       >
         <.file_transfer
           class="w-full max-w-[36rem]"
-          file_name={@file_transfer[:file_name]}
           progress={@file_transfer[:percent] || 0}
           speed={@file_transfer[:speed]}
-          formatted_size={@file_transfer[:formatted_size]}
           state={@file_transfer[:status] || "ready"}
           direction={ft_direction(@file_transfer, @nickname)}
           cancelled_by={@file_transfer[:cancelled_by]}
           on_cancel="ft_cancel"
           on_accept="ft_accept_offer"
+          on_retry="ft_retry"
         />
       </div>
     </section>
@@ -154,8 +153,7 @@ defmodule RetroHexChatWeb.Components.UI.Lobby.FilePanel do
   defp file_status_label(%{status: "transferring"}), do: dgettext("lobby", "Active")
   defp file_status_label(%{status: "paused"}), do: dgettext("lobby", "Paused")
 
-  defp file_status_label(%{file_name: name}) when is_binary(name) and name != "",
-    do: dgettext("lobby", "Active")
+  defp file_status_label(%{active: true}), do: dgettext("lobby", "Active")
 
   defp file_status_label(_file_transfer), do: dgettext("lobby", "Ready")
 
@@ -163,8 +161,7 @@ defmodule RetroHexChatWeb.Components.UI.Lobby.FilePanel do
   defp file_status_variant(%{status: "validation_error"}), do: "destructive"
   defp file_status_variant(%{status: "offer_received"}), do: "warning"
 
-  defp file_status_variant(%{file_name: name}) when is_binary(name) and name != "",
-    do: "success"
+  defp file_status_variant(%{active: true}), do: "success"
 
   defp file_status_variant(_file_transfer), do: "muted"
 

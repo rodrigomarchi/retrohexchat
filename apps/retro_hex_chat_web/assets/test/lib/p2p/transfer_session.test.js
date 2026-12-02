@@ -74,6 +74,12 @@ describe("hash results", () => {
     expect(kinds(effects)).toContain(EFFECT.STOP_PROGRESS);
   });
 
+  it("tells the server a transfer completed without naming the file", () => {
+    const { effects } = step(senderSession(), { type: "sender_hash_result", match: true }, { now });
+    const completed = effects.find((e) => e.type === EFFECT.PUSH && e.event === "ft_completed");
+    expect(completed.payload).toEqual({});
+  });
+
   it("sender mismatch fails without cleanup", () => {
     const { session, effects } = step(
       senderSession(),

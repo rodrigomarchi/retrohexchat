@@ -46,6 +46,7 @@ import { EFFECT, step } from "./transfer_session.js";
 import { subscribeDataChannel } from "./data_channels.js";
 import { t } from "../i18n.js";
 import { saveBlob } from "../save_blob.js";
+import { showFileLabel, watchFileLabel } from "./file_label.js";
 
 export function createFileTransferController(el, ports) {
   return {
@@ -57,6 +58,8 @@ export function createFileTransferController(el, ports) {
       this._sending = false;
       this._progressTimer = null;
       this._objectUrl = null;
+      this._label = null;
+      this._unwatchLabel = watchFileLabel(el, () => this._label);
 
       // Set up drag-and-drop on the hook element
       el.addEventListener("dragover", (e) => {
@@ -100,7 +103,14 @@ export function createFileTransferController(el, ports) {
       ports.pushEvent("file_transfer_ready", {});
     },
 
+    /** The file on stage, written into the card here: the server never has it. */
+    _showLabel(label) {
+      this._label = label;
+      showFileLabel(el, label);
+    },
+
     destroy() {
+      this._unwatchLabel?.();
       this._unsubscribeChannel?.();
       this._stopProgressUpdates();
       if (this._objectUrl) {
@@ -172,7 +182,7 @@ export function createFileTransferController(el, ports) {
     _enqueueOrSend(file) {
       if (isTransferActive(this._session)) {
         this._queue.push(createQueueEntry(file));
-        ports.pushEvent("ft_queued", { file_name: file.name });
+        ports.pushEvent("ft_queued", {});
         return;
       }
       this._handleFileSelected(file);
@@ -207,11 +217,8 @@ export function createFileTransferController(el, ports) {
 
       this._session = createSenderSession(file, sha256);
 
-      ports.pushEvent("ft_offer_sent", {
-        file_name: file.name,
-        file_size: file.size,
-        formatted_size: formatFileSize(file.size),
-      });
+      this._showLabel({ name: file.name, size: formatFileSize(file.size) });
+      ports.pushEvent("ft_offer_sent", {});
 
       // If channel is already open, send offer immediately
       if (this._channel && this._channel.readyState === "open") {
@@ -286,12 +293,8 @@ export function createFileTransferController(el, ports) {
 
     _handleIncomingOffer(offer) {
       this._session = createReceiverSession(offer);
-      ports.pushEvent("ft_offer_received", {
-        file_name: offer.fileName,
-        file_size: offer.fileSize,
-        formatted_size: formatFileSize(offer.fileSize),
-        transferId: offer.transferId,
-      });
+      this._showLabel({ name: offer.fileName, size: formatFileSize(offer.fileSize) });
+      ports.pushEvent("ft_offer_received", { transferId: offer.transferId });
     },
 
     // --- Sender: Peer Accepted ---

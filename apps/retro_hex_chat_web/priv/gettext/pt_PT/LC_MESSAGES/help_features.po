@@ -943,7 +943,7 @@ msgid "Attempting to reconnect automatically."
 msgstr "A tentar religar automaticamente."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:84
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Audio Call"
 msgstr "Chamada de Áudio"
@@ -1737,7 +1737,7 @@ msgstr "Descrições completas, subopções, mensagens de contexto e exemplos."
 msgid "General:"
 msgstr "Geral:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
@@ -1828,7 +1828,7 @@ msgstr "Como eliminar"
 msgid "How to Edit"
 msgstr "Como editar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:11
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "How to Enable"
 msgstr "Como ativar"
@@ -2517,25 +2517,10 @@ msgstr "Privacidade"
 msgid "Private Messages"
 msgstr "Mensagens privadas"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Private Mode (TURN-Only)"
-msgstr "Modo Privado (Apenas TURN)"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Private message conversations are automatically restored when registered users connect. Your PM conversation list is rebuilt from your message history, ordered by most recent activity."
 msgstr "As conversas de mensagens privadas são restauradas automaticamente quando os utilizadores registados se ligam. A sua lista de conversas MP é reconstruída a partir do seu histórico de mensagens, ordenada pela atividade mais recente."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Private mode adds latency because traffic passes through the server. Direct connections (default) are faster but expose your IP to the peer."
-msgstr "O modo privado adiciona latência porque o tráfego passa pelo servidor. As ligações diretas (predefinição) são mais rápidas, mas expõem o seu IP ao par."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "Private mode requires the TURN server to be configured. If it is not available, you will see a warning and the connection will be direct."
-msgstr "O modo privado requer que o servidor TURN esteja configurado. Se não estiver disponível, verá um aviso e a ligação será direta."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:9
 #, elixir-autogen, elixir-format
@@ -2635,7 +2620,7 @@ msgstr "Responda a qualquer mensagem para criar uma citação visual que liga a 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_auto_join_channels.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_invites.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:40
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Requirements"
 msgstr "Requisitos"
@@ -2793,7 +2778,7 @@ msgstr "Procura mensagens no canal ou na PM atual com realce em tempo real."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_paste_dialog.html.heex:89
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/feature_saved_messages.html.heex:30
@@ -2998,6 +2983,7 @@ msgid "Tab"
 msgstr "Página"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_central.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Tabs"
 msgstr "Separadores"
@@ -3233,7 +3219,7 @@ msgstr "Ferramentas > Sons"
 msgid "Tools > URL Catcher"
 msgstr "Ferramentas > Captador de URLs"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Tradeoff"
 msgstr "Contrapartida"
@@ -3343,7 +3329,7 @@ msgid "Variables"
 msgstr "Variáveis"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:85
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "Chamada de vídeo"
@@ -3418,11 +3404,6 @@ msgstr ""
 "privadas é automaticamente adicionada à lista de notificações. Se a lista "
 "estiver cheia (50 entradas), a entrada mais antiga é removida para criar "
 "espaço. Alterna isto na configuração da lista de notificações."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "When enabled, all P2P traffic is routed through the TURN server (relay), preventing the other user from seeing your real IP address."
-msgstr "Quando ativado, todo o tráfego P2P é encaminhado através do servidor TURN (relay), impedindo o outro utilizador de ver o seu endereço IP real."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_typing_indicator.html.heex:2
 #, elixir-autogen, elixir-format
@@ -4783,7 +4764,7 @@ msgstr "Os canais de entrada automática ficam na sua própria janela e são ace
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:130
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "Sessão P2P"
@@ -5149,11 +5130,6 @@ msgstr "Uma sala que alguém abriu — uma conferência, um espaço, uma sessão
 msgid "Closing a Shared Link"
 msgstr "Fechar um link partilhado"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "In the starting room, open"
-msgstr "Na sala de arranque, abre"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "It goes grey, loses the way in, and becomes the record of what happened: how long the room ran and how many people were in it. In its place is the next plausible thing — the channel a conference happened in, or the game a match was played on. A match that somebody already took says so, because a full match is not a broken link: it stopped working by working."
@@ -5164,7 +5140,7 @@ msgstr "Fica cinzento, perde a entrada e passa a ser o registo do que aconteceu:
 msgid "P2P Sessions in Chat"
 msgstr "Sessões P2P no chat"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "Sala de Partida P2P"
@@ -5173,11 +5149,6 @@ msgstr "Sala de Partida P2P"
 #, elixir-autogen, elixir-format
 msgid "Revoking a link does not delete the card. It goes grey and says the address was closed, so a conversation that explained itself yesterday still explains itself today instead of leaving a bare address behind."
 msgstr "Revogar um link não elimina o cartão. Fica cinzento e diz que o endereço foi fechado, para que uma conversa que ontem se explicava continue a explicar-se hoje, em vez de deixar para trás um endereço solto."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:14
-#, elixir-autogen, elixir-format
-msgid "Route and privacy"
-msgstr "Rota e privacidade"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:35
 #, elixir-autogen, elixir-format
@@ -5198,11 +5169,6 @@ msgstr "O que mostra um cartão em direto"
 #, elixir-autogen, elixir-format
 msgid "What an ended card shows"
 msgstr "O que mostra um cartão terminado"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:15
-#, elixir-autogen, elixir-format
-msgid "and turn the relay on before you press Ready. That is where the route is decided: once the session begins it is fixed for that session, so a connection that has already been negotiated is never quietly re-routed under you. The choice is remembered for your next session, and the Stats section shows whether the relay is carrying the one you are in."
-msgstr "e ativa o relay antes de carregares em Pronto. É aí que a rota é decidida: assim que a sessão começa, fica fixa para essa sessão, para que uma ligação já negociada nunca seja reencaminhada em silêncio nas tuas costas. A escolha fica guardada para a tua próxima sessão, e a secção Estatísticas mostra se o relay está a transportar aquela em que estás."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:11
 #, elixir-autogen, elixir-format
@@ -7159,12 +7125,12 @@ msgstr "Os anexos de imagem são apresentados como miniaturas em linha. Os anexo
 msgid "A channel can have a flag too: the language people speak there, beside the channel's name in its tab, in the conversations list, in the channel list and above the conversation. Its founder chooses it with /cs language followed by a code such as pt_BR, or under Channel Central ▸ Registration ▸ Language, and /cs language none takes it away."
 msgstr "Um canal também pode ter bandeira: a língua que se fala nele, ao lado do nome do canal no separador, na lista de conversas, na lista de canais e por cima da conversa. O fundador escolhe-a com /cs language seguido de um código como pt_BR, ou em Canal Central ▸ Registo ▸ Língua, e /cs language none remove-a."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Performance and Usage Monitoring"
 msgstr "Monitorização de desempenho e utilização"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
@@ -7258,3 +7224,33 @@ msgstr "Enquanto a pessoa está a jogar, aparece também Ver o jogo."
 #, elixir-autogen, elixir-format
 msgid "Your own messages add Edit and Delete; operators add Pin or Unpin."
 msgstr "As tuas próprias mensagens acrescentam Editar e Eliminar; os operadores acrescentam Afixar ou Desafixar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "It hides your address only: if the other person wants theirs hidden, they turn it on too. The traffic stays encrypted end to end, so the relay carries it without being able to read it."
+msgstr "Só esconde o teu endereço: se a outra pessoa quiser esconder o dela, tem de ativar também. O tráfego continua cifrado de ponta a ponta, por isso o relay transporta-o sem o conseguir ler."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "The relay can add latency, because traffic takes a longer path. A direct connection (the default) is faster but shows your address to the other person."
+msgstr "O relay pode adicionar latência, porque o tráfego faz um caminho mais longo. Uma ligação direta (a predefinição) é mais rápida, mas mostra o teu endereço à outra pessoa."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "When you turn it on, your side of the P2P connection goes through our relay (a TURN server), so the other person sees the relay's address instead of yours."
+msgstr "Quando o ativas, a tua parte da ligação P2P passa pelo nosso relay (um servidor TURN), por isso a outra pessoa vê o endereço do relay em vez do teu."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "In the starting room, open %{route} and tick %{relay} before the session starts."
+msgstr "Na sala inicial, abre %{route} e assinala %{relay} antes de a sessão começar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "That is where the route is decided: once the session begins it is fixed for that session, so a connection that has already been negotiated is never quietly re-routed under you. The choice is remembered for your next session on that device, and the Stats section tags the session Relay when your own box was ticked."
+msgstr "É aí que o percurso é decidido: depois de a sessão começar, fica fixo para essa sessão, por isso uma ligação que já tenha sido negociada nunca é redirecionada em silêncio sem que te aperceba. A escolha fica guardada para a tua próxima sessão nesse dispositivo, e a secção Stats marca a sessão como Relay quando a tua própria caixa estava assinalada."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
+msgstr "O reencaminhamento precisa de que o servidor TURN esteja configurado. Se não estiver disponível, a definição indica %{unavailable} e a ligação é direta."

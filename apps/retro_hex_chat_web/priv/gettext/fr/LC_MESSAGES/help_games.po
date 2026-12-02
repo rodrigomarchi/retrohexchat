@@ -2970,11 +2970,6 @@ msgstr "Le premier joueur à 7 éliminations remporte la partie"
 msgid "Flying into the star's danger zone is instant death (scores a point for your opponent)"
 msgstr "Entrer dans la zone de danger de l'étoile est une mort instantanée (cela donne un point à votre adversaire)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_sessions.html.heex:44
-#, elixir-autogen, elixir-format
-msgid "GHOST Command"
-msgstr "Commande GHOST"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_debris_field.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/feature_star_duel.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_star_duel.html.heex:89
@@ -3534,7 +3529,7 @@ msgstr "Prêt, puis Démarrer"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_match_full.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_match_link.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_scores.html.heex:48
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "See also:"
 msgstr "Voir aussi :"
@@ -3630,7 +3625,7 @@ msgid "After a match with somebody"
 msgstr "Après une partie avec quelqu'un"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_scores.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "Game Channels"
 msgstr "Canaux de jeu"
@@ -3761,62 +3756,62 @@ msgstr "Quand quelqu'un prend place, la carte affiche un bouton Regarder."
 msgid "You do not need an account to watch."
 msgstr "Vous n'avez pas besoin de compte pour regarder."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Below the game there is a link to play it yourself and a link to its channel."
 msgstr "Sous la partie, il y a un lien pour y jouer vous-même et un lien vers son canal."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Between two games the page waits, and the next game starts on its own."
 msgstr "Entre deux parties, la page attend, et la partie suivante démarre toute seule."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The page shows the game as it is played, the names of both players and whether the match is live."
 msgstr "La page montre la partie telle qu'elle se joue, les noms des deux joueurs et si la partie est en direct."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "What Watching Shows"
 msgstr "Ce que montre le visionnage"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "After a match, the page lists other matches to watch."
 msgstr "Après une partie, la page liste d'autres parties à regarder."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "In the game room, an arcade machine lists the matches of its game being played now."
 msgstr "Dans la salle de jeux, une borne d'arcade liste les parties de son jeu en cours."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Players can see how many people are watching their match."
 msgstr "Les joueurs peuvent voir combien de personnes regardent leur partie."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "The page of a game also lists the matches being played now."
 msgstr "La page d'un jeu liste aussi les parties en cours."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "They can also copy the link to their match."
 msgstr "Ils peuvent aussi copier le lien vers leur partie."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Where to Find a Match"
 msgstr "Où trouver une partie"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "While Playing"
 msgstr "Pendant la partie"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "You can also find a live match in the channel of its game."
 msgstr "Vous pouvez également trouver une partie en direct dans le canal de son jeu."
@@ -3836,7 +3831,7 @@ msgstr "Une partie privée n'est pas annoncée."
 msgid "The result of a private match stays in the conversation of its two players."
 msgstr "Le résultat d'une partie privée reste dans la conversation de ses deux joueurs."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "In the list of users, the menu of a person who is playing has %{watch}."
 msgstr "Dans la liste des utilisateurs, le menu d'une personne qui joue a %{watch}."
@@ -4906,3 +4901,8 @@ msgstr "Seule une victoire rapporte des points : 10 000 points divisés par le n
 #, elixir-autogen, elixir-format
 msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
 msgstr "Les points ne s'obtiennent qu'en cas de victoire : 10 000 divisés par les minutes affichées sur votre chronomètre, erreurs et indices compris. Plus vous terminez vite, plus vous gagnez de points. Une grille plus difficile rapporte davantage : Moyen ×2, Difficile ×4. Si vous mettez fin à une partie avec End, elle ne rapporte rien."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Between the two players the match travels directly, browser to browser. So that others can watch, the host's browser also sends a small copy of the game, positions and score, through our server to the people watching. It is passed along and not kept. A private match sends no copy."
+msgstr "Entre les deux joueurs, la partie circule directement, de navigateur à navigateur. Pour que d'autres personnes puissent regarder, le navigateur de l'hôte envoie aussi une petite copie du jeu, positions et score, via notre serveur aux personnes qui regardent. Elle est transmise et non conservée. Une partie privée n'envoie aucune copie."

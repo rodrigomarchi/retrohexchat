@@ -570,6 +570,9 @@ test.describe("In-chat P2P session", () => {
 
       // The completed transfer lands as a persisted P2P line in the PM.
       await bob.chat.expectMessageVisible("File transfer completed");
+      // The name travels only between the browsers: the line the server
+      // keeps never carries it.
+      await expect(bob.page.getByText(fileName)).toHaveCount(0);
 
       // A game joins the party on the same connection: switch to Games,
       // propose, accept, play.

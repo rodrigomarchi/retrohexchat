@@ -11,21 +11,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:8
-#, elixir-autogen, elixir-format
-msgid "/sendfile <nickname>"
-msgstr "/sendfile <nickname>"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:19
-#, elixir-autogen, elixir-format
-msgid "Accept"
-msgstr "Accepteren"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:31
-#, elixir-autogen, elixir-format
-msgid "After the transfer, the SHA-256 hash is verified automatically. If it fails, you can try again."
-msgstr "Na de overdracht wordt de SHA-256 hash automatisch geverifieerd. Als het mislukt, kun je het opnieuw proberen."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:6
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:103
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:28
@@ -39,14 +24,9 @@ msgstr "Audiogesprek"
 msgid "Automatic Adaptation"
 msgstr "Automatische aanpassing"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:45
-#, elixir-autogen, elixir-format
-msgid "Blocked extensions: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .js, among others. Maximum size is configurable by the server (default: 500 MB)."
-msgstr "Geblokkeerde extensies: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .js, onder andere. De maximale grootte is instelbaar door de server (standaard: 500 MB)."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_conference.html.heex:99
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Call Quality"
@@ -81,7 +61,7 @@ msgid "End Call"
 msgstr "Gesprek beëindigen"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:67
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
 msgstr "Bestandsoverdracht"
@@ -91,7 +71,7 @@ msgstr "Bestandsoverdracht"
 msgid "If a device is disconnected during a call, the system automatically falls back to the default device and displays a notification."
 msgstr "Als een apparaat tijdens een gesprek wordt losgekoppeld, valt het systeem automatisch terug naar het standaardapparaat en geeft een melding weer."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "If the connection drops briefly, the transfer pauses automatically and resumes when the connection is re-established."
 msgstr "Als de verbinding kort valt, wordt de overdracht automatisch onderbroken en hervat wanneer de verbinding wordt hersteld."
@@ -107,7 +87,7 @@ msgstr "Klik in de P2P-sessie op"
 msgid "Indicators"
 msgstr "Indicatoren"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Integrity Check"
 msgstr "Integriteitscontrole"
@@ -140,12 +120,7 @@ msgstr "Dempen"
 msgid "Mute/Unmute Microphone"
 msgstr "Mute/Unmute Microfoon"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Or in the P2P session, click"
-msgstr "Of klik in de P2P-sessie op"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Pause and Resume"
 msgstr "Pauzeren en hervatten"
@@ -166,7 +141,7 @@ msgstr "Beeld-in-beeld"
 msgid "Privacy Settings"
 msgstr "Privacyinstellingen"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Progress"
 msgstr "Voortgang"
@@ -176,28 +151,23 @@ msgstr "Voortgang"
 msgid "Quality Indicator"
 msgstr "Kwaliteitsindicator"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Receiving"
 msgstr "Ontvangen"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:20
-#, elixir-autogen, elixir-format
-msgid "Reject"
-msgstr "Weigeren"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Restrictions"
 msgstr "Beperkingen"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:101
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:23
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "See Also"
@@ -208,17 +178,12 @@ msgstr "Zie ook"
 msgid "Selecting Devices"
 msgstr "Apparaten selecteren"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Send File"
-msgstr "Bestand verzenden"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Send files directly to another user via a peer-to-peer connection (WebRTC DataChannel)."
 msgstr "Verzend bestanden rechtstreeks naar een andere gebruiker via een peer-to-peer-verbinding (WebRTC DataChannel)."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Sending a File"
 msgstr "Een bestand verzenden"
@@ -238,11 +203,6 @@ msgstr "Een gesprek starten"
 msgid "Starting a Video Call"
 msgstr "Een videogesprek starten"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:24
-#, elixir-autogen, elixir-format
-msgid "The progress bar shows: percentage, speed, and estimated time. You can cancel at any time."
-msgstr "De voortgangsbalk toont: percentage, snelheid en geschatte tijd. Je kunt op elk moment annuleren."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Turn Camera Off"
@@ -257,7 +217,7 @@ msgstr "Camera uitzetten/On"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:66
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "Videogesprek"
@@ -267,12 +227,7 @@ msgstr "Videogesprek"
 msgid "WebRTC automatically adjusts the resolution and framerate based on network conditions."
 msgstr "WebRTC past automatisch de resolutie en framesnelheid aan op basis van netwerkomstandigheden."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "When you receive an offer, you see the file name and size. Click"
-msgstr "Wanneer je een aanbod ontvangt, zie je de bestandsnaam en -grootte. Klik op"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:11
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "and select the file."
 msgstr "en selecteer het bestand."
@@ -293,13 +248,13 @@ msgid "to pop the remote video into a floating window that stays visible while n
 msgstr "om de video van de deelnemer op afstand in een zwevend venster te plaatsen dat zichtbaar blijft terwijl je naar andere tabbladen gaat."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:56
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "/p2p"
 msgstr "/p2p"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:107
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "Connection Diagram"
 msgstr "Verbindingsschema"
@@ -434,9 +389,9 @@ msgstr "Moderatie"
 msgid "One Connection, Every Feature"
 msgstr "Eén verbinding, elke functie"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:37
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:27
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "P2P Sessions in Chat"
 msgstr "P2P-sessies in de chat"
@@ -485,8 +440,8 @@ msgstr "Schermdelen"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_conference.html.heex:97
 #: lib/retro_hex_chat_web/controllers/help_content/feature_conference_share.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/feature_conference_tab.html.heex:17
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:35
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/feature_share_revoke.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "See also:"
@@ -511,11 +466,6 @@ msgstr "Statistieken"
 #, elixir-autogen, elixir-format
 msgid "The header and status bar show call duration, quality, active facets and relay privacy. The peer list is intentionally compact because P2P is always one-to-one."
 msgstr "De header en statusbalk tonen de gespreksduur, kwaliteit, actieve facetten en relayprivacy. De deelnemerslijst is bewust compact omdat P2P altijd een-op-een is."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "The header shows the peer, session state, browser/WebRTC state, peer online state, active call/file/game facets and whether the privacy relay is active."
-msgstr "The header shows the peer, session state, browser/WebRTC state, peer online state, active call/file/game facets and whether the privacy relay is active."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_conference.html.heex:58
 #, elixir-autogen, elixir-format
@@ -568,7 +518,7 @@ msgid ". Either peer can start or stop their own microphone independently; if yo
 msgstr ". Elke peer kan zijn eigen microfoon onafhankelijk starten of stoppen; als je peer als eerste media start, opent je sectie Gesprek en neem je automatisch deel."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:48
-#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:72
 #, elixir-autogen, elixir-format
@@ -640,15 +590,15 @@ msgid "One window at a time"
 msgstr "Eén venster tegelijk"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "P2P Session in Its Own Tab"
 msgstr "P2P-sessie op een eigen tabblad"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:26
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "P2P-startruimte"
@@ -662,11 +612,6 @@ msgstr "Op Gereed drukken bewaart de gekozen apparaten en vertelt de andere kant
 #, elixir-autogen, elixir-format
 msgid "Ready is two things at once"
 msgstr "Gereed betekent twee dingen tegelijk"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:26
-#, elixir-autogen, elixir-format
-msgid "Route and privacy"
-msgstr "Route en privacy"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:10
 #, elixir-autogen, elixir-format
@@ -758,11 +703,6 @@ msgstr "Gebruik binnen de conferentie de indelingsknoppen om te wisselen tussen 
 msgid "More than one, one tab each"
 msgstr "Meerdere tegelijk, elk een tabblad"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:28
-#, elixir-autogen, elixir-format
-msgid "Open Route and privacy to force the connection through the relay, which hides your IP address from the other side at the cost of some latency. It is only available when this server has a relay configured, and the starting room is where it is decided: once the session begins, the route is fixed for it. The choice is remembered for the next one."
-msgstr "Open Route en privacy om de verbinding via de relay te laten lopen; dat verbergt je IP-adres voor de andere kant, ten koste van wat vertraging. Het is alleen beschikbaar wanneer deze server een relay ingesteld heeft, en in de startkamer wordt erover beslist: zodra de sessie begint, ligt de route ervoor vast. De keuze wordt onthouden voor de volgende."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "The P2P Session is the connection behind /p2p: one direct link between two people that hosts a call, file transfers and games all at the same time. It lives at an address of its own, and the console on that page is where every part of it is operated."
@@ -823,11 +763,6 @@ msgstr "Zolang een sessie bestaat, toont het gesprek er een badge voor: hoe ver 
 msgid "You can hold a session with several people at the same time, each in a tab of its own. The only session refused is a second one with somebody you already have one with. Nothing has to be ended to start another."
 msgstr "Je kunt tegelijk met meerdere mensen een sessie hebben, elk in een eigen tabblad. De enige sessie die geweigerd wordt, is een tweede met iemand met wie je er al een hebt. Er hoeft niets beëindigd te worden om een andere te beginnen."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "A session can only be live in one of your windows. Opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here — which is why the conversation offers a way to the tab you already have instead of a second one. Closing the tab is not the same as ending the session: you have about half a minute to come back to the address before it closes itself. Only End session, which asks first, is final straight away."
-msgstr "Een sessie kan maar in één van je vensters actief zijn. Als je de sessie ergens anders opent, wordt ze daarheen verplaatst, en het venster dat haar kwijtraakte meldt dat en biedt Haal terug naar hier aan — daarom biedt het gesprek een weg naar het tabblad dat je al hebt in plaats van naar een tweede. Het tabblad sluiten is niet hetzelfde als de sessie beëindigen: je hebt ongeveer een halve minuut om terug te keren naar het adres voordat de sessie zichzelf sluit. Alleen Sessie beëindigen, dat eerst om bevestiging vraagt, is meteen definitief."
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Shift+. toggles screen sharing when the P2P Session Console is focused. A shared screen automatically favors the focus layout."
@@ -837,11 +772,6 @@ msgstr "Ctrl+Shift+. schakelt het delen van het scherm in of uit als de P2P-sess
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Shift+Q in the focused P2P Session Console ends only the call media. End P2P session, at the top of the console, ends the whole session and asks before it does."
 msgstr "Ctrl+Shift+Q in de P2P-sessieconsole met focus beëindigt alleen de gespreksmedia. P2P-sessie beëindigen, bovenaan de console, beëindigt de hele sessie en vraagt eerst om bevestiging."
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:28
-#, elixir-autogen, elixir-format
-msgid "End Call stops the media and leaves the session standing for files, games and statistics. End P2P session, at the top of the console, ends the whole thing and asks first. Closing the browser tab is neither: the other side is told you dropped, and you have about half a minute to come back to the address before the session closes itself."
-msgstr "Gesprek beëindigen stopt de media en laat de sessie staan voor bestanden, spellen en statistieken. P2P-sessie beëindigen, bovenaan de console, beëindigt het geheel en vraagt eerst om bevestiging. Het browsertabblad sluiten is geen van beide: de andere kant krijgt te horen dat je bent weggevallen, en je hebt ongeveer een halve minuut om terug te keren naar het adres voordat de sessie zichzelf sluit."
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:20
 #, elixir-autogen, elixir-format
@@ -987,3 +917,163 @@ msgstr "Twee indelingen: Focus zet het beeld van de ander voorop met het jouwe i
 #, elixir-autogen, elixir-format
 msgid "With the P2P Session Console focused, Ctrl+Shift+ArrowRight switches layout and Ctrl+Shift+ArrowDown cycles self-view."
 msgstr "Met de P2P-sessieconsole in focus wisselt Ctrl+Shift+ArrowRight van indeling en wisselt Ctrl+Shift+ArrowDown door de weergaven van je eigen beeld."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "A second file picked while one is still going waits its turn and starts on its own."
+msgstr "Een tweede bestand dat wordt gekozen terwijl er nog een bezig is, wacht op zijn beurt en start vanzelf."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "After the transfer, the SHA-256 hash is verified automatically."
+msgstr "Na de overdracht wordt de SHA-256-hash automatisch geverifieerd."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "Devices and time"
+msgstr "Apparaten en tijd"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "In the P2P session, open the Files section and drop a file on it, or click"
+msgstr "Open in de P2P-sessie het gedeelte Bestanden en laat een bestand erop vallen, of klik op"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "It picks up from the pieces that are missing, as long as the page stays open: a reload starts over."
+msgstr "Het gaat verder met de stukjes die nog ontbreken, zolang de pagina open blijft: bij opnieuw laden begint het van voren af aan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "Program and script files cannot be sent: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .vbe, .js, .jse, .wsf, .wsh, .ps1 and .reg."
+msgstr "Programma- en scriptbestanden kunnen niet worden verzonden: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .vbe, .js, .jse, .wsf, .wsh, .ps1 en .reg."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "The card shows how far the transfer has come, its speed and the file's size. Either side can cancel at any time."
+msgstr "De kaart toont hoe ver de overdracht is, de snelheid en de grootte van het bestand. Beide kanten kunnen op elk moment annuleren."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "The file, its name and its size travel only between the two browsers, encrypted: the server never sees any of them."
+msgstr "Het bestand, de naam en de grootte gaan alleen tussen de twee browsers heen en weer, versleuteld: de server ziet er niets van."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "The header shows the peer, session state, browser/WebRTC state, peer online state, active call/file/game facets and a Relay tag when you turned your privacy relay on. The tag follows your own setting: it does not say whether the other person relays their side."
+msgstr "De kop toont de peer, de sessiestatus, de status van browser/WebRTC, of de peer online is, de actieve gespreks-, bestands- en spelfacetten en een Relay-label wanneer je je privacyrelay hebt aangezet. Het label volgt jouw eigen instelling: het zegt niet of de andere persoon zijn of haar kant via de relay stuurt."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "The largest file is set by the server and shown in the Files section (500 MB unless changed)."
+msgstr "Het grootste bestand wordt door de server bepaald en getoond in het gedeelte Bestanden (500 MB tenzij gewijzigd)."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "The room waits fifteen minutes for both of you, and warns at ten; after that the session closes."
+msgstr "De ruimte wacht vijftien minuten op jullie allebei en waarschuwt na tien; daarna wordt de sessie gesloten."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "When the connection drops"
+msgstr "Wanneer de verbinding wegvalt"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "— how many times the received video stopped for a moment."
+msgstr "— hoe vaak de ontvangen video even is blijven hangen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "— how much the connection can carry right now, in kilobits per second."
+msgstr "— hoeveel de verbinding op dit moment kan dragen, in kilobits per seconde."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "A dropped connection is retried on its own, three times, a few seconds apart."
+msgstr "Een weggevallen verbinding wordt vanzelf opnieuw geprobeerd, drie keer, met een paar seconden ertussen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "If it fails, the sender can press %{retry} to send the file once more."
+msgstr "Als het mislukt, kan de afzender op %{retry} drukken om het bestand nog een keer te verzenden."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "If that does not bring it back, the console says %{attention} and offers %{retry} and %{end}."
+msgstr "Als dat de verbinding niet herstelt, meldt de console %{attention} en biedt %{retry} en %{end} aan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "Tick %{microphone} or %{camera} to decide whether your microphone and camera are on when the call begins; you can switch either one during the call."
+msgstr "Vink %{microphone} of %{camera} aan om te bepalen of je microfoon en camera aan staan als het gesprek begint; je kunt ze tijdens het gesprek allebei in- of uitschakelen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "When you receive an offer, you see the file name and size. Click %{accept} to take it, or %{cancel} to turn it down."
+msgstr "Wanneer je een aanbod ontvangt, zie je de bestandsnaam en de grootte. Klik op %{accept} om het te accepteren, of op %{cancel} om het af te wijzen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "%{audio} and %{video} show the call."
+msgstr "%{audio} en %{video} tonen het gesprek."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "%{end}, at the top of the console, ends the whole session and asks first."
+msgstr "%{end}, bovenaan de console, beëindigt de hele sessie en vraagt eerst om bevestiging."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "%{game} and %{file} show their data channels: status, what was sent and received, and how many messages."
+msgstr "%{game} en %{file} tonen hun datakanalen: de status, wat er is verzonden en ontvangen, en hoeveel berichten het er zijn."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "%{leave} ends the call, and the session stays open for files, games and statistics."
+msgstr "%{leave} beëindigt het gesprek, en de sessie blijft open voor bestanden, spellen en statistieken."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:80
+#, elixir-autogen, elixir-format
+msgid "%{network} holds the connection and its %{recovery} rows: whether a reconnection is under way, why, and which attempt it is."
+msgstr "%{network} bevat de verbinding en de bijbehorende %{recovery}-rijen: of er een herverbinding bezig is, waarom, en de hoeveelste poging het is."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "A session can only be live in one of your windows. Opening it somewhere else moves it there, and the window that lost it says so and offers %{back}."
+msgstr "Een sessie kan maar in één van je vensters live zijn. Als je hem ergens anders opent, verhuist hij daarheen, en het venster dat hem kwijt is, meldt dat en biedt %{back} aan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Closing the browser tab is neither: the other side is told you dropped, and you have about half a minute to come back to the address before the session closes itself."
+msgstr "Het browsertabblad sluiten is geen van beide: de andere kant krijgt te horen dat je bent weggevallen, en je hebt ongeveer een halve minuut om naar het adres terug te keren voordat de sessie zichzelf sluit."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Only %{end}, which asks first, is final straight away."
+msgstr "Alleen %{end}, dat eerst om bevestiging vraagt, is meteen definitief."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "Open %{route} and tick %{relay} to send your side of the connection through the relay."
+msgstr "Open %{route} en vink %{relay} aan om jouw kant van de verbinding via de relay te sturen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "That is why the conversation offers a way to the tab you already have instead of a second one. Closing the tab is not the same as ending the session: you have about half a minute to come back to the address before it closes itself."
+msgstr "Daarom biedt het gesprek een weg naar het tabblad dat je al hebt in plaats van een tweede. Het tabblad sluiten is niet hetzelfde als de sessie beëindigen: je hebt ongeveer een halve minuut om naar het adres terug te keren voordat de sessie zichzelf sluit."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "The %{mini} button at the top of the console shrinks the call to a small window. Press it again, or open %{files}, %{games} or %{stats}, to bring the console back to its full size."
+msgstr "De knop %{mini} bovenaan de console verkleint het gesprek tot een klein venster. Druk er nogmaals op, of open %{files}, %{games} of %{stats}, om de console weer op volle grootte te zetten."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "The relay hides your IP address from the other side at the cost of some latency. It hides yours only: the other person ticks it for theirs. It is only available when this server has a relay configured, and the starting room is where it is decided: once the session begins, the route is fixed for it. The choice is remembered for the next one."
+msgstr "De relay verbergt je IP-adres voor de andere kant, ten koste van wat vertraging. Hij verbergt alleen het jouwe: de andere persoon vinkt het voor zijn of haar eigen adres aan. Hij is alleen beschikbaar als deze server een relay heeft ingesteld, en de startruimte is waar dat wordt bepaald: zodra de sessie begint, ligt de route ervoor vast. De keuze wordt onthouden voor de volgende keer."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "— whether the video comes from a camera or from screen sharing."
+msgstr "— of de video van een camera komt of van schermdeling."

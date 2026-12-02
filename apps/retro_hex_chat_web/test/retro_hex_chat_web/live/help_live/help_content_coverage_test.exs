@@ -49,6 +49,21 @@ defmodule RetroHexChatWeb.HelpLive.HelpContentCoverageTest do
     assert failures == []
   end
 
+  # A link to a topic that does not exist renders and leads nowhere, so every
+  # topic named by a page's links or by its see-also must be a real one.
+  test "every topic link in help content and see-also names a topic that exists" do
+    ids = MapSet.new(HelpTopics.all_topics(), & &1.id)
+
+    dangling =
+      for topic <- HelpTopics.all_topics(),
+          target <- linked_topics(topic.id) ++ List.wrap(Map.get(topic, :see_also)),
+          not MapSet.member?(ids, target),
+          uniq: true,
+          do: {topic.id, target}
+
+    assert dangling == []
+  end
+
   # A topic is a public page a search engine judges on its own text. Below
   # this many words of its own it reads as thin, and every language inherits
   # the English length.
@@ -63,6 +78,14 @@ defmodule RetroHexChatWeb.HelpLive.HelpContentCoverageTest do
 
     assert thin == [],
            "topics under #{@min_words} words: #{inspect(Enum.sort_by(thin, &elem(&1, 1)))}"
+  end
+
+  defp linked_topics(id) do
+    %{id: id}
+    |> HelpHelpers.render_topic_content()
+    |> rendered_to_string()
+    |> then(&Regex.scan(~r{href="[^"]*/chat/help/([a-z0-9-]+)}, &1, capture: :all_but_first))
+    |> List.flatten()
   end
 
   defp topic_words(id) do

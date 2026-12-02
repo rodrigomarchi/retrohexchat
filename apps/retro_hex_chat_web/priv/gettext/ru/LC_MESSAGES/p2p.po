@@ -36,7 +36,8 @@ msgstr "(вы)"
 msgid "0 B/s"
 msgstr "0 B/s"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:125
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:149
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Accept"
 msgstr "Принять"
@@ -46,24 +47,25 @@ msgstr "Принять"
 msgid "Audio Call"
 msgstr "Аудиозвонок"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:134
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:167
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:163
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:349
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Отмена"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:159
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:192
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr "Отменено"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:162
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:195
 #, elixir-autogen, elixir-format
 msgid "Cancelled by %{nickname}"
 msgstr "Отменено %{nickname}"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:91
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:108
 #, elixir-autogen, elixir-format
 msgid "Complete"
 msgstr "Завершено"
@@ -88,7 +90,7 @@ msgid "Disconnected"
 msgstr "Отключено"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:706
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:108
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:125
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed"
@@ -107,13 +109,13 @@ msgstr "Файл"
 msgid "In Call"
 msgstr "В звонке"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:111
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:128
 #, elixir-autogen, elixir-format
 msgid "Pending..."
 msgstr "Ожидает..."
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:910
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:157
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:190
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:331
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:256
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:578
@@ -124,7 +126,7 @@ msgstr "Готово"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:910
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:917
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:143
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:176
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:341
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:344
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:260
@@ -144,12 +146,12 @@ msgstr "Переподключение"
 msgid "Reconnecting (%{attempt}/3)"
 msgstr "Переподключение (%{attempt}/3)"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:101
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:118
 #, elixir-autogen, elixir-format
 msgid "Rejected"
 msgstr "Отклонено"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:142
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:175
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:338
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:347
 #, elixir-autogen, elixir-format
@@ -294,6 +296,7 @@ msgid "Camera preview is off"
 msgstr "Предпросмотр камеры отключен"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:202
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Capacity"
 msgstr "Вместимость"
@@ -392,6 +395,7 @@ msgid "Frames per second of the received video. Higher is smoother."
 msgstr "Кадров в секунду у принимаемого видео. Чем больше, тем плавнее."
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:371
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Freezes"
 msgstr "Зависания"
@@ -490,6 +494,7 @@ msgid "Microphone"
 msgstr "Микрофон"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:581
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:47
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:63
 #, elixir-autogen, elixir-format
 msgid "Mini call window"
@@ -584,6 +589,8 @@ msgid "Preview"
 msgstr "Предпросмотр"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:322
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Privacy relay"
 msgstr "Ретрансляция для конфиденциальности"
@@ -619,6 +626,7 @@ msgid "Resolution of the received video, in pixels."
 msgstr "Разрешение получаемого видео в пикселях."
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:483
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:43
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:304
 #, elixir-autogen, elixir-format
 msgid "Retry"
@@ -691,6 +699,7 @@ msgid "Show self view as tile"
 msgstr "Показать свою камеру плиткой"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:336
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Source"
 msgstr "Источник"
@@ -711,11 +720,13 @@ msgid "Start P2P media"
 msgstr "Запустить P2P-медиа"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:233
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Start with camera"
 msgstr "Начать с камеры"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:226
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Start with microphone"
 msgstr "Начать с микрофона"
@@ -799,6 +810,7 @@ msgstr "собеседник"
 msgid "Direct P2P topology"
 msgstr "Прямая P2P-топология"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:44
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:313
 #, elixir-autogen, elixir-format
 msgid "End"
@@ -876,7 +888,7 @@ msgstr "%{state} / отправлено: %{sent} / получено: %{received}
 msgid "%{state} / %{source}"
 msgstr "%{state} / %{source}"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:120
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:144
 #, elixir-autogen, elixir-format
 msgid "Accept incoming file"
 msgstr "Принять входящий файл"
@@ -896,11 +908,12 @@ msgstr "Автоматическое восстановление не удал�
 msgid "Both live"
 msgstr "Оба в эфире"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:129
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:162
 #, elixir-autogen, elixir-format
 msgid "Cancel file transfer"
 msgstr "Отменить передачу файла"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:42
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:340
 #, elixir-autogen, elixir-format
 msgid "Connection needs attention"
@@ -948,7 +961,7 @@ msgstr "Игра в эфире"
 msgid "Health"
 msgstr "Состояние"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:146
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:179
 #, elixir-autogen, elixir-format
 msgid "Incoming file offer"
 msgstr "Входящее предложение файла"
@@ -999,7 +1012,7 @@ msgstr "Ретрансляция включена"
 msgid "Relay unavailable"
 msgstr "Ретрансляция недоступна"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:149
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:182
 #, elixir-autogen, elixir-format
 msgid "Resuming transfer"
 msgstr "Возобновление передачи"
@@ -1015,6 +1028,7 @@ msgid "Retrying the peer connection, attempt %{attempt} of 3."
 msgstr "Повторное подключение к собеседнику, попытка %{attempt} из 3."
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:288
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Route and privacy"
 msgstr "Маршрут и конфиденциальность"
@@ -1024,32 +1038,32 @@ msgstr "Маршрут и конфиденциальность"
 msgid "The P2P media connection failed. Retry or end the session."
 msgstr "Не удалось установить P2P-медиасоединение. Повторите попытку или завершите сеанс."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:151
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:184
 #, elixir-autogen, elixir-format
 msgid "Transfer cancelled"
 msgstr "Передача отменена"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:150
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:183
 #, elixir-autogen, elixir-format
 msgid "Transfer complete"
 msgstr "Передача завершена"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:155
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:188
 #, elixir-autogen, elixir-format
 msgid "Transfer failed"
 msgstr "Передача не удалась"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:147
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:180
 #, elixir-autogen, elixir-format
 msgid "Transfer in progress"
 msgstr "Идёт передача"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:148
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:181
 #, elixir-autogen, elixir-format
 msgid "Transfer paused"
 msgstr "Передача приостановлена"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:152
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:185
 #, elixir-autogen, elixir-format
 msgid "Transfer rejected"
 msgstr "Передача отклонена"
@@ -1059,7 +1073,7 @@ msgstr "Передача отклонена"
 msgid "Trying to restore the peer connection."
 msgstr "Пытаемся восстановить соединение с собеседником."
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:145
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:178
 #, elixir-autogen, elixir-format
 msgid "Waiting for the peer to accept"
 msgstr "Ожидание принятия собеседником"
@@ -1403,3 +1417,14 @@ msgstr "Играть снова"
 #, elixir-autogen, elixir-format
 msgid "The match did not start."
 msgstr "Матч не начался."
+
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:153
+#, elixir-autogen, elixir-format
+msgid "Send the file again"
+msgstr "Отправьте файл ещё раз"
+
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:158
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "Повторить попытку"

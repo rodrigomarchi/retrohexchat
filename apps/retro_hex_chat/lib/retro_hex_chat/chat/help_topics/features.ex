@@ -1663,7 +1663,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
               "a time — opening it somewhere else moves it there, and the window that lost " <>
               "it says so and offers Bring it back here, which is why the chat offers a " <>
               "way to the tab you already have instead of a second one. Closing the tab is " <>
-              "not ending the session; only End session, which asks first, is final."
+              "not ending the session; only End P2P session, which asks first, is final."
           ),
         see_also: ["feature-p2p-in-chat", "feature-p2p-starting-room"]
       },
@@ -1715,7 +1715,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "The Network panel during a call shows live connection health (a MOS score), latency, jitter, packet loss, up/download bitrate, video resolution and frame rate, and whether quality is limited by CPU or bandwidth. Collapse it with the toolbar button. See also: Call Quality, Connection Diagram."
+            "The Stats section of a P2P session shows live connection health (a MOS score), latency, jitter, packet loss and capacity for the whole session, and, per tab, the call's audio and video, the game and the file transfer. See also: Call Quality, Connection Diagram."
           )
       },
       %{
@@ -1725,7 +1725,6 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         keywords: [
           "file",
           "transfer",
-          "sendfile",
           "drag",
           "drop",
           "hash",
@@ -1753,6 +1752,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           "ip",
           "hide",
           "private mode",
+          "privacy relay",
           "telemetry",
           "monitoring",
           "performance",
@@ -1763,7 +1763,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "Enable TURN-only relay mode to hide your IP address during peer-to-peer connections."
+            "Turn on the Privacy relay in a P2P session's starting room to hide your IP address from the other person."
           )
       },
       %{

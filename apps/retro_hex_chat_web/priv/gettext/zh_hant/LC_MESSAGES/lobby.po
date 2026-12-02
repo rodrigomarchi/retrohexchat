@@ -37,6 +37,7 @@ msgid "Back to games"
 msgstr "返回遊戲"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:119
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Browse files"
 msgstr "瀏覽檔案"
@@ -76,11 +77,6 @@ msgstr "平手。"
 #, elixir-autogen, elixir-format
 msgid "End game"
 msgstr "結束遊戲"
-
-#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:149
-#, elixir-autogen, elixir-format
-msgid "File transfer completed: %{name}"
-msgstr "檔案傳輸完成：%{name}"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:302
 #, elixir-autogen, elixir-format
@@ -168,8 +164,8 @@ msgstr "%{peer} 想玩"
 msgid "Accept game invite"
 msgstr "接受遊戲邀請"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:154
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:158
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:153
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:156
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Active"
@@ -189,7 +185,7 @@ msgstr "取消"
 msgid "Cancel game invite"
 msgstr "取消遊戲邀請"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:151
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:150
 #, elixir-autogen, elixir-format
 msgid "Check file"
 msgstr "檢查檔案"
@@ -216,7 +212,7 @@ msgstr "檔案"
 msgid "Games"
 msgstr "遊戲"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:152
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:151
 #, elixir-autogen, elixir-format
 msgid "Incoming"
 msgstr "收到"
@@ -226,12 +222,12 @@ msgstr "收到"
 msgid "Max %{size} MB"
 msgstr "最大 %{size} MB"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:153
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:152
 #, elixir-autogen, elixir-format
 msgid "Offering"
 msgstr "提供中"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:155
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:154
 #, elixir-autogen, elixir-format
 msgid "Paused"
 msgstr "已暫停"
@@ -247,7 +243,7 @@ msgstr "對方 %{peer}"
 msgid "Preparing file transfer."
 msgstr "正在準備檔案傳輸。"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:160
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:158
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:135
 #, elixir-autogen, elixir-format
 msgid "Ready"
@@ -268,16 +264,11 @@ msgstr "遊戲進行期間,通話會保持連線。"
 msgid "Waiting for P2P connection"
 msgstr "等待 P2P 連線"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:148
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:147
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:341
 #, elixir-autogen, elixir-format
 msgid "peer"
 msgstr "對方"
-
-#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:218
-#, elixir-autogen, elixir-format
-msgid "Queued for after the current transfer: %{name}"
-msgstr "排在目前傳輸之後：%{name}"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:726
 #, elixir-autogen, elixir-format
@@ -303,3 +294,13 @@ msgstr "生命用完了。"
 #, elixir-autogen, elixir-format
 msgid "Rematch"
 msgstr "再戰"
+
+#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:224
+#, elixir-autogen, elixir-format
+msgid "A file is queued for after the current transfer."
+msgstr "檔案已排入佇列，將在目前的傳輸完成後處理。"
+
+#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:155
+#, elixir-autogen, elixir-format
+msgid "File transfer completed."
+msgstr "檔案傳輸完成。"

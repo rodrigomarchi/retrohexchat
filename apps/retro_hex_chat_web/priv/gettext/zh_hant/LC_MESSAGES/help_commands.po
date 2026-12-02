@@ -1900,7 +1900,7 @@ msgstr "進入聊天頻道以讀取和傳送訊息。如果該頻道尚不存在
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:36
@@ -1928,7 +1928,7 @@ msgstr "進入聊天頻道以讀取和傳送訊息。如果該頻道尚不存在
 msgid "Examples"
 msgstr "範例"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
 msgstr "檔案傳輸"
@@ -2626,7 +2626,7 @@ msgstr "排程一個指令在延遲後執行,也可選擇以固定間隔重複�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:38
@@ -4428,7 +4428,7 @@ msgstr "轉讓所有權"
 msgid "User Lookup"
 msgstr "使用者查詢"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "視訊通話"
@@ -4513,7 +4513,7 @@ msgstr "— 選填的時間長度,例如 30s、5m、1h 或 1d。省略則為永�
 msgid "Open a P2P Session with another user: a single persistent peer-to-peer connection that hosts every feature at once — an audio or video call, file transfers, and games — all running at the same time."
 msgstr "與另一位使用者開啟 P2P 工作階段:單一持續的點對點連線,可同時承載所有功能,包括音訊或視訊通話、檔案傳輸與遊戲,全部同時執行。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "P2P 工作階段"
@@ -4606,25 +4606,20 @@ msgstr "— 將整個系統恢復原廠設定。會銷毀所有資料（使用�
 msgid "— Server configuration; registration is reset to open"
 msgstr "— 伺服器設定；註冊會重設為開放"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "/p2p Alice /p2p Bob"
 msgstr "/p2p Alice /p2p Bob"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "P2P Sessions in Chat"
 msgstr "P2P 聊天對話"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "P2P 起始聊天室"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "You can hold sessions with several people at once. Only a second session with the same person is refused."
-msgstr "你可以同時和好幾個人進行工作階段。只有與同一個人的第二個工作階段會被拒絕。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:16
 #, elixir-autogen, elixir-format
@@ -5718,3 +5713,18 @@ msgstr "觀看頻譜或示波器,並用等化器調整音色"
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop the channel"
 msgstr "只有建立者可以刪除頻道"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "An invitation nobody answers expires after five minutes. You can open at most five sessions or match links in ten minutes."
+msgstr "無人回應的邀請會在五分鐘後失效。你在十分鐘內最多可以開啟五個工作階段或對戰連結。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Someone who ignores you entirely, or ignores your invites, cannot be invited, and cannot invite you; ignoring someone during a session ends it."
+msgstr "若有人完全忽略你,或忽略你的邀請,就無法邀請他們,他們也無法邀請你;在工作階段進行中忽略對方,會結束該工作階段。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "You can hold sessions with several people at once. Asking for a second session with someone you already have one with posts the open session's card again instead of starting another."
+msgstr "你可以同時與多人進行工作階段。若向已經有工作階段的對象再次要求開啟第二個工作階段,系統會重新發布進行中工作階段的資訊卡,而不會另外開啟新的工作階段。"

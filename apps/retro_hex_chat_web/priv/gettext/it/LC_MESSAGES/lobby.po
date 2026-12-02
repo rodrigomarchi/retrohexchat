@@ -37,6 +37,7 @@ msgid "Back to games"
 msgstr "Torna ai giochi"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:119
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Browse files"
 msgstr "Sfoglia i file"
@@ -76,11 +77,6 @@ msgstr "Disegna."
 #, elixir-autogen, elixir-format
 msgid "End game"
 msgstr "Fine gioco"
-
-#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:149
-#, elixir-autogen, elixir-format
-msgid "File transfer completed: %{name}"
-msgstr "Trasferimento file completato: %{name}"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:302
 #, elixir-autogen, elixir-format
@@ -170,8 +166,8 @@ msgstr "%{peer} vuole giocare"
 msgid "Accept game invite"
 msgstr "Accettare invito di gioco"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:154
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:158
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:153
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:156
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Attivo"
@@ -191,7 +187,7 @@ msgstr "Annulla"
 msgid "Cancel game invite"
 msgstr "Annulla invito di gioco"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:151
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:150
 #, elixir-autogen, elixir-format
 msgid "Check file"
 msgstr "Controllare il file"
@@ -218,7 +214,7 @@ msgstr "File"
 msgid "Games"
 msgstr "Giochi"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:152
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:151
 #, elixir-autogen, elixir-format
 msgid "Incoming"
 msgstr "In arrivo"
@@ -228,12 +224,12 @@ msgstr "In arrivo"
 msgid "Max %{size} MB"
 msgstr "Massimo %{size} MB"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:153
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:152
 #, elixir-autogen, elixir-format
 msgid "Offering"
 msgstr "Offerte"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:155
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:154
 #, elixir-autogen, elixir-format
 msgid "Paused"
 msgstr "In pausa"
@@ -249,7 +245,7 @@ msgstr "Contatto %{peer}"
 msgid "Preparing file transfer."
 msgstr "Preparare il trasferimento di file."
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:160
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:158
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:135
 #, elixir-autogen, elixir-format
 msgid "Ready"
@@ -270,16 +266,11 @@ msgstr "La chiamata rimane attiva mentre il gioco funziona."
 msgid "Waiting for P2P connection"
 msgstr "In attesa di connessione P2P"
 
-#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:148
+#: lib/retro_hex_chat_web/components/ui/lobby/file_panel.ex:147
 #: lib/retro_hex_chat_web/components/ui/lobby/game_panel.ex:341
 #, elixir-autogen, elixir-format
 msgid "peer"
 msgstr "pari"
-
-#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:218
-#, elixir-autogen, elixir-format
-msgid "Queued for after the current transfer: %{name}"
-msgstr "In coda dopo il trasferimento in corso: %{name}"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:726
 #, elixir-autogen, elixir-format
@@ -305,3 +296,13 @@ msgstr "Fuori dalle vite."
 #, elixir-autogen, elixir-format
 msgid "Rematch"
 msgstr "Rivincita"
+
+#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:224
+#, elixir-autogen, elixir-format
+msgid "A file is queued for after the current transfer."
+msgstr "Un file è stato messo in coda dopo il trasferimento corrente."
+
+#: lib/retro_hex_chat_web/live/p2p_live/components/p2p_file_island.ex:155
+#, elixir-autogen, elixir-format
+msgid "File transfer completed."
+msgstr "Trasferimento del file completato."

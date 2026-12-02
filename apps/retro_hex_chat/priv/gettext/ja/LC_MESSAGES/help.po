@@ -950,11 +950,6 @@ msgstr "絵文字ピッカー"
 msgid "Empty States"
 msgstr "空の状態"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
-#, elixir-autogen, elixir-format
-msgid "Enable TURN-only relay mode to hide your IP address during peer-to-peer connections."
-msgstr "TURNのみのリレーモードを有効にして、ピアツーピア接続中にIPアドレスを非表示にします。"
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:849
 #, elixir-autogen, elixir-format
 msgid "Enable or disable slow mode (join throttle) in the current channel."
@@ -1641,7 +1636,7 @@ msgstr "Xash3D-FWGS搭載(GoldSourceの再実装 → WebAssembly)。"
 msgid "Prevent users from sending knock requests to the channel."
 msgstr "ユーザーがチャンネルにノック要求を送信できないようにします。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1746
 #, elixir-autogen, elixir-format
 msgid "Privacy Settings"
 msgstr "プライバシー設定"
@@ -1967,7 +1962,7 @@ msgstr "whois やホバーカードに表示される自己紹介を設定また
 #: lib/retro_hex_chat/chat/help_topics/features.ex:641
 #: lib/retro_hex_chat/chat/help_topics/features.ex:661
 #: lib/retro_hex_chat/chat/help_topics/features.ex:1020
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1748
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
 #, elixir-autogen, elixir-format
 msgid "Settings & Preferences"
 msgstr "設定と環境設定"
@@ -3883,13 +3878,6 @@ msgstr "現在のNOTICEのルーティングポリシーを表示します。NOT
 msgid "The Connect screen is a logon-style desktop too: the connect dialog is a pinned window centered over the taskbar, with Help available from its Start menu."
 msgstr "接続画面もログオン画面風のデスクトップです。接続ダイアログはタスクバーの上の中央に固定されたウィンドウで、スタートメニューからヘルプを利用できます。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
-#, elixir-autogen, elixir-format
-msgid "The Network panel during a call shows live connection health (a MOS score), latency, jitter, packet loss, up/download bitrate, video resolution and frame rate, and whether quality is limited by CPU or bandwidth. Collapse it with the toolbar button. See also: Call Quality, Connection Diagram."
-msgstr ""
-"コール中のネットワークパネルは、ライブ接続ヘルス(MOSスコア)、レイテンシー、ジッタ、パケットロス、up/downloadビットレート、ビデオ解像度、フレームレート、および品質がCPUまたは帯域幅によって制限されているかどうかを示しています。"
-" ツールバーボタンで閉じます。 参照:コール品質、接続図。"
-
 #: lib/retro_hex_chat/chat/help_topics/user_interface.ex:599
 #, elixir-autogen, elixir-format
 msgid "Timers Dialog"
@@ -4717,11 +4705,6 @@ msgstr ""
 "は公開ページ、ドキュメント、アプリへ移動します。Language は言語を切り替えます。Help "
 "にはトピック、チートシート、バージョン情報があります。切断だけが最下部に単独で置かれています。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
-#, elixir-autogen, elixir-format
-msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End session, which asks first, is final."
-msgstr "P2Pセッションは常に専用のブラウザータブで動きます。チャットにそのためのウィンドウはありません。プライベートメッセージのカードが入り口です。開くとセッションがウィンドウ全体を使い、会話はもとの場所に残ります。そこにある「共有」はどこにでも貼れるリンクを作りますが、実際に入れるのはセッションにいる二人だけです。セッションは一度に1つのウィンドウでしか有効にできません。別の場所で開くとそちらへ移り、失ったウィンドウはそう伝えて「ここへ戻す」を表示します。だからこそチャットは、2つ目を開くのではなく、すでにあるタブへの道を示します。タブを閉じてもセッションは終わりません。終わらせるのは、先に確認する「セッションを終了」だけです。"
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:4586
 #, elixir-autogen, elixir-format
 msgid "Walking into an empty space posts a card in the conversation it belongs to, so everybody reading can see that something is happening and follow it in. The card counts who is inside while it lasts, and once the last person leaves it becomes the record of what happened: how long the gathering ran, and how many people came. Walking into a space somebody is already in posts nothing — one gathering, one card. Only a registered nickname posts one; a guest still walks in as usual."
@@ -4749,7 +4732,7 @@ msgstr ""
 "ChanServ コマンドまたは Channel Central "
 "から、今いるチャンネルを登録・確認・解除します。登録済みのチャンネルは最後の人が退出してもトピックとモードを保持するので、次に誰かが入ったときも両方そのままです。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1737
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Send files directly to other users via peer-to-peer with drag-and-drop support. Picking a second file while one is still going queues it: the panel says so, and it starts on its own when the current transfer finishes. See also: P2P Session."
 msgstr "ドラッグ＆ドロップで、ファイルを相手に直接P2Pで送ります。転送中に二つ目を選ぶと待ち行列に入り、パネルにそう表示され、いまの転送が終わると自動的に始まります。関連項目: P2Pセッション。"
@@ -6362,3 +6345,18 @@ msgstr "1ラウンド長編(エピックモード)― イグルーは25ピース
 #, elixir-autogen, elixir-format
 msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
 msgstr "登録済みで本人確認(identify)を済ませたプレイヤーが終えた対戦は、すべて記録されます。コンピューターとの対戦も、P2Pセッションでの人間同士の対戦も対象です。人間同士の対戦結果は、個人チャットにカードとしても表示されます。ゲームのチャンネルでは、人間同士の対戦、自己ベスト、ハードでの勝利が告知されます。「終了」で終えたゲームは告知されません。それ以外の対戦は日次サマリーに集計されます。対戦型ゲームでは勝利数が、スコア型ゲームではベストスコアがランキングの対象になります。相手が退出した対戦はカウントされません。結果画面の「もう一度対戦」を選ぶと、同じゲームをもう一度始められます。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
+#, elixir-autogen, elixir-format
+msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End P2P session, which asks first, is final."
+msgstr "P2Pセッションは常に専用のブラウザータブで実行されます。チャットにはセッション用のウィンドウがありません。プライベートメッセージ内のカードがその入り口です。カードをたどると、セッションがウィンドウ全体を使い、チャットはそのままの状態で残ります。そこで「共有」を使うと、どこにでも貼り付けられるリンクを作成できます。ただし、実際に入れるのはセッションの当事者である2人だけです。セッションがライブにできるのは同時に1つのウィンドウだけです。別の場所で開くとそちらに移動し、セッションを失ったウィンドウにはその旨が表示されて「ここに戻す」が用意されます。チャットが2つ目のタブを開かず、すでに開いているタブへの経路を案内するのはそのためです。タブを閉じてもセッションは終了しません。確認を求める「P2Pセッションを終了」だけが最終的な操作です。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
+#, elixir-autogen, elixir-format
+msgid "The Stats section of a P2P session shows live connection health (a MOS score), latency, jitter, packet loss and capacity for the whole session, and, per tab, the call's audio and video, the game and the file transfer. See also: Call Quality, Connection Diagram."
+msgstr "P2Pセッションの「統計」セクションには、セッション全体の接続状態(MOSスコア)、レイテンシー、ジッター、パケット損失、容量がリアルタイムで表示されます。さらに、タブごとに通話のオーディオとビデオ、ゲーム、ファイル転送の状況も表示されます。関連項目: 通話品質、接続ダイアグラム。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
+#, elixir-autogen, elixir-format
+msgid "Turn on the Privacy relay in a P2P session's starting room to hide your IP address from the other person."
+msgstr "P2Pセッションの開始ルームで「プライバシーリレー」をオンにすると、相手にIPアドレスが知られないようになります。"

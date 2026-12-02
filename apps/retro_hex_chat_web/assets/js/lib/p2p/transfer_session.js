@@ -126,13 +126,12 @@ function senderHashResult(session, match) {
 
   if (match) {
     session.state = STATE.COMPLETED;
-    const fileName = session.fileName;
     cleanupSession(session);
     return {
       session: null,
       effects: [
         effect(EFFECT.STOP_PROGRESS),
-        push("ft_completed", { file_name: fileName }),
+        push("ft_completed", {}),
         effect(EFFECT.PROCESS_QUEUE),
       ],
     };
@@ -159,7 +158,7 @@ function receiverHashResult(session, match, blob) {
       session: null,
       effects: [
         effect(EFFECT.DOWNLOAD, { blob, fileName }),
-        push("ft_completed", { file_name: fileName }),
+        push("ft_completed", {}),
         effect(EFFECT.PROCESS_QUEUE),
       ],
     };

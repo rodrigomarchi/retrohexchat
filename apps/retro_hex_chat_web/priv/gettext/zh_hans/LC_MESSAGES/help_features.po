@@ -930,7 +930,7 @@ msgid "Attempting to reconnect automatically."
 msgstr "正在尝试自动重新连接。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:84
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Audio Call"
 msgstr "音频通话"
@@ -1715,7 +1715,7 @@ msgstr "完整的描述、子选项、上下文消息以及示例。"
 msgid "General:"
 msgstr "常规:"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
@@ -1803,7 +1803,7 @@ msgstr "如何删除"
 msgid "How to Edit"
 msgstr "如何编辑"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:11
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "How to Enable"
 msgstr "如何启用"
@@ -2492,25 +2492,10 @@ msgstr "隐私"
 msgid "Private Messages"
 msgstr "私聊消息"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Private Mode (TURN-Only)"
-msgstr "私人模式( 只有TURN )"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Private message conversations are automatically restored when registered users connect. Your PM conversation list is rebuilt from your message history, ordered by most recent activity."
 msgstr "注册用户连接时,私信会话会自动恢复。你的私信会话列表会根据消息历史重建,并按最近活动时间排序。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Private mode adds latency because traffic passes through the server. Direct connections (default) are faster but expose your IP to the peer."
-msgstr "私人模式会增加延迟,因为流量需要经过服务器。直接连接(默认)速度更快,但会向对端暴露你的 IP。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "Private mode requires the TURN server to be configured. If it is not available, you will see a warning and the connection will be direct."
-msgstr "私人模式需要配置 TURN 服务器。如果不可用,你会看到警告,连接将改为直连。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:9
 #, elixir-autogen, elixir-format
@@ -2610,7 +2595,7 @@ msgstr "回复任意消息即可创建可视化引用,将你的回复与原消�
 #: lib/retro_hex_chat_web/controllers/help_content/feature_auto_join_channels.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_invites.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:40
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Requirements"
 msgstr "要求"
@@ -2764,7 +2749,7 @@ msgstr "在当前频道或私信中搜索消息,并实时高亮显示。"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_paste_dialog.html.heex:89
 #: lib/retro_hex_chat_web/controllers/help_content/feature_perform.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_pm_persistence.html.heex:62
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_reactions.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/feature_saved_messages.html.heex:30
@@ -2967,6 +2952,7 @@ msgid "Tab"
 msgstr "Tab 键"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_central.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Tabs"
 msgstr "标签页"
@@ -3194,7 +3180,7 @@ msgstr "工具 > 声音"
 msgid "Tools > URL Catcher"
 msgstr "工具 > 网址捕获器"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Tradeoff"
 msgstr "权衡"
@@ -3304,7 +3290,7 @@ msgid "Variables"
 msgstr "变量"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:85
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "视频通话"
@@ -3377,11 +3363,6 @@ msgid "When enabled (default), anyone you exchange private messages with is auto
 msgstr ""
 "当启用( 默认) 时, 与您交换私人信件的都会自动添加到通知列表中 。 如果列表是完整的(50个条目),则删除最古老的条目以腾出空间. "
 "在通知列表对话框设置中切换此选项 。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "When enabled, all P2P traffic is routed through the TURN server (relay), preventing the other user from seeing your real IP address."
-msgstr "启用后,所有 P2P 流量都会通过 TURN 服务器(中继)转发,防止对方看到你的真实 IP 地址。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_typing_indicator.html.heex:2
 #, elixir-autogen, elixir-format
@@ -4737,7 +4718,7 @@ msgstr "自动加入的频道有各自独立的窗口,并在所有执行命令�
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:130
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "P2P 会话"
@@ -5097,11 +5078,6 @@ msgstr "有人开启的房间——会议、空间、P2P 会话、对局——�
 msgid "Closing a Shared Link"
 msgstr "关闭共享链接"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "In the starting room, open"
-msgstr "在起始房间中打开"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "It goes grey, loses the way in, and becomes the record of what happened: how long the room ran and how many people were in it. In its place is the next plausible thing — the channel a conference happened in, or the game a match was played on. A match that somebody already took says so, because a full match is not a broken link: it stopped working by working."
@@ -5113,7 +5089,7 @@ msgstr ""
 msgid "P2P Sessions in Chat"
 msgstr "P2P 聊天会话"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "P2P 起始房间"
@@ -5122,11 +5098,6 @@ msgstr "P2P 起始房间"
 #, elixir-autogen, elixir-format
 msgid "Revoking a link does not delete the card. It goes grey and says the address was closed, so a conversation that explained itself yesterday still explains itself today instead of leaving a bare address behind."
 msgstr "撤销链接并不会删掉卡片。它会变灰，并说明地址已被关闭，好让昨天还能自己说清楚的会话今天依然说得清楚，而不是留下一个光秃秃的地址。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:14
-#, elixir-autogen, elixir-format
-msgid "Route and privacy"
-msgstr "路由与隐私"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_session_cards.html.heex:35
 #, elixir-autogen, elixir-format
@@ -5147,12 +5118,6 @@ msgstr "进行中的卡片显示什么"
 #, elixir-autogen, elixir-format
 msgid "What an ended card shows"
 msgstr "已结束的卡片显示什么"
-
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:15
-#, elixir-autogen, elixir-format
-msgid "and turn the relay on before you press Ready. That is where the route is decided: once the session begins it is fixed for that session, so a connection that has already been negotiated is never quietly re-routed under you. The choice is remembered for your next session, and the Stats section shows whether the relay is carrying the one you are in."
-msgstr ""
-"并在按下「准备好」之前打开中继。路线是在那里定下的：会话一旦开始，这一次就固定了，所以已经协商好的连接绝不会在你脚下被悄悄改道。这个选择会为你的下一次会话记住，而「统计」部分会显示中继是否正在承载你所在的这一次。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_quit_message.html.heex:11
 #, elixir-autogen, elixir-format
@@ -7061,12 +7026,12 @@ msgstr "图片附件会显示为内嵌缩略图。音频和视频附件直接在
 msgid "A channel can have a flag too: the language people speak there, beside the channel's name in its tab, in the conversations list, in the channel list and above the conversation. Its founder chooses it with /cs language followed by a code such as pt_BR, or under Channel Central ▸ Registration ▸ Language, and /cs language none takes it away."
 msgstr "频道也可以有旗帜:即频道中使用的语言,显示在频道名称旁边——频道标签、会话列表、频道列表以及会话上方。创建者可以用 /cs language 加上 pt_BR 这样的代码来选择,或在 频道中心 ▸ 注册 ▸ 语言 中选择;/cs language none 会移除它。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Performance and Usage Monitoring"
 msgstr "性能与使用情况监控"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "To keep the app fast and catch errors, your browser sends performance measurements (page load and responsiveness) and uncaught error reports to our own servers. Usage is measured with Google Analytics. No message content is collected."
 msgstr ""
@@ -7160,3 +7125,33 @@ msgstr "当对方正在玩的时候,观看比赛也会显示出来。"
 #, elixir-autogen, elixir-format
 msgid "Your own messages add Edit and Delete; operators add Pin or Unpin."
 msgstr "你自己的消息会增加“编辑”和“删除”;操作员则会增加“置顶”或“取消置顶”。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "It hides your address only: if the other person wants theirs hidden, they turn it on too. The traffic stays encrypted end to end, so the relay carries it without being able to read it."
+msgstr "它只隐藏你自己的地址:如果对方也想隐藏地址,对方需要自行开启。流量仍然是端到端加密的,因此中继只负责转发,无法读取其中的内容。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "The relay can add latency, because traffic takes a longer path. A direct connection (the default) is faster but shows your address to the other person."
+msgstr "中继可能会增加延迟,因为流量走的是更长的路径。直接连接(默认方式)速度更快,但会向对方显示你的地址。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "When you turn it on, your side of the P2P connection goes through our relay (a TURN server), so the other person sees the relay's address instead of yours."
+msgstr "开启后,你这一端的 P2P 连接将通过我们的中继(一台 TURN 服务器)转发,因此对方看到的是中继的地址,而不是你的地址。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "In the starting room, open %{route} and tick %{relay} before the session starts."
+msgstr "在起始房间中,请在会话开始之前打开 %{route},并勾选 %{relay}。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "That is where the route is decided: once the session begins it is fixed for that session, so a connection that has already been negotiated is never quietly re-routed under you. The choice is remembered for your next session on that device, and the Stats section tags the session Relay when your own box was ticked."
+msgstr "路由就是在这里确定的:会话一旦开始,该会话的路由就固定下来,因此已经协商好的连接绝不会在你不知情的情况下被悄悄改道。你的选择会被记住,并用于你在该设备上的下一次会话;如果勾选的是你自己的那一项,「统计」部分会将该会话标记为 Relay。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
+msgstr "中继需要配置 TURN 服务器。如果它不可用,该设置会显示为 %{unavailable},连接则为直连。"

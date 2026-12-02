@@ -84,10 +84,27 @@ describe("createFileTransferController", () => {
       ready([".exe"]);
       selectFile(input, new File(["hello"], "test.txt", { type: "text/plain" }));
 
+      await vi.waitFor(() => expect(pushesOf("ft_offer_sent")).toHaveLength(1));
+    });
+
+    // The name and size travel only between the two browsers: the server is
+    // told an offer exists, and the card's slots are filled here.
+    it("tells the server nothing about the file, and writes its name into the card", async () => {
+      ready();
+      selectFile(input, new File(["hello"], "secret-plans.txt", { type: "text/plain" }));
+      await vi.waitFor(() => expect(pushesOf("ft_offer_sent")).toHaveLength(1));
+
+      expect(JSON.stringify(pushed)).not.toContain("secret-plans");
+      expect(JSON.stringify(pushed)).not.toMatch(/"(file_size|formatted_size)"/);
+
+      // The card arrives with the server's next render: empty slots, filled on arrival.
+      el.insertAdjacentHTML(
+        "beforeend",
+        "<span data-ft-file-name></span><span data-ft-file-size></span>",
+      );
       await vi.waitFor(() => {
-        const offers = pushesOf("ft_offer_sent");
-        expect(offers).toHaveLength(1);
-        expect(offers[0].file_name).toBe("test.txt");
+        expect(el.querySelector("[data-ft-file-name]").textContent).toBe("secret-plans.txt");
+        expect(el.querySelector("[data-ft-file-size]").textContent).toBe("5 B");
       });
     });
 
@@ -119,7 +136,7 @@ describe("createFileTransferController", () => {
       await vi.waitFor(() => {
         const queued = pushesOf("ft_queued");
         expect(queued).toHaveLength(1);
-        expect(queued[0].file_name).toBe("second.txt");
+        expect(JSON.stringify(queued)).not.toContain("second.txt");
       });
     });
   });

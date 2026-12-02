@@ -1902,7 +1902,7 @@ msgstr "Masuk ke kanal obrolan untuk membaca dan mengirim pesan. Jika kanal belu
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:36
@@ -1930,7 +1930,7 @@ msgstr "Masuk ke kanal obrolan untuk membaca dan mengirim pesan. Jika kanal belu
 msgid "Examples"
 msgstr "Contoh"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
 msgstr "Transfer Berkas"
@@ -2628,7 +2628,7 @@ msgstr "Jadwalkan perintah agar dijalankan setelah jeda waktu, dengan opsi berul
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:38
@@ -4432,7 +4432,7 @@ msgstr "Transfer Kepemilikan"
 msgid "User Lookup"
 msgstr "Cari Pengguna"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "Panggilan Video"
@@ -4520,7 +4520,7 @@ msgstr "— Token durasi opsional seperti 30s, 5m, 1h, atau 1d. Kosongkan untuk 
 msgid "Open a P2P Session with another user: a single persistent peer-to-peer connection that hosts every feature at once — an audio or video call, file transfers, and games — all running at the same time."
 msgstr "Buka Sesi P2P dengan pengguna lain: satu koneksi peer-to-peer tetap yang menjalankan semua fitur sekaligus — panggilan audio atau video, transfer berkas, dan permainan — semuanya berjalan pada waktu yang sama."
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "Sesi P2P"
@@ -4613,25 +4613,20 @@ msgstr "— Reset pabrik seluruh sistem. Menghapus semua data (pengguna, kanal, 
 msgid "— Server configuration; registration is reset to open"
 msgstr "— Konfigurasi server; pendaftaran diatur ulang menjadi terbuka"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "/p2p Alice /p2p Bob"
 msgstr "/p2p Alice /p2p Bob"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "P2P Sessions in Chat"
 msgstr "Sesi P2P dalam Percakapan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "Ruang Mulai P2P"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "You can hold sessions with several people at once. Only a second session with the same person is refused."
-msgstr "Anda dapat menjalankan sesi dengan beberapa orang sekaligus. Hanya sesi kedua dengan orang yang sama yang ditolak."
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:16
 #, elixir-autogen, elixir-format
@@ -5732,3 +5727,18 @@ msgstr "Tonton spektrum atau osiloskop dan atur suara dengan ekualiser"
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop the channel"
 msgstr "Hanya pendiri yang bisa menghapus pendaftaran kanal"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "An invitation nobody answers expires after five minutes. You can open at most five sessions or match links in ten minutes."
+msgstr "Undangan yang tidak dijawab siapa pun akan kedaluwarsa setelah lima menit. Kamu hanya dapat membuka maksimal lima sesi atau tautan pertandingan dalam sepuluh menit."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Someone who ignores you entirely, or ignores your invites, cannot be invited, and cannot invite you; ignoring someone during a session ends it."
+msgstr "Orang yang mengabaikanmu sepenuhnya, atau mengabaikan undanganmu, tidak dapat diundang dan tidak dapat mengundangmu; mengabaikan seseorang saat sesi berlangsung akan mengakhiri sesi tersebut."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "You can hold sessions with several people at once. Asking for a second session with someone you already have one with posts the open session's card again instead of starting another."
+msgstr "Kamu dapat mengadakan sesi dengan beberapa orang sekaligus. Meminta sesi kedua dengan seseorang yang sudah punya sesi denganmu akan mengirim ulang kartu sesi yang sedang terbuka, bukan memulai sesi lain."

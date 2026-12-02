@@ -950,11 +950,6 @@ msgstr "表情符號選擇器"
 msgid "Empty States"
 msgstr "空白狀態"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
-#, elixir-autogen, elixir-format
-msgid "Enable TURN-only relay mode to hide your IP address during peer-to-peer connections."
-msgstr "啟用僅 TURN 中繼模式,在點對點連線時隱藏你的 IP 位址。"
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:849
 #, elixir-autogen, elixir-format
 msgid "Enable or disable slow mode (join throttle) in the current channel."
@@ -1641,7 +1636,7 @@ msgstr "由 Xash3D-FWGS 提供支援(GoldSource 重新實作 → WebAssembly)。
 msgid "Prevent users from sending knock requests to the channel."
 msgstr "禁止使用者向頻道傳送敲門請求。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1746
 #, elixir-autogen, elixir-format
 msgid "Privacy Settings"
 msgstr "隱私設定"
@@ -1967,7 +1962,7 @@ msgstr "設定或檢視個人簡介,簡介會顯示在 whois 和懸浮卡片中�
 #: lib/retro_hex_chat/chat/help_topics/features.ex:641
 #: lib/retro_hex_chat/chat/help_topics/features.ex:661
 #: lib/retro_hex_chat/chat/help_topics/features.ex:1020
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1748
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
 #, elixir-autogen, elixir-format
 msgid "Settings & Preferences"
 msgstr "設定與偏好"
@@ -3883,13 +3878,6 @@ msgstr "顯示目前的通知路由策略。通知一律會傳送到作用中的
 msgid "The Connect screen is a logon-style desktop too: the connect dialog is a pinned window centered over the taskbar, with Help available from its Start menu."
 msgstr "連線畫面同樣是登入風格的桌面:連線對話框是置中於工作列上方的固定視窗,可從它的「開始」選單取得說明。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
-#, elixir-autogen, elixir-format
-msgid "The Network panel during a call shows live connection health (a MOS score), latency, jitter, packet loss, up/download bitrate, video resolution and frame rate, and whether quality is limited by CPU or bandwidth. Collapse it with the toolbar button. See also: Call Quality, Connection Diagram."
-msgstr ""
-"通話時的網絡面板顯示直播連接健康(一個MOS分數),耐久,焦急,包丟失,上/download比特率,視頻分辨率和幀率,以及質量是否受CPU或帶寬的限制."
-" 用工具欄按鈕摺疊它 。 ưμ㼯A"
-
 #: lib/retro_hex_chat/chat/help_topics/user_interface.ex:599
 #, elixir-autogen, elixir-format
 msgid "Timers Dialog"
@@ -4710,11 +4698,6 @@ msgstr ""
 msgid "The entries are grouped one level deep, and the menu carries everything the app can do: anything a menu bar offers is offered here too. View acts on the window in front of you; Tools holds the address book, lists, channel windows and the display settings; Automation holds Perform, Auto-Join, aliases, custom menus and timers; Games holds Retro Games and the Arcade; Account holds identity and profile tools; Admin and System appear only inside the chat for admins; Windows reopens a window of the screen you are on; Navigate reaches the public pages, the documentation and the app; Language switches locale; Help holds the topics, the cheatsheet and About. Disconnect sits alone at the bottom."
 msgstr "項目只分組一層，選單承載了應用程式能做的一切：選單列提供的任何功能這裡也都提供。View 作用於你面前的視窗；Tools 包含通訊錄、各類清單、頻道視窗和顯示設定；Automation 包含 Perform、Auto-Join、別名、自訂選單和計時器；Games 包含 Retro Games 和街機；Account 包含身分與個人資料工具；Admin 和 System 僅在聊天中且你是管理員時出現；Windows 重新開啟你所在畫面的視窗；Navigate 通往公開頁面、文件和應用程式；Language 切換語言；Help 包含主題、速查表和關於。「斷線」單獨位於底部。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
-#, elixir-autogen, elixir-format
-msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End session, which asks first, is final."
-msgstr "P2P 工作階段始終在獨立的瀏覽器分頁中執行 —— 聊天裡沒有為它準備的視窗。私訊中的卡片就是那道門；點開它，工作階段就擁有整個視窗，而聊天留在原處。那裡的「分享」會產生一個可以貼到任何地方的連結；真正能進去的只有工作階段中的兩個人。一個工作階段同一時間只能在一個視窗裡運作 —— 在別處開啟它會把它帶走，失去它的視窗會這樣說，並提供「帶回這裡」；這正是聊天為什麼給你一條通往已有分頁的路，而不是再開一個。關閉分頁並不會結束工作階段；只有會先詢問的「結束工作階段」才是最終操作。"
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:4586
 #, elixir-autogen, elixir-format
 msgid "Walking into an empty space posts a card in the conversation it belongs to, so everybody reading can see that something is happening and follow it in. The card counts who is inside while it lasts, and once the last person leaves it becomes the record of what happened: how long the gathering ran, and how many people came. Walking into a space somebody is already in posts nothing — one gathering, one card. Only a registered nickname posts one; a guest still walks in as usual."
@@ -4740,7 +4723,7 @@ msgstr "對話中的卡片"
 msgid "Register, inspect, and drop the current channel through ChanServ commands or Channel Central. A registered channel keeps its topic and its modes when the last person leaves, so both are there again the next time somebody joins."
 msgstr "透過 ChanServ 指令或 Channel Central 註冊、查看與放棄目前頻道。已註冊的頻道在最後一個人離開後仍保留其主題與模式，下次有人進來時兩者都還在。"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1737
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Send files directly to other users via peer-to-peer with drag-and-drop support. Picking a second file while one is still going queues it: the panel says so, and it starts on its own when the current transfer finishes. See also: P2P Session."
 msgstr "透過點對點直接把檔案傳給其他人，支援拖曳。在一個傳輸還在進行時選擇第二個檔案會把它排入佇列：面板會這樣提示，等目前傳輸結束後它會自行開始。另見：P2P 工作階段。"
@@ -6352,3 +6335,18 @@ msgstr "一場漫長的史詩回合 — 冰屋需要 25 塊,5 條命,所有敵�
 #, elixir-autogen, elixir-format
 msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
 msgstr "每一場由已註冊且已登入身分的玩家完成的對戰都會被記錄下來,包括對電腦的對戰,以及 P2P 連線中兩位玩家之間的對戰。兩位玩家之間的對戰結果,也會以卡片的形式顯示在你的私人對話中。遊戲頻道會公告玩家之間的對戰、個人最佳紀錄,以及在困難模式下的勝利;以 End 結束的遊戲不會公告。其他對戰則計入每日摘要。對戰類遊戲以勝場數排名,計分類遊戲則以你的最高分排名。有人中途離開的對戰不計入任何紀錄。結果畫面上的 Rematch 可以再玩一次同一款遊戲。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
+#, elixir-autogen, elixir-format
+msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End P2P session, which asks first, is final."
+msgstr "P2P 工作階段一律在它專屬的瀏覽器分頁中執行,聊天視窗本身並沒有對應的視窗。私人訊息中的卡片就是入口;點進去後,工作階段會佔滿整個視窗,而聊天則維持在原處不動。在那裡按 Share 會產生一個可貼到任何地方的連結,但只有工作階段中的兩個人才能真正進入。同一個工作階段一次只能在一個視窗中進行直播,在其他地方開啟它就會把它移過去,而失去它的視窗會告知你這件事,並提供 Bring it back here,所以聊天會提供前往你已經開著的分頁的途徑,而不是再開第二個。關閉分頁並不等於結束工作階段;只有 End P2P session 才是最終結束,而且會先詢問你。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
+#, elixir-autogen, elixir-format
+msgid "The Stats section of a P2P session shows live connection health (a MOS score), latency, jitter, packet loss and capacity for the whole session, and, per tab, the call's audio and video, the game and the file transfer. See also: Call Quality, Connection Diagram."
+msgstr "P2P 工作階段的 Stats 區段會顯示整個工作階段的即時連線健康狀況(MOS 分數)、延遲、抖動、封包遺失與容量,並依各分頁分別顯示通話的音訊與視訊、遊戲以及檔案傳輸。另請參閱:Call Quality、Connection Diagram。"
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
+#, elixir-autogen, elixir-format
+msgid "Turn on the Privacy relay in a P2P session's starting room to hide your IP address from the other person."
+msgstr "在 P2P 工作階段的起始房間中開啟 Privacy relay,即可向對方隱藏你的 IP 位址。"

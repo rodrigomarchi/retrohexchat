@@ -12,7 +12,14 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
   the resulting state and pushes the hook's control events (`ft_config`,
   `ft_accept`/`ft_reject`, `ft_cancel`, `ft_retry`) back out (C3).
 
-  It mirrors a summary (status, sender, percent, speed, file name) to the host on
+  A file's name and size never reach the server: they travel between the two
+  browsers on the data channel, and the browser writes them into the card's
+  slots (`data-ft-file-name`, `data-ft-file-size`, which the server leaves
+  empty and LiveView never patches). The island knows only that a transfer is
+  on stage (`active`), who sends it, and how far it has come — and drops a name
+  a client sends it anyway.
+
+  It mirrors a summary (status, sender, percent, speed) to the host on
   every change so the taskbar badge and the Stats connection strip can
   read it without owning the transfer (C2), and bubbles the completion notice to
   the host (`{:p2p_feature_notice, :file, text}`) for its chat sink (C1).
@@ -93,19 +100,19 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
 
   # A file that waited in the queue is now on offer: the line saying it waits
   # is no longer true, so it goes.
-  defp handle_ft(socket, "ft_offer_sent", params) do
-    send(self(), {:p2p_clear_notice, queued_notice(params["file_name"])})
+  defp handle_ft(socket, "ft_offer_sent", _params) do
+    send(self(), {:p2p_clear_notice, queued_notice()})
 
     socket
-    |> assign(file_transfer: ft_meta(params, "offering", socket.assigns.nickname))
+    |> assign(file_transfer: ft_meta("offering", socket.assigns.nickname))
     |> summarize()
   end
 
-  defp handle_ft(socket, "ft_offer_received", params) do
+  defp handle_ft(socket, "ft_offer_received", _params) do
     send(self(), {:p2p_console_section, "files"})
 
     socket
-    |> assign(file_transfer: ft_meta(params, "offer_received", socket.assigns.peer_nick))
+    |> assign(file_transfer: ft_meta("offer_received", socket.assigns.peer_nick))
     |> summarize()
   end
 
@@ -135,7 +142,7 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
   end
 
   # A finished transfer returns to "ready" — the lobby connection stays alive.
-  defp handle_ft(socket, "ft_completed", params) do
+  defp handle_ft(socket, "ft_completed", _params) do
     Logger.debug("Lobby file completed")
 
     # Single-writer rule: only the RECEIVING side persists the shared notice
@@ -145,8 +152,7 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
 
     send(
       self(),
-      {:p2p_feature_notice, :file,
-       dgettext("lobby", "File transfer completed: %{name}", name: params["file_name"]),
+      {:p2p_feature_notice, :file, dgettext("lobby", "File transfer completed."),
        scope: :shared, writer: receiver?}
     )
 
@@ -197,8 +203,8 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
   # A second file picked mid-transfer waits its turn in the browser's queue.
   # Nothing about the transfer on screen changes, so without a line of its own
   # the pick reads as a click that did nothing.
-  defp handle_ft(socket, "ft_queued", params) do
-    send(self(), {:p2p_feature_notice, :file, queued_notice(params["file_name"]), scope: :local})
+  defp handle_ft(socket, "ft_queued", _params) do
+    send(self(), {:p2p_feature_notice, :file, queued_notice(), scope: :local})
 
     socket
   end
@@ -213,9 +219,9 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
 
   defp handle_ft(socket, _name, _params), do: socket
 
-  @spec queued_notice(String.t() | nil) :: String.t()
-  defp queued_notice(name) do
-    dgettext("lobby", "Queued for after the current transfer: %{name}", name: name)
+  @spec queued_notice() :: String.t()
+  defp queued_notice do
+    dgettext("lobby", "A file is queued for after the current transfer.")
   end
 
   @spec ensure_file_transfer(Phoenix.LiveView.Socket.t()) :: Phoenix.LiveView.Socket.t()
@@ -240,14 +246,10 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
 
   defp maybe_push_ft_config(socket), do: socket
 
-  @spec ft_meta(map(), String.t(), String.t()) :: map()
-  defp ft_meta(params, status, sender_nick) do
-    %{
-      status: status,
-      file_name: params["file_name"],
-      formatted_size: params["formatted_size"],
-      sender_nick: sender_nick
-    }
+  # A transfer on stage: its status and sender, and nothing about the file.
+  @spec ft_meta(String.t(), String.t()) :: map()
+  defp ft_meta(status, sender_nick) do
+    %{status: status, active: true, sender_nick: sender_nick}
   end
 
   # The host owns the cross-cutting read-model (taskbar badge + Statistics strip);
@@ -257,7 +259,7 @@ defmodule RetroHexChatWeb.P2PLive.Components.P2PFileIsland do
     summary =
       case socket.assigns.file_transfer do
         nil -> nil
-        ft -> Map.take(ft, [:status, :sender_nick, :percent, :speed, :file_name])
+        ft -> Map.take(ft, [:status, :sender_nick, :percent, :speed, :active])
       end
 
     send(self(), {:feature_summary, :file, summary})

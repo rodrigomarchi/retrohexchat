@@ -3,34 +3,52 @@
     "help_p2p",
     "Send files directly to another user via a peer-to-peer connection (WebRTC DataChannel)."
   )}
+  {dgettext(
+    "help_p2p",
+    "The file, its name and its size travel only between the two browsers, encrypted: the server never sees any of them."
+  )}
 </p>
 <.help_h4 icon={:icon_file_send}>{dgettext("help_p2p", "Sending a File")}</.help_h4>
-<pre>{dgettext("help_p2p", "/sendfile <nickname>")}</pre>
 <p>
-  {dgettext("help_p2p", "Or in the P2P session, click")}
-  <strong>{dgettext("help_p2p", "Send File")}</strong> {dgettext(
+  {dgettext(
+    "help_p2p",
+    "In the P2P session, open the Files section and drop a file on it, or click"
+  )}
+  <strong>{dgettext("lobby", "Browse files")}</strong> {dgettext(
     "help_p2p",
     "and select the file."
+  )}
+  {dgettext(
+    "help_p2p",
+    "A second file picked while one is still going waits its turn and starts on its own."
   )}
 </p>
 <.help_h4 icon={:icon_btn_down}>{dgettext("help_p2p", "Receiving")}</.help_h4>
 <p>
-  {dgettext("help_p2p", "When you receive an offer, you see the file name and size. Click")}
-  <strong>{dgettext("help_p2p", "Accept")}</strong>
-  or <strong>{dgettext("help_p2p", "Reject")}</strong>.
+  {dgettext(
+    "help_p2p",
+    "When you receive an offer, you see the file name and size. Click %{accept} to take it, or %{cancel} to turn it down.",
+    accept: dgettext("p2p", "Accept"),
+    cancel: dgettext("p2p", "Cancel")
+  )}
 </p>
 <.help_h4 icon={:icon_tab_status}>{dgettext("help_p2p", "Progress")}</.help_h4>
 <p>
   {dgettext(
     "help_p2p",
-    "The progress bar shows: percentage, speed, and estimated time. You can cancel at any time."
+    "The card shows how far the transfer has come, its speed and the file's size. Either side can cancel at any time."
   )}
 </p>
 <.help_h4 icon={:icon_shield}>{dgettext("help_p2p", "Integrity Check")}</.help_h4>
 <p>
   {dgettext(
     "help_p2p",
-    "After the transfer, the SHA-256 hash is verified automatically. If it fails, you can try again."
+    "After the transfer, the SHA-256 hash is verified automatically."
+  )}
+  {dgettext(
+    "help_p2p",
+    "If it fails, the sender can press %{retry} to send the file once more.",
+    retry: dgettext("p2p", "Try again")
   )}
 </p>
 <.help_h4 icon={:icon_clock}>{dgettext("help_p2p", "Pause and Resume")}</.help_h4>
@@ -39,12 +57,20 @@
     "help_p2p",
     "If the connection drops briefly, the transfer pauses automatically and resumes when the connection is re-established."
   )}
+  {dgettext(
+    "help_p2p",
+    "It picks up from the pieces that are missing, as long as the page stays open: a reload starts over."
+  )}
 </p>
 <.help_h4 icon={:icon_ban}>{dgettext("help_p2p", "Restrictions")}</.help_h4>
 <p>
   {dgettext(
     "help_p2p",
-    "Blocked extensions: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .js, among others. Maximum size is configurable by the server (default: 500 MB)."
+    "Program and script files cannot be sent: .exe, .bat, .cmd, .com, .msi, .scr, .pif, .vbs, .vbe, .js, .jse, .wsf, .wsh, .ps1 and .reg."
+  )}
+  {dgettext(
+    "help_p2p",
+    "The largest file is set by the server and shown in the Files section (500 MB unless changed)."
   )}
 </p>
 <.help_h4 icon={:icon_link}>{dgettext("help_p2p", "See Also")}</.help_h4>

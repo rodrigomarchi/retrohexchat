@@ -750,7 +750,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
             "help",
             "View TURN server stats (active allocations, relay ports in use) and list active allocations."
           ),
-        see_also: ["feature-admin-console", "feature-privacy-mode"]
+        see_also: ["feature-admin-console", "feature-privacy-settings"]
       },
       %{
         id: "cmd-admin-nuke",

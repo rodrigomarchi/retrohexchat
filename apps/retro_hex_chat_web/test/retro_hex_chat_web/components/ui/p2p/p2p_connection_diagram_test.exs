@@ -67,7 +67,9 @@ defmodule RetroHexChatWeb.Components.UI.P2PConnectionDiagramTest do
       })
 
     refute html =~ @emoji_regression
-    assert html =~ "report.pdf"
+    # The file's name stays between the two browsers: the diagram says "File".
+    refute html =~ "report.pdf"
+    assert html =~ "File"
     assert html =~ "42%"
   end
 

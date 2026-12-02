@@ -194,7 +194,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.P2pArchitecture do
         font-size="10"
         font-family="Tahoma,sans-serif"
       >
-        {dgettext("diagrams", "· never sees data")}
+        {dgettext("diagrams", "· never sees calls or files")}
       </text>
     </svg>
     """

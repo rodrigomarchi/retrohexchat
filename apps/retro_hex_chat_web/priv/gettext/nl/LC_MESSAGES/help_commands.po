@@ -1904,7 +1904,7 @@ msgstr "Neem deel aan een chatkanaal om berichten te lezen en te verzenden. Als 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:54
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:36
@@ -1932,7 +1932,7 @@ msgstr "Neem deel aan een chatkanaal om berichten te lezen en te verzenden. Als 
 msgid "Examples"
 msgstr "Voorbeelden"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
 msgstr "Bestandsoverdracht"
@@ -2634,7 +2634,7 @@ msgstr "Plan een opdracht die na een vertraging wordt uitgevoerd, eventueel herh
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_notify.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ns.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:38
@@ -4448,7 +4448,7 @@ msgstr "Eigendom overdragen"
 msgid "User Lookup"
 msgstr "Gebruiker opzoeken"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Video Call"
 msgstr "Videogesprek"
@@ -4533,7 +4533,7 @@ msgstr "Optionele duurwaarde zoals 30s, 5m, 1h of 1d. Laat weg voor permanent de
 msgid "Open a P2P Session with another user: a single persistent peer-to-peer connection that hosts every feature at once — an audio or video call, file transfers, and games — all running at the same time."
 msgstr "Open een P2P-sessie met een andere gebruiker: één enkele permanente peer-to-peer-verbinding die alle functies tegelijk host — een audio- of videogesprek, bestandsoverdrachten en games — allemaal tegelijkertijd actief."
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
 msgstr "P2P-sessie"
@@ -4626,27 +4626,20 @@ msgstr "— Voer een fabrieksreset van het hele systeem uit. Vernietigt alle geg
 msgid "— Server configuration; registration is reset to open"
 msgstr "— Serverconfiguratie; registratie wordt teruggezet op open"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "/p2p Alice /p2p Bob"
 msgstr "/p2p Alice /p2p Bob"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "P2P Sessions in Chat"
 msgstr "P2P-sessies in de chat"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
 msgstr "P2P-startruimte"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "You can hold sessions with several people at once. Only a second session with the same person is refused."
-msgstr ""
-"Je kunt tegelijk sessies met meerdere mensen hebben. Alleen een tweede "
-"sessie met dezelfde persoon wordt geweigerd."
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:16
 #, elixir-autogen, elixir-format
@@ -5752,3 +5745,18 @@ msgstr "Bekijk het spectrum of de oscilloscoop en pas het geluid aan met de equa
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop the channel"
 msgstr "Alleen de oprichter kan het kanaal laten vervallen"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "An invitation nobody answers expires after five minutes. You can open at most five sessions or match links in ten minutes."
+msgstr "Een uitnodiging waar niemand op reageert, verloopt na vijf minuten. Je kunt maximaal vijf sessies of matchlinks openen binnen tien minuten."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Someone who ignores you entirely, or ignores your invites, cannot be invited, and cannot invite you; ignoring someone during a session ends it."
+msgstr "Iemand die jou helemaal negeert, of je uitnodigingen negeert, kan niet worden uitgenodigd en kan jou niet uitnodigen; als je iemand tijdens een sessie negeert, wordt de sessie beëindigd."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "You can hold sessions with several people at once. Asking for a second session with someone you already have one with posts the open session's card again instead of starting another."
+msgstr "Je kunt tegelijk sessies hebben met meerdere mensen. Als je een tweede sessie aanvraagt met iemand met wie je er al een hebt, wordt de kaart van de openstaande sessie opnieuw geplaatst in plaats van dat er een nieuwe wordt gestart."

@@ -27,7 +27,42 @@
 <p>
   {dgettext(
     "help_p2p",
-    "End Call stops the media and leaves the session standing for files, games and statistics. End P2P session, at the top of the console, ends the whole thing and asks first. Closing the browser tab is neither: the other side is told you dropped, and you have about half a minute to come back to the address before the session closes itself."
+    "%{leave} ends the call, and the session stays open for files, games and statistics.",
+    leave: dgettext("p2p", "Leave call")
+  )}
+  {dgettext(
+    "help_p2p",
+    "%{end}, at the top of the console, ends the whole session and asks first.",
+    end: dgettext("p2p", "End P2P session")
+  )}
+  {dgettext(
+    "help_p2p",
+    "Closing the browser tab is neither: the other side is told you dropped, and you have about half a minute to come back to the address before the session closes itself."
+  )}
+</p>
+<.help_h4 icon={:icon_retry}>{dgettext("help_p2p", "When the connection drops")}</.help_h4>
+<p>
+  {dgettext(
+    "help_p2p",
+    "A dropped connection is retried on its own, three times, a few seconds apart."
+  )}
+  {dgettext(
+    "help_p2p",
+    "If that does not bring it back, the console says %{attention} and offers %{retry} and %{end}.",
+    attention: dgettext("p2p", "Connection needs attention"),
+    retry: dgettext("p2p", "Retry"),
+    end: dgettext("p2p", "End")
+  )}
+</p>
+<.help_h4 icon={:icon_phone_end}>{dgettext("p2p", "Mini call window")}</.help_h4>
+<p>
+  {dgettext(
+    "help_p2p",
+    "The %{mini} button at the top of the console shrinks the call to a small window. Press it again, or open %{files}, %{games} or %{stats}, to bring the console back to its full size.",
+    mini: dgettext("p2p", "Mini call window"),
+    files: dgettext("p2p", "Files"),
+    games: dgettext("p2p", "Games"),
+    stats: dgettext("p2p", "Stats")
   )}
 </p>
 

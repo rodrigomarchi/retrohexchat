@@ -626,6 +626,7 @@ defmodule RetroHexChatWeb.App.P2PSurfaceFlowTest do
       # window and mirrors the C2 summary up to the host.
       render_click(p2p_view(ctx.view_b), "file_transfer_ready", %{})
 
+      # The browser sends no name; even one it did send is not kept or shown.
       render_click(p2p_view(ctx.view_b), "ft_offer_received", %{
         "file_name" => "relatorio.pdf",
         "formatted_size" => "1.2 MB"
@@ -633,11 +634,13 @@ defmodule RetroHexChatWeb.App.P2PSurfaceFlowTest do
 
       flush(ctx.view_b)
 
-      assert %{file_summary: %{status: "offer_received", file_name: "relatorio.pdf"}} =
+      assert %{file_summary: %{status: "offer_received", active: true} = summary} =
                p2p_assigns(ctx.view_b)
 
+      refute Map.has_key?(summary, :file_name)
       assert p2p_assigns(ctx.view_b).console_section == "files"
-      assert p2p_html(ctx.view_b) =~ "relatorio.pdf"
+      refute p2p_html(ctx.view_b) =~ "relatorio.pdf"
+      assert p2p_html(ctx.view_b) =~ "data-ft-file-name"
     end
   end
 

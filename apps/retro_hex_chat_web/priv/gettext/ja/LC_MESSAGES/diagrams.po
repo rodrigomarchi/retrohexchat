@@ -538,11 +538,6 @@ msgstr "ヤマジキケII WebAssembly"
 msgid "voice / video / files"
 msgstr "音声/ビデオ/ファイル"
 
-#: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:197
-#, elixir-autogen, elixir-format
-msgid "· never sees data"
-msgstr "・データが見えない"
-
 #: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:187
 #, elixir-autogen, elixir-format
 msgid "· only connects them"
@@ -552,11 +547,6 @@ msgstr "・接続のみ"
 #, elixir-autogen, elixir-format
 msgid "/p2p bob"
 msgstr "/p2p bob"
-
-#: lib/retro_hex_chat_web/components/diagrams/game_p2p_flow.ex:388
-#, elixir-autogen, elixir-format
-msgid "34 games · Real-time sync · No server"
-msgstr "34 ゲーム・リアルタイム同期・サーバなし"
 
 #: lib/retro_hex_chat_web/components/diagrams/game_arcade_flow.ex:58
 #, elixir-autogen, elixir-format
@@ -865,3 +855,13 @@ msgstr "詳細は%{play}を押してください。"
 #, elixir-autogen, elixir-format
 msgid "%{arcade} flow: open the Games menu and choose %{arcade}, pick a game in one of its folders, check its details, press %{play}, then the WASM game runs in a browser tab of its own"
 msgstr "%{arcade}フロー:ゲームメニューを開き、%{arcade}を選択し、そのフォルダの1つでゲームを選択し、その詳細を確認し、%{play}を押して、WASMゲームは、独自のブラウザタブで実行されます"
+
+#: lib/retro_hex_chat_web/components/diagrams/game_p2p_flow.ex:388
+#, elixir-autogen, elixir-format
+msgid "Two-player games · Real-time sync · Direct"
+msgstr "Two-player games · Real-time sync · Direct"
+
+#: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:197
+#, elixir-autogen, elixir-format
+msgid "· never sees calls or files"
+msgstr "· 通話やファイルが見えることはありません"

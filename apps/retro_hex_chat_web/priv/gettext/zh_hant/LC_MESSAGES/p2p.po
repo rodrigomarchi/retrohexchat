@@ -36,7 +36,8 @@ msgstr "(你)"
 msgid "0 B/s"
 msgstr "0 B/s"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:125
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:149
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Accept"
 msgstr "接受"
@@ -46,24 +47,25 @@ msgstr "接受"
 msgid "Audio Call"
 msgstr "語音通話"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:134
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:167
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:163
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:349
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "取消"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:159
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:192
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr "已取消"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:162
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:195
 #, elixir-autogen, elixir-format
 msgid "Cancelled by %{nickname}"
 msgstr "已由 %{nickname} 取消"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:91
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:108
 #, elixir-autogen, elixir-format
 msgid "Complete"
 msgstr "完成"
@@ -88,7 +90,7 @@ msgid "Disconnected"
 msgstr "已斷線"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:706
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:108
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:125
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed"
@@ -107,13 +109,13 @@ msgstr "檔案"
 msgid "In Call"
 msgstr "通話中"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:111
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:128
 #, elixir-autogen, elixir-format
 msgid "Pending..."
 msgstr "待處理..."
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:910
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:157
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:190
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:331
 #: lib/retro_hex_chat_web/components/ui/p2p/session_badge.ex:256
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:578
@@ -124,7 +126,7 @@ msgstr "就緒"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:910
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:917
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:143
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:176
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:341
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:344
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:260
@@ -144,12 +146,12 @@ msgstr "重新連線中"
 msgid "Reconnecting (%{attempt}/3)"
 msgstr "重新連線中 (%{attempt}/3)"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:101
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:118
 #, elixir-autogen, elixir-format
 msgid "Rejected"
 msgstr "已拒絕"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:142
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:175
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:338
 #: lib/retro_hex_chat_web/components/ui/p2p/p2p_connection_diagram.ex:347
 #, elixir-autogen, elixir-format
@@ -294,6 +296,7 @@ msgid "Camera preview is off"
 msgstr "攝影機預覽已關閉"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:202
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Capacity"
 msgstr "容量"
@@ -392,6 +395,7 @@ msgid "Frames per second of the received video. Higher is smoother."
 msgstr "接收視訊的每秒影格數。數值越高越流暢。"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:371
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Freezes"
 msgstr "畫面凍結"
@@ -490,6 +494,7 @@ msgid "Microphone"
 msgstr "麥克風"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/call_panel.ex:581
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:47
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:63
 #, elixir-autogen, elixir-format
 msgid "Mini call window"
@@ -584,6 +589,8 @@ msgid "Preview"
 msgstr "預覽"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:322
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:4
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Privacy relay"
 msgstr "隱私中繼"
@@ -619,6 +626,7 @@ msgid "Resolution of the received video, in pixels."
 msgstr "接收到的視訊解析度,以像素表示。"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:483
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:43
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:304
 #, elixir-autogen, elixir-format
 msgid "Retry"
@@ -691,6 +699,7 @@ msgid "Show self view as tile"
 msgstr "以圖塊顯示自己的畫面"
 
 #: lib/retro_hex_chat_web/components/ui/lobby/lobby_network_panel.ex:336
+#: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Source"
 msgstr "來源"
@@ -711,11 +720,13 @@ msgid "Start P2P media"
 msgstr "開始 P2P 媒體"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:233
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Start with camera"
 msgstr "以攝影機開始"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:226
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Start with microphone"
 msgstr "以麥克風開始"
@@ -799,6 +810,7 @@ msgstr "對方"
 msgid "Direct P2P topology"
 msgstr "直接 P2P 拓樸"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:44
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:313
 #, elixir-autogen, elixir-format
 msgid "End"
@@ -876,7 +888,7 @@ msgstr "%{state} / 已傳送 %{sent} / 已接收 %{received}"
 msgid "%{state} / %{source}"
 msgstr "%{state} / %{source}"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:120
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:144
 #, elixir-autogen, elixir-format
 msgid "Accept incoming file"
 msgstr "接受傳入的檔案"
@@ -896,11 +908,12 @@ msgstr "自動復原未能重新連線。請重試或結束工作階段。"
 msgid "Both live"
 msgstr "兩者皆直播"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:129
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:162
 #, elixir-autogen, elixir-format
 msgid "Cancel file transfer"
 msgstr "取消檔案傳輸"
 
+#: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:42
 #: lib/retro_hex_chat_web/live/p2p_live/components/p2p_session_console.ex:340
 #, elixir-autogen, elixir-format
 msgid "Connection needs attention"
@@ -948,7 +961,7 @@ msgstr "遊戲進行中"
 msgid "Health"
 msgstr "健康狀態"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:146
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:179
 #, elixir-autogen, elixir-format
 msgid "Incoming file offer"
 msgstr "收到檔案傳輸邀請"
@@ -999,7 +1012,7 @@ msgstr "已啟用中繼"
 msgid "Relay unavailable"
 msgstr "無法使用中繼"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:149
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:182
 #, elixir-autogen, elixir-format
 msgid "Resuming transfer"
 msgstr "正在繼續傳輸"
@@ -1015,6 +1028,7 @@ msgid "Retrying the peer connection, attempt %{attempt} of 3."
 msgstr "正在重試對端連線，第 %{attempt}/3 次。"
 
 #: lib/retro_hex_chat_web/components/ui/p2p/starting_room.ex:288
+#: lib/retro_hex_chat_web/controllers/help_content/feature_privacy_settings.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Route and privacy"
 msgstr "路由與隱私"
@@ -1024,32 +1038,32 @@ msgstr "路由與隱私"
 msgid "The P2P media connection failed. Retry or end the session."
 msgstr "P2P 媒體連線失敗。請重試或結束工作階段。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:151
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:184
 #, elixir-autogen, elixir-format
 msgid "Transfer cancelled"
 msgstr "傳輸已取消"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:150
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:183
 #, elixir-autogen, elixir-format
 msgid "Transfer complete"
 msgstr "傳輸完成"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:155
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:188
 #, elixir-autogen, elixir-format
 msgid "Transfer failed"
 msgstr "傳輸失敗"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:147
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:180
 #, elixir-autogen, elixir-format
 msgid "Transfer in progress"
 msgstr "傳輸進行中"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:148
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:181
 #, elixir-autogen, elixir-format
 msgid "Transfer paused"
 msgstr "已暫停傳輸"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:152
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:185
 #, elixir-autogen, elixir-format
 msgid "Transfer rejected"
 msgstr "傳輸已被拒絕"
@@ -1059,7 +1073,7 @@ msgstr "傳輸已被拒絕"
 msgid "Trying to restore the peer connection."
 msgstr "正在嘗試恢復對端連線。"
 
-#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:145
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:178
 #, elixir-autogen, elixir-format
 msgid "Waiting for the peer to accept"
 msgstr "正在等待對方接受"
@@ -1399,3 +1413,14 @@ msgstr "再玩一次"
 #, elixir-autogen, elixir-format
 msgid "The match did not start."
 msgstr "對局沒有開始。"
+
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:153
+#, elixir-autogen, elixir-format
+msgid "Send the file again"
+msgstr "重新傳送檔案"
+
+#: lib/retro_hex_chat_web/components/ui/p2p/file_transfer.ex:158
+#: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "重試"

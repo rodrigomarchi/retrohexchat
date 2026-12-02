@@ -8,7 +8,7 @@
 <p>
   {dgettext(
     "help_p2p",
-    "The header shows the peer, session state, browser/WebRTC state, peer online state, active call/file/game facets and whether the privacy relay is active."
+    "The header shows the peer, session state, browser/WebRTC state, peer online state, active call/file/game facets and a Relay tag when you turned your privacy relay on. The tag follows your own setting: it does not say whether the other person relays their side."
   )}
 </p>
 <.help_h4 icon={:icon_status_signal}>{dgettext("help_p2p", "Health & MOS")}</.help_h4>
@@ -59,7 +59,43 @@
       "— why quality was capped: CPU means your device is too busy; Bandwidth means the network is too slow."
     )}
   </li>
+  <li>
+    <strong>{dgettext("p2p", "Capacity")}</strong>
+    {dgettext(
+      "help_p2p",
+      "— how much the connection can carry right now, in kilobits per second."
+    )}
+  </li>
+  <li>
+    <strong>{dgettext("p2p", "Freezes")}</strong>
+    {dgettext("help_p2p", "— how many times the received video stopped for a moment.")}
+  </li>
+  <li>
+    <strong>{dgettext("p2p", "Source")}</strong>
+    {dgettext("help_p2p", "— whether the video comes from a camera or from screen sharing.")}
+  </li>
 </ul>
+<.help_h4 icon={:icon_tab_status}>{dgettext("help_features", "Tabs")}</.help_h4>
+<p>
+  {dgettext(
+    "help_p2p",
+    "%{network} holds the connection and its %{recovery} rows: whether a reconnection is under way, why, and which attempt it is.",
+    network: dgettext("p2p", "Network"),
+    recovery: dgettext("p2p", "Recovery")
+  )}
+  {dgettext(
+    "help_p2p",
+    "%{audio} and %{video} show the call.",
+    audio: dgettext("p2p", "Audio"),
+    video: dgettext("p2p", "Video")
+  )}
+  {dgettext(
+    "help_p2p",
+    "%{game} and %{file} show their data channels: status, what was sent and received, and how many messages.",
+    game: dgettext("p2p", "Game"),
+    file: dgettext("p2p", "File")
+  )}
+</p>
 <.help_h4 icon={:icon_link}>{dgettext("help_p2p", "See Also")}</.help_h4>
 <p>
   <.help_link topic="feature-call-quality">{dgettext("help_p2p", "Call Quality")}</.help_link>

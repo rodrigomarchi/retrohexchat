@@ -183,15 +183,18 @@ holds one track per kind.
   `"filetransfer"`, created by the initiator during the offer phase). Byte 0 = message type;
   chunk messages carry a 4-byte big-endian Uint32 index then ≤64 KB payload. JSON-only rejected
   (base64 +33%); multiple channels rejected (lifecycle complexity).
-- **Chunk size 64 KB.** Backpressure via `bufferedAmount`: pause above 1 MB, resume below 256 KB.
+- **Chunk size 64 KB.** Backpressure via `bufferedAmount`: pause above 256 KB, resume below 64 KB.
   ACK-per-chunk rejected — SCTP already guarantees ordered reliable delivery.
 - **Resume uses a `have-chunks` index array** (Uint32Array), not a byte offset, because
   disconnection leaves non-contiguous gaps. Receiver stores chunks index-keyed (O(1) out-of-order
   insert), assembles a Blob at the end.
 - **SHA-256 integrity is mandatory** (sender hashes before, receiver hashes assembled buffer).
-- **File metadata flows over the DataChannel, never PubSub** — the offer arrives over the channel,
-  the receiver's file island asks (`ft_offer_received` → `ft_respond`), and the answer goes back
-  over the channel; nothing about the file touches the server. Extension blocklist is env-configurable; MIME checking rejected (browser MIME is
+- **File metadata flows over the DataChannel, never to the server** — the offer, with the name and
+  size, arrives over the channel; the hook tells the island only that an offer exists
+  (`ft_offer_received` → `ft_respond`), and the answer goes back over the channel. The island
+  draws the card with empty slots (`data-ft-file-name`, `data-ft-file-size`, `phx-update="ignore"`)
+  that `lib/p2p/file_label.js` fills in the browser; the completion line in the private chat names
+  no file. A name a client sends anyway is dropped, and tests assert it never renders. Extension blocklist is env-configurable; MIME checking rejected (browser MIME is
   extension-derived).
 
 ### 8.5 Failure & recovery

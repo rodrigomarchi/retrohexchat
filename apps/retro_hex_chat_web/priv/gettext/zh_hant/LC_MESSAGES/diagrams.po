@@ -538,11 +538,6 @@ msgstr "Yamagi Quake II 網絡大會"
 msgid "voice / video / files"
 msgstr "語音/視頻/文件"
 
-#: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:197
-#, elixir-autogen, elixir-format
-msgid "· never sees data"
-msgstr "從未看到數據"
-
 #: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:187
 #, elixir-autogen, elixir-format
 msgid "· only connects them"
@@ -552,11 +547,6 @@ msgstr "* 只連接它們"
 #, elixir-autogen, elixir-format
 msgid "/p2p bob"
 msgstr "/p2p bob"
-
-#: lib/retro_hex_chat_web/components/diagrams/game_p2p_flow.ex:388
-#, elixir-autogen, elixir-format
-msgid "34 games · Real-time sync · No server"
-msgstr "34 遊戲 ・ 實時同步 ・ 沒有服務器"
 
 #: lib/retro_hex_chat_web/components/diagrams/game_arcade_flow.ex:58
 #, elixir-autogen, elixir-format
@@ -862,3 +852,13 @@ msgstr "檢查細節,然後按 %{play}"
 #, elixir-autogen, elixir-format
 msgid "%{arcade} flow: open the Games menu and choose %{arcade}, pick a game in one of its folders, check its details, press %{play}, then the WASM game runs in a browser tab of its own"
 msgstr "%{arcade}流程:打開Games菜單並選擇%{arcade},在其文件夾中選擇一個遊戲,檢查其細節,按%{play},然後WASM遊戲在自己的瀏覽器標籤中運行"
+
+#: lib/retro_hex_chat_web/components/diagrams/game_p2p_flow.ex:388
+#, elixir-autogen, elixir-format
+msgid "Two-player games · Real-time sync · Direct"
+msgstr "Two-player games · Real-time sync · Direct"
+
+#: lib/retro_hex_chat_web/components/diagrams/p2p_architecture.ex:197
+#, elixir-autogen, elixir-format
+msgid "· never sees calls or files"
+msgstr "· 從未看過通話或檔案"

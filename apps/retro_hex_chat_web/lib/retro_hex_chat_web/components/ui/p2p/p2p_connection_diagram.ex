@@ -228,7 +228,7 @@ defmodule RetroHexChatWeb.Components.UI.P2PConnectionDiagram do
 
         %{
           id: "transferring",
-          label: ft[:file_name] || dgettext("p2p", "File"),
+          label: dgettext("p2p", "File"),
           icon: :icon_file_send,
           sub_label:
             dgettext("p2p", "%{speed} — %{percent}%",
@@ -247,7 +247,7 @@ defmodule RetroHexChatWeb.Components.UI.P2PConnectionDiagram do
           id: "verifying",
           label: dgettext("p2p", "Verifying..."),
           icon: :icon_btn_search,
-          sub_label: ft[:file_name]
+          sub_label: nil
         }
 
       _ ->

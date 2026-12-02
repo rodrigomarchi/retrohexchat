@@ -2951,11 +2951,6 @@ msgstr "先以7比0獲勝"
 msgid "Flying into the star's danger zone is instant death (scores a point for your opponent)"
 msgstr "飛進恆星的危險區會立即死亡(對手得一分)"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_sessions.html.heex:44
-#, elixir-autogen, elixir-format
-msgid "GHOST Command"
-msgstr "GHOST 指令"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_debris_field.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/feature_star_duel.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_star_duel.html.heex:89
@@ -3488,7 +3483,7 @@ msgstr "先按「準備」，再開始"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_match_full.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_match_link.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_scores.html.heex:48
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "See also:"
 msgstr "另請參閱："
@@ -3584,7 +3579,7 @@ msgid "After a match with somebody"
 msgstr "和別人比賽之後"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_game_scores.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "Game Channels"
 msgstr "遊戲頻道"
@@ -3715,62 +3710,62 @@ msgstr "有人入座後,卡片上會顯示「觀看」按鈕。"
 msgid "You do not need an account to watch."
 msgstr "你不需要帳號就能觀看。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Below the game there is a link to play it yourself and a link to its channel."
 msgstr "遊戲下方有自己玩的連結,以及該遊戲頻道的連結。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Between two games the page waits, and the next game starts on its own."
 msgstr "兩場遊戲之間,頁面會等待,下一場遊戲會自動開始。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The page shows the game as it is played, the names of both players and whether the match is live."
 msgstr "頁面會顯示進行中的遊戲畫面、雙方玩家的名稱,以及比賽是否正在直播。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "What Watching Shows"
 msgstr "觀看會顯示什麼"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "After a match, the page lists other matches to watch."
 msgstr "比賽結束後,頁面會列出其他可觀看的比賽。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "In the game room, an arcade machine lists the matches of its game being played now."
 msgstr "在遊戲房間中,街機台會列出該遊戲目前正在進行的比賽。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "Players can see how many people are watching their match."
 msgstr "玩家可以看到有多少人正在觀看他們的比賽。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "The page of a game also lists the matches being played now."
 msgstr "遊戲頁面也會列出目前正在進行的比賽。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "They can also copy the link to their match."
 msgstr "他們也可以複製自己比賽的連結。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Where to Find a Match"
 msgstr "在哪裡尋找比賽"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "While Playing"
 msgstr "遊戲進行時"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "You can also find a live match in the channel of its game."
 msgstr "你也可以在該遊戲的頻道中找到進行中的比賽。"
@@ -3790,7 +3785,7 @@ msgstr "私人比賽不會公告。"
 msgid "The result of a private match stays in the conversation of its two players."
 msgstr "私人比賽的結果只會留在兩位玩家的對話中。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "In the list of users, the menu of a person who is playing has %{watch}."
 msgstr "在使用者列表中,正在玩遊戲的人的選單中有%{watch}。"
@@ -4860,3 +4855,8 @@ msgstr "只有獲勝才會得分:10,000 分除以所花的秒數,所以越快分
 #, elixir-autogen, elixir-format
 msgid "Points come only from a win: 10,000 divided by the minutes on your clock, mistakes and hints included. The faster you finish, the more points. A harder grid counts more: Medium ×2, Hard ×4. If you end a game with End, it scores nothing."
 msgstr "只有獲勝才會得分:得分為 10,000 除以你的計時分鐘數,失誤與提示所耗的時間也會算進去。完成得越快,分數越高。格子越難,加成越高:中等 ×2、困難 ×4。如果你用 End 結束遊戲,則不會得分。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Between the two players the match travels directly, browser to browser. So that others can watch, the host's browser also sends a small copy of the game, positions and score, through our server to the people watching. It is passed along and not kept. A private match sends no copy."
+msgstr "兩位玩家之間的對局會直接從瀏覽器傳到瀏覽器。為了讓其他人能夠觀戰,主持人的瀏覽器也會把遊戲的一小份副本(包含位置與分數)透過我們的伺服器傳送給正在觀戰的人。這份副本只會被轉送,不會被保存。私人對局不會傳送副本。"

@@ -964,11 +964,6 @@ msgstr "Pemilih Emoji"
 msgid "Empty States"
 msgstr "Tampilan Kosong"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
-#, elixir-autogen, elixir-format
-msgid "Enable TURN-only relay mode to hide your IP address during peer-to-peer connections."
-msgstr "Aktifkan mode relay khusus TURN untuk menyembunyikan alamat IP-mu selama koneksi peer-to-peer."
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:849
 #, elixir-autogen, elixir-format
 msgid "Enable or disable slow mode (join throttle) in the current channel."
@@ -1658,7 +1653,7 @@ msgstr "Didukung oleh Xash3D-FWGS (implementasi ulang GoldSource → WebAssembly
 msgid "Prevent users from sending knock requests to the channel."
 msgstr "Mencegah pengguna mengirim permintaan knock ke kanal."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1746
 #, elixir-autogen, elixir-format
 msgid "Privacy Settings"
 msgstr "Pengaturan Privasi"
@@ -1995,7 +1990,7 @@ msgstr "Atur atau lihat biografi pribadi yang muncul di whois dan kartu hover."
 #: lib/retro_hex_chat/chat/help_topics/features.ex:641
 #: lib/retro_hex_chat/chat/help_topics/features.ex:661
 #: lib/retro_hex_chat/chat/help_topics/features.ex:1020
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1748
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
 #, elixir-autogen, elixir-format
 msgid "Settings & Preferences"
 msgstr "Pengaturan & Preferensi"
@@ -3925,16 +3920,6 @@ msgstr "Tampilkan kebijakan perutean notice saat ini. Notice selalu diarahkan ke
 msgid "The Connect screen is a logon-style desktop too: the connect dialog is a pinned window centered over the taskbar, with Help available from its Start menu."
 msgstr "Layar Hubungkan juga merupakan desktop bergaya logon: dialog hubungkan adalah jendela tersemat yang berada di tengah di atas bilah tugas, dengan Bantuan tersedia dari menu Start-nya."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
-#, elixir-autogen, elixir-format
-msgid "The Network panel during a call shows live connection health (a MOS score), latency, jitter, packet loss, up/download bitrate, video resolution and frame rate, and whether quality is limited by CPU or bandwidth. Collapse it with the toolbar button. See also: Call Quality, Connection Diagram."
-msgstr ""
-"Panel jaringan selama panggilan menunjukkan kesehatan sambungan langsung (a "
-"MOS skor), latensi, jitter, kerugian paket, bitrate up/download, resolusi "
-"video dan laju bingkai, dan apakah kualitas dibatasi oleh CPU atau "
-"bandwidth. Gulingkan dengan tombol bilah alat. Lihat juga: Hubungi Kualitas,"
-" Diagram Koneksi."
-
 #: lib/retro_hex_chat/chat/help_topics/user_interface.ex:599
 #, elixir-autogen, elixir-format
 msgid "Timers Dialog"
@@ -4754,11 +4739,6 @@ msgstr "Undang seseorang ke sesi P2P yang menjalankan panggilan audio/video, tra
 msgid "The entries are grouped one level deep, and the menu carries everything the app can do: anything a menu bar offers is offered here too. View acts on the window in front of you; Tools holds the address book, lists, channel windows and the display settings; Automation holds Perform, Auto-Join, aliases, custom menus and timers; Games holds Retro Games and the Arcade; Account holds identity and profile tools; Admin and System appear only inside the chat for admins; Windows reopens a window of the screen you are on; Navigate reaches the public pages, the documentation and the app; Language switches locale; Help holds the topics, the cheatsheet and About. Disconnect sits alone at the bottom."
 msgstr "Entri dikelompokkan satu tingkat, dan menu membawa semua yang bisa dilakukan aplikasi: apa pun yang ditawarkan bilah menu juga ditawarkan di sini. View bekerja pada jendela di depan Anda; Tools memuat buku alamat, daftar, jendela kanal, dan pengaturan tampilan; Automation memuat Perform, Auto-Join, alias, menu khusus, dan pengatur waktu; Games memuat Retro Games dan Arcade; Account memuat perkakas identitas dan profil; Admin dan System hanya muncul di dalam obrolan, bagi administrator; Windows membuka kembali jendela dari layar tempat Anda berada; Navigate menjangkau halaman publik, dokumentasi, dan aplikasi; Language mengganti bahasa; Help memuat topik, lembar contekan, dan Tentang. Putuskan berdiri sendiri di bagian bawah."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
-#, elixir-autogen, elixir-format
-msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End session, which asks first, is final."
-msgstr "Sesi P2P selalu berjalan di tab peramban tersendiri — obrolan tidak punya jendela untuk itu. Kartu di pesan pribadi adalah pintunya; mengikutinya memberi sesi seluruh jendela dan meninggalkan obrolan di tempatnya. Bagikan, di dalamnya, membuat tautan yang bisa Anda tempel di mana saja; yang benar-benar bisa masuk hanya dua orang dalam sesi itu. Sesi hanya bisa aktif di satu jendela pada satu waktu — membukanya di tempat lain memindahkannya ke sana, dan jendela yang kehilangannya memberi tahu serta menawarkan Bawa kembali ke sini; justru karena itu obrolan menawarkan jalan ke tab yang sudah Anda punya, bukan tab kedua. Menutup tab bukan berarti mengakhiri sesi; hanya Akhiri sesi, yang bertanya lebih dulu, yang final."
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:4586
 #, elixir-autogen, elixir-format
 msgid "Walking into an empty space posts a card in the conversation it belongs to, so everybody reading can see that something is happening and follow it in. The card counts who is inside while it lasts, and once the last person leaves it becomes the record of what happened: how long the gathering ran, and how many people came. Walking into a space somebody is already in posts nothing — one gathering, one card. Only a registered nickname posts one; a guest still walks in as usual."
@@ -4788,7 +4768,7 @@ msgstr ""
 "orang terakhir keluar, jadi keduanya ada lagi saat ada yang masuk "
 "berikutnya."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1737
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Send files directly to other users via peer-to-peer with drag-and-drop support. Picking a second file while one is still going queues it: the panel says so, and it starts on its own when the current transfer finishes. See also: P2P Session."
 msgstr ""
@@ -6442,3 +6422,18 @@ msgstr "1 ronde panjang yang epik — iglu butuh 25 keping, 5 nyawa, semua musuh
 #, elixir-autogen, elixir-format
 msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
 msgstr "Setiap pertandingan yang diselesaikan pemain terdaftar yang sudah teridentifikasi akan dicatat. Itu mencakup pertandingan melawan komputer dan pertandingan antara dua orang dalam sesi P2P. Hasil pertandingan antara dua orang juga muncul sebagai kartu di percakapan pribadi Anda. Kanal permainan mengumumkan pertandingan antarmanusia, rekor pribadi, dan kemenangan di tingkat sulit; permainan yang diakhiri dengan End tidak diumumkan. Pertandingan lainnya dihitung dalam ringkasan harian. Permainan versus memberi peringkat berdasarkan kemenangan, dan permainan skor memberi peringkat berdasarkan skor terbaik Anda. Pertandingan yang ditinggalkan salah satu pemain tidak dihitung. Tanding ulang, pada hasil pertandingan, menawarkan permainan yang sama lagi."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
+#, elixir-autogen, elixir-format
+msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End P2P session, which asks first, is final."
+msgstr "Sesi P2P selalu berjalan di tab peramban tersendiri — obrolan tidak punya jendela untuk itu. Kartu di pesan pribadi adalah pintunya; dengan mengikutinya, sesi mendapatkan seluruh jendela dan obrolan tetap berada di tempatnya. Share di sana membuat tautan yang bisa Anda tempel di mana saja; hanya dua orang dalam sesi itu yang benar-benar dapat masuk. Sebuah sesi hanya bisa live di satu jendela dalam satu waktu — membukanya di tempat lain akan memindahkannya ke sana, dan jendela yang kehilangannya akan memberi tahu hal itu serta menawarkan Bring it back here, itulah sebabnya obrolan menawarkan jalan menuju tab yang sudah Anda miliki, bukan tab kedua. Menutup tab bukan berarti mengakhiri sesi; hanya End P2P session, yang bertanya dulu, yang bersifat final."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
+#, elixir-autogen, elixir-format
+msgid "The Stats section of a P2P session shows live connection health (a MOS score), latency, jitter, packet loss and capacity for the whole session, and, per tab, the call's audio and video, the game and the file transfer. See also: Call Quality, Connection Diagram."
+msgstr "Bagian Stats pada sesi P2P menampilkan kondisi koneksi secara langsung (skor MOS), latensi, jitter, kehilangan paket, dan kapasitas untuk seluruh sesi, serta per tab: audio dan video panggilan, game, dan transfer berkas. Lihat juga: Call Quality, Connection Diagram."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
+#, elixir-autogen, elixir-format
+msgid "Turn on the Privacy relay in a P2P session's starting room to hide your IP address from the other person."
+msgstr "Aktifkan Privacy relay di ruang awal sesi P2P untuk menyembunyikan alamat IP Anda dari orang lain."

@@ -976,11 +976,6 @@ msgstr "Selector de emojis"
 msgid "Empty States"
 msgstr "Estados vacíos"
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
-#, elixir-autogen, elixir-format
-msgid "Enable TURN-only relay mode to hide your IP address during peer-to-peer connections."
-msgstr "Activa el modo de retransmisión solo TURN para ocultar tu dirección IP durante las conexiones entre pares."
-
 #: lib/retro_hex_chat/chat/help_topics/commands.ex:849
 #, elixir-autogen, elixir-format
 msgid "Enable or disable slow mode (join throttle) in the current channel."
@@ -1668,7 +1663,7 @@ msgstr "Funciona con Xash3D-FWGS (reimplementación de GoldSource → WebAssembl
 msgid "Prevent users from sending knock requests to the channel."
 msgstr "Evita que los usuarios envíen solicitudes de llamada (knock) al canal."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1746
 #, elixir-autogen, elixir-format
 msgid "Privacy Settings"
 msgstr "Ajustes de privacidad"
@@ -1998,7 +1993,7 @@ msgstr "Establece o consulta una biografía personal que aparece en whois y en l
 #: lib/retro_hex_chat/chat/help_topics/features.ex:641
 #: lib/retro_hex_chat/chat/help_topics/features.ex:661
 #: lib/retro_hex_chat/chat/help_topics/features.ex:1020
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1748
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1747
 #, elixir-autogen, elixir-format
 msgid "Settings & Preferences"
 msgstr "Ajustes y preferencias"
@@ -3925,16 +3920,6 @@ msgstr ""
 "conexión es una ventana fija centrada en la barra de tareas, con Ayuda "
 "disponible en su menú Inicio."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
-#, elixir-autogen, elixir-format
-msgid "The Network panel during a call shows live connection health (a MOS score), latency, jitter, packet loss, up/download bitrate, video resolution and frame rate, and whether quality is limited by CPU or bandwidth. Collapse it with the toolbar button. See also: Call Quality, Connection Diagram."
-msgstr ""
-"El panel de red durante una llamada muestra la salud de la conexión en vivo "
-"(un puntaje MOS), latencia, jitter, pérdida de paquetes, arriba armonizado "
-"/ph0 confianza bitrate, resolución de vídeo y tasa de marco, y si la calidad"
-" es limitada por CPU o ancho de banda. Collapso con el botón de barra de "
-"herramientas. Vea también: Calidad de llamada, Diagrama de conexión."
-
 #: lib/retro_hex_chat/chat/help_topics/user_interface.ex:599
 #, elixir-autogen, elixir-format
 msgid "Timers Dialog"
@@ -4772,11 +4757,6 @@ msgstr ""
 msgid "The entries are grouped one level deep, and the menu carries everything the app can do: anything a menu bar offers is offered here too. View acts on the window in front of you; Tools holds the address book, lists, channel windows and the display settings; Automation holds Perform, Auto-Join, aliases, custom menus and timers; Games holds Retro Games and the Arcade; Account holds identity and profile tools; Admin and System appear only inside the chat for admins; Windows reopens a window of the screen you are on; Navigate reaches the public pages, the documentation and the app; Language switches locale; Help holds the topics, the cheatsheet and About. Disconnect sits alone at the bottom."
 msgstr "Las entradas se agrupan en un nivel, y el menú contiene todo lo que la aplicación puede hacer: cualquier cosa que ofrezca una barra de menús se ofrece también aquí. Ver actúa sobre la ventana que tienes delante; Tools guarda la libreta de direcciones, las listas, las ventanas de canal y los ajustes de visualización; Automatización guarda Perform, Auto-Join, alias, menús personalizados y temporizadores; Games guarda Juegos retro y el Arcade; Account guarda herramientas de identidad y perfil; Admin y System aparecen solo dentro del chat, para administradores; Ventanas reabre una ventana de la pantalla en la que estás; Navegar llega a las páginas públicas, la documentación y la aplicación; Idioma cambia el idioma; Ayuda guarda los temas, la chuleta y Acerca de. Desconectar queda solo al final."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
-#, elixir-autogen, elixir-format
-msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End session, which asks first, is final."
-msgstr "Una sesión P2P siempre corre en su propia pestaña del navegador: el chat no tiene ventana para una. La tarjeta del mensaje privado es la puerta; seguirla le da a la sesión la ventana entera y deja el chat donde estaba. Compartir, ahí dentro, genera un enlace que puedes pegar en cualquier sitio; solo las dos personas de la sesión pueden entrar de verdad. Una sesión solo puede estar activa en una ventana a la vez: abrirla en otro sitio la mueve allí, y la ventana que la perdió lo dice y ofrece Traerla de vuelta aquí, y por eso el chat te ofrece un camino a la pestaña que ya tienes en lugar de abrir una segunda. Cerrar la pestaña no termina la sesión; solo Terminar sesión, que pregunta antes, es definitivo."
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:4586
 #, elixir-autogen, elixir-format
 msgid "Walking into an empty space posts a card in the conversation it belongs to, so everybody reading can see that something is happening and follow it in. The card counts who is inside while it lasts, and once the last person leaves it becomes the record of what happened: how long the gathering ran, and how many people came. Walking into a space somebody is already in posts nothing — one gathering, one card. Only a registered nickname posts one; a guest still walks in as usual."
@@ -4802,7 +4782,7 @@ msgstr "Tarjetas en la conversación"
 msgid "Register, inspect, and drop the current channel through ChanServ commands or Channel Central. A registered channel keeps its topic and its modes when the last person leaves, so both are there again the next time somebody joins."
 msgstr "Registra, inspecciona y elimina el canal actual mediante comandos de ChanServ o Channel Central. Un canal registrado conserva su tema y sus modos cuando se va la última persona, así que ambos siguen ahí la próxima vez que alguien se une."
 
-#: lib/retro_hex_chat/chat/help_topics/features.ex:1737
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1736
 #, elixir-autogen, elixir-format
 msgid "Send files directly to other users via peer-to-peer with drag-and-drop support. Picking a second file while one is still going queues it: the panel says so, and it starts on its own when the current transfer finishes. See also: P2P Session."
 msgstr ""
@@ -6459,3 +6439,18 @@ msgstr "1 ronda larga y épica: el iglú necesita 25 piezas, 5 vidas, todos los 
 #, elixir-autogen, elixir-format
 msgid "Every match a registered, identified player finishes is written down. That covers matches against the computer and matches between two people in a P2P session. The result of a match between two people also appears as a card in your private conversation. The game's channel announces matches between people, personal bests and wins on hard; a game ended with End is not announced. The other matches count toward the daily summary. A versus game ranks wins, and a score game ranks your best score. A match somebody left counts for nothing. Rematch, on the result, offers the same game again."
 msgstr "Cada partida que termina un jugador registrado e identificado queda anotada. Eso incluye las partidas contra la computadora y las partidas entre dos personas en una sesión P2P. El resultado de una partida entre dos personas también aparece como una tarjeta en tu conversación privada. El canal del juego anuncia las partidas entre personas, los récords personales y las victorias en difícil; una partida terminada con End no se anuncia. Las demás partidas cuentan para el resumen diario. Un juego de versus clasifica las victorias, y un juego de puntuación clasifica tu mejor puntuación. Una partida que alguien abandonó no cuenta para nada. Rematch, en el resultado, ofrece el mismo juego de nuevo."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1656
+#, elixir-autogen, elixir-format
+msgid "A P2P session always runs in a browser tab of its own — the chat has no window for one. The card in the private message is the door; following it gives the session the whole window and leaves the chat where it was. Share there mints a link you can paste anywhere; only the two people in the session can actually enter it. A session can only be live in one window at a time — opening it somewhere else moves it there, and the window that lost it says so and offers Bring it back here, which is why the chat offers a way to the tab you already have instead of a second one. Closing the tab is not ending the session; only End P2P session, which asks first, is final."
+msgstr "Una sesión P2P siempre se ejecuta en su propia pestaña del navegador: el chat no tiene ventana para ella. La tarjeta del mensaje privado es la puerta; al seguirla, la sesión ocupa toda la ventana y el chat se queda donde estaba. Compartir ahí genera un enlace que puedes pegar donde quieras; solo las dos personas de la sesión pueden entrar en ella. Una sesión solo puede estar en directo en una ventana a la vez: al abrirla en otro sitio, se traslada allí, y la ventana que la perdió lo indica y ofrece Bring it back here, por eso el chat ofrece una forma de llegar a la pestaña que ya tienes en lugar de abrir una segunda. Cerrar la pestaña no es terminar la sesión; solo End P2P session, que antes pide confirmación, es definitivo."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1716
+#, elixir-autogen, elixir-format
+msgid "The Stats section of a P2P session shows live connection health (a MOS score), latency, jitter, packet loss and capacity for the whole session, and, per tab, the call's audio and video, the game and the file transfer. See also: Call Quality, Connection Diagram."
+msgstr "La sección Stats de una sesión P2P muestra el estado de la conexión en directo (una puntuación MOS), la latencia, la fluctuación, la pérdida de paquetes y la capacidad de toda la sesión y, por cada pestaña, el audio y el vídeo de la llamada, el juego y la transferencia de archivos. Consulta también: Call Quality, Connection Diagram."
+
+#: lib/retro_hex_chat/chat/help_topics/features.ex:1764
+#, elixir-autogen, elixir-format
+msgid "Turn on the Privacy relay in a P2P session's starting room to hide your IP address from the other person."
+msgstr "Activa el Privacy relay en la sala de inicio de una sesión P2P para ocultar tu dirección IP a la otra persona."

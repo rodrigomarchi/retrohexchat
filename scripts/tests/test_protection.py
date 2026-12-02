@@ -32,6 +32,15 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(replacements, {})
 
+    def test_a_word_pair_after_any_alphabet_is_prose_not_a_command(self):
+        # "браузера/WebRTC" was masked as the command "/WebRTC", in Russian
+        # and Chinese alike: a word before the slash is a word in any script.
+        for text in ("состояние браузера/WebRTC", "浏览器/WebRTC 状态"):
+            with self.subTest(text=text):
+                _, replacements = protect(text)
+
+                self.assertFalse([value for value in replacements.values() if value.startswith("/")])
+
     def test_a_path_is_masked_whole(self):
         _, replacements = protect("Open /chat/help or type /join")
 
@@ -142,6 +151,13 @@ class RestoreTest(unittest.TestCase):
         mangled = protected.replace(token, token.lower().replace("PH", " ph "))
 
         self.assertEqual(restore(mangled, replacements), "Join %{channel}")
+
+    def test_a_fragment_holding_another_fragments_token_comes_back_whole(self):
+        # A later pattern can take in a sentinel an earlier one left: the
+        # outer fragment must come back before the token inside it does.
+        replacements = {"XPH0X": "WebRTC", "XPH1X": "/XPH0X"}
+
+        self.assertEqual(restore("go XPH1X now", replacements), "go /WebRTC now")
 
     def test_keeps_backslashes_in_restored_values(self):
         self.assertEqual(restore("see XPH0X", {"XPH0X": r"C:\path\to"}), r"see C:\path\to")

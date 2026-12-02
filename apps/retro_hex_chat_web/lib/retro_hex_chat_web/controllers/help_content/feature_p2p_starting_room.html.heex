@@ -23,11 +23,30 @@
   )}
 </p>
 
-<.help_h4 icon={:icon_privacy}>{dgettext("help_p2p", "Route and privacy")}</.help_h4>
+<.help_h4 icon={:icon_privacy}>{dgettext("p2p", "Route and privacy")}</.help_h4>
 <p>
   {dgettext(
     "help_p2p",
-    "Open Route and privacy to force the connection through the relay, which hides your IP address from the other side at the cost of some latency. It is only available when this server has a relay configured, and the starting room is where it is decided: once the session begins, the route is fixed for it. The choice is remembered for the next one."
+    "Open %{route} and tick %{relay} to send your side of the connection through the relay.",
+    route: dgettext("p2p", "Route and privacy"),
+    relay: dgettext("p2p", "Privacy relay")
+  )}
+  {dgettext(
+    "help_p2p",
+    "The relay hides your IP address from the other side at the cost of some latency. It hides yours only: the other person ticks it for theirs. It is only available when this server has a relay configured, and the starting room is where it is decided: once the session begins, the route is fixed for it. The choice is remembered for the next one."
+  )}
+</p>
+<.help_h4 icon={:icon_clock}>{dgettext("help_p2p", "Devices and time")}</.help_h4>
+<p>
+  {dgettext(
+    "help_p2p",
+    "Tick %{microphone} or %{camera} to decide whether your microphone and camera are on when the call begins; you can switch either one during the call.",
+    microphone: dgettext("p2p", "Start with microphone"),
+    camera: dgettext("p2p", "Start with camera")
+  )}
+  {dgettext(
+    "help_p2p",
+    "The room waits fifteen minutes for both of you, and warns at ten; after that the session closes."
   )}
 </p>
 
