@@ -12,6 +12,7 @@ import {
   computeMaxHeight,
   autoResize,
   parseSlashCommand,
+  syncPlaceholder,
 } from "../../lib/chat/input.js";
 import { createHistoryManager, isSensitiveCommand } from "../../lib/chat/history.js";
 import { INTENT, resolveComposerKey } from "../../lib/chat/composer.js";
@@ -137,11 +138,10 @@ const AutocompleteHook = {
       this.inputEl.focus();
     });
 
-    // LiveView skips attribute patches on a focused input, so a placeholder
-    // change (e.g. /join switching the active channel while typing) never
-    // lands through the DOM diff — the server pushes it explicitly instead.
+    // LiveView does not patch a focused field like the rest of the page, so a
+    // placeholder that changes while typing (/join switching the conversation)
+    // is pushed as well.
     this.handleEvent("composer_placeholder", ({ placeholder }) => {
-      this.serverPlaceholder = placeholder;
       this.inputEl.placeholder = placeholder;
       autoResize(this.inputEl, this.maxHeight);
     });
@@ -251,17 +251,10 @@ const AutocompleteHook = {
     // every keystroke's round trip, so it is measured again from the content.
     autoResize(this.inputEl, this.maxHeight);
 
-    // LiveView's focused-input handling can re-apply a stale placeholder from
-    // its cached tree on later patches; while focused, the pushed value wins.
-    // Unfocused patches apply normally and become the new source of truth
-    // (they also carry mode placeholders like "Notice message").
-    if (document.activeElement === this.inputEl) {
-      if (this.serverPlaceholder && this.inputEl.placeholder !== this.serverPlaceholder) {
-        this.inputEl.placeholder = this.serverPlaceholder;
-      }
-    } else {
-      this.serverPlaceholder = this.inputEl.placeholder;
-    }
+    // The form lock LiveView puts around every change and submit restores the
+    // field from a snapshot when the reply lands, and the snapshot can name the
+    // conversation before. The server's placeholder sits outside the form.
+    syncPlaceholder(this.inputEl);
 
     const dropdown = document.getElementById("autocomplete-dropdown");
     if (!dropdown) return;

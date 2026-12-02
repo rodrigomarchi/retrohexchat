@@ -157,6 +157,35 @@ describe("createGroupCallPreJoin (direct)", () => {
     prejoin.destroy();
   });
 
+  // P2P's starting room stays on screen after Ready, and nothing else opens the
+  // camera until Start: the preview keeps running, and the room's teardown
+  // releases it.
+  it("a room that keeps its preview on submit leaves the camera running", async () => {
+    const stream = streamFixture();
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { enumerateDevices: vi.fn(async () => []), getUserMedia: vi.fn(async () => stream) },
+    });
+
+    const el = formFixture();
+    el.dataset.keepPreviewOnSubmit = "true";
+    const prejoin = createGroupCallPreJoin(el, { pushEvent });
+    prejoin.mount();
+    await flushPromises();
+
+    document
+      .getElementById("group-call-prejoin-form")
+      .dispatchEvent(new Event("submit", { cancelable: true }));
+
+    stream.getTracks().forEach((track) => expect(track.stop).not.toHaveBeenCalled());
+    expect(document.querySelector("[data-group-call-prejoin-empty-text]").textContent).not.toBe(
+      "Camera preview is off",
+    );
+
+    prejoin.destroy();
+    stream.getTracks().forEach((track) => expect(track.stop).toHaveBeenCalled());
+  });
+
   it("stops preview tracks on destroy", async () => {
     const stream = streamFixture();
     const stops = stream.getTracks().map((t) => t.stop);

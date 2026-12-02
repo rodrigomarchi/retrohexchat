@@ -19,12 +19,12 @@ defmodule RetroHexChat.Commands.Handlers.Join do
     summary:
       dgettext(
         "commands",
-        "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
+        "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
       ),
     description:
       dgettext(
         "commands",
-        "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
+        "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
       ),
     examples: [
       dgettext("commands", "/join #elixir"),
@@ -53,11 +53,14 @@ defmodule RetroHexChat.Commands.Handlers.Join do
       problem = name_problem(channel_name) ->
         {:error, problem}
 
+      # As in mIRC, joining a room you are already in brings it forward: on a
+      # phone its tab is not on screen until it is the conversation in focus.
+      # Asked before the limit, which only counts rooms still to be joined.
+      channel_name in context.channels ->
+        {:ok, :ui_action, :focus_channel, %{channel: channel_name}}
+
       length(context.channels) >= max_channels() ->
         {:error, "Maximum channel limit reached (#{max_channels()})"}
-
-      channel_name in context.channels ->
-        {:error, "You are already in #{channel_name}"}
 
       true ->
         {:ok, :join, channel_name, password}

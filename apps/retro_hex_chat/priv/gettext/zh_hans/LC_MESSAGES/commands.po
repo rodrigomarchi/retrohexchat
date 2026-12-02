@@ -1163,7 +1163,7 @@ msgstr "频道管理(创建、删除、清理)"
 msgid "Channel name"
 msgstr "频道名称"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:92
+#: lib/retro_hex_chat/commands/handlers/join.ex:95
 #, elixir-autogen, elixir-format
 msgid "Channel name cannot contain spaces"
 msgstr "频道名称不能包含空格"
@@ -1173,7 +1173,7 @@ msgstr "频道名称不能包含空格"
 msgid "Channel name must start with #"
 msgstr "频道名称必须以 # 开头"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:89
+#: lib/retro_hex_chat/commands/handlers/join.ex:92
 #, elixir-autogen, elixir-format
 msgid "Channel name too long (max 50 characters)"
 msgstr "频道名称太长(最多 50 个字符)"
@@ -1331,15 +1331,6 @@ msgstr "编辑用户的备注"
 msgid "Enabled"
 msgstr "已启用"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:20
-#: lib/retro_hex_chat/commands/handlers/join.ex:25
-#, elixir-autogen, elixir-format
-msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
-msgstr ""
-"输入要读取和发送消息的聊天频道 。 如果频道不存在,则创建频道。\n"
-"频道名称必须从 # 开始, 最多50个字符, 没有空格 。\n"
-"最大10频道一时. 如果频道有+k模式设置,则需要密码."
-
 #: lib/retro_hex_chat/commands/handlers/admin.ex:77
 #, elixir-autogen, elixir-format
 msgid "Factory reset — destroy all data except admin infrastructure"
@@ -1419,7 +1410,7 @@ msgstr ""
 msgid "Insufficient privileges to set channel modes"
 msgstr "设置频道模式的权限不足"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:83
+#: lib/retro_hex_chat/commands/handlers/join.ex:86
 #, elixir-autogen, elixir-format
 msgid "Invalid channel name. Channel names must start with #"
 msgstr "无效的频道名称。频道名称必须以 # 开头"
@@ -3638,7 +3629,7 @@ msgstr "[ChanServ] 未知分类：%{code}。分类：%{codes}"
 msgid "%{setting} must be on or off."
 msgstr "%{setting}必须为开或关。"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:86
+#: lib/retro_hex_chat/commands/handlers/join.ex:89
 #, elixir-autogen, elixir-format
 msgid "Write the channel name after the #."
 msgstr "请在 # 后面写上频道名称。"
@@ -3670,3 +3661,12 @@ msgstr "打开像素绘图程序 Hex Paint，绘制图片并发布到频道。"
 #, elixir-autogen, elixir-format
 msgid "Open Hex Radio, the internet radio player, to listen to stations from around the world."
 msgstr "打开网络广播播放器 Hex Radio，收听来自世界各地的电台。"
+
+#: lib/retro_hex_chat/commands/handlers/join.ex:20
+#: lib/retro_hex_chat/commands/handlers/join.ex:25
+#, elixir-autogen, elixir-format
+msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
+msgstr ""
+"Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\n"
+"Channel name must start with #, max 50 characters, no spaces.\n"
+"Max 10 channels at once. Password required if channel has +k mode set."

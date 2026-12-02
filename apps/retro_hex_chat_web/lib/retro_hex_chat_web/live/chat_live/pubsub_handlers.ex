@@ -168,6 +168,9 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers do
   def handle_info({:watch_closed, _} = msg, socket),
     do: Membership.handle_info(msg, socket)
 
+  def handle_info({:visitor_arrived, _} = msg, socket),
+    do: Membership.handle_info(msg, socket)
+
   # ── Admin: rename, role change, mute/unmute ───────────────
 
   def handle_info({:admin_rename, _} = msg, socket),

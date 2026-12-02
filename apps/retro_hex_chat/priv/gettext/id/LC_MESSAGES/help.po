@@ -1281,11 +1281,6 @@ msgstr "Pengecualian Undangan (+I)"
 msgid "Invite a user to join a channel, especially useful for invite-only channels."
 msgstr "Undang pengguna untuk bergabung ke sebuah kanal, terutama berguna untuk kanal khusus undangan."
 
-#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
-#, elixir-autogen, elixir-format
-msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist."
-msgstr "Gabung ke kanal obrolan untuk membaca dan mengirim pesan. Membuat kanal jika belum ada."
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:660
 #, elixir-autogen, elixir-format
 msgid "Key Bindings"
@@ -6447,3 +6442,8 @@ msgstr "Saat sesi berakhir, tab-nya menjelaskan alasannya dan menawarkan Back to
 #, elixir-autogen, elixir-format
 msgid "On a phone the desktop stacks: one window fills the screen at a time and the taskbar switches between them — the same strip of window buttons as on a desktop, the one on screen named and the rest as icons; an arrow at an edge says swipe for more. The conversations and user list keep no column of their own there: the first two buttons beside the tabs slide each one open over the chat, so every message and the message box run the full width of the screen. The Start menu opens one level at a time: tapping a group replaces the list with its entries, and the group's own row at the top takes you back."
 msgstr "Di ponsel, desktop ditumpuk: satu jendela memenuhi layar pada satu waktu, dan bilah tugas berpindah di antara jendela-jendela itu — deretan tombol jendela yang sama seperti di desktop, dengan jendela yang sedang tampil diberi nama dan sisanya berupa ikon; panah di tepi menandakan bahwa Anda bisa menggeser untuk melihat lainnya. Daftar percakapan dan daftar pengguna tidak memiliki kolom sendiri di sana: dua tombol pertama di samping tab menggesernya terbuka di atas obrolan, sehingga setiap pesan dan kotak pesan memenuhi lebar layar. Menu Start terbuka satu tingkat demi satu tingkat: mengetuk sebuah grup mengganti daftar dengan isinya, dan baris grup itu sendiri di bagian atas membawa Anda kembali."
+
+#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
+#, elixir-autogen, elixir-format
+msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist, and switches to it if you are already in it."
+msgstr "Gabung ke kanal obrolan untuk membaca dan mengirim pesan. Kanal akan dibuat jika belum ada, dan Anda akan dialihkan ke kanal tersebut jika sudah berada di dalamnya."

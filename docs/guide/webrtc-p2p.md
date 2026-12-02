@@ -111,6 +111,12 @@ the door, for both people.
   still prepares itself the moment the gate opens (`lobby_start_answer` builds the peer
   connection and waits), because the first offer is dropped if it is not listening yet — it just
   stays on the room's screen until the host's `lobby_session_start` says otherwise.
+- **Each side enters by its own card, and nothing orders the two.** The creator of an invite takes
+  its seat on `lobby_peer_joined`, but a page only hears what is broadcast after it subscribes —
+  and on two phones the guest often sits down first. So the creator's page subscribes, then asks
+  `Lobby.peer_seated?/1` once (`SessionEvents.take_seat_if_peer_waiting/1`), and the joining side
+  subscribes before it takes its seat. An announcement that lands between the two is a rejoin,
+  which changes nothing.
 - **Two windows of the same person: the second takes the seat.** `Lobby.join_session/3` accepts
   `takeover: true`, and every `P2PLive` mount asks for it. The `SessionServer` treats a takeover
   exactly as a disconnect followed by a join — the seat is released, that side's readiness is

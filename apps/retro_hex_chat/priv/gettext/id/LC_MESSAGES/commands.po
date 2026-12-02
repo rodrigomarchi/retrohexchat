@@ -1169,7 +1169,7 @@ msgstr "Manajemen saluran (buat, hapus, hapus)"
 msgid "Channel name"
 msgstr "Nama saluran"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:92
+#: lib/retro_hex_chat/commands/handlers/join.ex:95
 #, elixir-autogen, elixir-format
 msgid "Channel name cannot contain spaces"
 msgstr "Nama saluran tak boleh memuat spasi"
@@ -1179,7 +1179,7 @@ msgstr "Nama saluran tak boleh memuat spasi"
 msgid "Channel name must start with #"
 msgstr "Nama saluran harus dimulai dengan #"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:89
+#: lib/retro_hex_chat/commands/handlers/join.ex:92
 #, elixir-autogen, elixir-format
 msgid "Channel name too long (max 50 characters)"
 msgstr "Nama saluran terlalu panjang (maksimal 50 karakter)"
@@ -1342,15 +1342,6 @@ msgstr "Sunting catatan pengguna"
 msgid "Enabled"
 msgstr "Diaktifkan"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:20
-#: lib/retro_hex_chat/commands/handlers/join.ex:25
-#, elixir-autogen, elixir-format
-msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
-msgstr ""
-"Masukkan saluran obrolan untuk dibaca dan mengirim pesan. Membuat saluran jika tidak ada belum.\n"
-"Nama saluran harus dimulai dengan #, maksimal 50 karakter, tidak ada spasi.\n"
-"Max 10 saluran sekaligus. Diperlukan sandi jika kanal memiliki mode + k."
-
 #: lib/retro_hex_chat/commands/handlers/admin.ex:77
 #, elixir-autogen, elixir-format
 msgid "Factory reset — destroy all data except admin infrastructure"
@@ -1430,7 +1421,7 @@ msgstr ""
 msgid "Insufficient privileges to set channel modes"
 msgstr "Tak cukup hak untuk menata mode kanal"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:83
+#: lib/retro_hex_chat/commands/handlers/join.ex:86
 #, elixir-autogen, elixir-format
 msgid "Invalid channel name. Channel names must start with #"
 msgstr "Nama kanal tidak valid. Nama saluran harus dimulai dengan #"
@@ -3704,7 +3695,7 @@ msgstr "[ChanServ] Kategori tidak dikenal: %{code}. Kategori: %{codes}"
 msgid "%{setting} must be on or off."
 msgstr "%{setting} harus hidup atau mati."
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:86
+#: lib/retro_hex_chat/commands/handlers/join.ex:89
 #, elixir-autogen, elixir-format
 msgid "Write the channel name after the #."
 msgstr "Tulis nama saluran setelah #."
@@ -3736,3 +3727,12 @@ msgstr "Buka Hex Paint, program gambar pixel, untuk menggambar dan posting ke sa
 #, elixir-autogen, elixir-format
 msgid "Open Hex Radio, the internet radio player, to listen to stations from around the world."
 msgstr "Buka Radio Hex, pemutar radio internet, untuk mendengarkan stasiun dari seluruh dunia."
+
+#: lib/retro_hex_chat/commands/handlers/join.ex:20
+#: lib/retro_hex_chat/commands/handlers/join.ex:25
+#, elixir-autogen, elixir-format
+msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
+msgstr ""
+"Masuk ke sebuah kanal obrolan untuk membaca dan mengirim pesan. Kanal akan dibuat jika belum ada, dan kamu akan dialihkan ke kanal tersebut jika kamu sudah berada di dalamnya.\n"
+"Nama kanal harus diawali dengan #, maksimal 50 karakter, tanpa spasi.\n"
+"Maksimal 10 kanal sekaligus. Kata sandi diperlukan jika kanal memiliki mode +k."

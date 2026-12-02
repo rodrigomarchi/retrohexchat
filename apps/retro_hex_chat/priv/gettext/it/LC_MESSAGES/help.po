@@ -1294,11 +1294,6 @@ msgstr "Eccezioni di invito (+I)"
 msgid "Invite a user to join a channel, especially useful for invite-only channels."
 msgstr "Invita un utente a entrare in un canale, particolarmente utile per i canali solo su invito."
 
-#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
-#, elixir-autogen, elixir-format
-msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist."
-msgstr "Entra in un canale di chat per leggere e inviare messaggi. Crea il canale se non esiste."
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:660
 #, elixir-autogen, elixir-format
 msgid "Key Bindings"
@@ -6472,3 +6467,8 @@ msgstr "Quando una sessione termina, la sua scheda ne indica il motivo e offre T
 #, elixir-autogen, elixir-format
 msgid "On a phone the desktop stacks: one window fills the screen at a time and the taskbar switches between them — the same strip of window buttons as on a desktop, the one on screen named and the rest as icons; an arrow at an edge says swipe for more. The conversations and user list keep no column of their own there: the first two buttons beside the tabs slide each one open over the chat, so every message and the message box run the full width of the screen. The Start menu opens one level at a time: tapping a group replaces the list with its entries, and the group's own row at the top takes you back."
 msgstr "Sul telefono il desktop si impila: una finestra alla volta riempie lo schermo e la barra delle applicazioni permette di passare dall'una all'altra — la stessa striscia di pulsanti delle finestre che c'è sul desktop, con quella sullo schermo indicata per nome e le altre come icone; una freccia ai bordi indica di scorrere per vedere altro. Le conversazioni e l'elenco utenti non hanno lì una colonna propria: i primi due pulsanti accanto alle schede aprono ciascuno il proprio pannello sopra la chat, così ogni messaggio e la casella dei messaggi occupano tutta la larghezza dello schermo. Il menu Start si apre un livello alla volta: toccando un gruppo, l'elenco viene sostituito dalle sue voci, e la riga del gruppo stesso in alto ti riporta indietro."
+
+#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
+#, elixir-autogen, elixir-format
+msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist, and switches to it if you are already in it."
+msgstr "Entra in un canale di chat per leggere e inviare messaggi. Crea il canale se non esiste e passa a esso se ci sei già."

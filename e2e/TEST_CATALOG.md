@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **777 Playwright `test()` cases**.
-- **719 documented flows**, 718 done, 1 not done.
+- **778 Playwright `test()` cases**.
+- **720 documented flows**, 719 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -549,6 +549,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | N137 | Level by level, by its computer player through the canvas — a click opens, a right click flags — on a deal the page names: the beginner field won, then Intermediate, then Expert; each win's points carry its level's weight, so the Expert win is the personal best Scoreboard posts in #hex-mines and the one that tops the home's ranking, above the friends' best games | `tests/game-hex-mines.spec.ts` | done |
 | N138 | A Hard grid solved by its computer player through the canvas — a tap on a square, a tap on its digit — by logic alone, no mistake and no hint; the win's points carry the Hard level's weight and are a personal best, Scoreboard posts that card in #hex-sudoku, and the home's ranking puts it above the friends' best games | `tests/game-hex-sudoku.spec.ts` | done |
 | N139 | A Sprint won by its computer player through the keys — each piece turned, slid and dropped where it leaves the well lowest — forty zigzag rows against the clock; the time's points are a personal best, Scoreboard posts that card in #hex-blocks, and the home's ranking puts it above the friends' best Sprints | `tests/game-hex-blocks.spec.ts` | done |
+| N140 | Both people entering the starting room at the same moment see each other in it, and Start lights once both are Ready | `tests/p2p-surface.spec.ts` | done |
 
 ### O - Chat UI Micro-Journeys
 
@@ -862,7 +863,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB31 | Tour on a phone, real IRC: the people grouped by rank, /join with the message box growing to two lines, /me, a coloured line from the toolbar, and the command list filtered as /jo is typed | `tests/mobile-tour.spec.ts` | done |
 | MB32 | Tour on a phone, running a channel: Channel Central from the tab row, Moderated and Topic lock applied and shown in the topic bar, the access lists, and registration with ChanServ | `tests/mobile-tour.spec.ts` | done |
 | MB33 | Tour on a phone, a bot: it greets someone who walks in, answers a dice roll and asks the first trivia question | `tests/mobile-tour.spec.ts` | done |
-| MB34 | Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen | `tests/mobile-tour.spec.ts` | done |
+| MB34 | Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen and the camera previewed after Ready, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen | `tests/mobile-tour.spec.ts` | done |
 | MB35 | Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent | `tests/mobile-tour.spec.ts` | done |
 | MB36 | Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel | `tests/mobile-tour.spec.ts` | done |
 | MB37 | Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus and in play | `tests/mobile-tour.spec.ts` | done |

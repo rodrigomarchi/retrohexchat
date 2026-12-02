@@ -83,10 +83,15 @@ defmodule RetroHexChatWeb.Components.UI.ChatInput do
       |> assign(:send_label, send_label(notice_mode?))
 
     ~H"""
+    <%!-- The placeholder the server means, kept outside the form: the form and
+          the field are locked around every change and submit, and LiveView
+          puts them back from a snapshot when the reply lands, which can carry
+          the conversation before. The field's hook reads it from here. --%>
     <div
       id={@id}
       class={classes(["flex flex-col", @class])}
       data-testid="chat-input"
+      data-placeholder={@effective_placeholder}
       phx-hook={@wrapper_hook}
       {@rest}
     >

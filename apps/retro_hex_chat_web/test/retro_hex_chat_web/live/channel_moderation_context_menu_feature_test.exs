@@ -143,7 +143,7 @@ defmodule RetroHexChatWeb.ChannelModerationContextMenuFeatureTest do
       join_channel(target_view, channel)
 
       render_click(view, "context_ban", %{"nick" => target})
-      html = render(view)
+      html = render_after_broadcast(view)
 
       {:ok, state} = Server.get_state(channel)
       assert target in state.bans
@@ -200,6 +200,19 @@ defmodule RetroHexChatWeb.ChannelModerationContextMenuFeatureTest do
     # The composer bubbles commands to the LiveView via send/2, so the join runs
     # AFTER render_submit returns. render/1 is a synchronous call processed
     # behind it in the mailbox — once it returns, the join has completed.
+    render(view)
+  end
+
+  # The line a ban writes travels two hops after the click returns: the
+  # channel's `{:user_banned, _}` broadcast, already in the view's mailbox,
+  # and the `send_update` its handler then queues for the message viewport.
+  # `render/1` pings the view once, so it only sees the line when the view
+  # happened to handle the broadcast before the ping arrived — true on an idle
+  # machine, not in a loaded CI partition. The `:sys.get_state/1` call returns
+  # once the broadcast is handled, which puts the `send_update` ahead of the
+  # ping `render/1` sends next.
+  defp render_after_broadcast(view) do
+    _ = :sys.get_state(view.pid)
     render(view)
   end
 

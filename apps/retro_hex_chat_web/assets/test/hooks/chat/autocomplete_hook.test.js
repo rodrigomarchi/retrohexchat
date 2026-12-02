@@ -296,6 +296,49 @@ describe("AutocompleteHook", () => {
 
   // ── auto-resize ────────────────────────────────────────
 
+  // The tab said #retro and the box said "Message to lumen". The server's
+  // render and its push agreed on #retro; then LiveView undid the form lock and
+  // put the field back from its snapshot, which still named lumen, while a tap
+  // in the drawer had taken focus away. The hook adopted what it found.
+  describe("placeholder", () => {
+    function mountInComposer(placeholder) {
+      const wrapper = document.createElement("div");
+      wrapper.dataset.placeholder = placeholder;
+      document.body.appendChild(wrapper);
+      const mounted = mountHook(AutocompleteHook, {
+        tag: "textarea",
+        parent: wrapper,
+        attrs: {
+          id: "chat-input-composer",
+          placeholder,
+          "data-input-history": "[]",
+          "data-recent-commands": "[]",
+        },
+      });
+      return { wrapper, mounted };
+    }
+
+    it("follows the server's render, not a snapshot restored over it", () => {
+      const { wrapper, mounted } = mountInComposer("Message to lumen");
+      simulateEvent(mounted, "composer_placeholder", { placeholder: "Message to lumen" });
+
+      // The switch to #retro: rendered on the wrapper and the field, and pushed.
+      wrapper.dataset.placeholder = "Message to #retro";
+      mounted.el.placeholder = "Message to #retro";
+      simulateEvent(mounted, "composer_placeholder", { placeholder: "Message to #retro" });
+      mounted.updated();
+
+      // The lock is undone with the field unfocused, from the older snapshot.
+      mounted.el.placeholder = "Message to lumen";
+      mounted.updated();
+      // And any later patch of the field.
+      mounted.updated();
+
+      expect(mounted.el.placeholder).toBe("Message to #retro");
+      mounted.destroyed();
+    });
+  });
+
   describe("auto-resize", () => {
     it("computes maxHeight on mount", () => {
       expect(hook.maxHeight).toBeGreaterThan(0);

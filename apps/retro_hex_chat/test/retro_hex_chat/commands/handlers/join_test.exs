@@ -44,8 +44,19 @@ defmodule RetroHexChat.Commands.Handlers.JoinTest do
       assert {:error, _} = Join.execute([long_name], @base_context)
     end
 
-    test "rejects when already in channel" do
-      assert {:error, _} = Join.execute(["#lobby"], @base_context)
+    # mIRC brings the window of a channel you are already in forward; it does
+    # not answer with a refusal.
+    test "a channel already joined is brought forward, not refused" do
+      assert {:ok, :ui_action, :focus_channel, %{channel: "#lobby"}} =
+               Join.execute(["#lobby"], @base_context)
+    end
+
+    test "a channel already joined is brought forward even at the channel limit" do
+      channels = Enum.map(1..10, &"#chan#{&1}")
+      ctx = %{@base_context | channels: channels}
+
+      assert {:ok, :ui_action, :focus_channel, %{channel: "#chan3"}} =
+               Join.execute(["#chan3"], ctx)
     end
 
     test "rejects when at 10 channel limit" do

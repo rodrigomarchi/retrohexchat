@@ -10,6 +10,8 @@ defmodule RetroHexChatWeb.ChatLive.ArcadeSessionEventsTest do
 
   @moduletag :liveview_feature
 
+  require Logger
+
   alias RetroHexChat.Arcade
   alias RetroHexChat.Services.RegisteredNick
   alias RetroHexChatWeb.Components.UI.StartMenuApp
@@ -317,6 +319,31 @@ defmodule RetroHexChatWeb.ChatLive.ArcadeSessionEventsTest do
 
       assert_push_event(view, "window_command", %{action: "open", id: "desktop-launcher-arcade"})
       assert arcade_session(view) == nil
+    end
+
+    # Closing announces itself before it returns, so the page that closed the
+    # session still receives the announcement after letting go of it.
+    test "the page that closed the session claims its own announcement", %{
+      view: view,
+      token: token
+    } do
+      render_click(view, "arcade_leave", %{})
+
+      previous = Logger.level()
+      Logger.configure(level: :warning)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          send(view.pid, %{
+            event: "arcade_session_closed",
+            payload: %{reason: "user_closed", token: token, closed_by: "user"}
+          })
+
+          _ = :sys.get_state(view.pid)
+        end)
+
+      Logger.configure(level: previous)
+      refute log =~ "unhandled message"
     end
 
     test "leaving closes the session and unmounts the window", %{view: view, token: token} do

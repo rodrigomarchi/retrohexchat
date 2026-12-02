@@ -368,6 +368,23 @@ defmodule RetroHexChatWeb.P2PLive.SessionEvents do
   # windows consume their own relays through their islands/hooks.
   def handle(_msg, socket, _p2p), do: {:halt, socket}
 
+  @doc """
+  Takes the seat now when the other side is already in it.
+
+  The creator of an invite takes its seat on `lobby_peer_joined`, and a page
+  only hears what is broadcast once it is subscribed. A guest who walked in
+  before this page was listening — first, or at the same moment — was
+  announced to nobody, and the room would have shown them as invited for
+  good. So the page asks once, after subscribing; an announcement that lands
+  in between is then a rejoin, which changes nothing.
+  """
+  @spec take_seat_if_peer_waiting(Socket.t()) :: Socket.t()
+  def take_seat_if_peer_waiting(%{assigns: %{p2p_session: %{state: :invite_sent} = p2p}} = socket) do
+    if Lobby.peer_seated?(p2p.token), do: seat_taken(socket, p2p), else: socket
+  end
+
+  def take_seat_if_peer_waiting(socket), do: socket
+
   # The other side has arrived, so this page takes its own seat. A match link
   # had nobody to name when it mounted, so the peer's nickname is read now
   # rather than remembered: for an open lobby this arrival *is* the moment

@@ -1169,7 +1169,7 @@ msgstr "Kanaalbeheer (creëren, verwijderen, zuiveren)"
 msgid "Channel name"
 msgstr "Kanaalnaam"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:92
+#: lib/retro_hex_chat/commands/handlers/join.ex:95
 #, elixir-autogen, elixir-format
 msgid "Channel name cannot contain spaces"
 msgstr "Kanaalnaam kan spaties niet bevatten"
@@ -1179,7 +1179,7 @@ msgstr "Kanaalnaam kan spaties niet bevatten"
 msgid "Channel name must start with #"
 msgstr "Kanaalnaam moet beginnen met #"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:89
+#: lib/retro_hex_chat/commands/handlers/join.ex:92
 #, elixir-autogen, elixir-format
 msgid "Channel name too long (max 50 characters)"
 msgstr "Kanaalnaam te lang (max 50 tekens)"
@@ -1341,15 +1341,6 @@ msgstr "Notitie van een gebruiker bewerken"
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:20
-#: lib/retro_hex_chat/commands/handlers/join.ex:25
-#, elixir-autogen, elixir-format
-msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
-msgstr ""
-"Voer een chatkanaal in om berichten te lezen en te versturen. Maakt het kanaal aan als het nog niet bestaat.\n"
-"Kanaalnaam moet beginnen met #, max 50 tekens, geen spaties.\n"
-"Max 10 kanalen tegelijk. Wachtwoord vereist als kanaal +k-modus ingesteld is."
-
 #: lib/retro_hex_chat/commands/handlers/admin.ex:77
 #, elixir-autogen, elixir-format
 msgid "Factory reset — destroy all data except admin infrastructure"
@@ -1429,7 +1420,7 @@ msgstr ""
 msgid "Insufficient privileges to set channel modes"
 msgstr "Onvoldoende privileges om kanaalmodi in te stellen"
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:83
+#: lib/retro_hex_chat/commands/handlers/join.ex:86
 #, elixir-autogen, elixir-format
 msgid "Invalid channel name. Channel names must start with #"
 msgstr "Ongeldige kanaalnaam. Kanaalnamen moeten beginnen met #"
@@ -3704,7 +3695,7 @@ msgstr "[ChanServ] Onbekende categorie: %{code}. Categorieën: %{codes}"
 msgid "%{setting} must be on or off."
 msgstr "%{setting} moet aan of uit zijn."
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:86
+#: lib/retro_hex_chat/commands/handlers/join.ex:89
 #, elixir-autogen, elixir-format
 msgid "Write the channel name after the #."
 msgstr "Schrijf de kanaalnaam naar de #."
@@ -3736,3 +3727,12 @@ msgstr "Open Hex Paint, het pixel tekenprogramma, om een afbeelding te tekenen e
 #, elixir-autogen, elixir-format
 msgid "Open Hex Radio, the internet radio player, to listen to stations from around the world."
 msgstr "Open Hex Radio, de internetradiospeler, om te luisteren naar stations van over de hele wereld."
+
+#: lib/retro_hex_chat/commands/handlers/join.ex:20
+#: lib/retro_hex_chat/commands/handlers/join.ex:25
+#, elixir-autogen, elixir-format
+msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
+msgstr ""
+"Ga een chatkanaal binnen om berichten te lezen en te verzenden. Maakt het kanaal aan als het nog niet bestaat en schakelt ernaartoe als je er al in zit.\n"
+"De kanaalnaam moet beginnen met #, maximaal 50 tekens, geen spaties.\n"
+"Maximaal 10 kanalen tegelijk. Wachtwoord vereist als het kanaal modus +k heeft."

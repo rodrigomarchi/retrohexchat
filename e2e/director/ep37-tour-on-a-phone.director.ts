@@ -194,18 +194,11 @@ test.describe("EP37 tour on a phone", () => {
 
     lumen = await friend(browser, LUMEN);
     cast.adopt(lumen);
-    // Everyone is in #retro before the talk starts: a command typed right
-    // after a burst of lines found the phone's Send still disabled.
+    await cast.play(EARLIER);
     for (const nick of RETRO_CAST) {
       await cast.command(nick, `/join ${RETRO}`);
       await cast.member(nick).chat.expectTabSelected(RETRO);
     }
-    for (const nick of RETRO_CAST)
-      await cast.member(nick).chat.switchToTab("#lobby");
-    await cast.play(EARLIER);
-
-    for (const nick of RETRO_CAST)
-      await cast.member(nick).chat.switchToTab(RETRO);
     await cast.command("kestrel", `/topic ${RETRO_TOPIC}`);
     await cast.play(RETRO_EARLIER);
     await lumen.chat.switchToTab("#lobby");
@@ -335,27 +328,14 @@ test.describe("EP37 tour on a phone", () => {
   }
 
   /**
-   * Off camera: in `channel`, its lines in view. A channel already joined is
-   * picked from the drawer — `/join` there only answers "You are already in"
-   * — and the pick is retried until the message box is addressed to it: on a
-   * phone a row picked right after a command once left the box addressed to
-   * the conversation before.
+   * Off camera: in `channel`, its lines in view. `/join` brings a channel
+   * already joined forward, as it does in mIRC.
    */
   async function inChannel(chat: ChatPage, channel: string) {
     const addressed = new RegExp(
       channel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
     );
-    if ((await chat.conversationRow(channel).count()) === 0) {
-      await chat.sendMessage(`/join ${channel}`);
-    } else {
-      await expect(async () => {
-        await chat.ensureConversationsVisible();
-        await chat.conversationRow(channel).click();
-        await expect(chat.chatInput).toHaveAttribute("placeholder", addressed, {
-          timeout: 2_000,
-        });
-      }).toPass({ timeout: 20_000 });
-    }
+    await chat.sendMessage(`/join ${channel}`);
     await chat.expectTabSelected(channel);
     await expect(chat.chatInput).toHaveAttribute("placeholder", addressed);
     await chatInView(chat.page);
@@ -677,8 +657,8 @@ test.describe("EP37 tour on a phone", () => {
 
           await cue("Pixel types slash p2p lumen");
           await chat.chatSendButton.tap();
-          // The host goes into the starting room while the invite travels;
-          // lumen follows once the host is in.
+          // The host goes into the starting room while the invite travels,
+          // and lumen does not wait for it: either may sit down first.
           const hostEntering = enterViaCard(page, viewerCtx);
 
           // The invitation reaches lumen's phone as a toast.
@@ -687,14 +667,14 @@ test.describe("EP37 tour on a phone", () => {
           );
           await expect(toast).toBeVisible({ timeout: 20_000 });
           await focus(toast);
-          mine = await hostEntering;
-          await follow(mine);
-          await expect(mine.getByTestId("p2p-starting-room")).toBeVisible();
           // The toast stays up for the sentence that names it.
           await pace(1400);
           await toast.getByRole("button", { name: "Open" }).tap();
           await lumen.chat.expectTabSelected(PIXEL);
-          theirs = await enterViaCard(lumen.page, lumen.ctx);
+          const guestEntering = enterViaCard(lumen.page, lumen.ctx);
+          mine = await hostEntering;
+          await follow(mine);
+          theirs = await guestEntering;
           await follow(theirs);
 
           await cue("checks your camera");

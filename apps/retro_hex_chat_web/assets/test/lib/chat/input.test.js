@@ -5,6 +5,7 @@ import {
   computeMaxHeight,
   autoResize,
   parseSlashCommand,
+  syncPlaceholder,
 } from "../../../js/lib/chat/input.js";
 import "../../helpers/hook_helper.js"; // for scrollIntoView stub
 import { cleanupDOM } from "../../helpers/hook_helper.js";
@@ -285,5 +286,29 @@ describe("parseSlashCommand", () => {
       command: "join",
       args: "#general now",
     });
+  });
+});
+
+describe("syncPlaceholder", () => {
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("puts the composer's placeholder on the field", () => {
+    document.body.innerHTML = `<div data-placeholder="Message to #retro"><form><textarea placeholder="Message to lumen"></textarea></form></div>`;
+    const field = document.querySelector("textarea");
+
+    syncPlaceholder(field);
+
+    expect(field.placeholder).toBe("Message to #retro");
+  });
+
+  it("leaves a field outside a composer alone", () => {
+    document.body.innerHTML = `<textarea placeholder="Search"></textarea>`;
+    const field = document.querySelector("textarea");
+
+    syncPlaceholder(field);
+
+    expect(field.placeholder).toBe("Search");
   });
 });

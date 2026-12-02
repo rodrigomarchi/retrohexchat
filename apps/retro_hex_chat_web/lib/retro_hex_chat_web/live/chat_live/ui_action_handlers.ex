@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.ChatLive.UiActionHandlers do
   Handle all ui_action dispatch results from command execution.
 
   Delegates to focused sub-modules under `UiActions.*`:
-  - `Core` — query, channel list, clear, away, topic, whois, help, mode, kick, ban
+  - `Core` — query, focus a joined channel, channel list, clear, away, topic, whois, help, mode, kick, ban
   - `Notify` — notify list CRUD
   - `Ignore` — ignore list CRUD
   - `Perform` — perform list CRUD
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.ChatLive.UiActionHandlers do
   alias RetroHexChatWeb.ChatLive.UiActions
 
   @core_actions ~w(
-    open_query open_channel_list clear_chat set_away clear_away
+    open_query focus_channel open_channel_list clear_chat set_away clear_away
     set_topic view_topic pin_message unpin_message
     show_whois_info show_help show_command_help
     set_mode kick_user ban_user unban_user

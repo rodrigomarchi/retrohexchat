@@ -312,6 +312,12 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Membership do
      |> maybe_refresh_cc(channel)}
   end
 
+  # A visitor began reading the room. The channel says so for the room's bots,
+  # which greet arrivals; this screen draws the visitor from the
+  # `:watchers_changed` the channel sends alongside it, so there is nothing
+  # left here to do.
+  def handle_info({:visitor_arrived, _payload}, socket), do: {:halt, socket}
+
   # Only a visitor was watching; a member's view of the room is unchanged.
   def handle_info({:watch_closed, %{channel: channel}}, socket) do
     if Visitor.visitor?(socket),

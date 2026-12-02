@@ -1,7 +1,7 @@
 defmodule RetroHexChatWeb.ChatLive.UiActions.Core do
   @moduledoc """
-  Core UI actions: query, channel list, clear chat, away, topic, whois, help,
-  mode, kick, ban.
+  Core UI actions: query, focusing a joined channel, channel list, clear chat,
+  away, topic, whois, help, mode, kick, ban.
   """
 
   import Phoenix.Component, only: [assign: 2]
@@ -23,6 +23,7 @@ defmodule RetroHexChatWeb.ChatLive.UiActions.Core do
   alias RetroHexChat.Chat.HelpTopics
   alias RetroHexChatWeb.ChatLive.ChannelListEvents
   alias RetroHexChatWeb.ChatLive.Components.MessageViewport
+  alias RetroHexChatWeb.ChatLive.Helpers.Conversation
   alias RetroHexChatWeb.ChatLive.Helpers.Messages
   alias RetroHexChatWeb.ChatLive.Helpers.Presence, as: PresenceHelpers
 
@@ -31,6 +32,11 @@ defmodule RetroHexChatWeb.ChatLive.UiActions.Core do
 
   def handle_ui_action(socket, :open_query, %{nickname: target}),
     do: open_pm_conversation(socket, target)
+
+  # `/join` of a room this session is already in: the room comes forward,
+  # the way a click on its row does.
+  def handle_ui_action(socket, :focus_channel, %{channel: channel}),
+    do: Conversation.activate_channel(socket, channel)
 
   def handle_ui_action(socket, :open_channel_list, _) do
     ChannelListEvents.open(socket)

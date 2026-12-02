@@ -49,6 +49,7 @@ defmodule RetroHexChatWeb.App.P2PLive do
   alias RetroHexChatWeb.Live.ShareControl
   alias RetroHexChatWeb.P2PLive.Components.P2PSessionConsole
   alias RetroHexChatWeb.P2PLive.Events
+  alias RetroHexChatWeb.P2PLive.SessionEvents
   alias RetroHexChatWeb.P2PLive.SessionLink
   alias RetroHexChatWeb.P2PLive.SessionStatus
   alias RetroHexChatWeb.P2PLive.SessionTitle
@@ -419,14 +420,22 @@ defmodule RetroHexChatWeb.App.P2PLive do
   # match nobody has walked into yet.
   defp enter(socket, %LobbySession{status: status} = db_session, user_id, :creator)
        when status in ["pending", "open"] do
-    if connected?(socket), do: SessionLink.subscribe_session(db_session.token)
+    socket =
+      socket
+      |> assign(
+        p2p_session:
+          SessionLink.new_invite_sent(socket, db_session.token, user_id, match_opts(db_session))
+      )
+      |> resume_started(db_session)
 
-    socket
-    |> assign(
-      p2p_session:
-        SessionLink.new_invite_sent(socket, db_session.token, user_id, match_opts(db_session))
-    )
-    |> resume_started(db_session)
+    # Subscribed first, then asked: a guest who sat down before this page was
+    # listening is found by the question, one who sits down after is heard.
+    if connected?(socket) do
+      SessionLink.subscribe_session(db_session.token)
+      SessionEvents.take_seat_if_peer_waiting(socket)
+    else
+      socket
+    end
   end
 
   # Taking the seat is the sharper half of what a first render must not do.

@@ -84,6 +84,22 @@ defmodule RetroHexChat.Lobby.SessionServer do
     end
   end
 
+  @doc """
+  Whether the invited side has taken its seat.
+
+  The creator of an invite waits for `lobby_peer_joined` before taking its own
+  seat, and a page only hears what is broadcast after it subscribes. A guest
+  who arrives first — or at the same moment — has already been announced, so
+  the creator's page asks this once it is listening.
+  """
+  @spec peer_seated?(String.t()) :: boolean()
+  def peer_seated?(token) do
+    case get_state(token) do
+      {:ok, %{peer_joined: joined?}} -> joined?
+      _error -> false
+    end
+  end
+
   @spec join(String.t(), integer(), keyword()) :: :ok | {:error, String.t() | :already_joined}
   def join(token, user_id, opts \\ []) do
     call(token, {:join, user_id, Keyword.get(opts, :takeover, false)})

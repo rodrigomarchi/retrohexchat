@@ -232,6 +232,10 @@ defmodule RetroHexChat.Lobby do
   @spec signaling_released?(String.t()) :: boolean()
   defdelegate signaling_released?(token), to: SessionServer
 
+  @doc "Whether the invited side of `token` has taken its seat."
+  @spec peer_seated?(String.t()) :: boolean()
+  defdelegate peer_seated?(token), to: SessionServer
+
   @spec leave(String.t(), integer()) :: :ok
   defdelegate leave(token, user_id), to: SessionServer
 

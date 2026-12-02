@@ -194,7 +194,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         description:
           dgettext(
             "help",
-            "Join a chat channel to read and send messages. Creates the channel if it does not exist."
+            "Join a chat channel to read and send messages. Creates the channel if it does not exist, and switches to it if you are already in it."
           )
       },
       %{

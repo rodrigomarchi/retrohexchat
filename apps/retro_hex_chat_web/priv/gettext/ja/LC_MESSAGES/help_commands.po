@@ -603,7 +603,7 @@ msgstr ""
 "updated rules in #rules"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:28
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/commands_overview.html.heex:105
@@ -811,7 +811,7 @@ msgstr ""
 "/ignore /ignore SpamBot /ignore AnnoyingGuy pms /ignore InfoBot notices "
 "/ignore LoudPerson all 5m /ignore Troll messages 2h"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:26
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:36
@@ -848,7 +848,7 @@ msgstr "/invite auto"
 msgid "/join"
 msgstr "/join"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "/join #elixir /join #secret mykey /join #newchannel"
 msgstr "/join #elixir /join #secret mykey /join #newchannel"
@@ -884,7 +884,7 @@ msgstr ""
 "the rules"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_invite.html.heex:45
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:64
 #, elixir-autogen, elixir-format
@@ -901,7 +901,7 @@ msgstr "/knock #private /knock #private Hey, Alice referred me!"
 msgid "/knock <#channel> [message]"
 msgstr "/knock <#channel> [message]"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:31
@@ -1166,7 +1166,7 @@ msgid "/p2p <nickname>"
 msgstr "/p2p <nickname>"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:26
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/commands_overview.html.heex:12
 #, elixir-autogen, elixir-format
@@ -1656,11 +1656,6 @@ msgstr "チャンネルからBANされている場合はノックできません
 msgid "Cannot mute users with equal or higher rank"
 msgstr "同等または上位のランクのユーザーをミュートすることはできません"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:31
-#, elixir-autogen, elixir-format
-msgid "Cannot rejoin a channel you're already in"
-msgstr "すでに参加しているチャンネルに再度参加することはできません"
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_nick.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Cannot use a nickname that is already in use by someone else"
@@ -1884,7 +1879,7 @@ msgstr "チャットチャンネルに参加して、メッセージの閲覧と
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_invite.html.heex:40
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:30
@@ -2036,12 +2031,12 @@ msgstr "特定のユーザーからのメッセージを非表示にします。
 msgid "How It Works"
 msgstr "仕組み"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "If the channel has +i mode, you must be invited first"
 msgstr "チャンネルが+iモードの場合は、先に招待を受ける必要があります"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "If the channel has +k mode, you must provide the correct key"
 msgstr "チャンネルが+kモードの場合は、正しいキーを指定する必要があります"
@@ -2611,7 +2606,7 @@ msgstr "一定時間後に実行するコマンドを予約し、必要に応じ
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:61
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_invite.html.heex:42
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:32
@@ -5725,3 +5720,8 @@ msgstr "自分を完全に無視している相手や、招待を無視してい
 #, elixir-autogen, elixir-format
 msgid "You can hold sessions with several people at once. Asking for a second session with someone you already have one with posts the open session's card again instead of starting another."
 msgstr "複数の相手と同時にセッションを持つことができます。すでにセッション中の相手と2つ目のセッションを依頼すると、新しいセッションは始まらず、開いているセッションのカードが再度投稿されます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Joining a channel you are already in switches to it, as clicking it in the conversation list does"
+msgstr "すでに参加しているチャンネルに参加しようとすると、会話リストでそのチャンネルをクリックしたときと同じように、そのチャンネルに切り替わります"

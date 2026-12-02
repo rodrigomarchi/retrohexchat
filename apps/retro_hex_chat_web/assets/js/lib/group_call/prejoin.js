@@ -28,10 +28,12 @@ export function createGroupCallPreJoin(el, { pushEvent }) {
         this._startPreview();
       };
 
-      // Submitting hands the camera over to the call, so the preview stops.
-      // A room that stays on screen while it waits (P2P's "Ready") says the
-      // preview is off instead of showing the black frame it left behind.
+      // Submitting the group call's pre-join hands the camera over to the
+      // call, so the preview stops there. A room that stays on screen while it
+      // waits (P2P's "Ready") keeps showing the camera: nothing else opens it
+      // until the call starts, and the room's own teardown releases it then.
       this._onSubmit = () => {
+        if (this.config.keepPreviewOnSubmit) return;
         this._cancelPreview();
         this._showEmpty(true, t("Camera preview is off"));
       };
@@ -354,6 +356,7 @@ export function createGroupCallPreJoin(el, { pushEvent }) {
         devicesEvent: this.el.dataset.devicesEvent || "group_call_prejoin_devices_listed",
         preferencesEvent:
           this.el.dataset.preferencesEvent || "group_call_prejoin_preferences_loaded",
+        keepPreviewOnSubmit: this.el.dataset.keepPreviewOnSubmit === "true",
       };
     },
 

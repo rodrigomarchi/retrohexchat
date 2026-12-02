@@ -50,7 +50,24 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
     do_join_channel(socket, channel_name, session, password, :background)
   end
 
+  # A room this session already holds is subscribed and tracked from this very
+  # process. Joining it again would subscribe a second time — and every line
+  # said there would then arrive twice, the join announcements drawn twice
+  # among them — so it is only brought forward. The chat's own address does
+  # this on every reload: `/c/lobby` names the default channel the mount has
+  # just joined.
   defp do_join_channel(socket, channel_name, session, password, join_mode) do
+    if channel_name in (session.channels || []),
+      do: bring_forward(socket, channel_name, join_mode),
+      else: do_join_new_channel(socket, channel_name, session, password, join_mode)
+  end
+
+  defp bring_forward(socket, channel_name, :activate),
+    do: Conversation.activate_channel(socket, channel_name)
+
+  defp bring_forward(socket, _channel_name, :background), do: socket
+
+  defp do_join_new_channel(socket, channel_name, session, password, join_mode) do
     case ensure_channel_exists(channel_name) do
       :ok ->
         :ok

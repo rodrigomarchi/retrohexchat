@@ -307,9 +307,11 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
     )
   end
 
-  # LiveView skips attribute patches on a focused input, so a placeholder that
-  # changes while the user is typing (e.g. /join switching the active channel)
-  # never lands through the DOM diff — push it to the input hook explicitly.
+  # LiveView does not patch a focused field the way it patches the rest of the
+  # page, so a placeholder that changes while somebody is typing (/join
+  # switching the conversation) is pushed to the field's hook as well. The
+  # rendered value stays the authority: the hook reads it back from the
+  # composer's wrapper on every patch.
   defp push_placeholder_change(socket, placeholder) do
     if Map.get(socket.assigns, :placeholder) == placeholder do
       socket

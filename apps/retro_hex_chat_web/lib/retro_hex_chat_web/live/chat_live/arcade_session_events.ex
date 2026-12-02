@@ -209,6 +209,12 @@ defmodule RetroHexChatWeb.ChatLive.ArcadeSessionEvents do
     {:halt, put_arcade(socket, %{s | inactivity_warning: true})}
   end
 
+  # A session this page closed itself: `Arcade.close_session/3` announces the
+  # close before it returns, so the announcement is already in the mailbox when
+  # the topic is unsubscribed and the session dropped. Nothing is left to clear.
+  def handle_info(%{event: "arcade_" <> _event}, %{assigns: %{arcade_session: nil}} = socket),
+    do: {:halt, socket}
+
   def handle_info(_msg, socket), do: {:cont, socket}
 
   # ── Lifecycle ─────────────────────────────────────────────────

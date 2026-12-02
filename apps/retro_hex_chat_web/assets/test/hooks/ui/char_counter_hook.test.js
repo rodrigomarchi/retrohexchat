@@ -15,6 +15,7 @@ describe("CharCounterHook", () => {
   });
 
   afterEach(() => {
+    hook.destroyed?.();
     cleanupDOM();
   });
 
@@ -92,6 +93,21 @@ describe("CharCounterHook", () => {
     hook.updated();
 
     expect(button.disabled).toBe(true);
+  });
+
+  // LiveView writes the button too — the form lock's restore, a render from an
+  // @input behind the textarea — without passing through this hook's
+  // updated(). After a run of lines that left Send disabled under text.
+  it("undoes a write that disables Send while the textarea holds text", async () => {
+    const input = hook.el.querySelector("#chat-input");
+    const button = hook.el.querySelector("[data-testid='chat-input-send']");
+    input.value = "/join #retro";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+
+    button.disabled = true;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(button.disabled).toBe(false);
   });
 
   it("removes classes when back to normal", () => {

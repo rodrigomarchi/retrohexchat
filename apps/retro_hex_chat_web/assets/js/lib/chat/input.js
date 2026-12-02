@@ -196,3 +196,21 @@ export function parseSlashCommand(value) {
 
   return { kind: "pending" };
 }
+
+/**
+ * Puts on the composer's field the placeholder the server last rendered.
+ *
+ * The server writes it on the composer's wrapper (`data-placeholder`), outside
+ * the form. The form and the field are locked around every change and submit,
+ * and LiveView restores them from a snapshot when the reply lands — a snapshot
+ * that can still name the conversation before the one now on screen. The
+ * wrapper is never locked, so it is the value to trust.
+ *
+ * @param {HTMLTextAreaElement|HTMLInputElement} input
+ */
+export function syncPlaceholder(input) {
+  const placeholder = input.closest("[data-placeholder]")?.dataset.placeholder;
+  if (placeholder !== undefined && input.placeholder !== placeholder) {
+    input.placeholder = placeholder;
+  }
+}

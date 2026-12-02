@@ -5,7 +5,7 @@
  * @flow MB31 [done] Tour on a phone, real IRC: the people grouped by rank, /join with the message box growing to two lines, /me, a coloured line from the toolbar, and the command list filtered as /jo is typed
  * @flow MB32 [done] Tour on a phone, running a channel: Channel Central from the tab row, Moderated and Topic lock applied and shown in the topic bar, the access lists, and registration with ChanServ
  * @flow MB33 [done] Tour on a phone, a bot: it greets someone who walks in, answers a dice roll and asks the first trivia question
- * @flow MB34 [done] Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen
+ * @flow MB34 [done] Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen and the camera previewed after Ready, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen
  * @flow MB35 [done] Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent
  * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
  * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus and in play
@@ -481,6 +481,11 @@ test.describe("The tour on a 360x640 phone", () => {
       await guestTab.getByTestId("p2p-room-ready").tap();
       const start = hostTab.getByTestId("p2p-room-start");
       await expect(start).toBeEnabled({ timeout: 20_000 });
+      // Ready keeps the camera previewed: nothing else opens it before Start.
+      for (const tab of [hostTab, guestTab]) {
+        await expect(tab.getByTestId("p2p-setup-preview-empty")).toBeHidden();
+      }
+      await shot(hostTab, "starting-room-host-ready");
       await start.tap();
 
       for (const tab of [hostTab, guestTab]) {

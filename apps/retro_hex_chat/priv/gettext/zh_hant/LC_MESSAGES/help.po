@@ -1267,11 +1267,6 @@ msgstr "邀請例外 (+I)"
 msgid "Invite a user to join a channel, especially useful for invite-only channels."
 msgstr "邀請使用者加入頻道,對僅限邀請的頻道特別實用。"
 
-#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
-#, elixir-autogen, elixir-format
-msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist."
-msgstr "加入聊天頻道以閱讀和傳送訊息。如果頻道不存在,則會建立該頻道。"
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:660
 #, elixir-autogen, elixir-format
 msgid "Key Bindings"
@@ -6360,3 +6355,8 @@ msgstr "工作階段結束時,它的分頁會顯示結束原因,並提供「返�
 #, elixir-autogen, elixir-format
 msgid "On a phone the desktop stacks: one window fills the screen at a time and the taskbar switches between them — the same strip of window buttons as on a desktop, the one on screen named and the rest as icons; an arrow at an edge says swipe for more. The conversations and user list keep no column of their own there: the first two buttons beside the tabs slide each one open over the chat, so every message and the message box run the full width of the screen. The Start menu opens one level at a time: tapping a group replaces the list with its entries, and the group's own row at the top takes you back."
 msgstr "在手機上,桌面會改為堆疊顯示:一次只有一個視窗佔滿整個螢幕,並由工作列在各視窗之間切換——這和桌面版是同一排視窗按鈕,畫面上的視窗顯示名稱,其餘則以圖示表示;邊緣出現箭頭,表示可以滑動查看更多。對話和使用者列表在手機上不佔獨立的欄位:分頁旁的前兩個按鈕會把它們各自滑開,覆蓋在聊天畫面上,因此每則訊息和訊息輸入框都能佔滿整個螢幕寬度。「開始」選單一次只開啟一層:點按某個群組,清單就會換成該群組的項目,而最上方該群組本身的那一列則可以帶你返回。"
+
+#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
+#, elixir-autogen, elixir-format
+msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist, and switches to it if you are already in it."
+msgstr "加入聊天頻道即可閱讀及傳送訊息。若頻道不存在,則會建立該頻道;若你已在頻道中,則會切換至該頻道。"

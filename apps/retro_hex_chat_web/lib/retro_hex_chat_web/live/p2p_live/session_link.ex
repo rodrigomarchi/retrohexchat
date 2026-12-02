@@ -163,12 +163,17 @@ defmodule RetroHexChatWeb.P2PLive.SessionLink do
   # by doing something reasonable, and unreachable to fix from the window you are
   # looking at. The most recently opened page is the one the person is looking
   # at, which is the same contract the chat's own takeover has.
+  #
+  # Subscribed before the seat is taken: what the other side says in reply to
+  # this arrival — its own seat, its client info — is said the moment the join
+  # lands, and a page that subscribed afterwards never heard it.
   @spec attach_session(Socket.t(), String.t(), integer(), :creator | :peer, keyword()) ::
           Socket.t()
   def attach_session(socket, token, user_id, role, opts \\ []) do
+    subscribe_session(token)
+
     case Lobby.join_session(token, user_id, takeover: true) do
       :ok ->
-        subscribe_session(token)
         p2p = new_session(socket, token, user_id, role, :joining, opts)
 
         socket
@@ -176,6 +181,7 @@ defmodule RetroHexChatWeb.P2PLive.SessionLink do
         |> share_client_info(p2p)
 
       {:error, message} ->
+        unsubscribe_session(token)
         SessionStatus.p2p_system_event(socket, message)
     end
   end

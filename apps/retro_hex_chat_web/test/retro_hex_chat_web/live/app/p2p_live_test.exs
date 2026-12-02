@@ -291,6 +291,49 @@ defmodule RetroHexChatWeb.App.P2PLiveTest do
   # The same rule the conference has: the room decides who is in the session,
   # not the tab. A page going away starts the rejoin grace; only an explicit
   # end is terminal.
+  # Each side goes in by its own card, and nothing orders the two: the guest
+  # can sit down before the host's page is listening, and on two phones that
+  # is the common case. The host then waited for an announcement it had
+  # missed, and the room showed the guest as invited with Start never lit.
+  describe "the guest is seated before the host's room opens" do
+    setup %{conn: conn} do
+      creator = register("Host") |> identify()
+      peer = register("Guest") |> identify()
+      session = open_session(creator, peer)
+
+      {:ok, peer_view, _html} =
+        build_conn()
+        |> chat_conn(peer.nickname, pre_identified: true)
+        |> live(~p"/p2p/#{session.token}")
+
+      {:ok, view, _html} =
+        conn |> chat_conn(creator.nickname) |> live(~p"/p2p/#{session.token}")
+
+      %{creator: creator, peer: peer, session: session, view: view, peer_view: peer_view}
+    end
+
+    test "the host's room has them in it, not invited", ctx do
+      p2p = assigns(ctx.view).p2p_session
+
+      assert p2p.state == :joining
+      assert p2p.peer_online
+      refute render(ctx.view) =~ "Waiting for #{ctx.peer.nickname} to accept the invite."
+    end
+
+    test "Start lights once both are ready", ctx do
+      render_submit(ctx.peer_view, "p2p_room_ready", %{"p2p_setup" => @setup_defaults})
+      render_click(ctx.peer_view, "lobby_webrtc_ready", %{})
+      render_submit(ctx.view, "p2p_room_ready", %{"p2p_setup" => @setup_defaults})
+      render_click(ctx.view, "lobby_webrtc_ready", %{})
+
+      # The gate's broadcast is in the host's mailbox once its own report returns.
+      _ = :sys.get_state(ctx.view.pid)
+
+      refute has_element?(ctx.view, ~s([data-testid="p2p-room-start"][disabled]))
+      assert assigns(ctx.view).p2p_session.peer_ready
+    end
+  end
+
   describe "a page going away" do
     setup %{conn: conn} do
       creator = register("Host") |> identify()

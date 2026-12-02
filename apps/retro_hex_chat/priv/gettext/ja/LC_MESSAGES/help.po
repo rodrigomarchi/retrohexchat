@@ -1267,11 +1267,6 @@ msgstr "招待例外 (+I)"
 msgid "Invite a user to join a channel, especially useful for invite-only channels."
 msgstr "ユーザーをチャンネルに招待します。招待制チャンネルで特に便利です。"
 
-#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
-#, elixir-autogen, elixir-format
-msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist."
-msgstr "チャットチャンネルに参加して、メッセージを読んだり送信したりします。チャンネルが存在しない場合は作成されます。"
-
 #: lib/retro_hex_chat/chat/help_topics/features.ex:660
 #, elixir-autogen, elixir-format
 msgid "Key Bindings"
@@ -6370,3 +6365,8 @@ msgstr "セッションが終了すると、そのタブに終了の理由と「
 #, elixir-autogen, elixir-format
 msgid "On a phone the desktop stacks: one window fills the screen at a time and the taskbar switches between them — the same strip of window buttons as on a desktop, the one on screen named and the rest as icons; an arrow at an edge says swipe for more. The conversations and user list keep no column of their own there: the first two buttons beside the tabs slide each one open over the chat, so every message and the message box run the full width of the screen. The Start menu opens one level at a time: tapping a group replaces the list with its entries, and the group's own row at the top takes you back."
 msgstr "スマホではデスクトップが縦に積み重なります。画面いっぱいに表示されるウィンドウは一度に1つで、タスクバーでウィンドウを切り替えます。タスクバーはデスクトップと同じウィンドウボタンの列で、表示中のものは名前付き、それ以外はアイコンで表示されます。端に矢印が出ているときは、スワイプするとさらに表示されます。会話とユーザーリストは、スマホ用に独立した列を持ちません。タブの横にある最初の2つのボタンで、それぞれをチャットの上にスライドして開くため、すべてのメッセージとメッセージ入力欄が画面の全幅で表示されます。スタートメニューは一度に1階層ずつ開きます。グループをタップするとリストがそのグループの項目に切り替わり、いちばん上にあるグループ自身の行をタップすると戻ります。"
+
+#: lib/retro_hex_chat/chat/help_topics/commands.ex:195
+#, elixir-autogen, elixir-format
+msgid "Join a chat channel to read and send messages. Creates the channel if it does not exist, and switches to it if you are already in it."
+msgstr "チャットチャンネルに参加すると、メッセージを読んだり送信したりできます。チャンネルが存在しない場合は新しく作成され、すでに参加している場合はそのチャンネルに切り替わります。"

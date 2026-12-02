@@ -456,6 +456,7 @@ defmodule RetroHexChatWeb.Components.UI.P2P.StartingRoom do
       data-form-name="p2p_setup"
       data-devices-event="p2p_setup_devices_listed"
       data-preferences-event="p2p_setup_preferences_loaded"
+      data-keep-preview-on-submit="true"
       data-audio={to_string(@media.audio)}
       data-video={to_string(@media.video)}
       data-audio-input-id={MediaDevices.preference(@device_preferences, :audio_input_id)}

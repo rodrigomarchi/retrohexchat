@@ -135,6 +135,23 @@ defmodule RetroHexChat.Lobby.SessionServerTest do
       stop_server(ctx.token)
     end
 
+    # The creator of an invite asks this once its page is listening: a guest
+    # who sat down first was announced before anybody on that side heard it.
+    test "says whether the invited side has taken its seat" do
+      creator = create_registered_nick("creator_seated")
+      peer = create_registered_nick("peer_seated")
+      session = create_session_record(creator.id, peer.id)
+      start_and_join!(session.token, [creator.id])
+
+      refute SessionServer.peer_seated?(session.token)
+
+      assert :ok = SessionServer.join(session.token, peer.id)
+      assert SessionServer.peer_seated?(session.token)
+
+      stop_server(session.token)
+      refute SessionServer.peer_seated?(session.token)
+    end
+
     test "leaving starts the rejoin grace instead of closing immediately" do
       ctx = setup_connected_lobby("life2")
       SessionServer.leave(ctx.token, ctx.creator.id)

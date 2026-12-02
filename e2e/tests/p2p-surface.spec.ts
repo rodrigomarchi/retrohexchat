@@ -3,6 +3,7 @@
  * @flow N42 [done] The P2P session at /p2p/:token carries real video both ways, and file transfer and the game share the same connection; the game is on its stage, and Esc opens and closes the menu over the match
  * @flow N43 [done] A second tab of the same session moves it, and the displaced tab takes it back
  * @flow N44 [done] Closing the P2P tab does not end the session for the other side
+ * @flow N140 [done] Both people entering the starting room at the same moment see each other in it, and Start lights once both are Ready
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -12,6 +13,7 @@ import { shot } from "../helpers/screenshots";
 import {
   newP2PUser,
   closeP2PUsers,
+  enterP2PSession,
   statusBarP2P,
   sendP2PInvite,
   acceptP2PInvite,
@@ -267,6 +269,52 @@ test.describe("P2P session at its own address", () => {
         timeout: 20_000,
       });
       await again.close();
+    } finally {
+      await closeP2PUsers([alice, bob]);
+    }
+  });
+
+  // Nothing orders the two cards: on two phones the guest often sits down
+  // before the host's room is listening, and the host's room then showed the
+  // guest as invited for good, with Start never lit.
+  test("both entering at the same moment see each other, and Start lights", async ({
+    browser,
+  }) => {
+    test.setTimeout(90_000);
+
+    const alice = await newP2PUser(browser, "pra", { media: true });
+    const bob = await newP2PUser(browser, "prb", { media: true });
+
+    try {
+      await alice.chat.sendMessage(`/p2p ${bob.nick}`);
+      await bob.chat.expectTabVisible(alice.nick);
+      await bob.chat.switchToTab(alice.nick);
+      await expect(bob.page.getByTestId("p2p-peer-entry")).toHaveAttribute(
+        "data-p2p-state",
+        "pending",
+      );
+
+      const [aliceSession, bobSession] = await Promise.all([
+        enterP2PSession(alice),
+        enterP2PSession(bob),
+      ]);
+
+      for (const page of [aliceSession, bobSession]) {
+        await expect(page.getByTestId("p2p-starting-room")).toBeVisible();
+      }
+      await expect(
+        aliceSession.getByTestId("p2p-room-occupant-peer"),
+      ).not.toContainText("invited", { timeout: 10_000 });
+
+      await Promise.all(
+        [aliceSession, bobSession].map((page) =>
+          page.getByTestId("p2p-room-ready").click(),
+        ),
+      );
+      await startP2PSession(aliceSession);
+      await expect(bobSession.getByTestId("p2p-session-console")).toBeVisible({
+        timeout: 20_000,
+      });
     } finally {
       await closeP2PUsers([alice, bob]);
     }
