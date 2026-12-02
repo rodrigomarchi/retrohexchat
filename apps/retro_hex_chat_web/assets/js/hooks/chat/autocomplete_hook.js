@@ -246,6 +246,11 @@ const AutocompleteHook = {
   updated() {
     this.syncHistoryFromDataset();
 
+    // A patch merges the server's attributes into the field, and the server
+    // renders no `style`: the height the field grew to is dropped with it on
+    // every keystroke's round trip, so it is measured again from the content.
+    autoResize(this.inputEl, this.maxHeight);
+
     // LiveView's focused-input handling can re-apply a stale placeholder from
     // its cached tree on later patches; while focused, the pushed value wins.
     // Unfocused patches apply normally and become the new source of truth

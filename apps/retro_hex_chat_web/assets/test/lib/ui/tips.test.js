@@ -14,6 +14,7 @@ import {
   AUTO_DISMISS_MS,
   QUEUE_GAP_MS,
   IDLE_TIMEOUT_MS,
+  tipText,
 } from "../../../js/lib/ui/tips.js";
 
 describe("tips", () => {
@@ -211,6 +212,19 @@ describe("tips", () => {
       resetAllTips();
       expect(isTipSeen("first_message")).toBe(false);
       expect(isSuppressed()).toBe(false);
+    });
+  });
+  describe("touch screens", () => {
+    it("no tip gives keyboard or left-panel advice on a touch screen", () => {
+      for (const tip of TIPS) {
+        const text = tipText(tip, true);
+        expect(text).not.toMatch(/↑|left panel|sidebar|Ctrl|keyboard/i);
+      }
+    });
+
+    it("a tip without a touch version says the same thing everywhere", () => {
+      const idle = getTipById(TIP_IDS.IDLE_HELP);
+      expect(tipText(idle, true)).toBe(idle.text);
     });
   });
 });

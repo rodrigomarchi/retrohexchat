@@ -1738,7 +1738,7 @@ msgid "General:"
 msgstr "Geral:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
 msgstr "Primeiros passos"
@@ -2009,7 +2009,7 @@ msgstr "Navegação pelo teclado"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:130
@@ -2746,7 +2746,7 @@ msgstr "Procura mensagens no canal ou na PM atual com realce em tempo real."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:60
@@ -7254,3 +7254,13 @@ msgstr "É aí que o percurso é decidido: depois de a sessão começar, fica fi
 #, elixir-autogen, elixir-format
 msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
 msgstr "O reencaminhamento precisa de que o servidor TURN esteja configurado. Se não estiver disponível, a definição indica %{unavailable} e a ligação é direta."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "A tip never covers the message box. On a phone it opens at the top of the screen; on a desk it moves up when the box is under it."
+msgstr "Uma dica nunca tapa a caixa de mensagens. No telemóvel abre-se no topo do ecrã; num computador de secretária sobe quando a caixa está por baixo dela."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
+msgstr "Num ecrã tátil, uma dica que mencione uma tecla ou o painel da esquerda indica como fazer o mesmo com toque: prima durante algum tempo a sua última mensagem para a editar e encontre os seus canais e mensagens privadas no botão Conversas, junto aos separadores."

@@ -39,6 +39,8 @@ export const RU = {
   Cancel: "отменить",
   "Channels you join appear in the left panel":
     "Каналы, к которым вы присоединяетесь, появляются в левой панели",
+  "Channels you join are under the Conversations button beside the tabs":
+    "Каналы, к которым вы присоединились, находятся под кнопкой «Беседы» рядом со вкладками",
   "Click to join": "Кликните, чтобы присоединиться",
   "Click to switch": "Нажмите, чтобы переключиться",
   "Connecting to space...": "Подключение к космосу...",
@@ -118,6 +120,8 @@ export const RU = {
   Line: "линия",
   "Live spectrum": "Спектр в реальном времени",
   "Loading the Space...": "Загрузить пространство...",
+  "Long-press your last message to edit it":
+    "Нажмите и удерживайте своё последнее сообщение, чтобы изменить его",
   "MATCH OVER": "Матч окончен",
   "MISSION COMPLETE": "Задание выполнено",
   "Media offer was not received. Retry the media connection.":
@@ -183,6 +187,8 @@ export const RU = {
   "PLAYER 2 WINS!": "Игрок 2 побеждает!",
   "PMs appear as separate conversations in the sidebar":
     "ПМ появляются как отдельные разговоры на боковой панели",
+  "PMs are under the Conversations button beside the tabs":
+    "Личные сообщения находятся под кнопкой «Беседы» рядом со вкладками",
   "Peer disconnected": "Пэр отключился",
   Pencil: "Карандаш",
   "Permission denied. Retry after allowing access or join receive-only.":

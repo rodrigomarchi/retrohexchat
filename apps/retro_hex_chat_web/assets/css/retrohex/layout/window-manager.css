@@ -32,15 +32,6 @@
   .conversation-toolbar-button__text {
     display: none;
   }
-
-  /* A PM adds a fifth control, which tips the row over on the narrowest
-     phones. The tabs are the conversation's navigation and never give: the
-     controls take the squeeze and scroll, because a half-visible glyph costs
-     less than a tab reading "Spa". */
-  [data-testid="tab-bar"] [data-testid="conversation-toolbar"] {
-    gap: 2px;
-    padding-left: 4px;
-  }
 }
 
 /* The tab strip's two halves, in priority order. The tablist is exactly as wide
@@ -57,6 +48,47 @@
   flex-shrink: 1;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* After the rules above, so the phone's version of them wins. */
+@media (max-width: 767px) {
+  /* A long channel name, a running call or a P2P session each add width the
+     row does not have. Neither half gives: the tabs are the conversation's
+     navigation and the controls are its actions, so when the two no longer fit
+     side by side the controls move to a line of their own under the tabs, and
+     wrap again before any of them leaves the screen. Nothing scrolls sideways,
+     because a strip that scrolls with no sign of it hides what is past the
+     edge. */
+  [data-testid="tab-bar"] {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  [data-testid="tab-bar"] [data-testid="conversation-toolbar"] {
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow-x: visible;
+    gap: 2px;
+    padding-left: 4px;
+  }
+
+  [data-testid="tab-bar"] [data-testid="conversation-toolbar"] > *,
+  [data-testid="conversation-toolbar-actions"] {
+    flex-wrap: wrap;
+  }
+
+  /* A finger needs a bigger target than a pointer: each control is at least
+     32px square on a phone. */
+  [data-testid="tab-bar"] .conversation-toolbar-entry {
+    height: auto;
+  }
+
+  [data-testid="tab-bar"] .conversation-toolbar-button {
+    min-width: 32px;
+    min-height: 32px;
+    justify-content: center;
+  }
 }
 /* Geometry is driven by CSS custom properties set on the element by the hook. */
 .desktop-window {
@@ -333,7 +365,6 @@
 .desktop-launcher-item:focus-visible:not(:disabled) .desktop-launcher-item__icon {
   @apply bg-primary/15;
 }
-
 
 .desktop-launcher-item__label {
   @apply text-xs leading-tight;
@@ -735,7 +766,9 @@
 /* A group inside a group drills the same way, one level further: while one of
    its own groups is open, the outer group's row and its other entries step
    aside, and the inner group's row becomes the header that leads back. */
-.desktop--stacked .desktop-start-submenu[data-submenu-child-open="true"] > [data-start-submenu-trigger],
+.desktop--stacked
+  .desktop-start-submenu[data-submenu-child-open="true"]
+  > [data-start-submenu-trigger],
 .desktop--stacked
   .desktop-start-submenu[data-submenu-child-open="true"]
   > [data-start-submenu-panel]

@@ -1733,7 +1733,7 @@ msgid "General:"
 msgstr "Umum:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
 msgstr "Memulai"
@@ -2004,7 +2004,7 @@ msgstr "Navigasi Papan Ketik"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:130
@@ -2737,7 +2737,7 @@ msgstr "Cari pesan di kanal atau PM saat ini dengan penyorotan real-time."
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:60
@@ -7209,3 +7209,13 @@ msgstr "Di situlah rutenya ditentukan: begitu sesi dimulai, rute itu tetap untuk
 #, elixir-autogen, elixir-format
 msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
 msgstr "Relay memerlukan konfigurasi server TURN. Jika tidak tersedia, pengaturan ini akan bernilai %{unavailable} dan koneksi dilakukan secara langsung."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "A tip never covers the message box. On a phone it opens at the top of the screen; on a desk it moves up when the box is under it."
+msgstr "Sebuah tips tidak pernah menutupi kotak pesan. Di ponsel, tips muncul di bagian atas layar; di desktop, tips bergeser ke atas saat kotak pesan berada di bawahnya."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
+msgstr "Di layar sentuh, tips yang menyebut sebuah tombol atau panel kiri akan menjelaskan cara melakukan hal yang sama dengan sentuhan: tekan lama pesan terakhirmu untuk menyuntingnya, dan temukan kanal serta pesan pribadimu di bawah tombol Conversations di samping tab."

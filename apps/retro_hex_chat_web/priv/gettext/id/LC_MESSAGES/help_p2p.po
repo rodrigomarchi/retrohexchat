@@ -60,7 +60,7 @@ msgstr "Pergantian perangkat terjadi tanpa mengganggu panggilan."
 msgid "End Call"
 msgstr "Akhiri Panggilan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
@@ -166,7 +166,7 @@ msgstr "Pembatasan"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:99
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:70
 #, elixir-autogen, elixir-format
@@ -216,7 +216,7 @@ msgstr "Matikan Kamera/On"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:29
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Video Call"
@@ -247,7 +247,7 @@ msgstr "untuk menjeda video. Lawan bicara akan melihat gambar pengganti."
 msgid "to pop the remote video into a floating window that stays visible while navigating other tabs."
 msgstr "untuk memunculkan video peserta jarak jauh ke jendela mengambang yang tetap terlihat saat Anda berpindah ke tab lain."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "/p2p"
@@ -519,7 +519,7 @@ msgstr ". Setiap peer dapat memulai atau menghentikan mikrofonnya sendiri secara
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:78
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -589,7 +589,7 @@ msgstr "Setiap sesi P2P dibuka di ruang awal sebelum apa pun dinegosiasikan. Kal
 msgid "One window at a time"
 msgstr "Satu jendela dalam satu waktu"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:76
 #, elixir-autogen, elixir-format
@@ -597,7 +597,7 @@ msgid "P2P Session in Its Own Tab"
 msgstr "Sesi P2P di Tab Tersendiri"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:26
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
@@ -683,7 +683,7 @@ msgstr "Pilih mikrofon, kamera, dan speaker di ruang awal sebelum sesi dimulai, 
 msgid "Ending it, and merely leaving"
 msgstr "Mengakhiri sesi, dan sekadar keluar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Following it opens a tab"
 msgstr "Mengikutinya akan membuka satu tab"
@@ -698,7 +698,7 @@ msgstr "Jika koneksi media terputus, konferensi mencoba rangkaian pemulihan otom
 msgid "Inside the conference, use the layout buttons to switch between automatic, grid, focus and speaker layouts, show or hide the participant panel, pin important participants, cycle your self-view between tile, picture-in-picture and hidden, or switch to compact mode when you want the call to take less of the page. Larger calls automatically use a denser grid while focus and speaker layouts keep a filmstrip for the remaining participants."
 msgstr "Di dalam konferensi, gunakan tombol tata letak untuk berganti antara tata letak otomatis, kisi, fokus, dan pembicara, menampilkan atau menyembunyikan panel peserta, menyematkan peserta penting, mengganti tampilan dirimu antara ubin, gambar-dalam-gambar, dan tersembunyi, atau beralih ke mode ringkas ketika kamu ingin panggilan memakan lebih sedikit ruang di halaman. Panggilan yang lebih besar otomatis memakai kisi yang lebih rapat, sementara tata letak fokus dan pembicara mempertahankan deretan thumbnail untuk peserta lainnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "More than one, one tab each"
 msgstr "Lebih dari satu, masing-masing satu tab"
@@ -718,7 +718,7 @@ msgstr "Bagian Statistik pada sebuah sesi P2P menampilkan telemetri langsung unt
 msgid "The card is the door"
 msgstr "Kartu itulah pintunya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The card opens the session beside the conversation, never on top of it, so the chat you were reading stays exactly where it is. You arrive in the starting room, where both of you pick devices and press Ready before anything is negotiated."
 msgstr "Kartu membuka sesi di samping percakapan, tidak pernah di atasnya, sehingga chat yang sedang kamu baca tetap persis di tempatnya. Kamu tiba di ruang awal, tempat kalian berdua memilih perangkat dan menekan Siap sebelum apa pun dinegosiasikan."
@@ -733,7 +733,7 @@ msgstr "Konferensi menampilkan status yang jelas saat menunggu peserta, bergabun
 msgid "The console has four sections — Call, Files, Games and Stats — and everything runs concurrently over the same connection: share your screen, send a file during the call, start a game without hanging up. Ending any one activity never drops the others. The console opens on activity too: an incoming file offer selects Files, and a game proposal selects Games."
 msgstr "Konsol punya empat bagian — Panggilan, Berkas, Permainan, dan Statistik — dan semuanya berjalan bersamaan di atas koneksi yang sama: bagikan layarmu, kirim berkas saat panggilan berlangsung, mulai permainan tanpa mengakhiri panggilan. Mengakhiri satu aktivitas tidak pernah memutus yang lain. Konsol juga terbuka mengikuti aktivitas: tawaran berkas yang masuk memilih Berkas, dan ajakan bermain memilih Permainan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "The conversation is the private message"
 msgstr "Percakapannya adalah pesan pribadi itu"
@@ -748,17 +748,17 @@ msgstr "Ruang awal menampilkan Mikrofon, Kamera, dan Speaker di samping pratinja
 msgid "Type /p2p <nick>, or press P2P Session in a private message, and the request goes into that conversation straight away. Nothing is asked of you first. The line it writes carries the session's own address and draws a card, and that card is the way in for both of you: the person who asked opens the same door as the person who was asked."
 msgstr "Ketik /p2p <nick>, atau tekan Sesi P2P di sebuah pesan pribadi, dan permintaannya langsung masuk ke percakapan itu. Tidak ada yang ditanyakan kepadamu lebih dulu. Baris yang ditulisnya membawa alamat sesi itu sendiri dan menggambar sebuah kartu, dan kartu itulah jalan masuk bagi kalian berdua: yang mengajak membuka pintu yang sama dengan yang diajak."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "What you type during a session is an ordinary private message, saved like any other. What the session does — request sent, connected, file received, game score, who ended it — is written into the conversation as P2P lines, so the story of it survives the session without turning the transcript into a control surface."
 msgstr "Apa yang kamu ketik selama sesi adalah pesan pribadi biasa, tersimpan seperti pesan lainnya. Apa yang dilakukan sesi itu — permintaan terkirim, terhubung, berkas diterima, skor permainan, siapa yang mengakhirinya — ditulis ke dalam percakapan sebagai baris P2P, sehingga catatannya tetap ada setelah sesi berakhir tanpa mengubah transkrip menjadi panel kendali."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "While a session exists, the conversation shows a badge for it: how far along it is, and whether you already have its tab open. If you do, the badge takes you to that tab rather than opening a second one, because a second tab of a session moves the session into it."
 msgstr "Selama sebuah sesi ada, percakapan menampilkan lencana untuknya: sudah sampai mana, dan apakah kamu sudah membuka tabnya. Kalau sudah, lencana itu membawamu ke tab tersebut alih-alih membuka yang kedua, sebab tab kedua dari sebuah sesi justru memindahkan sesi itu ke sana."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "You can hold a session with several people at the same time, each in a tab of its own. The only session refused is a second one with somebody you already have one with. Nothing has to be ended to start another."
 msgstr "Kamu bisa memegang sesi dengan beberapa orang sekaligus, masing-masing di tab sendiri. Satu-satunya sesi yang ditolak adalah sesi kedua dengan orang yang sudah punya sesi denganmu. Tidak ada yang perlu diakhiri untuk memulai yang lain."
@@ -798,7 +798,7 @@ msgstr "Bagikan membuat tautan ke panggilan dan membukanya di jendela kecil beri
 msgid "A conference always runs in a browser tab of its own — the chat has no window for one. The card posted in the channel is the door, and the only one: Group Call in the conversation's toolbar opens the room and writes that card rather than going anywhere itself. The call gets the whole window and the conversation stays where it was."
 msgstr "Konferensi selalu berjalan di tab peramban tersendiri — obrolan tidak punya jendela untuk itu. Kartu yang dikirim di kanal adalah pintunya, dan satu-satunya: Panggilan grup di bilah alat percakapan membuka ruang dan menulis kartu itu, bukan membawa kamu ke mana pun. Panggilan mendapat seluruh jendela dan percakapan tetap di tempatnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "The invited person can refuse instead. Decline sits on the session's entry in the conversation toolbar and ends the invitation without entering anything. Nothing in that toolbar is a door: the invite card in the private message is the way in, for both of you."
 msgstr "Orang yang diundang bisa menolak. Tolak ada pada entri sesi di bilah alat percakapan dan mengakhiri undangan tanpa masuk ke mana pun. Tidak ada tombol di bilah itu yang berupa pintu: kartu undangan di pesan pribadi adalah jalan masuknya, untuk kalian berdua."
@@ -1077,3 +1077,8 @@ msgstr "Relay menyembunyikan alamat IP Anda dari pihak lain dengan konsekuensi l
 #, elixir-autogen, elixir-format
 msgid "— whether the video comes from a camera or from screen sharing."
 msgstr "— apakah video berasal dari kamera atau dari berbagi layar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "On a phone, where the conversations list is not on screen, an invite also opens a small notice at the top of the screen. Its Open button takes you to the private message and its card."
+msgstr "Di ponsel, saat daftar percakapan tidak tampil di layar, undangan juga membuka pemberitahuan kecil di bagian atas layar. Tombol Buka di dalamnya membawa Anda ke pesan pribadi dan kartunya."

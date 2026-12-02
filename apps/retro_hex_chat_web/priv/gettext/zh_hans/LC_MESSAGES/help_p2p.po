@@ -60,7 +60,7 @@ msgstr "切换设备不会中断通话。"
 msgid "End Call"
 msgstr "结束通话"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "File Transfer"
@@ -166,7 +166,7 @@ msgstr "限制条件"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:99
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:70
 #, elixir-autogen, elixir-format
@@ -216,7 +216,7 @@ msgstr "关闭相机/On"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/feature_call_quality.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:29
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:66
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Video Call"
@@ -247,7 +247,7 @@ msgstr "暂停视频。对方会看到一个占位画面。"
 msgid "to pop the remote video into a floating window that stays visible while navigating other tabs."
 msgstr "将远程视频弹出为浮动窗口,在切换到其他标签页时仍保持可见。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "/p2p"
@@ -519,7 +519,7 @@ msgstr "。任何一方都可以独立开启或关闭自己的麦克风；如果
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_audio_call.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/feature_file_transfer.html.heex:78
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/feature_video_call.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "P2P Session"
@@ -589,7 +589,7 @@ msgstr "每个 P2P 会话在协商任何内容之前，都会先打开一个起�
 msgid "One window at a time"
 msgstr "一次只能有一个窗口"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_starting_room.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/feature_universal_lobby.html.heex:76
 #, elixir-autogen, elixir-format
@@ -597,7 +597,7 @@ msgid "P2P Session in Its Own Tab"
 msgstr "独立标签页中的 P2P 会话"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_media_devices.html.heex:26
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:65
 #: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_tab.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "P2P Starting Room"
@@ -683,7 +683,7 @@ msgstr "在会话开始之前，先在起始房间里选好麦克风、摄像头
 msgid "Ending it, and merely leaving"
 msgstr "结束会话，还是只是离开"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Following it opens a tab"
 msgstr "点击它会打开一个标签页"
@@ -698,7 +698,7 @@ msgstr "如果媒体连接中断，会议会尝试一小段自动恢复流程。
 msgid "Inside the conference, use the layout buttons to switch between automatic, grid, focus and speaker layouts, show or hide the participant panel, pin important participants, cycle your self-view between tile, picture-in-picture and hidden, or switch to compact mode when you want the call to take less of the page. Larger calls automatically use a denser grid while focus and speaker layouts keep a filmstrip for the remaining participants."
 msgstr "在会议里，用布局按钮在自动、网格、聚焦和主讲布局之间切换，显示或隐藏参与者面板，固定重要的参与者，让自己的画面在平铺、画中画和隐藏之间轮换，或者在你希望通话少占些页面时切到紧凑模式。人多的通话会自动改用更密的网格，而聚焦和主讲布局会为其余参与者保留一条胶片带。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "More than one, one tab each"
 msgstr "可以有多个，每个各占一个标签页"
@@ -718,7 +718,7 @@ msgstr "P2P 会话的「统计」部分显示整个会话的实时遥测：WebRT
 msgid "The card is the door"
 msgstr "卡片就是入口"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The card opens the session beside the conversation, never on top of it, so the chat you were reading stays exactly where it is. You arrive in the starting room, where both of you pick devices and press Ready before anything is negotiated."
 msgstr "点击卡片会在对话旁边打开会话，而不是盖在对话上面，所以你正在读的聊天内容原封不动。你会进入起始房间，在开始任何协商之前，你们两人先在那里各自选择设备并按下「准备好」。"
@@ -733,7 +733,7 @@ msgstr "会议在等待参与者、以只接收方式加入、恢复媒体或处
 msgid "The console has four sections — Call, Files, Games and Stats — and everything runs concurrently over the same connection: share your screen, send a file during the call, start a game without hanging up. Ending any one activity never drops the others. The console opens on activity too: an incoming file offer selects Files, and a game proposal selects Games."
 msgstr "控制台有四个部分——通话、文件、游戏和统计——所有活动都在同一条连接上同时进行：分享屏幕、在通话中发文件、不挂断就开一局游戏。结束其中任何一项都不会影响其他项。控制台也会随活动自动切换：收到文件邀请会切到「文件」，收到游戏邀请会切到「游戏」。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "The conversation is the private message"
 msgstr "会话就是那条私聊"
@@ -748,17 +748,17 @@ msgstr "起始房间会在摄像头预览旁列出麦克风、摄像头和扬声
 msgid "Type /p2p <nick>, or press P2P Session in a private message, and the request goes into that conversation straight away. Nothing is asked of you first. The line it writes carries the session's own address and draws a card, and that card is the way in for both of you: the person who asked opens the same door as the person who was asked."
 msgstr "输入 /p2p <nick>，或在私聊中按下「P2P 会话」，请求会立刻发送到那段对话里，事先不会问你任何事。它写下的那一行带有会话自己的地址并显示为一张卡片，而这张卡片就是你们两人的入口：发起的人和被邀请的人走的是同一扇门。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "What you type during a session is an ordinary private message, saved like any other. What the session does — request sent, connected, file received, game score, who ended it — is written into the conversation as P2P lines, so the story of it survives the session without turning the transcript into a control surface."
 msgstr "你在会话期间输入的内容是普通的私聊消息，和其他消息一样会被保存。会话本身发生的事——发出请求、已连接、收到文件、游戏比分、由谁结束——会以 P2P 行写进对话里，这样会话的经过在会话结束后仍然保留，又不会把聊天记录变成一块操作面板。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "While a session exists, the conversation shows a badge for it: how far along it is, and whether you already have its tab open. If you do, the badge takes you to that tab rather than opening a second one, because a second tab of a session moves the session into it."
 msgstr "只要会话还在，对话里就会为它显示一个标记：显示它进行到了哪一步，以及你是否已经打开了它的标签页。如果已经打开，这个标记会把你带到那个标签页，而不是再开一个，因为再开第二个标签页会把会话转移到新标签页里。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "You can hold a session with several people at the same time, each in a tab of its own. The only session refused is a second one with somebody you already have one with. Nothing has to be ended to start another."
 msgstr "你可以同时和好几个人进行会话，每个会话各占一个标签页。唯一会被拒绝的，是与已经有会话的同一个人再开第二个会话。开始另一个会话不需要先结束任何会话。"
@@ -798,7 +798,7 @@ msgstr "「分享」会生成一个通话链接，并在一个带有地址、「
 msgid "A conference always runs in a browser tab of its own — the chat has no window for one. The card posted in the channel is the door, and the only one: Group Call in the conversation's toolbar opens the room and writes that card rather than going anywhere itself. The call gets the whole window and the conversation stays where it was."
 msgstr "会议总是在它自己的浏览器标签页中进行——聊天里没有容纳会议的窗口。发到频道里的那张卡片就是入口，而且是唯一的入口：对话工具栏上的「群组通话」会创建房间并发出那张卡片，它本身不会跳转到任何地方。通话占据整个窗口，而对话仍留在原处。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "The invited person can refuse instead. Decline sits on the session's entry in the conversation toolbar and ends the invitation without entering anything. Nothing in that toolbar is a door: the invite card in the private message is the way in, for both of you."
 msgstr "被邀请的人也可以拒绝。「拒绝」位于对话工具栏中该会话的条目上，点击后会结束邀请，不会进入任何地方。工具栏里的任何按钮都不是入口：私聊中的邀请卡片才是进入的方式，对你们双方都一样。"
@@ -1077,3 +1077,8 @@ msgstr "中继会向对方隐藏你的 IP 地址,代价是会增加一些延迟�
 #, elixir-autogen, elixir-format
 msgid "— whether the video comes from a camera or from screen sharing."
 msgstr "——视频来自摄像头还是屏幕共享。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_p2p_in_chat.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "On a phone, where the conversations list is not on screen, an invite also opens a small notice at the top of the screen. Its Open button takes you to the private message and its card."
+msgstr "在手机上,如果屏幕上没有显示对话列表,邀请还会在屏幕顶部弹出一个小通知。它的“打开”按钮会带你进入私信及其卡片。"

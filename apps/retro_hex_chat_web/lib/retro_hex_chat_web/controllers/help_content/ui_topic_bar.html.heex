@@ -1,7 +1,7 @@
 <p>
   {dgettext(
     "help_ui",
-    "The topic bar appears below the tab bar and shows the current channel name, active modes, and topic text."
+    "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
   )}
 </p>
 <.help_h4 icon={:icon_tab_channel}>{dgettext("help_ui", "What it shows")}</.help_h4>
@@ -18,6 +18,12 @@
       "help_ui",
       "The topic text. A long topic is cut at the end of the bar. When a channel has no topic, the bar shows %{text}.",
       text: dgettext("chat", "No topic set")
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Click or tap the topic, or press Enter on it, to read all of it in a panel under the bar. Escape or a click anywhere else closes the panel."
     )}
   </li>
   <li>
@@ -72,7 +78,6 @@
       "The modes code updates by itself when an operator changes a channel mode."
     )}
   </li>
-  <li>{dgettext("help_ui", "The topic bar is for reading only. Clicking it does nothing.")}</li>
 </ul>
 <.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
 <p>

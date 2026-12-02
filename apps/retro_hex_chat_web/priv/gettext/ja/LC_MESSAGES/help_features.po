@@ -1721,7 +1721,7 @@ msgid "General:"
 msgstr "全般:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
 msgstr "はじめに"
@@ -1989,7 +1989,7 @@ msgstr "キーボード操作"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:130
@@ -2722,7 +2722,7 @@ msgstr "現在のチャンネルまたはPMのメッセージを、リアルタ�
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:60
@@ -7177,3 +7177,13 @@ msgstr "経路が決まるのはこのタイミングです。セッションが
 #, elixir-autogen, elixir-format
 msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
 msgstr "リレーを使用するには、TURN サーバーの設定が必要です。利用できない場合は、設定が %{unavailable} と表示され、接続は直接接続になります。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "A tip never covers the message box. On a phone it opens at the top of the screen; on a desk it moves up when the box is under it."
+msgstr "ヒントがメッセージ入力欄を覆うことはありません。スマホでは画面の上部に表示され、パソコンでは入力欄の下にかかる場合に上へ移動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
+msgstr "タッチ画面では、キーや左パネルに触れているヒントに、タッチ操作での方法も併記されます。自分の最後のメッセージを長押しすると編集でき、チャンネルやプライベートメッセージはタブの横にある「会話」ボタンから探せます。"

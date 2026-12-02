@@ -157,9 +157,17 @@ export function autoResize(el, maxHeight) {
   }
 
   el.style.height = "auto";
-  const newHeight = Math.min(el.scrollHeight, maxHeight);
-  el.style.height = newHeight + "px";
-  el.style.overflowY = el.scrollHeight > maxHeight ? "auto" : "hidden";
+  // `scrollHeight` is the content and the padding; a border-box height also
+  // holds the border, which would otherwise take the last pixels of the text.
+  const needed = el.scrollHeight + borderHeight(el);
+  el.style.height = Math.min(needed, maxHeight) + "px";
+  el.style.overflowY = needed > maxHeight ? "auto" : "hidden";
+}
+
+function borderHeight(el) {
+  const style = getComputedStyle(el);
+  if (style.boxSizing !== "border-box") return 0;
+  return parsePixelValue(style.borderTopWidth) + parsePixelValue(style.borderBottomWidth);
 }
 
 /**

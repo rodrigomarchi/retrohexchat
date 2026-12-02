@@ -7,6 +7,10 @@
  * for permission.
  */
 import { createDesktopNotifier } from "../../lib/notifications/desktop_notifier.js";
+import { showActionToast } from "../../lib/notifications/feedback_toast.js";
+
+// Long enough to read a name and decide; an invite is not a passing remark.
+const CONVERSATION_TOAST_MS = 15000;
 
 export function createDesktopNotifyHook(deps = {}) {
   const build = deps.createNotifier ?? createDesktopNotifier;
@@ -18,6 +22,17 @@ export function createDesktopNotifyHook(deps = {}) {
       this.handleEvent("desktop_notify", (message) => {
         this.notifier.notify(message, (conversation) =>
           this.pushEvent("desktop_notify_click", { conversation }),
+        );
+      });
+
+      // Where the page cannot show the conversation the server wants noticed
+      // (a phone, whose sidebar is not on screen), it asks for a toast instead.
+      // Its button is the notification's click: the same door, in the page.
+      this.handleEvent("conversation_toast", ({ conversation, ...message }) => {
+        showActionToast(
+          message,
+          () => this.pushEvent("desktop_notify_click", { conversation }),
+          CONVERSATION_TOAST_MS,
         );
       });
 

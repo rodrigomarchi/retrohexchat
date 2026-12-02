@@ -38,6 +38,8 @@ export const ZH_HANS = {
   "Camera preview unavailable": "无法进行相机预览",
   Cancel: "取消",
   "Channels you join appear in the left panel": "您加入的频道出现在左面板",
+  "Channels you join are under the Conversations button beside the tabs":
+    "你加入的频道在标签页旁边的“会话”按钮下",
   "Click to join": "单击加入",
   "Click to switch": "单击以切换",
   "Connecting to space...": "正在连接到空间...",
@@ -114,6 +116,7 @@ export const ZH_HANS = {
   Line: "行线",
   "Live spectrum": "实时频谱",
   "Loading the Space...": "正在装入空间...",
+  "Long-press your last message to edit it": "长按你的上一条消息即可编辑",
   "MATCH OVER": "比赛结束",
   "MISSION COMPLETE": "任务完成",
   "Media offer was not received. Retry the media connection.": "没有收到媒体的提议。 重试媒体连接.",
@@ -173,6 +176,7 @@ export const ZH_HANS = {
   "PLAYER 1 WINS!": "玩家1获胜！",
   "PLAYER 2 WINS!": "玩家2获胜！",
   "PMs appear as separate conversations in the sidebar": "PMs 作为单独对话出现在侧边栏",
+  "PMs are under the Conversations button beside the tabs": "私信在标签页旁边的“会话”按钮下",
   "Peer disconnected": "端点断开",
   Pencil: "铅笔",
   "Permission denied. Retry after allowing access or join receive-only.":

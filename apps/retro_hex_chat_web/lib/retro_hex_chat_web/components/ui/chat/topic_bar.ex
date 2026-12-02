@@ -4,7 +4,8 @@ defmodule RetroHexChatWeb.Components.UI.TopicBar do
 
   Composed from badge + simple layout.
   Displays channel topic and mode badges, with variants for channel, PM and
-  status windows.
+  status windows. The topic is cut to one line; pressing it opens the whole
+  text in a popover under the bar.
 
   ## Usage
 
@@ -17,6 +18,7 @@ defmodule RetroHexChatWeb.Components.UI.TopicBar do
 
   import RetroHexChatWeb.Components.UI.Badge
   import RetroHexChatWeb.Components.UI.NickFlag, only: [channel_badges: 1]
+  import RetroHexChatWeb.Components.UI.Popover, only: [popover: 1]
 
   alias RetroHexChatWeb.Icons
 
@@ -72,9 +74,24 @@ defmodule RetroHexChatWeb.Components.UI.TopicBar do
         />
         <span :if={@channel_name} class="font-bold shrink-0">{@channel_name}</span>
 
-        <span class="flex-1 truncate text-muted-foreground">
-          {if @topic == "", do: dgettext("chat", "No topic set"), else: @topic}
+        <span :if={@topic == ""} class="flex-1 truncate text-muted-foreground">
+          {dgettext("chat", "No topic set")}
         </span>
+        <%!-- The bar has room for a line of the topic and a topic can run to
+              several: pressing it opens the whole text under the bar. --%>
+        <.popover
+          :if={@topic != ""}
+          label={@topic}
+          placement="below-start"
+          class="min-w-0 flex-1 shrink"
+          trigger_class="block cursor-pointer truncate text-muted-foreground"
+          trigger_testid="topic-bar-topic"
+          panel_testid="topic-bar-full-topic"
+          panel_class="topic-bar__full-topic"
+        >
+          <:trigger>{@topic}</:trigger>
+          <p>{@topic}</p>
+        </.popover>
       </.dynamic_tag>
 
       <.badge :for={mode <- @mode_badges} variant="outline" class="text-[10px] px-1 py-0 shrink-0">

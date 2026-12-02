@@ -216,7 +216,7 @@ msgstr "%{nickname} ist bereits in deinen Kontakten"
 msgid "%{nickname} is already in your notify list"
 msgstr "%{nickname} ist bereits in deiner Benachrichtigungsliste"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:472
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:494
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is away: %{message}"
 msgstr "%{nickname} ist abwesend: %{message}"
@@ -533,7 +533,7 @@ msgstr "* %{channel} aus der Auto-Join-Liste entfernt"
 msgid "* Removed command at position %{position}"
 msgstr "* Befehl auf Position %{position} entfernt"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:482
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:504
 #, elixir-autogen, elixir-format
 msgid "* Sent away auto-reply to %{sender}"
 msgstr "* Abwesenheits-Autoantwort an %{sender} gesendet"
@@ -1512,7 +1512,7 @@ msgstr "Kein Kontakt ausgewählt"
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
-#: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:76
+#: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:20
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:109
 #, elixir-autogen, elixir-format
@@ -2965,6 +2965,7 @@ msgstr "Privater Raum wird geöffnet..."
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:107
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:185
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:115
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:470
 #, elixir-autogen, elixir-format
 msgid "P2P"
 msgstr "P2P"
@@ -3567,6 +3568,7 @@ msgid "Office"
 msgstr "Office"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:192
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:472
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr "Öffnen"
@@ -5967,7 +5969,7 @@ msgstr "Spielt %{game}"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:100
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist_context_menu.ex:81
-#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/feature_game_watch.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Watch the Match"
@@ -6087,3 +6089,8 @@ msgstr "Farbe der linken Maustaste, Farbe der rechten Maustaste"
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is for registered members."
 msgstr "Hex Radio ist nur für registrierte Mitglieder."
+
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:471
+#, elixir-autogen, elixir-format
+msgid "%{nick} invites you to a P2P session."
+msgstr "%{nick} lädt dich zu einer P2P-Sitzung ein."

@@ -365,7 +365,7 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
         description:
           dgettext(
             "help",
-            "View the channel topic and active modes in the bar below the tab bar."
+            "View the channel topic and active modes in the bar above the messages, and open a long topic whole by clicking or tapping it."
           )
       },
       %{

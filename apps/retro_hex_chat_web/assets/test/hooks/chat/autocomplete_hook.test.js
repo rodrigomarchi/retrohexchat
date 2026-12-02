@@ -308,6 +308,20 @@ describe("AutocompleteHook", () => {
       expect(hook.el.style.height).toBeDefined();
     });
 
+    it("measures the height again after a patch drops the style attribute", () => {
+      hook.el.value = "line1\nline2\nline3";
+      hook.el.dispatchEvent(new Event("input", { bubbles: true }));
+      const grown = hook.el.style.height;
+      expect(grown).not.toBe("");
+
+      // LiveView merges the server's attributes into the focused field, and the
+      // server renders no style: the patch leaves the field without a height.
+      hook.el.removeAttribute("style");
+      hook.updated();
+
+      expect(hook.el.style.height).toBe(grown);
+    });
+
     it("uses fewer max lines on mobile viewports", () => {
       setViewportWidth(390);
       hook.configureTextareaSizing();

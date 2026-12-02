@@ -54,18 +54,15 @@ export class ConnectPage {
     await this.nicknameInput.fill(nick);
   }
 
-  async open(locale?: string) {
-    // Suppress contextual-tip toasts in E2E. They are non-deterministic
-    // onboarding UI (e.g. the "first_join" tip fires on the #lobby auto-join)
-    // that overlays the menu bar and flakes menu-driven specs. The hook reads
-    // this localStorage flag (STORAGE_KEYS.SUPPRESSED) on mount.
-    await this.page.addInitScript(() => {
-      try {
-        window.localStorage.setItem("retro_hex_chat_tips_suppressed", "true");
-      } catch {
-        /* localStorage unavailable — ignore */
-      }
-    });
+  // `tips: true` keeps the contextual tips for a spec that is about them;
+  // every other spec turns them off.
+  async open(locale?: string, options: { tips?: boolean } = {}) {
+    // Contextual tips are non-deterministic onboarding UI (the "first_join"
+    // tip fires on the #lobby auto-join) that overlays the chat and flakes
+    // specs and films. They are a setting of the person's, kept in their
+    // session on the server, so they are turned off the way the person does
+    // it — see `turnTipsOffInBrowser`.
+    if (!options.tips) await this.page.addInitScript(turnTipsOffInBrowser);
     const target = locale ? `/locale/${locale}?return_to=/connect` : "/connect";
     await this.page.goto(target);
     // A remembered terminal opens on its cards instead of the empty field.
@@ -144,4 +141,68 @@ export class ConnectPage {
 export function uniqueNickname(prefix = "e2e"): string {
   const rand = Math.random().toString(36).slice(2, 8);
   return `${prefix}${rand}`;
+}
+
+/**
+ * Runs in the browser before the page's own scripts: whenever the chat says
+ * its tips are on, it sends the event "Don't show tips again" sends
+ * (`tips_suppressed_changed`), so the session — and, once the nickname is
+ * registered, the saved setting — has them off. A tip that already opened
+ * before the event arrived (one fired by the chat's very first render) is
+ * closed the person's way too: its box ticked, its button pressed.
+ *
+ * Self-contained, because Playwright serialises it into the page.
+ */
+function turnTipsOffInBrowser(): void {
+  const suppress = JSON.stringify([
+    ["push", { event: "tips_suppressed_changed", value: { suppressed: true } }],
+  ]);
+  const sentFor = new WeakMap<HTMLElement, string>();
+  const closed = new WeakSet<HTMLElement>();
+
+  const tipsOn = (host: HTMLElement): boolean => {
+    try {
+      return JSON.parse(host.dataset.tipsState || "{}").suppressed !== true;
+    } catch {
+      return true;
+    }
+  };
+
+  const check = () => {
+    const host = document.getElementById("contextual-tips-hook");
+    const live = (window as unknown as { liveSocket?: { execJS: Function } })
+      .liveSocket;
+    const joined = document
+      .querySelector("[data-phx-main]")
+      ?.classList.contains("phx-connected");
+    // Once off, forget the send: signing in starts a new session that draws
+    // the tips on again, and that one is turned off in its turn.
+    if (host && !tipsOn(host)) sentFor.delete(host);
+    if (host && live && joined && tipsOn(host)) {
+      // One send until the server answers: the next patch says it landed.
+      const state = host.dataset.tipsState ?? "";
+      if (sentFor.get(host) !== state) {
+        sentFor.set(host, state);
+        live.execJS(host, suppress);
+      }
+    }
+    document
+      .querySelectorAll<HTMLElement>(".toast-notification[data-tip-id]")
+      .forEach((tip) => {
+        if (closed.has(tip)) return;
+        closed.add(tip);
+        const box = tip.querySelector<HTMLInputElement>(
+          'input[type="checkbox"]',
+        );
+        if (box) box.checked = true;
+        tip.querySelector("button")?.click();
+      });
+  };
+
+  new MutationObserver(check).observe(document, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["data-tips-state", "class"],
+  });
 }

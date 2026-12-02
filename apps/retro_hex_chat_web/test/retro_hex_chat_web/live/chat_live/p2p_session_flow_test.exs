@@ -244,4 +244,38 @@ defmodule RetroHexChatWeb.ChatLive.P2PSessionFlowTest do
              )
     end
   end
+
+  # A desk has the conversations sidebar on screen, where the invite's row
+  # carries the P2P glyph the moment it lands. A phone has no sidebar on screen,
+  # so the invite also opens a toast whose button opens the private message.
+  describe "an invite on a phone" do
+    test "opens a toast that leads into the private message", %{conn: conn} do
+      ctx = mount_pair(conn, "p2pma", "p2pmb")
+      render_hook(ctx.view_b, "viewport_info", %{"width" => 360, "mobile" => true})
+
+      _session = invite(ctx)
+
+      conversation = "pm:" <> ctx.a.nickname
+
+      assert_push_event(ctx.view_b, "conversation_toast", %{
+        conversation: ^conversation,
+        text: text,
+        action: "Open"
+      })
+
+      assert text =~ ctx.a.nickname
+
+      # The toast's button goes through the door a notification's click uses.
+      render_hook(ctx.view_b, "desktop_notify_click", %{"conversation" => conversation})
+      assert assigns(ctx.view_b).session.active_pm == ctx.a.nickname
+    end
+
+    test "a desk shows the sidebar row instead and gets no toast", %{conn: conn} do
+      ctx = mount_pair(conn, "p2pmc", "p2pmd")
+
+      _session = invite(ctx)
+
+      refute_push_event(ctx.view_b, "conversation_toast", %{})
+    end
+  end
 end

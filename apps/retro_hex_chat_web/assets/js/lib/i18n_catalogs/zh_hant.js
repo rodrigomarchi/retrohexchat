@@ -38,6 +38,8 @@ export const ZH_HANT = {
   "Camera preview unavailable": "無法進行相機預覽",
   Cancel: "取消",
   "Channels you join appear in the left panel": "您加入的頻道出現在左面板",
+  "Channels you join are under the Conversations button beside the tabs":
+    "你加入的頻道在分頁旁的「對話」按鈕底下",
   "Click to join": "單擊加入",
   "Click to switch": "單擊以切換",
   "Connecting to space...": "正在連接到空間...",
@@ -114,6 +116,7 @@ export const ZH_HANT = {
   Line: "行線",
   "Live spectrum": "即時頻譜",
   "Loading the Space...": "正在裝入空間...",
+  "Long-press your last message to edit it": "長按你最後一則訊息即可編輯",
   "MATCH OVER": "比賽結束",
   "MISSION COMPLETE": "任務完成",
   "Media offer was not received. Retry the media connection.": "沒有收到媒體的提議。 重試媒體連接.",
@@ -173,6 +176,7 @@ export const ZH_HANT = {
   "PLAYER 1 WINS!": "玩家1獲勝！",
   "PLAYER 2 WINS!": "玩家2獲勝！",
   "PMs appear as separate conversations in the sidebar": "PMs 作爲單獨對話出現在側邊欄",
+  "PMs are under the Conversations button beside the tabs": "私訊在分頁旁的「對話」按鈕底下",
   "Peer disconnected": "端點斷開",
   Pencil: "鉛筆",
   "Permission denied. Retry after allowing access or join receive-only.":

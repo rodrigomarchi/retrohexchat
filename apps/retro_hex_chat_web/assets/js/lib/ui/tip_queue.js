@@ -18,6 +18,7 @@ import {
   markTipSeen,
   markPreempted,
   getTipById,
+  tipText,
   QUEUE_GAP_MS,
   AUTO_DISMISS_MS,
   IDLE_TIMEOUT_MS,
@@ -31,9 +32,13 @@ import { createToastElement, animateIn, animateOut } from "../notifications/toas
  * @param {(tipIds: string[]) => void} ports.onSeen
  * @param {(suppressed: boolean) => void} ports.onSuppressed
  * @param {() => boolean} [ports.isDialogOpen]
+ * @param {() => boolean} [ports.isTouch] whether the screen is driven by a finger
+ * @param {() => (DOMRect | null)} [ports.keepClearOf] the box a tip must not cover
  */
-export function createTipQueue({ host, onSeen, onSuppressed, isDialogOpen }) {
+export function createTipQueue({ host, onSeen, onSuppressed, isDialogOpen, isTouch, keepClearOf }) {
   const dialogOpen = isDialogOpen || (() => !!document.querySelector(".dialog-overlay"));
+  const touch = isTouch || (() => window.matchMedia?.("(pointer: coarse)")?.matches === true);
+  const clearOf = keepClearOf || composerBox;
 
   const controller = {
     host,
@@ -125,9 +130,13 @@ export function createTipQueue({ host, onSeen, onSuppressed, isDialogOpen }) {
         this.dismissToast(tip.id);
       };
 
-      const toastEl = createToastElement(tip, { showCheckbox: true, onDismiss });
+      const shown = { ...tip, text: tipText(tip, touch()) };
+      const toastEl = createToastElement(shown, { showCheckbox: true, onDismiss });
       this.host.appendChild(toastEl);
       this.currentToast = toastEl;
+
+      const lift = liftClearOf(toastEl.getBoundingClientRect(), clearOf());
+      if (lift > 0) toastEl.style.setProperty("--toast-lift", `${lift}px`);
 
       requestAnimationFrame(() => animateIn(toastEl));
 
@@ -217,4 +226,31 @@ export function createTipQueue({ host, onSeen, onSuppressed, isDialogOpen }) {
   };
 
   return controller;
+}
+
+/** The message box and its Send button: what someone reading a tip is about to use. */
+function composerBox() {
+  return document.querySelector('[data-testid="chat-input-form"]')?.getBoundingClientRect() ?? null;
+}
+
+const CLEARANCE = 8;
+
+/**
+ * How far a toast has to rise so it no longer covers `obstacle` — 0 when it
+ * does not cover it. The toast hangs from the bottom of the screen, so rising
+ * is the one way out: past the obstacle's top edge, with a small gap.
+ *
+ * @param {{top: number, bottom: number, left: number, right: number}} toast
+ * @param {{top: number, bottom: number, left: number, right: number} | null} obstacle
+ * @returns {number} pixels
+ */
+export function liftClearOf(toast, obstacle) {
+  if (!obstacle) return 0;
+  const apart =
+    toast.right <= obstacle.left ||
+    obstacle.right <= toast.left ||
+    toast.bottom <= obstacle.top ||
+    obstacle.bottom <= toast.top;
+  if (apart) return 0;
+  return Math.ceil(toast.bottom - obstacle.top + CLEARANCE);
 }

@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **291 spec files** under `e2e/tests/`.
-- **747 Playwright `test()` cases**.
-- **693 documented flows**, 692 done, 1 not done.
+- **292 spec files** under `e2e/tests/`.
+- **756 Playwright `test()` cases**.
+- **698 documented flows**, 697 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -842,6 +842,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB11 | A voice message is recorded from the microphone in the phone composer's single toolbar row and sent on its own, keeping the typed draft | `tests/chat-mobile-voice.spec.ts` | done |
 | MB12 | A reaction is picked from the quick picks on top of the line's long-press menu; no smiley is printed on the line | `tests/chat-mobile-message-flow.spec.ts` | done |
 | MB13 | Swiping a line to the right opens the reply bar quoting it | `tests/chat-mobile-message-flow.spec.ts` | done |
+| MB14 | Every conversation action stays on a 360px phone whatever the channel name or call state: the actions move under the tabs instead of leaving the screen | `tests/chat-mobile-fit.spec.ts` | done |
+| MB15 | The message box grows with what is typed, up to a few lines, then scrolls, and shrinks back after sending — on a phone and on a desk | `tests/chat-mobile-fit.spec.ts` | done |
+| MB16 | Tapping or clicking the topic opens it whole under the topic bar; Escape closes it | `tests/chat-mobile-fit.spec.ts` | done |
+| MB17 | A P2P invite on a phone opens a toast whose Open button leads into the private message | `tests/chat-mobile-fit.spec.ts` | done |
+| MB18 | On a phone a tip opens at the top, away from the message box, and keyboard tips say how to do it by touch | `tests/chat-mobile-fit.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

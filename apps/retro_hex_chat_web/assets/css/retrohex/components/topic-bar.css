@@ -1,0 +1,10 @@
+/*
+ * The whole topic, opened from the topic bar (`UI.TopicBar`): the bar holds
+ * one line of it, and this panel floats under the bar with every word, wrapped
+ * at the width of a phone.
+ */
+.topic-bar__full-topic {
+  @apply border border-border bg-white p-2 text-xs text-foreground shadow-retro-raised;
+  width: min(24rem, calc(var(--rhc-visual-viewport-width, 100vw) - 16px));
+  overflow-wrap: anywhere;
+}

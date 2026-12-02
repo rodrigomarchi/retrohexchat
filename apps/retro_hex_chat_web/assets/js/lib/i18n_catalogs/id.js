@@ -38,6 +38,8 @@ export const ID = {
   "Camera preview unavailable": "Pratinjau kamera tidak tersedia",
   Cancel: "Batal",
   "Channels you join appear in the left panel": "Kanal yang Anda gabung muncul di panel kiri",
+  "Channels you join are under the Conversations button beside the tabs":
+    "Kanal yang Anda gabung ada di bawah tombol Conversations di samping tab",
   "Click to join": "Klik untuk bergabung",
   "Click to switch": "Klik untuk menukar",
   "Connecting to space...": "Menyambung ke ruang...",
@@ -115,6 +117,7 @@ export const ID = {
   Line: "Baris",
   "Live spectrum": "Spektrum langsung",
   "Loading the Space...": "Memuat Ruang...",
+  "Long-press your last message to edit it": "Tekan lama pesan terakhir Anda untuk menyunting",
   "MATCH OVER": "PERTANDINGAN SELESAI",
   "MISSION COMPLETE": "MISI SELESAI",
   "Media offer was not received. Retry the media connection.":
@@ -180,6 +183,8 @@ export const ID = {
   "PLAYER 2 WINS!": "PEMAIN 2 MENANG!",
   "PMs appear as separate conversations in the sidebar":
     "PM muncul sebagai percakapan terpisah di batang sisi",
+  "PMs are under the Conversations button beside the tabs":
+    "PM ada di bawah tombol Conversations di samping tab",
   "Peer disconnected": "Peer terputus",
   Pencil: "Pensil",
   "Permission denied. Retry after allowing access or join receive-only.":

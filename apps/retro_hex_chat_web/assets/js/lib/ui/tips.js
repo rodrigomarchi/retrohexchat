@@ -14,10 +14,25 @@ export const TIP_IDS = {
   IDLE_HELP: "idle_help",
 };
 
+// A tip that talks about the keyboard or the left panel has a `touchText`: a
+// phone has neither, so on a touch screen the same advice names the gesture or
+// the button that does the job there.
 export const TIPS = [
-  { id: "first_message", text: t("Use ↑ to edit your last message") },
-  { id: "first_join", text: t("Channels you join appear in the left panel") },
-  { id: "first_pm", text: t("PMs appear as separate conversations in the sidebar") },
+  {
+    id: "first_message",
+    text: t("Use ↑ to edit your last message"),
+    touchText: t("Long-press your last message to edit it"),
+  },
+  {
+    id: "first_join",
+    text: t("Channels you join appear in the left panel"),
+    touchText: t("Channels you join are under the Conversations button beside the tabs"),
+  },
+  {
+    id: "first_pm",
+    text: t("PMs appear as separate conversations in the sidebar"),
+    touchText: t("PMs are under the Conversations button beside the tabs"),
+  },
   {
     id: "first_highlight",
     text: t("Your nick was mentioned! Configure alerts in Settings"),
@@ -140,6 +155,17 @@ export function markPreempted(actionId) {
  */
 export function getTipById(tipId) {
   return TIPS.find((t) => t.id === tipId);
+}
+
+/**
+ * What a tip says on this screen: its touch version on a touch screen, when it
+ * has one, and its own text everywhere else.
+ * @param {{text: string, touchText?: string}} tip
+ * @param {boolean} touch
+ * @returns {string}
+ */
+export function tipText(tip, touch) {
+  return touch && tip.touchText ? tip.touchText : tip.text;
 }
 
 /**

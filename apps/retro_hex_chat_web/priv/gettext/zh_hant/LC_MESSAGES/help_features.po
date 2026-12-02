@@ -1716,7 +1716,7 @@ msgid "General:"
 msgstr "一般:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
 msgstr "開始使用"
@@ -1983,7 +1983,7 @@ msgstr "鍵盤操作"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:130
@@ -2716,7 +2716,7 @@ msgstr "在目前頻道或私訊中搜尋訊息,並即時醒目標示。"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:60
@@ -7143,3 +7143,13 @@ msgstr "路徑就是在這個時候決定的:工作階段一旦開始,該次工�
 #, elixir-autogen, elixir-format
 msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
 msgstr "中繼需要先設定好 TURN 伺服器。若無法使用,該設定會顯示為 %{unavailable},並改為直接連線。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "A tip never covers the message box. On a phone it opens at the top of the screen; on a desk it moves up when the box is under it."
+msgstr "提示永遠不會遮住訊息輸入框。在手機上,提示會顯示在螢幕頂端;在桌面上,若輸入框位於提示下方,提示就會往上移。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
+msgstr "在觸控螢幕上,若提示提到某個按鍵或左側面板,會說明如何用觸控完成相同的操作:長按你最後一則訊息即可編輯,並在分頁旁的「對話」按鈕下找到你的頻道與私人訊息。"

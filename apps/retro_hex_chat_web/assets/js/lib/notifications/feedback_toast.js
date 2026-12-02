@@ -34,7 +34,33 @@ export function showFeedbackToast(hookEl, message, duration) {
     hookEl.querySelector(".toast-container") || document.querySelector(".toast-container");
   if (!container) return;
 
-  const el = createFeedbackToastElement(message);
+  showInContainer(container, createFeedbackToastElement(message), duration);
+}
+
+/**
+ * Show a toast whose one button acts — "Open" on an invite — on the page's
+ * toast container. Pressing the button runs `onAction` and closes the toast;
+ * left alone, it closes by itself after `duration`.
+ *
+ * @param {{title: string, text: string, action: string}} message - the server's words
+ * @param {() => void} onAction
+ * @param {number} duration - Auto-dismiss duration in ms
+ * @returns {HTMLElement | null} the toast, or null when the page has no container
+ */
+export function showActionToast(message, onAction, duration) {
+  const container = document.querySelector(".toast-container");
+  if (!container) return null;
+
+  const el = createToastElement(
+    { text: message.text },
+    { title: message.title, buttonLabel: message.action, showCheckbox: false, onDismiss: onAction },
+  );
+  el.dataset.toastAction = "true";
+  showInContainer(container, el, duration);
+  return el;
+}
+
+function showInContainer(container, el, duration) {
   container.appendChild(el);
 
   requestAnimationFrame(() => animateIn(el));
@@ -44,7 +70,7 @@ export function showFeedbackToast(hookEl, message, duration) {
     el.remove();
   };
 
-  // OK button dismisses immediately
+  // The button dismisses immediately
   const btn = el.querySelector("button");
   if (btn) {
     btn.addEventListener("click", dismiss);

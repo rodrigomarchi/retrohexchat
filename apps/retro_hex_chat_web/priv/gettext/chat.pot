@@ -216,7 +216,7 @@ msgstr ""
 msgid "%{nickname} is already in your notify list"
 msgstr ""
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:472
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:494
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is away: %{message}"
 msgstr ""
@@ -533,7 +533,7 @@ msgstr ""
 msgid "* Removed command at position %{position}"
 msgstr ""
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:482
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:504
 #, elixir-autogen, elixir-format
 msgid "* Sent away auto-reply to %{sender}"
 msgstr ""
@@ -1510,7 +1510,7 @@ msgstr ""
 msgid "No results"
 msgstr ""
 
-#: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:76
+#: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:20
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:109
 #, elixir-autogen, elixir-format
@@ -2962,6 +2962,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:107
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:185
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:115
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:470
 #, elixir-autogen, elixir-format
 msgid "P2P"
 msgstr ""
@@ -3564,6 +3565,7 @@ msgid "Office"
 msgstr ""
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:192
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:472
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr ""
@@ -6080,4 +6082,9 @@ msgstr ""
 #: lib/retro_hex_chat_web/live/chat_live/visitor.ex:214
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is for registered members."
+msgstr ""
+
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:471
+#, elixir-autogen, elixir-format
+msgid "%{nick} invites you to a P2P session."
 msgstr ""

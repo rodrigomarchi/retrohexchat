@@ -12,6 +12,9 @@
 .toast-notification {
   @apply pointer-events-auto opacity-0;
   width: min(calc(100vw - 32px), 320px);
+  /* Set by the tip queue when the corner would put the toast over the
+     message box: it rises clear of it. */
+  margin-bottom: var(--toast-lift, 0px);
   transform: translateY(8px);
   transition:
     opacity 160ms ease-out,
@@ -62,6 +65,31 @@
 
 .toast-notification button:active {
   @apply shadow-retro-sunken;
+}
+
+/* A phone's chat runs the full height of the screen with the message box and
+   Send at the bottom, where the corner toast would sit right on top of them.
+   There it opens at the top of what is visible instead — the visual viewport,
+   so it stays on screen while the keyboard is up — over the window's title and
+   menu, which nobody is reaching for while reading a tip. 767px is the
+   stacking breakpoint (`STACK_BREAKPOINT` in `window_manager.js`). */
+@media (max-width: 767px) {
+  .toast-container {
+    top: calc(var(--rhc-visual-viewport-offset-top, 0px) + 4px);
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    align-items: center;
+  }
+
+  .toast-notification,
+  .toast-notification.toast-hiding {
+    transform: translateY(-8px);
+  }
+
+  .toast-notification.toast-visible {
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

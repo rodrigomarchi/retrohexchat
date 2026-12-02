@@ -1738,7 +1738,7 @@ msgid "General:"
 msgstr "Algemeen:"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Getting Started"
 msgstr "Aan de slag"
@@ -2005,7 +2005,7 @@ msgstr "Toetsenbordnavigatie"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_cheatsheet.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:134
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_display_settings.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/feature_enhanced_history.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/feature_key_bindings.html.heex:130
@@ -2740,7 +2740,7 @@ msgstr "Zoek door berichten in het huidige kanaal of privégesprek met realtime 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_diagram.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/feature_connection_states.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/feature_context_menus.html.heex:109
-#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/feature_copy_feedback.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/feature_custom_menus.html.heex:60
@@ -7215,3 +7215,13 @@ msgstr "Daar wordt de route bepaald: zodra de sessie begint, staat die vast voor
 #, elixir-autogen, elixir-format
 msgid "The relay needs the TURN server to be configured. If it is not available, the setting reads %{unavailable} and the connection is direct."
 msgstr "De relay heeft een geconfigureerde TURN-server nodig. Als die niet beschikbaar is, staat de instelling op %{unavailable} en is de verbinding direct."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "A tip never covers the message box. On a phone it opens at the top of the screen; on a desk it moves up when the box is under it."
+msgstr "Een tip bedekt nooit het berichtvak. Op een telefoon verschijnt hij bovenaan het scherm; op een computer schuift hij omhoog als het berichtvak eronder zit."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_contextual_tips.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a touch screen, a tip that mentions a key or the left panel says how to do the same by touch: long-press your last message to edit it, and find your channels and private messages under the Conversations button beside the tabs."
+msgstr "Op een touchscreen staat in een tip die een toets of het linkerpaneel noemt ook hoe je hetzelfde met aanraking doet: houd je laatste bericht lang ingedrukt om het te bewerken, en je vindt je kanalen en privéberichten onder de knop Gesprekken naast de tabbladen."

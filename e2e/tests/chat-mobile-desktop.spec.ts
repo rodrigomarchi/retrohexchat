@@ -246,8 +246,9 @@ test.describe("chat desktop on a phone (stacked single-window)", () => {
     // The strip carries the tabs and the conversation's controls in one row on
     // a screen that barely fits them. The tabs are the navigation and must
     // never be the half that gets squeezed: when the row runs out of width the
-    // controls scroll, and the tablist collapsing to zero — which once made
-    // every tab vanish on a phone — is the failure this guards.
+    // controls move to a line of their own under the tabs, and the tablist
+    // collapsing to zero — which once made every tab vanish on a phone — is the
+    // failure this guards.
     const strip = page.getByTestId("tab-bar");
     const tablist = strip.locator('[role="tablist"]');
     await expect(tablist).toBeVisible();

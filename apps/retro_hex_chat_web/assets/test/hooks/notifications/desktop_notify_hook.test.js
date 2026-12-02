@@ -90,4 +90,30 @@ describe("desktop notify hook", () => {
 
     expect(notifier.destroy).toHaveBeenCalled();
   });
+
+  it("opens a toast whose button leads into the conversation", () => {
+    document.body.innerHTML = '<div class="toast-container"></div>';
+    const { handlers, pushEvent } = mountHook(fakeNotifier());
+
+    handlers.conversation_toast({
+      conversation: "pm:ada",
+      title: "P2P",
+      text: "ada invites you to a P2P session.",
+      action: "Open",
+    });
+
+    const toast = document.querySelector(".toast-container .toast-notification");
+    expect(toast.querySelector(".title-bar-text").textContent).toBe("P2P");
+    expect(toast.querySelector(".toast-text").textContent).toBe(
+      "ada invites you to a P2P session.",
+    );
+    const button = toast.querySelector("button");
+    expect(button.textContent).toBe("Open");
+
+    button.click();
+    expect(pushEvent).toHaveBeenCalledWith("desktop_notify_click", {
+      conversation: "pm:ada",
+    });
+    document.body.innerHTML = "";
+  });
 });

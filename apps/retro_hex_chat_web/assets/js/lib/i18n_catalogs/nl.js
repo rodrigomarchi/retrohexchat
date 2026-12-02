@@ -39,6 +39,8 @@ export const NL = {
   Cancel: "Annuleren",
   "Channels you join appear in the left panel":
     "Kanalen die u samenvoegt verschijnen in het linkerpaneel",
+  "Channels you join are under the Conversations button beside the tabs":
+    "Kanalen waaraan je deelneemt, vind je onder de knop Gesprekken naast de tabbladen",
   "Click to join": "Klik om mee te doen",
   "Click to switch": "Klik om te wisselen",
   "Connecting to space...": "Verbinden met de ruimte...",
@@ -117,6 +119,8 @@ export const NL = {
   Line: "Regel",
   "Live spectrum": "Live spectrum",
   "Loading the Space...": "De ruimte laden...",
+  "Long-press your last message to edit it":
+    "Houd je laatste bericht lang ingedrukt om het te bewerken",
   "MATCH OVER": "WEDSTRIJD VOORBIJ",
   "MISSION COMPLETE": "MISSIE VOLTOOID",
   "Media offer was not received. Retry the media connection.":
@@ -183,6 +187,8 @@ export const NL = {
   "PLAYER 2 WINS!": "SPELER 2 WINT!",
   "PMs appear as separate conversations in the sidebar":
     "PM's verschijnen als aparte gesprekken in de zijbalk",
+  "PMs are under the Conversations button beside the tabs":
+    "Privéberichten vind je onder de knop Gesprekken naast de tabbladen",
   "Peer disconnected": "Peer verbroken",
   Pencil: "Potlood",
   "Permission denied. Retry after allowing access or join receive-only.":

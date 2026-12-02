@@ -39,6 +39,8 @@ export const ES = {
   Cancel: "Cancelar",
   "Channels you join appear in the left panel":
     "Canales que te unes aparecen en el panel izquierdo",
+  "Channels you join are under the Conversations button beside the tabs":
+    "Los canales a los que te unes están bajo el botón Conversaciones, junto a las pestañas",
   "Click to join": "Haga clic para unirse",
   "Click to switch": "Haga clic para cambiar",
   "Connecting to space...": "Conectarse al espacio...",
@@ -117,6 +119,7 @@ export const ES = {
   Line: "Línea",
   "Live spectrum": "Espectro en vivo",
   "Loading the Space...": "Cargando el Espacio...",
+  "Long-press your last message to edit it": "Mantén pulsado tu último mensaje para editarlo",
   "MATCH OVER": "FIN DEL PARTIDO",
   "MISSION COMPLETE": "MISIÓN COMPLETADA",
   "Media offer was not received. Retry the media connection.":
@@ -182,6 +185,8 @@ export const ES = {
   "PLAYER 2 WINS!": "¡GANA EL JUGADOR 2!",
   "PMs appear as separate conversations in the sidebar":
     "Las PM aparecen como conversaciones separadas en la barra lateral",
+  "PMs are under the Conversations button beside the tabs":
+    "Los mensajes privados están bajo el botón Conversaciones, junto a las pestañas",
   "Peer disconnected": "Peer desconectado",
   Pencil: "Lápiz",
   "Permission denied. Retry after allowing access or join receive-only.":

@@ -38,6 +38,8 @@ export const DE = {
   "Camera preview unavailable": "Kameravorschau nicht verfügbar",
   Cancel: "Abbrechen",
   "Channels you join appear in the left panel": "Kanäle erscheinen im linken Panel",
+  "Channels you join are under the Conversations button beside the tabs":
+    "Kanäle, denen du beitrittst, findest du unter der Schaltfläche „Konversationen“ neben den Tabs",
   "Click to join": "Klicken Sie auf um mitzumachen",
   "Click to switch": "Klick zum Schalter",
   "Connecting to space...": "Verbindung zum Raum...",
@@ -117,6 +119,8 @@ export const DE = {
   Line: "Linie",
   "Live spectrum": "Live-Spektrum",
   "Loading the Space...": "Den Raum laden...",
+  "Long-press your last message to edit it":
+    "Halte deine letzte Nachricht gedrückt, um sie zu bearbeiten",
   "MATCH OVER": "MATCH BEENDET",
   "MISSION COMPLETE": "MISSION ERFÜLLT",
   "Media offer was not received. Retry the media connection.":
@@ -182,6 +186,8 @@ export const DE = {
   "PLAYER 2 WINS!": "SPIELER 2 GEWINNT!",
   "PMs appear as separate conversations in the sidebar":
     "PMs erscheinen als separate Gespräche in der Sidebar",
+  "PMs are under the Conversations button beside the tabs":
+    "Private Nachrichten findest du unter der Schaltfläche „Konversationen“ neben den Tabs",
   "Peer disconnected": "Peer getrennt",
   Pencil: "Stift",
   "Permission denied. Retry after allowing access or join receive-only.":

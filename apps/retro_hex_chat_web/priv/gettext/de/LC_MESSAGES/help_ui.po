@@ -16,7 +16,7 @@ msgstr ""
 msgid "/join"
 msgstr "/join"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:79
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "/topic Command"
 msgstr "/topic Command"
@@ -90,7 +90,7 @@ msgid "Button Groups"
 msgstr "Schaltflächengruppen"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:120
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
 msgstr "Kanalzentrale"
@@ -163,7 +163,7 @@ msgstr "Kontextmenüs"
 #: lib/retro_hex_chat_web/controllers/help_content/empty_states.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/empty_states.html.heex:88
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:50
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Conversations"
 msgstr "Unterhaltungen"
@@ -300,7 +300,7 @@ msgstr "Eingabe & Autovervollständigung"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:130
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:213
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
@@ -500,10 +500,10 @@ msgstr "Abschnitte"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:43
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_timers_dialog.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:203
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "See Also"
 msgstr "Siehe auch"
@@ -588,11 +588,6 @@ msgstr "Der Status-Tab ist der zentrale Beobachtungspunkt für deine Sitzung."
 #, elixir-autogen, elixir-format
 msgid "The toolbar provides quick access to all RetroHexChat features through icon buttons, organized in six groups separated by dividers."
 msgstr "Die Symbolleiste bietet schnellen Zugriff auf alle RetroHexChat-Funktionen über Symbolschaltflächen, geordnet in sechs Gruppen, die durch Trennlinien getrennt sind."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The topic bar appears below the tab bar and shows the current channel name, active modes, and topic text."
-msgstr "Die Themenleiste erscheint unterhalb der Tab-Leiste und zeigt den aktuellen Kanalnamen, die aktiven Moden und den Thematext."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:74
 #, elixir-autogen, elixir-format
@@ -2228,7 +2223,7 @@ msgstr ""
 msgid "Reading something else does not leave the channel. A conversation you switch away from keeps receiving messages, keeps counting unread, and keeps flashing and playing its sound in the sidebar — you simply are not looking at it."
 msgstr "Etwas anderes zu lesen bedeutet nicht, den Kanal zu verlassen. Eine Konversation, von der du wegwechselst, empfängt weiter Nachrichten, zählt weiter Ungelesenes und blinkt und spielt weiter ihren Ton in der Seitenleiste ab — du schaust sie nur gerade nicht an."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Status Tab"
 msgstr "Status-Tab"
@@ -2652,7 +2647,7 @@ msgstr "Fett"
 msgid "Brown"
 msgstr "Braun"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:81
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Channel Modes"
 msgstr "Kanalmoden"
@@ -2727,7 +2722,7 @@ msgstr "Grün"
 msgid "Grey"
 msgstr "Grau"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "How to change the topic"
 msgstr "So änderst du das Thema"
@@ -2863,12 +2858,12 @@ msgstr "Öffne es über die Menüleiste oben im Chatfenster. Das Menü ist verf�
 msgid "Open the Edit menu and choose Copy."
 msgstr "Öffne das Menü Bearbeiten und wähle Kopieren."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Open the channel whose topic you want to change."
 msgstr "Öffne den Kanal, dessen Thema du ändern möchtest."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Operators can also edit the topic in Channel Central, on the General tab, and press Save Topic."
 msgstr "Operatoren können das Thema auch in der Kanalzentrale auf dem Reiter Allgemein bearbeiten und auf Thema speichern klicken."
@@ -2947,7 +2942,7 @@ msgstr "Klicke mit der rechten Maustaste auf die Nachricht im Kanal."
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:115
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Rules and limits"
 msgstr "Regeln und Limits"
@@ -3035,7 +3030,7 @@ msgstr "Das Tastenkürzel %{keys} fügt den Farbcode ohne Zahl ein. Gib die Farb
 msgid "The menu item is greyed out until you are connected to the chat."
 msgstr "Der Menüpunkt ist ausgegraut, bis du mit dem Chat verbunden bist."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "The modes code updates by itself when an operator changes a channel mode."
 msgstr "Der Moden-Code aktualisiert sich von selbst, wenn ein Operator einen Kanalmodus ändert."
@@ -3060,12 +3055,7 @@ msgstr "Der Text wird dem Status-Tab hinzugefügt. Das Fenster, das du gerade li
 msgid "The thread window says nobody has answered yet when a message has no replies. Your reply starts the thread and also stays in the room."
 msgstr "Das Thread-Fenster zeigt an, dass noch niemand geantwortet hat, wenn eine Nachricht keine Antworten hat. Deine Antwort eröffnet den Thread und bleibt zugleich im Raum stehen."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:75
-#, elixir-autogen, elixir-format
-msgid "The topic bar is for reading only. Clicking it does nothing."
-msgstr "Die Themenleiste dient nur zum Lesen. Ein Klick darauf bewirkt nichts."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "The topic bar updates at once for everyone in the channel, and a line in the chat says who changed it."
 msgstr "Die Themenleiste wird sofort für alle im Kanal aktualisiert, und eine Zeile im Chat zeigt, wer es geändert hat."
@@ -3101,17 +3091,17 @@ msgstr "Um die Farbe mitten in einer Nachricht zu beenden, drücke erneut %{keys
 msgid "To remove it, right-click the message and choose Unpin, or press Unpin beside its row in this window."
 msgstr "Um sie zu entfernen, klicke mit der rechten Maustaste auf die Nachricht und wähle Lösen, oder klicke in diesem Fenster neben ihrer Zeile auf Lösen."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "Topic Lock"
 msgstr "Zurück zur Übersicht"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Type %{command} followed by the new text, then press Enter."
 msgstr "Gib %{command} gefolgt vom neuen Text ein und drücke dann Enter."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Type %{command} with no text to print the current topic in the chat."
 msgstr "Gib %{command} ohne Text ein, um das aktuelle Thema im Chat auszugeben."
@@ -3172,7 +3162,7 @@ msgstr "Wenn ein Administrator die MOTD ändert oder löscht, erhält jeder verb
 msgid "When it helps"
 msgstr "Wann es hilft"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "When the channel has mode %{mode}, only operators and the owner can change the topic. Without it, any member can."
 msgstr "Hat der Kanal den Modus %{mode}, können nur Operatoren und der Besitzer das Thema ändern. Ohne ihn kann es jedes Mitglied."
@@ -3207,12 +3197,12 @@ msgstr "Unter Veranstaltungen steht, dass noch nichts geplant ist. Wenn du Veran
 msgid "Otherwise it says that events from operators will show up there."
 msgstr "Andernfalls steht dort, dass Ereignisse von Operatoren dort angezeigt werden."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Private conversations and the Status tab never show modes."
 msgstr "Private Gespräche und der Status-Tab zeigen nie Moden."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The active channel modes as one short code, for example:"
 msgstr "Die aktiven Kanalmoden als kurzer Code, zum Beispiel:"
@@ -3747,3 +3737,18 @@ msgstr "Wann der Benutzer zuletzt online war und mit welcher Nachricht er gegang
 #, elixir-autogen, elixir-format
 msgid "Write a notice to the user in the message box."
 msgstr "Schreibe dem Benutzer eine Notice im Nachrichtenfeld."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Click or tap the topic, or press Enter on it, to read all of it in a panel under the bar. Escape or a click anywhere else closes the panel."
+msgstr "Klicke oder tippe auf das Thema oder drücke die Eingabetaste darauf, um es vollständig in einem Bereich unter der Leiste zu lesen. Esc oder ein Klick an eine beliebige andere Stelle schließt den Bereich."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "On a phone the buttons move to a line of their own under the tabs when the two no longer fit side by side, so every button stays on screen."
+msgstr "Auf dem Handy rutschen die Schaltflächen in eine eigene Zeile unter den Tabs, wenn beide nicht mehr nebeneinander passen, sodass jede Schaltfläche sichtbar bleibt."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
+msgstr "Die Themenleiste erscheint über den Nachrichten und zeigt den Namen des aktuellen Kanals, die aktiven Moden und den Thementext an."

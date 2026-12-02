@@ -16,7 +16,7 @@ msgstr ""
 msgid "/join"
 msgstr "/join"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:79
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "/topic Command"
 msgstr "/topic Command"
@@ -90,7 +90,7 @@ msgid "Button Groups"
 msgstr "Kelompok Tombol"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:120
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
 msgstr "Pusat Kanal"
@@ -163,7 +163,7 @@ msgstr "Menu Konteks"
 #: lib/retro_hex_chat_web/controllers/help_content/empty_states.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/empty_states.html.heex:88
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:50
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Conversations"
 msgstr "Percakapan"
@@ -304,7 +304,7 @@ msgstr "Input & Lengkapi Otomatis"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:130
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:54
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:213
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
@@ -504,10 +504,10 @@ msgstr "Bagian"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
 #: lib/retro_hex_chat_web/controllers/help_content/ui_status_tab.html.heex:43
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_timers_dialog.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:203
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "See Also"
 msgstr "Lihat Juga"
@@ -592,11 +592,6 @@ msgstr "Tab Status adalah pusat pemantauan untuk sesi Kamu."
 #, elixir-autogen, elixir-format
 msgid "The toolbar provides quick access to all RetroHexChat features through icon buttons, organized in six groups separated by dividers."
 msgstr "Bilah alat menyediakan akses cepat ke semua fitur RetroHexChat melalui tombol ikon, yang dikelompokkan menjadi enam grup dan dipisahkan oleh pemisah."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The topic bar appears below the tab bar and shows the current channel name, active modes, and topic text."
-msgstr "Bilah topik muncul di bawah bilah tab dan menampilkan nama kanal saat ini, mode aktif, dan teks topik."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_toolbar.html.heex:74
 #, elixir-autogen, elixir-format
@@ -2216,7 +2211,7 @@ msgstr ""
 msgid "Reading something else does not leave the channel. A conversation you switch away from keeps receiving messages, keeps counting unread, and keeps flashing and playing its sound in the sidebar — you simply are not looking at it."
 msgstr "Membaca hal lain tidak membuat Anda keluar dari kanal. Percakapan yang Anda tinggalkan tetap menerima pesan, tetap menghitung pesan yang belum dibaca, serta tetap berkedip dan memutar suaranya di bilah sisi — Anda hanya sedang tidak melihatnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Status Tab"
 msgstr "Tab Status"
@@ -2659,7 +2654,7 @@ msgstr "Tebal"
 msgid "Brown"
 msgstr "Cokelat"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:81
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "Channel Modes"
 msgstr "Mode Kanal"
@@ -2734,7 +2729,7 @@ msgstr "Hijau"
 msgid "Grey"
 msgstr "Abu-abu"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "How to change the topic"
 msgstr "Cara mengubah topik"
@@ -2870,12 +2865,12 @@ msgstr "Buka dari bilah menu di bagian atas jendela obrolan. Menu ini tersedia s
 msgid "Open the Edit menu and choose Copy."
 msgstr "Buka menu Sunting dan pilih Salin."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Open the channel whose topic you want to change."
 msgstr "Buka kanal yang topiknya ingin Anda ubah."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Operators can also edit the topic in Channel Central, on the General tab, and press Save Topic."
 msgstr "Operator juga dapat mengedit topik di Channel Central, pada tab General, lalu menekan Save Topic."
@@ -2954,7 +2949,7 @@ msgstr "Klik kanan pesan di kanal."
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:115
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Rules and limits"
 msgstr "Aturan dan batas"
@@ -3042,7 +3037,7 @@ msgstr "Tombol singkat papan tik %{keys} memasukkan kode warna tanpa nomor. Keti
 msgid "The menu item is greyed out until you are connected to the chat."
 msgstr "Butir menu berwarna abu-abu (tidak aktif) sampai Anda terhubung ke obrolan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:70
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "The modes code updates by itself when an operator changes a channel mode."
 msgstr "Kode mode diperbarui dengan sendirinya ketika operator mengubah mode kanal."
@@ -3067,12 +3062,7 @@ msgstr "Teks ditambahkan ke tab Status. Jendela yang sedang Anda baca tetap terb
 msgid "The thread window says nobody has answered yet when a message has no replies. Your reply starts the thread and also stays in the room."
 msgstr "Jendela thread menyatakan belum ada yang menjawab ketika pesan belum memiliki balasan. Balasan Anda memulai thread dan juga tetap berada di ruang obrolan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:75
-#, elixir-autogen, elixir-format
-msgid "The topic bar is for reading only. Clicking it does nothing."
-msgstr "Bilah topik hanya untuk dibaca. Mengkliknya tidak menghasilkan apa-apa."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "The topic bar updates at once for everyone in the channel, and a line in the chat says who changed it."
 msgstr "Bilah topik langsung diperbarui untuk semua orang di kanal, dan sebuah baris di obrolan menyebutkan siapa yang mengubahnya."
@@ -3108,17 +3098,17 @@ msgstr "Untuk mengakhiri warna di tengah pesan, tekan %{keys} lagi dan jangan ke
 msgid "To remove it, right-click the message and choose Unpin, or press Unpin beside its row in this window."
 msgstr "Untuk melepasnya, klik kanan pesan lalu pilih Unpin, atau tekan Unpin di samping barisnya di jendela ini."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "Topic Lock"
 msgstr "Kunci Topik"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Type %{command} followed by the new text, then press Enter."
 msgstr "Ketik %{command} diikuti teks baru, lalu tekan Enter."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Type %{command} with no text to print the current topic in the chat."
 msgstr "Ketik %{command} tanpa teks untuk menampilkan topik saat ini di obrolan."
@@ -3179,7 +3169,7 @@ msgstr "Ketika administrator mengubah atau menghapus MOTD, setiap pengguna yang 
 msgid "When it helps"
 msgstr "Kapan berguna"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "When the channel has mode %{mode}, only operators and the owner can change the topic. Without it, any member can."
 msgstr "Ketika kanal memiliki mode %{mode}, hanya operator dan pemilik yang dapat mengubah topik. Tanpa mode itu, anggota mana pun dapat mengubahnya."
@@ -3214,12 +3204,12 @@ msgstr "Acara menunjukkan bahwa belum ada yang direncanakan. Jika Anda boleh men
 msgid "Otherwise it says that events from operators will show up there."
 msgstr "Jika tidak, di sana tertulis bahwa acara dari operator akan muncul di situ."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Private conversations and the Status tab never show modes."
 msgstr "Percakapan pribadi dan tab Status tidak pernah menampilkan mode."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "The active channel modes as one short code, for example:"
 msgstr "Mode kanal yang aktif sebagai satu kode pendek, misalnya:"
@@ -3754,3 +3744,18 @@ msgstr "Kapan pengguna terakhir online, beserta pesan yang ditinggalkannya saat 
 #, elixir-autogen, elixir-format
 msgid "Write a notice to the user in the message box."
 msgstr "Tulis notice untuk pengguna di kotak pesan."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Click or tap the topic, or press Enter on it, to read all of it in a panel under the bar. Escape or a click anywhere else closes the panel."
+msgstr "Klik atau ketuk topik, atau tekan Enter pada topik tersebut, untuk membaca seluruhnya di panel di bawah bilah. Escape atau klik di mana saja di luar panel akan menutup panel."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "On a phone the buttons move to a line of their own under the tabs when the two no longer fit side by side, so every button stays on screen."
+msgstr "Di ponsel, tombol-tombol berpindah ke barisnya sendiri di bawah tab saat keduanya tidak lagi muat berdampingan, sehingga setiap tombol tetap terlihat di layar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The topic bar appears above the messages and shows the current channel name, active modes, and topic text."
+msgstr "Bilah topik muncul di atas pesan dan menampilkan nama kanal saat ini, mode yang aktif, dan teks topik."

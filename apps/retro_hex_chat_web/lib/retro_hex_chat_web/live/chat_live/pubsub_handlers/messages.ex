@@ -453,8 +453,30 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
       |> play_event_sound(:pm, session)
       |> maybe_flash_channel(pm_key, :pm, session)
       |> maybe_notify_desktop(row, pm_key, session)
+      |> maybe_toast_p2p_invite(row, pm_key)
     end
   end
+
+  # A desk shows an invite the moment it lands: the conversations sidebar is
+  # always on screen, and the private message's row there carries the P2P
+  # glyph and the unread count. A phone has no sidebar on screen — only a count
+  # on the toolbar's Conversations button — so an invite there also opens a
+  # toast whose button takes the reader into the private message, through the
+  # same door a desktop notification's click uses.
+  defp maybe_toast_p2p_invite(socket, %{type: :p2p_invite}, "pm:" <> peer = key) do
+    if socket.assigns[:mobile_viewport] == true and socket.assigns[:show_conversations] != true do
+      push_event(socket, "conversation_toast", %{
+        conversation: key,
+        title: dgettext("chat", "P2P"),
+        text: dgettext("chat", "%{nick} invites you to a P2P session.", nick: peer),
+        action: dgettext("chat", "Open")
+      })
+    else
+      socket
+    end
+  end
+
+  defp maybe_toast_p2p_invite(socket, _row, _key), do: socket
 
   defp maybe_away_auto_reply(socket, %{direction: :incoming, peer: peer}),
     do: away_auto_reply(socket, peer, socket.assigns.session)

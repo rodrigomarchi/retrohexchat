@@ -38,6 +38,8 @@ export const JA = {
   "Camera preview unavailable": "カメラプレビューは使用できません",
   Cancel: "の特長\nキャンセル",
   "Channels you join appear in the left panel": "参加するチャンネルは左パネルに表示されます。",
+  "Channels you join are under the Conversations button beside the tabs":
+    "参加したチャンネルは、タブの横にある「会話」ボタンの中にあります",
   "Click to join": "参加する",
   "Click to switch": "クリックしてスイッチ",
   "Connecting to space...": "空間への接続...",
@@ -114,6 +116,7 @@ export const JA = {
   Line: "ライン",
   "Live spectrum": "ライブスペクトラム",
   "Loading the Space...": "スペースをロードする...",
+  "Long-press your last message to edit it": "自分の最後のメッセージを長押しすると編集できます",
   "MATCH OVER": "試合終了",
   "MISSION COMPLETE": "ミッション完了",
   "Media offer was not received. Retry the media connection.":
@@ -180,6 +183,8 @@ export const JA = {
   "PLAYER 2 WINS!": "プレイヤー2の勝ち！",
   "PMs appear as separate conversations in the sidebar":
     "PMはサイドバーの別の会話として表示されます",
+  "PMs are under the Conversations button beside the tabs":
+    "プライベートメッセージは、タブの横にある「会話」ボタンの中にあります",
   "Peer disconnected": "ピア切断",
   Pencil: "鉛筆",
   "Permission denied. Retry after allowing access or join receive-only.":

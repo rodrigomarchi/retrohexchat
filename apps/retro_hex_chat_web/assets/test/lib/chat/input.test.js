@@ -229,6 +229,34 @@ describe("lib/input", () => {
       expect(el.style.height).toBe("82px");
       expect(el.style.overflowY).toBe("hidden");
     });
+
+    it("adds a border-box field's border, so the last line is not cut", () => {
+      const el = document.createElement("textarea");
+      document.body.appendChild(el);
+      el.style.boxSizing = "border-box";
+      el.style.border = "1px solid";
+      el.value = "line 1\nline 2";
+      Object.defineProperty(el, "scrollHeight", { configurable: true, value: 50 });
+
+      autoResize(el, 100);
+
+      expect(el.style.height).toBe("52px");
+      expect(el.style.overflowY).toBe("hidden");
+    });
+
+    it("scrolls once the content and its border pass the maximum", () => {
+      const el = document.createElement("textarea");
+      document.body.appendChild(el);
+      el.style.boxSizing = "border-box";
+      el.style.border = "1px solid";
+      el.value = "a long draft";
+      Object.defineProperty(el, "scrollHeight", { configurable: true, value: 99 });
+
+      autoResize(el, 100);
+
+      expect(el.style.height).toBe("100px");
+      expect(el.style.overflowY).toBe("auto");
+    });
   });
 });
 
