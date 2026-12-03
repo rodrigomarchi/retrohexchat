@@ -42,6 +42,23 @@ defmodule RetroHexChat.Arcade.CatalogTest do
       end
     end
 
+    test "the one-line controls name the engines' real keys" do
+      controls = Map.new(Catalog.list_games(), &{&1.id, &1.controls})
+
+      for id <- ~w(doom_shareware freedoom1 freedoom2 freedm chex_quest hacx rekkr) do
+        assert controls[id] =~ "Space use", id
+        refute controls[id] =~ ~r/\bE use|jump/i, id
+      end
+
+      for id <- ~w(quake_shareware librequake) do
+        refute controls[id] =~ "E use", id
+      end
+
+      refute controls["quake2_shareware"] =~ ~r/WASD|reload|E use/
+      assert controls["halflife_uplink"] =~ "Tab use"
+      assert controls["halflife_uplink"] =~ "Ctrl duck"
+    end
+
     test "all game ids are unique" do
       ids = Enum.map(Catalog.list_games(), & &1.id)
       assert ids == Enum.uniq(ids)

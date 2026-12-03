@@ -110,7 +110,7 @@ defmodule RetroHexChat.Games.RoomFactsTest do
     test "opens with what the game is, its keys and how to start it" do
       intro = RoomFacts.intro("#doom-shareware")
       assert intro =~ "DOOM: Knee-Deep in the Dead: The original Episode 1 of DOOM"
-      assert intro =~ "DOOM: Knee-Deep in the Dead controls: WASD move, Mouse aim"
+      assert intro =~ "DOOM: Knee-Deep in the Dead controls: W/S move, ←/→ turn, A/D strafe"
       assert intro =~ "Press Play under the topic to start it in your browser."
       refute intro =~ "!ranking"
       assert RoomFacts.room?("#doom-shareware")

@@ -25,8 +25,7 @@ defmodule RetroHexChat.Arcade.Content.ChexQuest do
       ],
       controls:
         Controls.adapt(Controls.doom(),
-          fire: {dgettext("arcade", "Left Click"), dgettext("arcade", "Fire Zorcher")},
-          jump: nil,
+          fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire Zorcher")},
           weapons: {"1–5", dgettext("arcade", "Select Zorcher type")}
         ),
       tips: [

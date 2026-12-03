@@ -31,7 +31,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_doom"
     },
     %{
@@ -45,7 +48,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_freedoom1"
     },
     %{
@@ -59,7 +65,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_freedoom2"
     },
     %{
@@ -73,7 +82,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_freedm"
     },
     %{
@@ -87,7 +99,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_chex"
     },
     %{
@@ -101,7 +116,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_hacx"
     },
     %{
@@ -115,7 +133,10 @@ defmodule RetroHexChat.Arcade.Catalog do
         ),
       engine: :doom,
       controls:
-        dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use, Space jump"),
+        dgettext_noop(
+          "arcade",
+          "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+        ),
       icon: "game_rekkr"
     },
     %{
@@ -128,7 +149,11 @@ defmodule RetroHexChat.Arcade.Catalog do
           "The original Episode 1 of Quake (1996) — full 3D FPS with Lovecraftian horrors. The shareware episode that pushed PC gaming into true 3D."
         ),
       engine: :quake,
-      controls: dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use"),
+      controls:
+        dgettext_noop(
+          "arcade",
+          "WASD move, Mouse aim, Ctrl or click fire, Space jump, Shift walk"
+        ),
       icon: "game_quake"
     },
     %{
@@ -141,7 +166,11 @@ defmodule RetroHexChat.Arcade.Catalog do
           "A complete free replacement for Quake — original levels, art, and music under BSD license. Community-made open-source content."
         ),
       engine: :quake,
-      controls: dgettext_noop("arcade", "WASD move, Mouse aim, Left click fire, E use"),
+      controls:
+        dgettext_noop(
+          "arcade",
+          "WASD move, Mouse aim, Ctrl or click fire, Space jump, Shift walk"
+        ),
       icon: "game_librequake"
     },
     %{
@@ -157,7 +186,7 @@ defmodule RetroHexChat.Arcade.Catalog do
       controls:
         dgettext_noop(
           "arcade",
-          "WASD move, Mouse aim, Left click fire, E use, Space jump, C crouch, R reload"
+          "↑/↓ move, ←/→ turn, Mouse aim, Ctrl or click fire, Space jump, C crouch, Tab inventory"
         ),
       icon: "game_quake2"
     },
@@ -174,7 +203,7 @@ defmodule RetroHexChat.Arcade.Catalog do
       controls:
         dgettext_noop(
           "arcade",
-          "Arrow keys move, Ctrl fire, Space open doors, Shift run, 1-4 weapons"
+          "↑/↓ move, ←/→ turn, Ctrl or click fire, Space open doors, Shift run, 1–4 weapons"
         ),
       icon: "game_wolfenstein"
     },
@@ -191,7 +220,7 @@ defmodule RetroHexChat.Arcade.Catalog do
       controls:
         dgettext_noop(
           "arcade",
-          "WASD move, Mouse aim, Left click fire, E use, Space jump, Shift crouch, R reload"
+          "WASD move, Mouse aim, Left click fire, Tab use, Space jump, Ctrl duck, R reload"
         ),
       icon: "game_halflife"
     },

@@ -2,6 +2,8 @@ defmodule RetroHexChat.Arcade.Content.Wolfenstein3d do
   @moduledoc false
   use Gettext, backend: RetroHexChat.Gettext
 
+  alias RetroHexChat.Arcade.Content.Controls
+
   @spec data() :: map()
   def data do
     %{
@@ -16,20 +18,10 @@ defmodule RetroHexChat.Arcade.Content.Wolfenstein3d do
         ),
         dgettext(
           "arcade",
-          "This shareware episode features 10 levels (including a secret level) with guards, SS troops, officers, and the boss Hans Grösse. The game uses the classic arrow key + Ctrl scheme, though WASD is also supported."
+          "This shareware episode features 10 levels (including a secret level) with guards, SS troops, officers, and the boss Hans Grösse. The game uses the classic arrow keys + Ctrl scheme, running on ECWolf compiled to WebAssembly."
         )
       ],
-      controls: [
-        {dgettext("arcade", "↑ / W"), dgettext("arcade", "Move forward")},
-        {dgettext("arcade", "↓ / S"), dgettext("arcade", "Move backward")},
-        {"← / →", dgettext("arcade", "Turn left / right")},
-        {dgettext("arcade", "Alt + ←/→"), dgettext("arcade", "Strafe")},
-        {dgettext("arcade", "Ctrl"), dgettext("arcade", "Fire weapon")},
-        {dgettext("arcade", "Space"), dgettext("arcade", "Open doors / use")},
-        {dgettext("arcade", "Shift"), dgettext("arcade", "Run (hold)")},
-        {"1–4", dgettext("arcade", "Select weapon")},
-        {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
-      ],
+      controls: Controls.adapt(Controls.wolfenstein()),
       tips: [
         dgettext(
           "arcade",

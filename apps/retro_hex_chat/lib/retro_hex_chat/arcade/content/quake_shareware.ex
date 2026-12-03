@@ -19,7 +19,7 @@ defmodule RetroHexChat.Arcade.Content.QuakeShareware do
         ),
         dgettext(
           "arcade",
-          "This shareware release features the complete first episode (8 levels plus a secret level) running on the QuakeSpasm engine compiled to WebAssembly. The engine delivers the full Quake experience with mouselook and modern controls."
+          "This shareware release features the complete first episode (8 levels plus a secret level) running on Qwasm — id Software's own WinQuake/GLQuake compiled to WebAssembly — with mouselook and the original controls."
         )
       ],
       controls: Controls.adapt(Controls.quake()),

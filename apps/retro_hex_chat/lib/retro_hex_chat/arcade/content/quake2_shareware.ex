@@ -18,18 +18,10 @@ defmodule RetroHexChat.Arcade.Content.Quake2Shareware do
         ),
         dgettext(
           "arcade",
-          "This demo includes the complete first unit with multiple interconnected levels. The engine supports mouselook, crouching, and weapon reloading — features that were revolutionary for 1997."
+          "This demo includes the complete first unit with multiple interconnected levels. It runs on Qwasm2, Yamagi Quake II compiled to WebAssembly, with mouselook and crouching — features that were revolutionary for 1997."
         )
       ],
-      controls:
-        Controls.adapt(Controls.quake(),
-          weapons: [
-            {"C", dgettext("arcade", "Crouch")},
-            {"R", dgettext("arcade", "Reload")},
-            {"1–9", dgettext("arcade", "Select weapon")}
-          ],
-          scores: {"Tab", dgettext("arcade", "Inventory")}
-        ),
+      controls: Controls.adapt(Controls.quake2()),
       tips: [
         dgettext(
           "arcade",
@@ -49,7 +41,7 @@ defmodule RetroHexChat.Arcade.Content.Quake2Shareware do
         ),
         dgettext(
           "arcade",
-          "Reload during quiet moments — don't get caught mid-reload in a firefight."
+          "Press F1 to read your mission objectives on the help computer when you lose track of where to go."
         )
       ]
     }

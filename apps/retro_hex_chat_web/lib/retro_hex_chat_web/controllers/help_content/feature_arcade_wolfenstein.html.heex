@@ -27,19 +27,39 @@
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
 <ul>
+  <li><strong>↑ / ↓</strong> {dgettext("help_arcade", "— Move forward / backward")}</li>
+  <li><strong>← / →</strong> {dgettext("help_arcade", "— Turn left / right")}</li>
   <li>
-    <strong>{dgettext("help_arcade", "Arrow keys")}</strong> {dgettext(
+    <strong>{dgettext("help_arcade", "Alt + ← / → or , / .")}</strong> {dgettext(
       "help_arcade",
-      "— Move and turn"
+      "— Strafe left / right"
     )}
   </li>
-  <li><strong>{dgettext("help_arcade", "Ctrl")}</strong> {dgettext("help_arcade", "— Fire")}</li>
   <li>
-    <strong>{dgettext("help_arcade", "Space")}</strong> {dgettext("help_arcade", "— Open doors")}
+    <strong>{dgettext("help_arcade", "Left Click / Ctrl")}</strong> {dgettext(
+      "help_arcade",
+      "— Fire weapon"
+    )}
   </li>
-  <li><strong>{dgettext("help_arcade", "Shift")}</strong> {dgettext("help_arcade", "— Run")}</li>
-  <li><strong>1-4</strong> {dgettext("help_arcade", "— Weapon select")}</li>
+  <li>
+    <strong>{dgettext("help_arcade", "Space")}</strong> {dgettext(
+      "help_arcade",
+      "— Open doors / use"
+    )}
+  </li>
+  <li>
+    <strong>{dgettext("help_arcade", "Shift")}</strong> {dgettext("help_arcade", "— Run (hold)")}
+  </li>
+  <li><strong>1–4</strong> {dgettext("help_arcade", "— Select weapon")}</li>
+  <li><strong>{dgettext("help_arcade", "Esc")}</strong> {dgettext("help_arcade", "— Menu")}</li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, the pad under the picture walks and turns with its arrows, and its buttons are %{buttons}.",
+    buttons: "Fire, Open, Strafe, Run, Esc, Enter, Y"
+  )}
+</p>
 <.help_h4 icon={:icon_clock}>{dgettext("help_arcade", "History")}</.help_h4>
 <p>
   {dgettext(

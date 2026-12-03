@@ -48,4 +48,90 @@ defmodule RetroHexChat.Arcade.ContentTest do
 
     assert Enum.all?(content.tips, &is_binary/1)
   end
+
+  describe "controls match each engine's own bindings" do
+    @doom ~w(doom_shareware freedoom1 freedoom2 freedm chex_quest hacx rekkr)
+
+    @tag :unit
+    test "DOOM games walk on W / S, use with Space, and have no jump or E key" do
+      for game_id <- @doom do
+        rows = controls(game_id)
+
+        assert rows["W"] == "Move forward", game_id
+        assert rows["S"] == "Move backward", game_id
+        assert rows["A / D"] == "Strafe left / right", game_id
+        assert rows["Space"] == "Use / open doors", game_id
+        assert rows["Shift"] == "Run (hold)", game_id
+        refute Map.has_key?(rows, "E"), game_id
+        refute Enum.any?(Map.values(rows), &(&1 =~ "Jump")), game_id
+      end
+
+      assert controls("chex_quest")["1–5"] == "Select Zorcher type"
+      assert controls("chex_quest")["Left Click / Ctrl"] == "Fire Zorcher"
+    end
+
+    @tag :unit
+    test "both Quake games swim on E / C, walk on Shift and have no use key" do
+      for game_id <- ~w(quake_shareware librequake) do
+        rows = controls(game_id)
+
+        assert rows["E"] == "Swim up", game_id
+        assert rows["C"] == "Swim down", game_id
+        assert rows["Shift"] == "Walk (hold)", game_id
+        assert rows["Space"] == "Jump", game_id
+        refute Enum.any?(Map.values(rows), &(&1 =~ ~r/use|interact/i)), game_id
+      end
+    end
+
+    @tag :unit
+    test "Quake II moves on the arrows and has no reload, use or alt-fire" do
+      rows = controls("quake2_shareware")
+
+      assert rows["↑ / ↓"] == "Move forward / backward"
+      assert rows["C"] == "Crouch"
+      assert rows["Tab"] == "Inventory"
+      assert rows["Right Click"] == "Strafe with the mouse (hold)"
+      refute Map.has_key?(rows, "R")
+      refute Map.has_key?(rows, "E")
+      refute Map.has_key?(rows, "W / ↑")
+    end
+
+    @tag :unit
+    test "Wolfenstein 3D moves on the arrows only" do
+      rows = controls("wolfenstein_3d")
+
+      assert rows["↑ / ↓"] == "Move forward / backward"
+      assert rows["Space"] == "Open doors / use"
+      refute Enum.any?(Map.keys(rows), &(&1 =~ "W"))
+    end
+
+    @tag :unit
+    test "Half-Life uses with Tab and ducks with Ctrl" do
+      rows = controls("halflife_uplink")
+
+      assert rows["Tab"] == "Use / interact"
+      assert rows["Ctrl"] == "Duck (hold)"
+      assert rows["Shift"] == "Walk (hold)"
+      refute Map.has_key?(rows, "E")
+
+      {:ok, content} = Content.get_content("halflife_uplink")
+      assert Enum.any?(content.tips, &(&1 =~ "Ctrl + Space"))
+      refute Enum.any?(content.tips, &(&1 =~ "Shift + Space"))
+    end
+
+    @tag :unit
+    test "the Quake games name their real engines" do
+      {:ok, quake} = Content.get_content("quake_shareware")
+      {:ok, libre} = Content.get_content("librequake")
+
+      assert Enum.any?(quake.about, &(&1 =~ "Qwasm"))
+      assert Enum.any?(libre.about, &(&1 =~ "FTEQW"))
+      refute Enum.any?(quake.about ++ libre.about, &(&1 =~ "QuakeSpasm"))
+    end
+  end
+
+  defp controls(game_id) do
+    {:ok, content} = Content.get_content(game_id)
+    Map.new(content.controls)
+  end
 end

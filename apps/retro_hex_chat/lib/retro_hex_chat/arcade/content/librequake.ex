@@ -19,7 +19,7 @@ defmodule RetroHexChat.Arcade.Content.Librequake do
         ),
         dgettext(
           "arcade",
-          "LibreQuake runs on the same QuakeSpasm engine as the original, delivering full 3D gameplay with mouselook, jumping, and all the movement mechanics Quake is known for."
+          "LibreQuake runs on FTEQW, a limit-removing Quake engine compiled to WebAssembly, with its own soundtrack, mouselook, jumping, and all the movement mechanics Quake is known for."
         )
       ],
       controls: Controls.adapt(Controls.quake()),

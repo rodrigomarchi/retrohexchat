@@ -57,7 +57,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeQuake do
         font-size="11"
         font-family="'Courier New',monospace"
       >
-        {dgettext("diagrams", "QuakeSpasm WebAssembly")}
+        Qwasm · FTEQW · WebAssembly
       </text>
       <%!-- Corner rivets --%>
       <circle cx="30" cy="46" r="4" fill="#8b6914" opacity="0.5" />

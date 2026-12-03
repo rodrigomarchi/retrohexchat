@@ -72,15 +72,50 @@
   {dgettext("help_arcade", "%{engine} games are powered by", engine: "DOOM")}
   <strong>Dwasm</strong>
   {dgettext("help_arcade", "(%{engine} compiled to WebAssembly).", engine: "PrBoom+")}
-  {dgettext("help_arcade", "%{engine} games are powered by", engine: "Quake")}
+  {dgettext("help_arcade", "%{game} is powered by", game: "Quake")}
   <strong>Qwasm</strong>
-  {dgettext("help_arcade", "(%{engine} compiled to WebAssembly).", engine: "QuakeSpasm")}
+  {dgettext("help_arcade", "(%{engine} compiled to WebAssembly).", engine: "WinQuake/GLQuake")}
+  {dgettext("help_arcade", "%{game} is powered by", game: "LibreQuake")}
+  <strong>FTEQW</strong>
+  {dgettext("help_arcade", "(a limit-removing %{engine} engine compiled to WebAssembly).",
+    engine: "Quake"
+  )}
   {dgettext("help_arcade", "%{game} is powered by", game: "Quake II")}
   <strong>Qwasm2</strong>
   {dgettext(
     "help_arcade",
     "(%{engine} compiled to WebAssembly). All support keyboard, mouse, and gamepad input.",
     engine: "Yamagi Quake II"
+  )}
+</p>
+<.help_h4 icon={:icon_send}>{dgettext("help_arcade", "On a Phone")}</.help_h4>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a touch screen, every game shows a pad under the picture. Its arrows walk and turn, and in the game's menus they move the selection."
+  )}
+  {dgettext(
+    "help_arcade",
+    "A button holds its key down while you touch it. %{run} and %{walk} are switches: tap once to keep running or walking, and tap again to stop.",
+    run: "Run",
+    walk: "Walk"
+  )}
+  {dgettext(
+    "help_arcade",
+    "%{esc} opens the game's menu, %{enter} picks a menu item, and %{yes} answers yes when the game asks, as it does when you quit.",
+    esc: "Esc",
+    enter: "Enter",
+    yes: "Y"
+  )}
+  {dgettext(
+    "help_arcade",
+    "In the ScummVM adventures, tap the picture to walk and to use things; %{esc} skips a cut-scene and %{menu} opens ScummVM's menu, where you save and load.",
+    esc: "Esc",
+    menu: "Menu"
+  )}
+  {dgettext(
+    "help_arcade",
+    "The help page of each engine lists its pad's buttons. On a computer, the pad does not appear."
   )}
 </p>
 <.help_h4 icon={:icon_clock}>{dgettext("help_arcade", "Session Timeouts")}</.help_h4>

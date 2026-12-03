@@ -18,24 +18,10 @@ defmodule RetroHexChat.Arcade.Content.HalflifeUplink do
         ),
         dgettext(
           "arcade",
-          "Uplink was freely distributed by Valve as a standalone demo and remains freely redistributable. It runs on the Xash3D engine (GoldSrc-compatible) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
+          "Uplink was freely distributed by Valve as a standalone demo and remains freely redistributable. It runs on Xash3D-FWGS (a GoldSrc-compatible engine) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
         )
       ],
-      controls:
-        Controls.adapt(Controls.quake(),
-          fire: [
-            {dgettext("arcade", "Left Click"), dgettext("arcade", "Primary fire")},
-            {dgettext("arcade", "Right Click"), dgettext("arcade", "Secondary fire / alt-fire")}
-          ],
-          weapons: [
-            {dgettext("arcade", "Shift"), dgettext("arcade", "Crouch (hold)")},
-            {"R", dgettext("arcade", "Reload")},
-            {"1–5", dgettext("arcade", "Weapon category")},
-            {"Q", dgettext("arcade", "Last weapon used")},
-            {"F", dgettext("arcade", "Flashlight toggle")}
-          ],
-          scores: nil
-        ),
+      controls: Controls.adapt(Controls.halflife()),
       tips: [
         dgettext(
           "arcade",
@@ -43,7 +29,7 @@ defmodule RetroHexChat.Arcade.Content.HalflifeUplink do
         ),
         dgettext(
           "arcade",
-          "Use the flashlight (F) in dark areas — but note it shares power with your HEV suit's sprint."
+          "Use the flashlight (F) in dark areas — it runs on its own battery, which recharges while it is off."
         ),
         dgettext(
           "arcade",
@@ -55,7 +41,7 @@ defmodule RetroHexChat.Arcade.Content.HalflifeUplink do
         ),
         dgettext(
           "arcade",
-          "Crouch-jumping (Shift + Space) lets you reach higher ledges — essential for some puzzle areas."
+          "Crouch-jumping (Ctrl + Space) lets you reach higher ledges — essential for some puzzle areas."
         )
       ]
     }

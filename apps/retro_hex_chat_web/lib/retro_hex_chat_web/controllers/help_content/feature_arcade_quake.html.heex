@@ -28,22 +28,61 @@
 </ul>
 <.help_h4 icon={:icon_webrtc}>{dgettext("help_arcade", "Engine")}</.help_h4>
 <p>
-  {dgettext("help_arcade", "Powered by")} <strong>Qwasm</strong>
+  {dgettext("help_arcade", "%{game} is powered by", game: "Quake")}
+  <strong>Qwasm</strong>
   {dgettext(
     "help_arcade",
-    "— QuakeSpasm compiled to WebAssembly via Emscripten. Features dual WebGL + software rendering, QuakeC mod support, and in-browser save games."
+    "— id Software's own WinQuake/GLQuake compiled to WebAssembly via Emscripten."
+  )}
+  {dgettext("help_arcade", "%{game} is powered by", game: "LibreQuake")}
+  <strong>FTEQW</strong>
+  {dgettext(
+    "help_arcade",
+    "— a limit-removing Quake engine compiled to WebAssembly, which also plays LibreQuake's own soundtrack."
   )}
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
 <ul>
-  <li><strong>{dgettext("help_arcade", "WASD")}</strong> {dgettext("help_arcade", "— Move")}</li>
-  <li><strong>{dgettext("help_arcade", "Mouse")}</strong> {dgettext("help_arcade", "— Aim")}</li>
   <li>
-    <strong>{dgettext("help_arcade", "Left click")}</strong> {dgettext("help_arcade", "— Fire")}
+    <strong>{dgettext("help_arcade", "W / ↑")}</strong> {dgettext("help_arcade", "— Move forward")}
   </li>
-  <li><strong>E</strong> {dgettext("help_arcade", "— Use / Open doors")}</li>
-  <li><strong>1-8</strong> {dgettext("help_arcade", "— Weapon select")}</li>
+  <li>
+    <strong>{dgettext("help_arcade", "S / ↓")}</strong> {dgettext(
+      "help_arcade",
+      "— Move backward"
+    )}
+  </li>
+  <li><strong>A / D</strong> {dgettext("help_arcade", "— Strafe left / right")}</li>
+  <li><strong>← / →</strong> {dgettext("help_arcade", "— Turn left / right")}</li>
+  <li>
+    <strong>{dgettext("help_arcade", "Mouse")}</strong> {dgettext("help_arcade", "— Aim / look")}
+  </li>
+  <li>
+    <strong>{dgettext("help_arcade", "Left Click / Ctrl")}</strong> {dgettext(
+      "help_arcade",
+      "— Fire weapon"
+    )}
+  </li>
+  <li><strong>{dgettext("help_arcade", "Space")}</strong> {dgettext("help_arcade", "— Jump")}</li>
+  <li><strong>E</strong> {dgettext("help_arcade", "— Swim up")}</li>
+  <li><strong>C</strong> {dgettext("help_arcade", "— Swim down")}</li>
+  <li>
+    <strong>{dgettext("help_arcade", "Shift")}</strong> {dgettext("help_arcade", "— Walk (hold)")}
+  </li>
+  <li><strong>Q</strong> {dgettext("help_arcade", "— Next weapon")}</li>
+  <li><strong>1–8</strong> {dgettext("help_arcade", "— Select weapon")}</li>
+  <li>
+    <strong>{dgettext("help_arcade", "Tab")}</strong> {dgettext("help_arcade", "— Show scores")}
+  </li>
+  <li><strong>{dgettext("help_arcade", "Esc")}</strong> {dgettext("help_arcade", "— Menu")}</li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, the pad under the picture walks and turns with its arrows, and its buttons are %{buttons}.",
+    buttons: "Fire, Jump, Strafe, Walk, Esc, Enter, Y"
+  )}
+</p>
 <.help_h4 icon={:icon_clock}>{dgettext("help_arcade", "History")}</.help_h4>
 <p>
   {dgettext(

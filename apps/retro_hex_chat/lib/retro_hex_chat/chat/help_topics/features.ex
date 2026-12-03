@@ -3448,7 +3448,9 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           "webassembly",
           "fps",
           "retro",
-          "classic"
+          "classic",
+          dgettext("help", "phone"),
+          dgettext("help", "touch")
         ],
         icon: :icon_game_arcade,
         description:
@@ -3466,6 +3468,11 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
               "help",
               "Choose a game to see its screenshot, keyboard controls and tips. Press %{play} to open it in a browser tab of its own.",
               play: dgettext("help", "Play now")
+            ) <>
+            " " <>
+            dgettext(
+              "help",
+              "On a phone, an on-screen pad under the game walks, turns and presses its keys."
             ),
         see_also: [
           "feature-arcade-channels",
@@ -3561,6 +3568,8 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         keywords: [
           "quake",
           "librequake",
+          "qwasm",
+          "fteqw",
           "fps",
           "shareware",
           dgettext("help", "dimension of the doomed"),
@@ -3575,7 +3584,8 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
             "Play 2 Quake-engine games in your browser — Quake shareware and LibreQuake (open-source). "
           ) <>
             dgettext("help", "Powered by") <>
-            " Qwasm (QuakeSpasm → WebAssembly).",
+            " Qwasm (WinQuake/GLQuake → WebAssembly) " <>
+            dgettext("help", "and") <> " FTEQW (LibreQuake).",
         see_also: [
           "feature-arcade",
           "feature-arcade-quake-shareware",

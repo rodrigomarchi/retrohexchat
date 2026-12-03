@@ -11,42 +11,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:54
+#: lib/retro_hex_chat/arcade/catalog.ex:60
 #, elixir-autogen, elixir-format
 msgid "32 levels — Doom II compatible"
 msgstr "32 уровня — совместимо с Doom II"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:40
+#: lib/retro_hex_chat/arcade/catalog.ex:43
 #, elixir-autogen, elixir-format
 msgid "36 levels of open-source doom"
 msgstr "36 уровней открытого Doom"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:112
+#: lib/retro_hex_chat/arcade/catalog.ex:130
 #, elixir-autogen, elixir-format
 msgid "A Viking-themed total conversion with hand-drawn pixel art. Battle through Norse-inspired levels with axes, bows, and runic magic."
 msgstr "Тотальная конверсия в стиле викингов с нарисованной вручную пиксельной графикой. Сражайтесь на уровнях в скандинавском духе с топорами, луками и рунической магией."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:56
+#: lib/retro_hex_chat/arcade/catalog.ex:62
 #, elixir-autogen, elixir-format
 msgid "A complete free replacement for DOOM II — 32 levels with the Super Shotgun. Compatible with thousands of community-made PWAD mods."
 msgstr "Полноценная бесплатная замена DOOM II — 32 уровня с Super Shotgun. Совместима с тысячами модов PWAD, созданных сообществом."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:139
+#: lib/retro_hex_chat/arcade/catalog.ex:164
 #, elixir-autogen, elixir-format
 msgid "A complete free replacement for Quake — original levels, art, and music under BSD license. Community-made open-source content."
 msgstr "Полноценная бесплатная замена Quake — оригинальные уровни, графика и музыка по лицензии BSD. Контент с открытым исходным кодом от сообщества."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:42
+#: lib/retro_hex_chat/arcade/catalog.ex:45
 #, elixir-autogen, elixir-format
 msgid "A complete free replacement for Ultimate DOOM — 4 episodes, 36 levels. Original art, music, and levels under BSD license."
 msgstr "Полноценная бесплатная замена Ultimate DOOM — 4 эпизода, 36 уровней. Оригинальная графика, музыка и уровни по лицензии BSD."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:98
+#: lib/retro_hex_chat/arcade/catalog.ex:113
 #, elixir-autogen, elixir-format
 msgid "A cyberpunk total conversion — hack through a dystopian future with new weapons, enemies, and levels. Standalone v1.2 IWAD."
 msgstr "Киберпанк-конверсия — взламывайте мрачное антиутопическое будущее с новым оружием, врагами и уровнями. Самостоятельный IWAD v1.2."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:237
+#: lib/retro_hex_chat/arcade/catalog.ex:266
 #, elixir-autogen, elixir-format
 msgid "A disturbing top-down cyberpunk adventure by Creative Reality. You are Ryan, plagued by nightmares about the Dreamweb — a mystical barrier protecting reality. Full CD version with voice acting."
 msgstr ""
@@ -54,15 +54,12 @@ msgstr ""
 "мучают кошмары о Dreamweb — мистическом барьере, защищающем реальность. "
 "Полная версия CD с озвучиванием."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:56
+#: lib/retro_hex_chat/arcade/content/controls.ex:74
+#: lib/retro_hex_chat/arcade/content/controls.ex:95
+#: lib/retro_hex_chat/arcade/content/controls.ex:136
 #, elixir-autogen, elixir-format
 msgid "Aim / look"
 msgstr "Прицел / обзор"
-
-#: lib/retro_hex_chat/arcade/content/controls.ex:40
-#, elixir-autogen, elixir-format
-msgid "Aim / turn"
-msgstr "Прицел / поворот"
 
 #: lib/retro_hex_chat/arcade/content/freedoom1.ex:32
 #, elixir-autogen, elixir-format
@@ -73,11 +70,6 @@ msgstr "Доступны все 4 эпизода — исследуйте их �
 #, elixir-autogen, elixir-format
 msgid "All content is BSD-licensed — the ultimate libre FPS experience."
 msgstr "Весь контент под лицензией BSD — идеальный свободный FPS."
-
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:26
-#, elixir-autogen, elixir-format
-msgid "Alt + ←/→"
-msgstr "Alt + ←/→"
 
 #: lib/retro_hex_chat/arcade/content/freedoom2.ex:37
 #, elixir-autogen, elixir-format
@@ -93,11 +85,6 @@ msgstr "Аркадная сессия больше не активна"
 #, elixir-autogen, elixir-format
 msgid "Arena-style layouts mean enemies can come from any direction — stay moving."
 msgstr "Планировки в стиле арены означают, что враги могут появиться с любой стороны — не стойте на месте."
-
-#: lib/retro_hex_chat/arcade/catalog.ex:175
-#, elixir-autogen, elixir-format
-msgid "Arrow keys move, Ctrl fire, Space open doors, Shift run, 1-4 weapons"
-msgstr "Стрелки — движение, Ctrl — огонь, Пробел — открыть двери, Shift — бег, 1-4 — оружие"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:17
 #, elixir-autogen, elixir-format
@@ -119,7 +106,7 @@ msgstr "Одинокий космодесантник пробивается ч�
 msgid "Beneath a Steel Sky (1994) is a cyberpunk point-and-click adventure by Revolution Software, set in a dystopian future Australia. Robert Foster was raised in the radioactive wasteland known as \"the Gap\" but is kidnapped and brought to Union City — a massive, stratified metropolis ruled by the supercomputer LINC."
 msgstr "Beneath a Steel Sky (1994) — киберпанк-квест от Revolution Software, действие которого происходит в антиутопической Австралии будущего. Роберт Фостер вырос в радиоактивной пустоши, известной как «Брешь», но его похищают и доставляют в Юнион-Сити — огромный многоярусный мегаполис, которым правит суперкомпьютер LINC."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:220
+#: lib/retro_hex_chat/arcade/catalog.ex:249
 #, elixir-autogen, elixir-format
 msgid "British real estate agent John Hacker must defeat the vampire Drascula in this hilarious Spanish point & click adventure full of pop culture references and absurd humor."
 msgstr "Британский агент по недвижимости Джон Хакер должен победить вампира Дракулу в этом уморительном испанском квесте, полном отсылок к поп-культуре и абсурдного юмора."
@@ -134,7 +121,7 @@ msgstr "Chex Quest (1996) — легендарная рекламная акци
 msgid "Click on everything — interactive hotspots can be small and unexpected."
 msgstr "Щёлкайте по всему — интерактивные области могут быть маленькими и неожиданными."
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:46
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:38
 #, elixir-autogen, elixir-format
 msgid "Colored lighting is used for environmental storytelling — red areas often signal danger."
 msgstr "Цветное освещение используется для рассказа истории через окружение — красные зоны часто сигнализируют об опасности."
@@ -151,12 +138,12 @@ msgstr ""
 "Комбинируйте предметы инвентаря — некоторые головоломки требуют творческих "
 "комбинаций предметов."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:218
+#: lib/retro_hex_chat/arcade/catalog.ex:247
 #, elixir-autogen, elixir-format
 msgid "Comedic Dracula parody adventure (1996)"
 msgstr "Пародийное приключение о Дракуле (1996)"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:252
+#: lib/retro_hex_chat/arcade/catalog.ex:281
 #, elixir-autogen, elixir-format
 msgid "Comic adventure in the Amazon (1995)"
 msgstr "Комедийное приключение в Амазонии (1995)"
@@ -166,7 +153,7 @@ msgstr "Комедийное приключение в Амазонии (1995)"
 msgid "Compatible with most DOOM WADs and mods — the same engine powers it all."
 msgstr "Совместим с большинством WAD-файлов и модов для DOOM — все работает на одном и том же движке."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:46
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:38
 #, elixir-autogen, elixir-format
 msgid "Conserve ammo on guards (use the knife or pistol) and save the chaingun for officers and bosses."
 msgstr "Экономьте патроны на охранниках (используйте нож или пистолет), а пулемёт приберегите для офицеров и боссов."
@@ -176,32 +163,22 @@ msgstr "Экономьте патроны на охранниках (испол�
 msgid "Created by Matthew Little (Revae), REKKR won a Cacoward in 2018 for its exceptional quality. The standalone IWAD version runs independently of any commercial DOOM files."
 msgstr "Создан Мэтью Литтлом (Revae), REKKR получил Cacoward в 2018 году за исключительное качество. Автономная версия IWAD работает независимо от любых коммерческих файлов DOOM."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:13
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:15
 #, elixir-autogen, elixir-format
 msgid "Created by id Software before DOOM, Wolfenstein 3D established the FPS genre. The gameplay is pure and immediate: navigate maze-like castle floors, collect keys, find secrets, and shoot everything that moves. No jumping, no looking up or down — just raw, fast-paced shooting."
 msgstr "Созданная id Software до DOOM, игра Wolfenstein 3D положила начало жанру шутеров от первого лица. Игровой процесс прост и динамичен: проходите лабиринты замка, собирайте ключи, ищите тайники и стреляйте во всё, что движется. Никаких прыжков, никакого взгляда вверх или вниз — только чистая, стремительная стрельба."
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:27
+#: lib/retro_hex_chat/arcade/content/controls.ex:100
 #, elixir-autogen, elixir-format
 msgid "Crouch"
 msgstr "Присесть"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:31
-#, elixir-autogen, elixir-format
-msgid "Crouch (hold)"
-msgstr "Присесть (удерживать)"
-
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:56
-#, elixir-autogen, elixir-format
-msgid "Crouch-jumping (Shift + Space) lets you reach higher ledges — essential for some puzzle areas."
-msgstr "Прыжок из приседа (Shift + Space) позволяет добраться до более высоких уступов — это необходимо в некоторых головоломках."
-
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:38
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:30
 #, elixir-autogen, elixir-format
 msgid "Crouching (C) lets you access vents and low passages — essential for progression."
 msgstr "Приседание (C) позволяет пролезать в вентиляцию и низкие проходы — это необходимо для продвижения."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:27
+#: lib/retro_hex_chat/arcade/content/controls.ex:141
 #, elixir-autogen, elixir-format
 msgid "Ctrl"
 msgstr "Ctrl"
@@ -211,12 +188,12 @@ msgstr "Ctrl"
 msgid "Ctrl + F5"
 msgstr "Ctrl + F5"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:201
+#: lib/retro_hex_chat/arcade/catalog.ex:230
 #, elixir-autogen, elixir-format
 msgid "Cyberpunk point & click adventure (1994)"
 msgstr "Киберпанк-квест в жанре point-and-click (1994)"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:96
+#: lib/retro_hex_chat/arcade/catalog.ex:111
 #, elixir-autogen, elixir-format
 msgid "Cyberpunk total conversion"
 msgstr "Киберпанк-модификация с полной переделкой игры"
@@ -226,12 +203,12 @@ msgstr "Киберпанк-модификация с полной передел
 msgid "Cyborg enemies can be tougher than classic DOOM monsters — keep your distance."
 msgstr "Враги-киборги могут быть опаснее классических монстров DOOM — держитесь на расстоянии."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:235
+#: lib/retro_hex_chat/arcade/catalog.ex:264
 #, elixir-autogen, elixir-format
 msgid "Dark cyberpunk adventure (1994)"
 msgstr "Мрачное киберпанк-приключение (1994)"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:68
+#: lib/retro_hex_chat/arcade/catalog.ex:77
 #, elixir-autogen, elixir-format
 msgid "Deathmatch arena — open source"
 msgstr "Арена для дефматча — с открытым исходным кодом"
@@ -263,7 +240,7 @@ msgstr "Drascula: The Vampire Strikes Back (1996) — это уморитель�
 msgid "Dreamweb (1994) is a dark, atmospheric cyberpunk adventure by Creative Reality. You play as Ryan, an ordinary man plagued by nightmares about the Dreamweb — a mystical barrier that protects reality from descending into chaos. Seven guardians maintain the web, but they've become corrupt."
 msgstr "Dreamweb (1994) — мрачное атмосферное киберпанк-приключение от Creative Reality. Вы играете за Райана, обычного человека, которого мучают кошмары о Dreamweb — мистическом барьере, защищающем реальность от погружения в хаос. Семеро стражей поддерживают эту паутину, но они погрязли в коррупции."
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:52
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:38
 #, elixir-autogen, elixir-format
 msgid "Environmental storytelling is key — listen to scientist dialogues and read signs for clues."
 msgstr "Рассказ истории через окружение — ключ к игре: слушайте диалоги учёных и читайте таблички и вывески, чтобы найти подсказки."
@@ -274,25 +251,27 @@ msgid "Episode 1 takes you through four dimensions of Lovecraftian horror: medie
 msgstr "Эпизод 1 проведёт вас через четыре измерения лавкрафтовского ужаса: средневековые замки, тёмные склепы и потусторонние миры, населённые шамблерами, извергами, ограми и другими кошмарными тварями. Атмосферный саундтрек Трента Резнора (Nine Inch Nails) усиливает гнетущее настроение."
 
 #: lib/retro_hex_chat/arcade/catalog.ex:26
-#: lib/retro_hex_chat/arcade/catalog.ex:124
+#: lib/retro_hex_chat/arcade/catalog.ex:145
 #, elixir-autogen, elixir-format
 msgid "Episode 1 — The Original"
 msgstr "Эпизод 1 — Оригинал"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:167
+#: lib/retro_hex_chat/arcade/catalog.ex:196
 #, elixir-autogen, elixir-format
 msgid "Episode 1 — The Shareware Classic"
 msgstr "Эпизод 1 — классика Shareware"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:47
-#: lib/retro_hex_chat/arcade/content/controls.ex:62
-#: lib/retro_hex_chat/arcade/content/controls.ex:73
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:31
+#: lib/retro_hex_chat/arcade/content/controls.ex:58
+#: lib/retro_hex_chat/arcade/content/controls.ex:83
+#: lib/retro_hex_chat/arcade/content/controls.ex:108
+#: lib/retro_hex_chat/arcade/content/controls.ex:124
+#: lib/retro_hex_chat/arcade/content/controls.ex:148
+#: lib/retro_hex_chat/arcade/content/controls.ex:159
 #, elixir-autogen, elixir-format
 msgid "Esc"
 msgstr "Esc"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:203
+#: lib/retro_hex_chat/arcade/catalog.ex:232
 #, elixir-autogen, elixir-format
 msgid "Escape Union City and uncover your past in this cyberpunk classic by Revolution Software. One of the greatest point & click adventures ever made."
 msgstr "Сбегите из Юнион-Сити и раскройте тайну своего прошлого в этой киберпанк-классике от Revolution Software. Одна из величайших приключенческих point & click игр за всю историю."
@@ -307,12 +286,12 @@ msgstr "Каждый ресурс с любовью создан вручную 
 msgid "Examine / open verb menu"
 msgstr "Осмотреть / открыть меню действий"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:71
+#: lib/retro_hex_chat/arcade/content/controls.ex:157
 #, elixir-autogen, elixir-format
 msgid "Examine object"
 msgstr "Осмотреть объект"
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:37
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:36
 #, elixir-autogen, elixir-format
 msgid "Explore every corner — the levels have hidden areas with extra Zorch ammo."
 msgstr "Исследуйте каждый уголок — на уровнях есть скрытые области с дополнительными боеприпасами для Zorch."
@@ -327,7 +306,7 @@ msgstr "Исследуйте всё тщательно — разработчи�
 msgid "Failed to create session"
 msgstr "Не удалось создать сессию"
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:28
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:29
 #, elixir-autogen, elixir-format
 msgid "Fire / swing weapon"
 msgstr "Стрелять / бить оружием"
@@ -337,14 +316,15 @@ msgstr "Стрелять / бить оружием"
 msgid "Fire Zorcher"
 msgstr "Выстрелить из Zorcher"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:41
-#: lib/retro_hex_chat/arcade/content/controls.ex:57
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:27
+#: lib/retro_hex_chat/arcade/content/controls.ex:49
+#: lib/retro_hex_chat/arcade/content/controls.ex:75
+#: lib/retro_hex_chat/arcade/content/controls.ex:96
+#: lib/retro_hex_chat/arcade/content/controls.ex:120
 #, elixir-autogen, elixir-format
 msgid "Fire weapon"
 msgstr "Стрелять из оружия"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:35
+#: lib/retro_hex_chat/arcade/content/controls.ex:146
 #, elixir-autogen, elixir-format
 msgid "Flashlight toggle"
 msgstr "Включить/выключить фонарик"
@@ -354,12 +334,12 @@ msgstr "Включить/выключить фонарик"
 msgid "Flight of the Amazon Queen (1995) is a comic point-and-click adventure in the style of Indiana Jones and Monkey Island. You play as Joe King, a pilot-for-hire whose plane crash-lands in the Amazon jungle while transporting a famous actress."
 msgstr "Flight of the Amazon Queen (1995) — комедийный квест в стиле «Индианы Джонса» и Monkey Island. Вы играете за Джо Кинга, пилота по найму, чей самолёт совершает аварийную посадку в джунглях Амазонки во время перевозки знаменитой актрисы."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:70
+#: lib/retro_hex_chat/arcade/catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Free deathmatch-focused maps for DOOM. 32 arena-style levels designed for fast-paced multiplayer action. BSD license."
 msgstr "Бесплатные карты для DOOM, ориентированные на deathmatch. 32 уровня в стиле арены для быстрого многопользовательского экшена. Лицензия BSD."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:271
+#: lib/retro_hex_chat/arcade/catalog.ex:300
 #, elixir-autogen, elixir-format
 msgid "Free the village of Turnvale from the sorceress Selena. Revolution Software's debut game featuring the innovative Virtual Theatre system with autonomous NPCs."
 msgstr "Освободите деревню Тернвейл от колдуньи Селены. Дебютная игра Revolution Software с инновационной системой Virtual Theatre и автономными NPC."
@@ -394,7 +374,7 @@ msgstr "HacX: Twitch 'n Kill (1997) — киберпанк-модификаци�
 msgid "Half-Life: Uplink (1999) is the official demo for Half-Life, featuring three unique levels not found in the full game. As Gordon Freeman, navigate the aftermath of the Black Mesa incident through previously unseen areas of the research facility."
 msgstr "Half-Life: Uplink (1999) — официальная демоверсия Half-Life с тремя уникальными уровнями, которых нет в полной игре. В роли Гордона Фримена вы пройдёте через последствия инцидента в Black Mesa по ранее не виденным районам исследовательского центра."
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:48
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:34
 #, elixir-autogen, elixir-format
 msgid "Headcrabs are weak to the crowbar — save ammo for bigger threats like vortigaunts and soldiers."
 msgstr "Хедкрабы уязвимы для монтировки — берегите боеприпасы для более серьёзных угроз, таких как вортигонты и солдаты."
@@ -409,7 +389,7 @@ msgstr "Удерживайте Shift, чтобы бежать — скорост
 msgid "Included free in boxes of Chex cereal, it was the first video game ever distributed in a cereal box. Despite being a marketing gimmick, the 5-level campaign features surprisingly solid level design by Digital Café and has earned a devoted fanbase."
 msgstr "Игра бесплатно шла в коробках с хлопьями Chex и стала первой видеоигрой, распространявшейся в коробке с хлопьями. Хотя это был рекламный ход, 5-уровневая кампания отличается на удивление добротным дизайном уровней от Digital Café и обрела преданных поклонников."
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:31
+#: lib/retro_hex_chat/arcade/content/controls.ex:104
 #, elixir-autogen, elixir-format
 msgid "Inventory"
 msgstr "Инвентарь"
@@ -424,34 +404,26 @@ msgstr "Управление инвентарём важно — грузопо�
 msgid "Joey can be inserted into different robot bodies — some puzzles require specific robot forms."
 msgstr "Джоуи можно вставлять в разные тела роботов — для некоторых головоломок нужны определённые формы роботов."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:59
+#: lib/retro_hex_chat/arcade/content/controls.ex:76
+#: lib/retro_hex_chat/arcade/content/controls.ex:99
+#: lib/retro_hex_chat/arcade/content/controls.ex:140
 #, elixir-autogen, elixir-format
 msgid "Jump"
 msgstr "Прыжок"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:43
-#, elixir-autogen, elixir-format
-msgid "Jump (PrBoom+)"
-msgstr "Прыжок (PrBoom+)"
-
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:34
+#: lib/retro_hex_chat/arcade/content/controls.ex:145
 #, elixir-autogen, elixir-format
 msgid "Last weapon used"
 msgstr "Последнее использованное оружие"
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:28
-#: lib/retro_hex_chat/arcade/content/controls.ex:41
-#: lib/retro_hex_chat/arcade/content/controls.ex:57
-#: lib/retro_hex_chat/arcade/content/controls.ex:70
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:27
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:156
 #: lib/retro_hex_chat/arcade/content/scummvm_dreamweb.ex:28
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:28
 #, elixir-autogen, elixir-format
 msgid "Left Click"
 msgstr "Щелчок левой кнопкой"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:209
+#: lib/retro_hex_chat/arcade/catalog.ex:238
 #, elixir-autogen, elixir-format
 msgid "Left click interact/walk, Right click examine/verb menu, Drag inventory items to combine. F5 save/load, Ctrl+F5 options, Esc skip cutscene"
 msgstr ""
@@ -464,11 +436,6 @@ msgstr ""
 msgid "LibreQuake is a complete free and open-source replacement for Quake — original levels, models, textures, sounds, and music all created by the community under the BSD license. No commercial Quake files are needed."
 msgstr "LibreQuake — это полная бесплатная замена Quake с открытым исходным кодом: оригинальные уровни, модели, текстуры, звуки и музыка, созданные сообществом под лицензией BSD. Коммерческие файлы Quake не нужны."
 
-#: lib/retro_hex_chat/arcade/content/librequake.ex:20
-#, elixir-autogen, elixir-format
-msgid "LibreQuake runs on the same QuakeSpasm engine as the original, delivering full 3D gameplay with mouselook, jumping, and all the movement mechanics Quake is known for."
-msgstr "LibreQuake работает на том же движке QuakeSpasm, что и оригинал, и предлагает полноценный 3D-геймплей с обзором мышью, прыжками и всей механикой движения, которой славится Quake."
-
 #: lib/retro_hex_chat/arcade/content/librequake.ex:27
 #, elixir-autogen, elixir-format
 msgid "LibreQuake uses original community-made assets — the weapons and enemies look different from Quake but play similarly."
@@ -479,7 +446,7 @@ msgstr "LibreQuake использует оригинальные ресурсы,
 msgid "Like DOOM II, Phase 2 features larger, more complex levels with tougher enemy encounters. The Super Shotgun (weapon slot 3, alternate) makes its appearance here, and the level design takes full advantage of DOOM II's expanded monster roster."
 msgstr "Как и DOOM II, Фаза 2 предлагает более крупные и сложные уровни с более серьёзными схватками. Здесь появляется Super Shotgun (слот оружия 3, альтернативный), а дизайн уровней в полной мере использует расширенный список монстров DOOM II."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:38
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:30
 #, elixir-autogen, elixir-format
 msgid "Listen for guards — you can hear enemies through doors before opening them."
 msgstr "Прислушивайтесь к охранникам — врагов можно услышать через двери, прежде чем вы их откроете."
@@ -515,25 +482,29 @@ msgstr ""
 msgid "Maps are compact and weapon-dense — perfect for quick action sessions."
 msgstr "Карты компактные и насыщены оружием — идеально для быстрых игровых сессий."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:269
+#: lib/retro_hex_chat/arcade/catalog.ex:298
 #, elixir-autogen, elixir-format
 msgid "Medieval fantasy adventure (1992)"
 msgstr "Средневековый фэнтезийный квест (1992)"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:47
-#: lib/retro_hex_chat/arcade/content/controls.ex:62
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:31
+#: lib/retro_hex_chat/arcade/content/controls.ex:58
+#: lib/retro_hex_chat/arcade/content/controls.ex:83
+#: lib/retro_hex_chat/arcade/content/controls.ex:108
+#: lib/retro_hex_chat/arcade/content/controls.ex:124
+#: lib/retro_hex_chat/arcade/content/controls.ex:148
 #, elixir-autogen, elixir-format
 msgid "Menu"
 msgstr "Меню"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:40
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:26
 #, elixir-autogen, elixir-format
 msgid "Most weapons have a secondary fire mode (Right Click) — the shotgun's double-barrel blast is devastating."
 msgstr "У большинства видов оружия есть режим вторичного огня (правая кнопка мыши) — выстрел из обоих стволов дробовика сокрушителен."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:40
-#: lib/retro_hex_chat/arcade/content/controls.ex:56
+#: lib/retro_hex_chat/arcade/content/controls.ex:48
+#: lib/retro_hex_chat/arcade/content/controls.ex:74
+#: lib/retro_hex_chat/arcade/content/controls.ex:95
+#: lib/retro_hex_chat/arcade/content/controls.ex:136
 #, elixir-autogen, elixir-format
 msgid "Mouse"
 msgstr "Мышь"
@@ -543,14 +514,16 @@ msgstr "Мышь"
 msgid "Mouselook is enabled by default — aim up and down to hit enemies on different elevations."
 msgstr "Обзор мышью включён по умолчанию — цельтесь вверх и вниз, чтобы поражать врагов на разной высоте."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:82
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:24
+#: lib/retro_hex_chat/arcade/content/controls.ex:45
+#: lib/retro_hex_chat/arcade/content/controls.ex:71
+#: lib/retro_hex_chat/arcade/content/controls.ex:133
 #, elixir-autogen, elixir-format
 msgid "Move backward"
 msgstr "Двигаться назад"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:81
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:23
+#: lib/retro_hex_chat/arcade/content/controls.ex:44
+#: lib/retro_hex_chat/arcade/content/controls.ex:70
+#: lib/retro_hex_chat/arcade/content/controls.ex:132
 #, elixir-autogen, elixir-format
 msgid "Move forward"
 msgstr "Двигаться вперед"
@@ -565,7 +538,7 @@ msgstr "NPC бродят по своему расписанию — если к�
 msgid "Not the session creator"
 msgstr "Вы не создатель сессии"
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:121
 #, elixir-autogen, elixir-format
 msgid "Open doors / use"
 msgstr "Открывать двери / использовать"
@@ -575,7 +548,7 @@ msgstr "Открывать двери / использовать"
 msgid "Open verb menu"
 msgstr "Открыть меню глаголов"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:137
+#: lib/retro_hex_chat/arcade/catalog.ex:162
 #, elixir-autogen, elixir-format
 msgid "Open-source Quake replacement"
 msgstr "Замена Quake с открытым исходным кодом"
@@ -600,7 +573,7 @@ msgstr "Изначально HacX v1.2 вышла как коммерчески�
 msgid "Part of the Freedoom project, all assets are BSD-licensed and community-created. FreeDM serves as both a standalone experience and a free base for DOOM II deathmatch mods."
 msgstr "Часть проекта Freedoom: все ресурсы распространяются под лицензией BSD и создаются сообществом. FreeDM — это и самостоятельная игра, и бесплатная основа для модов дефматча DOOM II."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:74
+#: lib/retro_hex_chat/arcade/content/controls.ex:160
 #, elixir-autogen, elixir-format
 msgid "Pause game"
 msgstr "Поставить игру на паузу"
@@ -625,52 +598,52 @@ msgstr "Фаза 2 полностью совместима с огромной �
 msgid "Phase 2 levels are more open and complex than Phase 1 — explore thoroughly for secrets."
 msgstr "Уровни Фазы 2 более открытые и сложные, чем в Фазе 1 — тщательно исследуйте их в поисках секретов."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:254
+#: lib/retro_hex_chat/arcade/catalog.ex:283
 #, elixir-autogen, elixir-format
 msgid "Pilot Joe King crash-lands in the Amazon and stumbles into a mad scientist's plot to turn humans into dinosaurs. A hilarious Indiana Jones-style point & click adventure with full voice acting."
 msgstr "Пилот Джо Кинг терпит аварию в Амазонии и натыкается на план безумного учёного превратить людей в динозавров. Уморительный квест в духе Индианы Джонса в жанре point & click с полной озвучкой и голосами персонажей."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:226
+#: lib/retro_hex_chat/arcade/catalog.ex:255
 #, elixir-autogen, elixir-format
 msgid "Point & click: left-click interact, right-click examine. Inventory at bottom of screen. F5 save/load, Esc skip cutscene"
 msgstr ""
 "Пойнт и клик: Взаимодействие левого клика, исследование правого клика. "
 "Инвентаризация в нижней части экрана. F5 скачать/loadEsc skip cutscene"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:260
+#: lib/retro_hex_chat/arcade/catalog.ex:289
 #, elixir-autogen, elixir-format
 msgid "Point & click: left-click interact, right-click examine. Inventory at top of screen. F5 save/load, Esc skip cutscene"
 msgstr ""
 "Пойнт и клик: Взаимодействие левого клика, исследование правого клика. "
 "Инвентаризация в верхней части экрана. F5 скачать/loadEsc skip cutscene"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:294
+#: lib/retro_hex_chat/arcade/catalog.ex:323
 #, elixir-autogen, elixir-format
 msgid "Point & click: left-click interact, right-click examine. Simple, streamlined interface. F5 save/load, Esc skip cutscene"
 msgstr ""
 "Пойнт и клик: Взаимодействие левого клика, исследование правого клика. "
 "Простой, обтекаемый интерфейс. F5 скачать/loadEsc skip cutscene"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:277
+#: lib/retro_hex_chat/arcade/catalog.ex:306
 #, elixir-autogen, elixir-format
 msgid "Point & click: left-click interact, right-click verb menu. NPCs follow their own schedules. F5 save/load, Esc skip cutscene"
 msgstr ""
 "Point & click: Взаимодействие левого клика, меню глагола правого клика. NPC "
 "следуют своим собственным графикам. F5 скачать/loadEsc skip cutscene"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:243
+#: lib/retro_hex_chat/arcade/catalog.ex:272
 #, elixir-autogen, elixir-format
 msgid "Point & click: left-click interact/walk, right-click examine. Inventory at top of screen. F5 save/load, Esc skip cutscene"
 msgstr ""
 "Point & click: Левый клик/walkПроверка правым кликом. Инвентаризация в "
 "верхней части экрана. F5 скачать/loadEsc skip cutscene"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:27
+#: lib/retro_hex_chat/arcade/content/controls.ex:137
 #, elixir-autogen, elixir-format
 msgid "Primary fire"
 msgstr "Основной огонь"
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:34
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:26
 #, elixir-autogen, elixir-format
 msgid "Push every wall — Wolfenstein 3D is famous for its push-wall secrets hiding treasure and ammo."
 msgstr "Толкайте каждую стену — Wolfenstein 3D славится секретами за сдвигающимися стенами, где спрятаны сокровища и боеприпасы."
@@ -705,18 +678,12 @@ msgstr "Ратпоуч (ваш спутник) может выполнять в�
 msgid "Read Ryan's diary (included as a PDF in the original release) for important backstory."
 msgstr "Прочитайте дневник Райана (в оригинальном издании шел как PDF), чтобы узнать важную предысторию."
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:32
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:143
 #, elixir-autogen, elixir-format
 msgid "Reload"
 msgstr "Перезагрузить"
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:50
-#, elixir-autogen, elixir-format
-msgid "Reload during quiet moments — don't get caught mid-reload in a firefight."
-msgstr "Перезаряжайте оружие в спокойные моменты — не дайте застать себя посреди перезарядки во время перестрелки."
-
-#: lib/retro_hex_chat/arcade/catalog.ex:288
+#: lib/retro_hex_chat/arcade/catalog.ex:317
 #, elixir-autogen, elixir-format
 msgid "Rescue your grandfather from underground pirates in this charmingly absurd Polish point & click adventure full of creative puzzles and surreal humor."
 msgstr ""
@@ -724,8 +691,10 @@ msgstr ""
 "польском приключении, полном творческих головоломок и сюрреалистического "
 "юмора."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:71
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:51
+#: lib/retro_hex_chat/arcade/content/controls.ex:98
+#: lib/retro_hex_chat/arcade/content/controls.ex:138
+#: lib/retro_hex_chat/arcade/content/controls.ex:157
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:27
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:29
 #, elixir-autogen, elixir-format
@@ -737,23 +706,25 @@ msgstr "Правая кнопка мыши"
 msgid "Rocket jumping is possible (jump + shoot down) to reach secret areas, at the cost of health."
 msgstr "Прыжок на ракете возможен (прыжок + выстрел вниз), чтобы добраться до секретных зон ценой здоровья."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:46
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:29
+#: lib/retro_hex_chat/arcade/content/controls.ex:53
+#: lib/retro_hex_chat/arcade/content/controls.ex:101
+#: lib/retro_hex_chat/arcade/content/controls.ex:122
 #, elixir-autogen, elixir-format
 msgid "Run (hold)"
 msgstr "Бег (удерживать)"
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:39
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:40
 #, elixir-autogen, elixir-format
 msgid "Runic magic weapons have area effects — great for crowd control in tight spaces."
 msgstr "Руническое магическое оружие бьёт по площади — отлично подходит для борьбы с толпой в тесных пространствах."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:82
+#: lib/retro_hex_chat/arcade/content/controls.ex:71
+#: lib/retro_hex_chat/arcade/content/controls.ex:133
 #, elixir-autogen, elixir-format
 msgid "S / ↓"
 msgstr "S / ↓"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:72
+#: lib/retro_hex_chat/arcade/content/controls.ex:158
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:31
 #, elixir-autogen, elixir-format
 msgid "Save / load game"
@@ -774,25 +745,20 @@ msgstr "Сохраняйтесь почаще — охранники Скорл�
 msgid "ScummVM options"
 msgstr "Параметры ScummVM"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:28
-#, elixir-autogen, elixir-format
-msgid "Secondary fire / alt-fire"
-msgstr "Вторичный огонь / альт. огонь"
-
 #: lib/retro_hex_chat/arcade/content/doom_shareware.ex:35
 #, elixir-autogen, elixir-format
 msgid "Secrets are everywhere — look for misaligned wall textures and listen for hidden doors."
 msgstr "Секреты повсюду — ищите смещённые текстуры стен и прислушивайтесь к скрытым дверям."
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:30
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:29
 #, elixir-autogen, elixir-format
 msgid "Select Zorcher type"
 msgstr "Выберите тип Zorcher"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:44
-#: lib/retro_hex_chat/arcade/content/controls.ex:60
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:29
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:30
+#: lib/retro_hex_chat/arcade/content/controls.ex:55
+#: lib/retro_hex_chat/arcade/content/controls.ex:81
+#: lib/retro_hex_chat/arcade/content/controls.ex:102
+#: lib/retro_hex_chat/arcade/content/controls.ex:123
 #, elixir-autogen, elixir-format
 msgid "Select weapon"
 msgstr "Выбрать оружие"
@@ -814,24 +780,26 @@ msgstr "Процесс сессии не запущен"
 msgid "Shamblers are immune to splash damage — use the Super Nailgun or Lightning Gun instead."
 msgstr "Шамблеры невосприимчивы к урону по площади — используйте вместо этого Super Nailgun или Lightning Gun."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:46
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:31
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:29
+#: lib/retro_hex_chat/arcade/content/controls.ex:53
+#: lib/retro_hex_chat/arcade/content/controls.ex:79
+#: lib/retro_hex_chat/arcade/content/controls.ex:101
+#: lib/retro_hex_chat/arcade/content/controls.ex:122
+#: lib/retro_hex_chat/arcade/content/controls.ex:142
 #, elixir-autogen, elixir-format
 msgid "Shift"
 msgstr "Shift"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:61
+#: lib/retro_hex_chat/arcade/content/controls.ex:82
 #, elixir-autogen, elixir-format
 msgid "Show scores"
 msgstr "Показать счёт"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:73
+#: lib/retro_hex_chat/arcade/content/controls.ex:159
 #, elixir-autogen, elixir-format
 msgid "Skip cutscene"
 msgstr "Пропустить заставку"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:75
+#: lib/retro_hex_chat/arcade/content/controls.ex:161
 #, elixir-autogen, elixir-format
 msgid "Skip dialogue line"
 msgstr "Пропустить реплику"
@@ -846,35 +814,22 @@ msgstr "Soltys (1995) — очаровательно абсурдный поль
 msgid "Some puzzles have multiple solutions — experiment with different approaches."
 msgstr "У некоторых головоломок несколько решений — экспериментируйте с разными подходами."
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:43
-#: lib/retro_hex_chat/arcade/content/controls.ex:59
-#: lib/retro_hex_chat/arcade/content/controls.ex:74
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:52
+#: lib/retro_hex_chat/arcade/content/controls.ex:76
+#: lib/retro_hex_chat/arcade/content/controls.ex:99
+#: lib/retro_hex_chat/arcade/content/controls.ex:121
+#: lib/retro_hex_chat/arcade/content/controls.ex:140
+#: lib/retro_hex_chat/arcade/content/controls.ex:160
 #, elixir-autogen, elixir-format
 msgid "Space"
 msgstr "Пробел"
-
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:26
-#, elixir-autogen, elixir-format
-msgid "Strafe"
-msgstr "Движение боком"
-
-#: lib/retro_hex_chat/arcade/content/controls.ex:83
-#, elixir-autogen, elixir-format
-msgid "Strafe left"
-msgstr "Движение боком влево"
-
-#: lib/retro_hex_chat/arcade/content/controls.ex:84
-#, elixir-autogen, elixir-format
-msgid "Strafe right"
-msgstr "Движение боком вправо"
 
 #: lib/retro_hex_chat/arcade/content/doom_shareware.ex:43
 #, elixir-autogen, elixir-format
 msgid "Strafe-running (forward + strafe simultaneously) makes you move ~40% faster than running straight."
 msgstr "Бег боком (вперёд + движение боком одновременно) позволяет двигаться примерно на 40% быстрее, чем при беге прямо."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:286
+#: lib/retro_hex_chat/arcade/catalog.ex:315
 #, elixir-autogen, elixir-format
 msgid "Surreal Polish puzzle adventure (1995)"
 msgstr "Сюрреалистическое польское приключение-головоломка (1995)"
@@ -899,7 +854,7 @@ msgstr "Говорите со всеми и пробуйте все вариан
 msgid "Talk to everyone multiple times — NPCs often have new dialogue after events change."
 msgstr "Разговаривайте со всеми по нескольку раз — после смены событий у NPC часто появляются новые реплики."
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:33
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:32
 #, elixir-autogen, elixir-format
 msgid "The Flemoids get tougher as you progress — save the powerful Zorchers for later levels."
 msgstr "Флемоиды становятся сильнее по мере продвижения — приберегите мощные «зорчеры» для поздних уровней."
@@ -909,12 +864,12 @@ msgstr "Флемоиды становятся сильнее по мере пр�
 msgid "The Grenade Launcher is devastating in tight corridors — bounce grenades around corners."
 msgstr "Гранатомёт разрушителен в тесных коридорах — пускайте гранаты рикошетом за углы."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:184
+#: lib/retro_hex_chat/arcade/catalog.ex:213
 #, elixir-autogen, elixir-format
 msgid "The Official Demo — 3 Unique Missions"
 msgstr "Демо-версия: 3 уникальные миссии"
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:42
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:34
 #, elixir-autogen, elixir-format
 msgid "The Strogg come in many varieties — learn which weapons work best against each type."
 msgstr ""
@@ -931,17 +886,17 @@ msgstr "Супердробовик — ваш лучший друг: двойн�
 msgid "The automap (Tab) is your best friend in maze-like levels."
 msgstr "Автокарта (Tab) — ваш лучший друг на уровнях-лабиринтах."
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:35
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:36
 #, elixir-autogen, elixir-format
 msgid "The bow is effective at range but arrows are limited — aim carefully."
 msgstr "Лук эффективен на расстоянии, но стрел мало — цельтесь тщательно."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:82
+#: lib/retro_hex_chat/arcade/catalog.ex:94
 #, elixir-autogen, elixir-format
 msgid "The cereal box classic"
 msgstr "Классика из коробки с хлопьями"
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:42
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:34
 #, elixir-autogen, elixir-format
 msgid "The chaingun (weapon 4) is your best friend — it fires faster than anything else."
 msgstr "Пулемёт (оружие 4) — ваш лучший друг, он стреляет быстрее всего остального."
@@ -976,7 +931,7 @@ msgstr "Игра — шутливая пародия на вампирскую �
 msgid "The game is relatively short but the NPC AI can make timing-based puzzles tricky."
 msgstr "Игра относительно короткая, но ИИ персонажей может усложнить головоломки, завязанные на тайминг."
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:41
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:40
 #, elixir-autogen, elixir-format
 msgid "The game is short (5 levels) but packed with nostalgia and surprisingly good design."
 msgstr "Игра короткая (5 уровней), но полна ностальгии и на удивление хорошо сделана."
@@ -1023,12 +978,12 @@ msgstr ""
 msgid "The gameplay follows the classic DOOM formula: fast-paced FPS action with labyrinthine levels, keycard puzzles, and hordes of enemies. While the assets are different from id Software's originals, the game runs on the same engine and supports the same modding ecosystem."
 msgstr "Геймплей следует классической формуле DOOM: динамичный FPS с лабиринтными уровнями, головоломками с ключ-картами и ордами врагов. Хотя ресурсы отличаются от оригиналов id Software, игра работает на том же движке и поддерживает ту же экосистему модов."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:169
+#: lib/retro_hex_chat/arcade/catalog.ex:198
 #, elixir-autogen, elixir-format
 msgid "The grandfather of FPS games (1992) — 10 levels of castle-storming action. The shareware episode that launched the first-person shooter genre."
 msgstr "Прародитель FPS (1992) — 10 уровней штурма замка. Условно-бесплатный (shareware) эпизод, положивший начало жанру шутеров от первого лица."
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:43
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:44
 #, elixir-autogen, elixir-format
 msgid "The hand-drawn pixel art hides secrets well — look for cracks and unusual wall textures."
 msgstr "Нарисованная вручную пиксель-арт графика хорошо скрывает секреты — ищите трещины и необычные текстуры стен."
@@ -1048,12 +1003,12 @@ msgstr "Юмор во многом вдохновлён LucasArts — ждите
 msgid "The interface is simple and streamlined — left-click does most of the work."
 msgstr "Интерфейс простой и удобный — большую часть работы выполняет щелчок левой кнопкой."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:84
+#: lib/retro_hex_chat/arcade/catalog.ex:96
 #, elixir-autogen, elixir-format
 msgid "The legendary 1996 cereal box promotion — a kid-friendly total conversion of DOOM where you zap Flemoids with the Zorcher. 5 levels of nostalgia."
 msgstr "Легендарная рекламная акция 1996 года на коробках с хлопьями — детская тотальная конверсия DOOM, где вы расстреливаете флемоидов из Zorcher. 5 уровней ностальгии."
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:31
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:32
 #, elixir-autogen, elixir-format
 msgid "The melee weapons (axe, sword) are powerful and ammo-free — use them on weaker enemies."
 msgstr ""
@@ -1065,12 +1020,12 @@ msgstr ""
 msgid "The movement system is identical to Quake — bunny hopping and strafe jumping work here too."
 msgstr "Система движения идентична Quake — банни-хоп и стрейф-джампинг здесь тоже работают."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:186
+#: lib/retro_hex_chat/arcade/catalog.ex:215
 #, elixir-autogen, elixir-format
 msgid "The official Half-Life demo (1999) — 3 unique levels not found in the full game. Fight through Black Mesa's underground labs. Freely redistributable by Valve."
 msgstr "Официальная демо-версия Half-Life (1999) — 3 уникальных уровня, которых нет в полной игре. Сражайтесь в подземных лабораториях Чёрной Мезы. Valve разрешает свободное распространение."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:152
+#: lib/retro_hex_chat/arcade/catalog.ex:181
 #, elixir-autogen, elixir-format
 msgid "The official Quake II demo (1997) — full 3D FPS with Strogg invasion. Unit 1 of the singleplayer campaign. The shareware classic that defined online FPS."
 msgstr "Официальная демо-версия Quake II (1997) — полноценный 3D-шутер с вторжением строггов. Первый блок одиночной кампании. Классика shareware, определившая онлайн-шутеры."
@@ -1080,7 +1035,7 @@ msgstr "Официальная демо-версия Quake II (1997) — пол�
 msgid "The original Episode 1 of DOOM (1993) — 9 levels of demon-infested corridors on Phobos. The shareware classic that started it all."
 msgstr "Оригинальный эпизод 1 DOOM (1993) — 9 уровней кишащих демонами коридоров на Фобосе. Классика shareware, с которой всё началось."
 
-#: lib/retro_hex_chat/arcade/catalog.ex:126
+#: lib/retro_hex_chat/arcade/catalog.ex:147
 #, elixir-autogen, elixir-format
 msgid "The original Episode 1 of Quake (1996) — full 3D FPS with Lovecraftian horrors. The shareware episode that pushed PC gaming into true 3D."
 msgstr "Оригинальный эпизод 1 Quake (1996) — полноценный 3D-шутер с лавкрафтовскими ужасами. Эпизод shareware, который вывел компьютерные игры в настоящий 3D."
@@ -1133,11 +1088,6 @@ msgstr ""
 msgid "This IWAD works with most DOOM II community mods and megaWADs."
 msgstr "Этот IWAD работает с большинством модов и мега-WAD для DOOM II."
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:19
-#, elixir-autogen, elixir-format
-msgid "This demo includes the complete first unit with multiple interconnected levels. The engine supports mouselook, crouching, and weapon reloading — features that were revolutionary for 1997."
-msgstr "В этой демоверсии доступен весь первый блок с несколькими взаимосвязанными уровнями. Движок поддерживает обзор мышью, приседание и перезарядку оружия — возможности, которые были революционными для 1997 года."
-
 #: lib/retro_hex_chat/arcade/content/doom_shareware.ex:20
 #, elixir-autogen, elixir-format
 msgid "This is the freely distributable shareware release — Episode 1 of the original DOOM, exactly as id Software released it in December 1993. It runs on the PrBoom+ engine compiled to WebAssembly."
@@ -1151,7 +1101,7 @@ msgstr ""
 " Dreamweb опередил свое время в повествовательных амбициях и остается "
 "культовым фаворитом среди любителей приключенческих игр."
 
-#: lib/retro_hex_chat/arcade/content/chex_quest.ex:45
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:44
 #, elixir-autogen, elixir-format
 msgid "This is the original 1996 release — a genuine piece of gaming history from a cereal box."
 msgstr "Это оригинальный релиз 1996 года — настоящий кусочек игровой истории из коробки с хлопьями."
@@ -1161,22 +1111,12 @@ msgstr "Это оригинальный релиз 1996 года — насто�
 msgid "This is the standalone v1.2 IWAD — no DOOM II required."
 msgstr "Это автономный IWAD версии 1.2 — DOOM II не требуется."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:17
-#, elixir-autogen, elixir-format
-msgid "This shareware episode features 10 levels (including a secret level) with guards, SS troops, officers, and the boss Hans Grösse. The game uses the classic arrow key + Ctrl scheme, though WASD is also supported."
-msgstr "В этом shareware-эпизоде 10 уровней (включая секретный) с охранниками, солдатами СС, офицерами и боссом Гансом Грёссе. В игре используется классическая схема «стрелки + Ctrl», хотя WASD тоже поддерживается."
-
-#: lib/retro_hex_chat/arcade/content/quake_shareware.ex:20
-#, elixir-autogen, elixir-format
-msgid "This shareware release features the complete first episode (8 levels plus a secret level) running on the QuakeSpasm engine compiled to WebAssembly. The engine delivers the full Quake experience with mouselook and modern controls."
-msgstr "В этом shareware-релизе есть весь первый эпизод (8 уровней плюс секретный), работающий на движке QuakeSpasm, собранном в WebAssembly. Движок обеспечивает полноценную игру в Quake с обзором мышью и современным управлением."
-
-#: lib/retro_hex_chat/arcade/content/controls.ex:45
+#: lib/retro_hex_chat/arcade/content/controls.ex:56
 #, elixir-autogen, elixir-format
 msgid "Toggle automap"
 msgstr "Показать/скрыть автокарту"
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:50
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:42
 #, elixir-autogen, elixir-format
 msgid "Treasure counts toward your score — try for 100% on each level for maximum points."
 msgstr "Сокровища засчитываются в ваш счёт — старайтесь собрать 100% на каждом уровне, чтобы получить максимум очков."
@@ -1186,32 +1126,31 @@ msgstr "Сокровища засчитываются в ваш счёт — с�
 msgid "Try everything with everything — the game's puzzle logic follows cartoon comedy rules."
 msgstr "Пробуйте всё со всем — логика головоломок в игре подчиняется правилам мультяшной комедии."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:25
+#: lib/retro_hex_chat/arcade/content/controls.ex:46
+#: lib/retro_hex_chat/arcade/content/controls.ex:73
+#: lib/retro_hex_chat/arcade/content/controls.ex:92
+#: lib/retro_hex_chat/arcade/content/controls.ex:117
+#: lib/retro_hex_chat/arcade/content/controls.ex:135
 #, elixir-autogen, elixir-format
 msgid "Turn left / right"
 msgstr "Повернуть влево / вправо"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:150
+#: lib/retro_hex_chat/arcade/catalog.ex:179
 #, elixir-autogen, elixir-format
 msgid "Unit 1 — The Demo"
 msgstr "Unit 1 — Демо"
 
-#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:34
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:26
 #, elixir-autogen, elixir-format
 msgid "Unlike Quake 1, levels are interconnected — you'll revisit areas with new keys and equipment."
 msgstr "В отличие от Quake 1, уровни здесь связаны между собой — вы будете возвращаться в прежние места с новыми ключами и снаряжением."
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:19
-#, elixir-autogen, elixir-format
-msgid "Uplink was freely distributed by Valve as a standalone demo and remains freely redistributable. It runs on the Xash3D engine (GoldSrc-compatible) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
-msgstr "Uplink был свободно распространён Valve как отдельная демоверсия и остаётся свободно распространяемым. Он работает на движке Xash3D (совместимом с GoldSrc), собранном в WebAssembly, и позволяет играть в полноценный Half-Life прямо в браузере."
-
-#: lib/retro_hex_chat/arcade/content/controls.ex:58
+#: lib/retro_hex_chat/arcade/content/controls.ex:139
 #, elixir-autogen, elixir-format
 msgid "Use / interact"
 msgstr "Использовать / взаимодействовать"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:42
+#: lib/retro_hex_chat/arcade/content/controls.ex:52
 #, elixir-autogen, elixir-format
 msgid "Use / open doors"
 msgstr "Использовать / открывать двери"
@@ -1227,47 +1166,16 @@ msgid "Use IDCLEV## cheat (e.g., IDCLEV01) to jump between the 32 maps."
 msgstr ""
 "Используйте IDCLEV## чит (например, IDCLEV01) для перехода между 32 картами."
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:44
-#, elixir-autogen, elixir-format
-msgid "Use the flashlight (F) in dark areas — but note it shares power with your HEV suit's sprint."
-msgstr "Используйте фонарик (F) в тёмных местах, но учтите, что он расходует ту же энергию, что и спринт вашего костюма HEV."
-
-#: lib/retro_hex_chat/arcade/catalog.ex:110
+#: lib/retro_hex_chat/arcade/catalog.ex:128
 #, elixir-autogen, elixir-format
 msgid "Viking-themed standalone"
 msgstr "Автономная игра на тему викингов"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:81
+#: lib/retro_hex_chat/arcade/content/controls.ex:70
+#: lib/retro_hex_chat/arcade/content/controls.ex:132
 #, elixir-autogen, elixir-format
 msgid "W / ↑"
 msgstr "W / ↑"
-
-#: lib/retro_hex_chat/arcade/catalog.ex:131
-#: lib/retro_hex_chat/arcade/catalog.ex:144
-#, elixir-autogen, elixir-format
-msgid "WASD move, Mouse aim, Left click fire, E use"
-msgstr "WASD — движение, мышь — прицел, левый клик — огонь, E — использовать"
-
-#: lib/retro_hex_chat/arcade/catalog.ex:34
-#: lib/retro_hex_chat/arcade/catalog.ex:48
-#: lib/retro_hex_chat/arcade/catalog.ex:62
-#: lib/retro_hex_chat/arcade/catalog.ex:76
-#: lib/retro_hex_chat/arcade/catalog.ex:90
-#: lib/retro_hex_chat/arcade/catalog.ex:104
-#: lib/retro_hex_chat/arcade/catalog.ex:118
-#, elixir-autogen, elixir-format
-msgid "WASD move, Mouse aim, Left click fire, E use, Space jump"
-msgstr "WASD — движение, мышь — прицел, левый клик — огонь, E — использовать, пробел — прыжок"
-
-#: lib/retro_hex_chat/arcade/catalog.ex:158
-#, elixir-autogen, elixir-format
-msgid "WASD move, Mouse aim, Left click fire, E use, Space jump, C crouch, R reload"
-msgstr "WASD — движение, мышь — прицел, левый клик — огонь, E — использовать, пробел — прыжок, C — приседание, R — перезарядка"
-
-#: lib/retro_hex_chat/arcade/catalog.ex:192
-#, elixir-autogen, elixir-format
-msgid "WASD move, Mouse aim, Left click fire, E use, Space jump, Shift crouch, R reload"
-msgstr "WASD — движение, мышь — прицел, левый клик — огонь, E — использовать, пробел — прыжок, Shift — приседание, R — перезарядка"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_dreamweb.ex:28
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:28
@@ -1275,12 +1183,12 @@ msgstr "WASD — движение, мышь — прицел, левый кли�
 msgid "Walk / interact"
 msgstr "Идти / взаимодействовать"
 
-#: lib/retro_hex_chat/arcade/content/controls.ex:70
+#: lib/retro_hex_chat/arcade/content/controls.ex:156
 #, elixir-autogen, elixir-format
 msgid "Walk / interact with object"
 msgstr "Идти / взаимодействовать с объектом"
 
-#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:33
+#: lib/retro_hex_chat/arcade/content/controls.ex:144
 #, elixir-autogen, elixir-format
 msgid "Weapon category"
 msgstr "Тип оружия"
@@ -1300,7 +1208,7 @@ msgstr "Хотя карты FreeDM изначально создавались �
 msgid "With his robot companion Joey (whose personality chip can be inserted into different robot bodies), Robert must navigate the city's social layers, uncover conspiracies, and discover the truth about his past. The game features artwork by Dave Gibbons (Watchmen) and a rich cyberpunk narrative."
 msgstr "Вместе со своим роботом-компаньоном Джоуи (чей чип личности можно вставлять в разные тела роботов) Роберт должен пробираться по социальным слоям города, раскрывать заговоры и узнать правду о своём прошлом. Над оформлением игры работал Дэйв Гиббонс («Хранители»), а сюжет в жанре киберпанк богат событиями."
 
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:9
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:11
 #, elixir-autogen, elixir-format
 msgid "Wolfenstein 3D (1992) — the grandfather of first-person shooters. Episode 1: \"Escape from Castle Wolfenstein\" — 10 levels of castle-storming action as American spy B.J. Blazkowicz fights his way out of a Nazi fortress."
 msgstr ""
@@ -1308,7 +1216,7 @@ msgstr ""
 " замка Вольфенстайн» — 10 уровней замкового штурма, когда американский шпион"
 " Б. Джей Блазкович пробивается из нацистской крепости."
 
-#: lib/retro_hex_chat/arcade/content/rekkr.ex:47
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:48
 #, elixir-autogen, elixir-format
 msgid "Won a Cacoward in 2018 — take your time and appreciate the craftsmanship."
 msgstr "Получила премию Cacoward в 2018 году — не торопитесь и оцените мастерство."
@@ -1322,16 +1230,6 @@ msgstr "Вы не являетесь владельцем этой аркадн�
 #, elixir-autogen, elixir-format
 msgid "You must be registered to play arcade games"
 msgstr "Чтобы играть в аркадные игры, нужно зарегистрироваться"
-
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:23
-#, elixir-autogen, elixir-format
-msgid "↑ / W"
-msgstr "↑ / W"
-
-#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:24
-#, elixir-autogen, elixir-format
-msgid "↓ / S"
-msgstr "↓ / S"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
 #, elixir-autogen, elixir-format
@@ -1354,14 +1252,198 @@ msgstr[2] "Вчера игру %{game} запускали %{count} раз: %{pla
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname} начал игру %{game}"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:325
+#: lib/retro_hex_chat/arcade/catalog.ex:354
 #, elixir-autogen, elixir-format
 msgctxt "game category"
 msgid "Adventures"
 msgstr "Квесты"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:323
+#: lib/retro_hex_chat/arcade/catalog.ex:352
 #, elixir-autogen, elixir-format
 msgctxt "game category"
 msgid "First-Person Shooters"
 msgstr "Шутеры от первого лица"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:94
+#: lib/retro_hex_chat/arcade/content/controls.ex:119
+#, elixir-autogen, elixir-format
+msgid "Alt + ← / → or , / ."
+msgstr "Alt + ← / → или , / ."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:54
+#, elixir-autogen, elixir-format
+msgid "Always run"
+msgstr "Всегда бежать"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:54
+#, elixir-autogen, elixir-format
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:42
+#, elixir-autogen, elixir-format
+msgid "Crouch-jumping (Ctrl + Space) lets you reach higher ledges — essential for some puzzle areas."
+msgstr "Прыжок из приседа (Ctrl + Space) позволяет добраться до более высоких уступов — это необходимо в некоторых головоломных зонах."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:141
+#, elixir-autogen, elixir-format
+msgid "Duck (hold)"
+msgstr "Присесть (удерживать)"
+
+#: lib/retro_hex_chat/arcade/content/chex_quest.ex:28
+#: lib/retro_hex_chat/arcade/content/controls.ex:49
+#: lib/retro_hex_chat/arcade/content/controls.ex:75
+#: lib/retro_hex_chat/arcade/content/controls.ex:96
+#: lib/retro_hex_chat/arcade/content/controls.ex:120
+#: lib/retro_hex_chat/arcade/content/rekkr.ex:29
+#, elixir-autogen, elixir-format
+msgid "Left Click / Ctrl"
+msgstr "Левая кнопка мыши / Ctrl"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:137
+#, elixir-autogen, elixir-format
+msgid "Left Click / Enter"
+msgstr "Левая кнопка мыши / Enter"
+
+#: lib/retro_hex_chat/arcade/content/librequake.ex:20
+#, elixir-autogen, elixir-format
+msgid "LibreQuake runs on FTEQW, a limit-removing Quake engine compiled to WebAssembly, with its own soundtrack, mouselook, jumping, and all the movement mechanics Quake is known for."
+msgstr "LibreQuake работает на FTEQW — движке Quake без ограничений, скомпилированном в WebAssembly, — с собственным саундтреком, обзором мышью, прыжками и всеми механиками движения, которыми славится Quake."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:106
+#, elixir-autogen, elixir-format
+msgid "Mission objectives (help computer)"
+msgstr "Задания миссии (справочный компьютер)"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:91
+#: lib/retro_hex_chat/arcade/content/controls.ex:116
+#, elixir-autogen, elixir-format
+msgid "Move forward / backward"
+msgstr "Движение вперёд / назад"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:80
+#: lib/retro_hex_chat/arcade/content/controls.ex:103
+#, elixir-autogen, elixir-format
+msgid "Next weapon"
+msgstr "Следующее оружие"
+
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:42
+#, elixir-autogen, elixir-format
+msgid "Press F1 to read your mission objectives on the help computer when you lose track of where to go."
+msgstr "Нажмите F1, чтобы прочитать задания миссии на справочном компьютере, если вы забыли, куда идти."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:57
+#: lib/retro_hex_chat/arcade/content/controls.ex:107
+#: lib/retro_hex_chat/arcade/content/controls.ex:147
+#, elixir-autogen, elixir-format
+msgid "Quicksave / quickload"
+msgstr "Быстрое сохранение / быстрая загрузка"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:138
+#, elixir-autogen, elixir-format
+msgid "Secondary fire"
+msgstr "Альтернативный огонь"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:47
+#: lib/retro_hex_chat/arcade/content/controls.ex:72
+#: lib/retro_hex_chat/arcade/content/controls.ex:94
+#: lib/retro_hex_chat/arcade/content/controls.ex:119
+#: lib/retro_hex_chat/arcade/content/controls.ex:134
+#, elixir-autogen, elixir-format
+msgid "Strafe left / right"
+msgstr "Движение боком влево / вправо"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:51
+#: lib/retro_hex_chat/arcade/content/controls.ex:98
+#, elixir-autogen, elixir-format
+msgid "Strafe with the mouse (hold)"
+msgstr "Движение боком мышью (удерживать)"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:78
+#, elixir-autogen, elixir-format
+msgid "Swim down"
+msgstr "Плыть вниз"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:77
+#, elixir-autogen, elixir-format
+msgid "Swim up"
+msgstr "Плыть вверх"
+
+#: lib/retro_hex_chat/arcade/content/quake2_shareware.ex:19
+#, elixir-autogen, elixir-format
+msgid "This demo includes the complete first unit with multiple interconnected levels. It runs on Qwasm2, Yamagi Quake II compiled to WebAssembly, with mouselook and crouching — features that were revolutionary for 1997."
+msgstr "Эта демоверсия включает весь первый блок уровней с несколькими связанными между собой локациями. Она работает на Qwasm2 — Yamagi Quake II, скомпилированном в WebAssembly, — с обзором мышью и приседанием, которые в 1997 году были революционными возможностями."
+
+#: lib/retro_hex_chat/arcade/content/wolfenstein_3d.ex:19
+#, elixir-autogen, elixir-format
+msgid "This shareware episode features 10 levels (including a secret level) with guards, SS troops, officers, and the boss Hans Grösse. The game uses the classic arrow keys + Ctrl scheme, running on ECWolf compiled to WebAssembly."
+msgstr "В этом шароварном эпизоде 10 уровней (включая секретный) со стражниками, бойцами СС, офицерами и боссом Гансом Грёссе. Игра использует классическую схему управления стрелками + Ctrl и работает на ECWolf, скомпилированном в WebAssembly."
+
+#: lib/retro_hex_chat/arcade/content/quake_shareware.ex:20
+#, elixir-autogen, elixir-format
+msgid "This shareware release features the complete first episode (8 levels plus a secret level) running on Qwasm — id Software's own WinQuake/GLQuake compiled to WebAssembly — with mouselook and the original controls."
+msgstr "В этом шароварном выпуске представлен весь первый эпизод (8 уровней и один секретный), работающий на Qwasm — собственных WinQuake/GLQuake от id Software, скомпилированных в WebAssembly, — с обзором мышью и оригинальным управлением."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:48
+#, elixir-autogen, elixir-format
+msgid "Turn"
+msgstr "Повернуть"
+
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:19
+#, elixir-autogen, elixir-format
+msgid "Uplink was freely distributed by Valve as a standalone demo and remains freely redistributable. It runs on Xash3D-FWGS (a GoldSrc-compatible engine) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
+msgstr "Uplink свободно распространялась компанией Valve как отдельная демоверсия и остаётся свободно распространяемой. Она работает на Xash3D-FWGS (движке, совместимом с GoldSrc), скомпилированном в WebAssembly, и позволяет играть в полноценную Half-Life прямо в браузере."
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:105
+#, elixir-autogen, elixir-format
+msgid "Use inventory item"
+msgstr "Использовать предмет из инвентаря"
+
+#: lib/retro_hex_chat/arcade/content/halflife_uplink.ex:30
+#, elixir-autogen, elixir-format
+msgid "Use the flashlight (F) in dark areas — it runs on its own battery, which recharges while it is off."
+msgstr "Используйте фонарик (F) в тёмных местах — он работает от собственной батареи, которая заряжается, пока фонарик выключен."
+
+#: lib/retro_hex_chat/arcade/catalog.ex:34
+#: lib/retro_hex_chat/arcade/catalog.ex:51
+#: lib/retro_hex_chat/arcade/catalog.ex:68
+#: lib/retro_hex_chat/arcade/catalog.ex:85
+#: lib/retro_hex_chat/arcade/catalog.ex:102
+#: lib/retro_hex_chat/arcade/catalog.ex:119
+#: lib/retro_hex_chat/arcade/catalog.ex:136
+#, elixir-autogen, elixir-format
+msgid "W/S move, ←/→ turn, A/D strafe, Ctrl or click fire, Space use, Shift run"
+msgstr "W/S — движение, ←/→ — поворот, A/D — движение боком, Ctrl или щелчок — огонь, Space — использовать, Shift — бег"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:153
+#: lib/retro_hex_chat/arcade/catalog.ex:170
+#, elixir-autogen, elixir-format
+msgid "WASD move, Mouse aim, Ctrl or click fire, Space jump, Shift walk"
+msgstr "WASD — движение, мышь — прицеливание, Ctrl или щелчок — огонь, Space — прыжок, Shift — ходьба"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:221
+#, elixir-autogen, elixir-format
+msgid "WASD move, Mouse aim, Left click fire, Tab use, Space jump, Ctrl duck, R reload"
+msgstr "WASD — движение, мышь — прицеливание, левая кнопка мыши — огонь, Tab — использовать, Space — прыжок, Ctrl — присесть, R — перезарядка"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:79
+#: lib/retro_hex_chat/arcade/content/controls.ex:142
+#, elixir-autogen, elixir-format
+msgid "Walk (hold)"
+msgstr "Идти шагом (удерживать)"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:204
+#, elixir-autogen, elixir-format
+msgid "↑/↓ move, ←/→ turn, Ctrl or click fire, Space open doors, Shift run, 1–4 weapons"
+msgstr "↑/↓ — движение, ←/→ — поворот, Ctrl или щелчок — огонь, Space — открывать двери, Shift — бег, 1–4 — оружие"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:187
+#, elixir-autogen, elixir-format
+msgid "↑/↓ move, ←/→ turn, Mouse aim, Ctrl or click fire, Space jump, C crouch, Tab inventory"
+msgstr "↑/↓ — движение, ←/→ — поворот, мышь — прицеливание, Ctrl или щелчок — огонь, Space — прыжок, C — присесть, Tab — инвентарь"
+
+#: lib/retro_hex_chat/arcade/content/controls.ex:105
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
