@@ -130,6 +130,25 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
   end
 
+  describe "a game's license section" do
+    @tag :unit
+    test "the Freedoom project's games say BSD and name their engine's exact source" do
+      for game_id <- ~w(freedoom1 freedoom2 freedm) do
+        {:ok, %{license: license}} = Content.get_content(game_id)
+
+        assert license.data =~ "BSD"
+        assert license.engine =~ "Dwasm"
+        assert license.source_url =~ ~r"github.com/GMH-Code/Dwasm/tree/[0-9a-f]{40}$"
+      end
+    end
+
+    @tag :unit
+    test "a game whose terms are not checked yet has no section" do
+      {:ok, content} = Content.get_content("chex_quest")
+      refute Map.has_key?(content, :license)
+    end
+  end
+
   defp controls(game_id) do
     {:ok, content} = Content.get_content(game_id)
     Map.new(content.controls)

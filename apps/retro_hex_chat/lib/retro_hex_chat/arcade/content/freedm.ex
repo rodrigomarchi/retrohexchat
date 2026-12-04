@@ -4,7 +4,7 @@ defmodule RetroHexChat.Arcade.Content.Freedm do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
   @spec data() :: map()
   def data do
@@ -16,7 +16,7 @@ defmodule RetroHexChat.Arcade.Content.Freedm do
         ),
         dgettext(
           "arcade",
-          "While originally created for multiplayer, FreeDM's maps work perfectly in single-player as exploration arenas. Each map is loaded with weapons, ammo, and power-ups — ideal for quick bursts of demon-slaying action."
+          "FreeDM has no monsters: its maps are made for players fighting each other. Played alone here, they are arenas to explore at your own pace, loaded with weapons, ammo and power-ups to try out."
         ),
         dgettext(
           "arcade",
@@ -30,12 +30,9 @@ defmodule RetroHexChat.Arcade.Content.Freedm do
           "Maps are compact and weapon-dense — perfect for quick action sessions."
         ),
         dgettext("arcade", "Use IDCLEV## cheat (e.g., IDCLEV01) to jump between the 32 maps."),
-        dgettext(
-          "arcade",
-          "Arena-style layouts mean enemies can come from any direction — stay moving."
-        ),
         dgettext("arcade", "These maps are great for testing weapons and practicing movement.")
-      ]
+      ],
+      license: Licenses.freedoom("FreeDM")
     }
   end
 end

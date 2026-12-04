@@ -8,7 +8,7 @@
  * @flow MB34 [done] Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen and the camera previewed after Ready, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen
  * @flow MB35 [done] Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent
  * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
- * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play
+ * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -679,113 +679,133 @@ test.describe("The tour on a 360x640 phone", () => {
     }
   });
 
-  test("08 DOOM from the Start menu, played with its pad", async () => {
-    test.setTimeout(4 * 60_000);
-    // Full Chromium, not the headless shell: the shell refuses the pointer
-    // lock a phone's Chrome grants, which hid the pad going dead after the
-    // first press.
-    const phoneChrome = await chromium.launch({ channel: "chromium" });
-    const me = await person(phoneChrome, "mbar");
-    const { chat, page } = me;
-    try {
-      await chat.openStartPath([
-        chat.startGamesSubmenuTrigger,
-        page.getByTestId("start-menu-folder-arcade"),
-        page.getByTestId("start-menu-folder-arcade-fps"),
-      ]);
-      const doomItem = page.getByTestId("start-menu-item-game-doom_shareware");
-      await expect(doomItem).toBeInViewport();
-      await shot(page, "start-arcade-fps");
-      await doomItem.tap();
-      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
-      await shot(page, "doom-sheet");
+  // Each DOOM-engine game's way from its title into a game of the player's
+  // own, on the pad: Esc opens the main menu over the title's demo, Enter picks
+  // New Game and whatever that game asks next. FreeDM starts on MAP01 itself.
+  const PAD_GAMES = [
+    {
+      id: "doom_shareware",
+      nick: "mbar",
+      menu: ["Esc", "Enter", "Enter", "Enter"],
+    },
+    { id: "freedoom1", nick: "mbf1", menu: ["Esc", "Enter", "Enter", "Enter"] },
+    { id: "freedoom2", nick: "mbf2", menu: ["Esc", "Enter", "Enter"] },
+    { id: "freedm", nick: "mbfd", menu: [] },
+  ];
 
-      const play = page.getByTestId("solo-game-start-doom_shareware");
-      await play.scrollIntoViewIfNeeded();
-      await play.tap();
-      const confirm = page.getByTestId("open-tab-confirm-open");
-      await expect(confirm).toBeVisible();
-      const [doom] = await Promise.all([
-        me.ctx.waitForEvent("page"),
-        confirm.tap(),
-      ]);
-      await doom.waitForLoadState("domcontentloaded");
-      expect(new URL(doom.url()).host).toBe("static.retrohexchat.app");
+  for (const game of PAD_GAMES) {
+    test(`08 ${game.id} from the Start menu, played with its pad`, async () => {
+      test.setTimeout(5 * 60_000);
+      // Full Chromium, not the headless shell: the shell refuses the pointer
+      // lock a phone's Chrome grants, which hid the pad going dead after the
+      // first press.
+      const phoneChrome = await chromium.launch({ channel: "chromium" });
+      const me = await person(phoneChrome, game.nick);
+      const { chat, page } = me;
+      try {
+        await chat.openStartPath([
+          chat.startGamesSubmenuTrigger,
+          page.getByTestId("start-menu-folder-arcade"),
+          page.getByTestId("start-menu-folder-arcade-fps"),
+        ]);
+        const doomItem = page.getByTestId(`start-menu-item-game-${game.id}`);
+        await expect(doomItem).toBeInViewport();
+        await shot(page, "start-arcade-fps");
+        await doomItem.tap();
+        await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+        await shot(page, `${game.id}-sheet`);
 
-      // The pad, over the bottom of the screen, under the picture.
-      const pad = doom.locator(".rhc-pad");
-      await expect(pad).toBeVisible({ timeout: 30_000 });
-      for (const label of ["Fire", "Use", "Enter", "Esc"]) {
-        await expect(
-          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
-        ).toBeInViewport();
+        const play = page.getByTestId(`solo-game-start-${game.id}`);
+        await play.scrollIntoViewIfNeeded();
+        await play.tap();
+        const confirm = page.getByTestId("open-tab-confirm-open");
+        await expect(confirm).toBeVisible();
+        const [doom] = await Promise.all([
+          me.ctx.waitForEvent("page"),
+          confirm.tap(),
+        ]);
+        // Listening from the start: FreeDM's game begins on its own.
+        const started = doom.waitForEvent("console", {
+          predicate: (m) => m.text().includes("Delayed pointer lock requested"),
+          timeout: 240_000,
+        });
+        await doom.waitForLoadState("domcontentloaded");
+        expect(new URL(doom.url()).host).toBe("static.retrohexchat.app");
+
+        // The pad, over the bottom of the screen, under the picture.
+        const pad = doom.locator(".rhc-pad");
+        await expect(pad).toBeVisible({ timeout: 30_000 });
+        for (const label of ["Fire", "Use", "Enter", "Esc"]) {
+          await expect(
+            pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+          ).toBeInViewport();
+        }
+        await expect(pad.locator(".rhc-dpad")).toBeInViewport();
+        const canvas = doom.locator("#canvas");
+        await expect(canvas).toBeVisible({ timeout: 150_000 });
+        await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
+          timeout: 150_000,
+        });
+        // The engine ignores input while it sets up.
+        await doom.waitForTimeout(4000);
+        await shot(doom, `${game.id}-title`);
+
+        // The pad's Esc opens the main menu over the title's demo (Enter alone
+        // does not); its Enter picks New Game, the episode and the skill. The
+        // engine says "Delayed pointer lock requested." when a game of the
+        // player's starts — never for the demo, whose picture moves just the same.
+        for (const label of game.menu) {
+          await holdTouch(
+            doom,
+            pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+            150,
+          );
+          await doom.waitForTimeout(500);
+        }
+        await started;
+        await doom.waitForTimeout(1500);
+        await shot(doom, `${game.id}-in-level`);
+
+        // Walking forward with the d-pad changes the picture.
+        const before = await canvasPicture(canvas);
+        const dpad = pad.locator(".rhc-dpad");
+        const box = (await dpad.boundingBox())!;
+        const cdp = await doom.context().newCDPSession(doom);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [
+            { x: box.x + box.width / 2, y: box.y + box.height * 0.15, id: 1 },
+          ],
+        });
+        await doom.waitForTimeout(1200);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+        await holdTouch(
+          doom,
+          pad.locator(".rhc-btn", { hasText: /^Fire$/ }),
+          250,
+        );
+        await shot(doom, `${game.id}-played`);
+        // The engine asks for the pointer lock on the first key; a phone's
+        // Chrome grants it, and the pad then lost every touch after the first.
+        // The pad refuses the lock on a touch device.
+        expect(
+          await doom.evaluate(() => document.pointerLockElement),
+        ).toBeNull();
+
+        await doom.close();
+        await page.bringToFront();
+        await page.getByTestId("solo-session-end").tap();
+        await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+      } finally {
+        await closeUsers([me]);
+        await phoneChrome.close();
       }
-      await expect(pad.locator(".rhc-dpad")).toBeInViewport();
-      const canvas = doom.locator("#canvas");
-      await expect(canvas).toBeVisible({ timeout: 60_000 });
-      await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
-        timeout: 90_000,
-      });
-      // The engine ignores input while it sets up.
-      await doom.waitForTimeout(4000);
-      await shot(doom, "doom-title");
-
-      // The pad's Esc opens the main menu over the title's demo (Enter alone
-      // does not); its Enter picks New Game, the episode and the skill. The
-      // engine says "Delayed pointer lock requested." when a game of the
-      // player's starts — never for the demo, whose picture moves just the same.
-      const started = doom.waitForEvent("console", {
-        predicate: (m) => m.text().includes("Delayed pointer lock requested"),
-        timeout: 15_000,
-      });
-      await holdTouch(doom, pad.locator(".rhc-btn", { hasText: /^Esc$/ }), 150);
-      await doom.waitForTimeout(500);
-      const enter = pad.locator(".rhc-btn", { hasText: /^Enter$/ });
-      for (let i = 0; i < 3; i++) {
-        await holdTouch(doom, enter, 150);
-        await doom.waitForTimeout(500);
-      }
-      await started;
-      await doom.waitForTimeout(1500);
-      await shot(doom, "doom-in-level");
-
-      // Walking forward with the d-pad changes the picture.
-      const before = await canvasPicture(canvas);
-      const dpad = pad.locator(".rhc-dpad");
-      const box = (await dpad.boundingBox())!;
-      const cdp = await doom.context().newCDPSession(doom);
-      await cdp.send("Input.dispatchTouchEvent", {
-        type: "touchStart",
-        touchPoints: [
-          { x: box.x + box.width / 2, y: box.y + box.height * 0.15, id: 1 },
-        ],
-      });
-      await doom.waitForTimeout(1200);
-      await cdp.send("Input.dispatchTouchEvent", {
-        type: "touchEnd",
-        touchPoints: [],
-      });
-      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
-      await holdTouch(
-        doom,
-        pad.locator(".rhc-btn", { hasText: /^Fire$/ }),
-        250,
-      );
-      await shot(doom, "doom-played");
-      // The engine asks for the pointer lock on the first key; a phone's
-      // Chrome grants it, and the pad then lost every touch after the first.
-      // The pad refuses the lock on a touch device.
-      expect(await doom.evaluate(() => document.pointerLockElement)).toBeNull();
-
-      await doom.close();
-      await page.bringToFront();
-      await page.getByTestId("solo-session-end").tap();
-      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
-    } finally {
-      await closeUsers([me]);
-      await phoneChrome.close();
-    }
-  });
+    });
+  }
 
   test("09 the small things", async ({ browser }) => {
     test.setTimeout(3 * 60_000);

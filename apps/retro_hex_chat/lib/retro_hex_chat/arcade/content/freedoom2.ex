@@ -4,7 +4,7 @@ defmodule RetroHexChat.Arcade.Content.Freedoom2 do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
   @spec data() :: map()
   def data do
@@ -38,7 +38,8 @@ defmodule RetroHexChat.Arcade.Content.Freedoom2 do
           "arcade",
           "Ammo management becomes critical in later levels — don't waste rockets on weak enemies."
         )
-      ]
+      ],
+      license: Licenses.freedoom("Freedoom: Phase 2")
     }
   end
 end

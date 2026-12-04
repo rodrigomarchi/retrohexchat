@@ -4,7 +4,7 @@ defmodule RetroHexChat.Arcade.Content.Freedoom1 do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
   @spec data() :: map()
   def data do
@@ -38,7 +38,8 @@ defmodule RetroHexChat.Arcade.Content.Freedoom1 do
           "Compatible with most DOOM WADs and mods — the same engine powers it all."
         ),
         dgettext("arcade", "The automap (Tab) is your best friend in maze-like levels.")
-      ]
+      ],
+      license: Licenses.freedoom("Freedoom: Phase 1")
     }
   end
 end

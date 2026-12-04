@@ -1,7 +1,7 @@
 /**
  * @section M - Admin, Server Operations, Bots
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
- * @flow M43 [done] DOOM played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -162,76 +162,88 @@ test.describe("In-chat Arcade", () => {
     }
   });
 
-  test("DOOM played on a desktop with the keyboard (M43)", async ({
-    browser,
-  }) => {
-    test.setTimeout(3 * 60_000);
-    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+  // Each DOOM-engine game's way from its title into a game of the player's
+  // own: Esc opens the main menu over the title's demo (Enter alone does not),
+  // then Enter picks New Game and whatever that game asks next (an episode,
+  // the skill). FreeDM starts on MAP01 by itself (`-warp 1`).
+  const DOOM_ENGINE_GAMES = [
+    { id: "doom_shareware", menu: ["Escape", "Enter", "Enter", "Enter"] },
+    { id: "freedoom1", menu: ["Escape", "Enter", "Enter", "Enter"] },
+    { id: "freedoom2", menu: ["Escape", "Enter", "Enter"] },
+    { id: "freedm", menu: [] },
+  ];
 
-    try {
-      await user.chat.openArcadeFolder();
-      await user.chat.openCategoryOf(
-        user.chat.arcadeFolderWindow,
-        "arcade-game-doom_shareware",
-      );
-      await user.page
-        .getByTestId("desktop-launcher-window-arcade-fps")
-        .getByTestId("arcade-game-doom_shareware")
-        .click();
-      await user.page.getByTestId("solo-game-start-doom_shareware").click();
-      const popupPromise = user.page.waitForEvent("popup");
-      await user.page.getByTestId("open-tab-confirm-open").click();
-      const doom = await popupPromise;
-      await doom.waitForLoadState("domcontentloaded");
-      expect(new URL(doom.url()).host).toBe("static.retrohexchat.app");
+  for (const game of DOOM_ENGINE_GAMES) {
+    test(`${game.id} played on a desktop with the keyboard (M43)`, async ({
+      browser,
+    }) => {
+      test.setTimeout(5 * 60_000);
+      const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
 
-      const canvas = doom.locator("#canvas");
-      await expect(canvas).toBeVisible({ timeout: 60_000 });
-      await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
-        timeout: 90_000,
-      });
-      // The engine ignores input while it sets up.
-      await doom.waitForTimeout(4000);
-      await shot(doom, "doom-title");
+      try {
+        await user.chat.openArcadeFolder();
+        await user.chat.openCategoryOf(
+          user.chat.arcadeFolderWindow,
+          `arcade-game-${game.id}`,
+        );
+        await user.page
+          .getByTestId("desktop-launcher-window-arcade-fps")
+          .getByTestId(`arcade-game-${game.id}`)
+          .click();
+        await user.page.getByTestId(`solo-game-start-${game.id}`).click();
+        const popupPromise = user.page.waitForEvent("popup");
+        await user.page.getByTestId("open-tab-confirm-open").click();
+        const tab = await popupPromise;
+        // The engine says "Delayed pointer lock requested." when a game of the
+        // player's starts — never for the title's demo, whose picture moves
+        // just the same.
+        const started = tab.waitForEvent("console", {
+          predicate: (m) => m.text().includes("Delayed pointer lock requested"),
+          timeout: 120_000,
+        });
+        await tab.waitForLoadState("domcontentloaded");
+        expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
 
-      // Esc opens the main menu over the title's demo (Enter alone does not);
-      // Enter picks New Game, the episode and the skill. The engine says
-      // "Delayed pointer lock requested." when a game of the player's starts —
-      // never for the demo, whose picture moves just the same.
-      const started = doom.waitForEvent("console", {
-        predicate: (m) => m.text().includes("Delayed pointer lock requested"),
-        timeout: 15_000,
-      });
-      await hold(doom, "Escape", 150);
-      await doom.waitForTimeout(500);
-      for (let i = 0; i < 3; i++) {
-        await hold(doom, "Enter", 150);
-        await doom.waitForTimeout(500);
+        // The canvas shows once the game's data is in: Freedoom's 10 MB
+        // (gzipped) come from Helsinki, slowly from far away.
+        const canvas = tab.locator("#canvas");
+        await expect(canvas).toBeVisible({ timeout: 150_000 });
+        await expect(tab.getByText(/Downloading/)).toHaveCount(0, {
+          timeout: 150_000,
+        });
+        // The engine ignores input while it sets up.
+        await tab.waitForTimeout(4000);
+        await shot(tab, `${game.id}-title`);
+
+        for (const key of game.menu) {
+          await hold(tab, key, 150);
+          await tab.waitForTimeout(500);
+        }
+        await started;
+        await tab.waitForTimeout(1500);
+        await shot(tab, `${game.id}-in-level`);
+
+        // W walks forward (the up arrow only moves through the menus), and
+        // walking changes the picture; so does turning.
+        let before = await canvasPicture(canvas);
+        await hold(tab, "w", 1200);
+        expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+        before = await canvasPicture(canvas);
+        await hold(tab, "ArrowLeft", 600);
+        expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+        await hold(tab, "Control", 250);
+        await tab.waitForTimeout(400);
+        await shot(tab, `${game.id}-played`);
+
+        await tab.close();
+        await user.page.bringToFront();
+        await user.page.getByTestId("solo-session-end").click();
+        await expect(user.chat.arcadeWindow).toHaveCount(0);
+      } finally {
+        await user.ctx.close();
       }
-      await started;
-      await doom.waitForTimeout(1500);
-      await shot(doom, "doom-in-level");
-
-      // W walks forward (the up arrow only moves through the menus), and
-      // walking changes the picture; so does turning.
-      let before = await canvasPicture(canvas);
-      await hold(doom, "w", 1200);
-      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
-      before = await canvasPicture(canvas);
-      await hold(doom, "ArrowLeft", 600);
-      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
-      await hold(doom, "Control", 250);
-      await doom.waitForTimeout(400);
-      await shot(doom, "doom-played");
-
-      await doom.close();
-      await user.page.bringToFront();
-      await user.page.getByTestId("solo-session-end").click();
-      await expect(user.chat.arcadeWindow).toHaveCount(0);
-    } finally {
-      await user.ctx.close();
-    }
-  });
+    });
+  }
 
   test("Play on a game's public page opens the Arcade on that game (M40)", async ({
     browser,

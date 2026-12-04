@@ -80,11 +80,6 @@ msgstr "后期关卡中弹药管理至关重要——不要把火箭浪费在弱
 msgid "Arcade session is no longer active"
 msgstr "街机会话已不再有效"
 
-#: lib/retro_hex_chat/arcade/content/freedm.ex:33
-#, elixir-autogen, elixir-format
-msgid "Arena-style layouts mean enemies can come from any direction — stay moving."
-msgstr "竞技场式布局意味着敌人可能来自任何方向——保持移动。"
-
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:17
 #, elixir-autogen, elixir-format
 msgid "As Diermot, a young peasant, you must free Turnvale from Selena's grip. The Virtual Theatre system means NPCs follow their own schedules, walk around town independently, and react to events — groundbreaking for 1992 and still impressive today."
@@ -967,7 +962,7 @@ msgstr "武器全是新的,行为各不相同——试试每种武器的长处�
 msgid "These exclusive demo levels showcase Half-Life's revolutionary approach to FPS storytelling — no cutscenes, no interruptions, everything happens in real-time around you. Fight alien creatures and military forces while solving environmental puzzles."
 msgstr "这些独家演示关卡展示了《半条命》在FPS叙事上的革命性做法——没有过场动画,没有中断,一切都在你身边实时发生。在解决环境谜题的同时,与外星生物和军队作战。"
 
-#: lib/retro_hex_chat/arcade/content/freedm.ex:37
+#: lib/retro_hex_chat/arcade/content/freedm.ex:33
 #, elixir-autogen, elixir-format
 msgid "These maps are great for testing weapons and practicing movement."
 msgstr "这些地图很适合测试武器和练习移动。"
@@ -1081,11 +1076,6 @@ msgstr "武器类型"
 #, elixir-autogen, elixir-format
 msgid "What starts as a simple rescue mission quickly spirals into a plot involving a mad scientist, an army of dinosaur-human hybrids, and the fate of the entire Amazon. The game is packed with witty dialogue, clever puzzles, and laugh-out-loud humor."
 msgstr "一场简单的营救任务很快演变成一个阴谋,牵涉到一位疯狂科学家、一支恐龙与人类杂交体组成的军队,以及整个亚马逊的命运。游戏充满机智的对话、巧妙的谜题和令人捧腹的幽默。"
-
-#: lib/retro_hex_chat/arcade/content/freedm.ex:17
-#, elixir-autogen, elixir-format
-msgid "While originally created for multiplayer, FreeDM's maps work perfectly in single-player as exploration arenas. Each map is loaded with weapons, ammo, and power-ups — ideal for quick bursts of demon-slaying action."
-msgstr "FreeDM的地图最初是为多人对战创作的,但作为探索场景,在单人模式下同样出色。每张地图都配有武器、弹药和强化道具——非常适合来一场快节奏的屠魔行动。"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:15
 #, elixir-autogen, elixir-format
@@ -1415,7 +1405,17 @@ msgctxt "key"
 msgid "W / ↑"
 msgstr "W / ↑"
 
-#: lib/retro_hex_chat/arcade/content/doom_shareware.ex:50
+#: lib/retro_hex_chat/arcade/content/doom_shareware.ex:52
 #, elixir-autogen, elixir-format
 msgid "DOOM's shareware episode, © 1993 id Software, is served exactly as id Software shipped it. Its shareware license lets anyone copy it and give it away, never for money and never changed."
 msgstr "DOOM 共享软件版剧集,© 1993 id Software,按 id Software 发布时的原样提供。其共享软件许可允许任何人复制并免费分发,但不得用于牟利,也不得修改。"
+
+#: lib/retro_hex_chat/arcade/content/licenses.ex:28
+#, elixir-autogen, elixir-format
+msgid "%{game} is made by the contributors to the Freedoom project and released under the BSD license: anyone may copy it and share it, keeping its copyright notice. It is served exactly as the project released it."
+msgstr "%{game} 由 Freedoom 项目的贡献者制作,并依据 BSD 许可证发布:任何人都可以复制和分享它,但须保留其版权声明。本站提供的内容与该项目发布的版本完全一致。"
+
+#: lib/retro_hex_chat/arcade/content/freedm.ex:17
+#, elixir-autogen, elixir-format
+msgid "FreeDM has no monsters: its maps are made for players fighting each other. Played alone here, they are arenas to explore at your own pace, loaded with weapons, ammo and power-ups to try out."
+msgstr "FreeDM 里没有怪物:它的地图是为玩家之间互相对战设计的。在这里单人游玩时,这些地图就是可以按自己的节奏探索的竞技场,里面堆满了武器、弹药和强化道具,可以随便试玩。"

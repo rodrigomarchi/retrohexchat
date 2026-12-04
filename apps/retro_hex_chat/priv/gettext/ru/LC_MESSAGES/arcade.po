@@ -81,11 +81,6 @@ msgstr "На поздних уровнях экономия боеприпасо
 msgid "Arcade session is no longer active"
 msgstr "Сессия в аркаде больше не активна"
 
-#: lib/retro_hex_chat/arcade/content/freedm.ex:33
-#, elixir-autogen, elixir-format
-msgid "Arena-style layouts mean enemies can come from any direction — stay moving."
-msgstr "Планировка в стиле арены означает, что враги могут появиться с любой стороны — не стойте на месте."
-
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:17
 #, elixir-autogen, elixir-format
 msgid "As Diermot, a young peasant, you must free Turnvale from Selena's grip. The Virtual Theatre system means NPCs follow their own schedules, walk around town independently, and react to events — groundbreaking for 1992 and still impressive today."
@@ -979,7 +974,7 @@ msgstr "Всё оружие новое и ведёт себя по-разном�
 msgid "These exclusive demo levels showcase Half-Life's revolutionary approach to FPS storytelling — no cutscenes, no interruptions, everything happens in real-time around you. Fight alien creatures and military forces while solving environmental puzzles."
 msgstr "Эти эксклюзивные демо-уровни показывают революционный подход Half-Life к повествованию в шутерах — никаких роликов, никаких перерывов, всё происходит вокруг вас в реальном времени. Сражайтесь с инопланетными существами и военными, решая головоломки с окружением."
 
-#: lib/retro_hex_chat/arcade/content/freedm.ex:37
+#: lib/retro_hex_chat/arcade/content/freedm.ex:33
 #, elixir-autogen, elixir-format
 msgid "These maps are great for testing weapons and practicing movement."
 msgstr ""
@@ -1100,11 +1095,6 @@ msgstr "Категория оружия"
 #, elixir-autogen, elixir-format
 msgid "What starts as a simple rescue mission quickly spirals into a plot involving a mad scientist, an army of dinosaur-human hybrids, and the fate of the entire Amazon. The game is packed with witty dialogue, clever puzzles, and laugh-out-loud humor."
 msgstr "То, что начинается как простая спасательная миссия, быстро превращается в историю о безумном учёном, армии гибридов динозавров и людей и судьбе всей Амазонки. Игра полна остроумных диалогов, хитроумных головоломок и юмора, от которого невозможно удержаться от смеха."
-
-#: lib/retro_hex_chat/arcade/content/freedm.ex:17
-#, elixir-autogen, elixir-format
-msgid "While originally created for multiplayer, FreeDM's maps work perfectly in single-player as exploration arenas. Each map is loaded with weapons, ammo, and power-ups — ideal for quick bursts of demon-slaying action."
-msgstr "Хотя карты FreeDM изначально создавались для многопользовательской игры, они отлично подходят и для одиночной как арены для исследования. На каждой карте полно оружия, боеприпасов и усилений — идеально для коротких вылазок с истреблением демонов."
 
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:15
 #, elixir-autogen, elixir-format
@@ -1438,7 +1428,17 @@ msgctxt "key"
 msgid "W / ↑"
 msgstr "W / ↑"
 
-#: lib/retro_hex_chat/arcade/content/doom_shareware.ex:50
+#: lib/retro_hex_chat/arcade/content/doom_shareware.ex:52
 #, elixir-autogen, elixir-format
 msgid "DOOM's shareware episode, © 1993 id Software, is served exactly as id Software shipped it. Its shareware license lets anyone copy it and give it away, never for money and never changed."
 msgstr "Условно-бесплатный эпизод DOOM, © 1993 id Software, распространяется в точности в том виде, в каком его выпустила id Software. Лицензия shareware разрешает всем копировать его и передавать другим, но никогда не за деньги и никогда в изменённом виде."
+
+#: lib/retro_hex_chat/arcade/content/licenses.ex:28
+#, elixir-autogen, elixir-format
+msgid "%{game} is made by the contributors to the Freedoom project and released under the BSD license: anyone may copy it and share it, keeping its copyright notice. It is served exactly as the project released it."
+msgstr "%{game} создан участниками проекта Freedoom и выпущен под лицензией BSD: любой может копировать его и делиться им, сохраняя уведомление об авторских правах. Он предоставляется ровно в том виде, в каком его выпустил проект."
+
+#: lib/retro_hex_chat/arcade/content/freedm.ex:17
+#, elixir-autogen, elixir-format
+msgid "FreeDM has no monsters: its maps are made for players fighting each other. Played alone here, they are arenas to explore at your own pace, loaded with weapons, ammo and power-ups to try out."
+msgstr "В FreeDM нет монстров: его карты созданы для сражений игроков друг с другом. Если играть здесь в одиночку, это арены, которые можно исследовать в своём темпе: на них полно оружия, боеприпасов и усилений, которые можно опробовать."
