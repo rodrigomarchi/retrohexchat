@@ -178,6 +178,30 @@ export const FREEDOOM_1: DoomEngineGame = {
   ],
 };
 
+/**
+ * Freedoom: Phase 2: one campaign, so its menus are New Game and the skill.
+ * Its MAP01 walk turns left into the room with the blue wall and stands
+ * firing at the soldiers that come at it: rehearsed twice.
+ */
+export const FREEDOOM_2: DoomEngineGame = {
+  id: "freedoom2",
+  menu: ["Escape", "Enter", "Enter"],
+  warp: "-warp&1&-skill&3",
+  route: [
+    ["w", 400],
+    ["w", 300],
+    ["ArrowLeft", 500],
+    ["w", 400],
+    ["Control", 250],
+    ["Control", 250],
+    ["Control", 250],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["ArrowRight", 400],
+    ["Control", 250],
+  ],
+};
+
 /** DOOM as Play opens it: the title screen, then its menus. */
 export const DOOM_TITLE = titleUrl(DOOM_GAME);
 
