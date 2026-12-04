@@ -27,11 +27,6 @@ msgstr ""
 msgid "Alert"
 msgstr "警报"
 
-#: lib/retro_hex_chat/chat/key_bindings.ex:447
-#, elixir-autogen, elixir-format
-msgid "Alt"
-msgstr "Alt"
-
 #: lib/retro_hex_chat/chat/sound_settings.ex:30
 #, elixir-autogen, elixir-format
 msgid "Beep"
@@ -81,11 +76,6 @@ msgstr "点击"
 #, elixir-autogen, elixir-format
 msgid "Conflict: %{first_action} and %{second_action} both bound to %{combo}"
 msgstr "冲突:%{first_action} 和 %{second_action} 都绑定到了 %{combo}"
-
-#: lib/retro_hex_chat/chat/key_bindings.ex:448
-#, elixir-autogen, elixir-format
-msgid "Ctrl"
-msgstr "Ctrl"
 
 #: lib/retro_hex_chat/chat/policy.ex:94
 #, elixir-autogen, elixir-format
@@ -265,11 +255,6 @@ msgstr "重复间隔已调整为最小值 %{min_repeat_interval} 秒。"
 #, elixir-autogen, elixir-format
 msgid "Ring"
 msgstr "铃声"
-
-#: lib/retro_hex_chat/chat/key_bindings.ex:449
-#, elixir-autogen, elixir-format
-msgid "Shift"
-msgstr "Shift"
 
 #: lib/retro_hex_chat/chat/key_bindings.ex:130
 #, elixir-autogen, elixir-format
@@ -675,3 +660,21 @@ msgstr "掷了骰子,得到 %{face}"
 #, elixir-autogen, elixir-format
 msgid "Text art can have at most %{lines} lines of %{columns} characters"
 msgstr "文本艺术最多只能有 %{lines} 行,每行 %{columns} 个字符"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:447
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:448
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:449
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"

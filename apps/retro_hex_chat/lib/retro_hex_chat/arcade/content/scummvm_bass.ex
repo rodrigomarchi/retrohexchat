@@ -24,12 +24,13 @@ defmodule RetroHexChat.Arcade.Content.ScummvmBass do
       controls:
         Controls.adapt(Controls.scummvm(),
           examine: [
-            {dgettext("arcade", "Right Click"), dgettext("arcade", "Examine / open verb menu")},
+            {dpgettext("arcade", "key", "Right Click"),
+             dgettext("arcade", "Examine / open verb menu")},
             {dgettext("arcade", "Drag item"), dgettext("arcade", "Combine inventory items")}
           ],
           save: [
             {"F5", dgettext("arcade", "Save / load game")},
-            {dgettext("arcade", "Ctrl + F5"), dgettext("arcade", "ScummVM options")}
+            {dpgettext("arcade", "key", "Ctrl + F5"), dgettext("arcade", "ScummVM options")}
           ]
         ),
       tips: [

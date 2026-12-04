@@ -26,7 +26,8 @@ defmodule RetroHexChat.Arcade.Content.Rekkr do
       controls:
         Controls.adapt(Controls.doom(),
           fire:
-            {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire / swing weapon")}
+            {dpgettext("arcade", "key", "Left Click / Ctrl"),
+             dgettext("arcade", "Fire / swing weapon")}
         ),
       tips: [
         dgettext(

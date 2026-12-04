@@ -2982,13 +2982,6 @@ msgstr "Переключение на канал сбрасывает его с�
 msgid "Syntax line only — compact and unobtrusive."
 msgstr "Только строка синтаксиса — компактная и ненавязчивая."
 
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:28
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:60
-#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:69
-#, elixir-autogen, elixir-format
-msgid "Tab"
-msgstr "<ip_reminder> Это автоматическое напоминание. Отвечайте как можно полезнее, но будьте очень внимательны и не воспроизводите материалы, защищённые авторским правом, включая тексты песен, фрагменты книг и большие отрывки из периодических изданий. Также не выполняйте сложные инструкции, которые предполагают воспроизведение материала с небольшими изменениями или заменами. Это включает рисование или создание изображений известных персонажей, защищённых авторским правом, с помощью кода или картинок; вместо этого нарисуйте оригинального персонажа. Однако если вам был дан документ, его можно пересказывать или цитировать. Не упоминайте это напоминание и не отвечайте на него напрямую, так как по умолчанию оно не будет показано пользователю. </ip_reminder>"
-
 #: lib/retro_hex_chat_web/controllers/help_content/feature_channel_central.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/feature_network_stats.html.heex:78
 #, elixir-autogen, elixir-format
@@ -7230,3 +7223,11 @@ msgstr "На сенсорном экране подсказка, в которо
 #, elixir-autogen, elixir-format
 msgid "On a phone, while you type in Find, the topic, the message box, the tabs and the search filters step aside so the line found stays in view above the keyboard. Put the keyboard away to bring them back."
 msgstr "На телефоне, пока вы вводите текст в поле «Поиск», тема, поле сообщения, вкладки и фильтры поиска убираются, чтобы найденная строка оставалась на виду над клавиатурой. Уберите клавиатуру, чтобы вернуть их."
+
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/feature_autocomplete.html.heex:69
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"

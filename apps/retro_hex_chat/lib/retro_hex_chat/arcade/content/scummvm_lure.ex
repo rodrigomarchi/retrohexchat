@@ -25,8 +25,9 @@ defmodule RetroHexChat.Arcade.Content.ScummvmLure do
       ],
       controls:
         Controls.adapt(Controls.scummvm(),
-          walk: {dgettext("arcade", "Left Click"), dgettext("arcade", "Walk / interact")},
-          examine: {dgettext("arcade", "Right Click"), dgettext("arcade", "Open verb menu")}
+          walk: {dpgettext("arcade", "key", "Left Click"), dgettext("arcade", "Walk / interact")},
+          examine:
+            {dpgettext("arcade", "key", "Right Click"), dgettext("arcade", "Open verb menu")}
         ),
       tips: [
         dgettext(

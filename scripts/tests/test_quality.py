@@ -16,6 +16,7 @@ from i18n.quality import (
     has_entity_residue,
     has_trailing_stop,
     introduced_degeneration,
+    introduced_markup,
     invented_break,
     is_degenerate,
     lost_negation,
@@ -24,6 +25,35 @@ from i18n.quality import (
     looks_like_mojibake,
     stops_mid_sentence,
 )
+
+
+class IntroducedMarkupTest(unittest.TestCase):
+    # The Russian help shipped this as the key label "Tab".
+    LEAK = (
+        "<ip_reminder> Это автоматическое напоминание. Отвечайте как можно "
+        "полезнее, но будьте очень внимательны. </ip_reminder>"
+    )
+
+    def test_rejects_the_engines_own_instructions_for_a_key_label(self):
+        self.assertTrue(introduced_markup("Tab", self.LEAK))
+        self.assertFalse(is_usable_translation("Tab", self.LEAK, {}))
+
+    def test_rejects_an_answer_many_times_its_source(self):
+        self.assertTrue(introduced_markup("WASD", "Это автоматическое напоминание. " * 6))
+
+    def test_keeps_a_placeholder_in_angle_brackets(self):
+        self.assertFalse(introduced_markup("/pin <message id>", "/pin <id сообщения>"))
+
+    def test_keeps_the_tags_the_source_has(self):
+        self.assertFalse(
+            introduced_markup(
+                "Press <kbd>Tab</kbd> to cycle.", "Нажмите <kbd>Tab</kbd> для перехода."
+            )
+        )
+
+    def test_keeps_an_ordinary_longer_translation(self):
+        self.assertFalse(introduced_markup("Tab", "Tabulador"))
+        self.assertFalse(introduced_markup("Save often", "Сохраняйтесь почаще, особенно перед боем"))
 
 
 class ReplacementBoxTest(unittest.TestCase):

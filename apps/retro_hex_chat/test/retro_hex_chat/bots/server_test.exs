@@ -789,6 +789,8 @@ defmodule RetroHexChat.Bots.ServerTest do
     test "a newcomer is welcomed, then told about the game, once an hour" do
       {:ok, _pid} = Supervisor.start_bot(@game_bot)
       assert_receive %{event: "new_message", payload: %{author: "Scoreboard"}}, 2000
+      {:ok, _} = RetroHexChat.Channels.Server.join("#hex-pong", "regular")
+      {:ok, _} = RetroHexChat.Channels.Server.send_message("#hex-pong", "regular", "gg all")
 
       {:ok, _} = RetroHexChat.Channels.Server.join("#hex-pong", "newcomer")
 
@@ -805,6 +807,22 @@ defmodule RetroHexChat.Bots.ServerTest do
       # lines are not told twice within the hour.
       assert_receive %{event: "new_notice", payload: %{author: "Scoreboard"}}, 2000
       refute Enum.any?(notices_within(300), &(&1 =~ "Hex Pong: "))
+    end
+
+    test "a newcomer arriving under the introduction is not told the game again" do
+      {:ok, _pid} = Supervisor.start_bot(@game_bot)
+
+      assert_receive %{event: "new_message", payload: %{author: "Scoreboard", content: intro}},
+                     2000
+
+      {:ok, _} = RetroHexChat.Channels.Server.join("#hex-pong", "newcomer")
+
+      # The introduction is the room's latest line and already says what the
+      # game is; only the greeter's welcome and the week come privately.
+      assert [welcome, week] = notices_within(1000)
+      assert welcome == "Welcome to #hex-pong, newcomer."
+      assert week =~ "This week's challenge is"
+      assert intro =~ "Hex Pong: "
     end
 
     defp notices_within(ms) do

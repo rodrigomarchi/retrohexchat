@@ -444,9 +444,9 @@ defmodule RetroHexChat.Chat.KeyBindings do
   defp normalize_key(key) when byte_size(key) == 1, do: String.downcase(key)
   defp normalize_key(key), do: key
 
-  defp modifier_label(:alt), do: dgettext("chat", "Alt")
-  defp modifier_label(:ctrl), do: dgettext("chat", "Ctrl")
-  defp modifier_label(:shift), do: dgettext("chat", "Shift")
+  defp modifier_label(:alt), do: dpgettext("chat", "key", "Alt")
+  defp modifier_label(:ctrl), do: dpgettext("chat", "key", "Ctrl")
+  defp modifier_label(:shift), do: dpgettext("chat", "key", "Shift")
 
   defp format_key(key) when byte_size(key) == 1, do: String.upcase(key)
   defp format_key(key), do: key

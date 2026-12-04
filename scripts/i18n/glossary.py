@@ -1120,6 +1120,58 @@ def source_of(term: str) -> str:
     return term.rsplit(CONTEXT_SEPARATOR, 1)[-1]
 
 
+# The keys and buttons a control table names, each as that language's own
+# keyboard prints it. Bare, these came back as words: "Shift" as "Deslocar"
+# and "Сдвиг", "Tab" as "Página" and "onglet", "Run" beside them as "Executar".
+# fmt: off
+_KEY_NAMES = {
+    "Shift":       ("Shift", "Shift", "Mayús", "Maj", "Umschalt", "Maiusc", "Shift", "Shift", "Shift", "Shift", "Shift", "Shift", "Shift"),
+    "Ctrl":        ("Ctrl", "Ctrl", "Ctrl", "Ctrl", "Strg", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl"),
+    "Alt":         ("Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt", "Alt"),
+    "Esc":         ("Esc", "Esc", "Esc", "Échap", "Esc", "Esc", "Esc", "Esc", "Esc", "Esc", "Esc", "Esc", "Esc"),
+    "Tab":         ("Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab"),
+    "Caps Lock":   ("Caps Lock", "Caps Lock", "Bloq Mayús", "Verr. Maj", "Feststelltaste", "Bloc Maiusc", "Caps Lock", "Caps Lock", "Caps Lock", "Caps Lock", "Caps Lock", "Caps Lock", "Caps Lock"),
+    "F5":          ("F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5"),
+    "WASD":        ("WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD", "WASD"),
+    "W / ↑":       ("W / ↑",) * 13,
+    "S / ↓":       ("S / ↓",) * 13,
+    "Mouse":       ("Mouse", "Rato", "Ratón", "Souris", "Maus", "Mouse", "Muis", "Mysz", "Мышь", "Mouse", "マウス", "鼠标", "滑鼠"),
+    "Left Click":  ("Clique esquerdo", "Clique esquerdo", "Clic izquierdo", "Clic gauche", "Linksklick", "Clic sinistro", "Linkerklik", "Lewy przycisk myszy", "Левая кнопка мыши", "Klik kiri", "左クリック", "鼠标左键", "滑鼠左鍵"),
+    "Right Click": ("Clique direito", "Clique direito", "Clic derecho", "Clic droit", "Rechtsklick", "Clic destro", "Rechterklik", "Prawy przycisk myszy", "Правая кнопка мыши", "Klik kanan", "右クリック", "鼠标右键", "滑鼠右鍵"),
+}
+_OR = ("ou", "ou", "o", "ou", "oder", "o", "of", "lub", "или", "atau", "または", "或", "或")
+# fmt: on
+_KEY_NAMES["Left click"] = _KEY_NAMES["Left Click"]
+_KEY_NAMES["Right click"] = _KEY_NAMES["Right Click"]
+_KEY_NAMES["Space"] = _CONTEXT_ROWS[("key", "Space")]
+_KEY_NAMES["Enter"] = _CONTEXT_ROWS[("key", "Enter")]
+
+
+def _keys(*parts: str) -> tuple[str, ...]:
+    """A combination's row, from its keys' rows: "or" is the language's, the
+    rest of the punctuation stays."""
+    return tuple(
+        "".join(
+            _OR[index] if part == "or" else _KEY_NAMES[part][index] if part in _KEY_NAMES else part
+            for part in parts
+        )
+        for index in range(len(LOCALE_ORDER))
+    )
+
+
+_KEY_COMBINATIONS = {
+    "Left Click / Ctrl": _keys("Left Click", " / ", "Ctrl"),
+    "Left Click / Enter": _keys("Left Click", " / ", "Enter"),
+    "Ctrl + F5": _keys("Ctrl", " + ", "F5"),
+    "Ctrl+F5": _keys("Ctrl", "+", "F5"),
+    "Space / Shift": _keys("Space", " / ", "Shift"),
+    "Alt + ← / → or , / .": _keys("Alt", " + ← / → ", "or", " , / ."),
+}
+
+_CONTEXT_ROWS.update(
+    {("key", name): row for name, row in {**_KEY_NAMES, **_KEY_COMBINATIONS}.items()}
+)
+
 _ROWS.update({key(msgid, msgctxt): row for (msgctxt, msgid), row in _CONTEXT_ROWS.items()})
 
 # The product's own names, as each language writes them (`names.py`), are

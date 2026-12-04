@@ -25,7 +25,7 @@ defmodule RetroHexChat.Arcade.Content.ScummvmDreamweb do
       ],
       controls:
         Controls.adapt(Controls.scummvm(),
-          walk: {dgettext("arcade", "Left Click"), dgettext("arcade", "Walk / interact")}
+          walk: {dpgettext("arcade", "key", "Left Click"), dgettext("arcade", "Walk / interact")}
         ),
       tips: [
         dgettext(

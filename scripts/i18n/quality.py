@@ -150,6 +150,34 @@ def is_boilerplate_answer(source: str, translated: str) -> bool:
     return needs is not None and not any(word in source.lower() for word in needs)
 
 
+# A tag the source does not have. The Claude engine once answered the key
+# label "Tab" (and "WASD") with a block of its own instructions wrapped in
+# `<ip_reminder>…</ip_reminder>`, and that block shipped in the Russian help.
+TAG = re.compile(r"</?([A-Za-z_][\w:-]*)[^<>]*>")
+
+# How much longer than its source a translation can be before it is something
+# else: no language takes a dozen times the characters, and below the floor a
+# short label's ratio says nothing.
+RUNAWAY_RATIO = 12
+RUNAWAY_FLOOR = 150
+
+
+def introduced_markup(source: str, translated: str) -> bool:
+    """True when the output carries text the source never asked for.
+
+    A tag in a source that has none, or an answer many times the source's
+    length, is the engine talking, not translating.
+    """
+    # A source with angle brackets of its own (`/pin <message id>`, markup)
+    # has its brackets translated with it; only the length can tell there.
+    if "<" not in source and TAG.search(translated):
+        return True
+
+    return len(translated) > RUNAWAY_FLOOR and len(translated) > RUNAWAY_RATIO * max(
+        len(source), 1
+    )
+
+
 def is_usable_translation(source: str, translated: str, replacements: dict[str, str]) -> bool:
     """Reject output we would rather not ship at all.
 
@@ -170,6 +198,9 @@ def is_usable_translation(source: str, translated: str, replacements: dict[str, 
         return False
 
     if introduced_replacement_box(source, translated):
+        return False
+
+    if introduced_markup(source, translated):
         return False
 
     if stops_mid_sentence(source, translated):

@@ -9,7 +9,7 @@ defmodule RetroHexChat.Arcade.Content.Controls do
   its engine's table and `adapt/2`s what differs — one row reworded, one
   dropped, a few inserted.
 
-      Controls.adapt(Controls.doom(), fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire Zorcher")})
+      Controls.adapt(Controls.doom(), fire: {dpgettext("arcade", "key", "Left Click / Ctrl"), dgettext("arcade", "Fire Zorcher")})
 
   A row is `{keys, action}`; the texts are translated when the sheet is built.
   """
@@ -45,17 +45,18 @@ defmodule RetroHexChat.Arcade.Content.Controls do
       backward: {"S", dgettext("arcade", "Move backward")},
       turn: {"← / →", dgettext("arcade", "Turn left / right")},
       strafe: {"A / D", dgettext("arcade", "Strafe left / right")},
-      aim: {dgettext("arcade", "Mouse"), dgettext("arcade", "Turn")},
-      fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
+      aim: {dpgettext("arcade", "key", "Mouse"), dgettext("arcade", "Turn")},
+      fire: {dpgettext("arcade", "key", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
       mouse_strafe:
-        {dgettext("arcade", "Right Click"), dgettext("arcade", "Strafe with the mouse (hold)")},
-      use: {dgettext("arcade", "Space"), dgettext("arcade", "Use / open doors")},
-      run: {dgettext("arcade", "Shift"), dgettext("arcade", "Run (hold)")},
-      always_run: {dgettext("arcade", "Caps Lock"), dgettext("arcade", "Always run")},
+        {dpgettext("arcade", "key", "Right Click"),
+         dgettext("arcade", "Strafe with the mouse (hold)")},
+      use: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Use / open doors")},
+      run: {dpgettext("arcade", "key", "Shift"), dgettext("arcade", "Run (hold)")},
+      always_run: {dpgettext("arcade", "key", "Caps Lock"), dgettext("arcade", "Always run")},
       weapons: {"1–7", dgettext("arcade", "Select weapon")},
       map: {"Tab", dgettext("arcade", "Toggle automap")},
       save: {"F6 / F9", dgettext("arcade", "Quicksave / quickload")},
-      menu: {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
+      menu: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Menu")}
     ]
   end
 
@@ -67,20 +68,20 @@ defmodule RetroHexChat.Arcade.Content.Controls do
   @spec quake() :: keyword(row())
   def quake do
     [
-      forward: {dgettext("arcade", "W / ↑"), dgettext("arcade", "Move forward")},
-      backward: {dgettext("arcade", "S / ↓"), dgettext("arcade", "Move backward")},
+      forward: {dpgettext("arcade", "key", "W / ↑"), dgettext("arcade", "Move forward")},
+      backward: {dpgettext("arcade", "key", "S / ↓"), dgettext("arcade", "Move backward")},
       strafe: {"A / D", dgettext("arcade", "Strafe left / right")},
       turn: {"← / →", dgettext("arcade", "Turn left / right")},
-      aim: {dgettext("arcade", "Mouse"), dgettext("arcade", "Aim / look")},
-      fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
-      jump: {dgettext("arcade", "Space"), dgettext("arcade", "Jump")},
+      aim: {dpgettext("arcade", "key", "Mouse"), dgettext("arcade", "Aim / look")},
+      fire: {dpgettext("arcade", "key", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
+      jump: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Jump")},
       swim_up: {"E", dgettext("arcade", "Swim up")},
       swim_down: {"C", dgettext("arcade", "Swim down")},
-      walk: {dgettext("arcade", "Shift"), dgettext("arcade", "Walk (hold)")},
+      walk: {dpgettext("arcade", "key", "Shift"), dgettext("arcade", "Walk (hold)")},
       next_weapon: {"Q", dgettext("arcade", "Next weapon")},
       weapons: {"1–8", dgettext("arcade", "Select weapon")},
       scores: {"Tab", dgettext("arcade", "Show scores")},
-      menu: {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
+      menu: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Menu")}
     ]
   end
 
@@ -91,21 +92,23 @@ defmodule RetroHexChat.Arcade.Content.Controls do
       move: {"↑ / ↓", dgettext("arcade", "Move forward / backward")},
       turn: {"← / →", dgettext("arcade", "Turn left / right")},
       strafe:
-        {dgettext("arcade", "Alt + ← / → or , / ."), dgettext("arcade", "Strafe left / right")},
-      aim: {dgettext("arcade", "Mouse"), dgettext("arcade", "Aim / look")},
-      fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
+        {dpgettext("arcade", "key", "Alt + ← / → or , / ."),
+         dgettext("arcade", "Strafe left / right")},
+      aim: {dpgettext("arcade", "key", "Mouse"), dgettext("arcade", "Aim / look")},
+      fire: {dpgettext("arcade", "key", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
       mouse_strafe:
-        {dgettext("arcade", "Right Click"), dgettext("arcade", "Strafe with the mouse (hold)")},
-      jump: {dgettext("arcade", "Space"), dgettext("arcade", "Jump")},
+        {dpgettext("arcade", "key", "Right Click"),
+         dgettext("arcade", "Strafe with the mouse (hold)")},
+      jump: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Jump")},
       crouch: {"C", dgettext("arcade", "Crouch")},
-      run: {dgettext("arcade", "Shift"), dgettext("arcade", "Run (hold)")},
+      run: {dpgettext("arcade", "key", "Shift"), dgettext("arcade", "Run (hold)")},
       weapons: {"1–0", dgettext("arcade", "Select weapon")},
       next_weapon: {"/", dgettext("arcade", "Next weapon")},
       inventory: {"Tab", dgettext("arcade", "Inventory")},
       use_item: {dpgettext("arcade", "key", "Enter"), dgettext("arcade", "Use inventory item")},
       help: {"F1", dgettext("arcade", "Mission objectives (help computer)")},
       save: {"F6 / F9", dgettext("arcade", "Quicksave / quickload")},
-      menu: {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
+      menu: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Menu")}
     ]
   end
 
@@ -116,12 +119,13 @@ defmodule RetroHexChat.Arcade.Content.Controls do
       move: {"↑ / ↓", dgettext("arcade", "Move forward / backward")},
       turn: {"← / →", dgettext("arcade", "Turn left / right")},
       strafe:
-        {dgettext("arcade", "Alt + ← / → or , / ."), dgettext("arcade", "Strafe left / right")},
-      fire: {dgettext("arcade", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
-      use: {dgettext("arcade", "Space"), dgettext("arcade", "Open doors / use")},
-      run: {dgettext("arcade", "Shift"), dgettext("arcade", "Run (hold)")},
+        {dpgettext("arcade", "key", "Alt + ← / → or , / ."),
+         dgettext("arcade", "Strafe left / right")},
+      fire: {dpgettext("arcade", "key", "Left Click / Ctrl"), dgettext("arcade", "Fire weapon")},
+      use: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Open doors / use")},
+      run: {dpgettext("arcade", "key", "Shift"), dgettext("arcade", "Run (hold)")},
       weapons: {"1–4", dgettext("arcade", "Select weapon")},
-      menu: {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
+      menu: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Menu")}
     ]
   end
 
@@ -129,23 +133,24 @@ defmodule RetroHexChat.Arcade.Content.Controls do
   @spec halflife() :: keyword(row())
   def halflife do
     [
-      forward: {dgettext("arcade", "W / ↑"), dgettext("arcade", "Move forward")},
-      backward: {dgettext("arcade", "S / ↓"), dgettext("arcade", "Move backward")},
+      forward: {dpgettext("arcade", "key", "W / ↑"), dgettext("arcade", "Move forward")},
+      backward: {dpgettext("arcade", "key", "S / ↓"), dgettext("arcade", "Move backward")},
       strafe: {"A / D", dgettext("arcade", "Strafe left / right")},
       turn: {"← / →", dgettext("arcade", "Turn left / right")},
-      aim: {dgettext("arcade", "Mouse"), dgettext("arcade", "Aim / look")},
-      fire: {dgettext("arcade", "Left Click / Enter"), dgettext("arcade", "Primary fire")},
-      alt_fire: {dgettext("arcade", "Right Click"), dgettext("arcade", "Secondary fire")},
+      aim: {dpgettext("arcade", "key", "Mouse"), dgettext("arcade", "Aim / look")},
+      fire:
+        {dpgettext("arcade", "key", "Left Click / Enter"), dgettext("arcade", "Primary fire")},
+      alt_fire: {dpgettext("arcade", "key", "Right Click"), dgettext("arcade", "Secondary fire")},
       use: {"Tab", dgettext("arcade", "Use / interact")},
-      jump: {dgettext("arcade", "Space"), dgettext("arcade", "Jump")},
-      duck: {dgettext("arcade", "Ctrl"), dgettext("arcade", "Duck (hold)")},
-      walk: {dgettext("arcade", "Shift"), dgettext("arcade", "Walk (hold)")},
+      jump: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Jump")},
+      duck: {dpgettext("arcade", "key", "Ctrl"), dgettext("arcade", "Duck (hold)")},
+      walk: {dpgettext("arcade", "key", "Shift"), dgettext("arcade", "Walk (hold)")},
       reload: {"R", dgettext("arcade", "Reload")},
       weapons: {"1–5", dgettext("arcade", "Weapon category")},
       last_weapon: {"Q", dgettext("arcade", "Last weapon used")},
       flashlight: {"F", dgettext("arcade", "Flashlight toggle")},
       save: {"F6 / F7", dgettext("arcade", "Quicksave / quickload")},
-      menu: {dgettext("arcade", "Esc"), dgettext("arcade", "Menu")}
+      menu: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Menu")}
     ]
   end
 
@@ -153,11 +158,13 @@ defmodule RetroHexChat.Arcade.Content.Controls do
   @spec scummvm() :: keyword(row())
   def scummvm do
     [
-      walk: {dgettext("arcade", "Left Click"), dgettext("arcade", "Walk / interact with object")},
-      examine: {dgettext("arcade", "Right Click"), dgettext("arcade", "Examine object")},
+      walk:
+        {dpgettext("arcade", "key", "Left Click"),
+         dgettext("arcade", "Walk / interact with object")},
+      examine: {dpgettext("arcade", "key", "Right Click"), dgettext("arcade", "Examine object")},
       save: {"F5", dgettext("arcade", "Save / load game")},
-      skip_cutscene: {dgettext("arcade", "Esc"), dgettext("arcade", "Skip cutscene")},
-      pause: {dgettext("arcade", "Space"), dgettext("arcade", "Pause game")},
+      skip_cutscene: {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Skip cutscene")},
+      pause: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Pause game")},
       skip_line: {".", dgettext("arcade", "Skip dialogue line")}
     ]
   end

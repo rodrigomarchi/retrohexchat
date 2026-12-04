@@ -157,3 +157,28 @@ class CatalogsMatchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KeyNamesTest(unittest.TestCase):
+    """A control table's keys, as each keyboard prints them, never as words."""
+
+    def curated(self, locale_code: str, name: str) -> str:
+        return glossary.for_locale(locale_code)[glossary.key(name, "key")]
+
+    def test_shift_is_the_key_not_a_movement(self):
+        # Bare, "Shift" came back as "Deslocar" in pt_BR and "Сдвиг" in ru.
+        self.assertEqual(self.curated("pt_BR", "Shift"), "Shift")
+        self.assertEqual(self.curated("ru", "Shift"), "Shift")
+        self.assertEqual(self.curated("de", "Shift"), "Umschalt")
+
+    def test_tab_is_the_key_not_a_page(self):
+        # Bare, "Tab" came back as "Página" and "onglet".
+        self.assertEqual(self.curated("pt_BR", "Tab"), "Tab")
+        self.assertEqual(self.curated("fr", "Tab"), "Tab")
+
+    def test_a_combination_is_built_from_its_keys(self):
+        self.assertEqual(self.curated("de", "Left Click / Ctrl"), "Linksklick / Strg")
+        self.assertEqual(self.curated("fr", "Left Click / Enter"), "Clic gauche / Entrée")
+        self.assertEqual(
+            self.curated("pl", "Alt + ← / → or , / ."), "Alt + ← / → lub , / ."
+        )

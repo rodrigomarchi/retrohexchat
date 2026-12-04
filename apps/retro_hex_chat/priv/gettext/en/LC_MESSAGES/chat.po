@@ -26,11 +26,6 @@ msgstr "Active timers:\n"
 msgid "Alert"
 msgstr "Alert"
 
-#: lib/retro_hex_chat/chat/key_bindings.ex:447
-#, elixir-autogen, elixir-format
-msgid "Alt"
-msgstr "Alt"
-
 #: lib/retro_hex_chat/chat/sound_settings.ex:30
 #, elixir-autogen, elixir-format
 msgid "Beep"
@@ -80,11 +75,6 @@ msgstr "Click"
 #, elixir-autogen, elixir-format
 msgid "Conflict: %{first_action} and %{second_action} both bound to %{combo}"
 msgstr "Conflict: %{first_action} and %{second_action} both bound to %{combo}"
-
-#: lib/retro_hex_chat/chat/key_bindings.ex:448
-#, elixir-autogen, elixir-format
-msgid "Ctrl"
-msgstr "Ctrl"
 
 #: lib/retro_hex_chat/chat/policy.ex:94
 #, elixir-autogen, elixir-format
@@ -264,11 +254,6 @@ msgstr "Repeat interval clamped to minimum %{min_repeat_interval} seconds."
 #, elixir-autogen, elixir-format
 msgid "Ring"
 msgstr "Ring"
-
-#: lib/retro_hex_chat/chat/key_bindings.ex:449
-#, elixir-autogen, elixir-format
-msgid "Shift"
-msgstr "Shift"
 
 #: lib/retro_hex_chat/chat/key_bindings.ex:130
 #, elixir-autogen, elixir-format
@@ -677,3 +662,21 @@ msgstr "threw the dice and got %{face}"
 #, elixir-autogen, elixir-format
 msgid "Text art can have at most %{lines} lines of %{columns} characters"
 msgstr "Text art can have at most %{lines} lines of %{columns} characters"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:447
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:448
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: lib/retro_hex_chat/chat/key_bindings.ex:449
+#, elixir-autogen, elixir-format
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"

@@ -68,7 +68,7 @@ defmodule RetroHexChat.Bots.Capabilities.Game do
     now = System.monotonic_time(:millisecond)
 
     with false <- recently?(welcomed, key, now),
-         [_ | _] = lines <- RoomFacts.welcome(ctx.channel) do
+         [_ | _] = lines <- untold(RoomFacts.welcome(ctx.channel), ctx.channel) do
       outputs = Enum.map(lines, &private(signed(&1, ctx), nickname))
       {:multi_output, outputs, %{welcomed: welcomed |> prune(now) |> Map.put(key, now)}}
     else
@@ -157,6 +157,19 @@ defmodule RetroHexChat.Bots.Capabilities.Game do
     do: get_in(server_state, [:channels, channel, :enabled]) != false
 
   defp silent?(channel), do: ChatQueries.list_messages(channel, limit: 1).items == []
+
+  # Somebody arriving right under the room's introduction reads it there, as
+  # the room's latest line: the welcome leaves out what that line already
+  # says, so the game is not described to them twice in a row.
+  defp untold(lines, channel) do
+    case ChatQueries.list_messages(channel, limit: 1).items do
+      [%{content: latest}] when is_binary(latest) ->
+        Enum.reject(lines, &String.contains?(latest, &1))
+
+      _nothing_said ->
+        lines
+    end
+  end
 
   defp recently?(welcomed, key, now) do
     case Map.get(welcomed, key) do

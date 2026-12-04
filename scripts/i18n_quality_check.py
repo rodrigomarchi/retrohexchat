@@ -32,6 +32,7 @@ from i18n.quality import (  # noqa: E402
     find_shared_headings,
     has_entity_residue,
     introduced_degeneration,
+    introduced_markup,
     invented_break,
     lost_negation,
     looks_like_mojibake,
@@ -117,6 +118,7 @@ def check_locale(code: str, args: argparse.Namespace) -> int:
     unnegated: list[tuple[str, str]] = []
     entities: list[tuple[str, str]] = []
     misplaced_counts: list[tuple[str, str]] = []
+    leaked: list[tuple[str, str]] = []
     curated = glossary.for_locale(code)
     plural_forms = next(
         (locale.plural_forms for locale in locales.enabled_locales() if locale.code == code), ""
@@ -133,6 +135,9 @@ def check_locale(code: str, args: argparse.Namespace) -> int:
 
             if has_sentinel_residue(translated):
                 residue.append((source, translated))
+
+            if introduced_markup(source, translated):
+                leaked.append((source, translated))
 
             # A label with a context is curated by its context's row, never by
             # the bare row of the same English word ("Office" the tab, "Office"
@@ -178,6 +183,7 @@ def check_locale(code: str, args: argparse.Namespace) -> int:
         + len(unnegated)
         + len(entities)
         + len(misplaced_counts)
+        + len(leaked)
         + sum(len(sources) for sources in collapses.values())
         + sum(len(sources) for sources in headings.values())
     )
@@ -190,6 +196,7 @@ def check_locale(code: str, args: argparse.Namespace) -> int:
     report_grouped("injected heading", "headings", headings, args.max_examples)
     report_simple("degenerate", degenerate, args.max_examples)
     report_simple("residue", residue, args.max_examples)
+    report_simple("engine's own text", leaked, args.max_examples)
     report_simple("glossary drift", drifted, args.max_examples)
     report_simple("mojibake", mojibake, args.max_examples)
     report_simple("invented line break", broken_lines, args.max_examples)
