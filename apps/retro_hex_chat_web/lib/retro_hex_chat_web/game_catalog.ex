@@ -49,6 +49,14 @@ defmodule RetroHexChatWeb.GameCatalog do
           og_height: pos_integer()
         }
   @type mode :: %{id: String.t(), name: String.t(), tagline: String.t()}
+  @typedoc "An arcade game's licence section: `Content.license()` plus its full file's `url`."
+  @type license :: %{
+          data: String.t(),
+          engine: String.t(),
+          engine_license: String.t(),
+          source_url: String.t(),
+          url: String.t()
+        }
   @type category :: Arcade.category() | Games.category()
   @type group :: %{
           category: category(),
@@ -67,6 +75,7 @@ defmodule RetroHexChatWeb.GameCatalog do
           about: [String.t()],
           keys: [{String.t(), String.t()}],
           tips: [String.t()],
+          license: license() | nil,
           modes: [mode()],
           category: category(),
           engine: atom() | nil,
@@ -206,6 +215,7 @@ defmodule RetroHexChatWeb.GameCatalog do
         about: sheet.about,
         keys: sheet.controls,
         tips: sheet.tips,
+        license: license(game, sheet),
         modes: [],
         category: Arcade.category(game),
         engine: game.engine,
@@ -235,6 +245,7 @@ defmodule RetroHexChatWeb.GameCatalog do
         about: [],
         keys: [],
         tips: [],
+        license: nil,
         modes: modes,
         category: Games.category(game.id),
         engine: nil,
@@ -267,6 +278,9 @@ defmodule RetroHexChatWeb.GameCatalog do
 
   # A game without written content still has a sheet: its description is
   # the About.
+  defp license(game, %{license: license}), do: Map.put(license, :url, Arcade.license_url(game))
+  defp license(_game, _sheet), do: nil
+
   defp sheet(game) do
     case Content.get_content(game.id) do
       {:ok, content} -> content

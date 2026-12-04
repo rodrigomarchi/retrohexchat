@@ -906,6 +906,12 @@ _ROWS = {
     "Colour blocks":  ("Blocos coloridos", "Blocos coloridos", "Bloques de color", "Blocs de couleur", "Farbblöcke", "Blocchi di colore", "Kleurblokken", "Kolorowe bloki", "Цветные блоки", "Blok warna", "カラーブロック", "彩色方块", "彩色方塊"),
     "Characters":     ("Caracteres", "Caracteres", "Caracteres", "Caractères", "Zeichen", "Caratteri", "Tekens", "Znaki", "Символы", "Karakter", "文字", "字符", "字元"),
     "Save as PNG":    ("Salvar como PNG", "Guardar como PNG", "Guardar como PNG", "Enregistrer en PNG", "Als PNG speichern", "Salva come PNG", "Opslaan als PNG", "Zapisz jako PNG", "Сохранить как PNG", "Simpan sebagai PNG", "PNGで保存", "另存为 PNG", "另存為 PNG"),
+    # ── An arcade game's licence section ─────────────────────
+    # A fieldset legend and two link labels on the game's sheet: "source" is
+    # a program's source code, never a news source or a water spring.
+    "License & Credits":  ("Licença e créditos", "Licença e créditos", "Licencia y créditos", "Licence et crédits", "Lizenz und Mitwirkende", "Licenza e crediti", "Licentie en credits", "Licencja i autorzy", "Лицензия и авторы", "Lisensi dan kredit", "ライセンスとクレジット", "许可与致谢", "授權與致謝"),
+    "Source code":        ("Código-fonte", "Código-fonte", "Código fuente", "Code source", "Quellcode", "Codice sorgente", "Broncode", "Kod źródłowy", "Исходный код", "Kode sumber", "ソースコード", "源代码", "原始碼"),
+    "Full license texts": ("Textos completos das licenças", "Textos completos das licenças", "Textos completos de las licencias", "Textes complets des licences", "Vollständige Lizenztexte", "Testi completi delle licenze", "Volledige licentieteksten", "Pełne teksty licencji", "Полные тексты лицензий", "Teks lisensi lengkap", "ライセンス全文", "完整许可文本", "完整授權文字"),
     # ── A toast's title ───────────────────────────────────────
     # The small window that says "Copied!" or offers a tip is titled with one
     # word, and the engine has no sentence to read it in.

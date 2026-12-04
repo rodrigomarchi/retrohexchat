@@ -129,6 +129,26 @@ defmodule RetroHexChatWeb.GamesCatalogTest do
       assert Floki.find(solitaire, ~s([data-testid="game-controls-touch"])) == []
     end
 
+    test "says why an arcade game may be given away, with its engine's source and the full texts",
+         %{conn: conn} do
+      document = document(conn, "/games/doom-shareware")
+
+      assert [license] = Floki.find(document, ~s([data-testid="game-license"]))
+      assert Floki.text(license) =~ "id Software"
+      assert Floki.text(license) =~ "GNU GPL"
+
+      assert Floki.attribute(license, ~s([data-testid="game-license-source"]), "href") == [
+               "https://github.com/GMH-Code/Dwasm/tree/ddf0347a4fc115b11ffb1c5710768b7c47c46698"
+             ]
+
+      assert [file] = Floki.attribute(license, ~s([data-testid="game-license-file"]), "href")
+      assert file =~ ~r{/arcade/licenses/doom_shareware\.txt$}
+
+      # A game whose terms are not checked yet shows no section rather than a guess.
+      assert conn |> document("/games/hex-pong") |> Floki.find(~s([data-testid="game-license"])) ==
+               []
+    end
+
     test "is titled for the search it answers and canonical to itself", %{conn: conn} do
       document = document(conn, "/games/doom-shareware")
 

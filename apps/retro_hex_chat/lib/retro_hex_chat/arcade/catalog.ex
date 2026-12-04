@@ -460,6 +460,13 @@ defmodule RetroHexChat.Arcade.Catalog do
 
   def game_url(%{id: id}), do: "#{arcade_base_url()}/#{id}/index.html"
 
+  @doc """
+  The game's licence and credits file, served beside the games: its data's
+  terms, quoted, and every engine's licence and exact source.
+  """
+  @spec license_url(%{id: String.t()}) :: String.t()
+  def license_url(%{id: id}), do: "#{arcade_base_url()}/licenses/#{id}.txt"
+
   defp translate_game(game), do: CatalogText.translate(game, "arcade")
 
   defp arcade_base_url, do: Application.fetch_env!(:retro_hex_chat, :arcade_base_url)

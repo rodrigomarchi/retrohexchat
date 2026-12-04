@@ -44,7 +44,18 @@ defmodule RetroHexChat.Arcade.Content.DoomShareware do
           "arcade",
           "Strafe-running (forward + strafe simultaneously) makes you move ~40% faster than running straight."
         )
-      ]
+      ],
+      license: %{
+        data:
+          dgettext(
+            "arcade",
+            "DOOM's shareware episode, © 1993 id Software, is served exactly as id Software shipped it. Its shareware license lets anyone copy it and give it away, never for money and never changed."
+          ),
+        engine: "Dwasm (PrBoom+)",
+        engine_license: "GNU GPL v2+",
+        source_url:
+          "https://github.com/GMH-Code/Dwasm/tree/ddf0347a4fc115b11ffb1c5710768b7c47c46698"
+      }
     }
   end
 end

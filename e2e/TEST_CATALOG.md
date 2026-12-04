@@ -135,7 +135,7 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **779 Playwright `test()` cases**.
+- **780 Playwright `test()` cases**.
 - **721 documented flows**, 720 done, 1 not done.
 - **Every spec documents its own flows.**
 

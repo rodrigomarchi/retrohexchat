@@ -1,10 +1,11 @@
 defmodule RetroHexChatWeb.Components.UI.GameSheet do
   @moduledoc """
   An arcade game's sheet: its icon, name, line and engine, its screenshot
-  beside what it is, then its keys and its tips. The game's public page and
-  the in-app Arcade show this same sheet, so the game reads the same before
-  and after signing in; only the buttons differ, and they sit in the same
-  place — the `actions` slot, beside the name.
+  beside what it is, then its keys and its tips, and why it may be given away
+  (its licence, its engine's source, the full licence texts). The game's public
+  page and the in-app Arcade show this same sheet, so the game reads the same
+  before and after signing in; only the buttons differ, and they sit in the
+  same place — the `actions` slot, beside the name.
   """
   use RetroHexChatWeb.Component
 
@@ -95,6 +96,41 @@ defmodule RetroHexChatWeb.Components.UI.GameSheet do
           </ul>
         </fieldset>
       </div>
+
+      <fieldset
+        :if={@game.license}
+        class="retro-fieldset min-w-0 p-retro-8"
+        data-testid="game-license"
+      >
+        <legend class="px-retro-4 text-xs font-bold">
+          {dgettext("games", "License & Credits")}
+        </legend>
+        <p class="mb-retro-6 text-sm leading-relaxed">{@game.license.data}</p>
+        <p class="mb-retro-6 text-sm leading-relaxed">
+          {dgettext("games", "Engine: %{engine}, under the %{license}.",
+            engine: @game.license.engine,
+            license: @game.license.engine_license
+          )}
+          <.link
+            href={@game.license.source_url}
+            target="_blank"
+            rel="noopener"
+            class="underline"
+            data-testid="game-license-source"
+          >
+            {dgettext("games", "Source code")}
+          </.link>
+        </p>
+        <.link
+          href={@game.license.url}
+          target="_blank"
+          rel="noopener"
+          class="text-sm underline"
+          data-testid="game-license-file"
+        >
+          {dgettext("games", "Full license texts")}
+        </.link>
+      </fieldset>
     </div>
     """
   end

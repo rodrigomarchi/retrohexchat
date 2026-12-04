@@ -7,10 +7,26 @@ defmodule RetroHexChat.Arcade.Content do
 
   alias RetroHexChat.Arcade.Content
 
+  @typedoc """
+  Why the game may be given away and what runs it, for the sheet's licence
+  section: `data` says, in plain words, whose the game is and what its terms
+  allow; `engine` and `engine_license` name what is compiled into the page;
+  `source_url` is the exact engine source built. The full texts are the
+  game's licence file beside the games (`Catalog.license_url/1`). Absent
+  until a game's terms are checked.
+  """
+  @type license :: %{
+          data: String.t(),
+          engine: String.t(),
+          engine_license: String.t(),
+          source_url: String.t()
+        }
+
   @type content :: %{
-          about: [String.t()],
-          controls: [{String.t(), String.t()}],
-          tips: [String.t()]
+          required(:about) => [String.t()],
+          required(:controls) => [{String.t(), String.t()}],
+          required(:tips) => [String.t()],
+          optional(:license) => license()
         }
 
   @content_modules %{

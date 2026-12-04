@@ -80,6 +80,28 @@ test("an arcade game's page is the same sheet the in-app Arcade shows (PW22)", a
   await shot(page, "arcade-game-page-phone-keys");
 });
 
+test("an arcade game's sheet says why it may be given away and links its licences (PW22)", async ({
+  page,
+}) => {
+  await page.goto("/games/doom-shareware");
+  const license = page
+    .locator('[data-testid="site-window-game"]')
+    .getByTestId("game-license");
+  await license.scrollIntoViewIfNeeded();
+  await expect(license).toContainText("id Software");
+  await expect(license.getByTestId("game-license-source")).toBeInViewport();
+  await expect(license.getByTestId("game-license-file")).toHaveAttribute(
+    "href",
+    /\/arcade\/licenses\/doom_shareware\.txt$/,
+  );
+  await shot(page, "arcade-game-license");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await license.scrollIntoViewIfNeeded();
+  await expect(license.getByTestId("game-license-file")).toBeInViewport();
+  await shot(page, "arcade-game-license-phone");
+});
+
 test("both catalogues are listed on their category shelves on every page that lists them (PW22)", async ({
   page,
 }) => {
