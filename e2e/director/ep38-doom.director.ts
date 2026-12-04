@@ -349,11 +349,17 @@ test.describe("EP38 DOOM", () => {
     await film(viewer, shot, async ({ cue, focus }) => {
       await focus(viewer.getByTestId("game-channel-bar"));
 
+      await cue("where DOOM players hang out");
+      // The room's talk: the cast's lines above Pixel's card.
+      const talk = viewer.getByText(ROOM_TALK[1].says).first();
+      await talk.scrollIntoViewIfNeeded();
+      await focus(talk);
+
       await cue("tells the room");
       await card.scrollIntoViewIfNeeded();
       await focus(card);
 
-      await cue("The Arcade channel hears about every game");
+      await cue("Then there's the Arcade channel");
       await chat.switchToTab(FEED);
       const feedCard = viewer
         .locator('[data-testid^="arcade-play-card-"]')
@@ -362,6 +368,9 @@ test.describe("EP38 DOOM", () => {
         ROOM,
       );
       await focus(feedCard);
+
+      await cue("a link into that game's own room");
+      await focus(feedCard.getByTestId("arcade-play-channel"));
 
       await cue("Play it free");
       await focus(null);
