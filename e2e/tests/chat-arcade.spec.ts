@@ -1,7 +1,7 @@
 /**
  * @section M - Admin, Server Operations, Bots
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
- * @flow M43 [done] DOOM played on a desktop with the keyboard: Play opens the game in its own tab, Enter goes through its menus into the first level, the arrows walk and turn, Ctrl fires, and End session closes the Arcade
+ * @flow M43 [done] DOOM played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -194,17 +194,28 @@ test.describe("In-chat Arcade", () => {
       await doom.waitForTimeout(4000);
       await shot(doom, "doom-title");
 
-      // Enter through the menus: main menu, New Game, the episode, the skill.
-      for (let i = 0; i < 4; i++) {
+      // Esc opens the main menu over the title's demo (Enter alone does not);
+      // Enter picks New Game, the episode and the skill. The engine says
+      // "Delayed pointer lock requested." when a game of the player's starts —
+      // never for the demo, whose picture moves just the same.
+      const started = doom.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Delayed pointer lock requested"),
+        timeout: 15_000,
+      });
+      await hold(doom, "Escape", 150);
+      await doom.waitForTimeout(500);
+      for (let i = 0; i < 3; i++) {
         await hold(doom, "Enter", 150);
-        await doom.waitForTimeout(700);
+        await doom.waitForTimeout(500);
       }
-      await doom.waitForTimeout(2500);
+      await started;
+      await doom.waitForTimeout(1500);
       await shot(doom, "doom-in-level");
 
-      // Walking forward changes the picture; so does turning.
+      // W walks forward (the up arrow only moves through the menus), and
+      // walking changes the picture; so does turning.
       let before = await canvasPicture(canvas);
-      await hold(doom, "ArrowUp", 1200);
+      await hold(doom, "w", 1200);
       expect((await canvasPicture(canvas)).equals(before)).toBe(false);
       before = await canvasPicture(canvas);
       await hold(doom, "ArrowLeft", 600);

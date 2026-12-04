@@ -63,40 +63,72 @@ export async function startDoom(
 const ENGINE_WARM_UP_MS = 3000;
 
 /**
- * Waits until DOOM takes input, and scales its canvas to the window's height —
- * the game draws a small fixed canvas in a corner, too small at 1080p.
+ * Waits until DOOM takes input. The page fits the picture to the window
+ * itself (`touchpad.js`, `fitsDesktop`), so the camera films it as a player
+ * sees it.
  */
 export async function readyDoom(doom: Page) {
   await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: 60_000,
   });
-  await doom.addStyleTag({
-    content: `html, body { background: #000; margin: 0; overflow: hidden; }
-      #canvas { position: fixed; inset: 0; margin: auto; height: 100vh !important;
-        width: auto !important; image-rendering: pixelated; }`,
-  });
   await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
-/** Play, then ready: for a scene that has the time to wait on camera. */
-export async function launchDoom(
-  page: Page,
-  ctx: BrowserContext,
-): Promise<Page> {
-  const doom = await startDoom(page, ctx);
-  await readyDoom(doom);
-  return doom;
+/**
+ * From DOOM's title into E1M1: Esc opens the main menu over the title's demo
+ * (Enter alone does not), then Enter picks New Game, the episode and the skill.
+ */
+export async function newGameFromTitle(doom: Page) {
+  for (const key of ["Escape", "Enter", "Enter", "Enter"]) {
+    await doom.keyboard.down(key);
+    await doom.waitForTimeout(150);
+    await doom.keyboard.up(key);
+    await doom.waitForTimeout(450);
+  }
 }
 
-/** Plays for about `ms`: walk, turn, fire, in a loop. */
+/**
+ * A walk through E1M1 from where every new game starts: into the nukage room,
+ * across it to the left and on, firing now and then — rehearsed so that no
+ * frame stares into a wall. `from`/`to` pick a stretch of it, so a scene can
+ * play it a sentence at a time. Keys only: a click on the canvas would leave
+ * the drawn pointer in the middle of the picture.
+ */
+export const E1M1_ROUTE: [string, number][] = [
+  ["w", 450],
+  ["ArrowRight", 380],
+  ["w", 400],
+  ["Control", 250],
+  ["ArrowLeft", 650],
+  ["w", 500],
+  ["Control", 250],
+  ["ArrowLeft", 450],
+  ["w", 300],
+  ["Control", 250],
+  ["ArrowRight", 300],
+];
+
+export async function doomRoute(doom: Page, from = 0, to = E1M1_ROUTE.length) {
+  for (const [key, hold] of E1M1_ROUTE.slice(from, to)) {
+    await doom.keyboard.down(key);
+    await doom.waitForTimeout(hold);
+    await doom.keyboard.up(key);
+    await doom.waitForTimeout(150);
+  }
+}
+
+/**
+ * Plays for about `ms`: walk, turn, fire, in a loop. W walks — on Dwasm the
+ * up and down arrows only move through the menus.
+ */
 export async function playDoom(doom: Page, ms: number) {
   await doom.locator("#canvas").click();
   const moves: [string, number][] = [
-    ["ArrowUp", 1200],
+    ["w", 1200],
     ["ArrowLeft", 450],
     ["Control", 250],
-    ["ArrowUp", 800],
+    ["w", 800],
     ["ArrowRight", 600],
     ["Control", 250],
   ];
@@ -170,10 +202,35 @@ export async function resetArcade(page: Page, chat: ChatPage) {
   }
   for (const folder of [shootersFolder(page), chat.arcadeFolderWindow]) {
     if (await folder.isVisible()) {
+      await toFront(page, chat, folder);
       await folder.locator('[data-window-control="close"]').click();
       await expect(folder).toBeHidden();
     }
   }
+}
+
+/**
+ * Brings a window in front through its taskbar button, as a person reaches a
+ * window the chat covers — opening the button's group first when the taskbar
+ * stacks several windows under one.
+ */
+async function toFront(page: Page, chat: ChatPage, window: Locator) {
+  const id = await window.getAttribute("data-window-id");
+  if (!id) return;
+  // The focused window is the one the window manager has not blurred; a
+  // taskbar click on it would minimize it instead.
+  const blurred = await window.evaluate((el) =>
+    el.classList.contains("desktop-window--blurred"),
+  );
+  if (!blurred) return;
+  const button = chat.taskbarButton(id);
+  if (!(await button.isVisible())) {
+    await page
+      .locator(`[data-taskbar-group]:has([data-window-taskbar="${id}"])`)
+      .locator("[data-taskbar-group-trigger]")
+      .click();
+  }
+  await button.click();
 }
 
 // ── On a phone ───────────────────────────────────────────────────────────
@@ -283,5 +340,26 @@ export async function playDoomOnPad(doom: Page, ms: number) {
       Math.max(60, Math.min(hold, until - Date.now())),
     );
     await doom.waitForTimeout(90);
+  }
+}
+
+/**
+ * `E1M1_ROUTE` on the pad: the disc's up walks (W), its sides turn, and the
+ * big button fires — the same rehearsed walk, so no frame stares into a wall.
+ */
+export async function doomRouteOnPad(
+  doom: Page,
+  from = 0,
+  to = E1M1_ROUTE.length,
+) {
+  const pad: Record<string, string> = {
+    w: "up",
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    Control: "Fire",
+  };
+  for (const [key, hold] of E1M1_ROUTE.slice(from, to)) {
+    await thumbOnPad(doom, pad[key], hold);
+    await doom.waitForTimeout(150);
   }
 }

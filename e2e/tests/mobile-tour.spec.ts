@@ -8,7 +8,7 @@
  * @flow MB34 [done] Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen and the camera previewed after Ready, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen
  * @flow MB35 [done] Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent
  * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
- * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus and in play
+ * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ DOOM's sheet, Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -730,14 +730,23 @@ test.describe("The tour on a 360x640 phone", () => {
       await doom.waitForTimeout(4000);
       await shot(doom, "doom-title");
 
-      // Through the menus with the pad's Enter: main menu, New Game, the
-      // episode, the skill — into the first level.
+      // The pad's Esc opens the main menu over the title's demo (Enter alone
+      // does not); its Enter picks New Game, the episode and the skill. The
+      // engine says "Delayed pointer lock requested." when a game of the
+      // player's starts — never for the demo, whose picture moves just the same.
+      const started = doom.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Delayed pointer lock requested"),
+        timeout: 15_000,
+      });
+      await holdTouch(doom, pad.locator(".rhc-btn", { hasText: /^Esc$/ }), 150);
+      await doom.waitForTimeout(500);
       const enter = pad.locator(".rhc-btn", { hasText: /^Enter$/ });
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 3; i++) {
         await holdTouch(doom, enter, 150);
-        await doom.waitForTimeout(700);
+        await doom.waitForTimeout(500);
       }
-      await doom.waitForTimeout(2500);
+      await started;
+      await doom.waitForTimeout(1500);
       await shot(doom, "doom-in-level");
 
       // Walking forward with the d-pad changes the picture.
