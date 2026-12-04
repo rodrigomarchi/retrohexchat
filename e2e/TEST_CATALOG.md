@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **778 Playwright `test()` cases**.
-- **720 documented flows**, 719 done, 1 not done.
+- **779 Playwright `test()` cases**.
+- **721 documented flows**, 720 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -405,6 +405,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M40 | Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game | `tests/chat-arcade.spec.ts` | done |
 | M41 | End pressed mid-match (from the menu over it) writes the match down as it stood: the score and "Ended early", with nobody named the winner (features P2) | `tests/chat-retro-games.spec.ts` | done |
 | M42 | On a phone, Start drills one level per tap down Games -> Arcade -> First-Person Shooters, its header leads back up, and a category's window shows its cards two to a row | `tests/chat-retro-games.spec.ts` | done |
+| M43 | DOOM played on a desktop with the keyboard: Play opens the game in its own tab, Enter goes through its menus into the first level, the arrows walk and turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 

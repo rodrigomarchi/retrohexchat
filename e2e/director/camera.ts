@@ -7,7 +7,13 @@
  * the window's native scale and ignores a context's emulated deviceScaleFactor,
  * which would leave every frame at 1280x720.
  */
-const DESKTOP = {
+export type Camera = {
+  css: { width: number; height: number };
+  scale: number;
+  frame: { width: number; height: number };
+};
+
+const DESKTOP: Camera = {
   css: { width: 1280, height: 720 },
   scale: 1.5,
   frame: { width: 1920, height: 1080 },
@@ -18,7 +24,7 @@ const DESKTOP = {
  * 1080x1920 frames. The page is touched, not pointed at (`hasTouch`), so the
  * app lays itself out for a finger — the games' pad over the stage.
  */
-const PHONE = {
+const PHONE: Camera = {
   css: { width: 360, height: 640 },
   scale: 3,
   frame: { width: 1080, height: 1920 },
@@ -41,9 +47,23 @@ export const ON_PHONE = DIRECTOR_FRAME !== "desktop";
 
 export const CAMERA = ON_PHONE ? PHONE : DESKTOP;
 
-export const CAMERA_LAUNCH_ARGS = [
-  `--force-device-scale-factor=${CAMERA.scale}`,
-  `--window-size=${CAMERA.css.width},${CAMERA.css.height}`,
+/**
+ * A phone held upright, for one scene of a desktop episode: that scene opens a
+ * browser of its own with `cameraLaunchArgs(PHONE_CAMERA)`, and the edit
+ * stands its takes in the frame lying down.
+ */
+export const PHONE_CAMERA = PHONE;
+
+/** The launch flags that make a browser film `camera`'s frames. */
+export function cameraLaunchArgs(camera: Camera): string[] {
+  return [
+    `--force-device-scale-factor=${camera.scale}`,
+    `--window-size=${camera.css.width},${camera.css.height}`,
+    ...SHARED_LAUNCH_ARGS,
+  ];
+}
+
+const SHARED_LAUNCH_ARGS = [
   // A character's voice is an AudioContext started with no click: without
   // this it stays suspended, the call hears silence and nobody lights up.
   "--autoplay-policy=no-user-gesture-required",
@@ -54,3 +74,5 @@ export const CAMERA_LAUNCH_ARGS = [
   "--ignore-gpu-blocklist",
   "--use-angle=metal",
 ];
+
+export const CAMERA_LAUNCH_ARGS = cameraLaunchArgs(CAMERA);

@@ -1,7 +1,7 @@
 import { Browser, BrowserContext, Locator, Page, test } from "@playwright/test";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { CAMERA, ON_PHONE } from "./camera";
+import { Camera, CAMERA, ON_PHONE } from "./camera";
 import { drawCursor, drawTouches } from "./cursor";
 import { installCharacterCamera, installTestCard } from "./media";
 import { Box, Frame, Mark, Recorder, Take } from "./recorder";
@@ -95,10 +95,12 @@ export async function cameraContext(
     /** What their camera shows: a test card, or an animated character. */
     face?: "test-card" | "character";
     timezoneId?: string;
+    /** A phone for one scene of a desktop episode (its browser launched for `PHONE_CAMERA`). */
+    phone?: boolean;
   } = {},
 ): Promise<BrowserContext> {
   // viewport: null — the page takes the window, so the launch flags' scale holds.
-  const phone = ON_PHONE;
+  const phone = options.phone ?? ON_PHONE;
   const ctx = await browser.newContext({
     viewport: null,
     hasTouch: phone,
@@ -165,10 +167,12 @@ export async function film(
   page: Page,
   shot: Shot,
   action: (direction: Direction) => Promise<void>,
+  /** The camera `page`'s browser was launched for: a phone, for one scene of a desktop episode. */
+  camera: Camera = CAMERA,
 ): Promise<Take> {
   const dir = path.join(outDir(), String(shot.number).padStart(2, "0"));
   const startedAt = Date.now();
-  const recorder = await Recorder.start(page, dir, CAMERA.frame);
+  const recorder = await Recorder.start(page, dir, camera.frame);
   const pace: Pace = (ms) => page.waitForTimeout(ms);
   const cue: CueWait = async (words) => {
     await waitForCue(page, shot, startedAt, words);
@@ -183,8 +187,8 @@ export async function film(
     if (!target) return recorder.mark(null);
     const box = await target.boundingBox();
     if (!box) throw new Error(`cannot focus on ${target}: it is not on screen`);
-    // Boxes are CSS pixels; frames are CAMERA.scale times larger.
-    const k = CAMERA.scale;
+    // Boxes are CSS pixels; frames are the camera's scale times larger.
+    const k = camera.scale;
     recorder.mark({
       x: box.x * k,
       y: box.y * k,

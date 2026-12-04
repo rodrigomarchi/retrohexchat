@@ -22,6 +22,7 @@
 import {
   Browser,
   BrowserContext,
+  chromium,
   devices,
   expect,
   Locator,
@@ -678,11 +679,13 @@ test.describe("The tour on a 360x640 phone", () => {
     }
   });
 
-  test("08 DOOM from the Start menu, played with its pad", async ({
-    browser,
-  }) => {
+  test("08 DOOM from the Start menu, played with its pad", async () => {
     test.setTimeout(4 * 60_000);
-    const me = await person(browser, "mbar");
+    // Full Chromium, not the headless shell: the shell refuses the pointer
+    // lock a phone's Chrome grants, which hid the pad going dead after the
+    // first press.
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mbar");
     const { chat, page } = me;
     try {
       await chat.openStartPath([
@@ -760,6 +763,10 @@ test.describe("The tour on a 360x640 phone", () => {
         250,
       );
       await shot(doom, "doom-played");
+      // The engine asks for the pointer lock on the first key; a phone's
+      // Chrome grants it, and the pad then lost every touch after the first.
+      // The pad refuses the lock on a touch device.
+      expect(await doom.evaluate(() => document.pointerLockElement)).toBeNull();
 
       await doom.close();
       await page.bringToFront();
@@ -767,6 +774,7 @@ test.describe("The tour on a 360x640 phone", () => {
       await expect(page.getByTestId("arcade-games-window")).toBeHidden();
     } finally {
       await closeUsers([me]);
+      await phoneChrome.close();
     }
   });
 

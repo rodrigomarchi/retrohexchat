@@ -1,12 +1,20 @@
 /**
  * @section M - Admin, Server Operations, Bots
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
+ * @flow M43 [done] DOOM played on a desktop with the keyboard: Play opens the game in its own tab, Enter goes through its menus into the first level, the arrows walk and turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  */
-import { Browser, BrowserContext, Page, test, expect } from "@playwright/test";
+import {
+  Browser,
+  BrowserContext,
+  Locator,
+  Page,
+  test,
+  expect,
+} from "@playwright/test";
 import { ConnectPage } from "../pages/ConnectPage";
 import { ChatPage } from "../pages/ChatPage";
 import { adminNick, adminPassword } from "../helpers/env";
@@ -39,6 +47,19 @@ async function knownSignedInUser(
   await chat.waitUntilConnected();
 
   return { chat, ctx, page };
+}
+
+// What the game's canvas shows now, to tell a picture that moved from one that
+// did not.
+function canvasPicture(canvas: Locator): Promise<Buffer> {
+  return canvas.screenshot();
+}
+
+// A key held long enough for the engine's tic to see it, as a person presses it.
+async function hold(page: Page, key: string, ms: number) {
+  await page.keyboard.down(key);
+  await page.waitForTimeout(ms);
+  await page.keyboard.up(key);
 }
 
 test.describe("In-chat Arcade", () => {
@@ -136,6 +157,66 @@ test.describe("In-chat Arcade", () => {
       await expect(doomCard).toBeInViewport();
       await user.page.mouse.move(16, 16);
       await shot(fps, "arcade-returned-to-category");
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("DOOM played on a desktop with the keyboard (M43)", async ({
+    browser,
+  }) => {
+    test.setTimeout(3 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-doom_shareware",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-fps")
+        .getByTestId("arcade-game-doom_shareware")
+        .click();
+      await user.page.getByTestId("solo-game-start-doom_shareware").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const doom = await popupPromise;
+      await doom.waitForLoadState("domcontentloaded");
+      expect(new URL(doom.url()).host).toBe("static.retrohexchat.app");
+
+      const canvas = doom.locator("#canvas");
+      await expect(canvas).toBeVisible({ timeout: 60_000 });
+      await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
+        timeout: 90_000,
+      });
+      // The engine ignores input while it sets up.
+      await doom.waitForTimeout(4000);
+      await shot(doom, "doom-title");
+
+      // Enter through the menus: main menu, New Game, the episode, the skill.
+      for (let i = 0; i < 4; i++) {
+        await hold(doom, "Enter", 150);
+        await doom.waitForTimeout(700);
+      }
+      await doom.waitForTimeout(2500);
+      await shot(doom, "doom-in-level");
+
+      // Walking forward changes the picture; so does turning.
+      let before = await canvasPicture(canvas);
+      await hold(doom, "ArrowUp", 1200);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      before = await canvasPicture(canvas);
+      await hold(doom, "ArrowLeft", 600);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await hold(doom, "Control", 250);
+      await doom.waitForTimeout(400);
+      await shot(doom, "doom-played");
+
+      await doom.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
     } finally {
       await user.ctx.close();
     }
