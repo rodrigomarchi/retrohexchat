@@ -6,15 +6,31 @@ import { ChatPage } from "../pages/ChatPage";
  *
  * The game is served by the public static host, not the app, so filming it
  * needs the internet. `/play/arcade/<game>` only redirects there, dropping any
- * query string; the engine reads its arguments from the query, so the tab is
- * sent straight to E1M1 instead of the title menus.
+ * query string; the engine reads its arguments from the query, so a scene
+ * that starts in play sends the tab straight to the first map.
  */
-const DOOM_E1M1 =
-  "https://static.retrohexchat.app/arcade/doom_shareware/index.html?-warp&1&1&-skill&3";
+const ARCADE = "https://static.retrohexchat.app/arcade";
 
-/** DOOM as Play opens it: the title screen, then its menus. */
-export const DOOM_TITLE =
-  "https://static.retrohexchat.app/arcade/doom_shareware/index.html";
+/**
+ * A game on the DOOM engine, as the director drives it: its catalogue id, the
+ * keys from its title into a game of the player's own (empty when it starts
+ * on a map by itself, as FreeDM does), the engine arguments that skip the
+ * menus straight to the first map, and a rehearsed walk from that map's start.
+ */
+export type DoomEngineGame = {
+  id: string;
+  menu: string[];
+  warp: string;
+  route: [string, number][];
+};
+
+/** The game as Play opens it: the title screen, then its menus. */
+export const titleUrl = (game: DoomEngineGame) =>
+  `${ARCADE}/${game.id}/index.html`;
+
+/** The game sent straight to its first map, for a scene that starts in play. */
+const warpUrl = (game: DoomEngineGame) =>
+  `${titleUrl(game)}${game.warp ? `?${game.warp}` : ""}`;
 
 /** The window of the Arcade's First-Person Shooters folder, where DOOM is. */
 export function shootersFolder(page: Page) {
@@ -23,44 +39,62 @@ export function shootersFolder(page: Page) {
 
 /**
  * Double-clicks the desktop's Arcade icon and opens its First-Person
- * Shooters folder, whose cards DOOM is among.
+ * Shooters folder, whose cards the DOOM-engine games are among.
  */
-export async function openArcade(page: Page, chat: ChatPage) {
+export async function openArcade(
+  page: Page,
+  chat: ChatPage,
+  game: DoomEngineGame = DOOM_GAME,
+) {
   await chat.openArcadeFolder();
-  await chat.openCategoryOf(
-    chat.arcadeFolderWindow,
-    "arcade-game-doom_shareware",
-  );
+  await chat.openCategoryOf(chat.arcadeFolderWindow, `arcade-game-${game.id}`);
   await expect(shootersFolder(page)).toBeVisible();
 }
 
-/** Picks DOOM's card in the open folder, so the Arcade opens on its sheet. */
-export async function previewDoom(page: Page) {
-  await shootersFolder(page).getByTestId("arcade-game-doom_shareware").click();
+/** Picks the game's card in the open folder, so the Arcade opens on its sheet. */
+export async function previewGame(page: Page, game: DoomEngineGame) {
+  await shootersFolder(page).getByTestId(`arcade-game-${game.id}`).click();
   await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
 }
 
+export const previewDoom = (page: Page) => previewGame(page, DOOM_GAME);
+
 /**
- * Presses Play and confirms the new tab, and sends that tab straight to E1M1.
- * Returns at once: the game loads while the scene goes on (`readyDoom`).
+ * Presses Play and confirms the new tab, and sends that tab straight to the
+ * first map unless `at: "title"`. Returns at once: the game loads while the
+ * scene goes on (`readyDoom`).
  */
-export async function startDoom(
+export async function startGame(
   page: Page,
   ctx: BrowserContext,
-  options: { touch?: boolean; at?: "e1m1" | "title" } = {},
+  game: DoomEngineGame,
+  options: { touch?: boolean; at?: "map" | "title" } = {},
 ): Promise<Page> {
   const press = (target: Locator) =>
     options.touch ? target.tap() : target.click();
-  await press(page.getByTestId("solo-game-start-doom_shareware"));
+  await press(page.getByTestId(`solo-game-start-${game.id}`));
   const popup = ctx.waitForEvent("page");
   await press(page.getByTestId("open-tab-confirm-open"));
-  const doom = await popup;
-  if ((options.at ?? "e1m1") === "e1m1") await doom.goto(DOOM_E1M1);
-  return doom;
+  const tab = await popup;
+  if ((options.at ?? "map") === "map") await tab.goto(warpUrl(game));
+  return tab;
 }
+
+export const startDoom = (
+  page: Page,
+  ctx: BrowserContext,
+  options: { touch?: boolean; at?: "e1m1" | "title" } = {},
+) =>
+  startGame(page, ctx, DOOM_GAME, {
+    touch: options.touch,
+    at: options.at === "title" ? "title" : "map",
+  });
 
 /** The engine ignores input for a while after its data is in, setting up the map. */
 const ENGINE_WARM_UP_MS = 3000;
+
+/** How long a game's data may take to arrive: Freedoom's 10 MB come from Helsinki. */
+const DOWNLOAD_MS = 150_000;
 
 /**
  * Waits until DOOM takes input. The page fits the picture to the window
@@ -68,9 +102,9 @@ const ENGINE_WARM_UP_MS = 3000;
  * sees it.
  */
 export async function readyDoom(doom: Page) {
-  await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
+  await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
-    timeout: 60_000,
+    timeout: DOWNLOAD_MS,
   });
   await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
@@ -79,8 +113,11 @@ export async function readyDoom(doom: Page) {
  * From DOOM's title into E1M1: Esc opens the main menu over the title's demo
  * (Enter alone does not), then Enter picks New Game, the episode and the skill.
  */
-export async function newGameFromTitle(doom: Page) {
-  for (const key of ["Escape", "Enter", "Enter", "Enter"]) {
+export async function newGameFromTitle(
+  doom: Page,
+  game: DoomEngineGame = DOOM_GAME,
+) {
+  for (const key of game.menu) {
     await doom.keyboard.down(key);
     await doom.waitForTimeout(150);
     await doom.keyboard.up(key);
@@ -108,6 +145,56 @@ export const E1M1_ROUTE: [string, number][] = [
   ["Control", 250],
   ["ArrowRight", 300],
 ];
+
+/** DOOM, the shareware episode: Esc and Enter three times, E1M1 at skill 3. */
+export const DOOM_GAME: DoomEngineGame = {
+  id: "doom_shareware",
+  menu: ["Escape", "Enter", "Enter", "Enter"],
+  warp: "-warp&1&1&-skill&3",
+  route: E1M1_ROUTE,
+};
+
+/**
+ * Freedoom: Phase 1: the same menus as DOOM (New Game, the episode, the
+ * skill). Its E1M1 walk goes through the first room into the long corridor
+ * and stays there, firing at what comes down it: rehearsed twice, since the
+ * monsters push the player about and a walk further on ends against a wall.
+ */
+export const FREEDOOM_1: DoomEngineGame = {
+  id: "freedoom1",
+  menu: ["Escape", "Enter", "Enter", "Enter"],
+  warp: "-warp&1&1&-skill&3",
+  route: [
+    ["w", 450],
+    ["w", 450],
+    ["w", 450],
+    ["Control", 250],
+    ["Control", 250],
+    ["w", 250],
+    ["Control", 250],
+    ["Control", 250],
+    ["Control", 250],
+    ["Control", 250],
+  ],
+};
+
+/** DOOM as Play opens it: the title screen, then its menus. */
+export const DOOM_TITLE = titleUrl(DOOM_GAME);
+
+/** A stretch of the game's rehearsed walk, steps `from` to `to`. */
+export async function walkRoute(
+  tab: Page,
+  game: DoomEngineGame,
+  from = 0,
+  to = game.route.length,
+) {
+  for (const [key, hold] of game.route.slice(from, to)) {
+    await tab.keyboard.down(key);
+    await tab.waitForTimeout(hold);
+    await tab.keyboard.up(key);
+    await tab.waitForTimeout(150);
+  }
+}
 
 export async function doomRoute(doom: Page, from = 0, to = E1M1_ROUTE.length) {
   for (const [key, hold] of E1M1_ROUTE.slice(from, to)) {
@@ -165,15 +252,53 @@ export async function closeArcade(page: Page) {
 }
 
 /**
- * Loads DOOM's 7.5 MB into the context's cache straight from the static host,
- * without an Arcade session, so Play on camera opens the game quickly.
+ * The arcade's files, kept by the director once they have come over the
+ * network: a test browser's context has no disk cache, and its memory cache
+ * keeps nothing as big as a game's data (Freedoom's 10 MB came down again on
+ * every Play, half a minute each from Helsinki). A player's browser keeps
+ * them on disk and asks only whether they changed.
  */
-export async function warmDoom(ctx: BrowserContext, at = DOOM_E1M1) {
+const kept = new Map<
+  string,
+  { status: number; headers: Record<string, string>; body: Buffer }
+>();
+const keeping = new WeakSet<BrowserContext>();
+
+/** Serves the context's arcade requests from `kept`, fetching each file once. */
+async function keepArcadeFiles(ctx: BrowserContext) {
+  if (keeping.has(ctx)) return;
+  keeping.add(ctx);
+  await ctx.route(`${ARCADE}/**`, async (route) => {
+    const url = route.request().url();
+    const known = kept.get(url);
+    if (known) return route.fulfill(known);
+    const response = await route.fetch({ timeout: DOWNLOAD_MS });
+    // The body comes back unpacked: the headers must not say it is gzipped.
+    const headers = { ...response.headers() };
+    delete headers["content-encoding"];
+    delete headers["content-length"];
+    const entry = {
+      status: response.status(),
+      headers,
+      body: await response.body(),
+    };
+    if (response.ok()) kept.set(url, entry);
+    return route.fulfill(entry);
+  });
+}
+
+/**
+ * Loads the game's files once, off camera, and keeps them for every page of
+ * the context, so Play on camera opens the game as quickly as a returning
+ * player's browser does.
+ */
+export async function warmDoom(ctx: BrowserContext, at = warpUrl(DOOM_GAME)) {
+  await keepArcadeFiles(ctx);
   const doom = await ctx.newPage();
   await doom.goto(at);
-  await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
+  await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
-    timeout: 60_000,
+    timeout: DOWNLOAD_MS,
   });
   await doom.close();
 }
@@ -184,13 +309,15 @@ export async function warmDoom(ctx: BrowserContext, at = DOOM_E1M1) {
  * Play button. Picking DOOM shows that state, or DOOM's sheet when there is
  * none (a finished session starts afresh on a pick).
  */
-export async function resetArcade(page: Page, chat: ChatPage) {
+export async function resetArcade(
+  page: Page,
+  chat: ChatPage,
+  game: DoomEngineGame = DOOM_GAME,
+) {
   const window = page.getByTestId("arcade-games-window");
   if (!(await window.isVisible())) {
-    await openArcade(page, chat);
-    await shootersFolder(page)
-      .getByTestId("arcade-game-doom_shareware")
-      .click();
+    await openArcade(page, chat, game);
+    await shootersFolder(page).getByTestId(`arcade-game-${game.id}`).click();
     await expect(window).toBeVisible();
   }
   if (await page.getByTestId("arcade-game-preview").isVisible()) {
@@ -242,10 +369,10 @@ async function toFront(page: Page, chat: ChatPage, window: Locator) {
 
 /** Waits until DOOM on a phone takes input: its data in, its pad drawn. */
 export async function readyDoomOnPhone(doom: Page) {
-  await expect(doom.locator(".rhc-pad")).toBeVisible({ timeout: 60_000 });
-  await expect(doom.locator("#canvas")).toBeVisible({ timeout: 60_000 });
+  await expect(doom.locator(".rhc-pad")).toBeVisible({ timeout: DOWNLOAD_MS });
+  await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
-    timeout: 60_000,
+    timeout: DOWNLOAD_MS,
   });
   await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
@@ -313,10 +440,16 @@ export async function mainMenuOnPad(doom: Page) {
   await doom.waitForTimeout(400);
 }
 
-/** From the main menu, the pad's Enter three times — New Game, the episode, the skill — into E1M1. */
-export async function newGameOnPad(doom: Page) {
-  for (let i = 0; i < 3; i++) {
-    await thumbOnPad(doom, "Enter", 140);
+/**
+ * From the main menu, the rest of the game's menu keys on the pad's Enter —
+ * for DOOM three times: New Game, the episode, the skill — into its first map.
+ */
+export async function newGameOnPad(
+  doom: Page,
+  game: DoomEngineGame = DOOM_GAME,
+) {
+  for (const key of game.menu.slice(1)) {
+    await thumbOnPad(doom, key === "Escape" ? "Esc" : key, 140);
     await doom.waitForTimeout(260);
   }
 }
@@ -352,13 +485,23 @@ export async function doomRouteOnPad(
   from = 0,
   to = E1M1_ROUTE.length,
 ) {
+  await routeOnPad(doom, DOOM_GAME, from, to);
+}
+
+/** A stretch of the game's rehearsed walk on the pad. */
+export async function routeOnPad(
+  doom: Page,
+  game: DoomEngineGame,
+  from = 0,
+  to = game.route.length,
+) {
   const pad: Record<string, string> = {
     w: "up",
     ArrowLeft: "left",
     ArrowRight: "right",
     Control: "Fire",
   };
-  for (const [key, hold] of E1M1_ROUTE.slice(from, to)) {
+  for (const [key, hold] of game.route.slice(from, to)) {
     await thumbOnPad(doom, pad[key], hold);
     await doom.waitForTimeout(150);
   }
