@@ -32,4 +32,21 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc """
+  Chex Quest: no formal licence exists. What is documented is said as it is:
+  a free cereal-box premium, called freeware by its makers, and a fan download
+  of its levels linked by General Mills itself.
+  """
+  @spec chex_quest() :: Content.license()
+  def chex_quest do
+    Map.put(
+      dwasm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Chex Quest was given away free in 5.7 million boxes of Chex cereal in 1996. No formal license lets others share it, but its makers called it freeware, and General Mills itself linked a fan download of its levels. It is offered here on that understanding: free, unchanged, and never for money."
+      )
+    )
+  end
 end

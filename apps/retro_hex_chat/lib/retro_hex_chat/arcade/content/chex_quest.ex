@@ -4,7 +4,7 @@ defmodule RetroHexChat.Arcade.Content.ChexQuest do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
   @spec data() :: map()
   def data do
@@ -46,7 +46,8 @@ defmodule RetroHexChat.Arcade.Content.ChexQuest do
           "arcade",
           "This is the original 1996 release — a genuine piece of gaming history from a cereal box."
         )
-      ]
+      ],
+      license: Licenses.chex_quest()
     }
   end
 end

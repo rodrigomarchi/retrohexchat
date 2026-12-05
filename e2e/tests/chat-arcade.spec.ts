@@ -1,7 +1,7 @@
 /**
  * @section M - Admin, Server Operations, Bots
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
- * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -171,6 +171,7 @@ test.describe("In-chat Arcade", () => {
     { id: "freedoom1", menu: ["Escape", "Enter", "Enter", "Enter"] },
     { id: "freedoom2", menu: ["Escape", "Enter", "Enter"] },
     { id: "freedm", menu: [] },
+    { id: "chex_quest", menu: ["Escape", "Enter", "Enter"] },
   ];
 
   for (const game of DOOM_ENGINE_GAMES) {
