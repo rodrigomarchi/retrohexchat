@@ -202,6 +202,29 @@ export const FREEDOOM_2: DoomEngineGame = {
   ],
 };
 
+/**
+ * FreeDM: no menus, the page starts it on MAP01 by itself (`-warp 1` is
+ * baked in, so its title address is already the map). No monsters either,
+ * so its walk is the same every time: out of the arena to the armour in the
+ * yard, then round past the FreeDM poster.
+ */
+export const FREEDM: DoomEngineGame = {
+  id: "freedm",
+  menu: [],
+  warp: "",
+  route: [
+    ["w", 400],
+    ["w", 400],
+    ["w", 400],
+    ["Control", 250],
+    ["ArrowRight", 500],
+    ["w", 500],
+    ["ArrowLeft", 900],
+    ["w", 500],
+    ["Control", 250],
+  ],
+};
+
 /** DOOM as Play opens it: the title screen, then its menus. */
 export const DOOM_TITLE = titleUrl(DOOM_GAME);
 
