@@ -225,6 +225,28 @@ export const FREEDM: DoomEngineGame = {
   ],
 };
 
+/**
+ * Chex Quest: Esc, then New Game goes straight to the skill (one episode, no
+ * episode menu). Its first map starts behind a lamp post, so the walk turns
+ * left first, out into the yard towards the red ships: rehearsed twice.
+ */
+export const CHEX_QUEST: DoomEngineGame = {
+  id: "chex_quest",
+  menu: ["Escape", "Enter", "Enter"],
+  warp: "-warp&1&1&-skill&3",
+  route: [
+    ["ArrowLeft", 400],
+    ["w", 450],
+    ["w", 450],
+    ["Control", 250],
+    ["ArrowRight", 700],
+    ["w", 400],
+    ["Control", 250],
+    ["w", 400],
+    ["Control", 250],
+  ],
+};
+
 /** DOOM as Play opens it: the title screen, then its menus. */
 export const DOOM_TITLE = titleUrl(DOOM_GAME);
 
