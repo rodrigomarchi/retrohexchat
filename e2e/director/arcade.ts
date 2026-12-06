@@ -575,3 +575,26 @@ export async function routeOnPad(
     await doom.waitForTimeout(150);
   }
 }
+
+/**
+ * HacX, MAP01 (Doom II's format: no episode menu). Rehearsed twice: two steps toward the lit
+ * street, a turn right, and fire at the thugs coming out of it.
+ */
+export const HACX: DoomEngineGame = {
+  id: "hacx",
+  menu: ["Escape", "Enter", "Enter"],
+  warp: "-warp&1&-skill&3",
+  route: [
+    ["w", 400],
+    ["w", 400],
+    ["ArrowRight", 300],
+    ["w", 300],
+    ["Control", 250],
+    ["Control", 250],
+    ["Control", 250],
+    ["ArrowLeft", 150],
+    ["Control", 250],
+    ["ArrowRight", 250],
+    ["Control", 250],
+  ],
+};
