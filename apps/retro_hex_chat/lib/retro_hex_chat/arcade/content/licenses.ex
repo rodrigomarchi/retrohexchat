@@ -49,4 +49,20 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc """
+  HacX: sold by Banjo Software in 1997, made freeware in 2000. Its own text
+  (HACX.TXT) lets any site distribute it freely, never to make money.
+  """
+  @spec hacx() :: Content.license()
+  def hacx do
+    Map.put(
+      dwasm(),
+      :data,
+      dgettext(
+        "arcade",
+        "HacX was sold by Banjo Software in 1997 and made freeware in 2000. Its makers' own text lets any site share it freely, on one condition: it may never be used to make money, or to promote anything that does. It is served here unchanged, free, and with no ads."
+      )
+    )
+  end
 end

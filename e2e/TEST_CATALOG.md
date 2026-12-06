@@ -405,7 +405,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M40 | Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game | `tests/chat-arcade.spec.ts` | done |
 | M41 | End pressed mid-match (from the menu over it) writes the match down as it stood: the score and "Ended early", with nobody named the winner (features P2) | `tests/chat-retro-games.spec.ts` | done |
 | M42 | On a phone, Start drills one level per tap down Games -> Arcade -> First-Person Shooters, its header leads back up, and a category's window shows its cards two to a row | `tests/chat-retro-games.spec.ts` | done |
-| M43 | Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M43 | Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -867,7 +867,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB34 | Tour on two phones, a private session: the invite's toast opens the private chat, both starting rooms keep Ready and Start on screen and the camera previewed after Ready, the call is live both ways, a file arrives complete, and Hex Pong is played with the pad on screen | `tests/mobile-tour.spec.ts` | done |
 | MB35 | Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent | `tests/mobile-tour.spec.ts` | done |
 | MB36 | Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel | `tests/mobile-tour.spec.ts` | done |
-| MB37 | Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play | `tests/mobile-tour.spec.ts` | done |
+| MB37 | Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play | `tests/mobile-tour.spec.ts` | done |
 | MB38 | Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window | `tests/mobile-tour.spec.ts` | done |
 | MB39 | Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes | `tests/mobile-tour.spec.ts` | done |
 

@@ -4,7 +4,7 @@ defmodule RetroHexChat.Arcade.Content.Hacx do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
   @spec data() :: map()
   def data do
@@ -38,7 +38,8 @@ defmodule RetroHexChat.Arcade.Content.Hacx do
           "The cyberpunk environments can be visually dense — use the automap to stay oriented."
         ),
         dgettext("arcade", "This is the standalone v1.2 IWAD — no DOOM II required.")
-      ]
+      ],
+      license: Licenses.hacx()
     }
   end
 end

@@ -149,8 +149,14 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "HacX names its one condition: never used to make money" do
+      {:ok, %{license: license}} = Content.get_content("hacx")
+      assert license.data =~ "never be used to make money"
+    end
+
+    @tag :unit
     test "a game whose terms are not checked yet has no section" do
-      {:ok, content} = Content.get_content("hacx")
+      {:ok, content} = Content.get_content("rekkr")
       refute Map.has_key?(content, :license)
     end
   end
