@@ -22,6 +22,8 @@ export type DoomEngineGame = {
   menu: string[];
   warp: string;
   route: [string, number][];
+  /** The walk on the touch pad, when a thumb's touch turns further than the key does. */
+  padRoute?: [string, number][];
 };
 
 /** The game as Play opens it: the title screen, then its menus. */
@@ -570,7 +572,7 @@ export async function routeOnPad(
     ArrowRight: "right",
     Control: "Fire",
   };
-  for (const [key, hold] of game.route.slice(from, to)) {
+  for (const [key, hold] of (game.padRoute ?? game.route).slice(from, to)) {
     await thumbOnPad(doom, pad[key], hold);
     await doom.waitForTimeout(150);
   }
@@ -595,6 +597,37 @@ export const HACX: DoomEngineGame = {
     ["ArrowLeft", 150],
     ["Control", 250],
     ["ArrowRight", 250],
+    ["Control", 250],
+  ],
+};
+
+/**
+ * REKKR, E1M1 (Ultimate DOOM's format: New Game, the episode, the skill). Rehearsed twice: a
+ * turn right out of the first corridor, into the courtyard, and the bow loosed at the
+ * skeletons that come at it. The cold open warps in at its easiest skill (half the damage):
+ * the skeletons kept coming after the walk, and at skill 3 they killed the player on camera.
+ */
+export const REKKR: DoomEngineGame = {
+  id: "rekkr",
+  menu: ["Escape", "Enter", "Enter", "Enter"],
+  warp: "-warp&1&1&-skill&1",
+  route: [
+    ["ArrowRight", 300],
+    ["w", 400],
+    ["w", 400],
+    ["Control", 250],
+    ["w", 300],
+    ["Control", 250],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["w", 300],
+    ["Control", 250],
+  ],
+  // On the pad the first turn overshot into the corridor's wall: a shorter touch.
+  padRoute: [
+    ["ArrowRight", 120],
+    ["w", 400],
+    ["w", 400],
     ["Control", 250],
   ],
 };
