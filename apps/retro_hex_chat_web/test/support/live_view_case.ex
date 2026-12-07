@@ -22,7 +22,46 @@ defmodule RetroHexChatWeb.LiveViewCase do
 
   setup tags do
     RetroHexChat.DataCase.setup_sandbox(tags)
+
+    # Registered after the sandbox's own on_exit, so it runs first: a LiveView
+    # still writes in `terminate/2` (DesktopLive records the session's end),
+    # and it terminates on its own schedule once the test's client goes. The
+    # sandbox's owner must outlive those writes, or they raise OwnershipError.
+    test_pid = self()
+    on_exit(fn -> await_views_of(test_pid) end)
+
     {:ok, conn: Phoenix.ConnTest.build_conn()}
+  end
+
+  @view_exit_timeout 5_000
+
+  # The processes a test started carry its pid in `$callers`.
+  defp await_views_of(test_pid) do
+    refs =
+      for pid <- Process.list(),
+          pid != self(),
+          test_pid in callers(pid),
+          do: Process.monitor(pid)
+
+    deadline = System.monotonic_time(:millisecond) + @view_exit_timeout
+    Enum.each(refs, &await_down(&1, deadline))
+  end
+
+  defp callers(pid) do
+    case Process.info(pid, :dictionary) do
+      {:dictionary, dict} -> Keyword.get(dict, :"$callers", [])
+      nil -> []
+    end
+  end
+
+  defp await_down(ref, deadline) do
+    timeout = max(deadline - System.monotonic_time(:millisecond), 0)
+
+    receive do
+      {:DOWN, ^ref, :process, _pid, _reason} -> :ok
+    after
+      timeout -> Process.demonitor(ref, [:flush])
+    end
   end
 
   @doc """
