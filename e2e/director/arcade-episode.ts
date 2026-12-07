@@ -78,7 +78,9 @@ const CAST = ["nova", "lumen", "bytebard", "m0dem"];
 
 export function arcadeEpisode(episode: ArcadeEpisode) {
   const { game, room, cues } = episode;
-  const half = Math.ceil(game.route.length / 2);
+  // The desktop scene walks from where the menus lead.
+  const desktopRoute = game.titleRoute ?? game.route;
+  const half = Math.ceil(desktopRoute.length / 2);
 
   test.describe.configure({ mode: "serial" });
 
@@ -264,10 +266,10 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
           await newGameFromTitle(tab, game);
 
           await cue(cues.desktop.walk);
-          await walkRoute(tab, game, 0, half);
+          await walkRoute(tab, game, 0, half, desktopRoute);
 
           await cue(cues.desktop.end);
-          await walkRoute(tab, game, half);
+          await walkRoute(tab, game, half, desktopRoute.length, desktopRoute);
         });
       } finally {
         await viewer.bringToFront();
@@ -326,7 +328,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
             await readyDoomOnPhone(tab);
             await focus(tab.locator(".rhc-pad"));
             // A title plays a demo; Esc opens the main menu over it.
-            if (game.menu.length) await mainMenuOnPad(tab);
+            await mainMenuOnPad(tab, game);
 
             await cue(cues.phone.menu);
             await newGameOnPad(tab, game);

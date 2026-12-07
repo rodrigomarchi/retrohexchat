@@ -24,6 +24,11 @@ export type DoomEngineGame = {
   route: [string, number][];
   /** The walk on the touch pad, when a thumb's touch turns further than the key does. */
   padRoute?: [string, number][];
+  /**
+   * The walk from where the menus lead, when that is not the map `warp` opens
+   * (LibreQuake's New Game starts in its skill hall, not a level).
+   */
+  titleRoute?: [string, number][];
 };
 
 /** The game as Play opens it: the title screen, then its menus. */
@@ -99,6 +104,21 @@ const ENGINE_WARM_UP_MS = 3000;
 const DOWNLOAD_MS = 150_000;
 
 /**
+ * Until the engine runs: Emscripten's `Module.calledRun`, set once every file
+ * the game needs is in. DOOM's page says "Downloading..." until then; FTEQW's
+ * (LibreQuake) draws its own bar, with no such words.
+ */
+async function engineRunning(tab: Page) {
+  await tab.waitForFunction(
+    () =>
+      (window as unknown as { Module?: { calledRun?: boolean } }).Module
+        ?.calledRun === true,
+    null,
+    { timeout: DOWNLOAD_MS },
+  );
+}
+
+/**
  * Waits until DOOM takes input. The page fits the picture to the window
  * itself (`touchpad.js`, `fitsDesktop`), so the camera films it as a player
  * sees it.
@@ -108,6 +128,7 @@ export async function readyDoom(doom: Page) {
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: DOWNLOAD_MS,
   });
+  await engineRunning(doom);
   await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
@@ -258,8 +279,9 @@ export async function walkRoute(
   game: DoomEngineGame,
   from = 0,
   to = game.route.length,
+  route = game.route,
 ) {
-  for (const [key, hold] of game.route.slice(from, to)) {
+  for (const [key, hold] of route.slice(from, to)) {
     await tab.keyboard.down(key);
     await tab.waitForTimeout(hold);
     await tab.keyboard.up(key);
@@ -371,6 +393,7 @@ export async function warmDoom(ctx: BrowserContext, at = warpUrl(DOOM_GAME)) {
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: DOWNLOAD_MS,
   });
+  await engineRunning(doom);
   await doom.close();
 }
 
@@ -445,6 +468,7 @@ export async function readyDoomOnPhone(doom: Page) {
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: DOWNLOAD_MS,
   });
+  await engineRunning(doom);
   await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
@@ -504,22 +528,28 @@ export async function thumbOnPad(
 
 /**
  * Opens DOOM's main menu with the pad's Esc — on the title or over the demo
- * the title plays — with its cursor on New Game.
+ * the title plays — with its cursor on New Game. A game whose title already
+ * shows its menu (LibreQuake: Esc there opens the console) has no Esc first.
  */
-export async function mainMenuOnPad(doom: Page) {
+export async function mainMenuOnPad(
+  doom: Page,
+  game: DoomEngineGame = DOOM_GAME,
+) {
+  if (game.menu[0] !== "Escape") return;
   await thumbOnPad(doom, "Esc", 140);
   await doom.waitForTimeout(400);
 }
 
 /**
  * From the main menu, the rest of the game's menu keys on the pad's Enter —
- * for DOOM three times: New Game, the episode, the skill — into its first map.
+ * for DOOM three times: New Game, the episode, the skill — into its first map
+ * (all of them when the game needs no Esc to reach its menu).
  */
 export async function newGameOnPad(
   doom: Page,
   game: DoomEngineGame = DOOM_GAME,
 ) {
-  for (const key of game.menu.slice(1)) {
+  for (const key of game.menu.slice(game.menu[0] === "Escape" ? 1 : 0)) {
     await thumbOnPad(doom, key === "Escape" ? "Esc" : key, 140);
     await doom.waitForTimeout(260);
   }
@@ -628,6 +658,50 @@ export const REKKR: DoomEngineGame = {
     ["ArrowRight", 120],
     ["w", 400],
     ["w", 400],
+    ["Control", 250],
+  ],
+};
+
+/**
+ * LibreQuake on FTEQW. Its title opens on the main menu (Esc there opens the
+ * console): Enter picks Solo, Enter New Game, into the skill hall. The cold
+ * open warps to E2M2, "Dirge of the Depths", lit and furnished from its first
+ * frame — E1M1 is a dark prison — and its walk stays inside the first room:
+ * the player runs by default, and two strides reach its far wall. Rehearsed
+ * twice. After the menus, the walk crosses the Normal portal into the hub and
+ * looks over its four episode doors without stepping into one.
+ */
+export const LIBREQUAKE: DoomEngineGame = {
+  id: "librequake",
+  menu: ["Enter", "Enter"],
+  warp: "+skill%201%20+map%20lq_e2m2",
+  route: [
+    ["w", 300],
+    ["Control", 250],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["ArrowRight", 400],
+    ["Control", 250],
+    ["w", 250],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["Control", 250],
+  ],
+  titleRoute: [
+    ["w", 1200],
+    ["w", 300],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["ArrowRight", 400],
+    ["Control", 250],
+    ["ArrowLeft", 250],
+    ["Control", 250],
+  ],
+  padRoute: [
+    ["w", 1200],
+    ["w", 300],
+    ["Control", 250],
+    ["ArrowLeft", 120],
     ["Control", 250],
   ],
 };

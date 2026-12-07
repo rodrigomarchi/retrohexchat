@@ -186,7 +186,7 @@ export function arcadeShort(short: ArcadeShort) {
       await readyDoomOnPhone(tab);
       // Off camera: the main menu, open over the title's demo; the rest of the
       // menus are picked on camera. A game that starts on a map has none.
-      if (game.menu.length) await mainMenuOnPad(tab);
+      await mainMenuOnPad(tab, game);
 
       await filmCrew(
         { [PLAYER]: tab },
