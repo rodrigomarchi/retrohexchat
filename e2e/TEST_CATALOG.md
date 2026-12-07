@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **780 Playwright `test()` cases**.
-- **721 documented flows**, 720 done, 1 not done.
+- **782 Playwright `test()` cases**.
+- **723 documented flows**, 722 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -406,6 +406,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M41 | End pressed mid-match (from the menu over it) writes the match down as it stood: the score and "Ended early", with nobody named the winner (features P2) | `tests/chat-retro-games.spec.ts` | done |
 | M42 | On a phone, Start drills one level per tap down Games -> Arcade -> First-Person Shooters, its header leads back up, and a category's window shows its cards two to a row | `tests/chat-retro-games.spec.ts` | done |
 | M43 | Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M44 | LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -870,6 +871,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB37 | Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play | `tests/mobile-tour.spec.ts` | done |
 | MB38 | Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window | `tests/mobile-tour.spec.ts` | done |
 | MB39 | Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes | `tests/mobile-tour.spec.ts` | done |
+| MB40 | Tour on a phone, LibreQuake: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ LibreQuake's sheet, Play opens it in a tab of its own with its touch pad, its data loads whole, and the pad's Enter picks Solo and New Game into a game of the player's own, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

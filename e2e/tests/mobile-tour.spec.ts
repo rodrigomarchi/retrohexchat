@@ -9,6 +9,7 @@
  * @flow MB35 [done] Tour on two phones, a group call: the device check, both on one grid, a raised hand on the raiser's picture for the other, and a heart sent
  * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
  * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play
+ * @flow MB40 [done] Tour on a phone, LibreQuake: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ LibreQuake's sheet, Play opens it in a tab of its own with its touch pad, its data loads whole, and the pad's Enter picks Solo and New Game into a game of the player's own, where the disc walks and Fire fires
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -809,6 +810,108 @@ test.describe("The tour on a 360x640 phone", () => {
       }
     });
   }
+
+  test("08 LibreQuake from the Start menu, played with its pad", async () => {
+    // FTEQW fetches LibreQuake's ~110 MB (gzipped) before it starts.
+    test.setTimeout(15 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mblq");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-fps"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-librequake");
+      await expect(item).toBeInViewport();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "librequake-sheet");
+
+      const play = page.getByTestId("solo-game-start-librequake");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      await expect(confirm).toBeVisible();
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      // LibreQuake's own paks in whole ("Quake Initialized" when one is cut
+      // short), then a game of the player's own.
+      const loaded = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("LibreQuake Initialized"),
+        timeout: 12 * 60_000,
+      });
+      const started = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("joined the server"),
+        timeout: 13 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      for (const label of ["Fire", "Jump", "Enter", "Esc"]) {
+        await expect(
+          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+        ).toBeInViewport();
+      }
+      await expect(pad.locator(".rhc-dpad")).toBeInViewport();
+      await loaded;
+      const canvas = game.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await game.waitForTimeout(3000);
+      await shot(game, "librequake-title");
+
+      // The title opens on the main menu: the pad's Enter picks Solo, then
+      // New Game.
+      for (const label of ["Enter", "Enter"]) {
+        await holdTouch(
+          game,
+          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+          150,
+        );
+        await game.waitForTimeout(500);
+      }
+      await started;
+      await game.waitForTimeout(1500);
+      await shot(game, "librequake-in-level");
+
+      // Walking forward with the d-pad changes the picture.
+      const before = await canvasPicture(canvas);
+      const box = (await pad.locator(".rhc-dpad").boundingBox())!;
+      const cdp = await game.context().newCDPSession(game);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [
+          { x: box.x + box.width / 2, y: box.y + box.height * 0.15, id: 1 },
+        ],
+      });
+      await game.waitForTimeout(1200);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await holdTouch(
+        game,
+        pad.locator(".rhc-btn", { hasText: /^Fire$/ }),
+        250,
+      );
+      await shot(game, "librequake-played");
+      expect(await game.evaluate(() => document.pointerLockElement)).toBeNull();
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
 
   test("09 the small things", async ({ browser }) => {
     test.setTimeout(3 * 60_000);

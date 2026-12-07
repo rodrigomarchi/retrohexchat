@@ -2,6 +2,7 @@
  * @section M - Admin, Server Operations, Bots
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
  * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M44 [done] LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -247,6 +248,76 @@ test.describe("In-chat Arcade", () => {
       }
     });
   }
+
+  test("LibreQuake played on a desktop with the keyboard (M44)", async ({
+    browser,
+  }) => {
+    // FTEQW fetches LibreQuake's ~110 MB (gzipped) before it starts: minutes
+    // from far from Helsinki.
+    test.setTimeout(15 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-librequake",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-fps")
+        .getByTestId("arcade-game-librequake")
+        .click();
+      await user.page.getByTestId("solo-game-start-librequake").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      // "LibreQuake Initialized" only once its own paks are in: with a pak cut
+      // short, FTE starts plain Quake and says "Quake Initialized".
+      const loaded = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("LibreQuake Initialized"),
+        timeout: 12 * 60_000,
+      });
+      // A game of the player's own: the title shows only the menu.
+      const started = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("joined the server"),
+        timeout: 13 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+
+      await loaded;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(3000);
+      await shot(tab, "librequake-title");
+
+      // The title opens on the main menu: Enter picks Solo, then New Game.
+      for (const key of ["Enter", "Enter"]) {
+        await hold(tab, key, 150);
+        await tab.waitForTimeout(500);
+      }
+      await started;
+      await tab.waitForTimeout(1500);
+      await shot(tab, "librequake-in-level");
+
+      let before = await canvasPicture(canvas);
+      await hold(tab, "w", 1200);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      before = await canvasPicture(canvas);
+      await hold(tab, "ArrowLeft", 600);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await hold(tab, "Control", 250);
+      await tab.waitForTimeout(400);
+      await shot(tab, "librequake-played");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
 
   test("Play on a game's public page opens the Arcade on that game (M40)", async ({
     browser,

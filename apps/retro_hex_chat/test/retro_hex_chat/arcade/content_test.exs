@@ -162,6 +162,15 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "LibreQuake names both its licenses, on FTEQW at its pinned commit" do
+      {:ok, %{license: license}} = Content.get_content("librequake")
+      assert license.data =~ "BSD license"
+      assert license.data =~ "GNU GPL"
+      assert license.engine == "FTEQW"
+      assert license.source_url =~ "fte-team/fteqw/tree/f09ac7cccd2d"
+    end
+
+    @tag :unit
     test "a game whose terms are not checked yet has no section" do
       {:ok, content} = Content.get_content("quake_shareware")
       refute Map.has_key?(content, :license)

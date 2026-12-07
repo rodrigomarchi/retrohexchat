@@ -4006,7 +4006,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "A complete free replacement for Quake — original levels, art, and music under BSD license."
+            "A free replacement for Quake, made by its community: its own levels, monsters, weapons and soundtrack, free to share under the BSD and GPL licenses."
           ),
         see_also: [
           "feature-arcade-quake",

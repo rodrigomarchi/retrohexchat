@@ -81,4 +81,31 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc "FTEQW, the LibreQuake page's engine: at the commit it is built from."
+  @spec fteqw() :: %{engine: String.t(), engine_license: String.t(), source_url: String.t()}
+  def fteqw do
+    %{
+      engine: "FTEQW",
+      engine_license: "GNU GPL v2+",
+      source_url:
+        "https://github.com/fte-team/fteqw/tree/f09ac7cccd2d713ddf881d3f1324703082c2cfe4"
+    }
+  end
+
+  @doc """
+  LibreQuake: its levels, art and sounds under BSD 3-Clause, its game code
+  (progs.dat) under the GPL v2 (the release's README-IMPORTANT-LICENCE-INFO).
+  """
+  @spec librequake() :: Content.license()
+  def librequake do
+    Map.put(
+      fteqw(),
+      :data,
+      dgettext(
+        "arcade",
+        "LibreQuake is made by the contributors to the LibreQuake project. Its levels, art and sounds are under the BSD license, and its game code under the GNU GPL: anyone may copy it, share it and change it, keeping its notices. It is served exactly as the project released it."
+      )
+    )
+  end
 end

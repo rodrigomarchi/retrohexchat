@@ -163,7 +163,7 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "A complete free replacement for Quake — original levels, art, and music under BSD license. Community-made open-source content."
+          "A free replacement for Quake, made by its community: its own levels, monsters, weapons and soundtrack, free to share under the BSD and GPL licenses."
         ),
       engine: :quake,
       controls:
