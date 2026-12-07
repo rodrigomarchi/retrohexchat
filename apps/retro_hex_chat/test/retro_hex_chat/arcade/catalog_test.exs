@@ -15,7 +15,7 @@ defmodule RetroHexChat.Arcade.CatalogTest do
                "FreeDM",
                "Chex Quest",
                "HacX: Twitch 'n Kill",
-               "REKKR: Sunken Land",
+               "REKKR",
                "Quake: Dimension of the Doomed",
                "LibreQuake",
                "Quake II: The Invasion",

@@ -4,23 +4,25 @@ defmodule RetroHexChat.Arcade.Content.Rekkr do
   # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
-  alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.{Controls, Licenses}
 
+  # Facts from REKKR's own files (REKKR.txt on /idgames, REK_CREDS.txt and
+  # the standalone WAD's DEHACKED strings), checked 2026-12-07.
   @spec data() :: map()
   def data do
     %{
       about: [
         dgettext(
           "arcade",
-          "REKKR: Sunken Land (2018) is a Viking-themed total conversion for DOOM with stunning hand-drawn pixel art. Battle through Norse-inspired levels as a warrior fighting to reclaim lands overrun by the undead and dark forces."
+          "REKKR is a Viking-themed total conversion for DOOM: every picture, sound and level in it is new, drawn and made by hand. Its thirty-six levels, in four episodes, are fought with a bow, an axe, a steelshot launcher, a soul launcher and a staff of runes."
         ),
         dgettext(
           "arcade",
-          "Every asset is lovingly hand-crafted — from the beautifully detailed environments (frozen fjords, ruined villages, underground caverns) to the unique weapon set including axes, bows, and runic magic. The art style is distinctly its own while honoring the DOOM engine's capabilities."
+          "Matthew Little (Revae) made it with a few friends — music by Tom Jensen, sounds by TerminusEst13 — and released it on July 9, 2018. That year it won a Cacoward, the Doom community's own awards."
         ),
         dgettext(
           "arcade",
-          "Created by Matthew Little (Revae), REKKR won a Cacoward in 2018 for its exceptional quality. The standalone IWAD version runs independently of any commercial DOOM files."
+          "This is the free original, as its author released it to run on its own, with no DOOM files needed. REKKR: Sunken Land, sold since 2021, is a separate, expanded edition."
         )
       ],
       controls:
@@ -30,27 +32,21 @@ defmodule RetroHexChat.Arcade.Content.Rekkr do
              dgettext("arcade", "Fire / swing weapon")}
         ),
       tips: [
+        dgettext("arcade", "The axe needs no ammunition — keep it for the weaker foes."),
         dgettext(
           "arcade",
-          "The melee weapons (axe, sword) are powerful and ammo-free — use them on weaker enemies."
+          "Medicinal herbs and bottled health heal you; ringmail and platemail are your armour."
         ),
         dgettext(
           "arcade",
-          "The bow is effective at range but arrows are limited — aim carefully."
+          "Steelshot, souls and runes are your ammunition: each weapon has its own."
         ),
         dgettext(
           "arcade",
-          "Runic magic weapons have area effects — great for crowd control in tight spaces."
-        ),
-        dgettext(
-          "arcade",
-          "The hand-drawn pixel art hides secrets well — look for cracks and unusual wall textures."
-        ),
-        dgettext(
-          "arcade",
-          "Won a Cacoward in 2018 — take your time and appreciate the craftsmanship."
+          "The hand-drawn walls hide secrets well — press Space on any that looks a little different."
         )
-      ]
+      ],
+      license: Licenses.rekkr()
     }
   end
 end

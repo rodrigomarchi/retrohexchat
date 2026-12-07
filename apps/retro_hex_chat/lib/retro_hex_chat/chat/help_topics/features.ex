@@ -3933,7 +3933,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
       },
       %{
         id: "feature-arcade-rekkr",
-        title: "REKKR: Sunken Land",
+        title: "REKKR",
         category: dgettext("help", "Arcade: FPS"),
         keywords: [
           "rekkr",
@@ -3944,13 +3944,14 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           "cacoward",
           "2018",
           "axe",
-          "bow"
+          "bow",
+          "runes"
         ],
         icon: :icon_game_rekkr,
         description:
           dgettext(
             "help",
-            "A Viking-themed DOOM total conversion with hand-drawn pixel art — axes, bows, and runic magic. Cacoward 2018 winner."
+            "A Viking-themed DOOM total conversion with hand-drawn pixel art — thirty-six levels, a bow, an axe and runes. Cacoward 2018 winner."
           ),
         see_also: [
           "feature-arcade-doom",

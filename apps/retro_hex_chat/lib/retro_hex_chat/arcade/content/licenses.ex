@@ -65,4 +65,20 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc """
+  REKKR: by Revae and friends, released under CC BY-NC 4.0 (its /idgames
+  text, "Copyright / Permissions"): shared with credit, never for money.
+  """
+  @spec rekkr() :: Content.license()
+  def rekkr do
+    Map.put(
+      dwasm(),
+      :data,
+      dgettext(
+        "arcade",
+        "REKKR is by Matthew Little (Revae) and the friends credited with him, released under the Creative Commons Attribution-NonCommercial 4.0 license: anyone may copy it and share it, crediting its makers, but never for money. It is served here unchanged, as the standalone release its author published, free and with no ads."
+      )
+    )
+  end
 end

@@ -144,7 +144,7 @@ Single-player games run via WebAssembly engines directly in the browser. No inst
 | FreeDM | 32 deathmatch arenas |
 | Chex Quest | 1996 cereal box promotion, 5 levels |
 | HacX: Twitch 'n Kill | Cyberpunk total conversion |
-| REKKR: Sunken Land | Viking-themed, hand-drawn art style |
+| REKKR | Viking-themed, hand-drawn art style (36 levels) |
 
 **Quake engines** — Quake shareware, LibreQuake, and Quake II shareware
 

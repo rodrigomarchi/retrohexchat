@@ -124,12 +124,12 @@ defmodule RetroHexChat.Arcade.Catalog do
     },
     %{
       id: "rekkr",
-      name: "REKKR: Sunken Land",
+      name: "REKKR",
       tagline: dgettext_noop("arcade", "Viking-themed standalone"),
       description:
         dgettext_noop(
           "arcade",
-          "A Viking-themed total conversion with hand-drawn pixel art. Battle through Norse-inspired levels with axes, bows, and runic magic."
+          "A Viking-themed total conversion with hand-drawn pixel art: thirty-six levels in four episodes, fought with a bow, an axe, a steelshot launcher and runes."
         ),
       engine: :doom,
       controls:

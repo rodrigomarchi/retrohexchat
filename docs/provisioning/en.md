@@ -445,7 +445,7 @@ included, is joined explicitly.
 /cs register
 /cs language en
 /cs category games
-/topic REKKR: Sunken Land in your browser: press Play under the topic. Whoever starts it is announced here.
+/topic REKKR in your browser: press Play under the topic. Whoever starts it is announced here.
 /mode +tn
 
 /join #quake-shareware
