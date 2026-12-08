@@ -3,6 +3,7 @@ defmodule RetroHexChat.Arcade.Content.Quake2Shareware do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -10,18 +11,19 @@ defmodule RetroHexChat.Arcade.Content.Quake2Shareware do
       about: [
         dgettext(
           "arcade",
-          "Quake II (1997) — \"The Invasion\" — the official shareware demo featuring Unit 1 of the single-player campaign. Earth's counterattack against the alien Strogg has gone wrong, and you crash-land alone on their planet Stroggos."
+          "Quake II (1997) — the official demo, as id Software shipped it in version 3.14: the campaign's first three levels, Outer Base, Installation and Comm Center. Earth's counter-offensive on the Strogg's home planet, Stroggos, has gone wrong: your pod crash-lands far from the landing zone, and you are the last of your squad."
         ),
         dgettext(
           "arcade",
-          "Quake II introduced mission-based level design with interconnected maps, colored lighting, and a more structured narrative. The Strogg are cybernetic aliens that harvest humans for parts — the body horror elements give the game a uniquely disturbing atmosphere."
+          "Quake II traded its predecessor's Lovecraftian horror for a military campaign against the Strogg, cyborgs that capture other creatures and turn them into machines of war. Its levels connect in hubs you can travel back and forth between, with mission objectives, and its engine allows colored lighting."
         ),
         dgettext(
           "arcade",
-          "This demo includes the complete first unit with multiple interconnected levels. It runs on Qwasm2, Yamagi Quake II compiled to WebAssembly, with mouselook and crouching — features that were revolutionary for 1997."
+          "It runs on Qwasm2, Yamagi Quake II compiled to WebAssembly, with mouselook on. The game's music played from its CD, which the demo files do not include."
         )
       ],
       controls: Controls.adapt(Controls.quake2()),
+      license: Licenses.quake2_demo(),
       tips: [
         dgettext(
           "arcade",
@@ -37,7 +39,7 @@ defmodule RetroHexChat.Arcade.Content.Quake2Shareware do
         ),
         dgettext(
           "arcade",
-          "Colored lighting is used for environmental storytelling — red areas often signal danger."
+          "Your starting Blaster never runs out of ammo, but it is weak — switch as soon as you find a better weapon."
         ),
         dgettext(
           "arcade",

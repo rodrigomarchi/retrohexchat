@@ -18,7 +18,7 @@ defmodule RetroHexChat.Arcade.CatalogTest do
                "REKKR",
                "Quake: Dimension of the Doomed",
                "LibreQuake",
-               "Quake II: The Invasion",
+               "Quake II Demo",
                "Wolfenstein 3D: Escape from Castle",
                "Half-Life: Uplink",
                "Beneath a Steel Sky",

@@ -466,7 +466,7 @@ included, is joined explicitly.
 /cs register
 /cs language en
 /cs category games
-/topic Quake II: The Invasion in your browser: press Play under the topic. Whoever starts it is announced here.
+/topic Quake II Demo in your browser: press Play under the topic. Whoever starts it is announced here.
 /mode +tn
 
 /join #wolfenstein-3d

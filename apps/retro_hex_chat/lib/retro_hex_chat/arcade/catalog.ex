@@ -175,12 +175,12 @@ defmodule RetroHexChat.Arcade.Catalog do
     },
     %{
       id: "quake2_shareware",
-      name: "Quake II: The Invasion",
-      tagline: dgettext_noop("arcade", "Unit 1 — The Demo"),
+      name: "Quake II Demo",
+      tagline: dgettext_noop("arcade", "The Official Demo — 3 Levels"),
       description:
         dgettext_noop(
           "arcade",
-          "The official Quake II demo (1997) — full 3D FPS with Strogg invasion. Unit 1 of the singleplayer campaign. The shareware classic that defined online FPS."
+          "The official demo of Quake II (1997): its first three levels, a lone marine against the cyborg Strogg on their own planet."
         ),
       engine: :quake2,
       controls:

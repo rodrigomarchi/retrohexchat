@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **786 Playwright `test()` cases**.
-- **727 documented flows**, 726 done, 1 not done.
+- **788 Playwright `test()` cases**.
+- **729 documented flows**, 728 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -409,6 +409,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M44 | LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M45 | Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M46 | Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M47 | The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -876,6 +877,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB40 | Tour on a phone, LibreQuake: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ LibreQuake's sheet, Play opens it in a tab of its own with its touch pad, its data loads whole, and the pad's Enter picks Solo and New Game into a game of the player's own, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
 | MB41 | Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
 | MB42 | Tour on a phone, Quake shareware: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Quake's sheet, Play opens it in a tab of its own with its touch pad, its shareware pak loads whole, the pad's Esc and Enter go from the title's demo into the start hall, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
+| MB43 | Tour on a phone, the Quake II demo: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ the Quake II demo's sheet, Play opens it in a tab of its own with its touch pad, the demo's pak loads whole, the pad's Esc and Enter go from the title's demo into Outer Base, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

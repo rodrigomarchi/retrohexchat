@@ -4018,7 +4018,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
       # ── Solo Arcade: Individual Quake II Game ──────────
       %{
         id: "feature-arcade-quake2-shareware",
-        title: "Quake II: The Invasion",
+        title: "Quake II Demo",
         category: dgettext("help", "Arcade: FPS"),
         keywords: [
           dgettext("help", "quake 2"),

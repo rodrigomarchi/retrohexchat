@@ -165,4 +165,32 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc "Qwasm2 (Yamagi Quake II), the Quake II demo page's engine: at the commit it is built from."
+  @spec qwasm2() :: %{engine: String.t(), engine_license: String.t(), source_url: String.t()}
+  def qwasm2 do
+    %{
+      engine: "Qwasm2 (Yamagi Quake II)",
+      engine_license: "GNU GPL v2+",
+      source_url:
+        "https://github.com/GMH-Code/Qwasm2/tree/c9ab09343d587ee36392aaefe29755e9a149e3af"
+    }
+  end
+
+  @doc """
+  The Quake II demo: id Software's demo licence (license.txt) lets anyone
+  distribute it free of charge, electronically, with the licence alongside;
+  it forbids selling, changing or publicly displaying it. Said as it is.
+  """
+  @spec quake2_demo() :: Content.license()
+  def quake2_demo do
+    Map.put(
+      qwasm2(),
+      :data,
+      dgettext(
+        "arcade",
+        "The Quake II demo, © 1997 id Software, comes with its own licence. It lets anyone distribute the demo free of charge, by electronic means, with the licence alongside; it forbids selling it, changing it or showing it publicly. Here its original data file, pak0.pak, unchanged, runs on Qwasm2, at no charge and with no ads, and the licence's full text is in this game's licence file."
+      )
+    )
+  end
 end

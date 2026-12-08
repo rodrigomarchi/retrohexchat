@@ -816,3 +816,28 @@ export const QUAKE: DoomEngineGame = {
     ["w", 400],
   ],
 };
+
+/**
+ * The Quake II demo on Qwasm2. Its title plays a demo: Esc opens the main
+ * menu, Enter picks Game, then Easy, into the first level, Outer Base. The
+ * cold open warps there at the easiest skill. The player runs by default, so
+ * the walk takes two strides into the first hall, then looks round it,
+ * firing. Rehearsed.
+ */
+export const QUAKE2: DoomEngineGame = {
+  id: "quake2_shareware",
+  menu: ["Escape", "Enter", "Enter"],
+  warp: "+set&skill&0&+map&demo1",
+  route: [
+    ["w", 600],
+    ["w", 400],
+    ["ArrowLeft", 300],
+    ["Control", 250],
+    ["ArrowRight", 600],
+    ["Control", 250],
+    ["ArrowLeft", 200],
+    ["Control", 250],
+    ["ArrowRight", 200],
+    ["Control", 250],
+  ],
+};
