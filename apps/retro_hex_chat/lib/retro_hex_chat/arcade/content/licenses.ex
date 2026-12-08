@@ -136,4 +136,33 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc "Qwasm (WinQuake), the Quake shareware page's engine: at the commit it is built from."
+  @spec qwasm() :: %{engine: String.t(), engine_license: String.t(), source_url: String.t()}
+  def qwasm do
+    %{
+      engine: "Qwasm (WinQuake)",
+      engine_license: "GNU GPL v2+",
+      source_url:
+        "https://github.com/GMH-Code/Qwasm/tree/f56b5e71e4be8effede29bae1785a5306dcc0249"
+    }
+  end
+
+  @doc """
+  Quake's shareware episode: id Software's licence (SLICNSE.TXT) lets anyone
+  give the shareware version away free of charge, as a whole; it forbids
+  selling, changing or publicly displaying it. Said as it is, with how the
+  arcade serves it and where the licence is.
+  """
+  @spec quake_shareware() :: Content.license()
+  def quake_shareware do
+    Map.put(
+      qwasm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Quake's first episode, © 1996 id Software, is shareware. Its licence lets anyone give the shareware version away free of charge, as a whole and with the licence alongside; it forbids selling it, changing it or showing it publicly. Here its original data file, pak0.pak, unchanged, runs on Qwasm, at no charge and with no ads, and the licence's full text is in this game's licence file."
+      )
+    )
+  end
 end

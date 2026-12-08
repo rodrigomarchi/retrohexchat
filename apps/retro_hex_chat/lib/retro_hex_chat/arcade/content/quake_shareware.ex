@@ -4,6 +4,7 @@ defmodule RetroHexChat.Arcade.Content.QuakeShareware do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -11,18 +12,19 @@ defmodule RetroHexChat.Arcade.Content.QuakeShareware do
       about: [
         dgettext(
           "arcade",
-          "Quake (1996) — \"Dimension of the Doomed\" — the shareware episode that pushed PC gaming into true 3D. Created by id Software, Quake was the first major FPS with fully 3D environments, polygonal models, and real-time lighting."
+          "Quake (1996) — Episode 1, \"Dimension of the Doomed\" — was id Software's first fully 3D game: true 3D levels and polygonal monsters instead of DOOM's flat sprites. id Software released this shareware episode on June 22, 1996."
         ),
         dgettext(
           "arcade",
-          "Episode 1 takes you through four dimensions of Lovecraftian horror: medieval castles, dark crypts, and otherworldly realms filled with Shamblers, Fiends, Ogres, and other nightmarish creatures. The atmospheric soundtrack by Trent Reznor (Nine Inch Nails) adds to the oppressive mood."
+          "The episode runs from a military base into castles and crypts of Lovecraftian horror: soldiers and their dogs, knights, ogres and zombies, up to Chthon, the lava beast of its last level. Trent Reznor and Nine Inch Nails made all of its audio; the music played from the game's CD, which the shareware files do not include."
         ),
         dgettext(
           "arcade",
-          "This shareware release features the complete first episode (8 levels plus a secret level) running on Qwasm — id Software's own WinQuake/GLQuake compiled to WebAssembly — with mouselook and the original controls."
+          "This is the shareware release as id Software shipped it, version 1.06: seven levels and a secret one, running on Qwasm — id Software's own WinQuake/GLQuake compiled to WebAssembly — with mouselook on."
         )
       ],
       controls: Controls.adapt(Controls.quake()),
+      license: Licenses.quake_shareware(),
       tips: [
         dgettext(
           "arcade",
@@ -34,7 +36,7 @@ defmodule RetroHexChat.Arcade.Content.QuakeShareware do
         ),
         dgettext(
           "arcade",
-          "Shamblers are immune to splash damage — use the Super Nailgun or Lightning Gun instead."
+          "Shamblers take only half damage from explosions — nails and shotgun shells do better."
         ),
         dgettext(
           "arcade",

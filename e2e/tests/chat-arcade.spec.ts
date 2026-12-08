@@ -4,6 +4,7 @@
  * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M44 [done] LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
+ * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -385,6 +386,74 @@ test.describe("In-chat Arcade", () => {
       await hold(tab, "Control", 250);
       await tab.waitForTimeout(400);
       await shot(tab, "wolfenstein-played");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Quake shareware played on a desktop with the keyboard (M46)", async ({
+    browser,
+  }) => {
+    test.setTimeout(8 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-quake_shareware",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-fps")
+        .getByTestId("arcade-game-quake_shareware")
+        .click();
+      await user.page.getByTestId("solo-game-start-quake_shareware").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      // The shareware pak, whole: id's 1.06 release holds 339 files.
+      const loaded = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("pak0.pak (339 files)"),
+        timeout: 5 * 60_000,
+      });
+      // A game of the player's own: the title's demo never says it.
+      const started = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("entered the game"),
+        timeout: 6 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+
+      await loaded;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(4000);
+      await shot(tab, "quake-title");
+
+      // Esc opens the main menu over the demo; Enter picks Single Player,
+      // then New Game, into the start hall.
+      for (const key of ["Escape", "Enter", "Enter", "Enter"]) {
+        await hold(tab, key, 150);
+        await tab.waitForTimeout(600);
+      }
+      await started;
+      await tab.waitForTimeout(2000);
+      await shot(tab, "quake-in-level");
+
+      let before = await canvasPicture(canvas);
+      await hold(tab, "w", 1000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      before = await canvasPicture(canvas);
+      await hold(tab, "ArrowLeft", 500);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await hold(tab, "Control", 250);
+      await tab.waitForTimeout(400);
+      await shot(tab, "quake-played");
 
       await tab.close();
       await user.page.bringToFront();

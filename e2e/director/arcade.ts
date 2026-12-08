@@ -779,3 +779,40 @@ export const WOLFENSTEIN_3D: DoomEngineGame = {
     ["Control", 250],
   ],
 };
+
+/**
+ * Quake's shareware episode on Qwasm. Its title plays a demo: Esc opens the
+ * main menu, Enter picks Single Player and New Game, into the start hall. The
+ * cold open warps to E1M1, "The Slipgate Complex", at the easiest skill: the
+ * player runs by default, so its steps are short and stay in the first rooms.
+ * After the menus, the walk crosses the start hall toward the Normal skill's
+ * passage. Rehearsed.
+ */
+export const QUAKE: DoomEngineGame = {
+  id: "quake_shareware",
+  menu: ["Escape", "Enter", "Enter", "Enter"],
+  warp: "+skill&0&+map&e1m1",
+  route: [
+    ["w", 600],
+    ["w", 600],
+    ["ArrowLeft", 250],
+    ["Control", 250],
+    ["ArrowRight", 500],
+    ["Control", 250],
+    ["w", 300],
+    ["Control", 250],
+    ["ArrowLeft", 400],
+    ["Control", 250],
+    ["ArrowRight", 200],
+    ["Control", 250],
+  ],
+  titleRoute: [
+    ["w", 1200],
+    ["ArrowLeft", 300],
+    ["Control", 250],
+    ["ArrowRight", 600],
+    ["Control", 250],
+    ["ArrowLeft", 300],
+    ["w", 400],
+  ],
+};

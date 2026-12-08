@@ -189,8 +189,17 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
-    test "a game whose terms are not checked yet has no section" do
-      {:ok, content} = Content.get_content("quake_shareware")
+    test "Quake names its shareware licence's grant and limits, on Qwasm at its pinned commit" do
+      {:ok, %{license: license}} = Content.get_content("quake_shareware")
+      assert license.data =~ "as a whole"
+      assert license.data =~ "showing it publicly"
+      assert license.engine =~ "Qwasm"
+      assert license.source_url =~ ~r"GMH-Code/Qwasm/tree/[0-9a-f]{40}$"
+    end
+
+    @tag :unit
+    test "a game with no licence that grants sharing has no section" do
+      {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)
     end
   end
