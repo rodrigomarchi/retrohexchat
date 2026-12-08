@@ -12,6 +12,7 @@ import { ConnectPage } from "../pages/ConnectPage";
 import {
   DOWNLOAD_MS,
   DoomEngineGame,
+  levelStarts,
   mainMenuOnPad,
   newGameOnPad,
   readyDoomOnPhone,
@@ -196,7 +197,9 @@ export function arcadeShort(short: ArcadeShort) {
         async ({ cue, focus }) => {
           await cue("A pad appears");
           await focus(tab.locator(".rhc-pad"));
+          const level = levelStarts(tab, game);
           await newGameOnPad(tab, game);
+          await level;
 
           await cue("Walk, turn, and fire");
           await focus(null);

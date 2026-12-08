@@ -41,7 +41,41 @@ export type DoomEngineGame = {
    * wait for the card to go before the menu keys (`pastRatingCard`).
    */
   ratingCard?: boolean;
+  /**
+   * What the engine prints once a new game is on its map (ECWolf: "MAP01"),
+   * when keys pressed before then are lost to a fade ("Get Psyched!").
+   */
+  levelLog?: string;
+  /** The pause between menu keys, when its menus fade in slower than DOOM's. */
+  menuGapMs?: number;
+  /**
+   * Where the cold open's walk breaks for its first two sentences, when equal
+   * thirds by step would not fit them (steps of very different lengths).
+   */
+  coldOpenSplit?: [number, number];
+  /**
+   * The cold open's walk, when it is not `route` (Wolfenstein 3D: gunfire
+   * wakes guards that would end the shot before its last sentence).
+   */
+  coldOpenRoute?: [string, number][];
+  /** Where the desktop scene's walk breaks between its two sentences, likewise. */
+  desktopSplit?: number;
 };
+
+/**
+ * Resolves once a new game is on its map and takes keys: arm it before the
+ * menu keys, await it after. A game without `levelLog` resolves at once.
+ */
+export function levelStarts(tab: Page, game: DoomEngineGame): Promise<void> {
+  if (!game.levelLog) return Promise.resolve();
+  const log = game.levelLog;
+  return tab
+    .waitForEvent("console", {
+      predicate: (m) => m.text().includes(log),
+      timeout: 60_000,
+    })
+    .then(() => tab.waitForTimeout(1200));
+}
 
 /** The game as Play opens it: the title screen, then its menus. */
 export const titleUrl = (game: DoomEngineGame) =>
@@ -160,7 +194,7 @@ export async function newGameFromTitle(
     await doom.keyboard.down(key);
     await doom.waitForTimeout(150);
     await doom.keyboard.up(key);
-    await doom.waitForTimeout(450);
+    await doom.waitForTimeout(game.menuGapMs ?? 450);
   }
 }
 
@@ -530,9 +564,10 @@ export async function newGameOnPad(
   doom: Page,
   game: DoomEngineGame = DOOM_GAME,
 ) {
+  const onPad: Record<string, string> = { Escape: "Esc", ArrowUp: "up" };
   for (const key of game.menu.slice(game.menu[0] === "Escape" ? 1 : 0)) {
-    await thumbOnPad(doom, key === "Escape" ? "Esc" : key, 140);
-    await doom.waitForTimeout(260);
+    await thumbOnPad(doom, onPad[key] ?? key, 140);
+    await doom.waitForTimeout(game.menuGapMs ?? 260);
   }
 }
 
@@ -691,25 +726,56 @@ export const LIBREQUAKE: DoomEngineGame = {
 
 /**
  * Wolfenstein 3D on ECWolf. No argument sends it to a map: from the title, Esc
- * opens the menu and Enter picks New Game, the first episode and the default
- * skill, after the rating card that Esc only skips (`ratingCard`). Floor 1
- * starts in the cell: the up arrow walks to its door, Space opens it, and the
- * walk goes through, fires, and turns down the corridor. Rehearsed twice.
+ * opens the menu and Enter picks New Game and the first episode, after the
+ * rating card that Esc only skips (`ratingCard`); the skill is the easiest
+ * ("Can I play, Daddy?"), so the guards the gunfire wakes do not end a take.
+ * Floor 1 starts in the cell: the up arrow walks to its door, Space opens it,
+ * the walk crosses the corridor beyond, opens its far door, and from that
+ * doorway looks over the cells and down the long corridor, firing. Rehearsed.
  */
 export const WOLFENSTEIN_3D: DoomEngineGame = {
   id: "wolfenstein_3d",
-  menu: ["Escape", "Enter", "Enter", "Enter"],
+  menu: ["Escape", "Enter", "Enter", "ArrowUp", "ArrowUp", "Enter"],
   warp: "",
   ratingCard: true,
+  levelLog: "MAP01",
+  menuGapMs: 800,
+  // About 2.5 s, 2.5 s, then the look round under the longer sentences.
+  coldOpenSplit: [4, 9],
+  desktopSplit: 4,
+  // Space, a short step and Space again: how far a held key walks varies with
+  // the frame rate, and the second press opens a door the first fell short of.
+  coldOpenRoute: [
+    ["ArrowUp", 600],
+    ["ArrowUp", 500],
+    [" ", 150],
+    ["ArrowUp", 600],
+    ["ArrowUp", 600],
+    [" ", 150],
+    ["ArrowUp", 300],
+    [" ", 150],
+    ["ArrowUp", 500],
+    ["ArrowRight", 300],
+    ["ArrowLeft", 600],
+    ["ArrowRight", 300],
+    ["ArrowUp", 200],
+  ],
   route: [
     ["ArrowUp", 600],
     ["ArrowUp", 500],
     [" ", 150],
-    ["ArrowUp", 700],
-    ["Control", 250],
-    ["Control", 250],
-    ["ArrowLeft", 300],
-    ["Control", 250],
+    ["ArrowUp", 600],
+    ["ArrowUp", 600],
+    [" ", 150],
+    ["ArrowUp", 300],
+    [" ", 150],
     ["ArrowUp", 500],
+    ["ArrowRight", 300],
+    ["Control", 250],
+    ["ArrowLeft", 600],
+    ["Control", 250],
+    ["Control", 250],
+    ["ArrowRight", 300],
+    ["Control", 250],
   ],
 };

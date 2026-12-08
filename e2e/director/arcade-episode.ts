@@ -26,6 +26,7 @@ import {
   DOWNLOAD_MS,
   DoomEngineGame,
   mainMenuOnPad,
+  levelStarts,
   newGameFromTitle,
   newGameOnPad,
   openArcade,
@@ -73,8 +74,6 @@ export type ArcadeEpisode = {
 const NICK = "kestrel";
 const PASSWORD = "retro1998";
 const FEED = "#arcade";
-// A new game's "Get Psyched!" card, between the last menu and the map.
-const GET_READY_MS = 3000;
 const FEED_TOPIC = "Every arcade game started here, as it happens";
 // nova provisions the rooms, so she founds them; the rest drop in to talk.
 const CAST = ["nova", "lumen", "bytebard", "m0dem"];
@@ -83,7 +82,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
   const { game, room, cues } = episode;
   // The desktop scene walks from where the menus lead.
   const desktopRoute = game.titleRoute ?? game.route;
-  const half = Math.ceil(desktopRoute.length / 2);
+  const half = game.desktopSplit ?? Math.ceil(desktopRoute.length / 2);
 
   test.describe.configure({ mode: "serial" });
 
@@ -187,21 +186,26 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
       await openArcade(viewer, chat, game);
       await previewGame(viewer, game);
       const tab = await startGame(viewer, viewerCtx, game);
+      // A tab behind another gets no animation frames: its game stands still.
+      await tab.bringToFront();
       await readyDoom(tab, game);
       // A game no argument sends to a map (Wolfenstein 3D) goes through its
       // menus here, off camera; FreeDM has none and starts on its own.
       if (!game.warp && game.menu.length > 0) {
+        const level = levelStarts(tab, game);
         await newGameFromTitle(tab, game);
-        await tab.waitForTimeout(GET_READY_MS);
+        await level;
       }
-      const third = Math.ceil(game.route.length / 3);
+      const walk = game.coldOpenRoute ?? game.route;
+      const third = Math.ceil(walk.length / 3);
+      const [first, second] = game.coldOpenSplit ?? [third, 2 * third];
       try {
         await film(tab, shot, async ({ cue }) => {
-          await walkRoute(tab, game, 0, third);
+          await walkRoute(tab, game, 0, first, walk);
           await cue(cues.coldOpen[0]);
-          await walkRoute(tab, game, third, 2 * third);
+          await walkRoute(tab, game, first, second, walk);
           await cue(cues.coldOpen[1]);
-          await walkRoute(tab, game, 2 * third);
+          await walkRoute(tab, game, second, walk.length, walk);
         });
       } finally {
         await viewer.bringToFront();
@@ -273,7 +277,9 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
           await readyDoom(tab, game);
 
           await cue(cues.desktop.menu);
+          const level = levelStarts(tab, game);
           await newGameFromTitle(tab, game);
+          await level;
 
           await cue(cues.desktop.walk);
           await walkRoute(tab, game, 0, half, desktopRoute);
@@ -341,7 +347,9 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
             await mainMenuOnPad(tab, game);
 
             await cue(cues.phone.menu);
+            const level = levelStarts(tab, game);
             await newGameOnPad(tab, game);
+            await level;
             await focus(null);
 
             await cue("The disc walks and turns");
