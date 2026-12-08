@@ -221,4 +221,16 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @spec scummvm_drascula() :: map()
+  def scummvm_drascula do
+    Map.put(
+      scummvm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Alcachofa Soft made Drascula freeware in 2008. Its licence lets anyone give it away for free on any medium, with its readme and copyright notices left intact, and change it, if the changed version says so; only a fee for the game itself is ruled out. Its music is converted from MP3 to Ogg Vorbis for this player, so it is served as a modified version, marked as such, with both its readmes, at no charge and with no ads."
+      )
+    )
+  end
 end

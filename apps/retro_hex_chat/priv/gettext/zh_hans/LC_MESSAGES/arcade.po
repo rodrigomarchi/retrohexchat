@@ -85,11 +85,6 @@ msgstr "化身孤身一人的太空陆战队员,凭借包括标志性霰弹枪�
 msgid "Beneath a Steel Sky (1994) is a cyberpunk point-and-click adventure by Revolution Software, set in a dystopian future Australia. Robert Foster was raised in the radioactive wasteland known as \"the Gap\" but is kidnapped and brought to Union City — a massive, stratified metropolis ruled by the supercomputer LINC."
 msgstr "《Beneath a Steel Sky》(1994)是 Revolution Software 制作的赛博朋克点击式冒险游戏,背景设定在反乌托邦的未来澳大利亚。罗伯特·福斯特在名为“裂谷”的放射性荒原中长大,却被绑架并带到联合城——一座由超级计算机 LINC 统治的庞大而阶层分明的大都市。"
 
-#: lib/retro_hex_chat/arcade/catalog.ex:249
-#, elixir-autogen, elixir-format
-msgid "British real estate agent John Hacker must defeat the vampire Drascula in this hilarious Spanish point & click adventure full of pop culture references and absurd humor."
-msgstr "英国房地产经纪人约翰·哈克必须击败吸血鬼德拉库拉。这是一款滑稽的西班牙点击式冒险游戏,充满流行文化梗和荒诞幽默。"
-
 #: lib/retro_hex_chat/arcade/content/chex_quest.ex:13
 #, elixir-autogen, elixir-format
 msgid "Chex Quest (1996) is the legendary cereal box promotion that became a cult classic — a kid-friendly total conversion of DOOM where you play as the Chex Warrior, armed with the Zorcher to teleport slimy Flemoids back to their home dimension."
@@ -165,7 +160,7 @@ msgstr "黑暗赛博朋克冒险(1994年)"
 msgid "Deathmatch arena — open source"
 msgstr "死亡竞赛竞技场——开源"
 
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:40
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:58
 #, elixir-autogen, elixir-format
 msgid "Don't forget to look at items in your inventory — descriptions often contain hints."
 msgstr "别忘了查看物品栏中的物品——描述中往往包含提示。"
@@ -174,11 +169,6 @@ msgstr "别忘了查看物品栏中的物品——描述中往往包含提示。
 #, elixir-autogen, elixir-format
 msgid "Don't get frustrated by the surreal logic — that's part of the charm."
 msgstr "别因为超现实的逻辑而感到沮丧——这正是它的魅力所在。"
-
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:13
-#, elixir-autogen, elixir-format
-msgid "Drascula: The Vampire Strikes Back (1996) is a hilarious Spanish point-and-click adventure by Alcachofa Soft. British real estate agent John Hacker travels to Transylvania and must defeat the vampire Count Drascula, who has kidnapped the beautiful BJ to make her his bride."
-msgstr "《Drascula: The Vampire Strikes Back》(1996年)是 Alcachofa Soft 开发的一款搞笑的西班牙指向点击冒险游戏。英国房产经纪人约翰·哈克前往特兰西瓦尼亚,必须打败吸血鬼德拉库拉伯爵,伯爵绑架了美丽的 BJ,想让她成为自己的新娘。"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_dreamweb.ex:13
 #, elixir-autogen, elixir-format
@@ -424,11 +414,6 @@ msgstr "开源的Quake替代品"
 msgid "Originally a Polish commercial release, Soltys was later made freeware. It's a beloved piece of Polish gaming history and a hidden gem of the European adventure game scene. Runs on ScummVM via the CGE engine."
 msgstr "Soltys最初是波兰的商业作品,后来成为免费软件。它是备受喜爱的波兰游戏史作品,也是欧洲冒险游戏圈的遗珠。通过CGE引擎在ScummVM上运行。"
 
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:21
-#, elixir-autogen, elixir-format
-msgid "Originally a Spanish commercial release, Drascula was later made freeware by its developers. The full game features voice acting and runs on ScummVM with CD audio support."
-msgstr "Drascula最初是西班牙的商业作品,后来由开发者免费发布。完整游戏带有语音配音,并支持CD音频,可在ScummVM上运行。"
-
 #: lib/retro_hex_chat/arcade/content/hacx.ex:17
 #, elixir-autogen, elixir-format
 msgid "Originally released as a commercial PWAD, HacX v1.2 was later released as a free standalone IWAD. It features completely new weapons (from tasers to molecular disintegrators), enemies (robots, drones, cyborgs), textures, and music."
@@ -469,11 +454,6 @@ msgstr "第二阶段的关卡比第一阶段更开阔、更复杂——请彻底
 #, elixir-autogen, elixir-format
 msgid "Pilot Joe King crash-lands in the Amazon and stumbles into a mad scientist's plot to turn humans into dinosaurs. A hilarious Indiana Jones-style point & click adventure with full voice acting."
 msgstr "飞行员Joe King迫降在亚马逊,意外卷入一位疯狂科学家把人类变成恐龙的阴谋。这是一款搞笑的印第安纳·琼斯风格点击式冒险游戏,带有完整的语音配音。"
-
-#: lib/retro_hex_chat/arcade/catalog.ex:255
-#, elixir-autogen, elixir-format
-msgid "Point & click: left-click interact, right-click examine. Inventory at bottom of screen. F5 save/load, Esc skip cutscene"
-msgstr "点击式操作:左键交互,右键查看。物品栏位于屏幕底部。F5 保存/读取,Esc 跳过过场动画"
 
 #: lib/retro_hex_chat/arcade/catalog.ex:289
 #, elixir-autogen, elixir-format
@@ -553,6 +533,7 @@ msgid "Save often — the Skorl guards can catch you, and some situations are un
 msgstr "经常保存——Skorl守卫会抓住你,有些情况无法挽回。"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:33
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:38
 #, elixir-autogen, elixir-format
 msgid "ScummVM options"
 msgstr "ScummVM 选项"
@@ -627,7 +608,7 @@ msgstr "超现实的波兰益智冒险游戏(1995年)"
 msgid "Swimming sections require managing your air supply — look for surface pockets."
 msgstr "游泳关卡需要管理你的氧气供应——留意水面上的气穴。"
 
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:32
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:50
 #, elixir-autogen, elixir-format
 msgid "Talk to all characters exhaustively — some puzzles require specific dialogue choices."
 msgstr "和所有角色都聊个遍——有些谜题需要选择特定的对话。"
@@ -702,11 +683,6 @@ msgstr "赛博朋克的场景视觉上可能很密集——用自动地图来辨
 msgid "The game has a dark, mature tone — it deals with heavy themes not common in 90s adventures."
 msgstr "游戏基调黑暗而成熟——涉及90年代冒险游戏中不常见的沉重主题。"
 
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:17
-#, elixir-autogen, elixir-format
-msgid "The game is a loving parody of vampire fiction, packed with pop culture references, absurd humor, and fourth-wall-breaking jokes. From reanimating Frankenstein's monster to visiting a nightclub for vampires, the puzzles are as creative as they are bizarre."
-msgstr "这款游戏是对吸血鬼题材小说的一次充满爱意的戏仿,充满流行文化梗、荒诞幽默和打破第四面墙的笑话。从复活弗兰肯斯坦的怪物到造访吸血鬼夜总会,谜题既有创意又离奇古怪。"
-
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:45
 #, elixir-autogen, elixir-format
 msgid "The game is relatively short but the NPC AI can make timing-based puzzles tricky."
@@ -726,11 +702,6 @@ msgstr "坠机着陆后,游戏会大幅开放——请仔细探索每个场景�
 #, elixir-autogen, elixir-format
 msgid "The game replaces all DOOM violence with family-friendly \"zorching\" — enemies aren't killed, they're teleported away. All blood and gore is replaced with green slime. It's a genuine piece of 90s gaming history."
 msgstr "游戏把DOOM的所有暴力内容都换成了适合全家人的“zorching”——敌人不会被杀死,而是被传送走,所有血腥场面都换成了绿色黏液。这是90年代游戏史上真实的一页。"
-
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:44
-#, elixir-autogen, elixir-format
-msgid "The game spans multiple locations — if stuck, revisit previous areas after new events."
-msgstr "游戏横跨多个地点——如果卡住了,在新事件发生后回到之前的区域看看。"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_dreamweb.ex:17
 #, elixir-autogen, elixir-format
@@ -761,11 +732,6 @@ msgstr "游戏玩法沿用经典的DOOM模式:快节奏的FPS动作、迷宫般�
 #, elixir-autogen, elixir-format
 msgid "The grandfather of FPS games (1992) — 10 levels of castle-storming action. The shareware episode that launched the first-person shooter genre."
 msgstr "FPS游戏的鼻祖(1992年)——10关攻占城堡的动作冒险。这是开创第一人称射击游戏类型的共享软件章节。"
-
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:36
-#, elixir-autogen, elixir-format
-msgid "The humor is very European and reference-heavy — enjoy the absurdity."
-msgstr "幽默非常欧式,典故很多——尽情享受这份荒诞吧。"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_fotaq.ex:44
 #, elixir-autogen, elixir-format
@@ -867,7 +833,7 @@ msgstr "切换自动地图"
 msgid "Treasure counts toward your score — try for 100% on each level for maximum points."
 msgstr "宝藏会计入你的得分——每个关卡争取100%收集,以获得最高分。"
 
-#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:28
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:46
 #, elixir-autogen, elixir-format
 msgid "Try everything with everything — the game's puzzle logic follows cartoon comedy rules."
 msgstr "把所有东西都互相试一遍——游戏的谜题逻辑遵循卡通喜剧的规则。"
@@ -1139,6 +1105,7 @@ msgid "Ctrl"
 msgstr "Ctrl"
 
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:33
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:38
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Ctrl + F5"
@@ -1151,6 +1118,7 @@ msgstr "Ctrl + F5"
 #: lib/retro_hex_chat/arcade/content/controls.ex:153
 #: lib/retro_hex_chat/arcade/content/controls.ex:166
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:36
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:41
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Esc"
@@ -1158,6 +1126,7 @@ msgstr "Esc"
 
 #: lib/retro_hex_chat/arcade/content/controls.ex:162
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:29
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:27
 #: lib/retro_hex_chat/arcade/content/scummvm_dreamweb.ex:28
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:28
 #, elixir-autogen, elixir-format
@@ -1196,6 +1165,7 @@ msgstr "鼠标"
 #: lib/retro_hex_chat/arcade/content/controls.ex:143
 #: lib/retro_hex_chat/arcade/content/controls.ex:164
 #: lib/retro_hex_chat/arcade/content/scummvm_bass.ex:30
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:30
 #: lib/retro_hex_chat/arcade/content/scummvm_lure.ex:30
 #, elixir-autogen, elixir-format
 msgctxt "key"
@@ -1225,6 +1195,7 @@ msgstr "Shift"
 #: lib/retro_hex_chat/arcade/content/controls.ex:125
 #: lib/retro_hex_chat/arcade/content/controls.ex:145
 #: lib/retro_hex_chat/arcade/content/controls.ex:167
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:43
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Space"
@@ -1461,3 +1432,78 @@ msgstr "逃离联合城,在 Revolution Software 打造的这款赛博朋克冒�
 #, elixir-autogen, elixir-format
 msgid "Revolution Software made it freeware in August 2003, with its source code. This CD version, with all its voices, runs on ScummVM."
 msgstr "Revolution Software 于 2003 年 8 月将其作为免费软件发布,并同时公开了源代码。这个带有全部配音的光盘版本可通过 ScummVM 运行。"
+
+#: lib/retro_hex_chat/arcade/content/licenses.ex:230
+#, elixir-autogen, elixir-format
+msgid "Alcachofa Soft made Drascula freeware in 2008. Its licence lets anyone give it away for free on any medium, with its readme and copyright notices left intact, and change it, if the changed version says so; only a fee for the game itself is ruled out. Its music is converted from MP3 to Ogg Vorbis for this player, so it is served as a modified version, marked as such, with both its readmes, at no charge and with no ads."
+msgstr "Alcachofa Soft 于 2008 年将 Drascula 免费发布。其许可协议允许任何人在任何介质上免费分发该游戏,但须完整保留其自述文件和版权声明;只要修改后的版本注明已被修改,也允许对其进行修改;唯一禁止的是为游戏本身收取费用。为了配合本播放器,其音乐已从 MP3 转换为 Ogg Vorbis,因此本游戏以修改版的形式提供,并已作相应标注,同时附带其两份自述文件,免费提供,且不含广告。"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:33
+#, elixir-autogen, elixir-format
+msgid "Back to walking"
+msgstr "返回行走"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:249
+#, elixir-autogen, elixir-format
+msgid "British estate agent John Hacker travels to Transylvania to sell some land to Count Drascula, a vampire who means to rule the world, in this comic Spanish point & click adventure."
+msgstr "在这款西班牙喜剧点击式冒险游戏中,英国房产经纪人 John Hacker 前往特兰西瓦尼亚,向 Drascula 伯爵出售一些土地,而这位伯爵是一名吸血鬼,一心想要统治世界。"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:14
+#, elixir-autogen, elixir-format
+msgid "Drascula: The Vampire Strikes Back (1996) is a comic point-and-click adventure, the first adventure game by the Spanish studio Alcachofa Soft. British estate agent John Hacker travels to a village in Transylvania to sell some land to Count Drascula, not knowing he is a vampire who means to rule the world."
+msgstr "Drascula: The Vampire Strikes Back(1996)是一款喜剧点击式冒险游戏,也是西班牙工作室 Alcachofa Soft 的第一款冒险游戏。英国房产经纪人 John Hacker 前往特兰西瓦尼亚的一座村庄,向 Drascula 伯爵出售一些土地,却不知道他是一名一心想要统治世界的吸血鬼。"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:18
+#, elixir-autogen, elixir-format
+msgid "It sold poorly at release; an English version came out in the United Kingdom in 1999. In 2008 Alcachofa Soft gave its source code to the ScummVM team and made the game freeware. This is the English version, with its voices, subtitles and music pack, running on ScummVM."
+msgstr "该游戏发售时销量不佳;英文版于 1999 年在英国发行。2008 年,Alcachofa Soft 将其源代码交给了 ScummVM 团队,并将该游戏改为免费软件。这里是英文版,配有配音、字幕和音乐包,在 ScummVM 上运行。"
+
+#: lib/retro_hex_chat/arcade/catalog.ex:255
+#, elixir-autogen, elixir-format
+msgid "Left click walk/use, Right click verbs and inventory. F1–F6 verbs, F10 save, F7 load, Esc skip intro (twice in play quits)"
+msgstr "鼠标左键行走/使用,鼠标右键打开动词和物品栏。F1–F6 选择动词,F10 保存,F7 读取,Esc 跳过开场动画(游戏中连按两次则退出)"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:36
+#, elixir-autogen, elixir-format
+msgid "Load game"
+msgstr "读取游戏"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:32
+#, elixir-autogen, elixir-format
+msgid "Look, take, open, close, talk, push"
+msgstr "看、拿、开、关、说话、推"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:62
+#, elixir-autogen, elixir-format
+msgid "Move the pointer to the top of the picture for the bar of verbs."
+msgstr "将指针移到画面顶部,即可显示动词栏。"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:43
+#, elixir-autogen, elixir-format
+msgid "Pause a line"
+msgstr "暂停一句台词"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:37
+#, elixir-autogen, elixir-format
+msgid "Save game"
+msgstr "保存游戏"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:42
+#, elixir-autogen, elixir-format
+msgid "Skip the introduction; in play, Esc twice quits"
+msgstr "跳过开场动画;游戏中连按两次 Esc 退出"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:31
+#, elixir-autogen, elixir-format
+msgid "Verbs and inventory"
+msgstr "动词和物品栏"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:28
+#, elixir-autogen, elixir-format
+msgid "Walk / use the chosen verb"
+msgstr "行走/使用所选动词"
+
+#: lib/retro_hex_chat/arcade/content/scummvm_drascula.ex:54
+#, elixir-autogen, elixir-format
+msgid "When a click on the floor does nothing, a verb is still chosen: F8, or the verbs opened and closed again, goes back to walking."
+msgstr "如果点击地板没有反应,说明仍选着某个动词:按 F8,或者将动词栏打开后再关闭,即可恢复为行走。"

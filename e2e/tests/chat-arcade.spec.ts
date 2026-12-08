@@ -6,6 +6,7 @@
  * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M49 [done] Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade
  * @flow M48 [done] Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
@@ -25,6 +26,7 @@ import { ChatPage } from "../pages/ChatPage";
 import { adminNick, adminPassword } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
+import { promptRed } from "../helpers/drasculaPrompt";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -587,6 +589,95 @@ test.describe("In-chat Arcade", () => {
       });
       await tab.waitForTimeout(1500);
       await shot(tab, "bass-played");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Drascula played on a desktop with the mouse (M49)", async ({
+    browser,
+  }) => {
+    // ScummVM fetches the 33 MB packet.001 before the game starts.
+    test.setTimeout(15 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_drascula",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_drascula")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_drascula").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      const running = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running Drascula"),
+        timeout: 12 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+
+      await running;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(20_000);
+      await shot(tab, "drascula-intro");
+
+      // Esc skips the long introduction into the tavern, where play begins.
+      // The introduction looks for it only between its scenes: 8 s in, a
+      // press was lost; 20 s in, it is taken.
+      await hold(tab, "Escape", 150);
+      await tab.waitForTimeout(10_000);
+      await shot(tab, "drascula-tavern");
+
+      // The picture is 4:3 in the middle of the canvas.
+      const box = (await canvas.boundingBox())!;
+      const at = (fx: number, fy: number) => ({
+        x: box.x + box.width * (0.125 + 0.75 * fx),
+        y: box.y + box.height * fy,
+      });
+      // Drascula reads a button while it is down: an instant click is lost.
+      const press = async (
+        p: { x: number; y: number },
+        button: "left" | "right",
+      ) => {
+        await tab.mouse.move(p.x, p.y);
+        await tab.mouse.down({ button });
+        await tab.waitForTimeout(200);
+        await tab.mouse.up({ button });
+      };
+      // A right click opens the verbs and the inventory; another closes them
+      // with no verb chosen, the pointer an arrow again.
+      await press(at(0.5, 0.72), "right");
+      await tab.waitForTimeout(1500);
+      await shot(tab, "drascula-inventory");
+      await press(at(0.5, 0.72), "right");
+      await tab.waitForTimeout(1500);
+      // A left click on the floor walks John Hacker there.
+      await press(at(0.5, 0.72), "left");
+      await tab.waitForTimeout(3500);
+      await shot(tab, "drascula-walked");
+
+      // Esc in play asks to press it again to exit; any other key stays.
+      const calm = await promptRed(tab);
+      await hold(tab, "Escape", 150);
+      await tab.waitForTimeout(1500);
+      expect(await promptRed(tab)).toBeGreaterThan(calm + 200);
+      await shot(tab, "drascula-quit-prompt");
+      await hold(tab, "n", 150);
+      await tab.waitForTimeout(1500);
+      expect(await promptRed(tab)).toBeLessThan(calm + 200);
+      await shot(tab, "drascula-stayed");
 
       await tab.close();
       await user.page.bringToFront();

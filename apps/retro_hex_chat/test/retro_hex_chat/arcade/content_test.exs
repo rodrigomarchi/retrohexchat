@@ -220,6 +220,19 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Drascula names its freeware licence, its modified music, and its own mouse buttons" do
+      {:ok, %{license: license}} = Content.get_content("scummvm_drascula")
+      assert license.data =~ "freeware in 2008"
+      assert license.data =~ "modified version"
+      assert license.engine == "ScummVM"
+      rows = controls("scummvm_drascula")
+      assert rows["Left Click"] == "Walk / use the chosen verb"
+      assert rows["Right Click"] == "Verbs and inventory"
+      assert rows["F10"] == "Save game"
+      refute Map.has_key?(rows, "F5")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

@@ -248,13 +248,13 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "British real estate agent John Hacker must defeat the vampire Drascula in this hilarious Spanish point & click adventure full of pop culture references and absurd humor."
+          "British estate agent John Hacker travels to Transylvania to sell some land to Count Drascula, a vampire who means to rule the world, in this comic Spanish point & click adventure."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Point & click: left-click interact, right-click examine. Inventory at bottom of screen. F5 save/load, Esc skip cutscene"
+          "Left click walk/use, Right click verbs and inventory. F1–F6 verbs, F10 save, F7 load, Esc skip intro (twice in play quits)"
         ),
       icon: "game_drascula"
     },

@@ -13,7 +13,8 @@
  * @flow MB41 [done] Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires
  * @flow MB42 [done] Tour on a phone, Quake shareware: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Quake's sheet, Play opens it in a tab of its own with its touch pad, its shareware pak loads whole, the pad's Esc and Enter go from the title's demo into the start hall, where the disc walks and Fire fires
  * @flow MB43 [done] Tour on a phone, the Quake II demo: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ the Quake II demo's sheet, Play opens it in a tab of its own with its touch pad, the demo's pak loads whole, the pad's Esc and Enter go from the title's demo into Outer Base, where the disc walks and Fire fires
- * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, Menu, Action), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
+ * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
+ * @flow MB45 [done] Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -40,6 +41,7 @@ import { adminNick, adminPassword, e2eURL } from "../helpers/env";
 import { remoteVideoLive } from "../helpers/p2pFlows";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
+import { promptRed } from "../helpers/drasculaPrompt";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
 import {
@@ -1262,7 +1264,7 @@ test.describe("The tour on a 360x640 phone", () => {
       await expect(pad).toBeVisible({ timeout: 30_000 });
       const button = (label: string) =>
         pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
-      for (const label of ["Esc", "Menu", "Action"]) {
+      for (const label of ["Esc", "No", "Menu", "Action"]) {
         await expect(button(label)).toBeInViewport();
       }
       await loaded;
@@ -1303,6 +1305,119 @@ test.describe("The tour on a 360x640 phone", () => {
       await expect(button("Action")).toHaveAttribute("aria-pressed", "false");
       await game.waitForTimeout(1500);
       await shot(game, "bass-played");
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08f Drascula from the Start menu, played with taps", async () => {
+    test.setTimeout(15 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mdra");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-adventure"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-scummvm_drascula");
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toBeInViewport();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "drascula-sheet");
+
+      const play = page.getByTestId("solo-game-start-scummvm_drascula");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      await expect(confirm).toBeVisible();
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const running = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running Drascula"),
+        timeout: 12 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      const button = (label: string) =>
+        pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
+      for (const label of ["Esc", "No", "Menu", "Action"]) {
+        await expect(button(label)).toBeInViewport();
+      }
+      await running;
+      const canvas = game.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await game.waitForTimeout(20_000);
+
+      // The pad's Esc skips the introduction into the tavern.
+      await holdTouch(game, button("Esc"), 150);
+      await game.waitForTimeout(10_000);
+      await shot(game, "drascula-tavern");
+
+      // Drascula reads a touch while it lasts: a tap is held a moment.
+      const box = (await canvas.boundingBox())!;
+      const tapAt = async (fx: number, fy: number) => {
+        const cdp = await game.context().newCDPSession(game);
+        const point = { x: box.x + box.width * fx, y: box.y + box.height * fy };
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ ...point, id: 1 }],
+        });
+        await game.waitForTimeout(250);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      // Action, then a tap: a right click opens the verbs and the inventory;
+      // the same again closes them, with no verb chosen.
+      await holdTouch(game, button("Action"), 120);
+      await expect(button("Action")).toHaveAttribute("aria-pressed", "true");
+      await tapAt(0.5, 0.72);
+      await expect(button("Action")).toHaveAttribute("aria-pressed", "false");
+      await game.waitForTimeout(1500);
+      await shot(game, "drascula-inventory");
+      await holdTouch(game, button("Action"), 120);
+      await tapAt(0.5, 0.72);
+      await game.waitForTimeout(1500);
+      // A tap on the floor walks John Hacker there.
+      await tapAt(0.5, 0.72);
+      await game.waitForTimeout(3500);
+      await shot(game, "drascula-walked");
+
+      // Esc in play asks to press it again to exit; the pad's No stays.
+      const calm = await promptRed(game);
+      await holdTouch(game, button("Esc"), 150);
+      await game.waitForTimeout(1500);
+      expect(await promptRed(game)).toBeGreaterThan(calm + 50);
+      await shot(game, "drascula-quit-prompt");
+      await holdTouch(game, button("No"), 150);
+      await game.waitForTimeout(1500);
+      expect(await promptRed(game)).toBeLessThan(calm + 50);
+      await shot(game, "drascula-stayed");
+      await holdTouch(game, button("Menu"), 150);
+      await game.waitForTimeout(2500);
+      await shot(game, "drascula-menu");
+      // ScummVM's own menu takes taps too: Resume closes it.
+      const inMenu = await canvasPicture(canvas);
+      await tapAt(0.5, 0.736);
+      await game.waitForTimeout(2000);
+      expect((await canvasPicture(canvas)).equals(inMenu)).toBe(false);
+      await shot(game, "drascula-resumed");
 
       await game.close();
       await page.bringToFront();

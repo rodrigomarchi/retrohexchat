@@ -4147,7 +4147,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "Hilarious Spanish point & click parody of Dracula (1996) — defeat the vampire Drascula with absurd humor."
+            "Comic Spanish point & click adventure (1996): estate agent John Hacker meets Count Drascula, a vampire bent on ruling the world."
           ),
         see_also: [
           "feature-arcade-scummvm",
