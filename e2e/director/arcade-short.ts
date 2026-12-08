@@ -10,6 +10,7 @@ import { BrowserContext, expect, Page, test } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
 import {
+  DOWNLOAD_MS,
   DoomEngineGame,
   mainMenuOnPad,
   newGameOnPad,
@@ -55,7 +56,8 @@ export function arcadeShort(short: ArcadeShort) {
     let doom: Page | undefined;
 
     test.beforeAll(async ({ browser }) => {
-      test.setTimeout(4 * 60_000);
+      // The set-up loads the game's data once, off camera: up to DOWNLOAD_MS.
+      test.setTimeout(DOWNLOAD_MS + 4 * 60_000);
       expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
       cast = await Cast.assemble(browser, CAST, PASSWORD);
       await cast.command("nova", "/topic Welcome to #lobby — be excellent");

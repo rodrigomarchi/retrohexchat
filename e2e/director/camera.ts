@@ -63,7 +63,17 @@ export function cameraLaunchArgs(camera: Camera): string[] {
   ];
 }
 
+/** The arcade's static host, and the port of this machine's mirror of it (arcade-mirror.ts). */
+export const ARCADE_HOST = "static.retrohexchat.app";
+export const ARCADE_MIRROR_PORT = Number(
+  process.env.ARCADE_MIRROR_PORT || 4443,
+);
+
 const SHARED_LAUNCH_ARGS = [
+  // The arcade's static host, from this machine's mirror: the camera's
+  // browser keeps no game data between pages (arcade-mirror.ts).
+  `--host-resolver-rules=MAP ${ARCADE_HOST}:443 127.0.0.1:${ARCADE_MIRROR_PORT}`,
+  "--ignore-certificate-errors",
   // A character's voice is an AudioContext started with no click: without
   // this it stays suspended, the call hears silence and nobody lights up.
   "--autoplay-policy=no-user-gesture-required",

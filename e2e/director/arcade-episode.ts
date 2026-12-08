@@ -23,6 +23,7 @@ import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
 import {
   closeDoom,
+  DOWNLOAD_MS,
   DoomEngineGame,
   mainMenuOnPad,
   newGameFromTitle,
@@ -90,7 +91,8 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
     let viewer: Page;
 
     test.beforeAll(async ({ browser }) => {
-      test.setTimeout(6 * 60_000);
+      // The set-up loads the game's data once, off camera: up to DOWNLOAD_MS.
+      test.setTimeout(DOWNLOAD_MS + 6 * 60_000);
       cast = await Cast.assemble(browser, CAST, PASSWORD);
       const response = await cast
         .member("nova")

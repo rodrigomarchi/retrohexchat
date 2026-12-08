@@ -1,5 +1,6 @@
 import { BrowserContext, expect, Locator, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
+import { startArcadeMirror } from "./arcade-mirror";
 
 /**
  * The arcade on film: the Arcade window, and DOOM running in its own tab.
@@ -10,6 +11,11 @@ import { ChatPage } from "../pages/ChatPage";
  * that starts in play sends the tab straight to the first map.
  */
 const ARCADE = "https://static.retrohexchat.app/arcade";
+
+// The camera's browser reaches the static host through this machine's mirror
+// (arcade-mirror.ts): up before any scene opens a game. A failure to start
+// surfaces where a scene awaits it (warmDoom).
+startArcadeMirror().catch(() => {});
 
 /**
  * A game on the DOOM engine, as the director drives it: its catalogue id, the
@@ -100,8 +106,11 @@ export const startDoom = (
 /** The engine ignores input for a while after its data is in, setting up the map. */
 const ENGINE_WARM_UP_MS = 3000;
 
-/** How long a game's data may take to arrive: Freedoom's 10 MB come from Helsinki. */
-const DOWNLOAD_MS = 150_000;
+/**
+ * How long a game's data may take to arrive from Helsinki: Freedoom's 10 MB
+ * take half a minute, LibreQuake's ~110 MB (gzipped) six minutes and more.
+ */
+export const DOWNLOAD_MS = 12 * 60_000;
 
 /**
  * Until the engine runs: Emscripten's `Module.calledRun`, set once every file
@@ -345,48 +354,12 @@ export async function closeArcade(page: Page) {
 }
 
 /**
- * The arcade's files, kept by the director once they have come over the
- * network: a test browser's context has no disk cache, and its memory cache
- * keeps nothing as big as a game's data (Freedoom's 10 MB came down again on
- * every Play, half a minute each from Helsinki). A player's browser keeps
- * them on disk and asks only whether they changed.
- */
-const kept = new Map<
-  string,
-  { status: number; headers: Record<string, string>; body: Buffer }
->();
-const keeping = new WeakSet<BrowserContext>();
-
-/** Serves the context's arcade requests from `kept`, fetching each file once. */
-async function keepArcadeFiles(ctx: BrowserContext) {
-  if (keeping.has(ctx)) return;
-  keeping.add(ctx);
-  await ctx.route(`${ARCADE}/**`, async (route) => {
-    const url = route.request().url();
-    const known = kept.get(url);
-    if (known) return route.fulfill(known);
-    const response = await route.fetch({ timeout: DOWNLOAD_MS });
-    // The body comes back unpacked: the headers must not say it is gzipped.
-    const headers = { ...response.headers() };
-    delete headers["content-encoding"];
-    delete headers["content-length"];
-    const entry = {
-      status: response.status(),
-      headers,
-      body: await response.body(),
-    };
-    if (response.ok()) kept.set(url, entry);
-    return route.fulfill(entry);
-  });
-}
-
-/**
- * Loads the game's files once, off camera, and keeps them for every page of
- * the context, so Play on camera opens the game as quickly as a returning
- * player's browser does.
+ * Loads the game's files once, off camera, into this machine's mirror of the
+ * static host (arcade-mirror.ts), so Play on camera opens the game as quickly
+ * as a returning player's browser does.
  */
 export async function warmDoom(ctx: BrowserContext, at = warpUrl(DOOM_GAME)) {
-  await keepArcadeFiles(ctx);
+  await startArcadeMirror();
   const doom = await ctx.newPage();
   await doom.goto(at);
   await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
