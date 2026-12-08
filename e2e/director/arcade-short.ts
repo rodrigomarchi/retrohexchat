@@ -185,7 +185,7 @@ export function arcadeShort(short: ArcadeShort) {
       }
       const tab = doom;
       await tab.bringToFront();
-      await readyDoomOnPhone(tab);
+      await readyDoomOnPhone(tab, game);
       // Off camera: the main menu, open over the title's demo; the rest of the
       // menus are picked on camera. A game that starts on a map has none.
       await mainMenuOnPad(tab, game);

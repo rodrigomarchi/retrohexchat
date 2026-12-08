@@ -73,6 +73,8 @@ export type ArcadeEpisode = {
 const NICK = "kestrel";
 const PASSWORD = "retro1998";
 const FEED = "#arcade";
+// A new game's "Get Psyched!" card, between the last menu and the map.
+const GET_READY_MS = 3000;
 const FEED_TOPIC = "Every arcade game started here, as it happens";
 // nova provisions the rooms, so she founds them; the rest drop in to talk.
 const CAST = ["nova", "lumen", "bytebard", "m0dem"];
@@ -185,7 +187,13 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
       await openArcade(viewer, chat, game);
       await previewGame(viewer, game);
       const tab = await startGame(viewer, viewerCtx, game);
-      await readyDoom(tab);
+      await readyDoom(tab, game);
+      // A game no argument sends to a map (Wolfenstein 3D) goes through its
+      // menus here, off camera; FreeDM has none and starts on its own.
+      if (!game.warp && game.menu.length > 0) {
+        await newGameFromTitle(tab, game);
+        await tab.waitForTimeout(GET_READY_MS);
+      }
       const third = Math.ceil(game.route.length / 3);
       try {
         await film(tab, shot, async ({ cue }) => {
@@ -262,7 +270,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
 
           await cue("a tab of its own");
           await follow(tab);
-          await readyDoom(tab);
+          await readyDoom(tab, game);
 
           await cue(cues.desktop.menu);
           await newGameFromTitle(tab, game);
@@ -327,7 +335,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
             await page.getByTestId("open-tab-confirm-open").tap();
             tab = await opened;
             await follow(tab);
-            await readyDoomOnPhone(tab);
+            await readyDoomOnPhone(tab, game);
             await focus(tab.locator(".rhc-pad"));
             // A title plays a demo; Esc opens the main menu over it.
             await mainMenuOnPad(tab, game);

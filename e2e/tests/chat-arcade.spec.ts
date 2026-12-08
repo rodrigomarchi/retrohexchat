@@ -21,6 +21,7 @@ import { ConnectPage } from "../pages/ConnectPage";
 import { ChatPage } from "../pages/ChatPage";
 import { adminNick, adminPassword } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
+import { pastRatingCard } from "../helpers/wolfensteinTitle";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -362,7 +363,7 @@ test.describe("In-chat Arcade", () => {
       const canvas = tab.locator("#canvas");
       await expect(canvas).toBeVisible();
       // The PC-13 card, then the title: Esc on the card only skips it.
-      await tab.waitForTimeout(12_000);
+      await pastRatingCard(tab);
       await shot(tab, "wolfenstein-title");
 
       // Esc opens the menu over the title; Enter picks New Game, the first

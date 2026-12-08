@@ -36,6 +36,7 @@ import { enterAs } from "../helpers/characters";
 import { adminNick, adminPassword, e2eURL } from "../helpers/env";
 import { remoteVideoLive } from "../helpers/p2pFlows";
 import { shot } from "../helpers/screenshots";
+import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
 import {
@@ -968,8 +969,8 @@ test.describe("The tour on a 360x640 phone", () => {
       await looping;
       const canvas = game.locator("#canvas");
       await expect(canvas).toBeVisible();
-      // The PC-13 card, then the title.
-      await game.waitForTimeout(12_000);
+      // The PC-13 card, then the title: Esc on the card only skips it.
+      await pastRatingCard(game);
       await shot(game, "wolfenstein-title");
 
       // The pad's Esc opens the menu; Enter picks New Game, the first

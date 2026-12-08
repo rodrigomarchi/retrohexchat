@@ -1,5 +1,6 @@
 import { BrowserContext, expect, Locator, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
+import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { startArcadeMirror } from "./arcade-mirror";
 
 /**
@@ -35,6 +36,11 @@ export type DoomEngineGame = {
    * (LibreQuake's New Game starts in its skill hall, not a level).
    */
   titleRoute?: [string, number][];
+  /**
+   * The title comes after a rating card that Esc only skips (Wolfenstein 3D):
+   * wait for the card to go before the menu keys (`pastRatingCard`).
+   */
+  ratingCard?: boolean;
 };
 
 /** The game as Play opens it: the title screen, then its menus. */
@@ -132,13 +138,14 @@ async function engineRunning(tab: Page) {
  * itself (`touchpad.js`, `fitsDesktop`), so the camera films it as a player
  * sees it.
  */
-export async function readyDoom(doom: Page) {
+export async function readyDoom(doom: Page, game?: DoomEngineGame) {
   await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: DOWNLOAD_MS,
   });
   await engineRunning(doom);
-  await doom.waitForTimeout(ENGINE_WARM_UP_MS);
+  if (game?.ratingCard) await pastRatingCard(doom);
+  else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
 /**
@@ -435,14 +442,15 @@ async function toFront(page: Page, chat: ChatPage, window: Locator) {
 // left as the page sizes it.
 
 /** Waits until DOOM on a phone takes input: its data in, its pad drawn. */
-export async function readyDoomOnPhone(doom: Page) {
+export async function readyDoomOnPhone(doom: Page, game?: DoomEngineGame) {
   await expect(doom.locator(".rhc-pad")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.locator("#canvas")).toBeVisible({ timeout: DOWNLOAD_MS });
   await expect(doom.getByText(/Downloading/)).toHaveCount(0, {
     timeout: DOWNLOAD_MS,
   });
   await engineRunning(doom);
-  await doom.waitForTimeout(ENGINE_WARM_UP_MS);
+  if (game?.ratingCard) await pastRatingCard(doom);
+  else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
 /** A button of the pad, by its label. */
@@ -571,6 +579,8 @@ export async function routeOnPad(
 ) {
   const pad: Record<string, string> = {
     w: "up",
+    ArrowUp: "up",
+    " ": "Open",
     ArrowLeft: "left",
     ArrowRight: "right",
     Control: "Fire",
@@ -676,5 +686,30 @@ export const LIBREQUAKE: DoomEngineGame = {
     ["Control", 250],
     ["ArrowLeft", 120],
     ["Control", 250],
+  ],
+};
+
+/**
+ * Wolfenstein 3D on ECWolf. No argument sends it to a map: from the title, Esc
+ * opens the menu and Enter picks New Game, the first episode and the default
+ * skill, after the rating card that Esc only skips (`ratingCard`). Floor 1
+ * starts in the cell: the up arrow walks to its door, Space opens it, and the
+ * walk goes through, fires, and turns down the corridor. Rehearsed twice.
+ */
+export const WOLFENSTEIN_3D: DoomEngineGame = {
+  id: "wolfenstein_3d",
+  menu: ["Escape", "Enter", "Enter", "Enter"],
+  warp: "",
+  ratingCard: true,
+  route: [
+    ["ArrowUp", 600],
+    ["ArrowUp", 500],
+    [" ", 150],
+    ["ArrowUp", 700],
+    ["Control", 250],
+    ["Control", 250],
+    ["ArrowLeft", 300],
+    ["Control", 250],
+    ["ArrowUp", 500],
   ],
 };
