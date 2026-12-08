@@ -7,6 +7,7 @@
  * (the tavern's own red curtain is there too: compare, never test a bare count).
  */
 import { Page } from "@playwright/test";
+import { pictureColours } from "./scummvmPicture";
 
 export async function promptRed(tab: Page): Promise<number> {
   const png = (await tab.locator("#canvas").screenshot()).toString("base64");
@@ -43,56 +44,28 @@ export async function promptRed(tab: Page): Promise<number> {
  * ScummVM centres in its canvas.
  */
 export async function inTavern(tab: Page): Promise<boolean> {
-  const png = (await tab.locator("#canvas").screenshot()).toString("base64");
-  return tab.evaluate(async (data) => {
-    const image = new Image();
-    image.src = `data:image/png;base64,${data}`;
-    await image.decode();
-    const board = document.createElement("canvas");
-    board.width = image.width;
-    board.height = image.height;
-    const pen = board.getContext("2d")!;
-    pen.drawImage(image, 0, 0);
-    let x0 = 0;
-    let y0 = 0;
-    let w = image.width;
-    let h = image.height;
-    if (w / h > 4 / 3) {
-      x0 = (w - (h * 4) / 3) / 2;
-      w = (h * 4) / 3;
-    } else {
-      y0 = (h - (w * 3) / 4) / 2;
-      h = (w * 3) / 4;
-    }
-    const at = (fx: number, fy: number) =>
-      pen.getImageData(Math.floor(x0 + w * fx), Math.floor(y0 + h * fy), 1, 1)
-        .data;
-    const wood = [
-      [0.4, 0.65],
-      [0.6, 0.62],
-      [0.75, 0.6],
-    ].every(([fx, fy]) => {
-      const [r, g, b] = at(fx, fy);
-      return (
-        r > 100 &&
-        r < 180 &&
-        g > 60 &&
-        g < 125 &&
-        b > 20 &&
-        b < 80 &&
-        r > g &&
-        g > b
-      );
-    });
-    const wall = [
-      [0.9, 0.3],
-      [0.85, 0.2],
-    ].every(([fx, fy]) => {
-      const [r, g, b] = at(fx, fy);
-      return b > r && g > r && r > 60 && r < 140;
-    });
-    return wood && wall;
-  }, png);
+  const [w1, w2, w3, wall1, wall2] = await pictureColours(tab, [
+    [0.4, 0.65],
+    [0.6, 0.62],
+    [0.75, 0.6],
+    [0.9, 0.3],
+    [0.85, 0.2],
+  ]);
+  const wood = [w1, w2, w3].every(
+    ([r, g, b]) =>
+      r > 100 &&
+      r < 180 &&
+      g > 60 &&
+      g < 125 &&
+      b > 20 &&
+      b < 80 &&
+      r > g &&
+      g > b,
+  );
+  const wall = [wall1, wall2].every(
+    ([r, g, b]) => b > r && g > r && r > 60 && r < 140,
+  );
+  return wood && wall;
 }
 
 /**

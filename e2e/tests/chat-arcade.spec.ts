@@ -6,6 +6,7 @@
  * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M50 [done] Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade
  * @flow M49 [done] Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade
  * @flow M48 [done] Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
@@ -27,6 +28,7 @@ import { adminNick, adminPassword } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
+import { inPlay } from "../helpers/dreamweb";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -678,6 +680,103 @@ test.describe("In-chat Arcade", () => {
       await tab.waitForTimeout(1500);
       expect(await promptRed(tab)).toBeLessThan(calm + 200);
       await shot(tab, "drascula-stayed");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Dreamweb played on a desktop with the mouse (M50)", async ({
+    browser,
+  }) => {
+    test.setTimeout(20 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_dreamweb",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_dreamweb")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_dreamweb").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      const running = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running DreamWeb"),
+        timeout: 15 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+      await running;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(6000);
+      await shot(tab, "dreamweb-intro");
+
+      // Esc skips the introduction a part at a time, into Eden's bedroom.
+      await expect
+        .poll(
+          async () => {
+            if (await inPlay(tab)) return true;
+            await hold(tab, "Escape", 150);
+            await tab.waitForTimeout(6000);
+            return inPlay(tab);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(tab, "dreamweb-bedroom");
+
+      const box = (await canvas.boundingBox())!;
+      const at = (fx: number, fy: number) => ({
+        x: box.x + box.width * (0.125 + 0.75 * fx),
+        y: box.y + box.height * fy,
+      });
+      const press = async (p: { x: number; y: number }) => {
+        await tab.mouse.move(p.x, p.y);
+        await tab.mouse.down();
+        await tab.waitForTimeout(200);
+        await tab.mouse.up();
+      };
+      // A click on the jeans by the bed: the box at the bottom left names
+      // them and what the click does.
+      let before = await canvasPicture(canvas);
+      await press(at(0.62, 0.75));
+      await tab.waitForTimeout(2500);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "dreamweb-jeans");
+      await press(at(0.55, 0.4));
+      await tab.waitForTimeout(2500);
+      await shot(tab, "dreamweb-bed");
+
+      // The disk icon at the top right: its options, then Save, then
+      // ScummVM's save list, whose new save takes a typed name.
+      await press(at(0.873, 0.164));
+      await tab.waitForTimeout(2000);
+      await press(at(0.6875, 0.472));
+      await tab.waitForTimeout(2000);
+      await press(at(0.323, 0.417));
+      await tab.waitForTimeout(2500);
+      await shot(tab, "dreamweb-save-list");
+      await tab.mouse.click(
+        box.x + box.width * 0.084,
+        box.y + box.height * 0.154,
+      );
+      await tab.waitForTimeout(1500);
+      before = await canvasPicture(canvas);
+      await tab.keyboard.type("ryan", { delay: 150 });
+      await tab.waitForTimeout(1000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "dreamweb-save-named");
 
       await tab.close();
       await user.page.bringToFront();

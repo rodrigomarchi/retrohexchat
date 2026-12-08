@@ -83,6 +83,7 @@ defmodule RetroHexChatWeb.HelpLive.ArcadeControlsHelpTest do
     assert scummvm =~ "On a phone, a tap on the picture is a click"
     assert scummvm =~ "Action makes your next tap a right click"
     assert scummvm =~ "No answers no when a game asks whether to quit"
+    assert scummvm =~ "Keys opens the phone's keyboard"
   end
 
   defp page_text(id) do

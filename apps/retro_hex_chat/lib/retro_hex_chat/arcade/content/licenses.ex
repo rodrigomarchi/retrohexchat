@@ -233,4 +233,16 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @spec scummvm_dreamweb() :: map()
+  def scummvm_dreamweb do
+    Map.put(
+      scummvm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Creative Reality made Dreamweb freeware in 2012. Its licence lets anyone give it away for free on any medium, with the licence and copyright notices left intact; a fee for the game itself is ruled out, and it grants no right to change the game. Every file of the CD release is served here as released, with its licence, at no charge and with no ads."
+      )
+    )
+  end
 end

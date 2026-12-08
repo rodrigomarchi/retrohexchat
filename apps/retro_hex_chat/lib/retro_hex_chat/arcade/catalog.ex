@@ -265,13 +265,13 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "A disturbing top-down cyberpunk adventure by Creative Reality. You are Ryan, plagued by nightmares about the Dreamweb — a mystical barrier protecting reality. Full CD version with voice acting."
+          "A top-down cyberpunk adventure by Creative Reality. Ryan, a bartender, dreams of the Dreamweb and of seven people tampering with it. CD version with voices; rated 15, not for children."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Point & click: left-click interact/walk, right-click examine. Inventory at top of screen. F5 save/load, Esc skip cutscene"
+          "Left click walk/examine/use. Disk icon: save, load, quit. Type at the game's computers. Esc skip intro"
         ),
       icon: "game_dreamweb"
     },

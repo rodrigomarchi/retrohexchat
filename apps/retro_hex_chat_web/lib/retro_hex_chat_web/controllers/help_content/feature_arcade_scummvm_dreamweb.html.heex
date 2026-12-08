@@ -1,7 +1,7 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Dreamweb (1994) is a dark cyberpunk top-down adventure by Creative Reality — a disturbing journey through the Dreamweb, a mystical barrier protecting reality, heavily inspired by Blade Runner."
+    "Dreamweb (1994) is a top-down cyberpunk adventure by Creative Reality, published by Empire Interactive. It was rated 15 at release for its disturbing story and violence: it is not a game for children."
   )}
 </p>
 <.diagram_arcade_scummvm class="w-full max-w-lg mx-auto my-4" />
@@ -9,13 +9,13 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Developed by Creative Reality (founded by Neil Dodwell and David Dew) and published by Empire Interactive in 1994. You are Ryan, an ordinary man plagued by nightmares about the Dreamweb — a mystical barrier protecting reality from chaos. Seven corrupt guardians have infiltrated the waking world, and Ryan must stop them. The game features a unique top-down perspective and explores mature, dark themes."
+    "Creative Reality was Neil Dodwell and David Dew. Ryan, a bartender in a dystopian city, dreams of the Dreamweb, the threads that hold reality together, and of seven people tampering with it, and sets out to stop them. Its opening credits recall Blade Runner."
   )}
 </p>
 <p>
   {dgettext(
     "help_arcade",
-    "The game shipped with a physical \"Diary of a (Mad?) Man\" booklet containing Ryan's thoughts and vital gameplay hints. Released as freeware by Empire Interactive in October 2012. This is the full CD version with voice acting, running on ScummVM compiled to WebAssembly."
+    "Creative Reality made it freeware in October 2012. This is the CD version, with its voices and subtitles, running on ScummVM compiled to WebAssembly."
   )}
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
@@ -23,50 +23,53 @@
   <li>
     <strong>{dpgettext("help_arcade", "key", "Left Click")}</strong> {dgettext(
       "help_arcade",
-      "— Walk / interact with object"
+      "— Walk, examine or use: the box at the bottom left names what is under the pointer and what a click does"
     )}
   </li>
   <li>
-    <strong>{dpgettext("help_arcade", "key", "Right Click")}</strong> {dgettext(
+    <strong>{dpgettext("help_arcade", "key", "Disk icon")}</strong> {dgettext(
       "help_arcade",
-      "— Examine"
+      "— Save, load or quit (top right)"
     )}
   </li>
   <li>
-    <strong>{dpgettext("help_arcade", "key", "F5")}</strong> {dgettext(
+    <strong>{dpgettext("help_arcade", "key", "Keyboard")}</strong> {dgettext(
       "help_arcade",
-      "— Save / load game"
-    )}
-  </li>
-  <li>
-    <strong>{dpgettext("help_arcade", "key", "Esc")}</strong> {dgettext(
-      "help_arcade",
-      "— Skip cutscene"
+      "— Type at the game's computers (HELP lists their commands)"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Space")}</strong> {dgettext(
       "help_arcade",
-      "— Pause game"
+      "— Pause a computer's text"
     )}
   </li>
-  <li><strong>.</strong> {dgettext("help_arcade", "— Skip dialogue line")}</li>
+  <li>
+    <strong>{dpgettext("help_arcade", "key", "Esc")}</strong> {dgettext(
+      "help_arcade",
+      "— Skip the introduction, a part at a time, and long speeches"
+    )}
+  </li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, a tap walks, examines or uses. The pad's %{keys} opens the phone's keyboard, to type at the game's computers or name a save.",
+    keys: "Keys"
+  )}
+</p>
 <.help_h4 icon={:icon_lightbulb}>{dgettext("help_arcade", "Gameplay Tips")}</.help_h4>
 <ul>
   <li>
-    <strong>{dgettext("help_arcade", "Dark mature tone")}</strong>
+    <strong>{dgettext("help_arcade", "Point before you click")}</strong>
     {dgettext(
       "help_arcade",
-      "— The game deals with heavy themes. It's one of the darkest point-and-click adventures ever made."
+      "— The box at the bottom left names each thing and what a click will do."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Limited inventory")}</strong>
-    {dgettext(
-      "help_arcade",
-      "— You can only carry a limited number of items. Choose wisely what to take."
-    )}
+    <strong>{dgettext("help_arcade", "The network")}</strong>
+    {dgettext("help_arcade", "— The computers answer typed commands: HELP lists them.")}
   </li>
   <li>
     <strong>{dgettext("help_arcade", "Top-down pixel hunting")}</strong>
@@ -76,15 +79,8 @@
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Read Ryan's diary")}</strong>
-    {dgettext("help_arcade", "— The in-game diary contains essential backstory and puzzle hints.")}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "Dream sequences")}</strong>
-    {dgettext(
-      "help_arcade",
-      "— Dreamworld sequences contain clues for real-world puzzles. Pay attention to details."
-    )}
+    <strong>{dgettext("help_arcade", "Save often")}</strong>
+    {dgettext("help_arcade", "— From the disk icon at the top right.")}
   </li>
 </ul>
 <.help_h4 icon={:icon_star}>{dgettext("help_arcade", "Did You Know?")}</.help_h4>
@@ -92,19 +88,13 @@
   <li>
     {dgettext(
       "help_arcade",
-      "Dreamweb was one of the first mainstream games to feature an uncensored sex scene, which was controversial at release."
+      "The original box held a booklet, \"Diary of a (Mad?) Man\", by Stephen Marley: a prequel to the story that also served as copy protection."
     )}
   </li>
   <li>
     {dgettext(
       "help_arcade",
-      "The game contains pop culture Easter eggs: apartment number 42 (from The Hitchhiker's Guide to the Galaxy) and a notepad brand called \"HAL\" (from 2001: A Space Odyssey)."
-    )}
-  </li>
-  <li>
-    {dgettext(
-      "help_arcade",
-      "The physical \"Diary of a (Mad?) Man\" booklet that shipped with the game is essential reading — it contains Ryan's inner thoughts and vital gameplay hints."
+      "In 1995 Australia refused it classification over a scene with nudity; it was rated once underpants were drawn in."
     )}
   </li>
 </ul>

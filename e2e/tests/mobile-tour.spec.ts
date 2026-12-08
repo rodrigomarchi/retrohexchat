@@ -13,8 +13,9 @@
  * @flow MB41 [done] Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires
  * @flow MB42 [done] Tour on a phone, Quake shareware: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Quake's sheet, Play opens it in a tab of its own with its touch pad, its shareware pak loads whole, the pad's Esc and Enter go from the title's demo into the start hall, where the disc walks and Fire fires
  * @flow MB43 [done] Tour on a phone, the Quake II demo: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ the Quake II demo's sheet, Play opens it in a tab of its own with its touch pad, the demo's pak loads whole, the pad's Esc and Enter go from the title's demo into Outer Base, where the disc walks and Fire fires
- * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
- * @flow MB45 [done] Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap
+ * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
+ * @flow MB45 [done] Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap
+ * @flow MB46 [done] Tour on a phone, Dreamweb: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Eden's bedroom, a tap on the jeans names them, the disk icon leads to ScummVM's save list, and Keys opens the phone's keyboard, whose typing names the save
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -42,6 +43,7 @@ import { remoteVideoLive } from "../helpers/p2pFlows";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
+import { inPlay } from "../helpers/dreamweb";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
 import {
@@ -1264,7 +1266,7 @@ test.describe("The tour on a 360x640 phone", () => {
       await expect(pad).toBeVisible({ timeout: 30_000 });
       const button = (label: string) =>
         pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
-      for (const label of ["Esc", "No", "Menu", "Action"]) {
+      for (const label of ["Esc", "No", "Menu", "Action", "Keys"]) {
         await expect(button(label)).toBeInViewport();
       }
       await loaded;
@@ -1354,7 +1356,7 @@ test.describe("The tour on a 360x640 phone", () => {
       await expect(pad).toBeVisible({ timeout: 30_000 });
       const button = (label: string) =>
         pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
-      for (const label of ["Esc", "No", "Menu", "Action"]) {
+      for (const label of ["Esc", "No", "Menu", "Action", "Keys"]) {
         await expect(button(label)).toBeInViewport();
       }
       await running;
@@ -1418,6 +1420,131 @@ test.describe("The tour on a 360x640 phone", () => {
       await game.waitForTimeout(2000);
       expect((await canvasPicture(canvas)).equals(inMenu)).toBe(false);
       await shot(game, "drascula-resumed");
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08g Dreamweb from the Start menu, played with taps and typed into with Keys", async () => {
+    test.setTimeout(20 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mdw");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-adventure"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-scummvm_dreamweb");
+      await item.scrollIntoViewIfNeeded();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      const play = page.getByTestId("solo-game-start-scummvm_dreamweb");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const running = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running DreamWeb"),
+        timeout: 15 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      const button = (label: string) =>
+        pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
+      for (const label of ["Esc", "No", "Menu", "Action", "Keys"]) {
+        await expect(button(label)).toBeInViewport();
+      }
+      await running;
+      const canvas = game.locator("#canvas");
+      const pictureTap = async (fx: number, fy: number) => {
+        const r = (await canvas.boundingBox())!;
+        let w = r.width;
+        let h = r.height;
+        let x0 = r.x;
+        let y0 = r.y;
+        if (w / h > 4 / 3) {
+          x0 += (w - (h * 4) / 3) / 2;
+          w = (h * 4) / 3;
+        } else {
+          y0 += (h - (w * 3) / 4) / 2;
+          h = (w * 3) / 4;
+        }
+        const cdp = await game.context().newCDPSession(game);
+        const point = { x: x0 + w * fx, y: y0 + h * fy };
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ ...point, id: 1 }],
+        });
+        await game.waitForTimeout(200);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      // The pad's Esc skips the introduction, a part at a time.
+      await expect
+        .poll(
+          async () => {
+            if (await inPlay(game)) return true;
+            await holdTouch(game, button("Esc"), 150);
+            await game.waitForTimeout(6000);
+            return inPlay(game);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(game, "dw-bedroom");
+      // A tap on the jeans: the box at the bottom left names them.
+      const before = await canvasPicture(canvas);
+      await pictureTap(0.62, 0.75);
+      await game.waitForTimeout(2500);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "dw-jeans");
+      // The disk icon, Save, ScummVM's save list.
+      await pictureTap(0.873, 0.164);
+      await game.waitForTimeout(2000);
+      await pictureTap(0.6875, 0.472);
+      await game.waitForTimeout(2000);
+      await pictureTap(0.323, 0.417);
+      await game.waitForTimeout(2500);
+      await shot(game, "dw-save");
+      const tapPage = async (x: number, y: number) => {
+        const cdp = await game.context().newCDPSession(game);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ x, y, id: 1 }],
+        });
+        await game.waitForTimeout(200);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      // Slot 1, then its name typed on the phone's own keyboard: Keys.
+      await tapPage(30, 69);
+      await game.waitForTimeout(1500);
+      await holdTouch(game, button("Keys"), 120);
+      await expect(button("Keys")).toHaveAttribute("aria-pressed", "true");
+      await expect(game.locator(".rhc-typing")).toBeFocused();
+      const unnamed = await canvasPicture(canvas);
+      await game.keyboard.type("ryan");
+      await game.waitForTimeout(1500);
+      expect((await canvasPicture(canvas)).equals(unnamed)).toBe(false);
+      await shot(game, "dw-typed");
 
       await game.close();
       await page.bringToFront();

@@ -233,6 +233,17 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Dreamweb names its freeware licence, served unchanged, and its own controls" do
+      {:ok, %{license: license}} = Content.get_content("scummvm_dreamweb")
+      assert license.data =~ "freeware in 2012"
+      assert license.data =~ "no right to change the game"
+      rows = controls("scummvm_dreamweb")
+      assert rows["Keyboard"] == "Type at the game's computers"
+      refute Map.has_key?(rows, "Right Click")
+      refute Map.has_key?(rows, "F5")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

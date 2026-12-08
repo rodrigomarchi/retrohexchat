@@ -4176,7 +4176,7 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
         description:
           dgettext(
             "help",
-            "Dark cyberpunk top-down adventure by Creative Reality (1994) — explore the Dreamweb to save reality."
+            "Top-down cyberpunk adventure by Creative Reality (1994): Ryan, a bartender, dreams of the Dreamweb. Rated 15."
           ),
         see_also: [
           "feature-arcade-scummvm",
