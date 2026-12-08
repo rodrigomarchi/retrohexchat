@@ -26,7 +26,7 @@ import { ChatPage } from "../pages/ChatPage";
 import { adminNick, adminPassword } from "../helpers/env";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
-import { promptRed } from "../helpers/drasculaPrompt";
+import { inTavern, promptRed } from "../helpers/drascula";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -637,7 +637,7 @@ test.describe("In-chat Arcade", () => {
       // The introduction looks for it only between its scenes: 8 s in, a
       // press was lost; 20 s in, it is taken.
       await hold(tab, "Escape", 150);
-      await tab.waitForTimeout(10_000);
+      await expect.poll(() => inTavern(tab), { timeout: 15_000 }).toBe(true);
       await shot(tab, "drascula-tavern");
 
       // The picture is 4:3 in the middle of the canvas.

@@ -1,6 +1,7 @@
 import { BrowserContext, expect, Locator, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
+import { inTavern, introShowing } from "../helpers/drascula";
 import { startArcadeMirror } from "./arcade-mirror";
 
 /**
@@ -91,7 +92,47 @@ export type DoomEngineGame = {
   coldOpenRoute?: RouteStep[];
   /** Where the desktop scene's walk breaks between its two sentences, likewise. */
   desktopSplit?: number;
+  /**
+   * True once the introduction is on screen and takes its skip key, read from
+   * the picture: before it, a key is lost (Drascula, while ScummVM starts it).
+   */
+  introShowing?: (tab: Page) => Promise<boolean>;
+  /**
+   * True once play has begun, read from the picture: the first menu key is
+   * then pressed again until it has (Drascula's introduction drops an Esc
+   * that lands on some of its screens).
+   */
+  playing?: (tab: Page) => Promise<boolean>;
 };
+
+/** Waits until the introduction is on screen, and a moment into it. */
+async function untilIntroShowing(tab: Page, game: DoomEngineGame) {
+  await expect
+    .poll(() => game.introShowing!(tab), { timeout: 60_000, intervals: [300] })
+    .toBe(true);
+  await tab.waitForTimeout(1000);
+}
+
+/**
+ * Presses the key that skips the introduction until the picture says play
+ * has begun, waiting long enough after each press for the first room to fade
+ * in: a press too soon after a skip that worked would land in play.
+ */
+async function skipUntilPlaying(
+  tab: Page,
+  game: DoomEngineGame,
+  press: () => Promise<void>,
+) {
+  for (let tries = 0; tries < 6; tries++) {
+    await press();
+    const until = Date.now() + 9000;
+    while (Date.now() < until) {
+      if (await game.playing!(tab)) return;
+      await tab.waitForTimeout(400);
+    }
+  }
+  throw new Error(`${game.id} never reached play`);
+}
 
 /**
  * Resolves once a new game is on its map and takes keys: arm it before the
@@ -217,6 +258,7 @@ export async function readyDoom(doom: Page, game?: DoomEngineGame) {
   await engineRunning(doom);
   await dataFetched(doom, game);
   if (game?.ratingCard) await pastRatingCard(doom);
+  else if (game?.introShowing) await untilIntroShowing(doom, game);
   else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
@@ -228,6 +270,15 @@ export async function newGameFromTitle(
   doom: Page,
   game: DoomEngineGame = DOOM_GAME,
 ) {
+  if (game.playing) {
+    const key = game.menu[0];
+    await skipUntilPlaying(doom, game, async () => {
+      await doom.keyboard.down(key);
+      await doom.waitForTimeout(150);
+      await doom.keyboard.up(key);
+    });
+    return;
+  }
   for (const key of game.menu) {
     await doom.keyboard.down(key);
     await doom.waitForTimeout(150);
@@ -376,9 +427,12 @@ export async function walkRoute(
       const at = await pictureAt(tab, fx, fy, game.pictureAspect);
       await tab.mouse.move(at.x, at.y, { steps: 14 });
       await tab.waitForTimeout(200);
-      await tab.mouse.click(at.x, at.y, {
-        button: kind === "rclick" ? "right" : "left",
-      });
+      // Held a moment, as a finger does: Drascula reads whether the button
+      // is down, and an instant click comes and goes between two looks.
+      const button = kind === "rclick" ? "right" : "left";
+      await tab.mouse.down({ button });
+      await tab.waitForTimeout(160);
+      await tab.mouse.up({ button });
       await tab.waitForTimeout(after);
       continue;
     }
@@ -602,6 +656,7 @@ export async function readyDoomOnPhone(doom: Page, game?: DoomEngineGame) {
   await engineRunning(doom);
   await dataFetched(doom, game);
   if (game?.ratingCard) await pastRatingCard(doom);
+  else if (game?.introShowing) await untilIntroShowing(doom, game);
   else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
 
@@ -669,6 +724,10 @@ export async function mainMenuOnPad(
   game: DoomEngineGame = DOOM_GAME,
 ) {
   if (game.menu[0] !== "Escape") return;
+  if (game.playing) {
+    await skipUntilPlaying(doom, game, () => thumbOnPad(doom, "Esc", 140));
+    return;
+  }
   await thumbOnPad(doom, "Esc", 140);
   await doom.waitForTimeout(400);
 }
@@ -1009,5 +1068,41 @@ export const STEEL_SKY: DoomEngineGame = {
     ["click", 0.31, 0.47, 2500],
     ["rclick", 0.85, 0.33, 2800],
     ["click", 0.56, 0.47, 1200],
+  ],
+};
+
+/**
+ * Drascula: The Vampire Strikes Back on ScummVM. Its introduction runs
+ * minutes; Esc skips it once it is on screen (`introShowing`), and is pressed
+ * again until the tavern shows (`playing`), as some of its screens drop it.
+ * Play starts in the tavern with a verb still chosen, on which a click on the
+ * floor does nothing: the walk opens the verbs and closes them first.
+ */
+export const DRASCULA: DoomEngineGame = {
+  id: "scummvm_drascula",
+  page: "scummvm/index.html#-p /data/games/drascula/ drascula",
+  category: "adventure",
+  dataFile: "packet.001",
+  pictureAspect: 4 / 3,
+  introShowing,
+  playing: inTavern,
+  sceneMs: 1500,
+  // The verbs opened and closed under the first sentence, the walks under the second.
+  desktopSplit: 2,
+  // The cold open's second sentence is short: the verbs under the first, the
+  // walks under the third.
+  coldOpenSplit: [2, 2],
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["rclick", 0.5, 0.72, 2000],
+    ["rclick", 0.5, 0.72, 500],
+    ["click", 0.55, 0.72, 3500],
+    ["click", 0.3, 0.76, 2000],
+  ],
+  padRoute: [
+    ["rclick", 0.5, 0.72, 2400],
+    ["rclick", 0.5, 0.72, 1000],
+    ["click", 0.55, 0.72, 2500],
   ],
 };

@@ -41,7 +41,7 @@ import { adminNick, adminPassword, e2eURL } from "../helpers/env";
 import { remoteVideoLive } from "../helpers/p2pFlows";
 import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
-import { promptRed } from "../helpers/drasculaPrompt";
+import { inTavern, promptRed } from "../helpers/drascula";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
 import {
@@ -1364,7 +1364,7 @@ test.describe("The tour on a 360x640 phone", () => {
 
       // The pad's Esc skips the introduction into the tavern.
       await holdTouch(game, button("Esc"), 150);
-      await game.waitForTimeout(10_000);
+      await expect.poll(() => inTavern(game), { timeout: 15_000 }).toBe(true);
       await shot(game, "drascula-tavern");
 
       // Drascula reads a touch while it lasts: a tap is held a moment.
