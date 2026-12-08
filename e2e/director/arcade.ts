@@ -990,15 +990,24 @@ export const STEEL_SKY: DoomEngineGame = {
   category: "adventure",
   dataFile: "SKY.DSK",
   pictureAspect: 4 / 3,
-  sceneMs: 8000,
+  sceneMs: 6500,
   // The walk under the left click's sentence, the use and the return under
   // the right click's.
   desktopSplit: 1,
+  // The walk under the cold open's long first sentence, the use and the
+  // return under its last two.
+  coldOpenSplit: [1, 1],
   menu: ["Escape"],
   warp: "",
   route: [
-    ["click", 0.31, 0.47, 3500],
-    ["rclick", 0.85, 0.33, 5000],
-    ["click", 0.56, 0.47, 3500],
+    ["click", 0.31, 0.47, 3000],
+    ["rclick", 0.85, 0.33, 3500],
+    ["click", 0.56, 0.47, 2500],
+  ],
+  // Taps and the pad's Action take longer than clicks: shorter rests.
+  padRoute: [
+    ["click", 0.31, 0.47, 2500],
+    ["rclick", 0.85, 0.33, 2800],
+    ["click", 0.56, 0.47, 1200],
   ],
 };

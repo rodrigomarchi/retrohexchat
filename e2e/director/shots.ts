@@ -109,6 +109,11 @@ export async function cameraContext(
     userAgent: personaUserAgent(nick, phone),
   });
   await ctx.addInitScript(phone ? drawTouches : drawCursor);
+  // A game asking for fullscreen on a click (ScummVM's `fullscreen=true`)
+  // would resize the screencast mid-take; the tab already fills the frame.
+  await ctx.addInitScript(() => {
+    Element.prototype.requestFullscreen = () => Promise.resolve();
+  });
   if (options.face === "character") await installCharacterCamera(ctx, nick);
   else await installTestCard(ctx, nick);
   return ctx;
