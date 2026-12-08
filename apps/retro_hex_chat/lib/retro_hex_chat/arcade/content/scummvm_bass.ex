@@ -3,6 +3,7 @@ defmodule RetroHexChat.Arcade.Content.ScummvmBass do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -18,20 +19,22 @@ defmodule RetroHexChat.Arcade.Content.ScummvmBass do
         ),
         dgettext(
           "arcade",
-          "Made freeware by Revolution Software in 2003, Beneath a Steel Sky is widely considered one of the greatest point-and-click adventures ever made. It runs on ScummVM with full CD voice acting."
+          "Revolution Software made it freeware in August 2003, with its source code. This CD version, with all its voices, runs on ScummVM."
         )
       ],
+      license: Licenses.scummvm_bass(),
       controls:
         Controls.adapt(Controls.scummvm(),
-          examine: [
-            {dpgettext("arcade", "key", "Right Click"),
-             dgettext("arcade", "Examine / open verb menu")},
-            {dgettext("arcade", "Drag item"), dgettext("arcade", "Combine inventory items")}
-          ],
+          walk:
+            {dpgettext("arcade", "key", "Left Click"), dgettext("arcade", "Walk / look / talk")},
+          examine: {dpgettext("arcade", "key", "Right Click"), dgettext("arcade", "Use")},
           save: [
-            {"F5", dgettext("arcade", "Save / load game")},
+            {"F5", dgettext("arcade", "Control panel: save, load, options")},
             {dpgettext("arcade", "key", "Ctrl + F5"), dgettext("arcade", "ScummVM options")}
-          ]
+          ],
+          skip_cutscene:
+            {dpgettext("arcade", "key", "Esc"), dgettext("arcade", "Skip cutscene / close")},
+          pause: {"P", dgettext("arcade", "Pause game")}
         ),
       tips: [
         dgettext(

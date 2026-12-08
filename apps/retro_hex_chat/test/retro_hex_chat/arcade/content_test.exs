@@ -207,6 +207,19 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Beneath a Steel Sky names its freeware licence and its own mouse buttons" do
+      {:ok, %{license: license}} = Content.get_content("scummvm_bass")
+      assert license.data =~ "freeware in August 2003"
+      assert license.engine == "ScummVM"
+      assert license.source_url =~ ~r"scummvm/scummvm/tree/[0-9a-f]{40}$"
+      rows = controls("scummvm_bass")
+      assert rows["Left Click"] == "Walk / look / talk"
+      assert rows["Right Click"] == "Use"
+      assert rows["P"] == "Pause game"
+      refute Map.has_key?(rows, "Space")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

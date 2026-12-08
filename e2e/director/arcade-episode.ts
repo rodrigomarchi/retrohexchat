@@ -65,7 +65,11 @@ export type ArcadeEpisode = {
     /** Scene 4: into the game (the menus, or none), the walk, the last sentence. */
     desktop: { menu: string; walk: string; end: string };
     /** Scene 5: into the game on the pad. */
-    phone: { menu: string };
+    phone: {
+      menu: string;
+      /** The sentence the play starts on (default: the d-pad's). */
+      play?: string;
+    };
     /** Scene 6: the sentence about the room's talk. */
     talk: string;
   };
@@ -121,7 +125,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
       viewer = await viewerCtx.newPage();
       const chat = await viewerChat();
       // The game's data in the cache, so Play opens it quickly on camera.
-      await warmDoom(viewerCtx, titleUrl(game));
+      await warmDoom(viewerCtx, titleUrl(game), game);
       for (const channel of [room, FEED]) {
         await chat.sendMessage(`/join ${channel}`);
         await chat.expectTabVisible(channel);
@@ -221,7 +225,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
       try {
         await film(viewer, shot, async ({ cue, pace, focus }) => {
           await openArcade(viewer, chat, game);
-          await focus(shootersFolder(viewer));
+          await focus(shootersFolder(viewer, game));
           await restCursor(viewer);
 
           await cue(cues.sheet.card);
@@ -313,7 +317,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
         await chat.waitUntilConnected();
         await chat.switchToTab(room);
         await drawersShut(page);
-        await warmDoom(ctx, titleUrl(game));
+        await warmDoom(ctx, titleUrl(game), game);
         await page.bringToFront();
 
         let tab: Page | undefined;
@@ -330,7 +334,9 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
             await pace(250);
             await page.getByTestId("start-menu-folder-arcade").tap();
             await pace(250);
-            await page.getByTestId("start-menu-folder-arcade-fps").tap();
+            await page
+              .getByTestId(`start-menu-folder-arcade-${game.category ?? "fps"}`)
+              .tap();
             await pace(250);
             await page.getByTestId(`start-menu-item-game-${game.id}`).tap();
             await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
@@ -352,7 +358,7 @@ export function arcadeEpisode(episode: ArcadeEpisode) {
             await level;
             await focus(null);
 
-            await cue("The disc walks and turns");
+            await cue(cues.phone.play ?? "The disc walks and turns");
             // Touches are slower than keys: three steps fill the sentence.
             await routeOnPad(tab, game, 0, 3);
           },

@@ -13,6 +13,7 @@
  * @flow MB41 [done] Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires
  * @flow MB42 [done] Tour on a phone, Quake shareware: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Quake's sheet, Play opens it in a tab of its own with its touch pad, its shareware pak loads whole, the pad's Esc and Enter go from the title's demo into the start hall, where the disc walks and Fire fires
  * @flow MB43 [done] Tour on a phone, the Quake II demo: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ the Quake II demo's sheet, Play opens it in a tab of its own with its touch pad, the demo's pak loads whole, the pad's Esc and Enter go from the title's demo into Outer Base, where the disc walks and Fire fires
+ * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, Menu, Action), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -1212,6 +1213,96 @@ test.describe("The tour on a 360x640 phone", () => {
       );
       await shot(game, "quake2-played");
       expect(await game.evaluate(() => document.pointerLockElement)).toBeNull();
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08e Beneath a Steel Sky from the Start menu, played with taps", async () => {
+    test.setTimeout(15 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mbss");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-adventure"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-scummvm_bass");
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toBeInViewport();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "bass-sheet");
+
+      const play = page.getByTestId("solo-game-start-scummvm_bass");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      await expect(confirm).toBeVisible();
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const loaded = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Found BASS version"),
+        timeout: 12 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      const button = (label: string) =>
+        pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
+      for (const label of ["Esc", "Menu", "Action"]) {
+        await expect(button(label)).toBeInViewport();
+      }
+      await loaded;
+      const canvas = game.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await game.waitForTimeout(3000);
+
+      // The pad's Esc skips the introduction into the first scene.
+      await holdTouch(game, button("Esc"), 150);
+      await game.waitForTimeout(12_000);
+      await shot(game, "bass-gantry");
+
+      // A tap on the gantry walks Foster there: a left click.
+      const box = (await canvas.boundingBox())!;
+      const tapAt = async (fx: number, fy: number) => {
+        const cdp = await game.context().newCDPSession(game);
+        const point = { x: box.x + box.width * fx, y: box.y + box.height * fy };
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ ...point, id: 1 }],
+        });
+        await game.waitForTimeout(120);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      const before = await canvasPicture(canvas);
+      await tapAt(0.3, 0.47);
+      await game.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+
+      // Action arms a right click; the next tap on the picture spends it.
+      await holdTouch(game, button("Action"), 120);
+      await expect(button("Action")).toHaveAttribute("aria-pressed", "true");
+      await tapAt(0.6, 0.3);
+      await expect(button("Action")).toHaveAttribute("aria-pressed", "false");
+      await game.waitForTimeout(1500);
+      await shot(game, "bass-played");
 
       await game.close();
       await page.bringToFront();

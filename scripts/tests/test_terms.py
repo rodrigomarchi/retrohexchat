@@ -210,6 +210,14 @@ class MissingTermsTest(unittest.TestCase):
         self.assertTrue(missing_terms(source, "踢打游戏,或用鼠标或手指拖动", "zh_hans"))
         self.assertEqual(missing_terms(source, "轻点即可出牌，或用鼠标或手指拖动", "zh_hans"), [])
 
+    def test_a_tap_in_french_may_be_the_noun_appui(self):
+        source = "On a phone, a tap on the picture is a click."
+        self.assertEqual(
+            missing_terms(source, "Sur un téléphone, un appui sur l'image équivaut à un clic.", "fr"),
+            [],
+        )
+        self.assertTrue(missing_terms(source, "Sur un téléphone, un coup sur l'image est un clic.", "fr"))
+
     def test_drawing_a_card_is_not_drawing_a_picture(self):
         source = "— Draw its next card, or start the deck again when it is empty"
         self.assertTrue(missing_terms(source, "— Desenhar a sua próxima carta", "pt_BR"))

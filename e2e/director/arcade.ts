@@ -24,18 +24,49 @@ startArcadeMirror().catch(() => {});
  * on a map by itself, as FreeDM does), the engine arguments that skip the
  * menus straight to the first map, and a rehearsed walk from that map's start.
  */
+/**
+ * One step of a game's rehearsed play: a key held for `ms`, or, for a
+ * point-and-click game, a click ("click" left, "rclick" right) at a point of
+ * the picture given as fractions of its width and height, then `after` ms.
+ */
+export type RouteStep =
+  | [key: string, ms: number]
+  | [kind: "click" | "rclick", x: number, y: number, after: number];
+
 export type DoomEngineGame = {
   id: string;
+  /**
+   * The page under the arcade's address, when it is not `<id>/index.html`:
+   * ScummVM's one page takes the game in its address.
+   */
+  page?: string;
+  /** The Arcade's shelf the game sits on, when it is not the shooters'. */
+  category?: "fps" | "adventure";
+  /**
+   * A data file the engine fetches only once it runs (ScummVM's SKY.DSK):
+   * the game is ready, and warmed, when the page has it whole.
+   */
+  dataFile?: string;
+  /**
+   * The shape of the picture the engine draws centred in its canvas, black
+   * bars round it (ScummVM's 4:3): click points are fractions of the picture.
+   */
+  pictureAspect?: number;
+  /**
+   * How long the first scene takes to hand over control after the menus,
+   * when the engine prints nothing to wait for (Beneath a Steel Sky).
+   */
+  sceneMs?: number;
   menu: string[];
   warp: string;
-  route: [string, number][];
+  route: RouteStep[];
   /** The walk on the touch pad, when a thumb's touch turns further than the key does. */
-  padRoute?: [string, number][];
+  padRoute?: RouteStep[];
   /**
    * The walk from where the menus lead, when that is not the map `warp` opens
    * (LibreQuake's New Game starts in its skill hall, not a level).
    */
-  titleRoute?: [string, number][];
+  titleRoute?: RouteStep[];
   /**
    * The title comes after a rating card that Esc only skips (Wolfenstein 3D):
    * wait for the card to go before the menu keys (`pastRatingCard`).
@@ -57,7 +88,7 @@ export type DoomEngineGame = {
    * The cold open's walk, when it is not `route` (Wolfenstein 3D: gunfire
    * wakes guards that would end the shot before its last sentence).
    */
-  coldOpenRoute?: [string, number][];
+  coldOpenRoute?: RouteStep[];
   /** Where the desktop scene's walk breaks between its two sentences, likewise. */
   desktopSplit?: number;
 };
@@ -67,7 +98,9 @@ export type DoomEngineGame = {
  * menu keys, await it after. A game without `levelLog` resolves at once.
  */
 export function levelStarts(tab: Page, game: DoomEngineGame): Promise<void> {
-  if (!game.levelLog) return Promise.resolve();
+  if (!game.levelLog) {
+    return game.sceneMs ? tab.waitForTimeout(game.sceneMs) : Promise.resolve();
+  }
   const log = game.levelLog;
   return tab
     .waitForEvent("console", {
@@ -79,15 +112,17 @@ export function levelStarts(tab: Page, game: DoomEngineGame): Promise<void> {
 
 /** The game as Play opens it: the title screen, then its menus. */
 export const titleUrl = (game: DoomEngineGame) =>
-  `${ARCADE}/${game.id}/index.html`;
+  `${ARCADE}/${game.page ?? `${game.id}/index.html`}`;
 
 /** The game sent straight to its first map, for a scene that starts in play. */
 const warpUrl = (game: DoomEngineGame) =>
   `${titleUrl(game)}${game.warp ? `?${game.warp}` : ""}`;
 
 /** The window of the Arcade's First-Person Shooters folder, where DOOM is. */
-export function shootersFolder(page: Page) {
-  return page.getByTestId("desktop-launcher-window-arcade-fps");
+export function shootersFolder(page: Page, game?: DoomEngineGame) {
+  return page.getByTestId(
+    `desktop-launcher-window-arcade-${game?.category ?? "fps"}`,
+  );
 }
 
 /**
@@ -101,12 +136,14 @@ export async function openArcade(
 ) {
   await chat.openArcadeFolder();
   await chat.openCategoryOf(chat.arcadeFolderWindow, `arcade-game-${game.id}`);
-  await expect(shootersFolder(page)).toBeVisible();
+  await expect(shootersFolder(page, game)).toBeVisible();
 }
 
 /** Picks the game's card in the open folder, so the Arcade opens on its sheet. */
 export async function previewGame(page: Page, game: DoomEngineGame) {
-  await shootersFolder(page).getByTestId(`arcade-game-${game.id}`).click();
+  await shootersFolder(page, game)
+    .getByTestId(`arcade-game-${game.id}`)
+    .click();
   await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
 }
 
@@ -178,6 +215,7 @@ export async function readyDoom(doom: Page, game?: DoomEngineGame) {
     timeout: DOWNLOAD_MS,
   });
   await engineRunning(doom);
+  await dataFetched(doom, game);
   if (game?.ratingCard) await pastRatingCard(doom);
   else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
@@ -331,11 +369,63 @@ export async function walkRoute(
   to = game.route.length,
   route = game.route,
 ) {
-  for (const [key, hold] of route.slice(from, to)) {
+  for (const step of route.slice(from, to)) {
+    if (step.length === 4) {
+      // A click on the picture: the pointer travels there, as a hand moves it.
+      const [kind, fx, fy, after] = step;
+      const at = await pictureAt(tab, fx, fy, game.pictureAspect);
+      await tab.mouse.move(at.x, at.y, { steps: 14 });
+      await tab.waitForTimeout(200);
+      await tab.mouse.click(at.x, at.y, {
+        button: kind === "rclick" ? "right" : "left",
+      });
+      await tab.waitForTimeout(after);
+      continue;
+    }
+    const [key, hold] = step;
     await tab.keyboard.down(key);
     await tab.waitForTimeout(hold);
     await tab.keyboard.up(key);
     await tab.waitForTimeout(150);
+  }
+}
+
+/**
+ * A point of the game's picture, from fractions of its width and height: the
+ * canvas, or the `aspect` picture centred in it.
+ */
+async function pictureAt(tab: Page, fx: number, fy: number, aspect?: number) {
+  const box = await tab.locator("#canvas").boundingBox();
+  if (!box) throw new Error("the game has no picture on screen");
+  let { x, y, width: w, height: h } = box;
+  if (aspect) {
+    if (w / h > aspect) {
+      x += (w - h * aspect) / 2;
+      w = h * aspect;
+    } else {
+      y += (h - w / aspect) / 2;
+      h = w / aspect;
+    }
+  }
+  return { x: x + w * fx, y: y + h * fy };
+}
+
+/** A finger's tap on the game's picture, at fractions of its size. */
+async function tapPicture(tab: Page, fx: number, fy: number, aspect?: number) {
+  const at = await pictureAt(tab, fx, fy, aspect);
+  const cdp = await tab.context().newCDPSession(tab);
+  try {
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ ...at, id: 1 }],
+    });
+    await tab.waitForTimeout(120);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  } finally {
+    await cdp.detach().catch(() => {});
   }
 }
 
@@ -399,7 +489,11 @@ export async function closeArcade(page: Page) {
  * static host (arcade-mirror.ts), so Play on camera opens the game as quickly
  * as a returning player's browser does.
  */
-export async function warmDoom(ctx: BrowserContext, at = warpUrl(DOOM_GAME)) {
+export async function warmDoom(
+  ctx: BrowserContext,
+  at = warpUrl(DOOM_GAME),
+  game?: DoomEngineGame,
+) {
   await startArcadeMirror();
   const doom = await ctx.newPage();
   await doom.goto(at);
@@ -408,7 +502,28 @@ export async function warmDoom(ctx: BrowserContext, at = warpUrl(DOOM_GAME)) {
     timeout: DOWNLOAD_MS,
   });
   await engineRunning(doom);
+  await dataFetched(doom, game);
   await doom.close();
+}
+
+/**
+ * Until the page holds the game's late data file whole (`dataFile`): its
+ * resource timing entry has ended. Nothing to wait for without one.
+ */
+async function dataFetched(tab: Page, game?: DoomEngineGame) {
+  if (!game?.dataFile) return;
+  await tab.waitForFunction(
+    (file) =>
+      performance
+        .getEntriesByType("resource")
+        .some(
+          (e) =>
+            e.name.endsWith(`/${file}`) &&
+            (e as PerformanceResourceTiming).responseEnd > 0,
+        ),
+    game.dataFile,
+    { timeout: DOWNLOAD_MS, polling: 500 },
+  );
 }
 
 /**
@@ -425,7 +540,9 @@ export async function resetArcade(
   const window = page.getByTestId("arcade-games-window");
   if (!(await window.isVisible())) {
     await openArcade(page, chat, game);
-    await shootersFolder(page).getByTestId(`arcade-game-${game.id}`).click();
+    await shootersFolder(page, game)
+      .getByTestId(`arcade-game-${game.id}`)
+      .click();
     await expect(window).toBeVisible();
   }
   if (await page.getByTestId("arcade-game-preview").isVisible()) {
@@ -435,7 +552,7 @@ export async function resetArcade(
     await page.getByTestId("solo-session-end").click();
     await expect(window).toBeHidden();
   }
-  for (const folder of [shootersFolder(page), chat.arcadeFolderWindow]) {
+  for (const folder of [shootersFolder(page, game), chat.arcadeFolderWindow]) {
     if (await folder.isVisible()) {
       await toFront(page, chat, folder);
       await folder.locator('[data-window-control="close"]').click();
@@ -483,6 +600,7 @@ export async function readyDoomOnPhone(doom: Page, game?: DoomEngineGame) {
     timeout: DOWNLOAD_MS,
   });
   await engineRunning(doom);
+  await dataFetched(doom, game);
   if (game?.ratingCard) await pastRatingCard(doom);
   else await doom.waitForTimeout(ENGINE_WARM_UP_MS);
 }
@@ -620,7 +738,20 @@ export async function routeOnPad(
     ArrowRight: "right",
     Control: "Fire",
   };
-  for (const [key, hold] of (game.padRoute ?? game.route).slice(from, to)) {
+  for (const step of (game.padRoute ?? game.route).slice(from, to)) {
+    if (step.length === 4) {
+      // A tap on the picture is a left click; the pad's Action makes the
+      // next one a right click.
+      const [kind, fx, fy, after] = step;
+      if (kind === "rclick") {
+        await thumbOnPad(doom, "Action", 120);
+        await doom.waitForTimeout(250);
+      }
+      await tapPicture(doom, fx, fy, game.pictureAspect);
+      await doom.waitForTimeout(after);
+      continue;
+    }
+    const [key, hold] = step;
     await thumbOnPad(doom, pad[key], hold);
     await doom.waitForTimeout(150);
   }
@@ -841,5 +972,33 @@ export const QUAKE2: DoomEngineGame = {
     ["Control", 250],
     ["w", 250],
     ["Control", 250],
+  ],
+};
+
+/**
+ * Beneath a Steel Sky on ScummVM, the Arcade's adventure shelf. One page runs
+ * every ScummVM game, named in its address; it fetches the CD's SKY.DSK only
+ * once the engine runs. Esc skips the comic-book introduction into the first
+ * scene: Foster on a steel walkway. A left click walks, looks and talks; a
+ * right click uses (the pad's Action on a phone). The walk crosses the
+ * walkway, rests the pointer on the door so its name shows, uses it, and
+ * comes back. Rehearsed.
+ */
+export const STEEL_SKY: DoomEngineGame = {
+  id: "scummvm_bass",
+  page: "scummvm/index.html#-p /data/games/bass/ sky",
+  category: "adventure",
+  dataFile: "SKY.DSK",
+  pictureAspect: 4 / 3,
+  sceneMs: 8000,
+  // The walk under the left click's sentence, the use and the return under
+  // the right click's.
+  desktopSplit: 1,
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["click", 0.31, 0.47, 3500],
+    ["rclick", 0.85, 0.33, 5000],
+    ["click", 0.56, 0.47, 3500],
   ],
 };

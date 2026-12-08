@@ -34,6 +34,10 @@ export function drawCursor(): void {
       "mousemove",
       (event) => {
         cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+        // A game draws its own pointer over its picture (ScummVM's): one only.
+        const target = event.target as Element | null;
+        cursor.style.visibility =
+          target && target.id === "canvas" ? "hidden" : "visible";
       },
       { capture: true, passive: true },
     );

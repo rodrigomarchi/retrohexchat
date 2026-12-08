@@ -34,6 +34,11 @@ export type ArcadeShort = {
   lively: Line;
   /** How many steps of the game's walk the pad plays: a short walk, then Fire. */
   steps: number;
+  /** The sentences the pad and the play start on, when not a shooter's. */
+  padCue?: string;
+  playCue?: string;
+  /** A game with no Fire button ends its walk without one. */
+  noFire?: boolean;
 };
 
 const PASSWORD = "retro1998";
@@ -81,7 +86,7 @@ export function arcadeShort(short: ArcadeShort) {
       await chatInView();
 
       // The game's data is cached, so it opens quickly on camera.
-      await warmDoom(ctx, titleUrl(game));
+      await warmDoom(ctx, titleUrl(game), game);
       await page.bringToFront();
     });
 
@@ -123,7 +128,7 @@ export function arcadeShort(short: ArcadeShort) {
         await expect(window).toBeHidden();
       }
       for (const id of [
-        "desktop-launcher-window-arcade-fps",
+        `desktop-launcher-window-arcade-${game.category ?? "fps"}`,
         "desktop-launcher-window-arcade",
       ]) {
         const folder = page.getByTestId(id);
@@ -142,7 +147,9 @@ export function arcadeShort(short: ArcadeShort) {
       await pause(250);
       await page.getByTestId("start-menu-folder-arcade").tap();
       await pause(250);
-      await page.getByTestId("start-menu-folder-arcade-fps").tap();
+      await page
+        .getByTestId(`start-menu-folder-arcade-${game.category ?? "fps"}`)
+        .tap();
       await pause(250);
       await page.getByTestId(`start-menu-item-game-${game.id}`).tap();
       await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
@@ -195,17 +202,17 @@ export function arcadeShort(short: ArcadeShort) {
         { [PLAYER]: tab },
         shotFor(2),
         async ({ cue, focus }) => {
-          await cue("A pad appears");
+          await cue(short.padCue ?? "A pad appears");
           await focus(tab.locator(".rhc-pad"));
           const level = levelStarts(tab, game);
           await newGameOnPad(tab, game);
           await level;
 
-          await cue("Walk, turn, and fire");
+          await cue(short.playCue ?? "Walk, turn, and fire");
           await focus(null);
           // A short walk, then fire: longer walks on the pad meet a wall.
           await routeOnPad(tab, game, 0, short.steps);
-          await thumbOnPad(tab, "Fire", 250);
+          if (!short.noFire) await thumbOnPad(tab, "Fire", 250);
         },
         { kind: "full", cameras: [PLAYER] },
       );

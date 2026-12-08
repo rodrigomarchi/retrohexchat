@@ -79,7 +79,9 @@ defmodule RetroHexChatWeb.HelpLive.ArcadeControlsHelpTest do
       assert page_text(id) =~ buttons, id
     end
 
-    assert page_text("feature-arcade-scummvm") =~ "On a phone, tap the picture"
+    scummvm = page_text("feature-arcade-scummvm")
+    assert scummvm =~ "On a phone, a tap on the picture is a click"
+    assert scummvm =~ "Action makes your next tap a right click"
   end
 
   defp page_text(id) do

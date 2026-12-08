@@ -193,4 +193,32 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc "ScummVM, the adventure games' engine: at the commit it is built from."
+  @spec scummvm() :: %{engine: String.t(), engine_license: String.t(), source_url: String.t()}
+  def scummvm do
+    %{
+      engine: "ScummVM",
+      engine_license: "GNU GPL v3+",
+      source_url:
+        "https://github.com/scummvm/scummvm/tree/e51035f2e79f21ab2b8d1c3536b4c9c2986c7f62"
+    }
+  end
+
+  @doc """
+  Beneath a Steel Sky: freeware from Revolution Software since August 2003.
+  Its readme's licence lets anyone distribute it free on any medium, with the
+  readme and notices intact, and even modify it.
+  """
+  @spec scummvm_bass() :: Content.license()
+  def scummvm_bass do
+    Map.put(
+      scummvm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Revolution Software made Beneath a Steel Sky freeware in August 2003. Its licence lets anyone give it away for free on any medium, with its readme and copyright notices left intact, and even change it; only a fee for the game itself is ruled out. It is served here as released, with its readme, at no charge and with no ads."
+      )
+    )
+  end
 end

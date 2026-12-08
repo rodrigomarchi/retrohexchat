@@ -6,6 +6,7 @@
  * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M48 [done] Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -523,6 +524,69 @@ test.describe("In-chat Arcade", () => {
       await hold(tab, "Control", 250);
       await tab.waitForTimeout(400);
       await shot(tab, "quake2-played");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Beneath a Steel Sky played on a desktop with the mouse (M48)", async ({
+    browser,
+  }) => {
+    // ScummVM fetches the CD's 72 MB SKY.DSK before the game starts: minutes
+    // from far from Helsinki.
+    test.setTimeout(15 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_bass",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_bass")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_bass").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      // The sky engine names the data it read: the whole CD index and disk.
+      const loaded = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Found BASS version"),
+        timeout: 12 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+
+      await loaded;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(3000);
+      await shot(tab, "bass-intro");
+
+      // Esc skips the comic-book introduction into the first scene.
+      await hold(tab, "Escape", 150);
+      await tab.waitForTimeout(12_000);
+      await shot(tab, "bass-gantry");
+
+      // A left click on the gantry walks Foster there.
+      const box = (await canvas.boundingBox())!;
+      const before = await canvasPicture(canvas);
+      await tab.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.47);
+      await tab.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      // A right click uses what is under the pointer.
+      await tab.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.3, {
+        button: "right",
+      });
+      await tab.waitForTimeout(1500);
+      await shot(tab, "bass-played");
 
       await tab.close();
       await user.page.bringToFront();

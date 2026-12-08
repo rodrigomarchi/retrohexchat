@@ -71,7 +71,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     r"\btap(?:s|ped)?\b": {
         "pt": ("toqu", "toca"),
         "es": ("toca", "toque", "pulsa"),
-        "fr": ("touch", "appuy"),
+        "fr": ("touch", "appuy", "appui"),
         "de": ("tipp",),
         "it": ("tocc",),
         "nl": ("tik",),

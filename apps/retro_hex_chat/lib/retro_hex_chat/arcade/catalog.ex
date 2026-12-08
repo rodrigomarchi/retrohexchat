@@ -231,13 +231,13 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "Escape Union City and uncover your past in this cyberpunk classic by Revolution Software. One of the greatest point & click adventures ever made."
+          "Break out of Union City and uncover your past in this cyberpunk adventure by Revolution Software, drawn with Dave Gibbons of Watchmen."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Left click interact/walk, Right click examine/verb menu, Drag inventory items to combine. F5 save/load, Ctrl+F5 options, Esc skip cutscene"
+          "Left click walk/look/talk, Right click use. F5 control panel, Esc skip, . skip line, P pause"
         ),
       icon: "game_bass"
     },
