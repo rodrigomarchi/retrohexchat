@@ -2,6 +2,7 @@ import { BrowserContext, expect, Locator, Page } from "@playwright/test";
 import { ChatPage } from "../pages/ChatPage";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, introShowing } from "../helpers/drascula";
+import { inPlay } from "../helpers/dreamweb";
 import { startArcadeMirror } from "./arcade-mirror";
 
 /**
@@ -103,6 +104,12 @@ export type DoomEngineGame = {
    * that lands on some of its screens).
    */
   playing?: (tab: Page) => Promise<boolean>;
+  /**
+   * How long to watch for play after each skip key before pressing it again:
+   * long when a key that lands in play would do something (Drascula's quit
+   * prompt), short when play ignores it (Dreamweb).
+   */
+  skipEveryMs?: number;
 };
 
 /** Waits until the introduction is on screen, and a moment into it. */
@@ -125,7 +132,7 @@ async function skipUntilPlaying(
 ) {
   for (let tries = 0; tries < 6; tries++) {
     await press();
-    const until = Date.now() + 9000;
+    const until = Date.now() + (game.skipEveryMs ?? 9000);
     while (Date.now() < until) {
       if (await game.playing!(tab)) return;
       await tab.waitForTimeout(400);
@@ -1104,5 +1111,37 @@ export const DRASCULA: DoomEngineGame = {
     ["rclick", 0.5, 0.72, 2400],
     ["rclick", 0.5, 0.72, 1000],
     ["click", 0.55, 0.72, 2500],
+  ],
+};
+
+/**
+ * Dreamweb on ScummVM. Its data comes as the game asks for it, so it starts
+ * at once; Esc skips its introduction a part at a time (the Revelation
+ * quote, the keepers' temple, the credits) until Ryan wakes in Eden's
+ * bedroom (`playing`). A click on a thing names it in the box at the bottom
+ * left with what the click does.
+ */
+export const DREAMWEB: DoomEngineGame = {
+  id: "scummvm_dreamweb",
+  page: "scummvm/index.html#-p /data/games/dreamweb/ dreamweb",
+  category: "adventure",
+  pictureAspect: 4 / 3,
+  playing: inPlay,
+  // Esc means nothing in play: press it again soon.
+  skipEveryMs: 3000,
+  sceneMs: 1500,
+  desktopSplit: 1,
+  coldOpenSplit: [1, 2],
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["click", 0.62, 0.75, 3000],
+    ["click", 0.55, 0.4, 3000],
+    ["click", 0.6, 0.86, 2500],
+  ],
+  padRoute: [
+    ["click", 0.62, 0.75, 2200],
+    ["click", 0.55, 0.4, 2000],
+    ["click", 0.6, 0.86, 600],
   ],
 };
