@@ -108,4 +108,32 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @doc "ECWolf-JS, the Wolfenstein 3D page's engine: its GPL edition, at the commit it is built from."
+  @spec ecwolf() :: %{engine: String.t(), engine_license: String.t(), source_url: String.t()}
+  def ecwolf do
+    %{
+      engine: "ECWolf-JS (ECWolf)",
+      engine_license: "GNU GPL v2+",
+      source_url:
+        "https://github.com/54ac/ecwolf-js/tree/7a635c89225686bab870513e3c4441f07585b473"
+    }
+  end
+
+  @doc """
+  Wolfenstein 3D's shareware episode: no licence file of its own. Its 1992
+  READ1ST.TXT invites players to share it, asking that it not be given away
+  altered or as part of another system; said as it is, with how it is served.
+  """
+  @spec wolfenstein_3d() :: Content.license()
+  def wolfenstein_3d do
+    Map.put(
+      ecwolf(),
+      :data,
+      dgettext(
+        "arcade",
+        "Wolfenstein 3D's first episode, © 1992 id Software, was given away by Apogee as shareware. Its own notes say: feel free to share it with your friends, but do not give it away altered or as part of another system. Here its original data files, unchanged, run on ECWolf, a free engine, at no charge and with no ads."
+      )
+    )
+  end
 end

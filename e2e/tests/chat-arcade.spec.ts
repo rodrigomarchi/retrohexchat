@@ -3,6 +3,7 @@
  * @flow M20 [done] The Arcade desktop icon opens a folder per category, a category's window shows its game cards, a card opens the game's sheet, which launches a WASM session through a noopener anchor at its own address, and Back returns to the category
  * @flow M43 [done] Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M44 [done] LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
  * @flow M40 [done] Play on an arcade game's public page opens the Arcade on that game for a member; a visitor browses the Arcade's folders and is asked to sign in only on picking a game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -309,6 +310,80 @@ test.describe("In-chat Arcade", () => {
       await hold(tab, "Control", 250);
       await tab.waitForTimeout(400);
       await shot(tab, "librequake-played");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Wolfenstein 3D played on a desktop with the keyboard (M45)", async ({
+    browser,
+  }) => {
+    test.setTimeout(6 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-wolfenstein_3d",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-fps")
+        .getByTestId("arcade-game-wolfenstein_3d")
+        .click();
+      await user.page.getByTestId("solo-game-start-wolfenstein_3d").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      // ECWolf names each data file it loads: the shareware episode's own.
+      const loaded = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("VSWAP.WL1"),
+        timeout: 3 * 60_000,
+      });
+      const looping = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("DemoLoop: Starting"),
+        timeout: 3 * 60_000,
+      });
+      // A game of the player's own: the demo loop never says it.
+      const started = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("MAP01"),
+        timeout: 4 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+
+      await loaded;
+      await looping;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      // The PC-13 card, then the title: Esc on the card only skips it.
+      await tab.waitForTimeout(12_000);
+      await shot(tab, "wolfenstein-title");
+
+      // Esc opens the menu over the title; Enter picks New Game, the first
+      // episode and the default skill.
+      for (const key of ["Escape", "Enter", "Enter", "Enter"]) {
+        await hold(tab, key, 150);
+        await tab.waitForTimeout(600);
+      }
+      await started;
+      await tab.waitForTimeout(2500);
+      await shot(tab, "wolfenstein-in-level");
+
+      let before = await canvasPicture(canvas);
+      await hold(tab, "ArrowUp", 1000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      before = await canvasPicture(canvas);
+      await hold(tab, "ArrowLeft", 500);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await hold(tab, "Control", 250);
+      await tab.waitForTimeout(400);
+      await shot(tab, "wolfenstein-played");
 
       await tab.close();
       await user.page.bringToFront();

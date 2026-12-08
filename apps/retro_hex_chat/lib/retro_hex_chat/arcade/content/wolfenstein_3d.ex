@@ -3,6 +3,7 @@ defmodule RetroHexChat.Arcade.Content.Wolfenstein3d do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -22,6 +23,7 @@ defmodule RetroHexChat.Arcade.Content.Wolfenstein3d do
         )
       ],
       controls: Controls.adapt(Controls.wolfenstein()),
+      license: Licenses.wolfenstein_3d(),
       tips: [
         dgettext(
           "arcade",
@@ -29,7 +31,7 @@ defmodule RetroHexChat.Arcade.Content.Wolfenstein3d do
         ),
         dgettext(
           "arcade",
-          "Listen for guards — you can hear enemies through doors before opening them."
+          "Gunfire alerts the guards in nearby rooms — the knife makes no sound."
         ),
         dgettext(
           "arcade",

@@ -171,6 +171,24 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Wolfenstein 3D quotes its own shareware terms, on ECWolf at its pinned commit" do
+      {:ok, %{license: license}} = Content.get_content("wolfenstein_3d")
+      assert license.data =~ "feel free to share it with your friends"
+      assert license.data =~ "as part of another system"
+      assert license.engine =~ "ECWolf"
+      assert license.source_url =~ ~r"54ac/ecwolf-js/tree/[0-9a-f]{40}$"
+    end
+
+    @tag :unit
+    test "no Arcade text calls a game redistributable" do
+      for game <- Catalog.list_games(),
+          {:ok, content} = Content.get_content(game.id),
+          text <- [game.description | content.about] do
+        refute text =~ ~r/redistributable/i, "#{game.id}: #{text}"
+      end
+    end
+
+    @tag :unit
     test "a game whose terms are not checked yet has no section" do
       {:ok, content} = Content.get_content("quake_shareware")
       refute Map.has_key?(content, :license)

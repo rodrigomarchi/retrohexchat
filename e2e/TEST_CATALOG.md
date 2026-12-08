@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **782 Playwright `test()` cases**.
-- **723 documented flows**, 722 done, 1 not done.
+- **784 Playwright `test()` cases**.
+- **725 documented flows**, 724 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -407,6 +407,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M42 | On a phone, Start drills one level per tap down Games -> Arcade -> First-Person Shooters, its header leads back up, and a category's window shows its cards two to a row | `tests/chat-retro-games.spec.ts` | done |
 | M43 | Every DOOM-engine game (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR) played on a desktop with the keyboard: Play opens the game in its own tab, Esc and Enter go through its menus into a game of the player's own (not the title's demo), W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M44 | LibreQuake played on a desktop with the keyboard: Play opens it in its own tab, its data loads whole (LibreQuake's own paks, not plain Quake), Enter picks Solo and New Game into a game of the player's own, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M45 | Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -872,6 +873,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB38 | Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window | `tests/mobile-tour.spec.ts` | done |
 | MB39 | Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes | `tests/mobile-tour.spec.ts` | done |
 | MB40 | Tour on a phone, LibreQuake: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ LibreQuake's sheet, Play opens it in a tab of its own with its touch pad, its data loads whole, and the pad's Enter picks Solo and New Game into a game of the player's own, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
+| MB41 | Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

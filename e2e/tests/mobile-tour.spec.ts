@@ -10,6 +10,7 @@
  * @flow MB36 [done] Tour on a phone, a Space: the character creator, the map, a walk with the pad on screen, and a line said there floating over the speaker and landing in the channel
  * @flow MB37 [done] Tour on a phone, the Arcade: Start ▸ Games ▸ Arcade ▸ a DOOM-engine game's sheet (DOOM, Freedoom 1 and 2, FreeDM, Chex Quest, HacX, REKKR), Play opens the game in a tab of its own with its touch pad, and the pad drives the game through its menus into a game of the player's own (not the title's demo) and in play
  * @flow MB40 [done] Tour on a phone, LibreQuake: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ LibreQuake's sheet, Play opens it in a tab of its own with its touch pad, its data loads whole, and the pad's Enter picks Solo and New Game into a game of the player's own, where the disc walks and Fire fires
+ * @flow MB41 [done] Tour on a phone, Wolfenstein 3D: Start ▸ Games ▸ Arcade ▸ First-Person Shooters ▸ Wolfenstein 3D's sheet, Play opens it in a tab of its own with its touch pad, ECWolf loads the shareware episode's data, the pad's Esc and Enter go from the title into Floor 1, where the disc walks and Fire fires
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -901,6 +902,112 @@ test.describe("The tour on a 360x640 phone", () => {
         250,
       );
       await shot(game, "librequake-played");
+      expect(await game.evaluate(() => document.pointerLockElement)).toBeNull();
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08b Wolfenstein 3D from the Start menu, played with its pad", async () => {
+    test.setTimeout(6 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mbwf");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-fps"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-wolfenstein_3d");
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toBeInViewport();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "wolfenstein-sheet");
+
+      const play = page.getByTestId("solo-game-start-wolfenstein_3d");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      await expect(confirm).toBeVisible();
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const loaded = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("VSWAP.WL1"),
+        timeout: 3 * 60_000,
+      });
+      const looping = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("DemoLoop: Starting"),
+        timeout: 3 * 60_000,
+      });
+      const started = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("MAP01"),
+        timeout: 4 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      for (const label of ["Fire", "Open", "Esc", "Enter"]) {
+        await expect(
+          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+        ).toBeInViewport();
+      }
+      await expect(pad.locator(".rhc-dpad")).toBeInViewport();
+      await loaded;
+      await looping;
+      const canvas = game.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      // The PC-13 card, then the title.
+      await game.waitForTimeout(12_000);
+      await shot(game, "wolfenstein-title");
+
+      // The pad's Esc opens the menu; Enter picks New Game, the first
+      // episode and the default skill.
+      for (const label of ["Esc", "Enter", "Enter", "Enter"]) {
+        await holdTouch(
+          game,
+          pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) }),
+          150,
+        );
+        await game.waitForTimeout(600);
+      }
+      await started;
+      await game.waitForTimeout(2500);
+      await shot(game, "wolfenstein-in-level");
+
+      // Walking forward with the d-pad changes the picture.
+      const before = await canvasPicture(canvas);
+      const box = (await pad.locator(".rhc-dpad").boundingBox())!;
+      const cdp = await game.context().newCDPSession(game);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [
+          { x: box.x + box.width / 2, y: box.y + box.height * 0.15, id: 1 },
+        ],
+      });
+      await game.waitForTimeout(1000);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await holdTouch(
+        game,
+        pad.locator(".rhc-btn", { hasText: /^Fire$/ }),
+        250,
+      );
+      await shot(game, "wolfenstein-played");
       expect(await game.evaluate(() => document.pointerLockElement)).toBeNull();
 
       await game.close();

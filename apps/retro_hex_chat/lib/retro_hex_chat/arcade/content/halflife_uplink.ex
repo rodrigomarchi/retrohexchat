@@ -18,7 +18,7 @@ defmodule RetroHexChat.Arcade.Content.HalflifeUplink do
         ),
         dgettext(
           "arcade",
-          "Uplink was freely distributed by Valve as a standalone demo and remains freely redistributable. It runs on Xash3D-FWGS (a GoldSrc-compatible engine) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
+          "Valve released Uplink as a free standalone demo in February 1999. It runs on Xash3D-FWGS (a GoldSrc-compatible engine) compiled to WebAssembly, delivering the full Half-Life experience in your browser."
         )
       ],
       controls: Controls.adapt(Controls.halflife()),

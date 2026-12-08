@@ -214,7 +214,7 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "The official Half-Life demo (1999) — 3 unique levels not found in the full game. Fight through Black Mesa's underground labs. Freely redistributable by Valve."
+          "The official Half-Life demo (1999) — 3 unique levels not found in the full game. Fight through Black Mesa's underground labs."
         ),
       engine: :halflife,
       controls:
