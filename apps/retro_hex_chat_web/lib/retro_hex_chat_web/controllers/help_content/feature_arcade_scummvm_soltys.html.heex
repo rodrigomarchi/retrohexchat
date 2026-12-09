@@ -1,7 +1,7 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Soltys (1995) is a surreal Polish puzzle adventure by LK Avalon — rescue your grandfather from underground pirates in a charmingly absurd world of bizarre characters and dream logic."
+    "Sołtys (1995) is a Polish point-and-click comedy by LK Avalon: the chief of a village has to bring back the groom who ran away from his daughter's wedding."
   )}
 </p>
 <.diagram_arcade_scummvm class="w-full max-w-lg mx-auto my-4" />
@@ -9,13 +9,13 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Developed by Polish studio LK Avalon and released on May 23, 1995 for MS-DOS. The title \"Soltys\" means \"Mayor\" (village head) in Polish. The player must convince Leon, the fiance of the mayor's daughter, to return to the wedding he has fled — leading to a bizarre journey through a surreal world full of folklore-based humor and creative puzzles."
+    "Released for DOS on 23 May 1995 by LK Avalon, a studio from Rzeszów. You are the sołtys, the chief of the village of Poraż, and Leon, who was to marry your daughter, has fled the wedding. It was made for Polish players, with village humour some of its puzzles lean on."
   )}
 </p>
 <p>
   {dgettext(
     "help_arcade",
-    "A cult classic in Poland, celebrated for its depiction of mid-1990s Polish village life and abundance of folk humor. Originally Polish-only, it was released as freeware on November 26, 2011 on the ScummVM website, which also provided the first-ever English translation. Runs on ScummVM compiled to WebAssembly via the CGE engine."
+    "LK Avalon released it as freeware in November 2011, in Polish and in English, on the ScummVM website. This is the English version, every file as released, running on ScummVM compiled to WebAssembly."
   )}
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
@@ -23,66 +23,75 @@
   <li>
     <strong>{dpgettext("help_arcade", "key", "Left Click")}</strong> {dgettext(
       "help_arcade",
-      "— Walk / interact with object"
+      "— Walk; on a pocket, pick the item up to use it"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Right Click")}</strong> {dgettext(
       "help_arcade",
-      "— Examine"
+      "— Take or use what is in front of you, with the item in hand if one is picked"
     )}
   </li>
   <li>
-    <strong>{dpgettext("help_arcade", "key", "F5")}</strong> {dgettext(
+    <strong>1–8</strong> {dgettext(
       "help_arcade",
-      "— Save / load game"
+      "— Pick an item from the pockets"
+    )}
+  </li>
+  <li>
+    <strong>F5</strong> {dgettext(
+      "help_arcade",
+      "— Save game"
+    )}
+  </li>
+  <li>
+    <strong>F7</strong> {dgettext(
+      "help_arcade",
+      "— Load game"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Esc")}</strong> {dgettext(
       "help_arcade",
-      "— Skip cutscene"
-    )}
-  </li>
-  <li>
-    <strong>{dpgettext("help_arcade", "key", "Space")}</strong> {dgettext(
-      "help_arcade",
-      "— Pause game"
+      "— Skip the opening; in play, close what is being said"
     )}
   </li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, a tap walks, and %{action} then a tap takes or uses what you tap on.",
+    action: "Action"
+  )}
+</p>
 <.help_h4 icon={:icon_lightbulb}>{dgettext("help_arcade", "Gameplay Tips")}</.help_h4>
 <ul>
   <li>
-    <strong>{dgettext("help_arcade", "Think creatively")}</strong>
-    {dgettext("help_arcade", "— Dream logic applies. Solutions are often absurd and unexpected.")}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "Click everything")}</strong>
+    <strong>{dgettext("help_arcade", "Read the panel")}</strong>
     {dgettext(
       "help_arcade",
-      "— Small hotspots are easy to miss. Methodically explore each screen."
+      "— The line in the panel names whatever the pointer is on."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Humor rewards curiosity")}</strong>
+    <strong>{dgettext("help_arcade", "Get close")}</strong>
     {dgettext(
       "help_arcade",
-      "— Trying unusual interactions often yields funny responses and clues."
+      "— Things can only be used up close: walk to them first."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Simple interface")}</strong>
+    <strong>{dgettext("help_arcade", "The numbered squares")}</strong>
     {dgettext(
       "help_arcade",
-      "— The streamlined point-and-click interface keeps things accessible."
+      "— At the bottom left, they take you to the places you have already reached."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Embrace the surreal")}</strong>
+    <strong>{dgettext("help_arcade", "Pockets")}</strong>
     {dgettext(
       "help_arcade",
-      "— Don't try to apply real-world logic. The charm is in the absurdity."
+      "— Click an item in the pockets to hold it, then right-click what to use it on."
     )}
   </li>
 </ul>
@@ -91,13 +100,13 @@
   <li>
     {dgettext(
       "help_arcade",
-      "\"Soltys\" means \"Mayor\" (village head) in Polish. The game is a cult classic in Poland, celebrated for its depiction of mid-1990s village life and folk humor."
+      "A sołtys is the head of a Polish village; the English version calls him the Chief."
     )}
   </li>
   <li>
     {dgettext(
       "help_arcade",
-      "Released as freeware on the ScummVM website in November 2011, which also provided the first-ever English translation — making the game accessible internationally for the first time."
+      "LK Avalon was founded in Rzeszów in 1989; its first title was Robbo."
     )}
   </li>
 </ul>

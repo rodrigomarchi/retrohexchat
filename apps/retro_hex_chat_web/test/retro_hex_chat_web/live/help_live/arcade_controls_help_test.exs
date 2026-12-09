@@ -90,6 +90,11 @@ defmodule RetroHexChatWeb.HelpLive.ArcadeControlsHelpTest do
     assert lure =~ "▲ and ▼ move through it"
     assert lure =~ "F9 — Restart"
     refute lure =~ "Skip dialogue line"
+
+    soltys = page_text("feature-arcade-scummvm-soltys")
+    assert soltys =~ "Action then a tap takes or uses"
+    assert soltys =~ "F7 — Load game"
+    refute soltys =~ "pirates"
   end
 
   defp page_text(id) do

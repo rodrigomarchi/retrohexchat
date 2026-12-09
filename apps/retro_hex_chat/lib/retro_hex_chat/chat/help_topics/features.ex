@@ -3733,7 +3733,6 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           dgettext("help", "lk avalon"),
           "polish",
           "puzzle",
-          "underground",
           "freeware",
           "wasm"
         ],
@@ -4256,16 +4255,17 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           dgettext("help", "lk avalon"),
           "polish",
           "1995",
-          "surreal",
           "puzzle",
-          "pirates",
-          "grandfather"
+          "chief",
+          "village",
+          "leon",
+          "wedding"
         ],
         icon: :icon_game_soltys,
         description:
           dgettext(
             "help",
-            "Surreal Polish puzzle adventure by LK Avalon (1995) — rescue your grandfather from underground pirates."
+            "LK Avalon's 1995 Polish comedy: the village chief brings back the groom who ran away from his daughter's wedding. Played with the mouse, or with taps and the pad on a phone."
           ),
         see_also: [
           "feature-arcade-scummvm",

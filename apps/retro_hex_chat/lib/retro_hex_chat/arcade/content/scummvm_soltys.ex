@@ -1,9 +1,11 @@
 # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
 defmodule RetroHexChat.Arcade.Content.ScummvmSoltys do
   @moduledoc false
+  # ex_dna:disable-for-next-line a game's own texts: literal gettext data, one module per game
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -11,38 +13,58 @@ defmodule RetroHexChat.Arcade.Content.ScummvmSoltys do
       about: [
         dgettext(
           "arcade",
-          "Soltys (1995) is a charmingly absurd Polish point-and-click adventure by LK Avalon. Your grandfather has been kidnapped by underground pirates, and you must rescue him by navigating a surreal world full of bizarre characters and creative puzzles."
+          "Sołtys (1995) is a Polish point-and-click comedy by LK Avalon, made for DOS. You are the sołtys, the chief of the village of Poraż, and Leon, who was to marry your daughter, has run away from the wedding: bring him back."
         ),
         dgettext(
           "arcade",
-          "The game's humor is distinctly Polish — surreal, absurdist, and full of wordplay that transcends language barriers through visual gags and slapstick comedy. The puzzle design is inventive, often requiring unconventional thinking."
-        ),
-        dgettext(
-          "arcade",
-          "Originally a Polish commercial release, Soltys was later made freeware. It's a beloved piece of Polish gaming history and a hidden gem of the European adventure game scene. Runs on ScummVM via the CGE engine."
+          "It was made for Polish players, with village humour some of its puzzles lean on. LK Avalon released it as freeware in November 2011, in Polish and in English, on the ScummVM website. This is the English version, running on ScummVM."
         )
       ],
-      controls: Controls.adapt(Controls.scummvm(), skip_line: nil),
+      license: Licenses.scummvm_soltys(),
+      controls:
+        Controls.adapt(Controls.scummvm(),
+          walk:
+            {dpgettext("arcade", "key", "Left Click"),
+             dgettext("arcade", "Walk; on a pocket, pick the item up to use it")},
+          examine: [
+            {dpgettext("arcade", "key", "Right Click"),
+             dgettext(
+               "arcade",
+               "Take or use what is in front of you, with the item in hand if one is picked"
+             )},
+            {"1–8", dgettext("arcade", "Pick an item from the pockets")}
+          ],
+          save: [
+            {"F5", dgettext("arcade", "Save game")},
+            {"F7", dgettext("arcade", "Load game")},
+            {dpgettext("arcade", "key", "Alt + X"), dgettext("arcade", "Quit, after asking")}
+          ],
+          skip_cutscene:
+            {dpgettext("arcade", "key", "Esc"),
+             dgettext("arcade", "Skip the opening; in play, close what is being said")},
+          pause: nil,
+          skip_line: nil
+        ),
       tips: [
         dgettext(
           "arcade",
-          "Think creatively — Soltys puzzles often follow dream logic rather than real-world logic."
+          "The line in the panel names whatever the pointer is on: sweep the picture with it."
         ),
         dgettext(
           "arcade",
-          "Click on everything — interactive hotspots can be small and unexpected."
+          "Things can only be used up close: walk to them first, or the chief says he can't do anything from that range."
         ),
         dgettext(
           "arcade",
-          "The game's humor rewards curiosity — try unusual item combinations for funny reactions."
+          "The numbered squares at the bottom left take you to the places you have already reached."
         ),
         dgettext(
           "arcade",
-          "The interface is simple and streamlined — left-click does most of the work."
+          "Items go into the eight pockets: click one to hold it, then right-click what to use it on."
         ),
         dgettext(
           "arcade",
-          "Don't get frustrated by the surreal logic — that's part of the charm."
+          "The small buttons in the middle of the panel switch the music and the colours; a right click on the music one opens ScummVM's menu."
         )
       ]
     }

@@ -267,6 +267,19 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Soltys names its freeware licence and its own keys" do
+      {:ok, %{license: license, about: about}} = Content.get_content("scummvm_soltys")
+      assert license.data =~ "freeware in 2011"
+      assert Enum.join(about) =~ "Leon"
+      refute Enum.join(about) =~ "pirates"
+      rows = controls("scummvm_soltys")
+      assert rows["F5"] == "Save game"
+      assert rows["F7"] == "Load game"
+      assert rows["1–8"] == "Pick an item from the pockets"
+      refute Map.has_key?(rows, "Space")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

@@ -312,17 +312,17 @@ defmodule RetroHexChat.Arcade.Catalog do
     %{
       id: "scummvm_soltys",
       name: "Soltys",
-      tagline: dgettext_noop("arcade", "Surreal Polish puzzle adventure (1995)"),
+      tagline: dgettext_noop("arcade", "Polish village comedy adventure (1995)"),
       description:
         dgettext_noop(
           "arcade",
-          "Rescue your grandfather from underground pirates in this charmingly absurd Polish point & click adventure full of creative puzzles and surreal humor."
+          "You are the chief of a Polish village, and your daughter's groom has run away from the wedding: bring him back. LK Avalon's 1995 point & click comedy."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Point & click: left-click interact, right-click examine. Simple, streamlined interface. F5 save/load, Esc skip cutscene"
+          "Left click walk, Right click take or use (up close). Pockets 1–8, F5 save, F7 load, Esc skip the opening"
         ),
       icon: "game_soltys"
     }

@@ -7,6 +7,7 @@
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M51 [done] Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade
+ * @flow M53 [done] Soltys played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the opening credits into the chief's yard (read from the picture), the line in the panel names what the pointer is on, a left click on the shed's door walks the chief to it, a right click opens it, and End session closes the Arcade
  * @flow M52 [done] Lure of the Temptress played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction into Diermot's cell (read from the picture), a right click opens a menu of actions, the down arrow moves it to Status and a left click picks it, a left click walks Diermot, Esc asks whether to quit and N stays, and End session closes the Arcade
  * @flow M50 [done] Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade
  * @flow M49 [done] Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade
@@ -33,7 +34,12 @@ import { inTavern, promptRed } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
 import { inPlay as fotaqInPlay } from "../helpers/fotaq";
 import { actionsOpen, inCell } from "../helpers/lure";
-import { pictureBox } from "../helpers/scummvmPicture";
+import {
+  chiefAtStart,
+  inPlay as soltysInPlay,
+  shedOpen,
+} from "../helpers/soltys";
+import { pictureBox, pictureMeans } from "../helpers/scummvmPicture";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -985,6 +991,112 @@ test.describe("In-chat Arcade", () => {
       await hold(tab, "n", 150);
       await tab.waitForTimeout(1200);
       expect(await inCell(tab)).toBe(true);
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Soltys played on a desktop with the mouse (M53)", async ({
+    browser,
+  }) => {
+    test.setTimeout(20 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_soltys",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_soltys")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_soltys").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      const running = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running Sołtys"),
+        timeout: 15 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+      await running;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(5000);
+      await shot(tab, "soltys-credits");
+
+      // Esc skips the opening credits, a screen at a time, into the yard.
+      await expect
+        .poll(
+          async () => {
+            if (await soltysInPlay(tab)) return true;
+            await hold(tab, "Escape", 150);
+            await tab.waitForTimeout(3000);
+            return soltysInPlay(tab);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      // A voice from the house sends the chief off before he takes orders.
+      await tab.waitForTimeout(7000);
+      await shot(tab, "soltys-yard");
+
+      const r = await pictureBox(tab);
+      const at = (fx: number, fy: number) => ({
+        x: r.x + r.width * fx,
+        y: r.y + r.height * fy,
+      });
+      const press = async (
+        p: { x: number; y: number },
+        button: "left" | "right" = "left",
+      ) => {
+        await tab.mouse.move(p.x, p.y);
+        await tab.mouse.down({ button });
+        await tab.waitForTimeout(160);
+        await tab.mouse.up({ button });
+      };
+      // The panel's line names the shed's door under the pointer: its words
+      // darken the line, blank over the sky.
+      const nameLine = async () =>
+        (await pictureMeans(tab, [[0.55, 0.825, 0.4, 0.04]]))[0];
+      await tab.mouse.move(at(0.6, 0.1).x, at(0.6, 0.1).y);
+      await tab.waitForTimeout(600);
+      const blank = await nameLine();
+      await tab.mouse.move(at(0.36, 0.4).x, at(0.36, 0.4).y);
+      await tab.waitForTimeout(600);
+      const named = await nameLine();
+      expect(named[0] + named[1] + named[2]).toBeLessThan(
+        blank[0] + blank[1] + blank[2] - 6,
+      );
+      await shot(tab, "soltys-names-the-door");
+      // A left click walks the chief to it, once the voice from the house
+      // has had its say (Esc closes the line); a right click opens it.
+      expect(await chiefAtStart(tab)).toBe(true);
+      await expect
+        .poll(
+          async () => {
+            await hold(tab, "Escape", 150);
+            await tab.waitForTimeout(1000);
+            await press(at(0.36, 0.4));
+            await tab.waitForTimeout(3000);
+            return chiefAtStart(tab);
+          },
+          { timeout: 60_000, intervals: [0] },
+        )
+        .toBe(false);
+      await shot(tab, "soltys-walked");
+      await press(at(0.36, 0.4), "right");
+      await expect.poll(() => shedOpen(tab), { timeout: 10_000 }).toBe(true);
+      await shot(tab, "soltys-shed-open");
+      expect(await soltysInPlay(tab)).toBe(true);
 
       await tab.close();
       await user.page.bringToFront();
