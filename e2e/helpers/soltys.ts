@@ -36,3 +36,24 @@ export async function shedOpen(tab: Page): Promise<boolean> {
   const [door] = await pictureMeans(tab, [[0.335, 0.33, 0.04, 0.12]]);
   return door[0] < 140;
 }
+
+/** True while the house's door is shut: its red planks, not the dark inside. */
+export async function houseDoorClosed(tab: Page): Promise<boolean> {
+  const [door] = await pictureMeans(tab, [[0.06, 0.4, 0.05, 0.15]]);
+  return door[0] > 160;
+}
+
+/**
+ * True once the yard's opening has played out: the panel is up, the chief
+ * stands where it leaves him and the house's door has shut behind him. The
+ * yard can show him standing a moment before he is thrown out of the house.
+ */
+export async function yardSettled(tab: Page): Promise<boolean> {
+  const settled = async () =>
+    (await inPlay(tab)) &&
+    (await chiefAtStart(tab)) &&
+    (await houseDoorClosed(tab));
+  if (!(await settled())) return false;
+  await tab.waitForTimeout(1000);
+  return settled();
+}

@@ -5,6 +5,7 @@ import { inTavern, introShowing } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
 import { inPlay as fotaqInPlay } from "../helpers/fotaq";
 import { inCell } from "../helpers/lure";
+import { inPlay as soltysInPlay, yardSettled } from "../helpers/soltys";
 import { pictureBox } from "../helpers/scummvmPicture";
 import { startArcadeMirror } from "./arcade-mirror";
 
@@ -106,6 +107,14 @@ export type DoomEngineGame = {
    * pressed a moment after each one: Lure's Esc in its cell asks "Are you
    * sure (y/n)?", which N (the pad's No) answers.
    */
+  /**
+   * Whether the skip key still has something to skip, when it would also
+   * cut what play opens with: Soltys's Esc closes the line its yard opens on,
+   * so it is pressed only until the panel shows.
+   */
+  skipWhile?: (tab: Page) => Promise<boolean>;
+  /** How long to keep pressing the skip key before giving up (six presses' worth by default). */
+  skipForMs?: number;
   skipAnswer?: { key: string; pad: string };
   /**
    * True once play has begun, read from the picture: the first menu key is
@@ -139,8 +148,12 @@ async function skipUntilPlaying(
   game: DoomEngineGame,
   press: () => Promise<void>,
 ) {
-  for (let tries = 0; tries < 6; tries++) {
-    await press();
+  // Six presses, or as many as fit in `skipForMs` when a game's opening is
+  // long and its skips quick (Soltys: credits, a film, then the yard).
+  const deadline =
+    Date.now() + (game.skipForMs ?? 6 * (game.skipEveryMs ?? 9000));
+  while (Date.now() < deadline) {
+    if (!game.skipWhile || (await game.skipWhile(tab))) await press();
     const until = Date.now() + (game.skipEveryMs ?? 9000);
     while (Date.now() < until) {
       if (await game.playing!(tab)) return;
@@ -1239,5 +1252,46 @@ export const LURE: DoomEngineGame = {
     ["rclick", 0.5, 0.85, 3000],
     ["▼", 600],
     ["click", 0.5, 0.5, 3000],
+  ],
+};
+
+/**
+ * Soltys on ScummVM (its CGE engine). Esc skips its opening credits a screen
+ * at a time into the chief's yard (`playing`), where a voice from the house
+ * sends him off before he takes orders; Esc then closes that line. A left
+ * click on the shed's door walks him to it, a right click opens it, and a
+ * right click from afar gets "I can't do anything from that range!".
+ */
+export const SOLTYS: DoomEngineGame = {
+  id: "scummvm_soltys",
+  page: "scummvm/index.html#-p /data/games/soltys/ soltys",
+  category: "adventure",
+  // 8 MB, fetched as the engine starts: warmed whole, off camera.
+  dataFile: "vol.dat",
+  pictureAspect: 4 / 3,
+  // The panel shows before the yard's opening has played (the chief
+  // thrown out of the house): play begins once it has.
+  playing: yardSettled,
+  skipWhile: async (tab) => !(await soltysInPlay(tab)),
+  skipEveryMs: 2500,
+  skipForMs: 40_000,
+  // Play begins as the voice from the house speaks; the walk's first Esc
+  // closes its line.
+  sceneMs: 500,
+  // The walk under the first sentence, the door and the bowl under the second.
+  desktopSplit: 2,
+  coldOpenSplit: [2, 3],
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["Escape", 300],
+    ["click", 0.36, 0.4, 3500],
+    ["rclick", 0.36, 0.4, 3000],
+    ["rclick", 0.575, 0.6, 3000],
+  ],
+  padRoute: [
+    ["Esc", 300],
+    ["click", 0.36, 0.4, 3000],
+    ["rclick", 0.36, 0.4, 2200],
   ],
 };
