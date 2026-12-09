@@ -1216,12 +1216,21 @@ export const LURE: DoomEngineGame = {
   // The look and the walk under the first sentence, the menu under the second.
   desktopSplit: 3,
   coldOpenSplit: [1, 3],
+  // The cold open's sentences are short: the same walk, its rests shorter.
+  coldOpenRoute: [
+    ["click", 0.62, 0.8, 3800],
+    ["click", 0.5, 0.5, 500],
+    ["click", 0.4, 0.75, 2000],
+    ["rclick", 0.5, 0.85, 1200],
+    ["ArrowDown", 500],
+    ["click", 0.5, 0.5, 1500],
+  ],
   menu: ["Escape"],
   warp: "",
   route: [
     ["click", 0.62, 0.8, 4500],
     ["click", 0.5, 0.5, 700],
-    ["click", 0.3, 0.78, 2500],
+    ["click", 0.4, 0.75, 2500],
     ["rclick", 0.5, 0.85, 1500],
     ["ArrowDown", 600],
     ["click", 0.5, 0.5, 3500],
