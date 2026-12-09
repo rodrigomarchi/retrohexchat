@@ -6,6 +6,7 @@
  * @flow M45 [done] Wolfenstein 3D played on a desktop with the keyboard: Play opens it in its own tab, ECWolf loads the shareware episode's own data files, Esc and Enter go from its title through New Game, the episode and the skill into Floor 1, the up arrow walks, the left arrow turns, Ctrl fires, and End session closes the Arcade
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
+ * @flow M51 [done] Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade
  * @flow M50 [done] Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade
  * @flow M49 [done] Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade
  * @flow M48 [done] Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade
@@ -29,6 +30,7 @@ import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
+import { inPlay as fotaqInPlay } from "../helpers/fotaq";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -777,6 +779,102 @@ test.describe("In-chat Arcade", () => {
       await tab.waitForTimeout(1000);
       expect((await canvasPicture(canvas)).equals(before)).toBe(false);
       await shot(tab, "dreamweb-save-named");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Flight of the Amazon Queen played on a desktop with the mouse (M51)", async ({
+    browser,
+  }) => {
+    test.setTimeout(20 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_fotaq",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_fotaq")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_fotaq").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      const running = tab.waitForEvent("console", {
+        predicate: (m) =>
+          m.text().includes("Running Flight of the Amazon Queen"),
+        timeout: 15 * 60_000,
+      });
+      const silent = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("MP3 support not compiled in"),
+        timeout: 60 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+      await running;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(5000);
+      await shot(tab, "fotaq-title");
+
+      // Esc skips the introduction a scene at a time, into Joe's hotel room.
+      await expect
+        .poll(
+          async () => {
+            if (await fotaqInPlay(tab)) return true;
+            await hold(tab, "Escape", 150);
+            await tab.waitForTimeout(4000);
+            return fotaqInPlay(tab);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(tab, "fotaq-room");
+      // Its voices and music decode: the engine has MP3.
+      expect(
+        await Promise.race([
+          silent.then(() => "silent"),
+          tab.waitForTimeout(100).then(() => "ok"),
+        ]),
+      ).toBe("ok");
+
+      const box = (await canvas.boundingBox())!;
+      const at = (fx: number, fy: number) => ({
+        x: box.x + box.width * (0.125 + 0.75 * fx),
+        y: box.y + box.height * fy,
+      });
+      const press = async (p: { x: number; y: number }) => {
+        await tab.mouse.move(p.x, p.y);
+        await tab.mouse.down();
+        await tab.waitForTimeout(160);
+        await tab.mouse.up();
+      };
+      // A left click walks Joe across the room and back.
+      let before = await canvasPicture(canvas);
+      await press(at(0.7, 0.72));
+      await tab.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "fotaq-walked");
+      await press(at(0.3, 0.72));
+      await tab.waitForTimeout(3000);
+      // Look at, from the panel, then the chest: Joe says what he sees, in
+      // words over the picture.
+      await press(at(0.31, 0.93));
+      await tab.waitForTimeout(800);
+      before = await canvasPicture(canvas);
+      await press(at(0.55, 0.5));
+      await tab.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "fotaq-look-at-chest");
 
       await tab.close();
       await user.page.bringToFront();

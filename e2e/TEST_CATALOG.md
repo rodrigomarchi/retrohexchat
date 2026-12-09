@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **794 Playwright `test()` cases**.
-- **735 documented flows**, 734 done, 1 not done.
+- **796 Playwright `test()` cases**.
+- **737 documented flows**, 736 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -413,6 +413,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M48 | Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M49 | Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M50 | Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M51 | Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -884,6 +885,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB44 | Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click | `tests/mobile-tour.spec.ts` | done |
 | MB45 | Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap | `tests/mobile-tour.spec.ts` | done |
 | MB46 | Tour on a phone, Dreamweb: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Eden's bedroom, a tap on the jeans names them, the disk icon leads to ScummVM's save list, and Keys opens the phone's keyboard, whose typing names the save | `tests/mobile-tour.spec.ts` | done |
+| MB47 | Tour on a phone, Flight of the Amazon Queen: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Joe's hotel room, a tap walks Joe, and Look at from the panel then a tap on the chest makes him say what he sees | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

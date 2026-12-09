@@ -245,4 +245,16 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
       )
     )
   end
+
+  @spec scummvm_fotaq() :: map()
+  def scummvm_fotaq do
+    Map.put(
+      scummvm(),
+      :data,
+      dgettext(
+        "arcade",
+        "John Passfield and Steve Stamatiadis made Flight of the Amazon Queen freeware in 2004. Its licence lets anyone give it away for free on any medium, with its readme and copyright notices left intact, and even change it; only a fee for the game itself is ruled out. It is served here as released, with its readme, at no charge and with no ads."
+      )
+    )
+  end
 end

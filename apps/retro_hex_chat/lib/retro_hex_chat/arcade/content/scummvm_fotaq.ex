@@ -5,6 +5,7 @@ defmodule RetroHexChat.Arcade.Content.ScummvmFotaq do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -12,18 +13,35 @@ defmodule RetroHexChat.Arcade.Content.ScummvmFotaq do
       about: [
         dgettext(
           "arcade",
-          "Flight of the Amazon Queen (1995) is a comic point-and-click adventure in the style of Indiana Jones and Monkey Island. You play as Joe King, a pilot-for-hire whose plane crash-lands in the Amazon jungle while transporting a famous actress."
+          "Flight of the Amazon Queen (1995) is a comic point-and-click adventure by Interactive Binary Illusions, John Passfield and Steve Stamatiadis. In 1949, pilot-for-hire Joe King flies the film star Faye Russel into the Amazon, crash-lands in a storm, and runs into a tribe of Amazon women, six-foot-tall pygmies and Dr. Ironstein, a mad scientist with a ray to turn the Amazons into dinosaur warriors."
         ),
         dgettext(
           "arcade",
-          "What starts as a simple rescue mission quickly spirals into a plot involving a mad scientist, an army of dinosaur-human hybrids, and the fate of the entire Amazon. The game is packed with witty dialogue, clever puzzles, and laugh-out-loud humor."
-        ),
-        dgettext(
-          "arcade",
-          "Made freeware by the developers, Flight of the Amazon Queen features full voice acting on the CD version. It runs on ScummVM and is considered one of the hidden gems of the 90s adventure game era."
+          "Made on the Amiga and ported to DOS, it took after Monkey Island and Raiders of the Lost Ark. Its authors made it freeware in 2004, when ScummVM learned to run it. This is the CD version, with its voices and subtitles."
         )
       ],
-      controls: Controls.adapt(Controls.scummvm()),
+      license: Licenses.scummvm_fotaq(),
+      controls:
+        Controls.adapt(Controls.scummvm(),
+          walk:
+            {dpgettext("arcade", "key", "Left Click"),
+             dgettext("arcade", "Walk / use the chosen verb")},
+          examine: [
+            {dpgettext("arcade", "key", "Right Click"),
+             dgettext("arcade", "Walk / skip / an item's usual action")},
+            {"O C M G L P T U",
+             dgettext("arcade", "Open, close, move, give, look at, pick up, talk to, use")}
+          ],
+          save: [
+            {"F1 / F5", dgettext("arcade", "Journal: save, load, options")},
+            {"F11 / F12", dgettext("arcade", "Quick save / quick load")}
+          ],
+          skip_cutscene:
+            {dpgettext("arcade", "key", "Esc"),
+             dgettext("arcade", "Skip a scene or a conversation")},
+          pause: {dpgettext("arcade", "key", "Space"), dgettext("arcade", "Skip a line")},
+          skip_line: nil
+        ),
       tips: [
         dgettext(
           "arcade",
@@ -31,19 +49,15 @@ defmodule RetroHexChat.Arcade.Content.ScummvmFotaq do
         ),
         dgettext(
           "arcade",
-          "Combine inventory items — some puzzles require creative item combinations."
+          "The verbs sit in the panel under the picture, with the inventory beside them."
         ),
         dgettext(
           "arcade",
-          "The game opens up significantly after the crash landing — explore every screen thoroughly."
+          "The journal in your inventory saves, loads and sets the options."
         ),
         dgettext(
           "arcade",
-          "Some puzzles have multiple solutions — experiment with different approaches."
-        ),
-        dgettext(
-          "arcade",
-          "The humor is very LucasArts-inspired — expect puns, pop culture references, and silliness."
+          "A right click on an inventory item does its usual action, without choosing a verb."
         )
       ]
     }

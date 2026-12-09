@@ -3,6 +3,7 @@ import { ChatPage } from "../pages/ChatPage";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, introShowing } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
+import { pictureBox } from "../helpers/scummvmPicture";
 import { startArcadeMirror } from "./arcade-mirror";
 
 /**
@@ -453,22 +454,18 @@ export async function walkRoute(
 
 /**
  * A point of the game's picture, from fractions of its width and height: the
- * canvas, or the `aspect` picture centred in it.
+ * canvas, or (with `aspect`) ScummVM's picture, wherever it is drawn in it.
  */
 async function pictureAt(tab: Page, fx: number, fy: number, aspect?: number) {
+  if (aspect) {
+    // ScummVM's picture, found from its pixels: centred on a desktop, at the
+    // top of the canvas on some phones.
+    const { x, y, width, height } = await pictureBox(tab);
+    return { x: x + width * fx, y: y + height * fy };
+  }
   const box = await tab.locator("#canvas").boundingBox();
   if (!box) throw new Error("the game has no picture on screen");
-  let { x, y, width: w, height: h } = box;
-  if (aspect) {
-    if (w / h > aspect) {
-      x += (w - h * aspect) / 2;
-      w = h * aspect;
-    } else {
-      y += (h - w / aspect) / 2;
-      h = w / aspect;
-    }
-  }
-  return { x: x + w * fx, y: y + h * fy };
+  return { x: box.x + box.width * fx, y: box.y + box.height * fy };
 }
 
 /** A finger's tap on the game's picture, at fractions of its size. */

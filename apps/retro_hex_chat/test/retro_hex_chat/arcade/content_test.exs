@@ -244,6 +244,16 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Flight of the Amazon Queen names its freeware licence and its own verbs" do
+      {:ok, %{license: license}} = Content.get_content("scummvm_fotaq")
+      assert license.data =~ "freeware in 2004"
+      rows = controls("scummvm_fotaq")
+      assert rows["O C M G L P T U"] =~ "talk to"
+      assert rows["F1 / F5"] == "Journal: save, load, options"
+      refute Map.has_key?(rows, "F5")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

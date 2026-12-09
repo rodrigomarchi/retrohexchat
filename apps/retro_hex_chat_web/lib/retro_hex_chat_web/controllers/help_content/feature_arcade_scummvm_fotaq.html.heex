@@ -1,7 +1,7 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Flight of the Amazon Queen (1995) is a comic Indiana Jones-style point-and-click adventure in the Amazon. Pilot Joe King crash-lands in the jungle and stumbles into a mad scientist's plot to turn humans into dinosaurs."
+    "Flight of the Amazon Queen (1995) is a comic point-and-click adventure in the Amazon. Pilot Joe King crash-lands in the jungle and runs into a mad scientist's plot to turn the Amazon women into dinosaur warriors."
   )}
 </p>
 <.diagram_arcade_scummvm class="w-full max-w-lg mx-auto my-4" />
@@ -9,13 +9,13 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Developed by Interactive Binary Illusions, an Australian partnership between John Passfield and Steve Stamatiadis, established in 1993. Development spanned four years (1991–1995), initially built on the Amiga 500 using the AMOS programming language. The MS-DOS port was rewritten from scratch in C by Tony Ball. The game follows pilot Joe King as he navigates the Amazon after a plane crash, encountering a mad scientist, dinosaur hybrids, and Amazonian warriors."
+    "Made by Interactive Binary Illusions, the Australians John Passfield and Steve Stamatiadis, on the Amiga 500 in AMOS, and ported to C for DOS; its title screen names Warner Interactive as publisher. In 1949, Joe King flies the film star Faye Russel into the Amazon, crash-lands in a storm, and meets a tribe of Amazon women, six-foot-tall pygmies and Dr. Ironstein's DinoRay."
   )}
 </p>
 <p>
   {dgettext(
     "help_arcade",
-    "Released as freeware in 2004 for use with ScummVM. A 20th Anniversary Edition was released in March 2016 on iOS and Android. A sequel, \"Return of the Amazon Queen,\" was announced in January 2022. This is the full CD version with voice acting, running on ScummVM compiled to WebAssembly."
+    "Its authors made it freeware in 2004, when ScummVM learned to run it. A 20th anniversary edition came to phones in 2016, and a sequel, \"Return of the Amazon Queen\", was announced in January 2022. This is the CD version, with its voices and subtitles, running on ScummVM compiled to WebAssembly."
   )}
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
@@ -23,35 +23,53 @@
   <li>
     <strong>{dpgettext("help_arcade", "key", "Left Click")}</strong> {dgettext(
       "help_arcade",
-      "— Walk / interact with object"
+      "— Walk / use the chosen verb"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Right Click")}</strong> {dgettext(
       "help_arcade",
-      "— Examine"
+      "— Walk / skip / an item's usual action"
     )}
   </li>
   <li>
-    <strong>{dpgettext("help_arcade", "key", "F5")}</strong> {dgettext(
+    <strong>O C M G L P T U</strong> {dgettext(
       "help_arcade",
-      "— Save / load game"
+      "— Open, close, move, give, look at, pick up, talk to, use"
+    )}
+  </li>
+  <li>
+    <strong>F1 / F5</strong> {dgettext(
+      "help_arcade",
+      "— Journal: save, load, options"
+    )}
+  </li>
+  <li>
+    <strong>F11 / F12</strong> {dgettext(
+      "help_arcade",
+      "— Quick save / quick load"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Esc")}</strong> {dgettext(
       "help_arcade",
-      "— Skip cutscene"
+      "— Skip a scene or a conversation"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Space")}</strong> {dgettext(
       "help_arcade",
-      "— Pause game"
+      "— Skip a line"
     )}
   </li>
-  <li><strong>.</strong> {dgettext("help_arcade", "— Skip dialogue line")}</li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, a tap walks or uses the chosen verb, and the verbs are in the panel under the picture; %{action} then a tap does an item's usual action.",
+    action: "Action"
+  )}
+</p>
 <.help_h4 icon={:icon_lightbulb}>{dgettext("help_arcade", "Gameplay Tips")}</.help_h4>
 <ul>
   <li>
@@ -62,28 +80,14 @@
     )}
   </li>
   <li>
+    <strong>{dgettext("help_arcade", "The journal")}</strong>
+    {dgettext("help_arcade", "— The journal in your inventory saves, loads and sets the options.")}
+  </li>
+  <li>
     <strong>{dgettext("help_arcade", "Combine inventory items")}</strong>
     {dgettext(
       "help_arcade",
       "— Creative combinations are key to solving puzzles. Think outside the box."
-    )}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "Opens up after crash")}</strong>
-    {dgettext(
-      "help_arcade",
-      "— The game's world expands significantly after the plane crash. Explore everywhere."
-    )}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "Multiple solutions")}</strong>
-    {dgettext("help_arcade", "— Some puzzles have more than one solution. Experiment freely.")}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "LucasArts-inspired humor")}</strong>
-    {dgettext(
-      "help_arcade",
-      "— If you enjoy Monkey Island or Day of the Tentacle, you'll love this."
     )}
   </li>
 </ul>
@@ -92,19 +96,13 @@
   <li>
     {dgettext(
       "help_arcade",
-      "Development spanned four years and was originally built on the Amiga 500 using the AMOS programming language. The MS-DOS port was completely rewritten from scratch in C."
+      "Its engine, JASPAR, was written by its authors, who had read about Lucasfilm's SCUMM but made their own."
     )}
   </li>
   <li>
     {dgettext(
       "help_arcade",
-      "Released as freeware in 2004, a 20th Anniversary Edition hit iOS and Android in 2016, and a sequel \"Return of the Amazon Queen\" was announced in January 2022."
-    )}
-  </li>
-  <li>
-    {dgettext(
-      "help_arcade",
-      "The game was distributed by Warner Interactive (WarnerActive) in the US — one of the few adventure games to get a major US publisher during the genre's declining years."
+      "ScummVM runs it on an engine rewritten from the original C source, which itself was a port of the Amiga AMOS version."
     )}
   </li>
 </ul>

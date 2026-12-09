@@ -16,6 +16,7 @@
  * @flow MB44 [done] Tour on a phone, Beneath a Steel Sky: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), its CD data loads whole, the pad's Esc skips the introduction, a tap on the picture walks Foster, and Action turns the next tap into a right click
  * @flow MB45 [done] Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap
  * @flow MB46 [done] Tour on a phone, Dreamweb: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Eden's bedroom, a tap on the jeans names them, the disk icon leads to ScummVM's save list, and Keys opens the phone's keyboard, whose typing names the save
+ * @flow MB47 [done] Tour on a phone, Flight of the Amazon Queen: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Joe's hotel room, a tap walks Joe, and Look at from the panel then a tap on the chest makes him say what he sees
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -44,6 +45,8 @@ import { shot } from "../helpers/screenshots";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
+import { inPlay as fotaqInPlay } from "../helpers/fotaq";
+import { pictureBox } from "../helpers/scummvmPicture";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
 import {
@@ -1545,6 +1548,98 @@ test.describe("The tour on a 360x640 phone", () => {
       await game.waitForTimeout(1500);
       expect((await canvasPicture(canvas)).equals(unnamed)).toBe(false);
       await shot(game, "dw-typed");
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08h Flight of the Amazon Queen from the Start menu, played with taps", async () => {
+    test.setTimeout(20 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mfq");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-adventure"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-scummvm_fotaq");
+      await item.scrollIntoViewIfNeeded();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "fotaq-sheet");
+      const play = page.getByTestId("solo-game-start-scummvm_fotaq");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const running = game.waitForEvent("console", {
+        predicate: (m) =>
+          m.text().includes("Running Flight of the Amazon Queen"),
+        timeout: 15 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      const button = (label: string) =>
+        pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
+      for (const label of ["Esc", "No", "Menu", "Action", "Keys"]) {
+        await expect(button(label)).toBeInViewport();
+      }
+      await running;
+      const canvas = game.locator("#canvas");
+      // The pad's Esc skips the introduction, a scene at a time.
+      await expect
+        .poll(
+          async () => {
+            if (await fotaqInPlay(game)) return true;
+            await holdTouch(game, button("Esc"), 150);
+            await game.waitForTimeout(4000);
+            return fotaqInPlay(game);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(game, "fotaq-room");
+      const pictureTap = async (fx: number, fy: number) => {
+        const r = await pictureBox(game);
+        const cdp = await game.context().newCDPSession(game);
+        const point = { x: r.x + r.width * fx, y: r.y + r.height * fy };
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ ...point, id: 1 }],
+        });
+        await game.waitForTimeout(200);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      // A tap walks Joe; Look at, from the panel, then the chest.
+      let before = await canvasPicture(canvas);
+      await pictureTap(0.7, 0.72);
+      await game.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "fotaq-walked");
+      await pictureTap(0.31, 0.93);
+      await game.waitForTimeout(800);
+      before = await canvasPicture(canvas);
+      await pictureTap(0.55, 0.5);
+      await game.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "fotaq-look-at-chest");
 
       await game.close();
       await page.bringToFront();

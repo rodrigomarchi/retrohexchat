@@ -282,13 +282,13 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "Pilot Joe King crash-lands in the Amazon and stumbles into a mad scientist's plot to turn humans into dinosaurs. A hilarious Indiana Jones-style point & click adventure with full voice acting."
+          "Pilot Joe King crash-lands in the Amazon and runs into a mad scientist's plot to turn the Amazon women into dinosaur warriors. A comic point & click adventure, with its voices."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Point & click: left-click interact, right-click examine. Inventory at top of screen. F5 save/load, Esc skip cutscene"
+          "Left click walk/use the verb, Right click an item's usual action. O C M G L P T U verbs, F5 journal (save/load), Esc skip"
         ),
       icon: "game_fotaq"
     },
