@@ -4,6 +4,7 @@ import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, introShowing } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
 import { inPlay as fotaqInPlay } from "../helpers/fotaq";
+import { inCell } from "../helpers/lure";
 import { pictureBox } from "../helpers/scummvmPicture";
 import { startArcadeMirror } from "./arcade-mirror";
 
@@ -100,6 +101,12 @@ export type DoomEngineGame = {
    * the picture: before it, a key is lost (Drascula, while ScummVM starts it).
    */
   introShowing?: (tab: Page) => Promise<boolean>;
+  /**
+   * The answer to the question a skip key may ask once play has begun,
+   * pressed a moment after each one: Lure's Esc in its cell asks "Are you
+   * sure (y/n)?", which N (the pad's No) answers.
+   */
+  skipAnswer?: { key: string; pad: string };
   /**
    * True once play has begun, read from the picture: the first menu key is
    * then pressed again until it has (Drascula's introduction drops an Esc
@@ -285,6 +292,12 @@ export async function newGameFromTitle(
       await doom.keyboard.down(key);
       await doom.waitForTimeout(150);
       await doom.keyboard.up(key);
+      if (game.skipAnswer) {
+        await doom.waitForTimeout(1500);
+        await doom.keyboard.down(game.skipAnswer.key);
+        await doom.waitForTimeout(150);
+        await doom.keyboard.up(game.skipAnswer.key);
+      }
     });
     return;
   }
@@ -730,7 +743,13 @@ export async function mainMenuOnPad(
 ) {
   if (game.menu[0] !== "Escape") return;
   if (game.playing) {
-    await skipUntilPlaying(doom, game, () => thumbOnPad(doom, "Esc", 140));
+    await skipUntilPlaying(doom, game, async () => {
+      await thumbOnPad(doom, "Esc", 140);
+      if (game.skipAnswer) {
+        await doom.waitForTimeout(1500);
+        await thumbOnPad(doom, game.skipAnswer.pad, 140);
+      }
+    });
     return;
   }
   await thumbOnPad(doom, "Esc", 140);
@@ -816,7 +835,8 @@ export async function routeOnPad(
       continue;
     }
     const [key, hold] = step;
-    await thumbOnPad(doom, pad[key], hold);
+    // A key the pad has no mapping for is a button by its label (Lure's ▼).
+    await thumbOnPad(doom, pad[key] ?? key, hold);
     await doom.waitForTimeout(150);
   }
 }
@@ -1174,5 +1194,41 @@ export const FOTAQ: DoomEngineGame = {
     ["click", 0.7, 0.72, 2500],
     ["click", 0.31, 0.93, 600],
     ["click", 0.55, 0.5, 2500],
+  ],
+};
+
+/**
+ * Lure of the Temptress on ScummVM. Esc skips its introduction, but one
+ * pressed in a fade is lost, so it is pressed again until Diermot's cell
+ * shows (`playing`); one that lands in the cell asks "Are you sure (y/n)?",
+ * which N answers. A click on the straw walks him to it and says what it is,
+ * a right click opens a menu of actions that the arrows move through.
+ */
+export const LURE: DoomEngineGame = {
+  id: "scummvm_lure",
+  page: "scummvm/index.html#-p /data/games/lure/ lure",
+  category: "adventure",
+  pictureAspect: 4 / 3,
+  playing: inCell,
+  skipEveryMs: 3000,
+  skipAnswer: { key: "n", pad: "No" },
+  sceneMs: 300,
+  // The look and the walk under the first sentence, the menu under the second.
+  desktopSplit: 3,
+  coldOpenSplit: [1, 3],
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["click", 0.62, 0.8, 4500],
+    ["click", 0.5, 0.5, 700],
+    ["click", 0.3, 0.78, 2500],
+    ["rclick", 0.5, 0.85, 1500],
+    ["ArrowDown", 600],
+    ["click", 0.5, 0.5, 3500],
+  ],
+  padRoute: [
+    ["rclick", 0.5, 0.85, 3000],
+    ["▼", 600],
+    ["click", 0.5, 0.5, 3000],
   ],
 };
