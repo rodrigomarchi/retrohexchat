@@ -3,6 +3,7 @@ import { ChatPage } from "../pages/ChatPage";
 import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, introShowing } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
+import { inPlay as fotaqInPlay } from "../helpers/fotaq";
 import { pictureBox } from "../helpers/scummvmPicture";
 import { startArcadeMirror } from "./arcade-mirror";
 
@@ -1140,5 +1141,38 @@ export const DREAMWEB: DoomEngineGame = {
     ["click", 0.62, 0.75, 2200],
     ["click", 0.55, 0.4, 2000],
     ["click", 0.6, 0.86, 600],
+  ],
+};
+
+/**
+ * Flight of the Amazon Queen on ScummVM: its 51 MB queen.1c, voices and
+ * music in MP3, comes whole before it starts. Esc skips its introduction a
+ * scene at a time (and only a scene in play), into Joe's hotel room
+ * (`playing`). The verbs are in the panel under the picture.
+ */
+export const FOTAQ: DoomEngineGame = {
+  id: "scummvm_fotaq",
+  page: "scummvm/index.html#-p /data/games/fotaq/ queen",
+  category: "adventure",
+  dataFile: "queen.1c",
+  pictureAspect: 4 / 3,
+  playing: fotaqInPlay,
+  skipEveryMs: 3000,
+  sceneMs: 300,
+  // The walks under the first sentence, the look under the second.
+  desktopSplit: 2,
+  coldOpenSplit: [1, 2],
+  menu: ["Escape"],
+  warp: "",
+  route: [
+    ["click", 0.7, 0.72, 1800],
+    ["click", 0.3, 0.72, 1800],
+    ["click", 0.31, 0.93, 700],
+    ["click", 0.55, 0.5, 3500],
+  ],
+  padRoute: [
+    ["click", 0.7, 0.72, 2500],
+    ["click", 0.31, 0.93, 600],
+    ["click", 0.55, 0.5, 2500],
   ],
 };
