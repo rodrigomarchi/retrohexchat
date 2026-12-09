@@ -23,7 +23,7 @@ msgstr "无法与自己创建会话"
 msgid "Failed to create lobby"
 msgstr "创建大厅失败"
 
-#: lib/retro_hex_chat/lobby/session_server.ex:318
+#: lib/retro_hex_chat/lobby/session_server.ex:334
 #, elixir-autogen, elixir-format
 msgid "Invalid transition from %{from} to %{to}"
 msgstr "无效的状态转换:从 %{from} 到 %{to}"
@@ -43,7 +43,7 @@ msgstr "大厅已不再活动"
 msgid "Lobby not found"
 msgstr "找不到大厅"
 
-#: lib/retro_hex_chat/lobby/session_server.ex:245
+#: lib/retro_hex_chat/lobby/session_server.ex:261
 #, elixir-autogen, elixir-format
 msgid "Not a participant"
 msgstr "不是参与者"
@@ -59,10 +59,10 @@ msgid "Only the inviter can cancel the invite"
 msgstr "只有邀请者可以取消邀请"
 
 #: lib/retro_hex_chat/lobby/service.ex:221
-#: lib/retro_hex_chat/lobby/session_server.ex:148
-#: lib/retro_hex_chat/lobby/session_server.ex:1099
-#: lib/retro_hex_chat/lobby/session_server.ex:1100
-#: lib/retro_hex_chat/lobby/session_server.ex:1101
+#: lib/retro_hex_chat/lobby/session_server.ex:164
+#: lib/retro_hex_chat/lobby/session_server.ex:1115
+#: lib/retro_hex_chat/lobby/session_server.ex:1116
+#: lib/retro_hex_chat/lobby/session_server.ex:1117
 #, elixir-autogen, elixir-format
 msgid "Session process not running"
 msgstr "会话进程未在运行"

@@ -254,6 +254,19 @@ defmodule RetroHexChat.Arcade.ContentTest do
     end
 
     @tag :unit
+    test "Lure of the Temptress names its freeware licence and its own keys" do
+      {:ok, %{license: license}} = Content.get_content("scummvm_lure")
+      assert license.data =~ "freeware in 2003"
+      rows = controls("scummvm_lure")
+      assert rows["F5"] == "Save game"
+      assert rows["F7"] == "Load game"
+      assert rows["F9"] == "Restart"
+      assert rows["↑ / ↓"] == "Move through a menu of actions"
+      refute Map.has_key?(rows, "Space")
+      refute Map.has_key?(rows, ".")
+    end
+
+    @tag :unit
     test "a game with no licence that grants sharing has no section" do
       {:ok, content} = Content.get_content("halflife_uplink")
       refute Map.has_key?(content, :license)

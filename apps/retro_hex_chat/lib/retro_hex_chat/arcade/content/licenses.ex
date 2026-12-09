@@ -246,6 +246,23 @@ defmodule RetroHexChat.Arcade.Content.Licenses do
     )
   end
 
+  @doc """
+  Lure of the Temptress: freeware from Revolution Software since April 2003.
+  Its licence lets anyone give it away free on any medium, with the licence
+  and notices intact; every file is served as released.
+  """
+  @spec scummvm_lure() :: map()
+  def scummvm_lure do
+    Map.put(
+      scummvm(),
+      :data,
+      dgettext(
+        "arcade",
+        "Revolution Software made Lure of the Temptress freeware in 2003. Its licence lets anyone give it away for free on any medium, with the licence and copyright notices left intact; only a fee for the game itself is ruled out. Every file of the release is served here as released, with its licence, at no charge and with no ads."
+      )
+    )
+  end
+
   @spec scummvm_fotaq() :: map()
   def scummvm_fotaq do
     Map.put(

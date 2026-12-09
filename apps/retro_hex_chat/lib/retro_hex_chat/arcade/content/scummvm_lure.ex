@@ -5,6 +5,7 @@ defmodule RetroHexChat.Arcade.Content.ScummvmLure do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Arcade.Content.Controls
+  alias RetroHexChat.Arcade.Content.Licenses
 
   @spec data() :: map()
   def data do
@@ -12,43 +13,63 @@ defmodule RetroHexChat.Arcade.Content.ScummvmLure do
       about: [
         dgettext(
           "arcade",
-          "Lure of the Temptress (1992) is Revolution Software's debut game — a medieval fantasy adventure featuring the innovative Virtual Theatre engine. The village of Turnvale has been conquered by the sorceress Selena and her army of orcs known as Skorl."
+          "Lure of the Temptress (1992) is the first game by Revolution Software, published by Virgin for the Amiga, the Atari ST and DOS. You are Diermot, a peasant who wakes in a cell in Turnvale, a town taken by the apprentice sorceress Selena and the Skorl, her monsters for hire."
         ),
         dgettext(
           "arcade",
-          "As Diermot, a young peasant, you must free Turnvale from Selena's grip. The Virtual Theatre system means NPCs follow their own schedules, walk around town independently, and react to events — groundbreaking for 1992 and still impressive today."
-        ),
-        dgettext(
-          "arcade",
-          "Made freeware by Revolution Software, Lure of the Temptress is a piece of adventure game history. While shorter and rougher than later Revolution games (Beneath a Steel Sky, Broken Sword), its autonomous NPC system was years ahead of its time."
+          "It was the first game on Revolution's Virtual Theatre: the people of Turnvale go about their own lives, walking the streets, talking to each other and passing on gossip. It reached number one in the British charts in July 1992. Revolution made it freeware in 2003; this is the DOS version, running on ScummVM."
         )
       ],
+      license: Licenses.scummvm_lure(),
       controls:
         Controls.adapt(Controls.scummvm(),
-          walk: {dpgettext("arcade", "key", "Left Click"), dgettext("arcade", "Walk / interact")},
-          examine:
-            {dpgettext("arcade", "key", "Right Click"), dgettext("arcade", "Open verb menu")}
+          walk:
+            {dpgettext("arcade", "key", "Left Click"),
+             dgettext("arcade", "Walk; on a person or a thing, look at it")},
+          examine: [
+            {dpgettext("arcade", "key", "Right Click"),
+             dgettext(
+               "arcade",
+               "What you can do: on a person or a thing, its actions; elsewhere, Look and Status"
+             )},
+            {"↑ / ↓", dgettext("arcade", "Move through a menu of actions")}
+          ],
+          save: [
+            {"F5", dgettext("arcade", "Save game")},
+            {"F7", dgettext("arcade", "Load game")},
+            {"F9", dgettext("arcade", "Restart")},
+            {dpgettext("arcade", "key", "Ctrl + F5"), dgettext("arcade", "ScummVM options")}
+          ],
+          skip_cutscene:
+            {dpgettext("arcade", "key", "Esc"),
+             dgettext("arcade", "Skip the introduction; in play, asks whether to quit (Y or N)")},
+          pause: nil,
+          skip_line: nil
         ),
       tips: [
         dgettext(
           "arcade",
-          "NPCs wander on their own schedules — if someone isn't where you expect, wait or look elsewhere."
+          "The people of Turnvale keep their own routines: if someone isn't where you expect, look elsewhere or come back later."
         ),
         dgettext(
           "arcade",
-          "The verb menu (right-click) is essential — try different verbs on objects and people."
+          "In a menu of actions, a right click goes back a step; it is how a wrong choice is undone."
         ),
         dgettext(
           "arcade",
-          "Ratpouch (your companion) can be told to perform actions — sometimes he can go where you can't."
+          "Ratpouch, the prisoner on the rack near your cell, takes orders: Tell him to go somewhere and do something, and he does it."
         ),
         dgettext(
           "arcade",
-          "The game is relatively short but the NPC AI can make timing-based puzzles tricky."
+          "In a fight, where the pointer sits picks the move: ahead of Diermot he advances, behind him he retreats, over him an axe high, middle or low. The button on your enemy's side attacks, the other parries."
         ),
         dgettext(
           "arcade",
-          "Save often — the Skorl guards can catch you, and some situations are unrecoverable."
+          "In a fight, Esc quits the game at once: save before one."
+        ),
+        dgettext(
+          "arcade",
+          "The bar at the top of the picture holds Info, File (restart, save, load) and Help (quit, text speed, sound)."
         )
       ]
     }

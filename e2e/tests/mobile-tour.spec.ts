@@ -17,6 +17,7 @@
  * @flow MB45 [done] Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap
  * @flow MB46 [done] Tour on a phone, Dreamweb: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Eden's bedroom, a tap on the jeans names them, the disk icon leads to ScummVM's save list, and Keys opens the phone's keyboard, whose typing names the save
  * @flow MB47 [done] Tour on a phone, Flight of the Amazon Queen: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Joe's hotel room, a tap walks Joe, and Look at from the panel then a tap on the chest makes him say what he sees
+ * @flow MB48 [done] Tour on a phone, Lure of the Temptress: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad and Lure's own ▲ ▼, the pad's Esc skips the introduction into Diermot's cell, a tap walks him, Action then a tap opens a menu of actions, ▼ lights Status and a tap picks it, and the pad's Esc asks whether to quit and No stays
  * @flow MB38 [done] Tour on a phone, the small things: a link preview, the URL Catcher, the Notify list seeing a friend come online, Find with the keyboard up keeping the match in view, and the Help window
  * @flow MB39 [done] Tour on a phone, open source: Start ▸ Help holds GitHub, the MIT License and About, which opens and closes
  *
@@ -46,6 +47,7 @@ import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
 import { inPlay as fotaqInPlay } from "../helpers/fotaq";
+import { actionsOpen, inCell } from "../helpers/lure";
 import { pictureBox } from "../helpers/scummvmPicture";
 import { enterThroughNewCard, enterViaCard } from "../helpers/surfaceEntry";
 import { installSyntheticMedia } from "../helpers/syntheticMedia";
@@ -1640,6 +1642,117 @@ test.describe("The tour on a 360x640 phone", () => {
       await game.waitForTimeout(3000);
       expect((await canvasPicture(canvas)).equals(before)).toBe(false);
       await shot(game, "fotaq-look-at-chest");
+
+      await game.close();
+      await page.bringToFront();
+      await page.getByTestId("solo-session-end").tap();
+      await expect(page.getByTestId("arcade-games-window")).toBeHidden();
+    } finally {
+      await closeUsers([me]);
+      await phoneChrome.close();
+    }
+  });
+
+  test("08i Lure of the Temptress from the Start menu, played with taps", async () => {
+    test.setTimeout(20 * 60_000);
+    const phoneChrome = await chromium.launch({ channel: "chromium" });
+    const me = await person(phoneChrome, "mlu");
+    const { chat, page } = me;
+    try {
+      await chat.openStartPath([
+        chat.startGamesSubmenuTrigger,
+        page.getByTestId("start-menu-folder-arcade"),
+        page.getByTestId("start-menu-folder-arcade-adventure"),
+      ]);
+      const item = page.getByTestId("start-menu-item-game-scummvm_lure");
+      await item.scrollIntoViewIfNeeded();
+      await item.tap();
+      await expect(page.getByTestId("arcade-game-preview")).toBeVisible();
+      await shot(page, "lure-sheet");
+      const play = page.getByTestId("solo-game-start-scummvm_lure");
+      await play.scrollIntoViewIfNeeded();
+      await play.tap();
+      const confirm = page.getByTestId("open-tab-confirm-open");
+      const [game] = await Promise.all([
+        me.ctx.waitForEvent("page"),
+        confirm.tap(),
+      ]);
+      const running = game.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running Lure of the Temptress"),
+        timeout: 15 * 60_000,
+      });
+      await game.waitForLoadState("domcontentloaded");
+      expect(new URL(game.url()).host).toBe("static.retrohexchat.app");
+      const pad = game.locator(".rhc-pad");
+      await expect(pad).toBeVisible({ timeout: 30_000 });
+      const button = (label: string) =>
+        pad.locator(".rhc-btn", { hasText: new RegExp(`^${label}$`) });
+      for (const label of ["▲", "▼", "Esc", "No", "Menu", "Action", "Keys"]) {
+        await expect(button(label)).toBeInViewport();
+      }
+      await running;
+      const canvas = game.locator("#canvas");
+      // The pad's Esc skips the introduction (one in a fade is lost); one
+      // that reaches the cell asks to quit, and No stays.
+      await expect
+        .poll(
+          async () => {
+            if (await inCell(game)) return true;
+            await holdTouch(game, button("Esc"), 150);
+            await game.waitForTimeout(3000);
+            await holdTouch(game, button("No"), 150);
+            await game.waitForTimeout(1000);
+            return inCell(game);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(game, "lure-cell");
+      const pictureTap = async (fx: number, fy: number) => {
+        const r = await pictureBox(game);
+        const cdp = await game.context().newCDPSession(game);
+        const point = { x: r.x + r.width * fx, y: r.y + r.height * fy };
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ ...point, id: 1 }],
+        });
+        await game.waitForTimeout(200);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await cdp.detach();
+      };
+      // Action, then a tap on the floor: Look and Status. ▼ lights Status,
+      // a tap picks it.
+      await holdTouch(game, button("Action"), 150);
+      await pictureTap(0.5, 0.85);
+      await expect.poll(() => actionsOpen(game)).toBe(true);
+      await shot(game, "lure-actions");
+      await holdTouch(game, button("▼"), 150);
+      await game.waitForTimeout(600);
+      let before = await canvasPicture(canvas);
+      await pictureTap(0.5, 0.5);
+      await expect.poll(() => actionsOpen(game)).toBe(false);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "lure-status");
+      await pictureTap(0.5, 0.5);
+      await game.waitForTimeout(800);
+      // A tap walks Diermot to the torch.
+      before = await canvasPicture(canvas);
+      await pictureTap(0.62, 0.8);
+      await game.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "lure-walked");
+      // The pad's Esc asks whether to quit; No stays.
+      before = await canvasPicture(canvas);
+      await holdTouch(game, button("Esc"), 150);
+      await game.waitForTimeout(1200);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(game, "lure-quit-prompt");
+      await holdTouch(game, button("No"), 150);
+      await game.waitForTimeout(1200);
+      expect(await inCell(game)).toBe(true);
 
       await game.close();
       await page.bringToFront();

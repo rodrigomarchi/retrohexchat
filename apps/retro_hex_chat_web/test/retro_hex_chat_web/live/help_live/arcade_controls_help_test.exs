@@ -84,6 +84,12 @@ defmodule RetroHexChatWeb.HelpLive.ArcadeControlsHelpTest do
     assert scummvm =~ "Action makes your next tap a right click"
     assert scummvm =~ "No answers no when a game asks whether to quit"
     assert scummvm =~ "Keys opens the phone's keyboard"
+    assert scummvm =~ "Lure of the Temptress adds ▲ and ▼"
+
+    lure = page_text("feature-arcade-scummvm-lure")
+    assert lure =~ "▲ and ▼ move through it"
+    assert lure =~ "F9 — Restart"
+    refute lure =~ "Skip dialogue line"
   end
 
   defp page_text(id) do

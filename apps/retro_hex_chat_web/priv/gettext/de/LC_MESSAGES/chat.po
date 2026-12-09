@@ -271,19 +271,19 @@ msgstr "%{operator} hat die Bann-Ausnahme für %{nickname} in %{channel} entfern
 msgid "%{operator} removed invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} hat die Einladungs-Ausnahme für %{nickname} in %{channel} entfernt"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:146
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:152
 #, elixir-autogen, elixir-format
 msgid "%{syntax} - %{description}"
 msgstr "%{syntax} - %{description}"
 
 #: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:368
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:202
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:208
 #, elixir-autogen, elixir-format
 msgid "%{target} has been muted in %{channel}."
 msgstr "%{target} wurde in %{channel} stummgeschaltet."
 
 #: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:383
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:218
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:224
 #, elixir-autogen, elixir-format
 msgid "%{target} has been unmuted in %{channel}."
 msgstr "Die Stummschaltung von %{target} in %{channel} wurde aufgehoben."
@@ -563,8 +563,8 @@ msgstr "* Timer '%{name}' gestoppt"
 msgid "* Timer '%{name}' target window is no longer available"
 msgstr "* Timer '%{name}' Zielfenster ist nicht mehr verfügbar"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:389
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:393
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:406
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:410
 #, elixir-autogen, elixir-format
 msgid "* User '%{target}' not found"
 msgstr "* Benutzer '%{target}' nicht gefunden"
@@ -700,7 +700,7 @@ msgstr "Auto-Antwort-Regel entfernt."
 msgid "Auto-respond rules:"
 msgstr "Auto-Antwort-Regeln:"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:128
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:134
 #, elixir-autogen, elixir-format
 msgid "Available commands: %{commands}\nType /help <command> for details, or open Help Topics from the menu for the full help system."
 msgstr ""
@@ -792,7 +792,7 @@ msgstr "Browser"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:79
 #: lib/retro_hex_chat_web/live/app/space_live.ex:239
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:549
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:551
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -878,7 +878,7 @@ msgid "Channel filter must start with #"
 msgstr "Kanalfilter muss mit # beginnen"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:413
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:242
 #, elixir-autogen, elixir-format
 msgid "Channel ownership transferred to %{target}."
 msgstr "Kanalbesitz wurde an %{target} übertragen."
@@ -977,8 +977,8 @@ msgstr "Verbindung verloren"
 msgid "Connection failed"
 msgstr "Verbindung fehlgeschlagen"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:374
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:447
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:391
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:453
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
 msgstr "Verbindung verloren"
@@ -1343,7 +1343,7 @@ msgstr "%{channel} beigetreten"
 msgid "Kick"
 msgstr "Kicken"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:283
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:289
 #, elixir-autogen, elixir-format
 msgid "Knock sent to %{channel}"
 msgstr "Knock an %{channel} gesendet"
@@ -1453,7 +1453,7 @@ msgstr "Marineblau"
 msgid "Next"
 msgstr "Weiter"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1188
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1190
 #, elixir-autogen, elixir-format
 msgid "Next: %{parameter}"
 msgstr "Weiter: %{parameter}"
@@ -1514,7 +1514,7 @@ msgstr "Keine Ergebnisse"
 
 #: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:20
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:109
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:115
 #, elixir-autogen, elixir-format
 msgid "No topic set"
 msgstr "Kein Thema gesetzt"
@@ -1610,7 +1610,7 @@ msgstr "Perform: ungültiges Befehlsformat: %{command}"
 msgid "Pink"
 msgstr "Rosa"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:277
 #, elixir-autogen, elixir-format
 msgid "Please wait before knocking on %{channel} again"
 msgstr "Bitte warte, bevor du erneut an %{channel} anklopfst"
@@ -1771,7 +1771,7 @@ msgstr "Suchverlauf"
 msgid "Search history..."
 msgstr "Verlauf durchsuchen..."
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:187
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:192
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:91
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:92
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:95
@@ -1892,7 +1892,7 @@ msgstr "Tipp: Unter Hilfe > Hilfethemen findest du die vollständige Dokumentati
 msgid "Topic error: %{message}"
 msgstr "Topic-Fehler: %{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:113
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:119
 #, elixir-autogen, elixir-format
 msgid "Topic for %{channel}: %{topic}"
 msgstr "Thema für %{channel}: %{topic}"
@@ -2071,12 +2071,12 @@ msgstr "Ja"
 msgid "You are muted by an administrator"
 msgstr "Du wurdest von einem Administrator stummgeschaltet"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:81
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:87
 #, elixir-autogen, elixir-format
 msgid "You are no longer away"
 msgstr "Du bist nicht mehr abwesend"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:70
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:76
 #, elixir-autogen, elixir-format
 msgid "You are now away: %{message}"
 msgstr "Du bist jetzt abwesend: %{message}"
@@ -2092,7 +2092,7 @@ msgstr "Du bist jetzt als %{nickname} identifiziert"
 msgid "You are now known as %{nickname}"
 msgstr "Du bist jetzt als %{nickname} bekannt"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1201
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1203
 #, elixir-autogen, elixir-format
 msgid "You are setting: %{flag} (%{label})"
 msgstr "Du stellst gerade ein: %{flag} (%{label})"
@@ -2237,7 +2237,7 @@ msgstr "[NickServ] This nickname is registered. You have 60 seconds to identify 
 msgid "[Wallops] %{sender}: %{content}"
 msgstr "[Wallops] %{sender}: %{content}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:342
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:359
 #, elixir-autogen, elixir-format
 msgid "[Welcome] %{message}"
 msgstr "[Willkommen] %{message}"
@@ -2403,7 +2403,7 @@ msgstr "Die Bio ist auf 200 Zeichen begrenzt; überschüssiger Text wurde nicht 
 msgid "Bot Management"
 msgstr "Bot-Verwaltung"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:103
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:108
 #, elixir-autogen, elixir-format
 msgid "Cancel notice"
 msgstr "Hinweis abbrechen"
@@ -2424,8 +2424,8 @@ msgstr "Kanalzentrale: %{channel}"
 msgid "Channel List"
 msgstr "Kanalliste"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:262
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:266
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:268
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:272
 #, elixir-autogen, elixir-format
 msgid "Channel not found"
 msgstr "Kanal nicht gefunden"
@@ -2617,17 +2617,17 @@ msgstr "Spitzname ist erforderlich."
 msgid "No server settings changed."
 msgstr "Keine Servereinstellungen geändert."
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:180
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:185
 #, elixir-autogen, elixir-format
 msgid "Notice message"
 msgstr "Notice-Nachricht"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:717
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:719
 #, elixir-autogen, elixir-format
 msgid "Notice message cannot be empty"
 msgstr "Die Notice-Nachricht darf nicht leer sein"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:100
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:105
 #, elixir-autogen, elixir-format
 msgid "Notice to %{target}:"
 msgstr "Hinweis an %{target}:"
@@ -2719,7 +2719,7 @@ msgstr "Verlauf wird durchsucht"
 msgid "Seconds must be a number."
 msgstr "Sekunden müssen eine Zahl sein."
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:186
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:191
 #, elixir-autogen, elixir-format
 msgid "Send Notice"
 msgstr "Notice senden"
@@ -2882,7 +2882,7 @@ msgstr "%{peer} hat die P2P-Sitzung verlassen."
 msgid "%{peer} lost the P2P connection — waiting for them to return..."
 msgstr "%{peer} hat die P2P-Verbindung verloren – warte auf die Rückkehr..."
 
-#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:371
+#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:377
 #, elixir-autogen, elixir-format
 msgid "Arcade session ended."
 msgstr "Arcade-Sitzung beendet."
@@ -2907,7 +2907,7 @@ msgstr "Das Spiel konnte nicht geladen werden. Bitte versuche es erneut."
 msgid "Could not start the P2P invite."
 msgstr "Die P2P-Einladung konnte nicht gestartet werden."
 
-#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:294
+#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:300
 #, elixir-autogen, elixir-format
 msgid "Could not start the arcade session. Please try again."
 msgstr "Die Arcade-Sitzung konnte nicht gestartet werden. Bitte versuche es erneut."
@@ -3028,7 +3028,7 @@ msgstr "Die P2P-Sitzung ist abgelaufen."
 msgid "The P2P session will expire soon due to inactivity."
 msgstr "Die P2P-Sitzung läuft wegen Inaktivität bald ab."
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:386
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:403
 #, elixir-autogen, elixir-format
 msgid "The other user"
 msgstr "Der andere Benutzer"
@@ -3115,8 +3115,8 @@ msgstr "P2P-Sitzung"
 msgid "P2P Session Console"
 msgstr "P2P-Sitzungskonsole"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:432
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:464
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:449
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:481
 #, elixir-autogen, elixir-format
 msgid "P2P session connected - call, files, games and stats are available."
 msgstr "P2P-Sitzung verbunden – Anruf, Dateien, Spiele und Statistiken sind verfügbar."
@@ -3190,7 +3190,7 @@ msgstr "TURN"
 msgid "Users"
 msgstr "Benutzer"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:385
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:402
 #, elixir-autogen, elixir-format
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} hat die P2P-Anfrage angenommen - Verbindung wird hergestellt..."
@@ -3205,7 +3205,7 @@ msgstr "Auto-Join"
 msgid "P2P request"
 msgstr "P2P-Anfrage"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:264
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:267
 #, elixir-autogen, elixir-format
 msgid "P2P request from %{from} - join it from the PM header."
 msgstr "P2P-Anfrage von %{from} - tritt ihr über die PM-Kopfzeile bei."
@@ -3272,7 +3272,7 @@ msgstr "Ungültige Sitzungs-ID."
 msgid "Invalid terminal id."
 msgstr "Ungültige Terminal-ID."
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:347
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:348
 #: lib/retro_hex_chat_web/live/chat_live/components/trusted_terminals_dialog.ex:199
 #, elixir-autogen, elixir-format
 msgid "Session ended."
@@ -3435,33 +3435,33 @@ msgstr "Benutzerlistenleiste"
 msgid "Archive"
 msgstr "Archiv"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:501
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:502
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:503
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:504
 #, elixir-autogen, elixir-format
 msgid "Attach file"
 msgstr "Datei anhängen"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:754
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:756
 #, elixir-autogen, elixir-format
 msgid "Attachment exceeds the %{mb} MB limit"
 msgstr "Der Anhang überschreitet das Limit von %{mb} MB"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:760
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:762
 #, elixir-autogen, elixir-format
 msgid "Attachment type not accepted"
 msgstr "Anhangstyp nicht akzeptiert"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:695
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:808
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:697
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:810
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:146
 #, elixir-autogen, elixir-format
 msgid "Attachment upload could not be confirmed"
 msgstr "Upload des Anhangs konnte nicht bestätigt werden"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:774
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:844
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:855
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:763
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:776
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:846
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:857
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:174
 #, elixir-autogen, elixir-format
 msgid "Attachment upload failed"
@@ -3594,7 +3594,7 @@ msgstr "Vorschau"
 msgid "Quote"
 msgstr "Zitat"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:599
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:601
 #, elixir-autogen, elixir-format
 msgid "Remove attachment"
 msgstr "Anhang entfernen"
@@ -3617,8 +3617,8 @@ msgstr "Formatierung entfernen"
 msgid "Text"
 msgstr "Text"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:759
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:847
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:849
 #, elixir-autogen, elixir-format
 msgid "Too many attachments"
 msgstr "Zu viele Anhänge"
@@ -3633,7 +3633,7 @@ msgstr "Video"
 msgid "Write"
 msgstr "Schreiben"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:927
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:929
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "Du"
@@ -3809,7 +3809,7 @@ msgstr "%{game} · %{peer}"
 msgid "%{game} · match"
 msgstr "%{game} · Match"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:414
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:431
 #, elixir-autogen, elixir-format
 msgid "%{peer} is back."
 msgstr "%{peer} ist zurück."
@@ -3946,12 +3946,12 @@ msgstr "Zur ersten ungelesenen Nachricht springen"
 msgid "New messages"
 msgstr "Neue Nachrichten"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:94
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:100
 #, elixir-autogen, elixir-format
 msgid "Message pinned."
 msgstr "Nachricht angeheftet."
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:101
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:107
 #, elixir-autogen, elixir-format
 msgid "Message unpinned."
 msgstr "Nachricht gelöst."
@@ -4092,18 +4092,18 @@ msgstr "Dieser Server"
 msgid "Discard the recording"
 msgstr "Aufnahme verwerfen"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:888
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:890
 #, elixir-autogen, elixir-format
 msgid "This browser cannot record. Attach an audio file instead."
 msgstr ""
 "Dieser Browser kann nicht aufnehmen. Hänge stattdessen eine Audiodatei an."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:882
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:884
 #, elixir-autogen, elixir-format
 msgid "This browser did not give access to the microphone."
 msgstr "Dieser Browser hat keinen Zugriff auf das Mikrofon erlaubt."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:863
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:865
 #, elixir-autogen, elixir-format
 msgid "This browser recorded in a format this chat cannot send"
 msgstr ""
@@ -4112,7 +4112,7 @@ msgstr ""
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:152
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:315
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:543
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:545
 #, elixir-autogen, elixir-format
 msgid "Voice message"
 msgstr "Sprachnachricht"
@@ -4210,7 +4210,7 @@ msgstr "Aufnahme"
 msgid "Record a voice message"
 msgstr "Eine Sprachnachricht aufnehmen"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:885
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:887
 #, elixir-autogen, elixir-format
 msgid "No microphone is available."
 msgstr "Es ist kein Mikrofon verfügbar."
@@ -5886,7 +5886,7 @@ msgstr "Du brauchst ein Konto, um Links zu öffnen."
 msgid "Create an account to talk"
 msgstr "Erstelle ein Konto, um zu chatten"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:636
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:638
 #, elixir-autogen, elixir-format
 msgid "You are watching as a visitor."
 msgstr "Du siehst als Besucher zu."
@@ -6060,7 +6060,7 @@ msgstr "%{channel} steht nicht mehr in deiner Auto-Join-Liste."
 msgid "Could not connect to %{peer}."
 msgstr "Könnte nicht mit %{peer} verbinden."
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:342
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:343
 #, elixir-autogen, elixir-format
 msgid "The game expired before it started."
 msgstr "Das Spiel ist abgelaufen, bevor es gestartet wurde."

@@ -4228,13 +4228,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Features do
           "medieval",
           dgettext("help", "virtual theatre"),
           "turnvale",
-          "selena"
+          "selena",
+          "diermot",
+          "ratpouch"
         ],
         icon: :icon_game_lure,
         description:
           dgettext(
             "help",
-            "Revolution Software's 1992 debut — medieval fantasy with the pioneering Virtual Theatre NPC AI system."
+            "Revolution Software's first game (1992): Diermot escapes a cell in Turnvale, where the townsfolk go about lives of their own. Played with the mouse, or with taps and the pad on a phone."
           ),
         see_also: [
           "feature-arcade-scummvm",

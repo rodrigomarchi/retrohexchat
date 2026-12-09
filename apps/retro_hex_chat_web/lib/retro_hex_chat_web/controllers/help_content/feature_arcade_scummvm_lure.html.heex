@@ -1,7 +1,7 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Lure of the Temptress (1992) is Revolution Software's debut game — a medieval fantasy adventure featuring the pioneering Virtual Theatre system where NPCs move independently through the game world."
+    "Lure of the Temptress (1992) is the first game by Revolution Software: a medieval adventure, played with the mouse, on the Virtual Theatre, where the townsfolk go about lives of their own."
   )}
 </p>
 <.diagram_arcade_scummvm class="w-full max-w-lg mx-auto my-4" />
@@ -9,13 +9,13 @@
 <p>
   {dgettext(
     "help_arcade",
-    "Released in June 1992 by Virgin Interactive, Lure of the Temptress was the first game built with the \"Virtual Theatre\" engine — a revolutionary system that allowed NPCs to wander the gameworld independently, following their own schedules and performing everyday actions rather than waiting statically for the player."
+    "You are Diermot, a peasant who wakes in a cell in Turnvale, a town taken by the apprentice sorceress Selena and the Skorl, her monsters for hire. Published by Virgin for the Amiga, the Atari ST and DOS, it reached number one in the British charts in July 1992."
   )}
 </p>
 <p>
   {dgettext(
     "help_arcade",
-    "You play Diermot, a peasant who must free the village of Turnvale from the sorceress Selena and her army of Skorl. The game reached #1 on the British Gallup charts at the beginning of July 1992 and remained in the Top 20 for most of the year. Released as freeware on April 1, 2003. Runs on ScummVM compiled to WebAssembly."
+    "Revolution Software made it freeware in 2003. This is the DOS version, every file as released, running on ScummVM compiled to WebAssembly."
   )}
 </p>
 <.help_h4 icon={:icon_send}>{dgettext("help_arcade", "Controls")}</.help_h4>
@@ -23,67 +23,91 @@
   <li>
     <strong>{dpgettext("help_arcade", "key", "Left Click")}</strong> {dgettext(
       "help_arcade",
-      "— Walk / interact with object"
+      "— Walk; on a person or a thing, look at it"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Right Click")}</strong> {dgettext(
       "help_arcade",
-      "— Open verb menu"
+      "— What you can do: on a person or a thing, its actions; elsewhere, Look and Status"
     )}
   </li>
   <li>
-    <strong>{dpgettext("help_arcade", "key", "F5")}</strong> {dgettext(
+    <strong>↑ / ↓</strong> {dgettext(
       "help_arcade",
-      "— Save / load game"
+      "— Move through a menu of actions"
+    )}
+  </li>
+  <li>
+    <strong>F5</strong> {dgettext(
+      "help_arcade",
+      "— Save game"
+    )}
+  </li>
+  <li>
+    <strong>F7</strong> {dgettext(
+      "help_arcade",
+      "— Load game"
+    )}
+  </li>
+  <li>
+    <strong>F9</strong> {dgettext(
+      "help_arcade",
+      "— Restart"
     )}
   </li>
   <li>
     <strong>{dpgettext("help_arcade", "key", "Esc")}</strong> {dgettext(
       "help_arcade",
-      "— Skip cutscene"
+      "— Skip the introduction; in play, asks whether to quit (Y or N)"
     )}
   </li>
-  <li>
-    <strong>{dpgettext("help_arcade", "key", "Space")}</strong> {dgettext(
-      "help_arcade",
-      "— Pause game"
-    )}
-  </li>
-  <li><strong>.</strong> {dgettext("help_arcade", "— Skip dialogue line")}</li>
 </ul>
+<p>
+  {dgettext(
+    "help_arcade",
+    "On a phone, a tap walks or looks, and %{action} then a tap opens the menu of actions: %{up} and %{down} move through it, and a tap on the picture picks the item lit. %{no} answers the quit question.",
+    action: "Action",
+    up: "▲",
+    down: "▼",
+    no: "No"
+  )}
+</p>
 <.help_h4 icon={:icon_lightbulb}>{dgettext("help_arcade", "Gameplay Tips")}</.help_h4>
 <ul>
   <li>
-    <strong>{dgettext("help_arcade", "NPCs have schedules")}</strong>
+    <strong>{dgettext("help_arcade", "People keep their routines")}</strong>
     {dgettext(
       "help_arcade",
-      "— Characters follow their own routines. If someone isn't where you expect, wait or check elsewhere."
+      "— If someone isn't where you expect, look elsewhere or come back later."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Use the verb menu")}</strong>
+    <strong>{dgettext("help_arcade", "Undo a choice")}</strong>
     {dgettext(
       "help_arcade",
-      "— Right-click opens the verb menu. Essential for interacting with the world."
+      "— In a menu of actions, a right click goes back a step."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Ratpouch can help")}</strong>
+    <strong>{dgettext("help_arcade", "Ratpouch takes orders")}</strong>
     {dgettext(
       "help_arcade",
-      "— Your companion Ratpouch can perform unique actions. Tell him to do things."
+      "— Tell him to go somewhere and do something, and he does it."
     )}
   </li>
   <li>
-    <strong>{dgettext("help_arcade", "Timing-based puzzles")}</strong>
-    {dgettext("help_arcade", "— Some puzzles depend on NPC positions. Save often and be patient.")}
-  </li>
-  <li>
-    <strong>{dgettext("help_arcade", "Relatively short")}</strong>
+    <strong>{dgettext("help_arcade", "Fights")}</strong>
     {dgettext(
       "help_arcade",
-      "— The game is shorter than later Revolution titles. Don't overthink the puzzles."
+      "— Where the pointer sits picks the move: ahead of Diermot he advances, behind him he retreats, over him an axe high, middle or low. The button on your enemy's side attacks, the other parries. Esc in a fight quits the game at once: save before one."
+    )}
+  </li>
+  <li>
+    <strong>{dgettext("help_arcade", "The bar at the top")}</strong>
+    {dgettext(
+      "help_arcade",
+      "— Hold the button at the top of the picture: Info, File (restart, save, load) and Help (quit, text speed, sound)."
     )}
   </li>
 </ul>
@@ -92,19 +116,13 @@
   <li>
     {dgettext(
       "help_arcade",
-      "There was no temptress in the game until very late in production — the name \"Lure of the Temptress\" was suggested as a joke, but the publishers liked it so much that the team rewrote the story to include one."
+      "The game's manual is told by Ratpouch, who reminds you that your mouse has more than one button."
     )}
   </li>
   <li>
     {dgettext(
       "help_arcade",
-      "The Virtual Theatre engine allowed NPCs to wander independently — a remarkably advanced concept for 1992 that predated similar systems in open-world games by over a decade."
-    )}
-  </li>
-  <li>
-    {dgettext(
-      "help_arcade",
-      "Reached #1 on the British Gallup charts in July 1992 and remained in the Top 20 for most of the year. Released as freeware in April 2003."
+      "Revolution was founded in 1990 in Hull by Charles Cecil, Tony Warriner and David Sykes; its next game, Beneath a Steel Sky, was made with Dave Gibbons, the artist of Watchmen, on the same Virtual Theatre."
     )}
   </li>
 </ul>

@@ -299,13 +299,13 @@ defmodule RetroHexChat.Arcade.Catalog do
       description:
         dgettext_noop(
           "arcade",
-          "Free the village of Turnvale from the sorceress Selena. Revolution Software's debut game featuring the innovative Virtual Theatre system with autonomous NPCs."
+          "Escape a cell and free the town of Turnvale from the sorceress Selena. Revolution Software's first game, on its Virtual Theatre, where the townsfolk go about lives of their own."
         ),
       engine: :scummvm,
       controls:
         dgettext_noop(
           "arcade",
-          "Point & click: left-click interact, right-click verb menu. NPCs follow their own schedules. F5 save/load, Esc skip cutscene"
+          "Left click walk or look, Right click a menu of actions (↑ / ↓ move through it). F5 save, F7 load, F9 restart, Esc skip the introduction"
         ),
       icon: "game_lure"
     },

@@ -267,19 +267,19 @@ msgstr "%{operator} が %{channel} で %{nickname} のBAN例外を削除しま�
 msgid "%{operator} removed invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} が %{channel} で %{nickname} の招待例外を削除しました"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:146
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:152
 #, elixir-autogen, elixir-format
 msgid "%{syntax} - %{description}"
 msgstr "%{syntax} - %{description}"
 
 #: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:368
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:202
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:208
 #, elixir-autogen, elixir-format
 msgid "%{target} has been muted in %{channel}."
 msgstr "%{target}は%{channel}でミュートされています。"
 
 #: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:383
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:218
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:224
 #, elixir-autogen, elixir-format
 msgid "%{target} has been unmuted in %{channel}."
 msgstr "%{target} は %{channel} でミュート解除されました。"
@@ -559,8 +559,8 @@ msgstr "* タイマー「%{name}」を停止しました"
 msgid "* Timer '%{name}' target window is no longer available"
 msgstr "* タイマー「%{name}」の対象ウィンドウは利用できなくなりました"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:389
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:393
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:406
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:410
 #, elixir-autogen, elixir-format
 msgid "* User '%{target}' not found"
 msgstr "* ユーザー「%{target}」が見つかりません"
@@ -696,7 +696,7 @@ msgstr "自動応答ルールを削除しました。"
 msgid "Auto-respond rules:"
 msgstr "自動応答ルール:"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:128
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:134
 #, elixir-autogen, elixir-format
 msgid "Available commands: %{commands}\nType /help <command> for details, or open Help Topics from the menu for the full help system."
 msgstr ""
@@ -788,7 +788,7 @@ msgstr "ブラウザー"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:79
 #: lib/retro_hex_chat_web/live/app/space_live.ex:239
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:549
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:551
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "キャンセル"
@@ -874,7 +874,7 @@ msgid "Channel filter must start with #"
 msgstr "チャンネルフィルターは # で始まる必要があります"
 
 #: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:413
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:242
 #, elixir-autogen, elixir-format
 msgid "Channel ownership transferred to %{target}."
 msgstr "チャンネルの所有権を %{target} に譲渡しました。"
@@ -973,8 +973,8 @@ msgstr "接続が切断されました"
 msgid "Connection failed"
 msgstr "接続に失敗しました"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:374
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:447
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:391
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:453
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
 msgstr "接続が失われた"
@@ -1339,7 +1339,7 @@ msgstr "%{channel} に参加しました"
 msgid "Kick"
 msgstr "キック"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:283
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:289
 #, elixir-autogen, elixir-format
 msgid "Knock sent to %{channel}"
 msgstr "%{channel} にノックを送信しました"
@@ -1449,7 +1449,7 @@ msgstr "ネイビー"
 msgid "Next"
 msgstr "次へ"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1188
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1190
 #, elixir-autogen, elixir-format
 msgid "Next: %{parameter}"
 msgstr "次へ: %{parameter}"
@@ -1510,7 +1510,7 @@ msgstr "結果はありません"
 
 #: lib/retro_hex_chat_web/components/ui/chat/topic_bar.ex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_topic_bar.html.heex:20
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:109
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:115
 #, elixir-autogen, elixir-format
 msgid "No topic set"
 msgstr "トピックは設定されていません"
@@ -1606,7 +1606,7 @@ msgstr "実行: コマンド形式が無効です: %{command}"
 msgid "Pink"
 msgstr "ピンク"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:277
 #, elixir-autogen, elixir-format
 msgid "Please wait before knocking on %{channel} again"
 msgstr "%{channel}に再度ノックするまでしばらくお待ちください"
@@ -1767,7 +1767,7 @@ msgstr "履歴を検索"
 msgid "Search history..."
 msgstr "履歴を検索..."
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:187
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:192
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:91
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:92
 #: lib/retro_hex_chat_web/components/ui/chat/voice_recorder.ex:95
@@ -1888,7 +1888,7 @@ msgstr "ヒント: 詳しいドキュメントは ヘルプ > ヘルプトピッ
 msgid "Topic error: %{message}"
 msgstr "トピックエラー: %{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:113
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:119
 #, elixir-autogen, elixir-format
 msgid "Topic for %{channel}: %{topic}"
 msgstr "%{channel}のトピック: %{topic}"
@@ -2066,12 +2066,12 @@ msgstr "はい"
 msgid "You are muted by an administrator"
 msgstr "あなたは管理者によってミュートされています"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:81
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:87
 #, elixir-autogen, elixir-format
 msgid "You are no longer away"
 msgstr "離席状態を解除しました"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:70
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:76
 #, elixir-autogen, elixir-format
 msgid "You are now away: %{message}"
 msgstr "離席中になりました: %{message}"
@@ -2087,7 +2087,7 @@ msgstr "%{nickname} として識別されました"
 msgid "You are now known as %{nickname}"
 msgstr "ニックネームが%{nickname}になりました"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1201
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1203
 #, elixir-autogen, elixir-format
 msgid "You are setting: %{flag} (%{label})"
 msgstr "設定中: %{flag} (%{label})"
@@ -2232,7 +2232,7 @@ msgstr "[NickServ] このニックネームは登録されています。60秒�
 msgid "[Wallops] %{sender}: %{content}"
 msgstr "[Wallops] %{sender}: %{content}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:342
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:359
 #, elixir-autogen, elixir-format
 msgid "[Welcome] %{message}"
 msgstr "[ようこそ] %{message}"
@@ -2398,7 +2398,7 @@ msgstr "自己紹介は200文字までです。超過した部分は保存され
 msgid "Bot Management"
 msgstr "ボット管理"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:103
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:108
 #, elixir-autogen, elixir-format
 msgid "Cancel notice"
 msgstr "通知をキャンセル"
@@ -2419,8 +2419,8 @@ msgstr "チャンネル管理: %{channel}"
 msgid "Channel List"
 msgstr "チャンネルリスト"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:262
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:266
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:268
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:272
 #, elixir-autogen, elixir-format
 msgid "Channel not found"
 msgstr "チャンネルが見つかりません"
@@ -2612,17 +2612,17 @@ msgstr "ニックネームが必要です。"
 msgid "No server settings changed."
 msgstr "サーバー設定は変更されませんでした。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:180
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:185
 #, elixir-autogen, elixir-format
 msgid "Notice message"
 msgstr "通知メッセージ"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:717
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:719
 #, elixir-autogen, elixir-format
 msgid "Notice message cannot be empty"
 msgstr "通知メッセージは空にすることはできません"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:100
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:105
 #, elixir-autogen, elixir-format
 msgid "Notice to %{target}:"
 msgstr "%{target}への通知:"
@@ -2714,7 +2714,7 @@ msgstr "履歴を検索中"
 msgid "Seconds must be a number."
 msgstr "秒は数値で指定してください。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:186
+#: lib/retro_hex_chat_web/components/ui/chat/chat_input.ex:191
 #, elixir-autogen, elixir-format
 msgid "Send Notice"
 msgstr "通知を送信"
@@ -2877,7 +2877,7 @@ msgstr "%{peer} は P2P セッションから退出しました。"
 msgid "%{peer} lost the P2P connection — waiting for them to return..."
 msgstr "%{peer} との P2P 接続が切れました。相手が戻るのを待っています..."
 
-#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:371
+#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:377
 #, elixir-autogen, elixir-format
 msgid "Arcade session ended."
 msgstr "アーケードセッションが終了しました。"
@@ -2902,7 +2902,7 @@ msgstr "ゲームを読み込めませんでした。もう一度お試しくだ
 msgid "Could not start the P2P invite."
 msgstr "P2Pの招待を開始できません。"
 
-#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:294
+#: lib/retro_hex_chat_web/live/chat_live/arcade_session_events.ex:300
 #, elixir-autogen, elixir-format
 msgid "Could not start the arcade session. Please try again."
 msgstr "アーケードセッションを開始できませんでした。もう一度お試しください。"
@@ -3023,7 +3023,7 @@ msgstr "P2P セッションの有効期限が切れました。"
 msgid "The P2P session will expire soon due to inactivity."
 msgstr "P2P セッションは、操作がないため間もなく終了します。"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:386
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:403
 #, elixir-autogen, elixir-format
 msgid "The other user"
 msgstr "相手のユーザー"
@@ -3110,8 +3110,8 @@ msgstr "P2Pセッション"
 msgid "P2P Session Console"
 msgstr "P2Pセッションコンソール"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:432
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:464
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:449
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:481
 #, elixir-autogen, elixir-format
 msgid "P2P session connected - call, files, games and stats are available."
 msgstr "P2Pセッションが接続されました。通話、ファイル、ゲーム、統計が利用できます。"
@@ -3185,7 +3185,7 @@ msgstr "TURN"
 msgid "Users"
 msgstr "ユーザー"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:385
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:402
 #, elixir-autogen, elixir-format
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} がP2Pリクエストを承認しました - 接続中..."
@@ -3200,7 +3200,7 @@ msgstr "自動参加"
 msgid "P2P request"
 msgstr "P2Pリクエスト"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:264
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:267
 #, elixir-autogen, elixir-format
 msgid "P2P request from %{from} - join it from the PM header."
 msgstr "%{from} からP2Pリクエストがあります。PMヘッダーから参加してください。"
@@ -3267,7 +3267,7 @@ msgstr "セッション ID が正しくありません。"
 msgid "Invalid terminal id."
 msgstr "端末 ID が正しくありません。"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:347
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:348
 #: lib/retro_hex_chat_web/live/chat_live/components/trusted_terminals_dialog.ex:199
 #, elixir-autogen, elixir-format
 msgid "Session ended."
@@ -3430,33 +3430,33 @@ msgstr "ユーザー一覧パネル"
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:501
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:502
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:503
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:504
 #, elixir-autogen, elixir-format
 msgid "Attach file"
 msgstr "ファイルを添付"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:754
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:756
 #, elixir-autogen, elixir-format
 msgid "Attachment exceeds the %{mb} MB limit"
 msgstr "添付ファイルが上限の%{mb} MBを超えています"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:760
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:762
 #, elixir-autogen, elixir-format
 msgid "Attachment type not accepted"
 msgstr "このタイプの添付ファイルは受け付けられません"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:695
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:808
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:697
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:810
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:146
 #, elixir-autogen, elixir-format
 msgid "Attachment upload could not be confirmed"
 msgstr "添付ファイルのアップロードを確認できませんでした"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:774
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:844
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:855
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:763
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:776
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:846
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:857
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:174
 #, elixir-autogen, elixir-format
 msgid "Attachment upload failed"
@@ -3589,7 +3589,7 @@ msgstr "プレビュー"
 msgid "Quote"
 msgstr "引用"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:599
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:601
 #, elixir-autogen, elixir-format
 msgid "Remove attachment"
 msgstr "添付ファイルを削除"
@@ -3612,8 +3612,8 @@ msgstr "書式を削除"
 msgid "Text"
 msgstr "テキスト"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:759
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:847
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:849
 #, elixir-autogen, elixir-format
 msgid "Too many attachments"
 msgstr "添付ファイルが多すぎます"
@@ -3628,7 +3628,7 @@ msgstr "ビデオ"
 msgid "Write"
 msgstr "作成"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:927
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:929
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "あなた"
@@ -3803,7 +3803,7 @@ msgstr "%{game} · %{peer}"
 msgid "%{game} · match"
 msgstr "%{game} · 対戦"
 
-#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:414
+#: lib/retro_hex_chat_web/live/p2p_live/session_events.ex:431
 #, elixir-autogen, elixir-format
 msgid "%{peer} is back."
 msgstr "%{peer} が戻りました。"
@@ -3939,12 +3939,12 @@ msgstr "まだ読んでいない最初のメッセージへ移動"
 msgid "New messages"
 msgstr "新着メッセージ"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:94
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:100
 #, elixir-autogen, elixir-format
 msgid "Message pinned."
 msgstr "メッセージを固定しました。"
 
-#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:101
+#: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:107
 #, elixir-autogen, elixir-format
 msgid "Message unpinned."
 msgstr "固定を解除しました。"
@@ -4082,24 +4082,24 @@ msgstr "このサーバー"
 msgid "Discard the recording"
 msgstr "録音を破棄"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:888
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:890
 #, elixir-autogen, elixir-format
 msgid "This browser cannot record. Attach an audio file instead."
 msgstr "このブラウザは録音できません。代わりに音声ファイルを添付してください。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:882
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:884
 #, elixir-autogen, elixir-format
 msgid "This browser did not give access to the microphone."
 msgstr "このブラウザはマイクへのアクセスを許可しませんでした。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:863
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:865
 #, elixir-autogen, elixir-format
 msgid "This browser recorded in a format this chat cannot send"
 msgstr "このブラウザはこのチャットが送信できない形式で録音しました"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:152
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:315
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:543
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:545
 #, elixir-autogen, elixir-format
 msgid "Voice message"
 msgstr "音声メッセージ"
@@ -4194,7 +4194,7 @@ msgstr "録音中"
 msgid "Record a voice message"
 msgstr "音声メッセージを録音"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:885
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:887
 #, elixir-autogen, elixir-format
 msgid "No microphone is available."
 msgstr "使用できるマイクがありません。"
@@ -5870,7 +5870,7 @@ msgstr "リンクを開くにはアカウントが必要です。"
 msgid "Create an account to talk"
 msgstr "アカウントを作成して会話する"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:636
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:638
 #, elixir-autogen, elixir-format
 msgid "You are watching as a visitor."
 msgstr "訪問者として閲覧しています。"
@@ -6044,7 +6044,7 @@ msgstr "%{channel} は自動参加リストから削除されました。"
 msgid "Could not connect to %{peer}."
 msgstr "%{peer} に接続できません。"
 
-#: lib/retro_hex_chat_web/live/app/p2p_live.ex:342
+#: lib/retro_hex_chat_web/live/app/p2p_live.ex:343
 #, elixir-autogen, elixir-format
 msgid "The game expired before it started."
 msgstr "ゲームは開始前に期限切れになりました。"

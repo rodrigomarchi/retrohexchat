@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **796 Playwright `test()` cases**.
-- **737 documented flows**, 736 done, 1 not done.
+- **798 Playwright `test()` cases**.
+- **739 documented flows**, 738 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -414,6 +414,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M49 | Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M50 | Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M51 | Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M52 | Lure of the Temptress played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction into Diermot's cell (read from the picture), a right click opens a menu of actions, the down arrow moves it to Status and a left click picks it, a left click walks Diermot, Esc asks whether to quit and N stays, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 
@@ -886,6 +887,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | MB45 | Tour on a phone, Drascula: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction, Action then a tap opens and closes the verbs and inventory, a tap held on the floor walks John Hacker, Esc asks to quit and the pad's No stays, and Menu opens ScummVM's menu, whose Resume takes a tap | `tests/mobile-tour.spec.ts` | done |
 | MB46 | Tour on a phone, Dreamweb: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Eden's bedroom, a tap on the jeans names them, the disk icon leads to ScummVM's save list, and Keys opens the phone's keyboard, whose typing names the save | `tests/mobile-tour.spec.ts` | done |
 | MB47 | Tour on a phone, Flight of the Amazon Queen: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad (Esc, No, Menu, Action, Keys), the pad's Esc skips the introduction into Joe's hotel room, a tap walks Joe, and Look at from the panel then a tap on the chest makes him say what he sees | `tests/mobile-tour.spec.ts` | done |
+| MB48 | Tour on a phone, Lure of the Temptress: Start ▸ Games ▸ Arcade ▸ Adventures ▸ its sheet, Play opens it in a tab of its own with the point-and-click pad and Lure's own ▲ ▼, the pad's Esc skips the introduction into Diermot's cell, a tap walks him, Action then a tap opens a menu of actions, ▼ lights Status and a tap picks it, and the pad's Esc asks whether to quit and No stays | `tests/mobile-tour.spec.ts` | done |
 
 ### SP - Virtual Spaces
 

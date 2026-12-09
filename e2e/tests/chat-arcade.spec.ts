@@ -7,6 +7,7 @@
  * @flow M46 [done] Quake shareware played on a desktop with the keyboard: Play opens it in its own tab, its shareware pak loads whole (all 339 files), Esc and Enter go from the title's demo through Single Player and New Game into the start hall, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M47 [done] The Quake II demo played on a desktop with the keyboard: Play opens it in its own tab, the demo's pak loads whole (all 1106 files), Esc and Enter go from the title's demo through Game and Easy into Outer Base, W walks, the arrows turn, Ctrl fires, and End session closes the Arcade
  * @flow M51 [done] Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade
+ * @flow M52 [done] Lure of the Temptress played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction into Diermot's cell (read from the picture), a right click opens a menu of actions, the down arrow moves it to Status and a left click picks it, a left click walks Diermot, Esc asks whether to quit and N stays, and End session closes the Arcade
  * @flow M50 [done] Dreamweb played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction a part at a time into Eden's bedroom (read from the picture), a click on the jeans names them in the bottom-left box, the disk icon leads to ScummVM's save list, a new save takes a typed name once per key, and End session closes the Arcade
  * @flow M49 [done] Drascula played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its data, Esc skips the introduction into the tavern, a right click opens and closes the verbs and inventory, a left click walks John Hacker, Esc asks to press it again to exit and N stays, and End session closes the Arcade
  * @flow M48 [done] Beneath a Steel Sky played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, ScummVM loads its CD data whole, Esc skips the comic-book introduction, a left click walks Foster along the gantry, a right click uses, and End session closes the Arcade
@@ -31,6 +32,8 @@ import { pastRatingCard } from "../helpers/wolfensteinTitle";
 import { inTavern, promptRed } from "../helpers/drascula";
 import { inPlay } from "../helpers/dreamweb";
 import { inPlay as fotaqInPlay } from "../helpers/fotaq";
+import { actionsOpen, inCell } from "../helpers/lure";
+import { pictureBox } from "../helpers/scummvmPicture";
 
 const ADMIN_NICK = adminNick();
 const ADMIN_PW = adminPassword();
@@ -875,6 +878,113 @@ test.describe("In-chat Arcade", () => {
       await tab.waitForTimeout(3000);
       expect((await canvasPicture(canvas)).equals(before)).toBe(false);
       await shot(tab, "fotaq-look-at-chest");
+
+      await tab.close();
+      await user.page.bringToFront();
+      await user.page.getByTestId("solo-session-end").click();
+      await expect(user.chat.arcadeWindow).toHaveCount(0);
+    } finally {
+      await user.ctx.close();
+    }
+  });
+
+  test("Lure of the Temptress played on a desktop with the mouse (M52)", async ({
+    browser,
+  }) => {
+    test.setTimeout(20 * 60_000);
+    const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
+
+    try {
+      await user.chat.openArcadeFolder();
+      await user.chat.openCategoryOf(
+        user.chat.arcadeFolderWindow,
+        "arcade-game-scummvm_lure",
+      );
+      await user.page
+        .getByTestId("desktop-launcher-window-arcade-adventure")
+        .getByTestId("arcade-game-scummvm_lure")
+        .click();
+      await user.page.getByTestId("solo-game-start-scummvm_lure").click();
+      const popupPromise = user.page.waitForEvent("popup");
+      await user.page.getByTestId("open-tab-confirm-open").click();
+      const tab = await popupPromise;
+      const running = tab.waitForEvent("console", {
+        predicate: (m) => m.text().includes("Running Lure of the Temptress"),
+        timeout: 15 * 60_000,
+      });
+      await tab.waitForLoadState("domcontentloaded");
+      expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
+      await running;
+      const canvas = tab.locator("#canvas");
+      await expect(canvas).toBeVisible();
+      await tab.waitForTimeout(5000);
+      await shot(tab, "lure-title");
+
+      // Esc skips the introduction (one pressed in a fade is lost), into
+      // Diermot's cell; one pressed in the cell asks to quit, N stays.
+      await expect
+        .poll(
+          async () => {
+            if (await inCell(tab)) return true;
+            await hold(tab, "Escape", 150);
+            await tab.waitForTimeout(3000);
+            await hold(tab, "n", 150);
+            await tab.waitForTimeout(1000);
+            return inCell(tab);
+          },
+          { timeout: 3 * 60_000, intervals: [0] },
+        )
+        .toBe(true);
+      await shot(tab, "lure-cell");
+
+      const r = await pictureBox(tab);
+      const at = (fx: number, fy: number) => ({
+        x: r.x + r.width * fx,
+        y: r.y + r.height * fy,
+      });
+      const press = async (
+        p: { x: number; y: number },
+        button: "left" | "right" = "left",
+      ) => {
+        await tab.mouse.move(p.x, p.y);
+        await tab.mouse.down({ button });
+        await tab.waitForTimeout(160);
+        await tab.mouse.up({ button });
+      };
+      // A right click on the floor: Look and Status. The down arrow lights
+      // Status, a left click picks it: the cell's name and what Diermot
+      // carries, in a box over the picture.
+      await press(at(0.5, 0.85), "right");
+      await expect.poll(() => actionsOpen(tab)).toBe(true);
+      await shot(tab, "lure-actions");
+      await hold(tab, "ArrowDown", 150);
+      await tab.waitForTimeout(600);
+      let before = await canvasPicture(canvas);
+      await tab.mouse.down();
+      await tab.waitForTimeout(160);
+      await tab.mouse.up();
+      await expect.poll(() => actionsOpen(tab)).toBe(false);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "lure-status");
+      await press(at(0.5, 0.5));
+      await tab.waitForTimeout(800);
+
+      // A left click walks Diermot to the torch.
+      before = await canvasPicture(canvas);
+      await press(at(0.62, 0.8));
+      await tab.waitForTimeout(3000);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "lure-walked");
+
+      // Esc asks whether to quit; N stays in the cell.
+      before = await canvasPicture(canvas);
+      await hold(tab, "Escape", 150);
+      await tab.waitForTimeout(1200);
+      expect((await canvasPicture(canvas)).equals(before)).toBe(false);
+      await shot(tab, "lure-quit-prompt");
+      await hold(tab, "n", 150);
+      await tab.waitForTimeout(1200);
+      expect(await inCell(tab)).toBe(true);
 
       await tab.close();
       await user.page.bringToFront();
