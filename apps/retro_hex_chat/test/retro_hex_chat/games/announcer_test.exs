@@ -58,6 +58,11 @@ defmodule RetroHexChat.Games.AnnouncerTest do
 
   defp pong(p1, p2, winner), do: %{"score" => %{"p1" => p1, "p2" => p2}, "winner" => winner}
 
+  test "the interval a player's news waits is five minutes unless configured" do
+    assert RetroHexChat.Games.Announcer.interval_ms() ==
+             Application.get_env(:retro_hex_chat, :game_announce_interval_ms, :timer.minutes(5))
+  end
+
   test "a match between two people is said in its channel, the feed and their conversation",
        %{ana: ana, beto: beto} do
     Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.channel("#hex-pong"))

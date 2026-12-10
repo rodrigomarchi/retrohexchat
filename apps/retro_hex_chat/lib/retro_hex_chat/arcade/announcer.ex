@@ -28,9 +28,6 @@ defmodule RetroHexChat.Arcade.Announcer do
   alias RetroHexChat.Services.RegisteredNick
   alias RetroHexChat.Topics
 
-  # `:game_announce_interval_ms` overrides it, as it does for the Retro Games.
-  @interval_ms :timer.minutes(5)
-
   @doc """
   Announce that `session`'s game was just started. Never raises or exits: the
   game is already open in the player's tab, whatever happens to the line
@@ -71,7 +68,7 @@ defmodule RetroHexChat.Arcade.Announcer do
   end
 
   defp just_announced?(session) do
-    interval = Application.get_env(:retro_hex_chat, :game_announce_interval_ms, @interval_ms)
+    interval = GamesAnnouncer.interval_ms()
 
     Queries.announced_since?(
       session,

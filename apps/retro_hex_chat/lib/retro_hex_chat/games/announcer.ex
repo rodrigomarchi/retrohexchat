@@ -40,6 +40,11 @@ defmodule RetroHexChat.Games.Announcer do
   # `:game_announce_interval_ms` overrides it.
   @interval_ms :timer.minutes(5)
 
+  @doc "How long a player's news waits before the same news is said again (`:game_announce_interval_ms`)."
+  @spec interval_ms() :: pos_integer()
+  def interval_ms,
+    do: Application.get_env(:retro_hex_chat, :game_announce_interval_ms, @interval_ms)
+
   @doc "Announce a match just written. Never fails the write it follows."
   @spec announce(GameResult.t()) :: :ok
   def announce(%GameResult{} = result) do
@@ -71,7 +76,7 @@ defmodule RetroHexChat.Games.Announcer do
   # A best that beats the player's last one said in the room is news again at
   # once: the wait keeps rematches out, not a record broken twice.
   defp just_announced?(result) do
-    interval = Application.get_env(:retro_hex_chat, :game_announce_interval_ms, @interval_ms)
+    interval = interval_ms()
     since = DateTime.add(result.finished_at, -interval, :millisecond)
     Queries.announced_since?(result, since) and not beats_announced?(result, since)
   end
