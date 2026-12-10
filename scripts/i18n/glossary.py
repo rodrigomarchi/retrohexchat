@@ -444,6 +444,8 @@ _ROWS = {
     # The DOS Prompt's window: its PC's switch and the program's name.
     "Switch on":    ("Ligar", "Ligar", "Encender", "Allumer", "Einschalten", "Accendi", "Aanzetten", "Włącz", "Включить", "Nyalakan", "電源を入れる", "开机", "開機"),
     "Switch off":   ("Desligar", "Desligar", "Apagar", "Éteindre", "Ausschalten", "Spegni", "Uitzetten", "Wyłącz", "Выключить", "Matikan", "電源を切る", "关机", "關機"),
+    # A sheet's heading over the way a program is started.
+    "How to Open It": ("Como abrir", "Como abrir", "Cómo abrirlo", "Comment l'ouvrir", "So öffnen Sie es", "Come aprirlo", "Zo open je het", "Jak otworzyć", "Как открыть", "Cara membukanya", "開き方", "打开方式", "開啟方式"),
     "DOS Prompt":   ("Prompt do DOS", "Linha de comandos do DOS", "Símbolo del sistema de DOS", "Invite de commandes DOS", "DOS-Eingabeaufforderung", "Prompt di DOS", "DOS-prompt", "Wiersz poleceń DOS", "Командная строка DOS", "Prompt DOS", "DOS プロンプト", "DOS 命令提示符", "DOS 命令提示字元"),
     "Resume":       ("Retomar", "Retomar", "Reanudar", "Reprendre", "Fortsetzen", "Riprendi", "Hervatten", "Wznów", "Продолжить", "Lanjutkan", "再開", "继续", "繼續"),
     "Ignore":       ("Ignorar", "Ignorar", "Ignorar", "Ignorer", "Ignorieren", "Ignora", "Negeren", "Ignoruj", "Игнорировать", "Abaikan", "無視", "忽略", "忽略"),

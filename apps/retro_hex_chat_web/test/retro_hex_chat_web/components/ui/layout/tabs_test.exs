@@ -39,4 +39,15 @@ defmodule RetroHexChatWeb.Components.UI.TabsTest do
     assert Floki.attribute(panel_a, "class") |> hd() =~ "hidden"
     refute Floki.attribute(panel_b, "class") |> hd() =~ "hidden"
   end
+
+  # More tabs than fit run on to further rows, as Windows did, instead of
+  # running off a narrow window.
+  test "a tab bar stays on one row unless told to wrap" do
+    assigns = %{}
+    one_row = rendered_to_string(~H"<.tabs_list>tabs</.tabs_list>")
+    wrapped = rendered_to_string(~H"<.tabs_list wrap>tabs</.tabs_list>")
+
+    refute one_row =~ "flex-wrap"
+    assert wrapped =~ "flex-wrap"
+  end
 end

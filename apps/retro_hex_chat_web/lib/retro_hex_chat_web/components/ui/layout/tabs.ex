@@ -24,8 +24,10 @@ defmodule RetroHexChatWeb.Components.UI.Tabs do
   @doc """
   Tab bar container — holds tab triggers in a flex row.
   Bottom border acts as the separator that active tabs "break through".
+  With `wrap`, more tabs than fit go on to further rows, as Windows did.
   """
   attr :class, :string, default: nil
+  attr :wrap, :boolean, default: false, doc: "let the tabs run on to further rows"
   slot :inner_block, required: true
   attr :rest, :global
 
@@ -35,6 +37,7 @@ defmodule RetroHexChatWeb.Components.UI.Tabs do
       class={
         classes([
           "relative flex items-end gap-0 px-retro-4 pt-retro-6 bg-surface border-b border-border",
+          @wrap && "flex-wrap",
           @class
         ])
       }

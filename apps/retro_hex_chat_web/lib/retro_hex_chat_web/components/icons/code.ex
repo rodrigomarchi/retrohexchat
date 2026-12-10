@@ -331,4 +331,59 @@ defmodule RetroHexChatWeb.Icons.Code do
     </svg>
     """
   end
+
+  # -- DOS text editors: a page of text and a pencil writing on it (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_editors(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_editors(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="4" y="2" width="20" height="26" fill="#000" transform="translate(1,1)" />
+      <rect x="4" y="2" width="20" height="26" fill="#fff" stroke="#000" />
+      <rect x="18" y="2" width="6" height="6" fill="#c0c0c0" stroke="#000" />
+      <rect x="7" y="7" width="9" height="1" fill="#000080" />
+      <rect x="7" y="10" width="13" height="1" fill="#404040" />
+      <rect x="7" y="13" width="11" height="1" fill="#404040" />
+      <rect x="7" y="16" width="13" height="1" fill="#404040" />
+      <rect x="7" y="19" width="6" height="1" fill="#404040" />
+      <rect x="14" y="19" width="2" height="2" fill="#000" />
+      <path d="M17 26 L28 15 L31 18 L20 29 L16 30 Z" fill="#f0c000" stroke="#000" stroke-width="1" />
+      <path d="M26 17 L29 20" stroke="#000" stroke-width="1" />
+      <path d="M16 30 L17 26 L20 29 Z" fill="#e8c8a0" stroke="#000" stroke-width="1" />
+      <rect x="28" y="14" width="2" height="2" fill="#fc5454" stroke="#000" />
+    </svg>
+    """
+  end
+
+  # -- DOS programming: a blue IDE window, its menu bar, and code in colour (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_code(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_code(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="28" height="25" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="3" width="28" height="25" fill="#0000a8" stroke="#000" />
+      <rect x="3" y="4" width="26" height="3" fill="#c0c0c0" />
+      <rect x="4" y="5" width="1" height="1" fill="#c00000" />
+      <rect x="9" y="5" width="1" height="1" fill="#c00000" />
+      <rect x="14" y="5" width="1" height="1" fill="#c00000" />
+      <rect x="19" y="5" width="1" height="1" fill="#c00000" />
+      <rect x="4" y="9" width="24" height="1" fill="#00a8a8" />
+      <rect x="5" y="12" width="7" height="1" fill="#fcfc54" />
+      <rect x="13" y="12" width="6" height="1" fill="#fff" />
+      <rect x="5" y="15" width="5" height="1" fill="#fcfc54" />
+      <rect x="7" y="18" width="8" height="1" fill="#fff" />
+      <rect x="16" y="18" width="7" height="1" fill="#54fc54" />
+      <rect x="5" y="21" width="4" height="1" fill="#fcfc54" />
+      <rect x="10" y="21" width="2" height="2" fill="#fff" />
+      <rect x="3" y="25" width="26" height="2" fill="#c0c0c0" />
+      <rect x="4" y="25" width="2" height="1" fill="#c00000" />
+      <rect x="9" y="25" width="2" height="1" fill="#c00000" />
+    </svg>
+    """
+  end
 end

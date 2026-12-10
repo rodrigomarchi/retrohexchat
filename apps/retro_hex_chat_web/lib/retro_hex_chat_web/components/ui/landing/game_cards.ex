@@ -38,7 +38,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
   def game_screenshot(%{game: %{screenshot: nil}} = assigns) do
     ~H"""
     <div class={classes(["flex aspect-[4/3] items-center justify-center bg-black", @class])}>
-      <Icons.game_icon game_id={@game.id} class="h-16 w-16" />
+      <.item_icon game={@game} class="h-16 w-16" />
     </div>
     """
   end
@@ -59,8 +59,15 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
   attr :game, :map, required: true, doc: "a `RetroHexChatWeb.GameCatalog` game"
 
   attr :path, :string,
-    required: true,
+    default: nil,
     doc: "where the card leads: the game's page, or in the chat the Arcade open on it"
+
+  attr :click, :string,
+    default: nil,
+    doc: "instead of `path`, the event that opens the item's sheet in place"
+
+  attr :value, :string, default: nil, doc: "the `id` sent with `click`"
+  attr :target, :any, default: nil, doc: "the `click` event's target"
 
   attr :heading, :string, default: "h3", doc: "the name's tag, one level below the list's"
   attr :testid, :string, default: nil
@@ -72,6 +79,21 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
   two to a row on a phone, and the picture is what a reader picks by.
   """
   @spec game_card(map()) :: Phoenix.LiveView.Rendered.t()
+  def game_card(%{click: click} = assigns) when is_binary(click) do
+    ~H"""
+    <button
+      type="button"
+      phx-click={@click}
+      phx-value-id={@value}
+      phx-target={@target}
+      class="block h-full w-full text-left text-inherit"
+      data-testid={@testid || "game-card-#{@game.slug}"}
+    >
+      <.game_card_body game={@game} heading={@heading} />
+    </button>
+    """
+  end
+
   def game_card(assigns) do
     ~H"""
     <.link
@@ -79,19 +101,48 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
       class="block h-full no-underline text-inherit"
       data-testid={@testid || "game-card-#{@game.slug}"}
     >
-      <.card class="h-full">
-        <.game_screenshot game={@game} />
-        <.card_header class="gap-retro-6 p-retro-8 pb-retro-4">
-          <:icon><Icons.game_icon game_id={@game.id} class="h-4 w-4" /></:icon>
-          <.dynamic tag={@heading} class="text-sm font-bold leading-tight tracking-tight">
-            {@game.name}
-          </.dynamic>
-        </.card_header>
-        <.card_content class="px-retro-8 pb-retro-8">
-          <.card_description class="text-xs">{@game.tagline}</.card_description>
-        </.card_content>
-      </.card>
+      <.game_card_body game={@game} heading={@heading} />
     </.link>
+    """
+  end
+
+  attr :game, :map, required: true
+  attr :heading, :string, required: true
+
+  defp game_card_body(assigns) do
+    ~H"""
+    <.card class="h-full">
+      <.game_screenshot game={@game} />
+      <.card_header class="gap-retro-6 p-retro-8 pb-retro-4">
+        <:icon><.item_icon game={@game} class="h-4 w-4" /></:icon>
+        <.dynamic tag={@heading} class="text-sm font-bold leading-tight tracking-tight">
+          {@game.name}
+        </.dynamic>
+      </.card_header>
+      <.card_content class="px-retro-8 pb-retro-8">
+        <.card_description class="text-xs">{@game.tagline}</.card_description>
+      </.card_content>
+    </.card>
+    """
+  end
+
+  attr :game, :map, required: true
+  attr :class, :string, default: nil
+
+  @doc """
+  An item's icon: one named by the item (`icon:`, a DOS program's category),
+  else the game's own.
+  """
+  @spec item_icon(map()) :: Phoenix.LiveView.Rendered.t()
+  def item_icon(%{game: %{icon: icon}} = assigns) when is_atom(icon) and not is_nil(icon) do
+    ~H"""
+    {apply(Icons, @game.icon, [%{class: @class}])}
+    """
+  end
+
+  def item_icon(assigns) do
+    ~H"""
+    <Icons.game_icon game_id={@game.id} class={@class} />
     """
   end
 

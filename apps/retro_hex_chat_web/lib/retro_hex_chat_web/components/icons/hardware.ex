@@ -463,4 +463,92 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  # -- DOS games: a 3½-inch floppy disk with a red-ball joystick in front of it (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="22" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="22" height="22" fill="#1c1c94" stroke="#000" />
+      <rect x="3" y="3" width="20" height="1" fill="#4848c8" />
+      <rect x="7" y="2" width="11" height="8" fill="#c0c0c0" stroke="#000" />
+      <rect x="8" y="3" width="9" height="1" fill="#fff" />
+      <rect x="13" y="3" width="2" height="6" fill="#1c1c94" />
+      <rect x="5" y="13" width="16" height="10" fill="#fff" stroke="#000" />
+      <rect x="7" y="15" width="12" height="1" fill="#c00000" />
+      <rect x="7" y="17" width="9" height="1" fill="#808080" />
+      <rect x="7" y="19" width="11" height="1" fill="#808080" />
+      <rect x="16" y="25" width="14" height="5" fill="#000" transform="translate(1,1)" />
+      <rect x="16" y="25" width="14" height="5" fill="#303030" stroke="#000" />
+      <rect x="17" y="26" width="12" height="1" fill="#686868" />
+      <rect x="26" y="27" width="2" height="1" fill="#fc5454" />
+      <rect x="21" y="17" width="2" height="9" fill="#a0a0a0" stroke="#000" />
+      <circle cx="22" cy="15" r="3.5" fill="#e00000" stroke="#000" />
+      <rect x="20" y="13" width="2" height="1" fill="#ff9c9c" />
+    </svg>
+    """
+  end
+
+  # -- DOS desktops and menus: OpenGEM's olive screen, a window, its disks and the pointer (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_desktops(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_desktops(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="28" height="24" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="3" width="28" height="24" fill="#a8a850" stroke="#000" />
+      <rect x="3" y="4" width="26" height="3" fill="#fff" />
+      <rect x="4" y="5" width="3" height="1" fill="#000" />
+      <rect x="9" y="5" width="5" height="1" fill="#000" />
+      <rect x="16" y="5" width="3" height="1" fill="#000" />
+      <rect x="5" y="10" width="14" height="12" fill="#fff" stroke="#000" />
+      <rect x="6" y="11" width="12" height="2" fill="#000" />
+      <rect x="7" y="15" width="3" height="2" fill="#808080" />
+      <rect x="12" y="15" width="3" height="2" fill="#808080" />
+      <rect x="7" y="19" width="3" height="2" fill="#808080" />
+      <rect x="23" y="10" width="5" height="4" fill="#fff" stroke="#000" />
+      <rect x="24" y="11" width="2" height="1" fill="#000" />
+      <rect x="23" y="16" width="5" height="4" fill="#fff" stroke="#000" />
+      <rect x="24" y="17" width="2" height="1" fill="#000" />
+      <path
+        d="M16 17 V27 L18.5 24.5 L20.5 29 L22.2 28.2 L20.3 23.8 H23.6 Z"
+        fill="#fff"
+        stroke="#000"
+        stroke-width="1"
+      />
+    </svg>
+    """
+  end
+
+  # -- DOS tools: a red toolbox, a wrench and a screwdriver sticking out of it (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_tools(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_tools(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="5" y="4" width="4" height="11" fill="#a0a0a0" stroke="#000" />
+      <rect x="4" y="2" width="6" height="4" fill="#a0a0a0" stroke="#000" />
+      <rect x="6" y="2" width="2" height="2" fill="#000" />
+      <rect x="22" y="9" width="2" height="6" fill="#c0c0c0" stroke="#000" />
+      <rect x="21" y="3" width="4" height="7" fill="#f0c000" stroke="#000" />
+      <rect x="22" y="4" width="1" height="5" fill="#fce878" />
+      <path d="M12.5 11 V7.5 H19.5 V11" fill="none" stroke="#000" stroke-width="2" />
+      <path d="M13.5 11 V8.5 H18.5 V11" fill="none" stroke="#808080" stroke-width="0.6" />
+      <rect x="2" y="14" width="28" height="15" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="14" width="28" height="15" fill="#c00000" stroke="#000" />
+      <rect x="1" y="11" width="30" height="5" fill="#e83030" stroke="#000" />
+      <rect x="2" y="12" width="28" height="1" fill="#ff8080" />
+      <rect x="14" y="15" width="4" height="4" fill="#c0c0c0" stroke="#000" />
+      <rect x="3" y="27" width="26" height="1" fill="#800000" />
+    </svg>
+    """
+  end
 end

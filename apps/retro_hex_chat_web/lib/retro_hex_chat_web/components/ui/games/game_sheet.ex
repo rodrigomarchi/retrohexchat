@@ -11,9 +11,7 @@ defmodule RetroHexChatWeb.Components.UI.GameSheet do
 
   import RetroHexChatWeb.Components.UI.Keycap
   import RetroHexChatWeb.Components.UI.Badge
-  import RetroHexChatWeb.Components.UI.Landing.GameCards, only: [game_screenshot: 1]
-
-  alias RetroHexChatWeb.Icons
+  import RetroHexChatWeb.Components.UI.Landing.GameCards, only: [game_screenshot: 1, item_icon: 1]
 
   attr :game, :map, required: true, doc: "a `RetroHexChatWeb.GameCatalog` arcade game"
   attr :heading, :string, default: "h2", doc: "the name's tag: the public page's h1"
@@ -22,13 +20,14 @@ defmodule RetroHexChatWeb.Components.UI.GameSheet do
   attr :rest, :global
 
   slot :actions, doc: "the ways in, beside the name"
+  slot :how, doc: "how the item is opened, under what it is (a DOS program's command)"
 
   @spec game_sheet(map()) :: Phoenix.LiveView.Rendered.t()
   def game_sheet(assigns) do
     ~H"""
     <div class={classes(["flex flex-col gap-retro-10", @class])} {@rest}>
       <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.game_icon game_id={@game.id} class="h-12 w-12 flex-shrink-0" />
+        <.item_icon game={@game} class="h-12 w-12 flex-shrink-0" />
         <div class="min-w-[12rem] flex-1 space-y-retro-2">
           <.dynamic tag={@heading} id={@heading_id} class="text-lg font-bold leading-tight text-text">
             {@game.name}
@@ -54,6 +53,11 @@ defmodule RetroHexChatWeb.Components.UI.GameSheet do
           </p>
         </fieldset>
       </div>
+
+      <fieldset :if={@how != []} class="retro-fieldset min-w-0 p-retro-8" data-testid="game-how">
+        <legend class="px-retro-4 text-xs font-bold">{dgettext("games", "How to Open It")}</legend>
+        {render_slot(@how)}
+      </fieldset>
 
       <div
         :if={@game.keys != [] or @game.tips != []}
@@ -107,10 +111,12 @@ defmodule RetroHexChatWeb.Components.UI.GameSheet do
         </legend>
         <p class="mb-retro-6 text-sm leading-relaxed">{@game.license.data}</p>
         <p class="mb-retro-6 text-sm leading-relaxed">
-          {dgettext("games", "Engine: %{engine}, under the %{license}.",
-            engine: @game.license.engine,
-            license: @game.license.engine_license
-          )}
+          <span :if={@game.license[:engine]}>
+            {dgettext("games", "Engine: %{engine}, under the %{license}.",
+              engine: @game.license.engine,
+              license: @game.license.engine_license
+            )}
+          </span>
           <.link
             href={@game.license.source_url}
             target="_blank"
