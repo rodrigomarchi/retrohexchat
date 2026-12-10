@@ -1883,6 +1883,7 @@ msgstr "Wejdź na kanał czatu, aby czytać i wysyłać wiadomości. Jeśli kana
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_cs.html.heex:67
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:39
@@ -1993,6 +1994,7 @@ msgstr "Ukryj wiadomości od wybranego użytkownika. Ignorowany użytkownik nie 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_cs.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:25
@@ -2532,6 +2534,7 @@ msgstr "Głównych administratorów nie można zdegradować poleceniami"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_cs.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:33
@@ -2612,6 +2615,7 @@ msgstr "Zaplanuj wykonanie polecenia po upływie czasu, opcjonalnie powtarzając
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_cs.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:61
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:41
@@ -2801,6 +2805,7 @@ msgstr "Podpolecenia"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_cs.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:7
@@ -5616,6 +5621,7 @@ msgid "Draw on a grid of 32, 64 or 128 pixels a side in the sixteen chat colours
 msgstr "Rysuj na siatce 32, 64 lub 128 pikseli na bok w szesnastu kolorach czatu"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #, elixir-autogen, elixir-format
@@ -5678,6 +5684,7 @@ msgid "Use a pencil, lines, rectangles, ellipses, a fill and an eraser, with und
 msgstr "Korzystaj z ołówka, linii, prostokątów, elips, wypełnienia i gumki, z możliwością cofania i ponawiania"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #, elixir-autogen, elixir-format
@@ -5749,3 +5756,44 @@ msgstr "Możesz prowadzić sesje z kilkoma osobami naraz. Prośba o drugą sesj�
 #, elixir-autogen, elixir-format
 msgid "Joining a channel you are already in switches to it, as clicking it in the conversation list does"
 msgstr "Dołączenie do kanału, w którym już jesteś, przełącza na niego, tak jak kliknięcie go na liście rozmów"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "/dos"
+msgstr "/dos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "DOS Prompt"
+msgstr "Wiersz poleceń DOS"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
+msgstr "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
+msgstr "Otwiera okno Prompt DOS lub wprowadza je do przodu, gdy jest już otwarte - to samo okno Uruchom > Akcesoria > DOS Prompt otwiera. PC zaczyna się po naciśnięciu Włącz."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
+msgstr "Otwiera DOS Prompt: komputer, który uruchamia FreeDOS w przeglądarce, z programami DOS, grami i językami programowania."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play the DOS games on the PC: type GAMES at the prompt for the list"
+msgstr "Zagraj w gry DOS na komputerze PC: wpisz GAMES na początku listy"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "Use the classic tools: an editor, a file manager, archivers"
+msgstr "Użyj klasycznych narzędzi: edytora, menedżera plików, archiwistów"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
+msgstr "Napisz programy w Free Pascal, C, BASIC lub montaż i uruchom je na miejscu"

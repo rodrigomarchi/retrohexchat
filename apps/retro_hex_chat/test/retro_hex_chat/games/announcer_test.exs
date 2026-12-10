@@ -59,7 +59,7 @@ defmodule RetroHexChat.Games.AnnouncerTest do
   defp pong(p1, p2, winner), do: %{"score" => %{"p1" => p1, "p2" => p2}, "winner" => winner}
 
   test "the interval a player's news waits is five minutes unless configured" do
-    assert RetroHexChat.Games.Announcer.interval_ms() ==
+    assert Announcer.interval_ms() ==
              Application.get_env(:retro_hex_chat, :game_announce_interval_ms, :timer.minutes(5))
   end
 

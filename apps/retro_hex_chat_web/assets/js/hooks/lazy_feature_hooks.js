@@ -133,6 +133,12 @@ export const lazyFeatureHooks = {
     serverEvents: [],
     reason: "Hex Radio's player, equalizer and spectrum are only needed once its window opens.",
   }),
+  DosHook: lazyFeatureHook({
+    name: "DosHook",
+    loader: () => import("./dos/dos_hook"),
+    serverEvents: [],
+    reason: "The DOS Prompt's screen: the window's switch waits for it (dos_ready).",
+  }),
   HexPlayerHook: lazyFeatureHook({
     name: "HexPlayerHook",
     loader: () => import("./hex_player/hex_player_hook"),

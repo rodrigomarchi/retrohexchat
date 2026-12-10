@@ -385,4 +385,36 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  # -- DOS Prompt: a beige PC monitor showing C:\> and a cursor (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="28" height="22" fill="#d8d0b8" stroke="#000" />
+      <rect x="5" y="5" width="22" height="15" fill="#000" stroke="#808080" />
+      <rect x="7" y="8" width="3" height="1" fill="#c0c0c0" />
+      <rect x="7" y="9" width="1" height="3" fill="#c0c0c0" />
+      <rect x="7" y="12" width="3" height="1" fill="#c0c0c0" />
+      <rect x="11" y="9" width="1" height="1" fill="#c0c0c0" />
+      <rect x="11" y="12" width="1" height="1" fill="#c0c0c0" />
+      <rect x="13" y="8" width="1" height="1" fill="#c0c0c0" />
+      <rect x="14" y="9" width="1" height="2" fill="#c0c0c0" />
+      <rect x="15" y="11" width="1" height="2" fill="#c0c0c0" />
+      <rect x="17" y="8" width="1" height="1" fill="#c0c0c0" />
+      <rect x="18" y="9" width="1" height="1" fill="#c0c0c0" />
+      <rect x="19" y="10" width="1" height="1" fill="#c0c0c0" />
+      <rect x="18" y="11" width="1" height="1" fill="#c0c0c0" />
+      <rect x="17" y="12" width="1" height="1" fill="#c0c0c0" />
+      <rect x="21" y="12" width="3" height="1" fill="#fff" />
+      <rect x="25" y="21" width="2" height="1" fill="#00c000" />
+      <rect x="12" y="25" width="8" height="2" fill="#a8a088" stroke="#000" />
+      <rect x="7" y="27" width="18" height="3" fill="#d8d0b8" stroke="#000" />
+    </svg>
+    """
+  end
 end

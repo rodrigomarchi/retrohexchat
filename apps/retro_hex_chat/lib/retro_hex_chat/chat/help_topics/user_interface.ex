@@ -576,6 +576,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-dos-prompt",
+        title: dgettext("help", "DOS Prompt"),
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "dos",
+          "/dos",
+          "freedos",
+          dgettext("help", "command prompt"),
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_dos,
+        description:
+          dgettext(
+            "help",
+            "A PC running FreeDOS in a window: DOS programs, games and programming languages, started afresh each time."
+          )
+      },
+      %{
         id: "ui-hex-radio",
         title: "Hex Radio",
         category: dgettext("help", "User Interface"),

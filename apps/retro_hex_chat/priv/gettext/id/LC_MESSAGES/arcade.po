@@ -708,6 +708,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Kamu harus terdaftar untuk memainkan game arcade"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
+#: lib/retro_hex_chat/dos/digest.ex:49
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -719,7 +720,7 @@ msgid "Yesterday, %{game} was started once by %{players}."
 msgid_plural "Yesterday, %{game} was started %{count} times by %{players}."
 msgstr[0] "Kemarin, %{game} dimulai %{count} kali oleh %{players}."
 
-#: lib/retro_hex_chat/arcade/announcer.ex:89
+#: lib/retro_hex_chat/arcade/announcer.ex:86
 #, elixir-autogen, elixir-format
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname} memulai permainan %{game}"
@@ -1630,3 +1631,14 @@ msgstr "Kamu adalah kepala sebuah desa di Polandia, dan calon suami putrimu kabu
 msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
+
+#: lib/retro_hex_chat/dos/announcer.ex:41
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DOS PC"
+msgstr "%{nickname} diaktifkan PC DOS"
+
+#: lib/retro_hex_chat/dos/digest.ex:43
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
+msgstr[0] "Kemarin, DOS PC diaktifkan %{count} kali oleh %{players}."

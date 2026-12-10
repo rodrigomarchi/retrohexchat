@@ -165,6 +165,7 @@ defmodule RetroHexChatWeb.Icons.Registry do
     {:icon_server, RetroHexChatWeb.Icons.Hardware},
     {:icon_memory, RetroHexChatWeb.Icons.Hardware},
     {:icon_cpu, RetroHexChatWeb.Icons.Hardware},
+    {:icon_dos, RetroHexChatWeb.Icons.Hardware},
     {:icon_plug, RetroHexChatWeb.Icons.Hardware},
     {:icon_table_grid, RetroHexChatWeb.Icons.Hardware},
     {:icon_database, RetroHexChatWeb.Icons.Hardware},

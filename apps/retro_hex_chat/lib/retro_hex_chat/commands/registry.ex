@@ -53,6 +53,7 @@ defmodule RetroHexChat.Commands.Registry do
     "query" => RetroHexChat.Commands.Handlers.Query,
     "quit" => RetroHexChat.Commands.Handlers.Quit,
     "radio" => RetroHexChat.Commands.Handlers.Radio,
+    "dos" => RetroHexChat.Commands.Handlers.Dos,
     "setmotd" => RetroHexChat.Commands.Handlers.SetMotd,
     "setwelcome" => RetroHexChat.Commands.Handlers.SetWelcome,
     "slow" => RetroHexChat.Commands.Handlers.Slow,

@@ -20,34 +20,23 @@ defmodule RetroHexChatWeb.App.ArcadeGameController do
   inactivity timeout the `SoloSessionServer` already keeps — and never because a
   window vanished.
 
-  It asks what the arcade inside the chat asks: a signed-in, identified
-  nickname. Anybody else — a visitor, a session that never proved its name —
-  lands in the chat with the sign-in window open on games, and comes back to
-  the game in the chat's arcade once signed in. A banned nickname goes where a
-  ban always sends it.
+  It asks what the arcade inside the chat asks (`IdentifiedRedirect`): a
+  visitor lands in the chat with the sign-in window open on games, and comes
+  back to the game in the chat's arcade once signed in.
   """
   use RetroHexChatWeb, :controller
 
   alias RetroHexChat.Arcade
+  alias RetroHexChatWeb.App.IdentifiedRedirect
   alias RetroHexChatWeb.App.Paths
-  alias RetroHexChatWeb.App.SessionNickname
 
   @spec show(Plug.Conn.t(), map()) :: Plug.Conn.t()
   def show(conn, %{"game" => game_id}) do
-    session = get_session(conn)
-
-    case SessionNickname.resolve(session) do
-      {:ok, nickname} ->
-        if SessionNickname.identified?(session, nickname),
-          do: open_game(conn, game_id),
-          else: ask_to_sign_in(conn, game_id)
-
-      :banned ->
-        redirect(conn, to: ~p"/connect?reason=banned")
-
-      :visitor ->
-        ask_to_sign_in(conn, game_id)
-    end
+    # Not looked up first: whether the game exists is the arcade's to say, to
+    # somebody allowed to ask.
+    IdentifiedRedirect.redirect(conn, :games, Paths.chat_arcade_path(game_id), fn conn ->
+      open_game(conn, game_id)
+    end)
   end
 
   defp open_game(conn, game_id) do
@@ -60,11 +49,5 @@ defmodule RetroHexChatWeb.App.ArcadeGameController do
         # address that names nothing should not be an oracle for what exists.
         redirect(conn, to: Paths.chat_path())
     end
-  end
-
-  # Not looked up first: whether the game exists is the arcade's to say, to
-  # somebody allowed to ask.
-  defp ask_to_sign_in(conn, game_id) do
-    redirect(conn, to: Paths.visitor_sign_in_path(:games, Paths.chat_arcade_path(game_id)))
   end
 end

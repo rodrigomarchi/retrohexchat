@@ -167,6 +167,10 @@ defmodule RetroHexChatWeb.Router do
     # `arcade` is a reserved word inside the game namespace, not a game id.
     get "/play/arcade/:game", ArcadeGameController, :show
 
+    # The DOS Prompt's address, declared before `live "/play/:game"`: `dos` is
+    # not a Retro Game.
+    get "/play/dos", DosController, :show
+
     # `/chat`, which bookmarks, notifications and share cards still carry:
     # answered with a permanent redirect to the desktop's home or a channel's
     # own address.

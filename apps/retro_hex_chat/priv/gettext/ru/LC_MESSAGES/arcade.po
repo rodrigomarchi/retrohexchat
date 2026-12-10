@@ -711,6 +711,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Чтобы играть в аркадные игры, нужно зарегистрироваться"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
+#: lib/retro_hex_chat/dos/digest.ex:49
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -726,7 +727,7 @@ msgstr[0] "Вчера игрок %{players} один раз запустил и�
 msgstr[1] "Вчера игру %{game} запускали %{count} раза: %{players}."
 msgstr[2] "Вчера игру %{game} запускали %{count} раз: %{players}."
 
-#: lib/retro_hex_chat/arcade/announcer.ex:89
+#: lib/retro_hex_chat/arcade/announcer.ex:86
 #, elixir-autogen, elixir-format
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname} запустил игру %{game}"
@@ -1637,3 +1638,16 @@ msgstr "Вы — староста польской деревни, и жених
 msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
+
+#: lib/retro_hex_chat/dos/announcer.ex:41
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DOS PC"
+msgstr "%{nickname} включен в DOS PC"
+
+#: lib/retro_hex_chat/dos/digest.ex:43
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
+msgstr[0] "Вчера DOS PC был включен %{players}."
+msgstr[1] "Вчера ПК DOS был включен %{count} раза %{players}."
+msgstr[2] "Вчера ПК DOS %{count} раз был включен %{players}."

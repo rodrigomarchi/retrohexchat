@@ -50,6 +50,19 @@ defmodule RetroHexChat.Chat.HelpTopicsTest do
     end
   end
 
+  describe "DOS Prompt topics" do
+    test "/dos and the window each have a topic, pointing at each other" do
+      cmd = HelpTopics.get_topic("cmd-dos")
+      ui = HelpTopics.get_topic("ui-dos-prompt")
+
+      assert cmd.title == "/dos"
+      assert cmd.icon == :icon_dos
+      assert ui.icon == :icon_dos
+      assert "/dos" in ui.keywords
+      assert HelpTopics.search("freedos") |> Enum.map(& &1.id) |> Enum.member?("ui-dos-prompt")
+    end
+  end
+
   describe "get_topic/1" do
     test "returns a topic by id" do
       topic = HelpTopics.get_topic("welcome")

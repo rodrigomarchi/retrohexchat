@@ -709,6 +709,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Musisz być zarejestrowany, aby grać w gry arcade"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
+#: lib/retro_hex_chat/dos/digest.ex:49
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -724,7 +725,7 @@ msgstr[0] "Wczoraj w grę %{game} zagrano raz: %{players}."
 msgstr[1] "Wczoraj w grę %{game} zagrano %{count} razy: %{players}."
 msgstr[2] "Wczoraj w grę %{game} zagrano %{count} razy: %{players}."
 
-#: lib/retro_hex_chat/arcade/announcer.ex:89
+#: lib/retro_hex_chat/arcade/announcer.ex:86
 #, elixir-autogen, elixir-format
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname} rozpoczął grę %{game}"
@@ -1635,3 +1636,16 @@ msgstr "Jesteś sołtysem polskiej wsi, a narzeczony twojej córki uciekł sprze
 msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
+
+#: lib/retro_hex_chat/dos/announcer.ex:41
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DOS PC"
+msgstr "%{nickname} włączył komputer DOS"
+
+#: lib/retro_hex_chat/dos/digest.ex:43
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
+msgstr[0] "Wczoraj komputer DOS został włączony raz przez %{players}."
+msgstr[1] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
+msgstr[2] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."

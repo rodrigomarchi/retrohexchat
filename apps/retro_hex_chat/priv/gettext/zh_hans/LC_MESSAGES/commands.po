@@ -1055,7 +1055,7 @@ msgstr "将用户添加到你的通知列表"
 msgid "Add an auto-respond rule"
 msgstr "添加自动响应规则"
 
-#: lib/retro_hex_chat/commands/registry.ex:80
+#: lib/retro_hex_chat/commands/registry.ex:81
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "高级"
@@ -1099,7 +1099,7 @@ msgstr "封禁"
 msgid "Ban user from channel"
 msgstr "将用户从频道中封禁"
 
-#: lib/retro_hex_chat/commands/registry.ex:76
+#: lib/retro_hex_chat/commands/registry.ex:77
 #, elixir-autogen, elixir-format
 msgid "Basics"
 msgstr "基础"
@@ -1143,7 +1143,7 @@ msgstr ""
 "Allowed characters: letters, numbers, [ ] \\ ^ _ ` { | } and hyphens.\n"
 "Cannot change to your current nickname or one already in use."
 
-#: lib/retro_hex_chat/commands/registry.ex:77
+#: lib/retro_hex_chat/commands/registry.ex:78
 #, elixir-autogen, elixir-format
 msgid "Channel"
 msgstr "频道"
@@ -1219,7 +1219,7 @@ msgstr "清除你的整个自动加入列表"
 msgid "Command name to view detailed help"
 msgstr "要查看详细帮助的命令名称"
 
-#: lib/retro_hex_chat/commands/registry.ex:79
+#: lib/retro_hex_chat/commands/registry.ex:80
 #, elixir-autogen, elixir-format
 msgid "Configuration"
 msgstr "配置"
@@ -2541,7 +2541,7 @@ msgstr "用法:/whois <nickname>"
 msgid "Usage: /whowas <nickname>"
 msgstr "用法:/whowas <nickname>"
 
-#: lib/retro_hex_chat/commands/registry.ex:78
+#: lib/retro_hex_chat/commands/registry.ex:79
 #, elixir-autogen, elixir-format
 msgid "User"
 msgstr "用户"
@@ -3705,3 +3705,13 @@ msgstr "[BotService] 图片的行号从 1 到 %{max},或者从 2.1 到 %{picture
 #, elixir-autogen, elixir-format
 msgid "[BotService] Usage: %{set} (%{second} for a second picture), or %{clear}"
 msgstr "[BotService] 用法:%{set}(%{second} 用于第二张图片),或 %{clear}"
+
+#: lib/retro_hex_chat/commands/handlers/dos.ex:14
+#, elixir-autogen, elixir-format
+msgid "Open the DOS Prompt, a PC running FreeDOS in your browser."
+msgstr "打开 DOS 提示, 一个在您的浏览器中运行 FreeDOS 的 PC 。"
+
+#: lib/retro_hex_chat/commands/handlers/dos.ex:16
+#, elixir-autogen, elixir-format
+msgid "Open the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages. Nothing is saved when it is switched off."
+msgstr "打开 DOS 提示:一个将 FreeDOS 放在浏览器中的PC, 带有 DOS 程序, 游戏和编程语言. 关机时什么也救不了"

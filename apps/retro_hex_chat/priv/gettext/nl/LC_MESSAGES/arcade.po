@@ -711,6 +711,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Je moet geregistreerd zijn om arcadespellen te spelen"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
+#: lib/retro_hex_chat/dos/digest.ex:49
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -724,7 +725,7 @@ msgid_plural "Yesterday, %{game} was started %{count} times by %{players}."
 msgstr[0] "Gisteren is %{game} één keer gestart door %{players}."
 msgstr[1] "Gisteren is %{game} %{count} keer gestart door %{players}."
 
-#: lib/retro_hex_chat/arcade/announcer.ex:89
+#: lib/retro_hex_chat/arcade/announcer.ex:86
 #, elixir-autogen, elixir-format
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname} heeft het spel %{game} gestart"
@@ -1635,3 +1636,15 @@ msgstr "Je bent het hoofd van een Pools dorp en de bruidegom van je dochter is w
 msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
+
+#: lib/retro_hex_chat/dos/announcer.ex:41
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DOS PC"
+msgstr "%{nickname} ingeschakeld op de DOS-pc"
+
+#: lib/retro_hex_chat/dos/digest.ex:43
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
+msgstr[0] "Gisteren werd de DOS PC eenmaal ingeschakeld door %{players}."
+msgstr[1] "Gisteren werd de DOS PC %{count} keer ingeschakeld door %{players}."

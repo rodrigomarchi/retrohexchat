@@ -441,6 +441,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         description: dgettext("help", "Open Hex Radio, the internet radio player.")
       },
       %{
+        id: "cmd-dos",
+        title: "/dos",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["dos", "freedos", dgettext("help", "DOS Prompt"), dgettext("help", "retro PC")],
+        icon: :icon_dos,
+        description:
+          dgettext("help", "Open the DOS Prompt, a PC running FreeDOS in your browser.")
+      },
+      %{
         id: "cmd-popups",
         title: "/popups",
         category: dgettext("help", "Automation"),

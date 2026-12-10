@@ -441,6 +441,10 @@ _ROWS = {
     "Full screen":  ("Tela cheia", "Ecrã inteiro", "Pantalla completa", "Plein écran", "Vollbild", "Schermo intero", "Volledig scherm", "Pełny ekran", "Во весь экран", "Layar penuh", "全画面", "全屏", "全螢幕"),
     "Leave full screen": ("Sair da tela cheia", "Sair do ecrã inteiro", "Salir de pantalla completa", "Quitter le plein écran", "Vollbild beenden", "Esci da schermo intero", "Volledig scherm verlaten", "Zamknij pełny ekran", "Выйти из полноэкранного режима", "Keluar dari layar penuh", "全画面を終了", "退出全屏", "結束全螢幕"),
     "Menu (Esc)":   ("Menu (Esc)", "Menu (Esc)", "Menú (Esc)", "Menu (Échap)", "Menü (Esc)", "Menu (Esc)", "Menu (Esc)", "Menu (Esc)", "Меню (Esc)", "Menu (Esc)", "メニュー (Esc)", "菜单 (Esc)", "選單 (Esc)"),
+    # The DOS Prompt's window: its PC's switch and the program's name.
+    "Switch on":    ("Ligar", "Ligar", "Encender", "Allumer", "Einschalten", "Accendi", "Aanzetten", "Włącz", "Включить", "Nyalakan", "電源を入れる", "开机", "開機"),
+    "Switch off":   ("Desligar", "Desligar", "Apagar", "Éteindre", "Ausschalten", "Spegni", "Uitzetten", "Wyłącz", "Выключить", "Matikan", "電源を切る", "关机", "關機"),
+    "DOS Prompt":   ("Prompt do DOS", "Linha de comandos do DOS", "Símbolo del sistema de DOS", "Invite de commandes DOS", "DOS-Eingabeaufforderung", "Prompt di DOS", "DOS-prompt", "Wiersz poleceń DOS", "Командная строка DOS", "Prompt DOS", "DOS プロンプト", "DOS 命令提示符", "DOS 命令提示字元"),
     "Resume":       ("Retomar", "Retomar", "Reanudar", "Reprendre", "Fortsetzen", "Riprendi", "Hervatten", "Wznów", "Продолжить", "Lanjutkan", "再開", "继续", "繼續"),
     "Ignore":       ("Ignorar", "Ignorar", "Ignorar", "Ignorer", "Ignorieren", "Ignora", "Negeren", "Ignoruj", "Игнорировать", "Abaikan", "無視", "忽略", "忽略"),
     "React":        ("Reagir", "Reagir", "Reaccionar", "Réagir", "Reagieren", "Reagisci", "Reageren", "Zareaguj", "Отреагировать", "Bereaksi", "リアクション", "回应", "回應"),
@@ -983,6 +987,8 @@ _CONTEXT_ROWS = {
     # The reader's own tab in a game's home: never the pronoun in a sentence.
     ("player", "You"): ("Você", "Você", "Tú", "Vous", "Du", "Tu", "Jij", "Ty", "Вы", "Kamu", "あなた", "你", "你"),
     # Hex Radio's own Play and Stopped: a station, never a game or a bot.
+    # The DOS Prompt's PC starting again, never a game starting over.
+    ("dos", "Restart"): ("Reiniciar", "Reiniciar", "Reiniciar", "Redémarrer", "Neu starten", "Riavvia", "Opnieuw opstarten", "Uruchom ponownie", "Перезагрузить", "Mulai ulang", "再起動", "重启", "重新啟動"),
     ("radio", "Play"): ("Tocar", "Tocar", "Reproducir", "Lire", "Abspielen", "Riproduci", "Afspelen", "Odtwórz", "Воспроизвести", "Putar", "再生", "播放", "播放"),
     ("radio", "Stopped"): ("Parado", "Parado", "Detenido", "Arrêté", "Gestoppt", "Fermo", "Gestopt", "Zatrzymano", "Остановлено", "Berhenti", "停止中", "已停止", "已停止"),
     # The Enter key, never going in: the help's bare "Enter" came back as

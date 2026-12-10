@@ -487,6 +487,7 @@ msgstr "セクション"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -3484,6 +3485,7 @@ msgstr "ファイル、編集、表示"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "塗りつぶし: つながっている同じ色のピクセルをすべて塗ります"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3749,3 +3751,98 @@ msgstr "スマホでは、画面上のウィンドウのボタンには名前が
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
 msgstr "「ファイル > チャンネルに投稿…」では、チャンネルに表示されるとおりのアートを確認できます。アートは1つのブロックとして届き、すべての文字がそれぞれの桁に収まります。画面が狭い場合は、ブロックが画面の端で切れます。「編集 > コピー」を使うと、色コードを含めたままアートをクリップボードにコピーできます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "At the Prompt"
+msgstr "プロンプトで"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Click the screen to type in it; click the PC's screen again to capture the mouse for a program that uses one"
+msgstr "画面をクリックして入力します。PCの画面をもう一度クリックして、マウスを1つのプログラムにキャプチャします。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Each program downloads the first time it is used, so its first start takes longer"
+msgstr "各プログラムが初めてダウンロードされるので、初回起動が長い"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "Full screen shows only the PC's screen; Esc leaves it"
+msgstr "フルスクリーンはPCの画面だけを示しています。 Escはそれを残します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "GAMES lists the games and the word that starts each one"
+msgstr "GAMES lists the games and the word that starts each one"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "GEM starts OpenGEM, a desktop with windows and a mouse"
+msgstr "GEMは、Windowsとマウスを備えたデスクトップであるOpenGEMを起動します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "HELP opens FreeDOS's own help about its commands"
+msgstr "HELP は FreeDOS のコマンドに関する独自のヘルプを開く"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "MENU opens a menu of the programs on the PC"
+msgstr "メニューは、PC上でプログラムのメニューを開きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Minimize the window and the PC keeps running; close it and the PC is switched off, after asking"
+msgstr "ウィンドウを最小化し、PCが実行し続ける; 閉じると、PCはオフに切り替えられます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you write on the PC is lost when it is switched off, restarted or the page is left"
+msgstr "何も保存されません: PC上で書き込みがオフ、再起動、またはページが残っているときに失われるもの"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Open in a tab starts it in a browser tab of its own, which is the better choice on a slow computer"
+msgstr "タブで開くことは、ブラウザタブで始まり、それは遅いコンピュータでより良い選択です"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Restart starts the PC again, after asking"
+msgstr "再びPCを再起動し、要求した後"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Switch on starts the PC inside the window; after a few seconds it stops at the C:\\> prompt"
+msgstr "ウィンドウ内のPCを起動します。数秒後にC:\\>プロンプトで停止します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open it from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
+msgstr "DOS Promptは、ブラウザでFreeDOS、無料のDOSをブートするPCです。 DOSプログラム、ゲーム、エディタ、無料のパスカル、DJGPP、BASIC、アセンブリなどのプログラミング言語。 スタートから開く > アクセサリー > DOS Prompt、デスクトップ上のアクセサリフォルダ、または/dosを入力することによって。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:41
+#, elixir-autogen, elixir-format
+msgid "The Window"
+msgstr "ウィンドウ"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "The keyboard is always the US one, whatever your own keyboard is"
+msgstr "キーボードは、あなたのキーボードが何であるか、常に米国です"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "The programs are free software; their licences and sources are linked from the PC's own page"
+msgstr "プログラムはフリーソフトウェアです。そのライセンスとソースは、PCの自分のページからリンクされています"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "When somebody switches it on, the #dos channel hears about it, once in a while"
+msgstr "誰かがそれをオンにすると、#dosチャンネルはそれについて聞き、しばらくして"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "Starting the PC"
+msgstr "PCを起動する"

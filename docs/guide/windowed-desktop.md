@@ -231,6 +231,17 @@ unique per LiveView).
   page objects target the window testid + `[data-window-control="close"]` (the X lives outside the
   panel). And: the Playwright config uses `reuseExistingServer` — after an Elixir change, kill the
   stale server on its port (`lsof -ti:<port> | xargs kill -9`) or you validate old code.
+- **A window that holds an iframe** (the DOS Prompt, `DosWindow`) is always-mounted, and the
+  frame is made by its hook inside a `phx-update="ignore"` part, so neither a patch nor a
+  reconnect takes the page in it down (the hook tells the new island it is still there).
+  LiveView updates only the `data-*` attributes of an ignored part: show and hide it by a
+  data attribute and CSS, never a class. The frame swallows the pointer, so its own code
+  (`lib/dos/dos_screen.js`, in its lazy chunk — the window manager stays in `app.js`'s
+  budget) lets the pointer through while any title bar or resize handle is pressed; and a
+  click inside the frame reaches the page only as a `blur`, on which it presses its window,
+  which the manager answers by bringing it to the front.
+  The island's own events never pass the visitor gate on the host: a window a visitor must
+  not use is not drawn for one (`:if={not @visitor?}`).
 - **A popup anchored inside a scroller is `fixed`, never `absolute`.** A scroll container clips on
   *both* axes — `overflow-y: visible` is not honoured when the other axis is `auto` — so an
   `absolute bottom-full` flyout out of the `overflow-x-auto` taskbar is cut off and its clicks land

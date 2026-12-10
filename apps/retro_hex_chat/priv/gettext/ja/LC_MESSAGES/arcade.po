@@ -707,6 +707,7 @@ msgid "You must be registered to play arcade games"
 msgstr "アーケードゲームを遊ぶには登録が必要です"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
+#: lib/retro_hex_chat/dos/digest.ex:49
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -718,7 +719,7 @@ msgid "Yesterday, %{game} was started once by %{players}."
 msgid_plural "Yesterday, %{game} was started %{count} times by %{players}."
 msgstr[0] "昨日、%{game}は%{players}によって%{count}回開始されました。"
 
-#: lib/retro_hex_chat/arcade/announcer.ex:89
+#: lib/retro_hex_chat/arcade/announcer.ex:86
 #, elixir-autogen, elixir-format
 msgid "%{nickname} started the game %{game}"
 msgstr "%{nickname}がゲーム%{game}を開始しました"
@@ -1629,3 +1630,14 @@ msgstr "あなたはポーランドの村の村長で、娘の花婿が結婚式
 msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
+
+#: lib/retro_hex_chat/dos/announcer.ex:41
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DOS PC"
+msgstr "%{nickname} は DOS の PC で転換しました"
+
+#: lib/retro_hex_chat/dos/digest.ex:43
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
+msgstr[0] "昨日、DOS PCは%{players}で%{count}回に切り替えられました。"
