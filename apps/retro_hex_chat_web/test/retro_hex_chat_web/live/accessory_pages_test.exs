@@ -17,6 +17,7 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
 
   alias RetroHexChat.DataCase
   alias RetroHexChatWeb.App.Paths
+  alias RetroHexChatWeb.ChatLive.Windows
 
   @pages [
     %{
@@ -42,6 +43,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :radio,
       name: "Hex Radio",
       pictures: ~w(radio.webp radio_equalizer.webp)
+    },
+    %{
+      path: "/dos",
+      key: "dos",
+      window: "dos",
+      feature: :dos,
+      name: "DOS Prompt",
+      pictures: ~w(dos.webp dos_games.webp dos_code.webp dos_gem.webp)
     }
   ]
 
@@ -117,7 +126,9 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       |> render_click()
 
       assert_patch(view, Paths.chat_window_path(@page.window))
-      assert @page.window in assigns(view).open_windows
+      window = @page.window
+      assert_push_event(view, "window_command", %{action: "open", id: ^window})
+      if Windows.managed?(window), do: assert(window in assigns(view).open_windows)
     end
   end
 

@@ -1,7 +1,7 @@
 defmodule RetroHexChatWeb.Site.Pages.Accessory do
   @moduledoc """
   The public page of a program of the desktop — Hex Paint (`/paint`), ASCII
-  Art (`/ascii-art`), Hex Radio (`/radio`) — built once: the program open on
+  Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`) — built once: the program open on
   something made in it, what else it does (the things posted in a channel, the
   equalizer), and how to get in.
 
@@ -21,8 +21,8 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
   alias RetroHexChatWeb.Site.{Shots, Window}
 
   @dir "/images/tools"
-  @pictures ~w(paint ascii_art in_chat radio radio_equalizer)
-  @cards ~w(og/paint og/ascii_art og/radio)
+  @pictures ~w(paint ascii_art in_chat radio radio_equalizer dos dos_games dos_code dos_gem)
+  @cards ~w(og/paint og/ascii_art og/radio og/dos)
 
   @manifest_path Path.expand("../../../../priv/static#{@dir}/manifest.json", __DIR__)
   @external_resource @manifest_path

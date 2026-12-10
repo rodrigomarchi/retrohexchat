@@ -184,7 +184,7 @@ msgstr "Zajrzyj do naszego przewodnika dla współtwórców na GitHubie! Przyjmu
 msgid "Clone, setup, and run your own Retro Hex Chat server in three simple steps. System requirements and getting started guide."
 msgstr "Sklonuj, skonfiguruj i uruchom własny serwer Retro Hex Chat w trzech prostych krokach. Wymagania systemowe i przewodnik na start."
 
-#: lib/retro_hex_chat_web/public_pages.ex:110
+#: lib/retro_hex_chat_web/public_pages.ex:111
 #: lib/retro_hex_chat_web/site/about.html.heex:74
 #: lib/retro_hex_chat_web/site/pages/community.ex:17
 #: lib/retro_hex_chat_web/site/pages/community.ex:67
@@ -279,7 +279,7 @@ msgstr "Enduro"
 msgid "Extensible"
 msgstr "Rozszerzalne"
 
-#: lib/retro_hex_chat_web/public_pages.ex:111
+#: lib/retro_hex_chat_web/public_pages.ex:112
 #: lib/retro_hex_chat_web/site/pages/faq.ex:194
 #: lib/retro_hex_chat_web/site/pages/faq.ex:227
 #, elixir-autogen, elixir-format
@@ -291,7 +291,7 @@ msgstr "FAQ"
 msgid "FAQ — Retro Hex Chat"
 msgstr "FAQ — Retro Hex Chat"
 
-#: lib/retro_hex_chat_web/public_pages.ex:106
+#: lib/retro_hex_chat_web/public_pages.ex:107
 #: lib/retro_hex_chat_web/site/pages/features.ex:31
 #: lib/retro_hex_chat_web/site/pages/features.ex:112
 #, elixir-autogen, elixir-format
@@ -389,7 +389,7 @@ msgstr "Czym to się różni od Discorda?"
 msgid "IRC Commands"
 msgstr "Polecenia IRC"
 
-#: lib/retro_hex_chat_web/public_pages.ex:109
+#: lib/retro_hex_chat_web/public_pages.ex:110
 #: lib/retro_hex_chat_web/site/pages/install.ex:15
 #: lib/retro_hex_chat_web/site/pages/install.ex:47
 #, elixir-autogen, elixir-format
@@ -1090,7 +1090,7 @@ msgstr "34 gry wieloosobowe przez WebRTC."
 msgid "Arcade"
 msgstr "Arcade"
 
-#: lib/retro_hex_chat_web/public_pages.ex:107
+#: lib/retro_hex_chat_web/public_pages.ex:108
 #: lib/retro_hex_chat_web/site/pages/game.ex:68
 #: lib/retro_hex_chat_web/site/pages/games.ex:21
 #: lib/retro_hex_chat_web/site/pages/games.ex:41
@@ -1098,7 +1098,7 @@ msgstr "Arcade"
 msgid "Games"
 msgstr "Gry"
 
-#: lib/retro_hex_chat_web/public_pages.ex:105
+#: lib/retro_hex_chat_web/public_pages.ex:106
 #: lib/retro_hex_chat_web/site/pages/accessory.ex:87
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
@@ -1372,7 +1372,7 @@ msgstr "Ruch, kolizje, siedzenie i interakcje weryfikowane przez serwer"
 msgid "Space"
 msgstr "Spacja"
 
-#: lib/retro_hex_chat_web/public_pages.ex:108
+#: lib/retro_hex_chat_web/public_pages.ex:109
 #: lib/retro_hex_chat_web/site/pages/community.ex:52
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:58
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:87
@@ -1492,7 +1492,7 @@ msgstr "Konfiguracja"
 msgid "Three ways"
 msgstr "Trzy sposoby"
 
-#: lib/retro_hex_chat_web/public_pages.ex:102
+#: lib/retro_hex_chat_web/public_pages.ex:103
 #: lib/retro_hex_chat_web/site/pages/index.ex:40
 #, elixir-autogen, elixir-format
 msgid "Welcome"
@@ -1669,7 +1669,7 @@ msgstr "Gry, w które możesz tu zagrać"
 msgid "Here"
 msgstr "Tutaj"
 
-#: lib/retro_hex_chat_web/public_pages.ex:114
+#: lib/retro_hex_chat_web/public_pages.ex:115
 #: lib/retro_hex_chat_web/site/pages/irc_chat.ex:57
 #, elixir-autogen, elixir-format
 msgid "IRC chat"
@@ -1793,7 +1793,7 @@ msgstr "Twoje polecenia mIRC w przeglądarce"
 msgid "Your nickname"
 msgstr "Twój pseudonim"
 
-#: lib/retro_hex_chat_web/public_pages.ex:112
+#: lib/retro_hex_chat_web/public_pages.ex:113
 #: lib/retro_hex_chat_web/site/pages/mirc_commands.ex:33
 #, elixir-autogen, elixir-format
 msgid "mIRC commands"
@@ -1804,7 +1804,7 @@ msgstr "Polecenia mIRC"
 msgid "mIRC commands that work in your browser — Retro Hex Chat"
 msgstr "polecenia mIRC, które działają w przeglądarce — Retro Hex Chat"
 
-#: lib/retro_hex_chat_web/public_pages.ex:113
+#: lib/retro_hex_chat_web/public_pages.ex:114
 #: lib/retro_hex_chat_web/site/pages/mirc_online.ex:49
 #, elixir-autogen, elixir-format
 msgid "mIRC online"
@@ -2143,6 +2143,7 @@ msgstr[1] "Rozpocząłeś tę grę %{count} razy."
 msgstr[2] "Rozpocząłeś tę grę %{count} razy."
 
 #: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
 #: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:33
@@ -2388,7 +2389,7 @@ msgstr "Rysunek pojawia się w rozmowie jako obraz, a każdy piksel to ostry kwa
 msgid "A picture you turn into art stays on your computer: only the characters are posted."
 msgstr "Obraz, który zamieniasz w grafikę, zostaje na twoim komputerze: wysyłane są tylko znaki."
 
-#: lib/retro_hex_chat_web/public_pages.ex:116
+#: lib/retro_hex_chat_web/public_pages.ex:117
 #: lib/retro_hex_chat_web/site/pages/ascii_art.ex:32
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
@@ -2609,3 +2610,120 @@ msgstr "Widmo i korektor"
 msgid "Retro Hex Chat is 100% volunteer-driven. No investors, no ads. If you believe in this project, consider supporting it:"
 msgstr ""
 "Retro Hex Chat w 100% opiera się na wolontariuszach. Bez inwestorów, bez reklam. Jeśli wierzysz w ten projekt, rozważ jego wsparcie:"
+
+#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "A Pascal program open in Free Pascal's IDE on the DOS Prompt"
+msgstr "Program Pascal otwarty w IDE Free Pascal na Prompt DOS"
+
+#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "A falling blocks game on the DOS Prompt, its menu in colour"
+msgstr "Gra klocki spadające na DOS Prompt, jego menu w kolorze"
+
+#: lib/retro_hex_chat_web/public_pages.ex:119
+#: lib/retro_hex_chat_web/site/pages/dos.ex:33
+#, elixir-autogen, elixir-format
+msgid "DOS Prompt"
+msgstr "Wiersz poleceń DOS"
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:40
+#, elixir-autogen, elixir-format
+msgid "DOS Prompt: FreeDOS online, in your browser"
+msgstr "DOS Prompt: FreeDOS online, w przeglądarce"
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:45
+#, elixir-autogen, elixir-format
+msgid "DOS games"
+msgstr "Gry DOS"
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "DOS online: a FreeDOS PC in your browser"
+msgstr "DOS online: FreeDOS PC w przeglądarce"
+
+#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
+msgstr "Darmowe gry DOS przyjść na PC: spadające bloki, szachy, kopalnie, sudoku, roguelikes i więcej."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
+msgstr "Nic nie jest zainstalowane i nic nie jest zapisywane: za każdym razem, gdy jest włączone, komputer zaczyna się od nowa."
+
+#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat."
+msgstr "Open Start, następnie Akcesoria, następnie DOS Prompt, lub wpisz /dos w czacie."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Open the DOS Prompt"
+msgstr "Otwórz prompt DOS"
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:47
+#, elixir-autogen, elixir-format
+msgid "OpenGEM desktop"
+msgstr "Desktop OpenGEM"
+
+#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Press Switch on and wait a few seconds for the C:\\> prompt."
+msgstr "Naciśnij Włącz i poczekaj kilka sekund na sygnał C:\\ >."
+
+#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
+msgstr "Zaprogramować jak ludzie na DOS: Free Pascal z niebieskim IDE, C z DJGPP, BASIC i montaż."
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#, elixir-autogen, elixir-format
+msgid "Programming"
+msgstr "Programowanie"
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:41
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt at C:\\> on the chat's desktop"
+msgstr "Prompt DOS w C:\\ > na pulpicie czatu"
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a window of the chat's desktop."
+msgstr "DOS Prompt to komputer, który uruchamia FreeDOS, darmowy DOS, w oknie pulpitu czatu."
+
+#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "The OpenGEM desktop on the DOS Prompt, its disks on the right"
+msgstr "pulpit OpenGEM na Prompt DOS, jego dyski po prawej stronie"
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
+msgstr "Wpisz DIR na C:\\ > prompt, graj w gry DOS, otwórz pulpit OpenGEM lub napisz program w bezpłatnym Pascal, C lub BASIC."
+
+#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Type GAMES for the list, then the name of a game to start it."
+msgstr "Wpisz GAMES dla listy, a następnie nazwę gry, aby ją uruchomić."
+
+#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Type GEM to start OpenGEM, a desktop with windows, icons and a mouse from the days before Windows took over."
+msgstr "Wpisz GEM, aby uruchomić OpenGEM, pulpit z oknami, ikonami i myszką z dni przed przejęciem przez Windows."
+
+#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Type MENU for a menu of the programs on the PC."
+msgstr "Wpisz MenU dla menu programów na komputerze."
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:36
+#, elixir-autogen, elixir-format
+msgid "Use DOS online for free: a PC that boots FreeDOS in your browser, with DOS games, OpenGEM and Free Pascal, C and BASIC to program in."
+msgstr "Użyj DOS online za darmo: komputer, który uruchamia FreeDOS w przeglądarce, z gier DOS, OpenGEM i wolne Pascal, C i BASIC do programowania w."
+
+#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Write a program, compile it and run it, all inside the PC."
+msgstr "Napisz program, skompiluj go i uruchom, wszystko w komputerze."

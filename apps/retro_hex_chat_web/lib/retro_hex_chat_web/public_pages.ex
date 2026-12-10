@@ -46,7 +46,8 @@ defmodule RetroHexChatWeb.PublicPages do
     {:irc_chat, "/irc-chat", :icon_channels, Pages.IrcChat},
     {:paint, "/paint", :icon_paint, Pages.Paint},
     {:ascii_art, "/ascii-art", :icon_ascii_art, Pages.AsciiArt},
-    {:radio, "/radio", :icon_radio, Pages.Radio}
+    {:radio, "/radio", :icon_radio, Pages.Radio},
+    {:dos, "/dos", :icon_dos, Pages.Dos}
   ]
 
   @doc "Every public page, in menu order, labelled in the current locale."
@@ -115,4 +116,5 @@ defmodule RetroHexChatWeb.PublicPages do
   defp label(:paint), do: "Hex Paint"
   defp label(:ascii_art), do: dgettext("landing", "ASCII Art")
   defp label(:radio), do: "Hex Radio"
+  defp label(:dos), do: dgettext("landing", "DOS Prompt")
 end

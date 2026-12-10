@@ -1,6 +1,7 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
- * @flow PW40 [done] /paint, /ascii-art and /radio show the program in real pictures, with its own title and share card
+ * @flow PW40 [done] /paint, /ascii-art, /radio and /dos show the program in real pictures, with its own title and share card
+ * @flow PW42 [done] /dos fits a phone: its heading, Open button and pictures in view, with no sideways scroll
  * @flow PW41 [done] A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -27,6 +28,7 @@ for (const page of [
     card: "/images/tools/og/ascii_art",
   },
   { path: "/radio", heading: "radio-heading", card: "/images/tools/og/radio" },
+  { path: "/dos", heading: "dos-heading", card: "/images/tools/og/dos" },
 ]) {
   test(`${page.path} shows the program in real pictures, with its own card (PW40)`, async ({
     page: tab,
@@ -73,5 +75,28 @@ test("a visitor's Open asks for an account, a member's opens Hex Paint (PW41)", 
   } finally {
     await visitorCtx.close();
     await closeUsers([member]);
+  }
+});
+
+test("/dos fits a phone (PW42)", async ({ browser }) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const tab = await ctx.newPage();
+  try {
+    await tab.goto("/dos");
+    await connected(tab);
+    await expect(tab.locator("#dos-heading")).toBeVisible();
+    await expect(tab.getByTestId("dos-open")).toBeInViewport();
+    expect(
+      await tab.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await shot(tab, "/dos on a phone");
+  } finally {
+    await ctx.close();
   }
 });

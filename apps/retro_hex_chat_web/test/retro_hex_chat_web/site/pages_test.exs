@@ -25,7 +25,8 @@ defmodule RetroHexChatWeb.Site.PagesTest do
     {"/irc-chat", "irc-chat-heading"},
     {"/paint", "paint-heading"},
     {"/ascii-art", "ascii-art-heading"},
-    {"/radio", "radio-heading"}
+    {"/radio", "radio-heading"},
+    {"/dos", "dos-heading"}
   ]
 
   describe "all landing pages" do
@@ -482,6 +483,7 @@ defmodule RetroHexChatWeb.Site.PagesTest do
       assert body =~ "https://retrohexchat.app/chat/help"
       assert body =~ "https://retrohexchat.app/faq"
       assert body =~ "https://retrohexchat.app/mirc-commands"
+      assert body =~ "https://retrohexchat.app/dos"
     end
 
     # The showcase is submitted in the sitemap, linked from the home page footer

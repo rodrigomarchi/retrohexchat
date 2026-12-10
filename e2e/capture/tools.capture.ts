@@ -1,8 +1,9 @@
 /**
  * Captures the pictures of the public pages of Hex Paint (`/paint`), ASCII
- * Art (`/ascii-art`) and Hex Radio (`/radio`): each program open on the
- * desktop with something made in it, the channel those things were posted
- * to, and the radio playing with its equalizer open.
+ * Art (`/ascii-art`), Hex Radio (`/radio`) and the DOS Prompt (`/dos`): each
+ * program open on the desktop with something made in it, the channel those
+ * things were posted to, the radio playing with its equalizer open, and the
+ * DOS PC at its prompt, in a game, in Free Pascal's IDE and in OpenGEM.
  *
  *   make tools.shots
  *
@@ -18,13 +19,18 @@
  * `Radio.Fixture`'s; its stream is answered here with a chord the script
  * makes, shared with the page, so the spectrum is the real one; each program's share card,
  * `og/<name>.jpg`, is cut from its picture's centre at 1200x630. The page
- * reads every size from `manifest.json` at compile time.
+ * reads every size from `manifest.json` at compile time; each capture adds
+ * its own entries to it, so one can be taken again alone (`-g`).
+ *
+ * The DOS PC is the real build of `../retro-wasm-builder`, which must be
+ * served (`make serve` there, port 4001): the static host's address is
+ * answered from it, without the isolation headers the static host never sends.
  *
  * Writes `apps/retro_hex_chat_web/priv/static/images/tools/`.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { expect, Page, test } from "@playwright/test";
+import { BrowserContext, expect, Frame, Page, test } from "@playwright/test";
 import {
   closeUsers,
   newSignedInUser,
@@ -40,7 +46,14 @@ const WEBP_QUALITY = 0.85;
 const CARD = { width: 1200, height: 630, quality: 0.85 };
 
 type Picture = { width: number; height: number };
-const manifest: Record<string, Picture> = {};
+const MANIFEST = path.join(OUT_DIR, "manifest.json");
+const manifest: Record<string, Picture> = existsSync(MANIFEST)
+  ? JSON.parse(readFileSync(MANIFEST, "utf8"))
+  : {};
+
+function writeManifest() {
+  writeFileSync(MANIFEST, JSON.stringify(sortKeys(manifest), null, 2) + "\n");
+}
 
 // A heart over a starry night, in mIRC colour numbers (hex digits), "." clear.
 // Every character is a pixel of a 32x32 drawing.
@@ -240,10 +253,168 @@ test("captures the pictures of the Hex Paint, ASCII Art and Hex Radio pages", as
     await page.waitForTimeout(800);
     await save(page, "radio_equalizer");
 
-    writeFileSync(
-      path.join(OUT_DIR, "manifest.json"),
-      JSON.stringify(sortKeys(manifest), null, 2) + "\n",
+    writeManifest();
+  } finally {
+    await closeUsers([ana]);
+  }
+});
+
+const STATIC_PC = "https://static.retrohexchat.app/arcade/freedos/";
+const LOCAL_PC = process.env.DOS_PC_BASE || "http://localhost:4001/freedos/";
+
+// The static host's address answered by the local build, as the static host
+// would: no cross-origin isolation headers.
+async function serveLocalPc(ctx: BrowserContext) {
+  const probe = await fetch(LOCAL_PC + "disk.json").catch((error) => error);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the DOS PC is not served at ${LOCAL_PC}: run make serve in ../retro-wasm-builder (${probe})`,
     );
+  await ctx.route(STATIC_PC + "**", async (route) => {
+    const url = route.request().url().replace(STATIC_PC, LOCAL_PC);
+    const response = await route.fetch({ url });
+    const headers = { ...response.headers() };
+    delete headers["cross-origin-opener-policy"];
+    delete headers["cross-origin-embedder-policy"];
+    await route.fulfill({ response, headers });
+  });
+}
+
+async function pcFrame(page: Page): Promise<Frame> {
+  await expect(page.locator("[data-dos-screen] iframe")).toBeVisible();
+  let frame: Frame | undefined;
+  await expect
+    .poll(
+      () => (frame = page.frames().find((f) => f.url().startsWith(STATIC_PC))),
+    )
+    .toBeTruthy();
+  await frame!.waitForFunction(() => (window as any).rhcDos, null, {
+    timeout: 60_000,
+  });
+  await frame!.evaluate(() => (window as any).rhcDos.ready);
+  return frame!;
+}
+
+// The PC's text screen, its rows without trailing blanks.
+function screenRows(frame: Frame): Promise<string[]> {
+  return frame.evaluate(() =>
+    (window as any).rhcDos.emulator.screen_adapter
+      .get_text_screen()
+      .map((row: string) => row.trimEnd()),
+  );
+}
+
+function type(frame: Frame, text: string) {
+  return frame.evaluate(
+    (t) => (window as any).rhcDos.emulator.keyboard_send_text(t, 30),
+    text,
+  );
+}
+
+// A line typed at the prompt, waiting for the prompt to come back.
+async function command(frame: Frame, line: string) {
+  await type(frame, line + "\n");
+  await expect
+    .poll(
+      async () => {
+        const last = (await screenRows(frame)).filter((r) => r).pop() || "";
+        return /^[A-Z]:\\[^>]*>$/.test(last);
+      },
+      { timeout: 60_000, intervals: [250] },
+    )
+    .toBe(true);
+}
+
+async function restartPc(page: Page): Promise<Frame> {
+  await page.getByTestId("dos-restart").click();
+  await page.getByTestId("dos-confirm-ok").click();
+  await expect(page.getByTestId("dos-confirm-dialog")).toHaveCount(0);
+  return pcFrame(page);
+}
+
+test("captures the pictures of the DOS Prompt page", async ({ browser }) => {
+  test.setTimeout(5 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    const page = ana.page;
+    await serveLocalPc(ana.ctx);
+
+    // The prompt, with the banner and its hints.
+    await ana.chat.sendMessage("/dos");
+    // Maximized, so the PC's screen is the picture.
+    await page
+      .getByTestId("dos-window")
+      .locator('[data-window-control="maximize"]')
+      .click();
+    await page.getByTestId("dos-power-on").click();
+    let frame = await pcFrame(page);
+    await command(frame, "VER");
+    const dosShot = await save(page, "dos");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "dos.jpg"),
+      await toCard(page, dosShot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/dos"] = { width: CARD.width, height: CARD.height };
+
+    // A game, started by its name.
+    await type(frame, "VITETRIS\n");
+    await expect
+      .poll(async () => (await screenRows(frame)).join("\n"), {
+        timeout: 30_000,
+      })
+      .toContain("1-Player Game");
+    await save(page, "dos_games");
+
+    // A program written at the prompt, open in Free Pascal's IDE.
+    frame = await restartPc(page);
+    for (const line of [
+      "ECHO program Hello;> HELLO.PAS",
+      "ECHO begin>> HELLO.PAS",
+      "ECHO   WriteLn('Hello from DOS!');>> HELLO.PAS",
+      "ECHO end.>> HELLO.PAS",
+    ])
+      await command(frame, line);
+    await type(frame, "FP HELLO.PAS\n");
+    // The IDE's menu bar, and the program in its editor rather than in the
+    // ECHO lines typed at the prompt.
+    await expect
+      .poll(
+        async () => {
+          const rows = await screenRows(frame);
+          return (
+            rows.some((r) => r.includes("Compile") && r.includes("Debug")) &&
+            rows.some((r) => r.includes("WriteLn") && !r.includes("ECHO"))
+          );
+        },
+        { timeout: 60_000, intervals: [500] },
+      )
+      .toBe(true);
+    await save(page, "dos_code");
+
+    // OpenGEM, the desktop with windows and a mouse.
+    frame = await restartPc(page);
+    // A text mode comes as columns and rows (80x25), a graphics one in pixels.
+    await frame.evaluate(() =>
+      (window as any).rhcDos.emulator.add_listener(
+        "screen-set-size",
+        ([width]: number[]) => ((window as any).rhcGraphical = width > 100),
+      ),
+    );
+    await type(frame, "GEM\n");
+    await frame.waitForFunction(
+      () => (window as any).rhcGraphical === true,
+      null,
+      {
+        timeout: 60_000,
+      },
+    );
+    // A graphics mode has no text to read: a moment for the desktop to draw.
+    await page.waitForTimeout(4_000);
+    await save(page, "dos_gem");
+
+    writeManifest();
   } finally {
     await closeUsers([ana]);
   }

@@ -1,0 +1,37 @@
+<h1 id="dos-heading" class="text-lg font-bold mb-retro-8 text-text">
+  {dgettext("landing", "DOS online: a FreeDOS PC in your browser")}
+</h1>
+<p class="text-sm max-w-3xl mb-retro-12">
+  {dgettext(
+    "landing",
+    "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a window of the chat's desktop."
+  )}
+  {dgettext(
+    "landing",
+    "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
+  )}
+  {dgettext(
+    "landing",
+    "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
+  )}
+</p>
+
+<div class="flex flex-wrap items-center gap-retro-8 mb-retro-12" data-testid="dos-actions">
+  <.button patch={@open_path} class="font-bold" data-testid="dos-open">
+    <:icon><Icons.icon_dos class="h-4 w-4" /></:icon>
+    {dgettext("landing", "Open the DOS Prompt")}
+  </.button>
+  <.button variant="outline" patch={@help["ui-dos-prompt"].path} data-testid="dos-how">
+    <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+    {dgettext("landing", "How it works")}
+  </.button>
+</div>
+
+<.inset tone="screen" class="p-1">
+  <.screenshot
+    {@shots["dos"]}
+    alt={dgettext("landing", "The DOS Prompt at C:\\> on the chat's desktop")}
+    sizes="(min-width: 900px) 880px, 100vw"
+    main
+  />
+</.inset>

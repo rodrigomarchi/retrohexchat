@@ -3757,11 +3757,6 @@ msgstr "「ファイル > チャンネルに投稿…」では、チャンネル
 msgid "At the Prompt"
 msgstr "プロンプトで"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:44
-#, elixir-autogen, elixir-format
-msgid "Click the screen to type in it; click the PC's screen again to capture the mouse for a program that uses one"
-msgstr "画面をクリックして入力します。PCの画面をもう一度クリックして、マウスを1つのプログラムにキャプチャします。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
@@ -3846,3 +3841,8 @@ msgstr "誰かがそれをオンにすると、#dosチャンネルはそれに�
 #, elixir-autogen, elixir-format
 msgid "Starting the PC"
 msgstr "PCを起動する"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Click the screen to type in it; in a program with a mouse, such as OpenGEM, move the mouse over the screen and the PC's pointer follows it"
+msgstr "画面をクリックして入力します。OpenGEMなどのマウスを持つプログラムで、マウスを画面上に移動し、PCのポインタはそれに従います"

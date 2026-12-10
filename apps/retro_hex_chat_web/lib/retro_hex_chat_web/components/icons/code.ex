@@ -306,4 +306,29 @@ defmodule RetroHexChatWeb.Icons.Code do
     </svg>
     """
   end
+
+  # -- A DOS IDE: a blue editor window under its menu bar, lines of code in
+  # white and yellow, the key bar at the bottom (16×16) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_ide(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_ide(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="14" fill="#000" transform="translate(0.5,0.5)" />
+      <rect x="1" y="1" width="14" height="14" fill="#0000a8" stroke="#000" />
+      <rect x="1.5" y="1.5" width="13" height="2" fill="#c0c0c0" />
+      <rect x="2" y="2" width="1" height="1" fill="#c00000" />
+      <rect x="6" y="2" width="1" height="1" fill="#c00000" />
+      <rect x="10" y="2" width="1" height="1" fill="#c00000" />
+      <rect x="2" y="5" width="12" height="1" fill="#00a8a8" />
+      <rect x="3" y="7" width="6" height="1" fill="#fff" />
+      <rect x="4" y="9" width="8" height="1" fill="#fcfc54" />
+      <rect x="4" y="11" width="5" height="1" fill="#fff" />
+      <rect x="1.5" y="13" width="13" height="1.5" fill="#c0c0c0" />
+      <rect x="2" y="13" width="2" height="1" fill="#c00000" />
+    </svg>
+    """
+  end
 end

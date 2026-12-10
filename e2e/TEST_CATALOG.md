@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **299 spec files** under `e2e/tests/`.
-- **806 Playwright `test()` cases**.
-- **747 documented flows**, 746 done, 1 not done.
+- **807 Playwright `test()` cases**.
+- **748 documented flows**, 747 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -986,8 +986,9 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW32 | A trusted terminal set to Auto-login is signed in by the first page it opens after the browser restarts, with no sign-in window or form in between; Log out keeps it out until the browser closes; Log in beside a remembered nickname works before the chat's socket has joined — on a desktop and on a phone | `tests/trusted-terminal-return.spec.ts` | done |
 | PW33 | The public Spaces page shows the world in real pictures — the island, the Construct, the Game Room, the Office and the character creator — on a desktop and a phone, and its way in takes a visitor through creating an account straight into the #lobby Space, put in the channel on arrival | `tests/spaces-page.spec.ts` | done |
 | PW34 | A member's way in on the Spaces page opens the #lobby Space in a tab of its own, and the features window and the home page lead to the Spaces page | `tests/spaces-page.spec.ts` | done |
-| PW40 | /paint, /ascii-art and /radio show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
+| PW40 | /paint, /ascii-art, /radio and /dos show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
 | PW41 | A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop | `tests/accessory-pages.spec.ts` | done |
+| PW42 | /dos fits a phone: its heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 

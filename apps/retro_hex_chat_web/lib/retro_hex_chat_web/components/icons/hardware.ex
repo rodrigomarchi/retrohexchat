@@ -386,7 +386,8 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     """
   end
 
-  # -- DOS Prompt: a beige PC monitor showing C:\> and a cursor (32×32) --
+  # -- DOS Prompt: a beige desktop PC — monitor at C:\> under the banner's blue
+  # bar, the case below with its floppy drive and lights (32×32) --
 
   attr :class, :string, default: nil
 
@@ -394,26 +395,71 @@ defmodule RetroHexChatWeb.Icons.Hardware do
   def icon_dos(assigns) do
     ~H"""
     <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="2" y="2" width="28" height="22" fill="#000" transform="translate(1,1)" />
-      <rect x="2" y="2" width="28" height="22" fill="#d8d0b8" stroke="#000" />
-      <rect x="5" y="5" width="22" height="15" fill="#000" stroke="#808080" />
-      <rect x="7" y="8" width="3" height="1" fill="#c0c0c0" />
-      <rect x="7" y="9" width="1" height="3" fill="#c0c0c0" />
-      <rect x="7" y="12" width="3" height="1" fill="#c0c0c0" />
-      <rect x="11" y="9" width="1" height="1" fill="#c0c0c0" />
-      <rect x="11" y="12" width="1" height="1" fill="#c0c0c0" />
-      <rect x="13" y="8" width="1" height="1" fill="#c0c0c0" />
-      <rect x="14" y="9" width="1" height="2" fill="#c0c0c0" />
-      <rect x="15" y="11" width="1" height="2" fill="#c0c0c0" />
-      <rect x="17" y="8" width="1" height="1" fill="#c0c0c0" />
-      <rect x="18" y="9" width="1" height="1" fill="#c0c0c0" />
-      <rect x="19" y="10" width="1" height="1" fill="#c0c0c0" />
-      <rect x="18" y="11" width="1" height="1" fill="#c0c0c0" />
-      <rect x="17" y="12" width="1" height="1" fill="#c0c0c0" />
-      <rect x="21" y="12" width="3" height="1" fill="#fff" />
-      <rect x="25" y="21" width="2" height="1" fill="#00c000" />
-      <rect x="12" y="25" width="8" height="2" fill="#a8a088" stroke="#000" />
-      <rect x="7" y="27" width="18" height="3" fill="#d8d0b8" stroke="#000" />
+      <rect x="3" y="1" width="26" height="20" fill="#000" transform="translate(1,1)" />
+      <rect x="3" y="1" width="26" height="20" fill="#d8d0b8" stroke="#000" />
+      <rect x="4" y="2" width="24" height="1" fill="#fff" />
+      <rect x="4" y="2" width="1" height="17" fill="#fff" />
+      <rect x="4" y="19" width="25" height="1" fill="#a8a088" />
+      <rect x="28" y="2" width="1" height="18" fill="#a8a088" />
+      <rect x="6" y="4" width="20" height="13" fill="#000" stroke="#606060" />
+      <rect x="7" y="5" width="19" height="2" fill="#0000a8" />
+      <rect x="8" y="5" width="4" height="1" fill="#fff" />
+      <rect x="20" y="6" width="5" height="1" fill="#fff" />
+      <rect x="8" y="9" width="3" height="1" fill="#fff" />
+      <rect x="8" y="10" width="1" height="3" fill="#fff" />
+      <rect x="8" y="13" width="3" height="1" fill="#fff" />
+      <rect x="12" y="10" width="1" height="1" fill="#fff" />
+      <rect x="12" y="12" width="1" height="1" fill="#fff" />
+      <rect x="14" y="9" width="1" height="2" fill="#fff" />
+      <rect x="15" y="11" width="1" height="1" fill="#fff" />
+      <rect x="16" y="12" width="1" height="2" fill="#fff" />
+      <rect x="18" y="9" width="1" height="1" fill="#fff" />
+      <rect x="19" y="10" width="1" height="1" fill="#fff" />
+      <rect x="20" y="11" width="1" height="1" fill="#fff" />
+      <rect x="19" y="12" width="1" height="1" fill="#fff" />
+      <rect x="18" y="13" width="1" height="1" fill="#fff" />
+      <rect x="22" y="13" width="3" height="1" fill="#00fc00" />
+      <rect x="25" y="18" width="2" height="1" fill="#00fc00" />
+      <rect x="13" y="21" width="6" height="2" fill="#a8a088" stroke="#000" />
+      <rect x="1" y="23" width="29" height="7" fill="#000" transform="translate(1,1)" />
+      <rect x="1" y="23" width="29" height="7" fill="#d8d0b8" stroke="#000" />
+      <rect x="2" y="24" width="27" height="1" fill="#fff" />
+      <rect x="2" y="29" width="28" height="1" fill="#a8a088" />
+      <rect x="4" y="26" width="10" height="2" fill="#a8a088" stroke="#000" />
+      <rect x="5" y="27" width="8" height="1" fill="#000" />
+      <rect x="16" y="26" width="1" height="3" fill="#a8a088" />
+      <rect x="18" y="26" width="1" height="3" fill="#a8a088" />
+      <rect x="20" y="26" width="1" height="3" fill="#a8a088" />
+      <rect x="24" y="26" width="2" height="1" fill="#00fc00" />
+      <rect x="27" y="26" width="2" height="1" fill="#fcfc00" />
+    </svg>
+    """
+  end
+
+  # -- OpenGEM's desktop: the olive screen under its menu bar, a window, two
+  # disks and the mouse pointer (16×16) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_gem_desktop(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_gem_desktop(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="13" fill="#000" transform="translate(0.5,0.5)" />
+      <rect x="1" y="1" width="14" height="13" fill="#a8a850" stroke="#000" />
+      <rect x="1.5" y="1.5" width="13" height="2" fill="#fff" />
+      <rect x="2" y="2" width="2" height="1" fill="#000" />
+      <rect x="5" y="2" width="3" height="1" fill="#000" />
+      <rect x="2.5" y="5.5" width="7" height="6" fill="#fff" stroke="#000" />
+      <rect x="3" y="6" width="6" height="1" fill="#000" />
+      <rect x="11" y="5" width="3" height="2" fill="#fff" stroke="#000" stroke-width="0.5" />
+      <rect x="11" y="8" width="3" height="2" fill="#fff" stroke="#000" stroke-width="0.5" />
+      <path
+        d="M9 9 V15 L10.5 13.5 L12 16 L13 15.5 L11.8 13 H14 Z"
+        fill="#fff"
+        stroke="#000"
+        stroke-width="0.8"
+      />
     </svg>
     """
   end
