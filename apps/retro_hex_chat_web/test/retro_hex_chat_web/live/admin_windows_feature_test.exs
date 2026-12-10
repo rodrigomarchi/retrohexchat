@@ -186,6 +186,34 @@ defmodule RetroHexChatWeb.AdminWindowsFeatureTest do
       assert render(view) =~ "Every command starts with a slash"
     end
 
+    # The browser reloads the page when an event takes thirty seconds to
+    # answer, and a provisioning script took longer than that in production.
+    # Run answers at once and the batch runs a slice at a time after it.
+    test "a long batch answers at once and runs every line, in order", %{conn: conn} do
+      view = connect_admin(conn)
+      open(view, "admin_console")
+
+      lines = for n <- 1..45, do: "/nosuchcommand#{n}"
+
+      html =
+        view
+        |> form("#admin-console-form", %{"input" => Enum.join(lines, "\n")})
+        |> render_submit()
+
+      assert html =~ "Running… 45 lines left"
+      refute html =~ "/nosuchcommand1<"
+
+      html =
+        Enum.reduce_while(1..10, "", fn _, _ ->
+          html = render(view)
+          if html =~ "admin-console-pending", do: {:cont, html}, else: {:halt, html}
+        end)
+
+      refute html =~ "admin-console-pending"
+      echoed = Regex.scan(~r{&gt; (/nosuchcommand\d+)}, html) |> Enum.map(&List.last/1)
+      assert echoed == lines
+    end
+
     test "a line that is not a command is reported, not dispatched", %{conn: conn} do
       view = connect_admin(conn)
       open(view, "admin_console")

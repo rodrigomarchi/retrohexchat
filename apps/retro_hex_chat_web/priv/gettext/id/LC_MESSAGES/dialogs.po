@@ -390,7 +390,7 @@ msgstr "Kanal"
 msgid "Chat"
 msgstr "Obrolan"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:133
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:145
 #: lib/retro_hex_chat_web/components/ui/dialogs/user_lookup_dialog.ex:223
 #: lib/retro_hex_chat_web/components/ui/system/log_panel.ex:104
 #, elixir-autogen, elixir-format
@@ -593,7 +593,7 @@ msgstr "Aktifkan aksi saat menyambung"
 msgid "Enabled"
 msgstr "Diaktifkan"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:117
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:129
 #, elixir-autogen, elixir-format
 msgid "Enter admin command(s)... (one per line)"
 msgstr "Masukkan perintah admin... (satu per baris)"
@@ -1136,7 +1136,7 @@ msgstr "Retro"
 msgid "RetroHexChat"
 msgstr "RetroHexChat"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:124
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:136
 #, elixir-autogen, elixir-format
 msgid "Run"
 msgstr "Jalankan"
@@ -2543,7 +2543,7 @@ msgstr "kanal baru"
 msgid "Access Lists"
 msgstr "Daftar Akses"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:84
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:85
 #, elixir-autogen, elixir-format
 msgid "%{count} earlier lines were dropped"
 msgstr "%{count} baris sebelumnya dibuang"
@@ -4918,7 +4918,7 @@ msgstr "Miniatur satu baris tiba di setiap jendela sekaligus"
 msgid "A miniature of the Status window this is printed in"
 msgstr "Miniatur jendela Status ini dicetak"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:61
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:62
 #, elixir-autogen, elixir-format
 msgid "A miniature of the console, showing what a command printed back"
 msgstr "Miniatur konsol, menampilkan apa perintah yang dicetak kembali"
@@ -4949,7 +4949,7 @@ msgid "A miniature of two people and the relay that carries the call between the
 msgstr ""
 "Sebuah miniatur dua orang dan relay yang membawa panggilan antara mereka"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:58
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:59
 #, elixir-autogen, elixir-format
 msgid "Console"
 msgstr "Konsol"
@@ -4984,7 +4984,7 @@ msgstr "Server"
 msgid "Sign-up"
 msgstr "Pendaftaran"
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:54
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:55
 #, elixir-autogen, elixir-format
 msgid "The commands behind every other window"
 msgstr "Perintah di balik setiap jendela lain"
@@ -5022,14 +5022,14 @@ msgstr ""
 "sebelum mereka telah bergabung dengan apa pun. Jika Anda jelas itu, "
 "pendatang baru membaca apa-apa."
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:100
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:112
 #, elixir-autogen, elixir-format
 msgid "Every command starts with a slash. Type /admin with no arguments to list the privileged subcommands."
 msgstr ""
 "Setiap perintah dimulai dengan garis miring. Ketik /admin tanpa argumen "
 "untuk mendaftarkan subperintah khusus."
 
-#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:66
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:67
 #, elixir-autogen, elixir-format
 msgid "Every other admin window runs one of these commands for you. You can type the same command here. It does the same thing and prints the same answer, one command per line. The transcript keeps only the most recent lines."
 msgstr ""
@@ -5313,3 +5313,9 @@ msgstr "Kirim"
 #, elixir-autogen, elixir-format
 msgid "Post to:"
 msgstr "Post ke:"
+
+#: lib/retro_hex_chat_web/components/ui/dialogs/admin_console_dialog.ex:104
+#, elixir-autogen, elixir-format
+msgid "Running… %{count} line left"
+msgid_plural "Running… %{count} lines left"
+msgstr[0] "Berjalan… %{count} baris tersisa"

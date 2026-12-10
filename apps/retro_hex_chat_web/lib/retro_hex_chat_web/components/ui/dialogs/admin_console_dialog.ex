@@ -40,6 +40,7 @@ defmodule RetroHexChatWeb.Components.UI.AdminConsoleDialog do
   attr :target, :any, default: nil
   attr :results, :list, default: []
   attr :dropped, :integer, default: 0, doc: "Lines the transcript discarded to stay bounded"
+  attr :pending, :integer, default: 0, doc: "Lines of the batch still waiting to run"
   attr :on_run, :any, default: nil
   attr :on_clear, :any, default: nil
 
@@ -97,6 +98,15 @@ defmodule RetroHexChatWeb.Components.UI.AdminConsoleDialog do
                 &gt; {Map.get(result, :line, "")}
               </div>
               <span>{Map.get(result, :message, "")}</span>
+            </div>
+            <%!-- A batch runs a slice at a time: while lines wait, say how many. --%>
+            <div :if={@pending > 0} class="text-yellow-400" data-testid="admin-console-pending">
+              {dngettext(
+                "dialogs",
+                "Running… %{count} line left",
+                "Running… %{count} lines left",
+                @pending
+              )}
             </div>
             <div :if={@results == []} class="text-muted-foreground">
               {dgettext(

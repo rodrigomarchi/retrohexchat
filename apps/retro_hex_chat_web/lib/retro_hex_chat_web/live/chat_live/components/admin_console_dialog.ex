@@ -15,6 +15,13 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
   Side effects the dispatcher only describes (joining, topic, modes) are applied
   here for real, because a script that says it joined a channel has to have
   joined it.
+
+  A batch runs a slice at a time, not inside the Run event. The browser gives
+  an event thirty seconds to answer and then reloads the page to recover, and a
+  provisioning script of hundreds of lines took longer than that in production:
+  the page reloaded mid-paste, again and again. Run answers at once; each slice
+  of `@slice` lines then runs in its own update, the transcript growing as it
+  goes, in order and with the same context threaded from line to line.
   """
   use RetroHexChatWeb, :live_component
   use Gettext, backend: RetroHexChatWeb.Gettext
@@ -28,7 +35,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
 
   use RetroHexChatWeb.ChatLive.Components.DialogIsland,
     id: "admin-console-dialog",
-    initial: %{results: [], dropped: 0}
+    initial: %{results: [], dropped: 0, pending: [], context: nil}
 
   # The console transcript is an ephemeral session buffer, not a database list:
   # there is nothing older to page back to, so it takes a cap rather than
@@ -40,18 +47,26 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
   # answered from the thing that ran it.
   @max_results 2_000
 
+  # Lines run per update. Small enough that one slice answers in a few seconds
+  # even where a line costs a hundred milliseconds, so the page never waits
+  # anywhere near the browser's thirty.
+  @slice 20
+
+  @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
+  def update(%{run_slice: true}, socket), do: {:ok, run_slice(socket)}
+  def update(assigns, socket), do: {:ok, assign(socket, assigns)}
+
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           {:noreply, Phoenix.LiveView.Socket.t()}
   def handle_event("admin_console_run", %{"input" => input}, socket) do
     AdminOps.guarded(socket, fn ->
-      combined = socket.assigns.results ++ execute_batch(input, socket)
-      results = cap(combined)
+      # A batch pasted while another runs waits behind it, in the same context.
+      running? = socket.assigns.pending != []
+      context = socket.assigns.context || batch_context(socket.assigns.session)
+      pending = socket.assigns.pending ++ batch_lines(input)
 
-      # Once a line scrolls off the top of the transcript it is gone, so the
-      # count is the only remaining evidence it was ever run.
-      dropped = socket.assigns.dropped + max(length(combined) - length(results), 0)
-
-      {:noreply, assign(socket, results: results, dropped: dropped)}
+      unless running?, do: next_slice(socket)
+      {:noreply, assign(socket, pending: pending, context: context)}
     end)
   end
 
@@ -71,6 +86,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
         target={@myself}
         results={@results}
         dropped={@dropped}
+        pending={length(@pending)}
         on_run="admin_console_run"
         on_clear="admin_console_clear"
       />
@@ -80,15 +96,38 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
 
   # ── Batch execution ──────────────────────────────────────────────
 
-  defp execute_batch(input, socket) do
-    session = socket.assigns.session
+  defp next_slice(socket), do: send_update(__MODULE__, id: socket.assigns.id, run_slice: true)
 
+  defp run_slice(%{assigns: %{pending: []}} = socket), do: assign(socket, context: nil)
+
+  defp run_slice(socket) do
+    {slice, rest} = Enum.split(socket.assigns.pending, @slice)
+    {ran, context} = Enum.map_reduce(slice, socket.assigns.context, &execute_line/2)
+
+    combined = socket.assigns.results ++ ran
+    results = cap(combined)
+
+    # Once a line scrolls off the top of the transcript it is gone, so the
+    # count is the only remaining evidence it was ever run.
+    dropped = socket.assigns.dropped + max(length(combined) - length(results), 0)
+
+    if rest != [], do: next_slice(socket)
+
+    assign(socket,
+      results: results,
+      dropped: dropped,
+      pending: rest,
+      context: if(rest == [], do: nil, else: context)
+    )
+  end
+
+  defp batch_context(session) do
     # Seed operator rights on the current channel so /mode works there, and
     # empty the channel list to bypass the per-user limit — provisioning a
     # server routinely joins more channels than a person is allowed.
     initial_ops = if session.active_channel, do: [session.active_channel], else: []
 
-    context = %{
+    %{
       nickname: session.nickname,
       active_channel: session.active_channel,
       channels: [],
@@ -99,15 +138,13 @@ defmodule RetroHexChatWeb.ChatLive.Components.AdminConsoleDialog do
       is_admin: true,
       is_server_operator: ServerRoles.server_operator?(session.nickname, session.identified)
     }
+  end
 
-    lines =
-      input
-      |> String.split("\n")
-      |> Enum.map(&String.trim/1)
-      |> Enum.reject(&(blank?(&1) or comment?(&1)))
-
-    {results, _final_context} = Enum.map_reduce(lines, context, &execute_line/2)
-    results
+  defp batch_lines(input) do
+    input
+    |> String.split("\n")
+    |> Enum.map(&String.trim/1)
+    |> Enum.reject(&(blank?(&1) or comment?(&1)))
   end
 
   defp execute_line(line, context) do
