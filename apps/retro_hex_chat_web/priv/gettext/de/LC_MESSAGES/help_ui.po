@@ -3472,11 +3472,6 @@ msgstr "Ctrl+Z — Letzten Strich rückgängig machen Ctrl+Y oder Ctrl+Shift+Z �
 msgid "Drawing"
 msgstr "Zeichnen"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3757,3 +3752,8 @@ msgstr "Die Themenleiste erscheint über den Nachrichten und zeigt den Namen des
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "Auf dem Handy trägt die Schaltfläche des Fensters, das gerade auf dem Bildschirm ist, ihren Namen, und alle anderen Fenster zeigen nur ihr Symbol. Wenn nicht alle Schaltflächen Platz haben, wische die Leiste zur Seite: Ein Pfeil an ihrem Rand zeigt, dass in dieser Richtung noch mehr Schaltflächen liegen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Datei > In Kanal senden… zeigt die Kunst genau so, wie der Kanal sie sehen wird. Sie kommt als ein Block an, jeder Charakter in seiner Spalte; auf einem schmalen Bildschirm wird der Block am Rand des Bildschirms abgeschnitten. Bearbeiten > Kopieren legt die Kunst mit ihren Farbcodes in die Zwischenablage."

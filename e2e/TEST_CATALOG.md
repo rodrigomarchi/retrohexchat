@@ -1007,7 +1007,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC12 | Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape | `tests/accessories.spec.ts` | done |
 | AC13 | ASCII Art's banner: Solid blocks, Hash marks and With a shadow draw the letters differently; One colour, On a background, Rainbow and Two tones colour them, the letters in the colour clicked and the background in the one right-clicked; a long text wraps onto another banner; Edit > Copy puts the art on the clipboard with its colour codes | `tests/accessories.spec.ts` | done |
 | AC14 | ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees | `tests/accessories.spec.ts` | done |
-| AC15 | ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block that scrolls sideways | `tests/accessories.spec.ts` | done |
+| AC15 | ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block, cut at the screen's edge with no scroll bars | `tests/accessories.spec.ts` | done |
 | AC16 | Hex Radio's knobs: the volume slider sets the volume and keeps it, the speaker and M mute the sound without stopping the station, a click on the display turns the bars into the oscilloscope and back, FLAT puts every slider of the equalizer back in the middle, and a minimized window keeps playing | `tests/hex-radio.spec.ts` | done |
 
 ### Dialog Gallery

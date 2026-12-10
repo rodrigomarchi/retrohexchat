@@ -8,7 +8,7 @@
  * @flow AC6 [done] Both windows fit a phone, their menus on the rail
  * @flow AC13 [done] ASCII Art's banner: Solid blocks, Hash marks and With a shadow draw the letters differently; One colour, On a background, Rainbow and Two tones colour them, the letters in the colour clicked and the background in the one right-clicked; a long text wraps onto another banner; Edit > Copy puts the art on the clipboard with its colour codes
  * @flow AC14 [done] ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees
- * @flow AC15 [done] ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block that scrolls sideways
+ * @flow AC15 [done] ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block, cut at the screen's edge with no scroll bars
  * @flow AC12 [done] Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape
  * @flow AC11 [done] Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded
  *
@@ -645,13 +645,13 @@ test("ASCII Art posts a banner from a phone (AC15)", async ({ browser }) => {
     const block = chat.messageList.locator("pre.irc-art").last();
     await expect(block).toBeVisible();
     await expect(block.locator("span[class*='irc-fg-']").first()).toBeVisible();
-    // Wider than the phone: the block scrolls inside itself, the page does not.
-    const scrolls = await block.evaluate(
-      (el) =>
-        el.scrollWidth > el.clientWidth ||
-        el.parentElement!.scrollWidth > el.parentElement!.clientWidth,
-    );
-    expect(scrolls).toBe(true);
+    // Wider than the phone: the block is cut at its own edge, with no scroll
+    // bars, and the page does not scroll either.
+    const cut = await block.evaluate((el) => ({
+      wider: el.scrollWidth > el.clientWidth,
+      overflow: getComputedStyle(el).overflowX,
+    }));
+    expect(cut).toEqual({ wider: true, overflow: "hidden" });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(PIXEL_5.viewport.width + 1);

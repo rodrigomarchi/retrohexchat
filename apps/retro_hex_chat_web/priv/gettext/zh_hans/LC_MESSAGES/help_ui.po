@@ -3419,11 +3419,6 @@ msgstr "Ctrl+Z — 撤销上一笔 Ctrl+Y 或 Ctrl+Shift+Z — 重做 P — 铅�
 msgid "Drawing"
 msgstr "绘图"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "\"文件 > 发送到聊天频道…\"会按聊天频道里的人看到的样子完整显示这幅字符画。它会作为一整块内容送达,每个字符都落在自己的列上;屏幕较窄时,这一块内容可以横向滚动。\"编辑 > 复制\"会把字符画连同颜色代码一起放到剪贴板。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3704,3 +3699,8 @@ msgstr "主题栏显示在消息上方,显示当前频道名称、已启用的�
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "在手机上,屏幕上当前窗口的按钮会显示其名称,其他所有窗口则只显示图标。如果按钮放不下,可以左右滑动这一栏:边缘出现的箭头表示该方向还有更多按钮。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "文件 > 发布到频道… 会按频道成员将看到的样子原样显示这幅字符画。它会作为一个整体块发出,每个字符都保持在自己所在的列;在窄屏幕上,该块会在屏幕边缘处被截断。编辑 > 复制 会把这幅字符画连同其颜色代码一起放入剪贴板。"

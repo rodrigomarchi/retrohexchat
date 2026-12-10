@@ -82,9 +82,10 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hans": ("点按", "轻触", "点击", "轻点"),
         "zh_hant": ("點按", "輕觸", "點擊", "輕點"),
     },
-    # A control drawn on the device's own screen: Brazilian Portuguese made it a
-    # big screen at a venue ("o botão dele no telão").
-    r"\bon\s+screen\b": {
+    # A control drawn on the device's own screen, or the screen it is read on:
+    # Brazilian Portuguese made it a big screen at a venue ("o botão dele no
+    # telão", "em um telão estreito" for "on a narrow screen").
+    r"\bon\s+(?:an?\s+(?:\w+\s+)?)?screen\b": {
         "pt": ("tela", "ecrã"),
         "es": ("pantalla",),
         "fr": ("écran",),

@@ -139,10 +139,11 @@
   white-space: pre-wrap;
 }
 
-/* A block of text art is not a code block: no frame, no paper, and never
-   wrapped — a wrapped row would break the picture. */
+/* A block of text art is not a code block: no frame, no paper, never
+   wrapped — a wrapped row would break the picture — and never a scroll box,
+   whose bars a painted row would draw on both sides (see .irc-art). */
 .chat-message__text pre.irc-art {
-  @apply bg-transparent p-0 shadow-none;
+  @apply overflow-hidden bg-transparent p-0 shadow-none;
   white-space: pre;
 }
 

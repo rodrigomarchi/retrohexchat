@@ -246,6 +246,15 @@ test.describe("server provisioning script", () => {
         await art.scrollIntoViewIfNeeded();
         await shot(page, name);
 
+        // Never a scroll box: a painted row reaches past its line, and a
+        // browser with classic scroll bars drew them on both sides of it.
+        expect(
+          await art.evaluate((el) => {
+            const style = getComputedStyle(el);
+            return [style.overflowX, style.overflowY];
+          }),
+        ).toEqual(["hidden", "hidden"]);
+
         // The panel fits the screen: nothing of it is cut at the right edge.
         const box = await art.boundingBox();
         const width = page.viewportSize()!.width;

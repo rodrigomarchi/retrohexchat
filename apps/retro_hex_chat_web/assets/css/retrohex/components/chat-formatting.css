@@ -350,9 +350,12 @@
 
 /* ── Text art block (content_format "irc_art") ────────────── */
 /* One message of several lines drawn in characters: every character keeps its
-   column, nothing wraps, and a block wider than the screen scrolls sideways. */
+   column and nothing wraps. A block wider than the screen is cut at its edge
+   rather than given scroll bars: with a line height of 1, a row painted a
+   background colour reaches past its line, and a scroll box drew bars on both
+   sides of every picture. */
 .irc-art {
-  @apply my-0.5 max-w-full overflow-x-auto font-mono whitespace-pre;
+  @apply my-0.5 max-w-full overflow-hidden font-mono whitespace-pre;
   font-size: 0.75rem;
   line-height: 1;
   letter-spacing: 0;

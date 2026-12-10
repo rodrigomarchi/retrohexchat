@@ -3522,11 +3522,6 @@ msgstr "Ctrl+Z — Отменить последний штрих Ctrl+Y или 
 msgid "Drawing"
 msgstr "Рисование"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "В меню «Файл > Отправить в канал…» арт показан именно так, как его увидит канал. Он приходит одним блоком, каждый символ на своём месте в столбце; на узком экране блок прокручивается в сторону. «Правка > Копировать» помещает арт в буфер обмена вместе с цветовыми кодами."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3807,3 +3802,8 @@ msgstr "Строка темы находится над сообщениями �
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "На телефоне кнопка окна на экране показывает его название, а у всех остальных окон отображается только значок. Если кнопки не помещаются, проведите по полосе в сторону: стрелка у её края показывает, что в этом направлении есть ещё кнопки."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Файл > Отправить на канал… показывает рисунок в точности таким, каким его увидит канал. Он приходит одним блоком, каждый символ стоит в своём столбце; на узком экране блок обрезается по краю экрана. Изменить > Копировать помещает рисунок в буфер обмена вместе с кодами цвета."

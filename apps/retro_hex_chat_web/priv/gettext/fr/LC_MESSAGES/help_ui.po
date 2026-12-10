@@ -3513,11 +3513,6 @@ msgstr "Ctrl+Z — Annuler le dernier trait Ctrl+Y ou Ctrl+Shift+Z — Rétablir
 msgid "Drawing"
 msgstr "Dessin"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "Fichier > Publier dans le canal… affiche l'illustration exactement telle que le canal la verra. Elle arrive en un seul bloc, chaque caractère à sa colonne ; sur un écran étroit, le bloc défile horizontalement. Édition > Copier place l'illustration dans le presse-papiers avec ses codes couleur."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3798,3 +3793,8 @@ msgstr "La barre de sujet apparaît au-dessus des messages et affiche le nom du 
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "Sur un téléphone, le bouton de la fenêtre affichée à l'écran porte son nom, et chacune des autres fenêtres est représentée par son icône. Lorsque les boutons ne tiennent pas tous, faites glisser la barre latéralement : une flèche sur son bord indique que d'autres boutons se trouvent de ce côté."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Fichier > Publier sur le canal… affiche l'art exactement tel que le canal le verra. Il arrive en un seul bloc, chaque caractère à sa colonne ; sur un écran étroit, le bloc est coupé au bord de l'écran. Modifier > Copier place l'art dans le presse-papiers avec ses codes couleur."

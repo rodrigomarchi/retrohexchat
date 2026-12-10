@@ -3558,11 +3558,6 @@ msgstr "Ctrl+Z — Deshacer el último trazo Ctrl+Y o Ctrl+Shift+Z — Rehacer P
 msgid "Drawing"
 msgstr "Dibujar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "Archivo > Publicar en el canal… muestra el arte exactamente como lo verá el canal. Llega como un solo bloque, con cada carácter en su columna; en una pantalla estrecha el bloque se desplaza hacia los lados. Edición > Copiar coloca el arte en el portapapeles con sus códigos de color."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3843,3 +3838,8 @@ msgstr "La barra de tema aparece encima de los mensajes y muestra el nombre del 
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "En el móvil, el botón de la ventana que está en pantalla muestra su nombre, y las demás ventanas se reducen a su icono. Cuando los botones no caben todos, desliza la tira hacia los lados: una flecha en el borde indica que hay más botones en esa dirección."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Archivo > Publicar en el canal… muestra el arte exactamente como lo verá el canal. Llega como un solo bloque, con cada carácter en su columna; en una pantalla estrecha, el bloque se corta en el borde de la pantalla. Editar > Copiar pone el arte en el portapapeles con sus códigos de color."

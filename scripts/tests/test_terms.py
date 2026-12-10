@@ -66,6 +66,12 @@ class MissingTermsTest(unittest.TestCase):
         self.assertEqual(missing_terms(source, "%{action}: o botão dele na tela", "pt_BR"), [])
         self.assertEqual(missing_terms(source, "%{action}: o respetivo botão no ecrã", "pt_PT"), [])
 
+    def test_a_narrow_screen_is_the_readers_screen(self):
+        source = "on a narrow screen the block is cut at the screen's edge."
+        self.assertTrue(missing_terms(source, "em um telão estreito, o bloco é cortado", "pt_BR"))
+        self.assertEqual(missing_terms(source, "em uma tela estreita, o bloco é cortado", "pt_BR"), [])
+        self.assertEqual(missing_terms(source, "num ecrã estreito, o bloco é cortado", "pt_PT"), [])
+
     def test_a_fuel_station_is_the_games(self):
         source = "An empty tank slows you to a crawl until you reach a fuel station"
         self.assertEqual(missing_terms(source, "燃料スタンドに着くまで遅くなる", "ja"), [])

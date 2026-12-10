@@ -3508,11 +3508,6 @@ msgstr "Ctrl+Z — Cofnij ostatnią kreskę Ctrl+Y lub Ctrl+Shift+Z — Ponów P
 msgid "Drawing"
 msgstr "Rysowanie"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "File > Post to channel… pokazuje grafikę dokładnie tak, jak zobaczy ją kanał. Dociera jako jeden blok, każdy znak w swojej kolumnie; na wąskim ekranie blok przewija się na boki. Edit > Copy kopiuje grafikę do schowka razem z kodami kolorów."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3793,3 +3788,8 @@ msgstr "Pasek tematu pojawia się nad wiadomościami i pokazuje nazwę bieżące
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "Na telefonie przycisk okna na ekranie ma jego nazwę, a każde inne okno jest oznaczone swoją ikoną. Gdy wszystkie przyciski się nie mieszczą, przesuń pasek palcem w bok: strzałka przy jego krawędzi pokazuje, że w tę stronę jest więcej przycisków."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "Plik > Opublikuj na kanale… pokazuje sztukę dokładnie tak, jak zobaczy ją kanał. Dociera ona jako jeden blok, a każdy znak trafia do swojej kolumny; na wąskim ekranie blok jest ucinany na krawędzi ekranu. Edytuj > Kopiuj umieszcza sztukę w schowku wraz z jej kodami kolorów."

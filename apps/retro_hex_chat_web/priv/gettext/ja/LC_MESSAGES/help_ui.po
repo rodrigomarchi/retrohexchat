@@ -3464,11 +3464,6 @@ msgstr "Ctrl+Z — 直前のストロークを元に戻す Ctrl+Y または Ctrl
 msgid "Drawing"
 msgstr "描画"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
-#, elixir-autogen, elixir-format
-msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block scrolls sideways. Edit > Copy puts the art on the clipboard with its colour codes."
-msgstr "ファイル > チャンネルに投稿… を選ぶと、チャンネルに表示されるとおりのアートがそのまま確認できます。アートは1つのブロックとして届き、すべての文字が自分の桁に収まります。画面が狭い場合は、ブロックを横にスクロールします。編集 > コピー を選ぶと、アートがカラーコードつきでクリップボードにコピーされます。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
@@ -3749,3 +3744,8 @@ msgstr "トピックバーはメッセージの上に表示され、現在のチ
 #, elixir-autogen, elixir-format
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "スマホでは、画面上のウィンドウのボタンには名前が表示され、それ以外のウィンドウはアイコンで表示されます。ボタンがすべて収まらないときは、ストリップを横にスワイプしてください。端に矢印が表示されている側に、まだボタンがあります。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
+msgstr "「ファイル > チャンネルに投稿…」では、チャンネルに表示されるとおりのアートを確認できます。アートは1つのブロックとして届き、すべての文字がそれぞれの桁に収まります。画面が狭い場合は、ブロックが画面の端で切れます。「編集 > コピー」を使うと、色コードを含めたままアートをクリップボードにコピーできます。"
