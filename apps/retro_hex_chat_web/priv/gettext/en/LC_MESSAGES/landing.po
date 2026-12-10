@@ -1496,7 +1496,7 @@ msgid_plural "%{count} games"
 msgstr[0] "%{count} game"
 msgstr[1] "%{count} games"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:183
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:234
 #, elixir-autogen, elixir-format
 msgid "All games"
 msgstr "All games"
@@ -1513,7 +1513,7 @@ msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the bro
 msgid "Free, in the browser"
 msgstr "Free, in the browser"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:217
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:268
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
 #, elixir-autogen, elixir-format
 msgid "How to play"
@@ -1535,7 +1535,7 @@ msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "Play %{name} in your browser — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:135
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:212
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:263
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
 #, elixir-autogen, elixir-format
@@ -1558,7 +1558,7 @@ msgstr "Retro games you can play in your browser — Retro Hex Chat"
 msgid "Screenshot of %{name}"
 msgstr "Screenshot of %{name}"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:242
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:293
 #, elixir-autogen, elixir-format
 msgid "See every game in the catalogue"
 msgstr "See every game in the catalogue"
@@ -2001,7 +2001,7 @@ msgstr "Rating"
 msgid "Live now"
 msgstr "Live now"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:213
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:264
 #, elixir-autogen, elixir-format
 msgid "Play now"
 msgstr "Play now"
@@ -2124,6 +2124,7 @@ msgstr[0] "You have started this game %{count} time."
 msgstr[1] "You have started this game %{count} times."
 
 #: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
+#: lib/retro_hex_chat_web/site/pages/dos.ex:45
 #: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
 #: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
@@ -2613,7 +2614,7 @@ msgstr "DOS Prompt"
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOS Prompt: FreeDOS online, in your browser"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:45
+#: lib/retro_hex_chat_web/site/pages/dos.ex:47
 #, elixir-autogen, elixir-format
 msgid "DOS games"
 msgstr "DOS games"
@@ -2638,7 +2639,7 @@ msgstr "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat.
 msgid "Open the DOS Prompt"
 msgstr "Open the DOS Prompt"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:47
+#: lib/retro_hex_chat_web/site/pages/dos.ex:49
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "OpenGEM desktop"
@@ -2648,7 +2649,7 @@ msgstr "OpenGEM desktop"
 msgid "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
 msgstr "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#: lib/retro_hex_chat_web/site/pages/dos.ex:48
 #, elixir-autogen, elixir-format
 msgid "Programming"
 msgstr "Programming"
@@ -2708,3 +2709,13 @@ msgstr "Press Open the PC and wait a few seconds for the C:\\> prompt."
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
+
+#: lib/retro_hex_chat_web/site/pages/dos/on_the_pc.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Every program here is on the PC, ready to start: open the PC, type the word shown and press Enter."
+msgstr "Every program here is on the PC, ready to start: open the PC, type the word shown and press Enter."
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#, elixir-autogen, elixir-format
+msgid "What is on the PC"
+msgstr "What is on the PC"

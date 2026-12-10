@@ -30,7 +30,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { BrowserContext, expect, Frame, Page, test } from "@playwright/test";
+import { expect, Page, test } from "@playwright/test";
 import {
   closeUsers,
   newSignedInUser,
@@ -259,65 +259,76 @@ test("captures the pictures of the Hex Paint, ASCII Art and Hex Radio pages", as
   }
 });
 
-const STATIC_PC = "https://static.retrohexchat.app/arcade/freedos/";
 const LOCAL_PC = process.env.DOS_PC_BASE || "http://localhost:4001/freedos/";
 
-// The static host's address answered by the local build, as the static host
-// would: no cross-origin isolation headers.
-async function serveLocalPc(ctx: BrowserContext) {
+// The PC's own page, from ../retro-wasm-builder's make serve: the tab Open
+// the PC opens, with its window around the screen (or the screen alone).
+async function openPc(page: Page, { embed = false } = {}): Promise<Page> {
   const probe = await fetch(LOCAL_PC + "disk.json").catch((error) => error);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
       `the DOS PC is not served at ${LOCAL_PC}: run make serve in ../retro-wasm-builder (${probe})`,
     );
-  await ctx.route(STATIC_PC + "**", async (route) => {
-    const url = route.request().url().replace(STATIC_PC, LOCAL_PC);
-    const response = await route.fetch({ url });
-    const headers = { ...response.headers() };
-    delete headers["cross-origin-opener-policy"];
-    delete headers["cross-origin-embedder-policy"];
-    await route.fulfill({ response, headers });
-  });
-}
-
-async function pcFrame(page: Page): Promise<Frame> {
-  await expect(page.locator("[data-dos-screen] iframe")).toBeVisible();
-  let frame: Frame | undefined;
-  await expect
-    .poll(
-      () => (frame = page.frames().find((f) => f.url().startsWith(STATIC_PC))),
-    )
-    .toBeTruthy();
-  await frame!.waitForFunction(() => (window as any).rhcDos, null, {
+  await page.goto(LOCAL_PC + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcDos, null, {
     timeout: 60_000,
   });
-  await frame!.evaluate(() => (window as any).rhcDos.ready);
-  return frame!;
+  await page.evaluate(() => (window as any).rhcDos.ready);
+  return page;
 }
 
 // The PC's text screen, its rows without trailing blanks.
-function screenRows(frame: Frame): Promise<string[]> {
-  return frame.evaluate(() =>
+function screenRows(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
     (window as any).rhcDos.emulator.screen_adapter
       .get_text_screen()
       .map((row: string) => row.trimEnd()),
   );
 }
 
-function type(frame: Frame, text: string) {
-  return frame.evaluate(
-    (t) => (window as any).rhcDos.emulator.keyboard_send_text(t, 30),
-    text,
-  );
+// Typed key by key, Shift for capitals and symbols, as a person types: some
+// programs never see what keyboard_send_text sends, and a "(" arrives as "9".
+const SCAN: Record<string, [number, boolean]> = {};
+"1234567890-=".split("").forEach((k, i) => (SCAN[k] = [0x02 + i, false]));
+"qwertyuiop[]".split("").forEach((k, i) => (SCAN[k] = [0x10 + i, false]));
+"asdfghjkl;'".split("").forEach((k, i) => (SCAN[k] = [0x1e + i, false]));
+"zxcvbnm,./".split("").forEach((k, i) => (SCAN[k] = [0x2c + i, false]));
+"!@#$%^&*()_+".split("").forEach((k, i) => (SCAN[k] = [0x02 + i, true]));
+Object.assign(SCAN, {
+  "{": [0x1a, true],
+  "}": [0x1b, true],
+  ":": [0x27, true],
+  '"': [0x28, true],
+  "<": [0x33, true],
+  ">": [0x34, true],
+  "?": [0x35, true],
+  "\\": [0x2b, false],
+  " ": [0x39, false],
+  "\n": [0x1c, false],
+});
+
+async function type(page: Page, text: string) {
+  for (const ch of text) {
+    const lower = ch.toLowerCase();
+    const [code, shifted] = SCAN[ch] ?? SCAN[lower] ?? [0, false];
+    if (!code) throw new Error(`no key for ${JSON.stringify(ch)}`);
+    const shift = shifted || (ch !== lower && /[A-Z]/.test(ch));
+    const codes = shift ? [0x2a, code, code | 0x80, 0xaa] : [code, code | 0x80];
+    await page.evaluate(
+      (c) => (window as any).rhcDos.emulator.keyboard_send_scancodes(c, 30),
+      codes,
+    );
+    await page.waitForTimeout(40);
+  }
 }
 
 // A line typed at the prompt, waiting for the prompt to come back.
-async function command(frame: Frame, line: string) {
-  await type(frame, line + "\n");
+async function command(page: Page, line: string) {
+  await type(page, line + "\n");
   await expect
     .poll(
       async () => {
-        const last = (await screenRows(frame)).filter((r) => r).pop() || "";
+        const last = (await screenRows(page)).filter((r) => r).pop() || "";
         return /^[A-Z]:\\[^>]*>$/.test(last);
       },
       { timeout: 60_000, intervals: [250] },
@@ -325,75 +336,74 @@ async function command(frame: Frame, line: string) {
     .toBe(true);
 }
 
-async function restartPc(page: Page): Promise<Frame> {
-  await page.getByTestId("dos-restart").click();
-  await page.getByTestId("dos-confirm-ok").click();
-  await expect(page.getByTestId("dos-confirm-dialog")).toHaveCount(0);
-  return pcFrame(page);
-}
-
 test("captures the pictures of the DOS Prompt page", async ({ browser }) => {
-  test.setTimeout(5 * 60_000);
+  test.setTimeout(8 * 60_000);
   mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
 
+  // The window that explains the PC, on the chat's desktop.
   const ana = await newSignedInUser(browser, "pc");
   try {
-    const page = ana.page;
-    await serveLocalPc(ana.ctx);
-
-    // The prompt, with the banner and its hints.
     await ana.chat.sendMessage("/dos");
-    // Maximized, so the PC's screen is the picture.
-    await page
-      .getByTestId("dos-window")
-      .locator('[data-window-control="maximize"]')
-      .click();
-    await page.getByTestId("dos-power-on").click();
-    let frame = await pcFrame(page);
-    await command(frame, "VER");
-    // The PC's screen alone, for the window's sheet while the PC is off —
-    // the pointer away from it, or the frame's title is drawn over it.
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(300);
-    const screenPng = await page.locator("[data-dos-screen]").screenshot();
-    const screen = await toWebp(page, screenPng, {
-      quality: WEBP_QUALITY,
-      maxWidth: 640,
-    });
-    writeFileSync(path.join(OUT_DIR, "dos_screen.webp"), screen.webp);
-    manifest["dos_screen"] = { width: screen.width, height: screen.height };
-    const dosShot = await save(page, "dos");
+    await expect(ana.page.getByTestId("dos-page-freedos")).toBeVisible();
+    const dosShot = await save(ana.page, "dos");
     writeFileSync(
       path.join(OUT_DIR, "og", "dos.jpg"),
-      await toCard(page, dosShot, { ...CARD, fit: "crop" }),
+      await toCard(ana.page, dosShot, { ...CARD, fit: "crop" }),
     );
     manifest["og/dos"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
 
-    // A game, started by its name.
-    await type(frame, "VITETRIS\n");
+  // The PC's screen alone, for the window's FreeDOS tab.
+  const context = await browser.newContext({
+    viewport: { width: 800, height: 520 },
+  });
+  const screenPage = await openPc(await context.newPage(), { embed: true });
+  await command(screenPage, "VER");
+  const screen = await toWebp(screenPage, await screenPage.screenshot(), {
+    quality: WEBP_QUALITY,
+    maxWidth: 640,
+  });
+  writeFileSync(path.join(OUT_DIR, "dos_screen.webp"), screen.webp);
+  manifest["dos_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, running a program: a fresh PC each time.
+  const shoot = async (name: string, run: (page: Page) => Promise<void>) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openPc(await ctx.newPage());
+    await run(page);
+    await page.mouse.move(0, 0);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("dos_games", async (page) => {
+    await type(page, "VITETRIS\n");
     await expect
-      .poll(async () => (await screenRows(frame)).join("\n"), {
+      .poll(async () => (await screenRows(page)).join("\n"), {
         timeout: 30_000,
       })
       .toContain("1-Player Game");
-    await save(page, "dos_games");
+  });
 
-    // A program written at the prompt, open in Free Pascal's IDE.
-    frame = await restartPc(page);
+  await shoot("dos_code", async (page) => {
     for (const line of [
+      "CD \\TEMP",
       "ECHO program Hello;> HELLO.PAS",
       "ECHO begin>> HELLO.PAS",
       "ECHO   WriteLn('Hello from DOS!');>> HELLO.PAS",
       "ECHO end.>> HELLO.PAS",
     ])
-      await command(frame, line);
-    await type(frame, "FP HELLO.PAS\n");
-    // The IDE's menu bar, and the program in its editor rather than in the
-    // ECHO lines typed at the prompt.
+      await command(page, line);
+    await type(page, "FP HELLO.PAS\n");
     await expect
       .poll(
         async () => {
-          const rows = await screenRows(frame);
+          const rows = await screenRows(page);
           return (
             rows.some((r) => r.includes("Compile") && r.includes("Debug")) &&
             rows.some((r) => r.includes("WriteLn") && !r.includes("ECHO"))
@@ -402,19 +412,18 @@ test("captures the pictures of the DOS Prompt page", async ({ browser }) => {
         { timeout: 60_000, intervals: [500] },
       )
       .toBe(true);
-    await save(page, "dos_code");
+  });
 
-    // OpenGEM, the desktop with windows and a mouse.
-    frame = await restartPc(page);
+  await shoot("dos_gem", async (page) => {
     // A text mode comes as columns and rows (80x25), a graphics one in pixels.
-    await frame.evaluate(() =>
+    await page.evaluate(() =>
       (window as any).rhcDos.emulator.add_listener(
         "screen-set-size",
         ([width]: number[]) => ((window as any).rhcGraphical = width > 100),
       ),
     );
-    await type(frame, "GEM\n");
-    await frame.waitForFunction(
+    await type(page, "GEM\n");
+    await page.waitForFunction(
       () => (window as any).rhcGraphical === true,
       null,
       {
@@ -422,13 +431,10 @@ test("captures the pictures of the DOS Prompt page", async ({ browser }) => {
       },
     );
     // A graphics mode has no text to read: a moment for the desktop to draw.
-    await page.waitForTimeout(4_000);
-    await save(page, "dos_gem");
+    await page.waitForTimeout(8_000);
+  });
 
-    writeManifest();
-  } finally {
-    await closeUsers([ana]);
-  }
+  writeManifest();
 });
 
 // A WAV of `seconds` of a chord that swells and fades, so every part of the

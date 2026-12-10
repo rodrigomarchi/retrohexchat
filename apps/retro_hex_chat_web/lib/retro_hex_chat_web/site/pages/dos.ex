@@ -42,9 +42,11 @@ defmodule RetroHexChatWeb.Site.Pages.Dos do
         help: ~w(ui-dos-prompt cmd-dos keyboard-shortcuts),
         intro: &intro/1,
         panes: [
-          {"games", dgettext("landing", "DOS games"), :icon_joystick, &games/1},
-          {"code", dgettext("landing", "Programming"), :icon_dos_ide, &code/1},
-          {"gem", dgettext("landing", "OpenGEM desktop"), :icon_gem_desktop, &gem/1}
+          {"how-it-works", dgettext("landing", "How it works"), :icon_shield, &how_it_works/1},
+          {"on-the-pc", dgettext("landing", "What is on the PC"), :icon_dos_games, &on_the_pc/1},
+          {"games", dgettext("landing", "DOS games"), :icon_dos_games, &games/1},
+          {"code", dgettext("landing", "Programming"), :icon_dos_code, &code/1},
+          {"gem", dgettext("landing", "OpenGEM desktop"), :icon_dos_desktops, &gem/1}
         ],
         how: &how/1
       },

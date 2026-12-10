@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **299 spec files** under `e2e/tests/`.
-- **806 Playwright `test()` cases**.
-- **747 documented flows**, 746 done, 1 not done.
+- **807 Playwright `test()` cases**.
+- **748 documented flows**, 747 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1013,7 +1013,8 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC17 | The DOS Prompt opens from Start > Accessories, from /dos, from the Accessories folder on the desktop and from a link (?open=dos), with the PC's screen and Open the PC in view | `tests/dos.spec.ts` | done |
 | AC20 | Open the PC opens the PC on the static host in a tab of its own (through /play/dos); the PC never runs in the chat's page | `tests/dos.spec.ts` | done |
 | AC21 | A visitor who picks Start > Accessories > DOS Prompt is asked to register | `tests/dos.spec.ts` | done |
-| AC22 | On a phone the DOS Prompt's window and Open the PC are in view, with no sideways scroll | `tests/dos.spec.ts` | done |
+| AC22 | On a phone the DOS Prompt's window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=dos) leaves it in front of the chat | `tests/dos.spec.ts` | done |
+| AC23 | The DOS Prompt explains itself in tabs (FreeDOS, How it works, First steps) and lists the programs by category as cards; a card opens the program's sheet in the same tab (command, keys, how to leave it) and Back returns to the cards; the same on a phone, the tabs in rows | `tests/dos.spec.ts` | done |
 
 ### Dialog Gallery
 

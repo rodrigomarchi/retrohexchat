@@ -9,7 +9,7 @@
   <li>
     {dgettext(
       "help_ui",
-      "The window tells what the PC is and what is on it; Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever"
+      "The window explains DOS and FreeDOS, how the PC runs in your browser and why it is safe, and the first steps at the prompt; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, the command that starts it, its keys and how to leave it"
     )}
   </li>
   <li>
@@ -22,6 +22,13 @@
     )}
   </li>
 </ul>
+<.help_h4 icon={:icon_dos}>{dgettext("help_ui", "Open the PC")}</.help_h4>
+<p>
+  {dgettext(
+    "help_ui",
+    "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
+  )}
+</p>
 <.help_h4 icon={:icon_terminal}>{dgettext("help_ui", "At the Prompt")}</.help_h4>
 <ul>
   <li>{dgettext("help_ui", "HELP opens FreeDOS's own help about its commands")}</li>
@@ -73,6 +80,11 @@
     )}
   </li>
 </ul>
+<.help_h4 icon={:icon_dos_games}>{dgettext("help_ui", "What Is on the PC")}</.help_h4>
+<RetroHexChatWeb.Components.UI.DosCatalog.dos_catalog_list
+  categories={RetroHexChatWeb.Dos.Sheets.categories()}
+  heading="h5"
+/>
 <.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
 <p>
   <.help_link topic="cmd-dos">/dos</.help_link>

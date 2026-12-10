@@ -54,7 +54,10 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
 
   test "Open the PC is a link to /play/dos in a new tab, and records a boot", ctx do
     view = open(ctx.view)
-    link = ~s(a[data-testid="dos-open-pc"][href="/play/dos"][target="_blank"][rel="noopener"])
+
+    link =
+      ~s(.dos-catalog__footer a[data-testid="dos-open-pc"][href="/play/dos"][target="_blank"][rel="noopener"])
+
     assert has_element?(view, link)
 
     before = boots()
@@ -72,11 +75,84 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
     assert html =~ ~s(href="#{base}/freedos/source/")
   end
 
+  describe "what the window explains" do
+    test "tabs for FreeDOS, how it works and first steps, then one per category, each with an icon",
+         ctx do
+      view = open(ctx.view)
+
+      for tab <- ~w(freedos safety first-steps games desktops editors tools programming) do
+        assert has_element?(view, ~s([data-testid="dos-tab-#{tab}"] svg)), tab
+      end
+
+      html = render(view)
+      assert html =~ "What was DOS?"
+      assert html =~ "Why it is safe"
+      assert html =~ "WebAssembly"
+      assert html =~ "CD .."
+    end
+
+    test "a category lists its programs as cards; a card opens the sheet in place, and Back returns",
+         ctx do
+      view = open(ctx.view)
+      assert has_element?(view, ~s([data-testid="dos-card-vitetris"]))
+
+      view |> element(~s([data-testid="dos-card-vitetris"])) |> render_click()
+      assert has_element?(view, ~s([data-testid="dos-sheet-vitetris"]))
+      refute has_element?(view, ~s([data-testid="dos-card-vitetris"]))
+      assert view |> element(~s([data-testid="dos-command"])) |> render() =~ "VITETRIS"
+      assert has_element?(view, ~s([data-testid="dos-quit"]))
+      assert has_element?(view, ~s([data-testid="dos-category-desktops"]))
+
+      view |> element(~s([data-testid="dos-back"])) |> render_click()
+      refute has_element?(view, ~s([data-testid="dos-sheet-vitetris"]))
+      assert has_element?(view, ~s([data-testid="dos-card-vitetris"]))
+    end
+
+    test "the sheet's Open the PC records a boot too", ctx do
+      view = open(ctx.view)
+      view |> element(~s([data-testid="dos-card-nethack"])) |> render_click()
+
+      before = boots()
+
+      view
+      |> element(~s([data-testid="dos-sheet-nethack"] [data-testid="dos-open-pc"]))
+      |> render_click()
+
+      assert boots() == before + 1
+    end
+
+    test "the tab chosen is kept across the window's own updates", ctx do
+      view = open(ctx.view)
+      view |> element(~s([data-testid="dos-tab-editors"])) |> render_click()
+      view |> element(~s([data-testid="dos-card-vim"])) |> render_click()
+
+      assert view |> element(~s([data-testid="dos-tab-editors"])) |> render() =~
+               ~s(data-state="active")
+    end
+
+    test "an unknown program asked for is no sheet", ctx do
+      view = open(ctx.view)
+      view |> element(~s([data-testid="dos-card-vitetris"])) |> render_click(%{"id" => "no_such"})
+      refute render(view) =~ ~s(data-testid="dos-sheet-no_such")
+    end
+  end
+
   test "a link of ours opens it (?open=dos), as the site's page links it", ctx do
     {:ok, view, _html} =
       ctx.conn |> chat_conn("Lnk#{uid()}", pre_identified: true) |> live("/?open=dos")
 
     assert_push_event(view, "window_command", %{action: "open", id: "dos"})
+  end
+
+  # On a phone only the window in front shows: a chat brought forward after
+  # the program covered it, and the link seemed to do nothing.
+  test "a link that opens a program never brings the chat in front of it", ctx do
+    {:ok, view, _html} =
+      ctx.conn |> chat_conn("Lnk#{uid()}", pre_identified: true) |> live("/?open=radio")
+
+    _ = render(view)
+    assert_push_event(view, "window_command", %{action: "open", id: "radio"})
+    refute_push_event(view, "window_command", %{action: "focus", id: "chat"})
   end
 
   test "Start > Accessories lists it, by its translated name" do

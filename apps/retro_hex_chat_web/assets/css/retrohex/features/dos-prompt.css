@@ -1,14 +1,15 @@
-/* ── DOS Prompt (live/chat_live/components/dos_window.ex) ─────── */
-/* The window explains the PC and opens it in a tab of its own. */
-.dos-sheet__screen {
-  @apply h-auto w-full max-w-md border border-border bg-black;
+/* ── DOS Prompt (components/ui/dos/dos_catalog.ex) ────────────── */
+/* The window explains the PC and lists its programs; the PC opens in a tab
+   of its own. */
+.dos-catalog__screen {
+  @apply h-auto w-full border border-border bg-black;
   image-rendering: auto;
 }
 
-.dos-sheet__footer {
+.dos-catalog__footer {
   @apply border-t border-border bg-surface;
 }
 
-.dos-sheet__credits {
-  @apply flex flex-wrap justify-center gap-retro-8 text-muted-foreground;
+.dos-catalog__credits {
+  @apply text-muted-foreground;
 }

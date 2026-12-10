@@ -591,7 +591,7 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
         description:
           dgettext(
             "help",
-            "A PC running FreeDOS in a window: DOS programs, games and programming languages, started afresh each time."
+            "A PC running FreeDOS in your browser: what DOS is, every program on it and how to use each one, and the PC itself in a tab of its own."
           )
       },
       %{

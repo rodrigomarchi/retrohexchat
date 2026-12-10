@@ -1,25 +1,29 @@
 defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
   @moduledoc """
-  Island for the DOS Prompt's window: what the PC is and what is on it, and
-  the way to it — Open the PC, a link to `/play/dos` in a tab of its own. The
-  PC never runs in the chat's page: an iframe of the static host is the same
-  site, so it would share the chat's thread.
+  Island for the DOS Prompt's window (`Components.UI.DosCatalog`): what DOS
+  and FreeDOS are, how the PC runs and why it is safe, the first steps, and a
+  tab per category of programs whose cards open a sheet in place.
 
-  Following the link records a boot (`RetroHexChat.Dos.boot/1`), which `#dos`
-  hears about; the browser opens the tab on the click itself.
+  The island keeps the tab shown and the sheet open, so the window's own
+  updates never send the reader back to the first tab. Open the PC is a link
+  to `/play/dos` in a tab of its own — the PC never runs in the chat's page,
+  where it would share the chat's thread — and following it records a boot
+  (`RetroHexChat.Dos.boot/1`), which `#dos` hears about.
   """
   use RetroHexChatWeb, :live_component
 
-  import RetroHexChatWeb.Components.UI.Button, only: [button: 1]
+  import RetroHexChatWeb.Components.UI.DosCatalog, only: [dos_catalog: 1]
 
   alias RetroHexChat.Dos
+  alias RetroHexChat.Dos.Catalog
   alias RetroHexChatWeb.App.SessionHelpers
-  alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Dos.Sheets
   alias RetroHexChatWeb.Site.Pages.Accessory
 
   use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "dos-sheet", known: [:session]
 
   @tab_path "/play/dos"
+  @tabs ~w(freedos safety first-steps) ++ Enum.map(Catalog.categories(), &Atom.to_string/1)
 
   @impl true
   @spec mount(Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
@@ -28,6 +32,9 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
      assign(socket,
        id: @id,
        session: nil,
+       tab: "freedos",
+       selected: nil,
+       categories: Sheets.categories(),
        tab_path: @tab_path,
        screen: Accessory.picture("dos_screen"),
        licences_url: Dos.licences_url(),
@@ -38,6 +45,23 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
   @impl true
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           {:noreply, Phoenix.LiveView.Socket.t()}
+  def handle_event("dos_tab", %{"tab" => tab}, socket) when tab in @tabs,
+    do: {:noreply, assign(socket, tab: tab)}
+
+  def handle_event("dos_tab", _params, socket), do: {:noreply, socket}
+
+  def handle_event("dos_show", %{"id" => id}, socket) do
+    case Sheets.get(id) do
+      {:ok, program} ->
+        {:noreply, assign(socket, selected: program, tab: Atom.to_string(program.category))}
+
+      :error ->
+        {:noreply, socket}
+    end
+  end
+
+  def handle_event("dos_back", _params, socket), do: {:noreply, assign(socket, selected: nil)}
+
   def handle_event("dos_open_pc", _params, socket) do
     record_boot(socket)
     {:noreply, socket}
@@ -56,45 +80,17 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
   def render(assigns) do
     ~H"""
     <div id={@id} class="dos-sheet flex min-h-0 flex-1 flex-col" data-testid="dos-sheet">
-      <div class="flex flex-1 flex-col items-center justify-center gap-3 p-4 text-center">
-        <img
-          src={@screen.src}
-          width={@screen.width}
-          height={@screen.height}
-          alt={dgettext("chat", "The PC at the C:\\> prompt, under its banner")}
-          class="dos-sheet__screen"
-          data-testid="dos-sheet-screen"
-        />
-        <p class="max-w-md">
-          {dgettext(
-            "chat",
-            "A PC running FreeDOS, with DOS programs, games and programming languages. Type HELP, MENU, GEM or GAMES at the prompt."
-          )}
-        </p>
-      </div>
-      <div class="dos-sheet__footer flex flex-wrap items-center justify-center gap-2 p-2">
-        <.button
-          href={@tab_path}
-          target="_blank"
-          rel="noopener"
-          phx-click="dos_open_pc"
-          phx-target={@myself}
-          class="font-bold"
-          data-testid="dos-open-pc"
-        >
-          <:icon><Icons.icon_dos class="h-4 w-4" /></:icon>
-          {dgettext("chat", "Open the PC")}
-        </.button>
-        <p class="dos-sheet__credits text-xs" data-testid="dos-credits">
-          <span>powered by FreeDOS</span>
-          <a href={@licences_url} target="_blank" rel="noopener" class="underline">
-            {dgettext("chat", "Licenses")}
-          </a>
-          <a href={@source_url} target="_blank" rel="noopener" class="underline">
-            {dgettext("chat", "Source code")}
-          </a>
-        </p>
-      </div>
+      <.dos_catalog
+        id={@id}
+        categories={@categories}
+        selected={@selected}
+        tab={@tab}
+        screen={@screen}
+        target={@myself}
+        open_path={@tab_path}
+        licences_url={@licences_url}
+        source_url={@source_url}
+      />
     </div>
     """
   end

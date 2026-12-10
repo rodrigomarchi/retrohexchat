@@ -1497,7 +1497,7 @@ msgid "%{count} game"
 msgid_plural "%{count} games"
 msgstr[0] "%{count} 个游戏"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:183
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:234
 #, elixir-autogen, elixir-format
 msgid "All games"
 msgstr "全部游戏"
@@ -1514,7 +1514,7 @@ msgstr "在浏览器中玩 DOOM、Quake、Wolfenstein 3D、Half-Life 和经典�
 msgid "Free, in the browser"
 msgstr "免费，在浏览器中"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:217
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:268
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
 #, elixir-autogen, elixir-format
 msgid "How to play"
@@ -1536,7 +1536,7 @@ msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "在浏览器中玩 %{name} — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:135
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:212
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:263
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
 #, elixir-autogen, elixir-format
@@ -1559,7 +1559,7 @@ msgstr "可在浏览器中玩的复古游戏 — Retro Hex Chat"
 msgid "Screenshot of %{name}"
 msgstr "%{name} 的截图"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:242
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:293
 #, elixir-autogen, elixir-format
 msgid "See every game in the catalogue"
 msgstr "在目录中查看全部游戏"
@@ -2000,7 +2000,7 @@ msgstr "等级分"
 msgid "Live now"
 msgstr "直播中"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:213
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:264
 #, elixir-autogen, elixir-format
 msgid "Play now"
 msgstr "立即游玩"
@@ -2119,6 +2119,7 @@ msgid_plural "You have started this game %{count} times."
 msgstr[0] "你已经开始过这款游戏%{count}次。"
 
 #: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
+#: lib/retro_hex_chat_web/site/pages/dos.ex:45
 #: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
 #: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
@@ -2608,7 +2609,7 @@ msgstr "DOS 命令提示符"
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOS 提示: FreeDOS 在线, 在您的浏览器中"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:45
+#: lib/retro_hex_chat_web/site/pages/dos.ex:47
 #, elixir-autogen, elixir-format
 msgid "DOS games"
 msgstr "DOS 游戏"
@@ -2633,7 +2634,7 @@ msgstr "打开启动,然后是Accessories,然后是DOS Express,或者在聊天�
 msgid "Open the DOS Prompt"
 msgstr "打开 DOS 提示"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:47
+#: lib/retro_hex_chat_web/site/pages/dos.ex:49
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "OpenGEM 桌面"
@@ -2643,7 +2644,7 @@ msgstr "OpenGEM 桌面"
 msgid "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
 msgstr "编程人们在DOS上的做法:用它的蓝色IDE自由帕斯卡尔,用DJGPP自由C,BASIC和组装自由."
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#: lib/retro_hex_chat_web/site/pages/dos.ex:48
 #, elixir-autogen, elixir-format
 msgid "Programming"
 msgstr "方案拟订"
@@ -2703,3 +2704,13 @@ msgstr "Press Open the PC and wait a few seconds for the C:\\> prompt."
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "DOS Express是一款将FreeDOS,自由的DOS,放在您的浏览器的标签中,从聊天桌面打开的PC."
+
+#: lib/retro_hex_chat_web/site/pages/dos/on_the_pc.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Every program here is on the PC, ready to start: open the PC, type the word shown and press Enter."
+msgstr "这里的每一个程序都在PC上,准备开始:打开PC,输入显示的单词并按Enter."
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#, elixir-autogen, elixir-format
+msgid "What is on the PC"
+msgstr "电脑上有什么"

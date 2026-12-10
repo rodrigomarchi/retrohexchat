@@ -446,6 +446,8 @@ _ROWS = {
     "Switch off":   ("Desligar", "Desligar", "Apagar", "Éteindre", "Ausschalten", "Spegni", "Uitzetten", "Wyłącz", "Выключить", "Matikan", "電源を切る", "关机", "關機"),
     # A sheet's heading over the way a program is started.
     "How to Open It": ("Como abrir", "Como abrir", "Cómo abrirlo", "Comment l'ouvrir", "So öffnen Sie es", "Come aprirlo", "Zo open je het", "Jak otworzyć", "Как открыть", "Cara membukanya", "開き方", "打开方式", "開啟方式"),
+    "Open the PC":  ("Abrir o PC", "Abrir o PC", "Abrir el PC", "Ouvrir le PC", "PC öffnen", "Apri il PC", "Open de pc", "Otwórz PC", "Открыть ПК", "Buka PC", "PC を開く", "打开电脑", "開啟電腦"),
+    "Licenses":     ("Licenças", "Licenças", "Licencias", "Licences", "Lizenzen", "Licenze", "Licenties", "Licencje", "Лицензии", "Lisensi", "ライセンス", "许可证", "授權條款"),
     "DOS Prompt":   ("Prompt do DOS", "Linha de comandos do DOS", "Símbolo del sistema de DOS", "Invite de commandes DOS", "DOS-Eingabeaufforderung", "Prompt di DOS", "DOS-prompt", "Wiersz poleceń DOS", "Командная строка DOS", "Prompt DOS", "DOS プロンプト", "DOS 命令提示符", "DOS 命令提示字元"),
     "Resume":       ("Retomar", "Retomar", "Reanudar", "Reprendre", "Fortsetzen", "Riprendi", "Hervatten", "Wznów", "Продолжить", "Lanjutkan", "再開", "继续", "繼續"),
     "Ignore":       ("Ignorar", "Ignorar", "Ignorar", "Ignorer", "Ignorieren", "Ignora", "Negeren", "Ignoruj", "Игнорировать", "Abaikan", "無視", "忽略", "忽略"),
@@ -991,6 +993,13 @@ _CONTEXT_ROWS = {
     # Hex Radio's own Play and Stopped: a station, never a game or a bot.
     # The DOS Prompt's PC starting again, never a game starting over.
     ("dos", "Restart"): ("Reiniciar", "Reiniciar", "Reiniciar", "Redémarrer", "Neu starten", "Riavvia", "Opnieuw opstarten", "Uruchom ponownie", "Перезагрузить", "Mulai ulang", "再起動", "重启", "重新啟動"),
+    # The DOS Prompt's window: its categories and a tab, never the words elsewhere.
+    ("dos-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
+    ("dos-category", "Desktops"): ("Desktops", "Ambientes de trabalho", "Escritorios", "Bureaux", "Desktops", "Desktop", "Bureaus", "Pulpity", "Рабочие столы", "Desktop", "デスクトップ", "桌面", "桌面"),
+    ("dos-category", "Editors"): ("Editores", "Editores", "Editores", "Éditeurs", "Editoren", "Editor", "Editors", "Edytory", "Редакторы", "Editor", "エディター", "编辑器", "編輯器"),
+    ("dos-category", "Tools"): ("Ferramentas", "Ferramentas", "Herramientas", "Outils", "Werkzeuge", "Strumenti", "Hulpmiddelen", "Narzędzia", "Инструменты", "Alat", "ツール", "工具", "工具"),
+    ("dos-category", "Programming"): ("Programação", "Programação", "Programación", "Programmation", "Programmierung", "Programmazione", "Programmeren", "Programowanie", "Программирование", "Pemrograman", "プログラミング", "编程", "程式設計"),
+    ("dos-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
     ("radio", "Play"): ("Tocar", "Tocar", "Reproducir", "Lire", "Abspielen", "Riproduci", "Afspelen", "Odtwórz", "Воспроизвести", "Putar", "再生", "播放", "播放"),
     ("radio", "Stopped"): ("Parado", "Parado", "Detenido", "Arrêté", "Gestoppt", "Fermo", "Gestopt", "Zatrzymano", "Остановлено", "Berhenti", "停止中", "已停止", "已停止"),
     # The Enter key, never going in: the help's bare "Enter" came back as

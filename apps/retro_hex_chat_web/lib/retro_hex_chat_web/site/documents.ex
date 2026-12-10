@@ -41,6 +41,7 @@ defmodule RetroHexChatWeb.Site.Documents do
   alias RetroHexChat.Channels.Name
   alias RetroHexChat.Channels.Visibility
   alias RetroHexChat.Games.Catalog, as: Games
+  alias RetroHexChatWeb.App.Paths
   alias RetroHexChatWeb.ChatLive.ChatTitle
   alias RetroHexChatWeb.Components.UI.Site.Document
   alias RetroHexChatWeb.PublicPages
@@ -92,7 +93,8 @@ defmodule RetroHexChatWeb.Site.Documents do
   def handle_params(params, uri, socket) do
     action = socket.assigns.live_action
     address = address(uri)
-    arrival? = is_nil(socket.assigns[:current_address])
+    previous = socket.assigns[:current_address]
+    arrival? = is_nil(previous)
     socket = assign(socket, boot: boot(action, socket.assigns), current_address: address)
 
     cond do
@@ -103,15 +105,32 @@ defmodule RetroHexChatWeb.Site.Documents do
         redirect(socket, to: Address.localized("/connect?reason=banned"))
 
       action == :home and not socket.assigns.visitor? ->
-        show_chat(socket, "/")
+        show_chat(socket, "/", stays_behind?(params, previous, "/", socket.assigns))
 
       page = Registry.page(action) ->
         show_page(socket, page, params, address, arrival?)
 
       true ->
-        show_chat(socket, canonical_chat_path(action, params))
+        path = canonical_chat_path(action, params)
+        show_chat(socket, path, stays_behind?(params, previous, path, socket.assigns))
     end
   end
+
+  # Whether the chat keeps its place behind the window in front. An address
+  # that opens a program (`?open=radio`) leaves the program in front, and so
+  # does the home's address catching up with the conversation already on
+  # screen (`/` becoming `/c/lobby` once the lobby is joined): on a phone only
+  # the front window shows, and a chat brought forward would cover it. Going
+  # to another conversation brings the chat forward.
+  defp stays_behind?(%{"open" => id}, _previous, _path, _assigns),
+    do: id in Paths.linkable_windows()
+
+  defp stays_behind?(_params, previous, path, assigns) when is_binary(previous) do
+    previous_path = previous |> URI.parse() |> Map.get(:path)
+    previous_path in Address.home_paths() and path == Address.chat_path(assigns)
+  end
+
+  defp stays_behind?(_params, _previous, _path, _assigns), do: false
 
   # When the desktop.js starts the chat's LiveSocket (see `lib/site/boot_policy.js`):
   # at once for a member, and for the addresses that are the chat's own or do
@@ -292,12 +311,12 @@ defmodule RetroHexChatWeb.Site.Documents do
 
   # ── The chat ──────────────────────────────────────────────────
 
-  defp show_chat(socket, canonical_path) do
+  defp show_chat(socket, canonical_path, stays_behind? \\ false) do
     head = Head.for_chat(chat_title(socket.assigns, canonical_path), canonical_path)
 
     socket
     |> assign(focused_doc: nil, head: head)
-    |> command("focus", "chat")
+    |> then(&if(stays_behind?, do: &1, else: command(&1, "focus", "chat")))
     |> sync_head(head)
   end
 

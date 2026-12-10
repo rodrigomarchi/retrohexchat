@@ -1502,7 +1502,7 @@ msgid "%{count} game"
 msgid_plural "%{count} games"
 msgstr[0] "%{count} 個のゲーム"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:183
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:234
 #, elixir-autogen, elixir-format
 msgid "All games"
 msgstr "すべてのゲーム"
@@ -1519,7 +1519,7 @@ msgstr "DOOM、Quake、Wolfenstein 3D、Half-Life、名作アドベンチャー�
 msgid "Free, in the browser"
 msgstr "無料、ブラウザで"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:217
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:268
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
 #, elixir-autogen, elixir-format
 msgid "How to play"
@@ -1541,7 +1541,7 @@ msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "%{name} をブラウザでプレイ — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:135
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:212
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:263
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
 #, elixir-autogen, elixir-format
@@ -1564,7 +1564,7 @@ msgstr "ブラウザで遊べるレトロゲーム — Retro Hex Chat"
 msgid "Screenshot of %{name}"
 msgstr "%{name} のスクリーンショット"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:242
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:293
 #, elixir-autogen, elixir-format
 msgid "See every game in the catalogue"
 msgstr "カタログですべてのゲームを見る"
@@ -2005,7 +2005,7 @@ msgstr "レーティング"
 msgid "Live now"
 msgstr "いまライブ中"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:213
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:264
 #, elixir-autogen, elixir-format
 msgid "Play now"
 msgstr "今すぐ遊ぶ"
@@ -2124,6 +2124,7 @@ msgid_plural "You have started this game %{count} times."
 msgstr[0] "このゲームを%{count}回開始しました。"
 
 #: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
+#: lib/retro_hex_chat_web/site/pages/dos.ex:45
 #: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
 #: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
@@ -2613,7 +2614,7 @@ msgstr "DOS プロンプト"
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOSのプロンプト: お使いのブラウザで、オンラインFreeDOS"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:45
+#: lib/retro_hex_chat_web/site/pages/dos.ex:47
 #, elixir-autogen, elixir-format
 msgid "DOS games"
 msgstr "DOSのゲーム"
@@ -2638,7 +2639,7 @@ msgstr "[スタート] を開き、[アクセサリ] を開き、DOS プロン�
 msgid "Open the DOS Prompt"
 msgstr "DOS Promptを開く"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:47
+#: lib/retro_hex_chat_web/site/pages/dos.ex:49
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "OpenGEMデスクトップ"
@@ -2648,7 +2649,7 @@ msgstr "OpenGEMデスクトップ"
 msgid "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
 msgstr "DOSで行った方法:DJGPP、BASICおよびアセンブリが付いている青いIDE、Cが付いている自由なパスカル。"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#: lib/retro_hex_chat_web/site/pages/dos.ex:48
 #, elixir-autogen, elixir-format
 msgid "Programming"
 msgstr "プログラミング"
@@ -2708,3 +2709,13 @@ msgstr "ニュース PCを開き、C:\\> プロンプトで数秒間待ちます
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "DOS Promptは、チャットのデスクトップから開いた、ブラウザのタブでFreeDOS、無料のDOSをブートするPCです。"
+
+#: lib/retro_hex_chat_web/site/pages/dos/on_the_pc.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Every program here is on the PC, ready to start: open the PC, type the word shown and press Enter."
+msgstr "PC上のすべてのプログラムは、開始する準備が整います: PCを開き、表示された単語を入力してEnterを押します。"
+
+#: lib/retro_hex_chat_web/site/pages/dos.ex:46
+#, elixir-autogen, elixir-format
+msgid "What is on the PC"
+msgstr "PCには何があるか"

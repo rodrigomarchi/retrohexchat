@@ -3,7 +3,8 @@
  * @flow AC17 [done] The DOS Prompt opens from Start > Accessories, from /dos, from the Accessories folder on the desktop and from a link (?open=dos), with the PC's screen and Open the PC in view
  * @flow AC20 [done] Open the PC opens the PC on the static host in a tab of its own (through /play/dos); the PC never runs in the chat's page
  * @flow AC21 [done] A visitor who picks Start > Accessories > DOS Prompt is asked to register
- * @flow AC22 [done] On a phone the DOS Prompt's window and Open the PC are in view, with no sideways scroll
+ * @flow AC22 [done] On a phone the DOS Prompt's window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=dos) leaves it in front of the chat
+ * @flow AC23 [done] The DOS Prompt explains itself in tabs (FreeDOS, How it works, First steps) and lists the programs by category as cards; a card opens the program's sheet in the same tab (command, keys, how to leave it) and Back returns to the cards; the same on a phone, the tabs in rows
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -149,6 +150,77 @@ test("the DOS Prompt fits a phone (AC22)", async ({ browser }) => {
       ),
     ).toBe(true);
     await shot(phone, "dos window on a phone");
+
+    // A link opens it in front: on a phone only the front window shows.
+    const linked = await user.ctx.newPage();
+    await linked.setViewportSize({ width: 390, height: 844 });
+    await linked.goto("/?open=dos");
+    await connected(linked);
+    await expect(dosWindow(linked)).toBeVisible();
+    await linked.waitForTimeout(1500);
+    await expect(dosWindow(linked)).toBeVisible();
+    await linked.close();
+  } finally {
+    await closeUsers([user]);
+  }
+});
+
+test("the window explains DOS and opens each program's sheet in place (AC23)", async ({
+  browser,
+}) => {
+  const user = await newSignedInUser(browser, "doscat");
+  const page = user.page;
+  try {
+    await openFromStart(page);
+    const win = dosWindow(page);
+    await expect(win.getByTestId("dos-page-freedos")).toBeVisible();
+    await shot(win, "dos tab freedos");
+
+    await win.getByTestId("dos-tab-safety").click();
+    await expect(win.getByTestId("dos-page-safety")).toBeVisible();
+    await shot(win, "dos tab how it works");
+
+    await win.getByTestId("dos-tab-first-steps").click();
+    await expect(win.getByTestId("dos-page-first-steps")).toBeVisible();
+    await shot(win, "dos tab first steps");
+
+    await win.getByTestId("dos-tab-games").click();
+    await expect(win.getByTestId("dos-card-vitetris")).toBeVisible();
+    await shot(win, "dos tab games");
+
+    await win.getByTestId("dos-card-vitetris").click();
+    await expect(win.getByTestId("dos-sheet-vitetris")).toBeVisible();
+    await expect(win.getByTestId("dos-command")).toContainText("VITETRIS");
+    await shot(win, "dos sheet vitetris");
+
+    await win.getByTestId("dos-back").click();
+    await expect(win.getByTestId("dos-card-vitetris")).toBeVisible();
+
+    for (const tab of ["desktops", "editors", "tools", "programming"]) {
+      await win.getByTestId(`dos-tab-${tab}`).click();
+      await expect(win.getByTestId(`dos-category-${tab}`)).toBeVisible();
+      await shot(win, `dos tab ${tab}`);
+    }
+
+    const phone = await user.ctx.newPage();
+    await phone.setViewportSize({ width: 390, height: 844 });
+    await phone.goto("/");
+    await connected(phone);
+    const input = phone.getByTestId("chat-input-field");
+    await input.fill("/dos");
+    await input.press("Enter");
+    const small = dosWindow(phone);
+    await expect(small).toBeVisible();
+    await shot(phone, "dos on a phone, first tab");
+    await small.getByTestId("dos-tab-games").click();
+    await small.getByTestId("dos-card-nethack").click();
+    await expect(small.getByTestId("dos-sheet-nethack")).toBeVisible();
+    expect(
+      await phone.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await shot(phone, "dos sheet on a phone");
   } finally {
     await closeUsers([user]);
   }

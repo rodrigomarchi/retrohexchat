@@ -436,34 +436,6 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     """
   end
 
-  # -- OpenGEM's desktop: the olive screen under its menu bar, a window, two
-  # disks and the mouse pointer (16×16) --
-
-  attr :class, :string, default: nil
-
-  @spec icon_gem_desktop(map()) :: Phoenix.LiveView.Rendered.t()
-  def icon_gem_desktop(assigns) do
-    ~H"""
-    <svg class={@class} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="1" y="1" width="14" height="13" fill="#000" transform="translate(0.5,0.5)" />
-      <rect x="1" y="1" width="14" height="13" fill="#a8a850" stroke="#000" />
-      <rect x="1.5" y="1.5" width="13" height="2" fill="#fff" />
-      <rect x="2" y="2" width="2" height="1" fill="#000" />
-      <rect x="5" y="2" width="3" height="1" fill="#000" />
-      <rect x="2.5" y="5.5" width="7" height="6" fill="#fff" stroke="#000" />
-      <rect x="3" y="6" width="6" height="1" fill="#000" />
-      <rect x="11" y="5" width="3" height="2" fill="#fff" stroke="#000" stroke-width="0.5" />
-      <rect x="11" y="8" width="3" height="2" fill="#fff" stroke="#000" stroke-width="0.5" />
-      <path
-        d="M9 9 V15 L10.5 13.5 L12 16 L13 15.5 L11.8 13 H14 Z"
-        fill="#fff"
-        stroke="#000"
-        stroke-width="0.8"
-      />
-    </svg>
-    """
-  end
-
   # -- DOS games: a 3½-inch floppy disk with a red-ball joystick in front of it (32×32) --
 
   attr :class, :string, default: nil
