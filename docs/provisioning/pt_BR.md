@@ -363,6 +363,289 @@ the Admin Console in one shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Vito jogar \c12\b[Vito]\o Abre o menu \c10Games\o na barra de cima, {nickname}: DOOM, Quake, Wolfenstein e seis aventuras ScummVM rodando no navegador.
 /bot join Vito #jogos
 /bot rss add Vito https://www.adrenaline.com.br/feed/ #jogos
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Tiao #brasil 1 |\c01,01                                    \o
+/bot art Tiao #brasil 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Tiao #brasil 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Tiao #brasil 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Tiao #brasil 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Tiao #brasil 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Tiao #brasil 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Tiao #brasil 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Tiao #brasil 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Tiao #brasil 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Tiao #brasil 11 |\c01,01                                    \o
+/bot art Tiao #brasil 12 |\c00,01              #brasil               \o
+/bot art Tiao #brasil 13 |\c01,01                                    \o
+/bot art Tiao #brasil 2.1 |\c01,01                                    \o
+/bot art Tiao #brasil 2.2 |\c14,14                                    \o
+/bot art Tiao #brasil 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Tiao #brasil 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Tiao #brasil 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Tiao #brasil 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Tiao #brasil 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Tiao #brasil 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Tiao #brasil 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Tiao #brasil 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Tiao #brasil 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Tiao #brasil 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Tiao #brasil 2.13 |\c14,14                                    \o
+/bot art Tiao #brasil 2.14 |\c01,01                                    \o
+
+/bot art Zeca #jornal 1 |\c01,01                                    \o
+/bot art Zeca #jornal 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zeca #jornal 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Zeca #jornal 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zeca #jornal 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Zeca #jornal 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Zeca #jornal 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Zeca #jornal 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zeca #jornal 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Zeca #jornal 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zeca #jornal 11 |\c01,01                                    \o
+/bot art Zeca #jornal 12 |\c00,01              #jornal               \o
+/bot art Zeca #jornal 13 |\c01,01                                    \o
+/bot art Zeca #jornal 2.1 |\c01,01                                    \o
+/bot art Zeca #jornal 2.2 |\c14,14                                    \o
+/bot art Zeca #jornal 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Zeca #jornal 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Zeca #jornal 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Zeca #jornal 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Zeca #jornal 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Zeca #jornal 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Zeca #jornal 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Zeca #jornal 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Zeca #jornal 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Zeca #jornal 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Zeca #jornal 2.13 |\c14,14                                    \o
+/bot art Zeca #jornal 2.14 |\c01,01                                    \o
+
+/bot art Bento #tecnologia 1 |\c01,01                                    \o
+/bot art Bento #tecnologia 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bento #tecnologia 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bento #tecnologia 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bento #tecnologia 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bento #tecnologia 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Bento #tecnologia 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bento #tecnologia 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bento #tecnologia 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bento #tecnologia 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bento #tecnologia 11 |\c01,01                                    \o
+/bot art Bento #tecnologia 12 |\c11,01            #tecnologia             \o
+/bot art Bento #tecnologia 13 |\c01,01                                    \o
+/bot art Bento #tecnologia 2.1 |\c01,01                                    \o
+/bot art Bento #tecnologia 2.2 |\c14,14                                    \o
+/bot art Bento #tecnologia 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Bento #tecnologia 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Bento #tecnologia 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Bento #tecnologia 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Bento #tecnologia 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Bento #tecnologia 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Bento #tecnologia 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Bento #tecnologia 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Bento #tecnologia 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Bento #tecnologia 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Bento #tecnologia 2.13 |\c14,14                                    \o
+/bot art Bento #tecnologia 2.14 |\c01,01                                    \o
+
+/bot art Juca #hardware 1 |\c01,01                                    \o
+/bot art Juca #hardware 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Juca #hardware 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Juca #hardware 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Juca #hardware 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Juca #hardware 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Juca #hardware 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Juca #hardware 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Juca #hardware 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Juca #hardware 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Juca #hardware 11 |\c01,01                                    \o
+/bot art Juca #hardware 12 |\c11,01             #hardware              \o
+/bot art Juca #hardware 13 |\c01,01                                    \o
+/bot art Juca #hardware 2.1 |\c01,01                                    \o
+/bot art Juca #hardware 2.2 |\c14,14                                    \o
+/bot art Juca #hardware 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Juca #hardware 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Juca #hardware 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Juca #hardware 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Juca #hardware 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Juca #hardware 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Juca #hardware 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Juca #hardware 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Juca #hardware 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Juca #hardware 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Juca #hardware 2.13 |\c14,14                                    \o
+/bot art Juca #hardware 2.14 |\c01,01                                    \o
+
+/bot art Dora #programacao 1 |\c01,01                                    \o
+/bot art Dora #programacao 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Dora #programacao 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Dora #programacao 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Dora #programacao 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Dora #programacao 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Dora #programacao 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Dora #programacao 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Dora #programacao 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Dora #programacao 10 |\c01,01                                    \o
+/bot art Dora #programacao 11 |\c09,01            #programacao            \o
+/bot art Dora #programacao 12 |\c01,01                                    \o
+/bot art Dora #programacao 2.1 |\c01,01                                    \o
+/bot art Dora #programacao 2.2 |\c14,14                                    \o
+/bot art Dora #programacao 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Dora #programacao 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Dora #programacao 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Dora #programacao 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Dora #programacao 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Dora #programacao 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Dora #programacao 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Dora #programacao 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Dora #programacao 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Dora #programacao 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Dora #programacao 2.13 |\c14,14                                    \o
+/bot art Dora #programacao 2.14 |\c01,01                                    \o
+
+/bot art Iara #economia 1 |\c01,01                                    \o
+/bot art Iara #economia 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Iara #economia 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Iara #economia 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Iara #economia 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Iara #economia 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Iara #economia 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Iara #economia 8 |\c14,14                                    \o
+/bot art Iara #economia 9 |\c01,01                                    \o
+/bot art Iara #economia 10 |\c08,01             #economia              \o
+/bot art Iara #economia 11 |\c01,01                                    \o
+/bot art Iara #economia 2.1 |\c01,01                                    \o
+/bot art Iara #economia 2.2 |\c14,14                                    \o
+/bot art Iara #economia 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Iara #economia 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Iara #economia 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Iara #economia 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Iara #economia 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Iara #economia 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Iara #economia 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Iara #economia 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Iara #economia 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Iara #economia 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Iara #economia 2.13 |\c14,14                                    \o
+/bot art Iara #economia 2.14 |\c01,01                                    \o
+
+/bot art Chico #futebol 1 |\c01,01                                    \o
+/bot art Chico #futebol 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Chico #futebol 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Chico #futebol 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Chico #futebol 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Chico #futebol 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Chico #futebol 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Chico #futebol 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Chico #futebol 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Chico #futebol 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Chico #futebol 11 |\c01,01                                    \o
+/bot art Chico #futebol 12 |\c00,01              #futebol              \o
+/bot art Chico #futebol 13 |\c01,01                                    \o
+/bot art Chico #futebol 2.1 |\c01,01                                    \o
+/bot art Chico #futebol 2.2 |\c14,14                                    \o
+/bot art Chico #futebol 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Chico #futebol 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Chico #futebol 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Chico #futebol 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Chico #futebol 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Chico #futebol 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Chico #futebol 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Chico #futebol 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Chico #futebol 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Chico #futebol 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Chico #futebol 2.13 |\c14,14                                    \o
+/bot art Chico #futebol 2.14 |\c01,01                                    \o
+
+/bot art Lila #ciencia 1 |\c01,01                                    \o
+/bot art Lila #ciencia 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Lila #ciencia 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Lila #ciencia 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Lila #ciencia 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Lila #ciencia 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Lila #ciencia 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Lila #ciencia 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Lila #ciencia 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Lila #ciencia 10 |\c01,01                                    \o
+/bot art Lila #ciencia 11 |\c07,01              #ciencia              \o
+/bot art Lila #ciencia 12 |\c01,01                                    \o
+/bot art Lila #ciencia 2.1 |\c01,01                                    \o
+/bot art Lila #ciencia 2.2 |\c14,14                                    \o
+/bot art Lila #ciencia 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Lila #ciencia 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Lila #ciencia 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Lila #ciencia 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Lila #ciencia 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Lila #ciencia 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Lila #ciencia 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Lila #ciencia 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Lila #ciencia 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Lila #ciencia 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Lila #ciencia 2.13 |\c14,14                                    \o
+/bot art Lila #ciencia 2.14 |\c01,01                                    \o
+
+/bot art Tuca #musica 1 |\c01,01                                    \o
+/bot art Tuca #musica 2 |\c01,01              \c08,08                  \c01,01    \o
+/bot art Tuca #musica 3 |\c01,01              \c08,08  \c01,01              \c08,08  \c01,01    \o
+/bot art Tuca #musica 4 |\c01,01              \c08,08  \c01,01              \c08,08  \c01,01    \o
+/bot art Tuca #musica 5 |\c01,01              \c08,08  \c01,01              \c08,08  \c01,01    \o
+/bot art Tuca #musica 6 |\c01,01        \c08,08        \c01,01        \c08,08        \c01,01    \o
+/bot art Tuca #musica 7 |\c01,01      \c08,08          \c01,01      \c08,08          \c01,01    \o
+/bot art Tuca #musica 8 |\c01,01        \c08,08      \c01,01          \c08,08      \c01,01      \o
+/bot art Tuca #musica 9 |\c01,01                                    \o
+/bot art Tuca #musica 10 |\c08,01              #musica               \o
+/bot art Tuca #musica 11 |\c01,01                                    \o
+/bot art Tuca #musica 2.1 |\c01,01                                    \o
+/bot art Tuca #musica 2.2 |\c14,14                                    \o
+/bot art Tuca #musica 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Tuca #musica 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Tuca #musica 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Tuca #musica 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Tuca #musica 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Tuca #musica 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Tuca #musica 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Tuca #musica 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Tuca #musica 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Tuca #musica 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Tuca #musica 2.13 |\c14,14                                    \o
+/bot art Tuca #musica 2.14 |\c01,01                                    \o
+
+/bot art Vito #jogos 1 |\c01,01                                    \o
+/bot art Vito #jogos 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Vito #jogos 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Vito #jogos 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Vito #jogos 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Vito #jogos 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Vito #jogos 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Vito #jogos 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Vito #jogos 9 |\c01,01                                    \o
+/bot art Vito #jogos 10 |\c13,01               #jogos               \o
+/bot art Vito #jogos 11 |\c01,01                                    \o
+/bot art Vito #jogos 2.1 |\c01,01                                    \o
+/bot art Vito #jogos 2.2 |\c14,14                                    \o
+/bot art Vito #jogos 2.3 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Vito #jogos 2.4 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Vito #jogos 2.5 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Vito #jogos 2.6 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Vito #jogos 2.7 |\c14,14  \c08,08          \c12,12  \c00,00      \c12,12    \c08,08          \c14,14  \o
+/bot art Vito #jogos 2.8 |\c14,14  \c08,08          \c12,12      \c00,00    \c12,12  \c08,08          \c14,14  \o
+/bot art Vito #jogos 2.9 |\c14,14  \c03,03  \c08,08          \c12,12        \c08,08          \c03,03  \c14,14  \o
+/bot art Vito #jogos 2.10 |\c14,14  \c03,03      \c08,08        \c12,12    \c08,08        \c03,03      \c14,14  \o
+/bot art Vito #jogos 2.11 |\c14,14  \c03,03          \c08,08            \c03,03          \c14,14  \o
+/bot art Vito #jogos 2.12 |\c14,14  \c03,03              \c08,08    \c03,03              \c14,14  \o
+/bot art Vito #jogos 2.13 |\c14,14                                    \o
+/bot art Vito #jogos 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

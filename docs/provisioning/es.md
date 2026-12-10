@@ -411,6 +411,342 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Alonso aviso \c07\b[Alonso]\o Un titular no es una recomendación, {nickname}. \c14Yo leo feeds\o, no bolas de cristal.
 /bot join Alonso #mercados
 /bot rss add Alonso https://www.expansion.com/rss/portada.xml #mercados
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Lucia #hispano 1 |\c01,01                                    \o
+/bot art Lucia #hispano 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Lucia #hispano 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Lucia #hispano 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Lucia #hispano 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Lucia #hispano 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Lucia #hispano 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Lucia #hispano 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Lucia #hispano 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Lucia #hispano 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Lucia #hispano 11 |\c01,01                                    \o
+/bot art Lucia #hispano 12 |\c00,01              #hispano              \o
+/bot art Lucia #hispano 13 |\c01,01                                    \o
+/bot art Lucia #hispano 2.1 |\c01,01                                    \o
+/bot art Lucia #hispano 2.2 |\c14,14                                    \o
+/bot art Lucia #hispano 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Lucia #hispano 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Lucia #hispano 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Lucia #hispano 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Lucia #hispano 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lucia #hispano 2.13 |\c14,14                                    \o
+/bot art Lucia #hispano 2.14 |\c01,01                                    \o
+
+/bot art Elena #noticias 1 |\c01,01                                    \o
+/bot art Elena #noticias 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Elena #noticias 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Elena #noticias 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Elena #noticias 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Elena #noticias 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Elena #noticias 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Elena #noticias 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Elena #noticias 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Elena #noticias 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Elena #noticias 11 |\c01,01                                    \o
+/bot art Elena #noticias 12 |\c00,01             #noticias              \o
+/bot art Elena #noticias 13 |\c01,01                                    \o
+/bot art Elena #noticias 2.1 |\c01,01                                    \o
+/bot art Elena #noticias 2.2 |\c14,14                                    \o
+/bot art Elena #noticias 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Elena #noticias 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Elena #noticias 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Elena #noticias 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Elena #noticias 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Elena #noticias 2.13 |\c14,14                                    \o
+/bot art Elena #noticias 2.14 |\c01,01                                    \o
+
+/bot art Diego #latinoamerica 1 |\c01,01                                    \o
+/bot art Diego #latinoamerica 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Diego #latinoamerica 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Diego #latinoamerica 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Diego #latinoamerica 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Diego #latinoamerica 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Diego #latinoamerica 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Diego #latinoamerica 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Diego #latinoamerica 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Diego #latinoamerica 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Diego #latinoamerica 11 |\c01,01                                    \o
+/bot art Diego #latinoamerica 12 |\c00,01           #latinoamerica           \o
+/bot art Diego #latinoamerica 13 |\c01,01                                    \o
+/bot art Diego #latinoamerica 2.1 |\c01,01                                    \o
+/bot art Diego #latinoamerica 2.2 |\c14,14                                    \o
+/bot art Diego #latinoamerica 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Diego #latinoamerica 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Diego #latinoamerica 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Diego #latinoamerica 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Diego #latinoamerica 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Diego #latinoamerica 2.13 |\c14,14                                    \o
+/bot art Diego #latinoamerica 2.14 |\c01,01                                    \o
+
+/bot art Marisol #internacional 1 |\c01,01                                    \o
+/bot art Marisol #internacional 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Marisol #internacional 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Marisol #internacional 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Marisol #internacional 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Marisol #internacional 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Marisol #internacional 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Marisol #internacional 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Marisol #internacional 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Marisol #internacional 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Marisol #internacional 11 |\c01,01                                    \o
+/bot art Marisol #internacional 12 |\c00,01           #internacional           \o
+/bot art Marisol #internacional 13 |\c01,01                                    \o
+/bot art Marisol #internacional 2.1 |\c01,01                                    \o
+/bot art Marisol #internacional 2.2 |\c14,14                                    \o
+/bot art Marisol #internacional 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Marisol #internacional 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Marisol #internacional 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Marisol #internacional 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Marisol #internacional 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marisol #internacional 2.13 |\c14,14                                    \o
+/bot art Marisol #internacional 2.14 |\c01,01                                    \o
+
+/bot art Nacho #tecno 1 |\c01,01                                    \o
+/bot art Nacho #tecno 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Nacho #tecno 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Nacho #tecno 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Nacho #tecno 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Nacho #tecno 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Nacho #tecno 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Nacho #tecno 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Nacho #tecno 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Nacho #tecno 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Nacho #tecno 11 |\c01,01                                    \o
+/bot art Nacho #tecno 12 |\c11,01               #tecno               \o
+/bot art Nacho #tecno 13 |\c01,01                                    \o
+/bot art Nacho #tecno 2.1 |\c01,01                                    \o
+/bot art Nacho #tecno 2.2 |\c14,14                                    \o
+/bot art Nacho #tecno 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Nacho #tecno 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Nacho #tecno 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Nacho #tecno 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Nacho #tecno 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Nacho #tecno 2.13 |\c14,14                                    \o
+/bot art Nacho #tecno 2.14 |\c01,01                                    \o
+
+/bot art Rocio #videojuegos 1 |\c01,01                                    \o
+/bot art Rocio #videojuegos 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rocio #videojuegos 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Rocio #videojuegos 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Rocio #videojuegos 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Rocio #videojuegos 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Rocio #videojuegos 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Rocio #videojuegos 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rocio #videojuegos 9 |\c01,01                                    \o
+/bot art Rocio #videojuegos 10 |\c13,01            #videojuegos            \o
+/bot art Rocio #videojuegos 11 |\c01,01                                    \o
+/bot art Rocio #videojuegos 2.1 |\c01,01                                    \o
+/bot art Rocio #videojuegos 2.2 |\c14,14                                    \o
+/bot art Rocio #videojuegos 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Rocio #videojuegos 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Rocio #videojuegos 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Rocio #videojuegos 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Rocio #videojuegos 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rocio #videojuegos 2.13 |\c14,14                                    \o
+/bot art Rocio #videojuegos 2.14 |\c01,01                                    \o
+
+/bot art Ramon #deportes 1 |\c01,01                                    \o
+/bot art Ramon #deportes 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Ramon #deportes 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Ramon #deportes 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Ramon #deportes 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Ramon #deportes 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Ramon #deportes 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Ramon #deportes 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Ramon #deportes 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Ramon #deportes 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Ramon #deportes 11 |\c01,01                                    \o
+/bot art Ramon #deportes 12 |\c00,01             #deportes              \o
+/bot art Ramon #deportes 13 |\c01,01                                    \o
+/bot art Ramon #deportes 2.1 |\c01,01                                    \o
+/bot art Ramon #deportes 2.2 |\c14,14                                    \o
+/bot art Ramon #deportes 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Ramon #deportes 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Ramon #deportes 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Ramon #deportes 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Ramon #deportes 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ramon #deportes 2.13 |\c14,14                                    \o
+/bot art Ramon #deportes 2.14 |\c01,01                                    \o
+
+/bot art Carmen #cine 1 |\c01,01                                    \o
+/bot art Carmen #cine 2 |\c01,01    \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c01,01        \o
+/bot art Carmen #cine 3 |\c01,01    \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c01,01        \o
+/bot art Carmen #cine 4 |\c01,01                                    \o
+/bot art Carmen #cine 5 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Carmen #cine 6 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Carmen #cine 7 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Carmen #cine 8 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Carmen #cine 9 |\c01,01                                    \o
+/bot art Carmen #cine 10 |\c15,01               #cine                \o
+/bot art Carmen #cine 11 |\c01,01                                    \o
+/bot art Carmen #cine 2.1 |\c01,01                                    \o
+/bot art Carmen #cine 2.2 |\c14,14                                    \o
+/bot art Carmen #cine 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Carmen #cine 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Carmen #cine 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Carmen #cine 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Carmen #cine 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Carmen #cine 2.13 |\c14,14                                    \o
+/bot art Carmen #cine 2.14 |\c01,01                                    \o
+
+/bot art Teresa #divulgacion 1 |\c01,01                                    \o
+/bot art Teresa #divulgacion 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Teresa #divulgacion 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Teresa #divulgacion 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Teresa #divulgacion 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Teresa #divulgacion 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Teresa #divulgacion 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Teresa #divulgacion 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Teresa #divulgacion 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Teresa #divulgacion 10 |\c01,01                                    \o
+/bot art Teresa #divulgacion 11 |\c07,01            #divulgacion            \o
+/bot art Teresa #divulgacion 12 |\c01,01                                    \o
+/bot art Teresa #divulgacion 2.1 |\c01,01                                    \o
+/bot art Teresa #divulgacion 2.2 |\c14,14                                    \o
+/bot art Teresa #divulgacion 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Teresa #divulgacion 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Teresa #divulgacion 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Teresa #divulgacion 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Teresa #divulgacion 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Teresa #divulgacion 2.13 |\c14,14                                    \o
+/bot art Teresa #divulgacion 2.14 |\c01,01                                    \o
+
+/bot art Pepa #cocina 1 |\c01,01                                    \o
+/bot art Pepa #cocina 2 |\c01,01          \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01            \o
+/bot art Pepa #cocina 3 |\c01,01        \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01              \o
+/bot art Pepa #cocina 4 |\c01,01      \c00,00                  \c01,01            \o
+/bot art Pepa #cocina 5 |\c01,01      \c00,00  \c05,05              \c00,00      \c01,01        \o
+/bot art Pepa #cocina 6 |\c01,01      \c00,00  \c05,05              \c00,00  \c01,01  \c00,00  \c01,01        \o
+/bot art Pepa #cocina 7 |\c01,01      \c00,00                      \c01,01        \o
+/bot art Pepa #cocina 8 |\c01,01        \c00,00              \c01,01              \o
+/bot art Pepa #cocina 9 |\c01,01    \c15,15                      \c01,01          \o
+/bot art Pepa #cocina 10 |\c01,01                                    \o
+/bot art Pepa #cocina 11 |\c07,01              #cocina               \o
+/bot art Pepa #cocina 12 |\c01,01                                    \o
+/bot art Pepa #cocina 2.1 |\c01,01                                    \o
+/bot art Pepa #cocina 2.2 |\c14,14                                    \o
+/bot art Pepa #cocina 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Pepa #cocina 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Pepa #cocina 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Pepa #cocina 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Pepa #cocina 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Pepa #cocina 2.13 |\c14,14                                    \o
+/bot art Pepa #cocina 2.14 |\c01,01                                    \o
+
+/bot art Manolo #motor 1 |\c01,01                                    \o
+/bot art Manolo #motor 2 |\c01,01          \c04,04            \c01,01              \o
+/bot art Manolo #motor 3 |\c01,01        \c04,04  \c11,11    \c04,04    \c11,11    \c04,04  \c01,01            \o
+/bot art Manolo #motor 4 |\c01,01    \c04,04                          \c01,01      \o
+/bot art Manolo #motor 5 |\c01,01  \c04,04                            \c08,08  \c01,01    \o
+/bot art Manolo #motor 6 |\c01,01    \c14,14    \c01,01              \c14,14    \c01,01          \o
+/bot art Manolo #motor 7 |\c01,01    \c14,14    \c01,01              \c14,14    \c01,01          \o
+/bot art Manolo #motor 8 |\c01,01                                    \o
+/bot art Manolo #motor 9 |\c04,01               #motor               \o
+/bot art Manolo #motor 10 |\c01,01                                    \o
+/bot art Manolo #motor 2.1 |\c01,01                                    \o
+/bot art Manolo #motor 2.2 |\c14,14                                    \o
+/bot art Manolo #motor 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Manolo #motor 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Manolo #motor 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Manolo #motor 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Manolo #motor 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Manolo #motor 2.13 |\c14,14                                    \o
+/bot art Manolo #motor 2.14 |\c01,01                                    \o
+
+/bot art Alonso #mercados 1 |\c01,01                                    \o
+/bot art Alonso #mercados 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Alonso #mercados 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Alonso #mercados 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Alonso #mercados 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Alonso #mercados 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Alonso #mercados 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Alonso #mercados 8 |\c14,14                                    \o
+/bot art Alonso #mercados 9 |\c01,01                                    \o
+/bot art Alonso #mercados 10 |\c08,01             #mercados              \o
+/bot art Alonso #mercados 11 |\c01,01                                    \o
+/bot art Alonso #mercados 2.1 |\c01,01                                    \o
+/bot art Alonso #mercados 2.2 |\c14,14                                    \o
+/bot art Alonso #mercados 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.6 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Alonso #mercados 2.7 |\c14,14  \c08,08      \c05,05  \c04,04  \c08,08                      \c14,14  \o
+/bot art Alonso #mercados 2.8 |\c14,14  \c08,08      \c04,04  \c05,05  \c08,08                      \c14,14  \o
+/bot art Alonso #mercados 2.9 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Alonso #mercados 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Alonso #mercados 2.13 |\c14,14                                    \o
+/bot art Alonso #mercados 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

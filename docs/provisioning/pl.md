@@ -357,6 +357,289 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Ewa zrodla \c05\b[Ewa]\o Filmweb, sprawdzany \c13co godzinę\o.
 /bot join Ewa #film
 /bot rss add Ewa https://www.filmweb.pl/rss/news #film
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Kasia #polska 1 |\c01,01                                    \o
+/bot art Kasia #polska 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Kasia #polska 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Kasia #polska 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Kasia #polska 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Kasia #polska 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Kasia #polska 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Kasia #polska 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Kasia #polska 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Kasia #polska 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Kasia #polska 11 |\c01,01                                    \o
+/bot art Kasia #polska 12 |\c00,01              #polska               \o
+/bot art Kasia #polska 13 |\c01,01                                    \o
+/bot art Kasia #polska 2.1 |\c01,01                                    \o
+/bot art Kasia #polska 2.2 |\c14,14                                    \o
+/bot art Kasia #polska 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kasia #polska 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kasia #polska 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kasia #polska 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kasia #polska 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kasia #polska 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kasia #polska 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kasia #polska 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kasia #polska 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kasia #polska 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kasia #polska 2.13 |\c14,14                                    \o
+/bot art Kasia #polska 2.14 |\c01,01                                    \o
+
+/bot art Zofia #wiadomosci 1 |\c01,01                                    \o
+/bot art Zofia #wiadomosci 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zofia #wiadomosci 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Zofia #wiadomosci 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zofia #wiadomosci 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Zofia #wiadomosci 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Zofia #wiadomosci 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Zofia #wiadomosci 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zofia #wiadomosci 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Zofia #wiadomosci 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Zofia #wiadomosci 11 |\c01,01                                    \o
+/bot art Zofia #wiadomosci 12 |\c00,01            #wiadomosci             \o
+/bot art Zofia #wiadomosci 13 |\c01,01                                    \o
+/bot art Zofia #wiadomosci 2.1 |\c01,01                                    \o
+/bot art Zofia #wiadomosci 2.2 |\c14,14                                    \o
+/bot art Zofia #wiadomosci 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zofia #wiadomosci 2.13 |\c14,14                                    \o
+/bot art Zofia #wiadomosci 2.14 |\c01,01                                    \o
+
+/bot art Jacek #technologie 1 |\c01,01                                    \o
+/bot art Jacek #technologie 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Jacek #technologie 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Jacek #technologie 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Jacek #technologie 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Jacek #technologie 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Jacek #technologie 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Jacek #technologie 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Jacek #technologie 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Jacek #technologie 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Jacek #technologie 11 |\c01,01                                    \o
+/bot art Jacek #technologie 12 |\c11,01            #technologie            \o
+/bot art Jacek #technologie 13 |\c01,01                                    \o
+/bot art Jacek #technologie 2.1 |\c01,01                                    \o
+/bot art Jacek #technologie 2.2 |\c14,14                                    \o
+/bot art Jacek #technologie 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Jacek #technologie 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Jacek #technologie 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Jacek #technologie 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Jacek #technologie 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Jacek #technologie 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jacek #technologie 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jacek #technologie 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jacek #technologie 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jacek #technologie 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jacek #technologie 2.13 |\c14,14                                    \o
+/bot art Jacek #technologie 2.14 |\c01,01                                    \o
+
+/bot art Bogdan #komputery 1 |\c01,01                                    \o
+/bot art Bogdan #komputery 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bogdan #komputery 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bogdan #komputery 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bogdan #komputery 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bogdan #komputery 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Bogdan #komputery 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bogdan #komputery 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bogdan #komputery 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bogdan #komputery 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bogdan #komputery 11 |\c01,01                                    \o
+/bot art Bogdan #komputery 12 |\c11,01             #komputery             \o
+/bot art Bogdan #komputery 13 |\c01,01                                    \o
+/bot art Bogdan #komputery 2.1 |\c01,01                                    \o
+/bot art Bogdan #komputery 2.2 |\c14,14                                    \o
+/bot art Bogdan #komputery 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bogdan #komputery 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bogdan #komputery 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bogdan #komputery 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bogdan #komputery 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bogdan #komputery 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bogdan #komputery 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bogdan #komputery 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bogdan #komputery 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bogdan #komputery 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bogdan #komputery 2.13 |\c14,14                                    \o
+/bot art Bogdan #komputery 2.14 |\c01,01                                    \o
+
+/bot art Iwona #bezpieczenstwo 1 |\c01,01                                    \o
+/bot art Iwona #bezpieczenstwo 2 |\c01,01            \c15,15            \c01,01            \o
+/bot art Iwona #bezpieczenstwo 3 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Iwona #bezpieczenstwo 4 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Iwona #bezpieczenstwo 5 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Iwona #bezpieczenstwo 6 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Iwona #bezpieczenstwo 7 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Iwona #bezpieczenstwo 8 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Iwona #bezpieczenstwo 9 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Iwona #bezpieczenstwo 10 |\c01,01                                    \o
+/bot art Iwona #bezpieczenstwo 11 |\c08,01          #bezpieczenstwo           \o
+/bot art Iwona #bezpieczenstwo 12 |\c01,01                                    \o
+/bot art Iwona #bezpieczenstwo 2.1 |\c01,01                                    \o
+/bot art Iwona #bezpieczenstwo 2.2 |\c14,14                                    \o
+/bot art Iwona #bezpieczenstwo 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Iwona #bezpieczenstwo 2.13 |\c14,14                                    \o
+/bot art Iwona #bezpieczenstwo 2.14 |\c01,01                                    \o
+
+/bot art Rafal #gry 1 |\c01,01                                    \o
+/bot art Rafal #gry 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rafal #gry 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Rafal #gry 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Rafal #gry 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Rafal #gry 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Rafal #gry 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Rafal #gry 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rafal #gry 9 |\c01,01                                    \o
+/bot art Rafal #gry 10 |\c13,01                #gry                \o
+/bot art Rafal #gry 11 |\c01,01                                    \o
+/bot art Rafal #gry 2.1 |\c01,01                                    \o
+/bot art Rafal #gry 2.2 |\c14,14                                    \o
+/bot art Rafal #gry 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rafal #gry 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rafal #gry 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rafal #gry 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rafal #gry 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rafal #gry 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rafal #gry 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rafal #gry 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rafal #gry 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rafal #gry 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rafal #gry 2.13 |\c14,14                                    \o
+/bot art Rafal #gry 2.14 |\c01,01                                    \o
+
+/bot art Lech #kibic 1 |\c01,01                                    \o
+/bot art Lech #kibic 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Lech #kibic 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Lech #kibic 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Lech #kibic 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Lech #kibic 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Lech #kibic 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Lech #kibic 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Lech #kibic 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Lech #kibic 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Lech #kibic 11 |\c01,01                                    \o
+/bot art Lech #kibic 12 |\c00,01               #kibic               \o
+/bot art Lech #kibic 13 |\c01,01                                    \o
+/bot art Lech #kibic 2.1 |\c01,01                                    \o
+/bot art Lech #kibic 2.2 |\c14,14                                    \o
+/bot art Lech #kibic 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lech #kibic 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lech #kibic 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lech #kibic 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lech #kibic 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lech #kibic 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lech #kibic 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lech #kibic 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lech #kibic 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lech #kibic 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lech #kibic 2.13 |\c14,14                                    \o
+/bot art Lech #kibic 2.14 |\c01,01                                    \o
+
+/bot art Kopernik #nauka 1 |\c01,01                                    \o
+/bot art Kopernik #nauka 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Kopernik #nauka 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Kopernik #nauka 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Kopernik #nauka 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Kopernik #nauka 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Kopernik #nauka 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Kopernik #nauka 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Kopernik #nauka 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Kopernik #nauka 10 |\c01,01                                    \o
+/bot art Kopernik #nauka 11 |\c07,01               #nauka               \o
+/bot art Kopernik #nauka 12 |\c01,01                                    \o
+/bot art Kopernik #nauka 2.1 |\c01,01                                    \o
+/bot art Kopernik #nauka 2.2 |\c14,14                                    \o
+/bot art Kopernik #nauka 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kopernik #nauka 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kopernik #nauka 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kopernik #nauka 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kopernik #nauka 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kopernik #nauka 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kopernik #nauka 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kopernik #nauka 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kopernik #nauka 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kopernik #nauka 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kopernik #nauka 2.13 |\c14,14                                    \o
+/bot art Kopernik #nauka 2.14 |\c01,01                                    \o
+
+/bot art Halina #gospodarka 1 |\c01,01                                    \o
+/bot art Halina #gospodarka 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Halina #gospodarka 8 |\c14,14                                    \o
+/bot art Halina #gospodarka 9 |\c01,01                                    \o
+/bot art Halina #gospodarka 10 |\c08,01            #gospodarka             \o
+/bot art Halina #gospodarka 11 |\c01,01                                    \o
+/bot art Halina #gospodarka 2.1 |\c01,01                                    \o
+/bot art Halina #gospodarka 2.2 |\c14,14                                    \o
+/bot art Halina #gospodarka 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Halina #gospodarka 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Halina #gospodarka 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Halina #gospodarka 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Halina #gospodarka 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Halina #gospodarka 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Halina #gospodarka 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Halina #gospodarka 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Halina #gospodarka 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Halina #gospodarka 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Halina #gospodarka 2.13 |\c14,14                                    \o
+/bot art Halina #gospodarka 2.14 |\c01,01                                    \o
+
+/bot art Ewa #film 1 |\c01,01                                    \o
+/bot art Ewa #film 2 |\c01,01    \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c01,01        \o
+/bot art Ewa #film 3 |\c01,01    \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c00,00  \c14,14  \c01,01        \o
+/bot art Ewa #film 4 |\c01,01                                    \o
+/bot art Ewa #film 5 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Ewa #film 6 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Ewa #film 7 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Ewa #film 8 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Ewa #film 9 |\c01,01                                    \o
+/bot art Ewa #film 10 |\c15,01               #film                \o
+/bot art Ewa #film 11 |\c01,01                                    \o
+/bot art Ewa #film 2.1 |\c01,01                                    \o
+/bot art Ewa #film 2.2 |\c14,14                                    \o
+/bot art Ewa #film 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ewa #film 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ewa #film 2.5 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ewa #film 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ewa #film 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ewa #film 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ewa #film 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ewa #film 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ewa #film 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ewa #film 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ewa #film 2.13 |\c14,14                                    \o
+/bot art Ewa #film 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

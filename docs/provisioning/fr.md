@@ -383,6 +383,315 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot join Odile #economie
 /bot rss add Odile https://www.latribune.fr/feed.xml #economie
 /bot rss add Odile https://www.usine-digitale.fr/rss #economie
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Margot #france 1 |\c01,01                                    \o
+/bot art Margot #france 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Margot #france 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Margot #france 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Margot #france 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Margot #france 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Margot #france 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Margot #france 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Margot #france 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Margot #france 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Margot #france 11 |\c01,01                                    \o
+/bot art Margot #france 12 |\c00,01              #france               \o
+/bot art Margot #france 13 |\c01,01                                    \o
+/bot art Margot #france 2.1 |\c01,01                                    \o
+/bot art Margot #france 2.2 |\c14,14                                    \o
+/bot art Margot #france 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Margot #france 2.13 |\c14,14                                    \o
+/bot art Margot #france 2.14 |\c01,01                                    \o
+
+/bot art Colette #actualites 1 |\c01,01                                    \o
+/bot art Colette #actualites 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Colette #actualites 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Colette #actualites 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Colette #actualites 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Colette #actualites 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Colette #actualites 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Colette #actualites 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Colette #actualites 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Colette #actualites 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Colette #actualites 11 |\c01,01                                    \o
+/bot art Colette #actualites 12 |\c00,01            #actualites             \o
+/bot art Colette #actualites 13 |\c01,01                                    \o
+/bot art Colette #actualites 2.1 |\c01,01                                    \o
+/bot art Colette #actualites 2.2 |\c14,14                                    \o
+/bot art Colette #actualites 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Colette #actualites 2.13 |\c14,14                                    \o
+/bot art Colette #actualites 2.14 |\c01,01                                    \o
+
+/bot art Renaud #monde 1 |\c01,01                                    \o
+/bot art Renaud #monde 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Renaud #monde 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Renaud #monde 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Renaud #monde 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Renaud #monde 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Renaud #monde 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Renaud #monde 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Renaud #monde 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Renaud #monde 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Renaud #monde 11 |\c01,01                                    \o
+/bot art Renaud #monde 12 |\c00,01               #monde               \o
+/bot art Renaud #monde 13 |\c01,01                                    \o
+/bot art Renaud #monde 2.1 |\c01,01                                    \o
+/bot art Renaud #monde 2.2 |\c14,14                                    \o
+/bot art Renaud #monde 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Renaud #monde 2.13 |\c14,14                                    \o
+/bot art Renaud #monde 2.14 |\c01,01                                    \o
+
+/bot art Blaise #informatique 1 |\c01,01                                    \o
+/bot art Blaise #informatique 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Blaise #informatique 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Blaise #informatique 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Blaise #informatique 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Blaise #informatique 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Blaise #informatique 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Blaise #informatique 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Blaise #informatique 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Blaise #informatique 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Blaise #informatique 11 |\c01,01                                    \o
+/bot art Blaise #informatique 12 |\c11,01           #informatique            \o
+/bot art Blaise #informatique 13 |\c01,01                                    \o
+/bot art Blaise #informatique 2.1 |\c01,01                                    \o
+/bot art Blaise #informatique 2.2 |\c14,14                                    \o
+/bot art Blaise #informatique 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Blaise #informatique 2.13 |\c14,14                                    \o
+/bot art Blaise #informatique 2.14 |\c01,01                                    \o
+
+/bot art Amelie #mobile 1 |\c01,01                                    \o
+/bot art Amelie #mobile 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Amelie #mobile 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Amelie #mobile 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Amelie #mobile 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Amelie #mobile 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Amelie #mobile 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Amelie #mobile 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Amelie #mobile 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Amelie #mobile 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Amelie #mobile 11 |\c01,01                                    \o
+/bot art Amelie #mobile 12 |\c11,01              #mobile               \o
+/bot art Amelie #mobile 13 |\c01,01                                    \o
+/bot art Amelie #mobile 2.1 |\c01,01                                    \o
+/bot art Amelie #mobile 2.2 |\c14,14                                    \o
+/bot art Amelie #mobile 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Amelie #mobile 2.13 |\c14,14                                    \o
+/bot art Amelie #mobile 2.14 |\c01,01                                    \o
+
+/bot art Ambroise #libre 1 |\c01,01                                    \o
+/bot art Ambroise #libre 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Ambroise #libre 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Ambroise #libre 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Ambroise #libre 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Ambroise #libre 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Ambroise #libre 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Ambroise #libre 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Ambroise #libre 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Ambroise #libre 10 |\c01,01                                    \o
+/bot art Ambroise #libre 11 |\c09,01               #libre               \o
+/bot art Ambroise #libre 12 |\c01,01                                    \o
+/bot art Ambroise #libre 2.1 |\c01,01                                    \o
+/bot art Ambroise #libre 2.2 |\c14,14                                    \o
+/bot art Ambroise #libre 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Ambroise #libre 2.13 |\c14,14                                    \o
+/bot art Ambroise #libre 2.14 |\c01,01                                    \o
+
+/bot art Denis #developpement 1 |\c01,01                                    \o
+/bot art Denis #developpement 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Denis #developpement 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Denis #developpement 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Denis #developpement 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Denis #developpement 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Denis #developpement 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Denis #developpement 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Denis #developpement 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Denis #developpement 10 |\c01,01                                    \o
+/bot art Denis #developpement 11 |\c09,01           #developpement           \o
+/bot art Denis #developpement 12 |\c01,01                                    \o
+/bot art Denis #developpement 2.1 |\c01,01                                    \o
+/bot art Denis #developpement 2.2 |\c14,14                                    \o
+/bot art Denis #developpement 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Denis #developpement 2.13 |\c14,14                                    \o
+/bot art Denis #developpement 2.14 |\c01,01                                    \o
+
+/bot art Lulu #jeuxvideo 1 |\c01,01                                    \o
+/bot art Lulu #jeuxvideo 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Lulu #jeuxvideo 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Lulu #jeuxvideo 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Lulu #jeuxvideo 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Lulu #jeuxvideo 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Lulu #jeuxvideo 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Lulu #jeuxvideo 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Lulu #jeuxvideo 9 |\c01,01                                    \o
+/bot art Lulu #jeuxvideo 10 |\c13,01             #jeuxvideo             \o
+/bot art Lulu #jeuxvideo 11 |\c01,01                                    \o
+/bot art Lulu #jeuxvideo 2.1 |\c01,01                                    \o
+/bot art Lulu #jeuxvideo 2.2 |\c14,14                                    \o
+/bot art Lulu #jeuxvideo 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Lulu #jeuxvideo 2.13 |\c14,14                                    \o
+/bot art Lulu #jeuxvideo 2.14 |\c01,01                                    \o
+
+/bot art Jacques #culture 1 |\c01,01                                    \o
+/bot art Jacques #culture 2 |\c01,01    \c08,08            \c01,01    \c12,12            \c01,01    \o
+/bot art Jacques #culture 3 |\c01,01    \c08,08  \c01,01  \c08,08    \c01,01  \c08,08  \c01,01    \c12,12  \c01,01  \c12,12    \c01,01  \c12,12  \c01,01    \o
+/bot art Jacques #culture 4 |\c01,01    \c08,08            \c01,01    \c12,12            \c01,01    \o
+/bot art Jacques #culture 5 |\c01,01    \c08,08    \c01,01    \c08,08    \c01,01    \c12,12            \c01,01    \o
+/bot art Jacques #culture 6 |\c01,01      \c08,08        \c01,01      \c12,12    \c01,01    \c12,12    \c01,01    \o
+/bot art Jacques #culture 7 |\c01,01        \c08,08    \c01,01          \c12,12        \c01,01      \o
+/bot art Jacques #culture 8 |\c01,01                                    \o
+/bot art Jacques #culture 9 |\c13,01              #culture              \o
+/bot art Jacques #culture 10 |\c01,01                                    \o
+/bot art Jacques #culture 2.1 |\c01,01                                    \o
+/bot art Jacques #culture 2.2 |\c14,14                                    \o
+/bot art Jacques #culture 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Jacques #culture 2.13 |\c14,14                                    \o
+/bot art Jacques #culture 2.14 |\c01,01                                    \o
+
+/bot art Camille #sciences 1 |\c01,01                                    \o
+/bot art Camille #sciences 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Camille #sciences 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Camille #sciences 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Camille #sciences 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Camille #sciences 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Camille #sciences 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Camille #sciences 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Camille #sciences 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Camille #sciences 10 |\c01,01                                    \o
+/bot art Camille #sciences 11 |\c07,01             #sciences              \o
+/bot art Camille #sciences 12 |\c01,01                                    \o
+/bot art Camille #sciences 2.1 |\c01,01                                    \o
+/bot art Camille #sciences 2.2 |\c14,14                                    \o
+/bot art Camille #sciences 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Camille #sciences 2.13 |\c14,14                                    \o
+/bot art Camille #sciences 2.14 |\c01,01                                    \o
+
+/bot art Odile #economie 1 |\c01,01                                    \o
+/bot art Odile #economie 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Odile #economie 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Odile #economie 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Odile #economie 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Odile #economie 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Odile #economie 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Odile #economie 8 |\c14,14                                    \o
+/bot art Odile #economie 9 |\c01,01                                    \o
+/bot art Odile #economie 10 |\c08,01             #economie              \o
+/bot art Odile #economie 11 |\c01,01                                    \o
+/bot art Odile #economie 2.1 |\c01,01                                    \o
+/bot art Odile #economie 2.2 |\c14,14                                    \o
+/bot art Odile #economie 2.3 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.4 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.5 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.6 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.7 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.8 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.9 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.10 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.11 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.12 |\c14,14  \c12,12          \c00,00            \c04,04          \c14,14  \o
+/bot art Odile #economie 2.13 |\c14,14                                    \o
+/bot art Odile #economie 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

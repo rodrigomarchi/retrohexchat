@@ -349,6 +349,291 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot join Shenghuo #tw-life
 /bot rss add Shenghuo https://feeds.feedburner.com/rsscna/lifehealth #tw-life
 /bot rss add Shenghuo https://news.ltn.com.tw/rss/entertainment.xml #tw-life
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Meiling #fanti 1 |\c01,01                                    \o
+/bot art Meiling #fanti 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Meiling #fanti 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Meiling #fanti 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Meiling #fanti 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Meiling #fanti 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Meiling #fanti 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Meiling #fanti 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Meiling #fanti 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Meiling #fanti 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Meiling #fanti 11 |\c01,01                                    \o
+/bot art Meiling #fanti 12 |\c00,01               #fanti               \o
+/bot art Meiling #fanti 13 |\c01,01                                    \o
+/bot art Meiling #fanti 2.1 |\c01,01                                    \o
+/bot art Meiling #fanti 2.2 |\c14,14                                    \o
+/bot art Meiling #fanti 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Meiling #fanti 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Meiling #fanti 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Meiling #fanti 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Meiling #fanti 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Meiling #fanti 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meiling #fanti 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meiling #fanti 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meiling #fanti 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meiling #fanti 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meiling #fanti 2.13 |\c14,14                                    \o
+/bot art Meiling #fanti 2.14 |\c01,01                                    \o
+
+/bot art Chunhua #tw-news 1 |\c01,01                                    \o
+/bot art Chunhua #tw-news 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Chunhua #tw-news 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Chunhua #tw-news 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Chunhua #tw-news 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Chunhua #tw-news 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Chunhua #tw-news 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Chunhua #tw-news 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Chunhua #tw-news 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Chunhua #tw-news 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Chunhua #tw-news 11 |\c01,01                                    \o
+/bot art Chunhua #tw-news 12 |\c00,01              #tw-news              \o
+/bot art Chunhua #tw-news 13 |\c01,01                                    \o
+/bot art Chunhua #tw-news 2.1 |\c01,01                                    \o
+/bot art Chunhua #tw-news 2.2 |\c14,14                                    \o
+/bot art Chunhua #tw-news 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Chunhua #tw-news 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Chunhua #tw-news 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Chunhua #tw-news 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Chunhua #tw-news 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Chunhua #tw-news 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Chunhua #tw-news 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Chunhua #tw-news 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Chunhua #tw-news 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Chunhua #tw-news 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Chunhua #tw-news 2.13 |\c14,14                                    \o
+/bot art Chunhua #tw-news 2.14 |\c01,01                                    \o
+
+/bot art Ahfai #hongkong 1 |\c01,01                                    \o
+/bot art Ahfai #hongkong 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Ahfai #hongkong 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Ahfai #hongkong 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Ahfai #hongkong 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Ahfai #hongkong 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Ahfai #hongkong 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Ahfai #hongkong 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Ahfai #hongkong 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Ahfai #hongkong 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Ahfai #hongkong 11 |\c01,01                                    \o
+/bot art Ahfai #hongkong 12 |\c00,01             #hongkong              \o
+/bot art Ahfai #hongkong 13 |\c01,01                                    \o
+/bot art Ahfai #hongkong 2.1 |\c01,01                                    \o
+/bot art Ahfai #hongkong 2.2 |\c14,14                                    \o
+/bot art Ahfai #hongkong 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Ahfai #hongkong 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Ahfai #hongkong 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Ahfai #hongkong 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Ahfai #hongkong 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Ahfai #hongkong 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ahfai #hongkong 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ahfai #hongkong 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ahfai #hongkong 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ahfai #hongkong 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ahfai #hongkong 2.13 |\c14,14                                    \o
+/bot art Ahfai #hongkong 2.14 |\c01,01                                    \o
+
+/bot art Shijie #tw-world 1 |\c01,01                                    \o
+/bot art Shijie #tw-world 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Shijie #tw-world 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Shijie #tw-world 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Shijie #tw-world 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Shijie #tw-world 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Shijie #tw-world 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Shijie #tw-world 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Shijie #tw-world 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Shijie #tw-world 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Shijie #tw-world 11 |\c01,01                                    \o
+/bot art Shijie #tw-world 12 |\c00,01             #tw-world              \o
+/bot art Shijie #tw-world 13 |\c01,01                                    \o
+/bot art Shijie #tw-world 2.1 |\c01,01                                    \o
+/bot art Shijie #tw-world 2.2 |\c14,14                                    \o
+/bot art Shijie #tw-world 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Shijie #tw-world 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Shijie #tw-world 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Shijie #tw-world 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Shijie #tw-world 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Shijie #tw-world 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shijie #tw-world 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shijie #tw-world 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shijie #tw-world 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shijie #tw-world 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shijie #tw-world 2.13 |\c14,14                                    \o
+/bot art Shijie #tw-world 2.14 |\c01,01                                    \o
+
+/bot art Keji #tw-tech 1 |\c01,01                                    \o
+/bot art Keji #tw-tech 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Keji #tw-tech 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Keji #tw-tech 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Keji #tw-tech 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Keji #tw-tech 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Keji #tw-tech 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Keji #tw-tech 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Keji #tw-tech 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Keji #tw-tech 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Keji #tw-tech 11 |\c01,01                                    \o
+/bot art Keji #tw-tech 12 |\c11,01              #tw-tech              \o
+/bot art Keji #tw-tech 13 |\c01,01                                    \o
+/bot art Keji #tw-tech 2.1 |\c01,01                                    \o
+/bot art Keji #tw-tech 2.2 |\c14,14                                    \o
+/bot art Keji #tw-tech 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Keji #tw-tech 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Keji #tw-tech 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Keji #tw-tech 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Keji #tw-tech 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Keji #tw-tech 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Keji #tw-tech 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Keji #tw-tech 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Keji #tw-tech 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Keji #tw-tech 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Keji #tw-tech 2.13 |\c14,14                                    \o
+/bot art Keji #tw-tech 2.14 |\c01,01                                    \o
+
+/bot art Dianwan #tw-games 1 |\c01,01                                    \o
+/bot art Dianwan #tw-games 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Dianwan #tw-games 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Dianwan #tw-games 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Dianwan #tw-games 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Dianwan #tw-games 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Dianwan #tw-games 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Dianwan #tw-games 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Dianwan #tw-games 9 |\c01,01                                    \o
+/bot art Dianwan #tw-games 10 |\c13,01             #tw-games              \o
+/bot art Dianwan #tw-games 11 |\c01,01                                    \o
+/bot art Dianwan #tw-games 2.1 |\c01,01                                    \o
+/bot art Dianwan #tw-games 2.2 |\c14,14                                    \o
+/bot art Dianwan #tw-games 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Dianwan #tw-games 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Dianwan #tw-games 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Dianwan #tw-games 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Dianwan #tw-games 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Dianwan #tw-games 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dianwan #tw-games 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dianwan #tw-games 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dianwan #tw-games 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dianwan #tw-games 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dianwan #tw-games 2.13 |\c14,14                                    \o
+/bot art Dianwan #tw-games 2.14 |\c01,01                                    \o
+
+/bot art Yundong #tw-sports 1 |\c01,01                                    \o
+/bot art Yundong #tw-sports 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Yundong #tw-sports 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Yundong #tw-sports 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Yundong #tw-sports 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Yundong #tw-sports 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Yundong #tw-sports 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Yundong #tw-sports 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Yundong #tw-sports 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Yundong #tw-sports 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Yundong #tw-sports 11 |\c01,01                                    \o
+/bot art Yundong #tw-sports 12 |\c00,01             #tw-sports             \o
+/bot art Yundong #tw-sports 13 |\c01,01                                    \o
+/bot art Yundong #tw-sports 2.1 |\c01,01                                    \o
+/bot art Yundong #tw-sports 2.2 |\c14,14                                    \o
+/bot art Yundong #tw-sports 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Yundong #tw-sports 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Yundong #tw-sports 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Yundong #tw-sports 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Yundong #tw-sports 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Yundong #tw-sports 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yundong #tw-sports 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yundong #tw-sports 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yundong #tw-sports 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yundong #tw-sports 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yundong #tw-sports 2.13 |\c14,14                                    \o
+/bot art Yundong #tw-sports 2.14 |\c01,01                                    \o
+
+/bot art Caijing #tw-money 1 |\c01,01                                    \o
+/bot art Caijing #tw-money 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Caijing #tw-money 8 |\c14,14                                    \o
+/bot art Caijing #tw-money 9 |\c01,01                                    \o
+/bot art Caijing #tw-money 10 |\c08,01             #tw-money              \o
+/bot art Caijing #tw-money 11 |\c01,01                                    \o
+/bot art Caijing #tw-money 2.1 |\c01,01                                    \o
+/bot art Caijing #tw-money 2.2 |\c14,14                                    \o
+/bot art Caijing #tw-money 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Caijing #tw-money 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Caijing #tw-money 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Caijing #tw-money 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Caijing #tw-money 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Caijing #tw-money 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Caijing #tw-money 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Caijing #tw-money 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Caijing #tw-money 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Caijing #tw-money 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Caijing #tw-money 2.13 |\c14,14                                    \o
+/bot art Caijing #tw-money 2.14 |\c01,01                                    \o
+
+/bot art Kexue #tw-science 1 |\c01,01                                    \o
+/bot art Kexue #tw-science 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Kexue #tw-science 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Kexue #tw-science 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Kexue #tw-science 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Kexue #tw-science 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Kexue #tw-science 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Kexue #tw-science 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Kexue #tw-science 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Kexue #tw-science 10 |\c01,01                                    \o
+/bot art Kexue #tw-science 11 |\c07,01            #tw-science             \o
+/bot art Kexue #tw-science 12 |\c01,01                                    \o
+/bot art Kexue #tw-science 2.1 |\c01,01                                    \o
+/bot art Kexue #tw-science 2.2 |\c14,14                                    \o
+/bot art Kexue #tw-science 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Kexue #tw-science 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Kexue #tw-science 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Kexue #tw-science 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Kexue #tw-science 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Kexue #tw-science 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kexue #tw-science 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kexue #tw-science 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kexue #tw-science 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kexue #tw-science 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kexue #tw-science 2.13 |\c14,14                                    \o
+/bot art Kexue #tw-science 2.14 |\c01,01                                    \o
+
+/bot art Shenghuo #tw-life 1 |\c01,01                                    \o
+/bot art Shenghuo #tw-life 2 |\c01,01          \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01            \o
+/bot art Shenghuo #tw-life 3 |\c01,01        \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01              \o
+/bot art Shenghuo #tw-life 4 |\c01,01      \c00,00                  \c01,01            \o
+/bot art Shenghuo #tw-life 5 |\c01,01      \c00,00  \c05,05              \c00,00      \c01,01        \o
+/bot art Shenghuo #tw-life 6 |\c01,01      \c00,00  \c05,05              \c00,00  \c01,01  \c00,00  \c01,01        \o
+/bot art Shenghuo #tw-life 7 |\c01,01      \c00,00                      \c01,01        \o
+/bot art Shenghuo #tw-life 8 |\c01,01        \c00,00              \c01,01              \o
+/bot art Shenghuo #tw-life 9 |\c01,01    \c15,15                      \c01,01          \o
+/bot art Shenghuo #tw-life 10 |\c01,01                                    \o
+/bot art Shenghuo #tw-life 11 |\c07,01              #tw-life              \o
+/bot art Shenghuo #tw-life 12 |\c01,01                                    \o
+/bot art Shenghuo #tw-life 2.1 |\c01,01                                    \o
+/bot art Shenghuo #tw-life 2.2 |\c14,14                                    \o
+/bot art Shenghuo #tw-life 2.3 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Shenghuo #tw-life 2.4 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Shenghuo #tw-life 2.5 |\c14,14  \c12,12    \c00,00        \c12,12    \c04,04                \c14,14  \o
+/bot art Shenghuo #tw-life 2.6 |\c14,14  \c12,12      \c00,00    \c12,12      \c04,04                \c14,14  \o
+/bot art Shenghuo #tw-life 2.7 |\c14,14  \c12,12                \c04,04                \c14,14  \o
+/bot art Shenghuo #tw-life 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shenghuo #tw-life 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shenghuo #tw-life 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shenghuo #tw-life 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shenghuo #tw-life 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Shenghuo #tw-life 2.13 |\c14,14                                    \o
+/bot art Shenghuo #tw-life 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

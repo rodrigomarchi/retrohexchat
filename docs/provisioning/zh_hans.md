@@ -353,6 +353,289 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Qianbao tixing \c07\b[Qianbao]\o 标题不是建议，{nickname}。\c14我读的是订阅源\o，不是水晶球。
 /bot join Qianbao #cn-money
 /bot rss add Qianbao https://www.tmtpost.com/rss #cn-money
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Xiaomei #zhongwen 1 |\c01,01                                    \o
+/bot art Xiaomei #zhongwen 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Xiaomei #zhongwen 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Xiaomei #zhongwen 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Xiaomei #zhongwen 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Xiaomei #zhongwen 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Xiaomei #zhongwen 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Xiaomei #zhongwen 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Xiaomei #zhongwen 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Xiaomei #zhongwen 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Xiaomei #zhongwen 11 |\c01,01                                    \o
+/bot art Xiaomei #zhongwen 12 |\c00,01             #zhongwen              \o
+/bot art Xiaomei #zhongwen 13 |\c01,01                                    \o
+/bot art Xiaomei #zhongwen 2.1 |\c01,01                                    \o
+/bot art Xiaomei #zhongwen 2.2 |\c14,14                                    \o
+/bot art Xiaomei #zhongwen 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaomei #zhongwen 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Xiaomei #zhongwen 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Xiaomei #zhongwen 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Xiaomei #zhongwen 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Xiaomei #zhongwen 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Xiaomei #zhongwen 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaomei #zhongwen 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaomei #zhongwen 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaomei #zhongwen 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaomei #zhongwen 2.13 |\c14,14                                    \o
+/bot art Xiaomei #zhongwen 2.14 |\c01,01                                    \o
+
+/bot art Lifeng #cn-tech 1 |\c01,01                                    \o
+/bot art Lifeng #cn-tech 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Lifeng #cn-tech 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Lifeng #cn-tech 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Lifeng #cn-tech 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Lifeng #cn-tech 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Lifeng #cn-tech 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Lifeng #cn-tech 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Lifeng #cn-tech 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Lifeng #cn-tech 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Lifeng #cn-tech 11 |\c01,01                                    \o
+/bot art Lifeng #cn-tech 12 |\c11,01              #cn-tech              \o
+/bot art Lifeng #cn-tech 13 |\c01,01                                    \o
+/bot art Lifeng #cn-tech 2.1 |\c01,01                                    \o
+/bot art Lifeng #cn-tech 2.2 |\c14,14                                    \o
+/bot art Lifeng #cn-tech 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lifeng #cn-tech 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Lifeng #cn-tech 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Lifeng #cn-tech 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Lifeng #cn-tech 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Lifeng #cn-tech 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Lifeng #cn-tech 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lifeng #cn-tech 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lifeng #cn-tech 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lifeng #cn-tech 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lifeng #cn-tech 2.13 |\c14,14                                    \o
+/bot art Lifeng #cn-tech 2.14 |\c01,01                                    \o
+
+/bot art Xiaolong #cn-digital 1 |\c01,01                                    \o
+/bot art Xiaolong #cn-digital 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Xiaolong #cn-digital 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Xiaolong #cn-digital 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Xiaolong #cn-digital 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Xiaolong #cn-digital 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Xiaolong #cn-digital 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Xiaolong #cn-digital 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Xiaolong #cn-digital 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Xiaolong #cn-digital 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Xiaolong #cn-digital 11 |\c01,01                                    \o
+/bot art Xiaolong #cn-digital 12 |\c11,01            #cn-digital             \o
+/bot art Xiaolong #cn-digital 13 |\c01,01                                    \o
+/bot art Xiaolong #cn-digital 2.1 |\c01,01                                    \o
+/bot art Xiaolong #cn-digital 2.2 |\c14,14                                    \o
+/bot art Xiaolong #cn-digital 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaolong #cn-digital 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Xiaolong #cn-digital 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Xiaolong #cn-digital 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Xiaolong #cn-digital 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Xiaolong #cn-digital 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Xiaolong #cn-digital 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaolong #cn-digital 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaolong #cn-digital 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaolong #cn-digital 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Xiaolong #cn-digital 2.13 |\c14,14                                    \o
+/bot art Xiaolong #cn-digital 2.14 |\c01,01                                    \o
+
+/bot art Meili #cn-apps 1 |\c01,01                                    \o
+/bot art Meili #cn-apps 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Meili #cn-apps 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Meili #cn-apps 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Meili #cn-apps 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Meili #cn-apps 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Meili #cn-apps 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Meili #cn-apps 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Meili #cn-apps 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Meili #cn-apps 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Meili #cn-apps 11 |\c01,01                                    \o
+/bot art Meili #cn-apps 12 |\c11,01              #cn-apps              \o
+/bot art Meili #cn-apps 13 |\c01,01                                    \o
+/bot art Meili #cn-apps 2.1 |\c01,01                                    \o
+/bot art Meili #cn-apps 2.2 |\c14,14                                    \o
+/bot art Meili #cn-apps 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meili #cn-apps 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Meili #cn-apps 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Meili #cn-apps 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Meili #cn-apps 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Meili #cn-apps 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Meili #cn-apps 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meili #cn-apps 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meili #cn-apps 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meili #cn-apps 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Meili #cn-apps 2.13 |\c14,14                                    \o
+/bot art Meili #cn-apps 2.14 |\c01,01                                    \o
+
+/bot art Laowang #cn-blog 1 |\c01,01                                    \o
+/bot art Laowang #cn-blog 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Laowang #cn-blog 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Laowang #cn-blog 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Laowang #cn-blog 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Laowang #cn-blog 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Laowang #cn-blog 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Laowang #cn-blog 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Laowang #cn-blog 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Laowang #cn-blog 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Laowang #cn-blog 11 |\c01,01                                    \o
+/bot art Laowang #cn-blog 12 |\c11,01              #cn-blog              \o
+/bot art Laowang #cn-blog 13 |\c01,01                                    \o
+/bot art Laowang #cn-blog 2.1 |\c01,01                                    \o
+/bot art Laowang #cn-blog 2.2 |\c14,14                                    \o
+/bot art Laowang #cn-blog 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Laowang #cn-blog 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Laowang #cn-blog 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Laowang #cn-blog 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Laowang #cn-blog 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Laowang #cn-blog 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Laowang #cn-blog 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Laowang #cn-blog 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Laowang #cn-blog 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Laowang #cn-blog 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Laowang #cn-blog 2.13 |\c14,14                                    \o
+/bot art Laowang #cn-blog 2.14 |\c01,01                                    \o
+
+/bot art Dabing #cn-dev 1 |\c01,01                                    \o
+/bot art Dabing #cn-dev 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Dabing #cn-dev 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Dabing #cn-dev 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Dabing #cn-dev 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Dabing #cn-dev 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Dabing #cn-dev 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Dabing #cn-dev 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Dabing #cn-dev 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Dabing #cn-dev 10 |\c01,01                                    \o
+/bot art Dabing #cn-dev 11 |\c09,01              #cn-dev               \o
+/bot art Dabing #cn-dev 12 |\c01,01                                    \o
+/bot art Dabing #cn-dev 2.1 |\c01,01                                    \o
+/bot art Dabing #cn-dev 2.2 |\c14,14                                    \o
+/bot art Dabing #cn-dev 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dabing #cn-dev 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Dabing #cn-dev 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Dabing #cn-dev 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Dabing #cn-dev 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Dabing #cn-dev 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Dabing #cn-dev 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dabing #cn-dev 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dabing #cn-dev 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dabing #cn-dev 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dabing #cn-dev 2.13 |\c14,14                                    \o
+/bot art Dabing #cn-dev 2.14 |\c01,01                                    \o
+
+/bot art Kaiyuan #cn-open 1 |\c01,01                                    \o
+/bot art Kaiyuan #cn-open 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Kaiyuan #cn-open 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Kaiyuan #cn-open 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Kaiyuan #cn-open 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Kaiyuan #cn-open 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Kaiyuan #cn-open 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Kaiyuan #cn-open 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Kaiyuan #cn-open 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Kaiyuan #cn-open 10 |\c01,01                                    \o
+/bot art Kaiyuan #cn-open 11 |\c09,01              #cn-open              \o
+/bot art Kaiyuan #cn-open 12 |\c01,01                                    \o
+/bot art Kaiyuan #cn-open 2.1 |\c01,01                                    \o
+/bot art Kaiyuan #cn-open 2.2 |\c14,14                                    \o
+/bot art Kaiyuan #cn-open 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kaiyuan #cn-open 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Kaiyuan #cn-open 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Kaiyuan #cn-open 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Kaiyuan #cn-open 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Kaiyuan #cn-open 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Kaiyuan #cn-open 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kaiyuan #cn-open 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kaiyuan #cn-open 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kaiyuan #cn-open 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kaiyuan #cn-open 2.13 |\c14,14                                    \o
+/bot art Kaiyuan #cn-open 2.14 |\c01,01                                    \o
+
+/bot art Zhineng #cn-ai 1 |\c01,01                                    \o
+/bot art Zhineng #cn-ai 2 |\c01,01                \c04,04    \c01,01                \o
+/bot art Zhineng #cn-ai 3 |\c01,01                \c14,14    \c01,01                \o
+/bot art Zhineng #cn-ai 4 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Zhineng #cn-ai 5 |\c01,01        \c15,15  \c01,01  \c11,11    \c01,01    \c11,11    \c01,01  \c15,15  \c01,01        \o
+/bot art Zhineng #cn-ai 6 |\c01,01        \c15,15  \c01,01                \c15,15  \c01,01        \o
+/bot art Zhineng #cn-ai 7 |\c01,01        \c15,15  \c01,01  \c09,09            \c01,01  \c15,15  \c01,01        \o
+/bot art Zhineng #cn-ai 8 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Zhineng #cn-ai 9 |\c01,01                                    \o
+/bot art Zhineng #cn-ai 10 |\c11,01               #cn-ai               \o
+/bot art Zhineng #cn-ai 11 |\c01,01                                    \o
+/bot art Zhineng #cn-ai 2.1 |\c01,01                                    \o
+/bot art Zhineng #cn-ai 2.2 |\c14,14                                    \o
+/bot art Zhineng #cn-ai 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zhineng #cn-ai 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Zhineng #cn-ai 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Zhineng #cn-ai 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Zhineng #cn-ai 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Zhineng #cn-ai 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Zhineng #cn-ai 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zhineng #cn-ai 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zhineng #cn-ai 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zhineng #cn-ai 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Zhineng #cn-ai 2.13 |\c14,14                                    \o
+/bot art Zhineng #cn-ai 2.14 |\c01,01                                    \o
+
+/bot art Youxi #cn-games 1 |\c01,01                                    \o
+/bot art Youxi #cn-games 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Youxi #cn-games 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Youxi #cn-games 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Youxi #cn-games 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Youxi #cn-games 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Youxi #cn-games 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Youxi #cn-games 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Youxi #cn-games 9 |\c01,01                                    \o
+/bot art Youxi #cn-games 10 |\c13,01             #cn-games              \o
+/bot art Youxi #cn-games 11 |\c01,01                                    \o
+/bot art Youxi #cn-games 2.1 |\c01,01                                    \o
+/bot art Youxi #cn-games 2.2 |\c14,14                                    \o
+/bot art Youxi #cn-games 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Youxi #cn-games 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Youxi #cn-games 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Youxi #cn-games 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Youxi #cn-games 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Youxi #cn-games 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Youxi #cn-games 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Youxi #cn-games 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Youxi #cn-games 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Youxi #cn-games 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Youxi #cn-games 2.13 |\c14,14                                    \o
+/bot art Youxi #cn-games 2.14 |\c01,01                                    \o
+
+/bot art Qianbao #cn-money 1 |\c01,01                                    \o
+/bot art Qianbao #cn-money 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Qianbao #cn-money 8 |\c14,14                                    \o
+/bot art Qianbao #cn-money 9 |\c01,01                                    \o
+/bot art Qianbao #cn-money 10 |\c08,01             #cn-money              \o
+/bot art Qianbao #cn-money 11 |\c01,01                                    \o
+/bot art Qianbao #cn-money 2.1 |\c01,01                                    \o
+/bot art Qianbao #cn-money 2.2 |\c14,14                                    \o
+/bot art Qianbao #cn-money 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Qianbao #cn-money 2.4 |\c14,14  \c04,04      \c08,08  \c04,04        \c08,08  \c04,04              \c14,14  \o
+/bot art Qianbao #cn-money 2.5 |\c14,14  \c04,04  \c08,08          \c04,04        \c08,08  \c04,04          \c14,14  \o
+/bot art Qianbao #cn-money 2.6 |\c14,14  \c04,04    \c08,08      \c04,04                      \c14,14  \o
+/bot art Qianbao #cn-money 2.7 |\c14,14  \c04,04    \c08,08  \c04,04  \c08,08  \c04,04          \c08,08  \c04,04          \c14,14  \o
+/bot art Qianbao #cn-money 2.8 |\c14,14  \c04,04                \c08,08  \c04,04              \c14,14  \o
+/bot art Qianbao #cn-money 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Qianbao #cn-money 2.10 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Qianbao #cn-money 2.11 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Qianbao #cn-money 2.12 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Qianbao #cn-money 2.13 |\c14,14                                    \o
+/bot art Qianbao #cn-money 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

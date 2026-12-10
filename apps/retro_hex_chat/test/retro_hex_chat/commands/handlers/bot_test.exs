@@ -208,7 +208,25 @@ defmodule RetroHexChat.Commands.Handlers.BotTest do
                "art" => %{"2" => @colour <> "04,01  ██  ██  " <> @reset}
              }
 
-      assert Greeter.art(greeter_overrides(bot)) == "\n" <> @colour <> "04,01  ██  ██  " <> @reset
+      assert Greeter.art(greeter_overrides(bot)) == [
+               "\n" <> @colour <> "04,01  ██  ██  " <> @reset
+             ]
+    end
+
+    test "2.n is line n of the room's second picture", %{bot: bot} do
+      Bot.execute(art_args("/bot art BotCmdTest #wire 1 |a"), @admin_ctx)
+
+      assert {:ok, :system, %{content: content}} =
+               Bot.execute(art_args("/bot art BotCmdTest #wire 2.1 |flag"), @admin_ctx)
+
+      assert content =~ "2.1"
+      assert greeter_overrides(bot) == %{"art" => %{"1" => "a", "2.1" => "flag"}}
+      assert Greeter.art(greeter_overrides(bot)) == ["a", "flag"]
+
+      assert {:error, too_many} =
+               Bot.execute(art_args("/bot art BotCmdTest #wire 4.1 |x"), @admin_ctx)
+
+      assert too_many =~ "3.30"
     end
 
     test "pasting a line twice draws it once", %{bot: bot} do
@@ -251,6 +269,9 @@ defmodule RetroHexChat.Commands.Handlers.BotTest do
                Bot.execute(art_args("/bot art BotCmdTest #wire 31 |x"), @admin_ctx)
 
       assert number =~ "1 to 30"
+
+      assert {:error, _} = Bot.execute(art_args("/bot art BotCmdTest #wire 2.0 |x"), @admin_ctx)
+      assert {:error, _} = Bot.execute(art_args("/bot art BotCmdTest #wire 1.2.3 |x"), @admin_ctx)
 
       wide = "/bot art BotCmdTest #wire 1 |" <> String.duplicate("█", 101)
       assert {:error, too_wide} = Bot.execute(art_args(wide), @admin_ctx)

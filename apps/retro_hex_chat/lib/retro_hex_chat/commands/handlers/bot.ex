@@ -176,8 +176,10 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
     {:error,
      dgettext(
        "commands",
-       "[BotService] Usage: /bot art <bot> <channel> <line 1-%{max}> |<text>, or /bot art <bot> <channel> clear",
-       max: IrcArt.max_lines()
+       "[BotService] Usage: %{set} (%{second} for a second picture), or %{clear}",
+       set: "/bot art <bot> <channel> <line 1-#{IrcArt.max_lines()}> |<text>",
+       second: "2.<line>",
+       clear: "/bot art <bot> <channel> clear"
      )}
   end
 
@@ -472,20 +474,40 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
     end
   end
 
+  # `5` is line 5 of the room's first picture, `2.5` line 5 of its second.
   @spec art_line_number(String.t()) :: {:ok, String.t()} | {:error, String.t()}
   defp art_line_number(number) do
     max = IrcArt.max_lines()
+    pictures = Greeter.max_art_pictures()
 
-    case Integer.parse(number) do
-      {n, ""} when n in 1..max//1 ->
-        {:ok, Integer.to_string(n)}
-
+    with {:ok, picture, line} <- split_art_number(number),
+         true <- picture in 1..pictures//1 and line in 1..max//1 do
+      {:ok, Greeter.art_key(picture, line)}
+    else
       _other ->
         {:error,
-         dgettext("commands", "[BotService] A picture's line is numbered from 1 to %{max}.",
-           max: max
+         dgettext(
+           "commands",
+           "[BotService] A picture's line is numbered from 1 to %{max}, or from 2.1 to %{pictures}.%{max} for the room's next pictures.",
+           max: max,
+           pictures: pictures
          )}
     end
+  end
+
+  defp split_art_number(number) do
+    case String.split(number, ".") do
+      [line] -> parse_art_numbers("1", line)
+      [picture, line] -> parse_art_numbers(picture, line)
+      _other -> :error
+    end
+  end
+
+  defp parse_art_numbers(picture, line) do
+    with {p, ""} <- Integer.parse(picture),
+         {n, ""} <- Integer.parse(line),
+         do: {:ok, p, n},
+         else: (_ -> :error)
   end
 
   @spec art_line_fits(String.t()) :: :ok | {:error, String.t()}
@@ -1015,7 +1037,7 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
       /bot enable <bot> — Enable a bot
       /bot disable <bot> — Disable a bot
       /bot set <bot> <key> <value> — Change bot setting
-      /bot art <bot> <channel> <n> |<text> — Line n (1-30) of the picture the bot draws above its welcome in that channel
+      /bot art <bot> <channel> <n> |<text> — Line n (1-30) of the picture the bot draws above its welcome in that channel; 2.n for a second picture, 3.n a third
       /bot art <bot> <channel> clear — Remove that channel's picture
       /bot commands <bot> — List bot's custom commands
       /bot addcmd <bot> <trigger> <response> — Add custom command

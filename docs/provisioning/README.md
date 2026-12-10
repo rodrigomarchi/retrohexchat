@@ -88,8 +88,9 @@ which lints all fourteen files against the handlers that have to run them.
   draws the language's flag beside the bot's nickname, the way a person's
   locale does. A bot that spoke another language would belong in that
   language's script, not under a second code here.
-- **A room's picture is drawn by its greeter.** `/bot art <Bot> <#room> <n> |<line>`
-  gives a room a picture in text art, which its greeter draws above the welcome,
+- **A room's pictures are drawn by its greeter.** `/bot art <Bot> <#room> <n> |<line>`
+  gives a room a picture in text art (`2.<n>` a second, up to three, each sent as
+  a message of its own), which its greeter draws above the welcome,
   privately, for whoever arrives — a visitor every time, a member with the
   private welcome. It is set per room, so one bot that greets many rooms draws
   each its own. One numbered line per command, like the onboarding lines, so a
@@ -97,6 +98,13 @@ which lints all fourteen files against the handlers that have to run them.
   as drawn, spaces included, its colours as escapes (`\c08,08` followed by spaces
   paints solid cells). The lines follow `/bot join` for that room, and a picture
   is at most 40 columns wide so a phone shows it whole — the lint checks both.
+  Every script's rooms are drawn in
+  [`scripts/provisioning/room_art.py`](../../scripts/provisioning/room_art.py),
+  as rows of letters a person can read — `en.md`'s one by one, a language
+  script's from each room's `/cs category` and the language's flag — and written
+  into each script's last section by `python3 scripts/provisioning/room_art.py --write`; change a picture
+  there, never in a script, and `scripts/tests/test_room_art.py` fails while the
+  two disagree.
 - **No farewells.** They become noise on reconnect churn.
 - **A bot only advertises triggers it answers.** `!fontes` in a greeting from a
   bot with no `fontes` command promises silence, and the promise reads as a bug

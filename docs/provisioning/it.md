@@ -352,6 +352,292 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Piero avviso \c07\b[Piero]\o Un titolo non è un consiglio, {nickname}. \c14Io leggo feed\o, non sfere di cristallo.
 /bot join Piero #finanza
 /bot rss add Piero https://www.ilsole24ore.com/rss/economia.xml #finanza
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Rita #italia 1 |\c01,01                                    \o
+/bot art Rita #italia 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Rita #italia 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Rita #italia 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Rita #italia 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Rita #italia 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Rita #italia 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Rita #italia 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Rita #italia 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Rita #italia 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Rita #italia 11 |\c01,01                                    \o
+/bot art Rita #italia 12 |\c00,01              #italia               \o
+/bot art Rita #italia 13 |\c01,01                                    \o
+/bot art Rita #italia 2.1 |\c01,01                                    \o
+/bot art Rita #italia 2.2 |\c14,14                                    \o
+/bot art Rita #italia 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Rita #italia 2.13 |\c14,14                                    \o
+/bot art Rita #italia 2.14 |\c01,01                                    \o
+
+/bot art Vittorio #cronaca 1 |\c01,01                                    \o
+/bot art Vittorio #cronaca 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Vittorio #cronaca 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Vittorio #cronaca 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Vittorio #cronaca 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Vittorio #cronaca 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Vittorio #cronaca 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Vittorio #cronaca 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Vittorio #cronaca 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Vittorio #cronaca 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Vittorio #cronaca 11 |\c01,01                                    \o
+/bot art Vittorio #cronaca 12 |\c00,01              #cronaca              \o
+/bot art Vittorio #cronaca 13 |\c01,01                                    \o
+/bot art Vittorio #cronaca 2.1 |\c01,01                                    \o
+/bot art Vittorio #cronaca 2.2 |\c14,14                                    \o
+/bot art Vittorio #cronaca 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Vittorio #cronaca 2.13 |\c14,14                                    \o
+/bot art Vittorio #cronaca 2.14 |\c01,01                                    \o
+
+/bot art Franca #attualita 1 |\c01,01                                    \o
+/bot art Franca #attualita 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Franca #attualita 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Franca #attualita 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Franca #attualita 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Franca #attualita 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Franca #attualita 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Franca #attualita 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Franca #attualita 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Franca #attualita 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Franca #attualita 11 |\c01,01                                    \o
+/bot art Franca #attualita 12 |\c00,01             #attualita             \o
+/bot art Franca #attualita 13 |\c01,01                                    \o
+/bot art Franca #attualita 2.1 |\c01,01                                    \o
+/bot art Franca #attualita 2.2 |\c14,14                                    \o
+/bot art Franca #attualita 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Franca #attualita 2.13 |\c14,14                                    \o
+/bot art Franca #attualita 2.14 |\c01,01                                    \o
+
+/bot art Gianni #digitale 1 |\c01,01                                    \o
+/bot art Gianni #digitale 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Gianni #digitale 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Gianni #digitale 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Gianni #digitale 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Gianni #digitale 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Gianni #digitale 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Gianni #digitale 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Gianni #digitale 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Gianni #digitale 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Gianni #digitale 11 |\c01,01                                    \o
+/bot art Gianni #digitale 12 |\c11,01             #digitale              \o
+/bot art Gianni #digitale 13 |\c01,01                                    \o
+/bot art Gianni #digitale 2.1 |\c01,01                                    \o
+/bot art Gianni #digitale 2.2 |\c14,14                                    \o
+/bot art Gianni #digitale 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Gianni #digitale 2.13 |\c14,14                                    \o
+/bot art Gianni #digitale 2.14 |\c01,01                                    \o
+
+/bot art Nilde #tecnologie 1 |\c01,01                                    \o
+/bot art Nilde #tecnologie 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Nilde #tecnologie 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Nilde #tecnologie 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Nilde #tecnologie 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Nilde #tecnologie 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Nilde #tecnologie 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Nilde #tecnologie 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Nilde #tecnologie 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Nilde #tecnologie 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Nilde #tecnologie 11 |\c01,01                                    \o
+/bot art Nilde #tecnologie 12 |\c11,01            #tecnologie             \o
+/bot art Nilde #tecnologie 13 |\c01,01                                    \o
+/bot art Nilde #tecnologie 2.1 |\c01,01                                    \o
+/bot art Nilde #tecnologie 2.2 |\c14,14                                    \o
+/bot art Nilde #tecnologie 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Nilde #tecnologie 2.13 |\c14,14                                    \o
+/bot art Nilde #tecnologie 2.14 |\c01,01                                    \o
+
+/bot art Bruno #telefonini 1 |\c01,01                                    \o
+/bot art Bruno #telefonini 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bruno #telefonini 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bruno #telefonini 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bruno #telefonini 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bruno #telefonini 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Bruno #telefonini 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Bruno #telefonini 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Bruno #telefonini 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Bruno #telefonini 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Bruno #telefonini 11 |\c01,01                                    \o
+/bot art Bruno #telefonini 12 |\c11,01            #telefonini             \o
+/bot art Bruno #telefonini 13 |\c01,01                                    \o
+/bot art Bruno #telefonini 2.1 |\c01,01                                    \o
+/bot art Bruno #telefonini 2.2 |\c14,14                                    \o
+/bot art Bruno #telefonini 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Bruno #telefonini 2.13 |\c14,14                                    \o
+/bot art Bruno #telefonini 2.14 |\c01,01                                    \o
+
+/bot art Ciccio #videogiochi 1 |\c01,01                                    \o
+/bot art Ciccio #videogiochi 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Ciccio #videogiochi 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Ciccio #videogiochi 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Ciccio #videogiochi 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Ciccio #videogiochi 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Ciccio #videogiochi 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Ciccio #videogiochi 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Ciccio #videogiochi 9 |\c01,01                                    \o
+/bot art Ciccio #videogiochi 10 |\c13,01            #videogiochi            \o
+/bot art Ciccio #videogiochi 11 |\c01,01                                    \o
+/bot art Ciccio #videogiochi 2.1 |\c01,01                                    \o
+/bot art Ciccio #videogiochi 2.2 |\c14,14                                    \o
+/bot art Ciccio #videogiochi 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Ciccio #videogiochi 2.13 |\c14,14                                    \o
+/bot art Ciccio #videogiochi 2.14 |\c01,01                                    \o
+
+/bot art Toto #calcio 1 |\c01,01                                    \o
+/bot art Toto #calcio 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Toto #calcio 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Toto #calcio 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Toto #calcio 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Toto #calcio 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Toto #calcio 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Toto #calcio 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Toto #calcio 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Toto #calcio 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Toto #calcio 11 |\c01,01                                    \o
+/bot art Toto #calcio 12 |\c00,01              #calcio               \o
+/bot art Toto #calcio 13 |\c01,01                                    \o
+/bot art Toto #calcio 2.1 |\c01,01                                    \o
+/bot art Toto #calcio 2.2 |\c14,14                                    \o
+/bot art Toto #calcio 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Toto #calcio 2.13 |\c14,14                                    \o
+/bot art Toto #calcio 2.14 |\c01,01                                    \o
+
+/bot art Galileo #spazio 1 |\c01,01                                    \o
+/bot art Galileo #spazio 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Galileo #spazio 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Galileo #spazio 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Galileo #spazio 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Galileo #spazio 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Galileo #spazio 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Galileo #spazio 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Galileo #spazio 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Galileo #spazio 10 |\c01,01                                    \o
+/bot art Galileo #spazio 11 |\c07,01              #spazio               \o
+/bot art Galileo #spazio 12 |\c01,01                                    \o
+/bot art Galileo #spazio 2.1 |\c01,01                                    \o
+/bot art Galileo #spazio 2.2 |\c14,14                                    \o
+/bot art Galileo #spazio 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Galileo #spazio 2.13 |\c14,14                                    \o
+/bot art Galileo #spazio 2.14 |\c01,01                                    \o
+
+/bot art Piero #finanza 1 |\c01,01                                    \o
+/bot art Piero #finanza 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Piero #finanza 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Piero #finanza 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Piero #finanza 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Piero #finanza 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Piero #finanza 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Piero #finanza 8 |\c14,14                                    \o
+/bot art Piero #finanza 9 |\c01,01                                    \o
+/bot art Piero #finanza 10 |\c08,01              #finanza              \o
+/bot art Piero #finanza 11 |\c01,01                                    \o
+/bot art Piero #finanza 2.1 |\c01,01                                    \o
+/bot art Piero #finanza 2.2 |\c14,14                                    \o
+/bot art Piero #finanza 2.3 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.4 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.5 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.6 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.7 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.8 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.9 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.10 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.11 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.12 |\c14,14  \c03,03          \c00,00            \c04,04          \c14,14  \o
+/bot art Piero #finanza 2.13 |\c14,14                                    \o
+/bot art Piero #finanza 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

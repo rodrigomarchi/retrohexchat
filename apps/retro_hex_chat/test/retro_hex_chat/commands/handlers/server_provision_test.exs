@@ -478,22 +478,48 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
       assert misplaced == [],
              "#{file}: /bot art before the bot joins the room: #{inspect(Enum.uniq(misplaced))}"
 
+      # The picture belongs to the room's welcome, so the bot drawing it is one
+      # that greets there — never the moderator set to `greeting none`.
+      greeters =
+        for ["bot", "set", bot, "greeting", first | _] <- parsed,
+            first != "none",
+            into: MapSet.new(),
+            do: bot
+
+      silent =
+        for ["bot", "art", bot, chan | _] <- parsed,
+            not MapSet.member?(greeters, bot),
+            uniq: true,
+            do: {bot, chan}
+
+      assert silent == [],
+             "#{file}: a picture drawn by a bot that does not greet: #{inspect(silent)}"
+
+      # `5` is line 5 of a room's first picture, `2.5` of its second.
       pictures =
         lines
         |> Enum.filter(&String.starts_with?(&1, "/bot art "))
         |> Enum.map(&Parser.parse/1)
         |> Enum.group_by(
-          fn {:command, "bot", ["art", bot, chan | _]} -> {bot, chan} end,
+          fn {:command, "bot", ["art", bot, chan, n | _]} -> {bot, chan, picture_of(n)} end,
           fn {:command, "bot", ["art", _bot, _chan, n, "|" <> text]} ->
-            {String.to_integer(n), IrcEscapes.decode(text)}
+            {line_of(n), IrcEscapes.decode(text)}
           end
         )
 
-      for {{bot, chan}, numbered} <- pictures do
+      for {bot, chan} <-
+            pictures |> Map.keys() |> Enum.map(fn {b, c, _p} -> {b, c} end) |> Enum.uniq() do
+        drawn = for {{^bot, ^chan, p}, _} <- pictures, do: p
+
+        assert Enum.sort(drawn) == Enum.to_list(1..length(drawn)),
+               "#{file}: #{bot}'s pictures in #{chan} are not numbered 1, 2, 3…: #{inspect(drawn)}"
+      end
+
+      for {{bot, chan, picture}, numbered} <- pictures do
         numbers = Enum.map(numbered, &elem(&1, 0))
 
         assert numbers == Enum.to_list(1..length(numbers)),
-               "#{file}: #{bot}'s picture in #{chan} is not numbered 1, 2, 3…: #{inspect(numbers)}"
+               "#{file}: #{bot}'s picture #{picture} in #{chan} is not numbered 1, 2, 3…: #{inspect(numbers)}"
 
         assert length(numbers) <= IrcArt.max_lines()
 
@@ -503,10 +529,16 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
               do: n
 
         assert wide == [],
-               "#{file}: #{bot}'s picture in #{chan} is wider than #{@art_columns} columns on lines #{inspect(wide)}"
+               "#{file}: #{bot}'s picture #{picture} in #{chan} is wider than #{@art_columns} columns on lines #{inspect(wide)}"
       end
     end
   end
+
+  defp picture_of(n),
+    do:
+      n |> String.split(".") |> then(&if(length(&1) == 2, do: String.to_integer(hd(&1)), else: 1))
+
+  defp line_of(n), do: n |> String.split(".") |> List.last() |> String.to_integer()
 
   test "every channel a bot joins is a channel the script creates", %{scripts: scripts} do
     for path <- scripts do

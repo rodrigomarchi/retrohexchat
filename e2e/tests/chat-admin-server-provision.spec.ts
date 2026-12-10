@@ -169,10 +169,9 @@ test.describe("server provisioning script", () => {
       await runInConsole(admin.page, script);
 
       const output = admin.page.getByTestId("admin-console-output");
-      // The last line of the script is Harold joining #help; when its echo
-      // lands, the batch is done.
-      await expect(output).toContainText("/bot join Harold #help", {
-        timeout: 60_000,
+      // When the echo of the script's last line lands, the batch is done.
+      await expect(output).toContainText(expected[expected.length - 1], {
+        timeout: 120_000,
       });
 
       await shot(admin.page, "provision-transcript");

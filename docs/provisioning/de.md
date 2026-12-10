@@ -354,6 +354,292 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Jonas spielen \c12\b[Jonas]\o Oben im Menü \c10Games\o, {nickname}: DOOM, Quake, Wolfenstein und sechs ScummVM-Abenteuer, alles im Browser.
 /bot join Jonas #spiele
 /bot rss add Jonas https://www.eurogamer.de/feed #spiele
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Fritzi #deutschland 1 |\c01,01                                    \o
+/bot art Fritzi #deutschland 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fritzi #deutschland 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fritzi #deutschland 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Fritzi #deutschland 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fritzi #deutschland 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Fritzi #deutschland 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Fritzi #deutschland 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Fritzi #deutschland 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Fritzi #deutschland 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Fritzi #deutschland 11 |\c01,01                                    \o
+/bot art Fritzi #deutschland 12 |\c00,01            #deutschland            \o
+/bot art Fritzi #deutschland 13 |\c01,01                                    \o
+/bot art Fritzi #deutschland 2.1 |\c01,01                                    \o
+/bot art Fritzi #deutschland 2.2 |\c14,14                                    \o
+/bot art Fritzi #deutschland 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Fritzi #deutschland 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Fritzi #deutschland 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Fritzi #deutschland 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fritzi #deutschland 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fritzi #deutschland 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fritzi #deutschland 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fritzi #deutschland 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Fritzi #deutschland 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Fritzi #deutschland 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Fritzi #deutschland 2.13 |\c14,14                                    \o
+/bot art Fritzi #deutschland 2.14 |\c01,01                                    \o
+
+/bot art Greta #nachrichten 1 |\c01,01                                    \o
+/bot art Greta #nachrichten 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Greta #nachrichten 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Greta #nachrichten 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Greta #nachrichten 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Greta #nachrichten 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Greta #nachrichten 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Greta #nachrichten 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Greta #nachrichten 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Greta #nachrichten 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Greta #nachrichten 11 |\c01,01                                    \o
+/bot art Greta #nachrichten 12 |\c00,01            #nachrichten            \o
+/bot art Greta #nachrichten 13 |\c01,01                                    \o
+/bot art Greta #nachrichten 2.1 |\c01,01                                    \o
+/bot art Greta #nachrichten 2.2 |\c14,14                                    \o
+/bot art Greta #nachrichten 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Greta #nachrichten 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Greta #nachrichten 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Greta #nachrichten 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Greta #nachrichten 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Greta #nachrichten 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Greta #nachrichten 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Greta #nachrichten 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Greta #nachrichten 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Greta #nachrichten 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Greta #nachrichten 2.13 |\c14,14                                    \o
+/bot art Greta #nachrichten 2.14 |\c01,01                                    \o
+
+/bot art Heidi #dach 1 |\c01,01                                    \o
+/bot art Heidi #dach 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Heidi #dach 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Heidi #dach 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Heidi #dach 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Heidi #dach 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Heidi #dach 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Heidi #dach 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Heidi #dach 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Heidi #dach 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Heidi #dach 11 |\c01,01                                    \o
+/bot art Heidi #dach 12 |\c00,01               #dach                \o
+/bot art Heidi #dach 13 |\c01,01                                    \o
+/bot art Heidi #dach 2.1 |\c01,01                                    \o
+/bot art Heidi #dach 2.2 |\c14,14                                    \o
+/bot art Heidi #dach 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Heidi #dach 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Heidi #dach 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Heidi #dach 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Heidi #dach 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Heidi #dach 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Heidi #dach 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Heidi #dach 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Heidi #dach 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Heidi #dach 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Heidi #dach 2.13 |\c14,14                                    \o
+/bot art Heidi #dach 2.14 |\c01,01                                    \o
+
+/bot art Werner #technik 1 |\c01,01                                    \o
+/bot art Werner #technik 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Werner #technik 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Werner #technik 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Werner #technik 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Werner #technik 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Werner #technik 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Werner #technik 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Werner #technik 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Werner #technik 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Werner #technik 11 |\c01,01                                    \o
+/bot art Werner #technik 12 |\c11,01              #technik              \o
+/bot art Werner #technik 13 |\c01,01                                    \o
+/bot art Werner #technik 2.1 |\c01,01                                    \o
+/bot art Werner #technik 2.2 |\c14,14                                    \o
+/bot art Werner #technik 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Werner #technik 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Werner #technik 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Werner #technik 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Werner #technik 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Werner #technik 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Werner #technik 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Werner #technik 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Werner #technik 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Werner #technik 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Werner #technik 2.13 |\c14,14                                    \o
+/bot art Werner #technik 2.14 |\c01,01                                    \o
+
+/bot art Lotte #netz 1 |\c01,01                                    \o
+/bot art Lotte #netz 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Lotte #netz 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Lotte #netz 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Lotte #netz 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Lotte #netz 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Lotte #netz 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Lotte #netz 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Lotte #netz 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Lotte #netz 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Lotte #netz 11 |\c01,01                                    \o
+/bot art Lotte #netz 12 |\c11,01               #netz                \o
+/bot art Lotte #netz 13 |\c01,01                                    \o
+/bot art Lotte #netz 2.1 |\c01,01                                    \o
+/bot art Lotte #netz 2.2 |\c14,14                                    \o
+/bot art Lotte #netz 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Lotte #netz 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Lotte #netz 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Lotte #netz 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lotte #netz 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lotte #netz 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lotte #netz 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lotte #netz 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Lotte #netz 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Lotte #netz 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Lotte #netz 2.13 |\c14,14                                    \o
+/bot art Lotte #netz 2.14 |\c01,01                                    \o
+
+/bot art Konrad #computer 1 |\c01,01                                    \o
+/bot art Konrad #computer 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Konrad #computer 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Konrad #computer 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Konrad #computer 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Konrad #computer 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Konrad #computer 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Konrad #computer 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Konrad #computer 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Konrad #computer 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Konrad #computer 11 |\c01,01                                    \o
+/bot art Konrad #computer 12 |\c11,01             #computer              \o
+/bot art Konrad #computer 13 |\c01,01                                    \o
+/bot art Konrad #computer 2.1 |\c01,01                                    \o
+/bot art Konrad #computer 2.2 |\c14,14                                    \o
+/bot art Konrad #computer 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Konrad #computer 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Konrad #computer 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Konrad #computer 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Konrad #computer 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Konrad #computer 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Konrad #computer 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Konrad #computer 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Konrad #computer 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Konrad #computer 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Konrad #computer 2.13 |\c14,14                                    \o
+/bot art Konrad #computer 2.14 |\c01,01                                    \o
+
+/bot art Ilse #wirtschaft 1 |\c01,01                                    \o
+/bot art Ilse #wirtschaft 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Ilse #wirtschaft 8 |\c14,14                                    \o
+/bot art Ilse #wirtschaft 9 |\c01,01                                    \o
+/bot art Ilse #wirtschaft 10 |\c08,01            #wirtschaft             \o
+/bot art Ilse #wirtschaft 11 |\c01,01                                    \o
+/bot art Ilse #wirtschaft 2.1 |\c01,01                                    \o
+/bot art Ilse #wirtschaft 2.2 |\c14,14                                    \o
+/bot art Ilse #wirtschaft 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Ilse #wirtschaft 2.13 |\c14,14                                    \o
+/bot art Ilse #wirtschaft 2.14 |\c01,01                                    \o
+
+/bot art Otto #wissenschaft 1 |\c01,01                                    \o
+/bot art Otto #wissenschaft 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Otto #wissenschaft 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Otto #wissenschaft 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Otto #wissenschaft 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Otto #wissenschaft 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Otto #wissenschaft 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Otto #wissenschaft 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Otto #wissenschaft 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Otto #wissenschaft 10 |\c01,01                                    \o
+/bot art Otto #wissenschaft 11 |\c07,01           #wissenschaft            \o
+/bot art Otto #wissenschaft 12 |\c01,01                                    \o
+/bot art Otto #wissenschaft 2.1 |\c01,01                                    \o
+/bot art Otto #wissenschaft 2.2 |\c14,14                                    \o
+/bot art Otto #wissenschaft 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Otto #wissenschaft 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Otto #wissenschaft 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Otto #wissenschaft 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Otto #wissenschaft 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Otto #wissenschaft 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Otto #wissenschaft 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Otto #wissenschaft 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Otto #wissenschaft 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Otto #wissenschaft 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Otto #wissenschaft 2.13 |\c14,14                                    \o
+/bot art Otto #wissenschaft 2.14 |\c01,01                                    \o
+
+/bot art Uwe #sport 1 |\c01,01                                    \o
+/bot art Uwe #sport 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Uwe #sport 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Uwe #sport 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Uwe #sport 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Uwe #sport 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Uwe #sport 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Uwe #sport 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Uwe #sport 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Uwe #sport 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Uwe #sport 11 |\c01,01                                    \o
+/bot art Uwe #sport 12 |\c00,01               #sport               \o
+/bot art Uwe #sport 13 |\c01,01                                    \o
+/bot art Uwe #sport 2.1 |\c01,01                                    \o
+/bot art Uwe #sport 2.2 |\c14,14                                    \o
+/bot art Uwe #sport 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Uwe #sport 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Uwe #sport 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Uwe #sport 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Uwe #sport 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Uwe #sport 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Uwe #sport 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Uwe #sport 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Uwe #sport 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Uwe #sport 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Uwe #sport 2.13 |\c14,14                                    \o
+/bot art Uwe #sport 2.14 |\c01,01                                    \o
+
+/bot art Jonas #spiele 1 |\c01,01                                    \o
+/bot art Jonas #spiele 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Jonas #spiele 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Jonas #spiele 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Jonas #spiele 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Jonas #spiele 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Jonas #spiele 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Jonas #spiele 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Jonas #spiele 9 |\c01,01                                    \o
+/bot art Jonas #spiele 10 |\c13,01              #spiele               \o
+/bot art Jonas #spiele 11 |\c01,01                                    \o
+/bot art Jonas #spiele 2.1 |\c01,01                                    \o
+/bot art Jonas #spiele 2.2 |\c14,14                                    \o
+/bot art Jonas #spiele 2.3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Jonas #spiele 2.4 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Jonas #spiele 2.5 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Jonas #spiele 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jonas #spiele 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jonas #spiele 2.8 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jonas #spiele 2.9 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Jonas #spiele 2.10 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Jonas #spiele 2.11 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Jonas #spiele 2.12 |\c14,14  \c08,08                                \c14,14  \o
+/bot art Jonas #spiele 2.13 |\c14,14                                    \o
+/bot art Jonas #spiele 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

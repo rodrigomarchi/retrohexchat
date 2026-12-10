@@ -354,6 +354,290 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Kees bronnen \c11\b[Kees]\o Autoblog, \c04elk anderhalf uur\o opgehaald.
 /bot join Kees #auto
 /bot rss add Kees https://www.autoblog.nl/feed #auto
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Fenna #nederland 1 |\c01,01                                    \o
+/bot art Fenna #nederland 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fenna #nederland 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fenna #nederland 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Fenna #nederland 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Fenna #nederland 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Fenna #nederland 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Fenna #nederland 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Fenna #nederland 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Fenna #nederland 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Fenna #nederland 11 |\c01,01                                    \o
+/bot art Fenna #nederland 12 |\c00,01             #nederland             \o
+/bot art Fenna #nederland 13 |\c01,01                                    \o
+/bot art Fenna #nederland 2.1 |\c01,01                                    \o
+/bot art Fenna #nederland 2.2 |\c14,14                                    \o
+/bot art Fenna #nederland 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fenna #nederland 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fenna #nederland 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Fenna #nederland 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Fenna #nederland 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Fenna #nederland 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Fenna #nederland 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Fenna #nederland 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Fenna #nederland 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Fenna #nederland 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Fenna #nederland 2.13 |\c14,14                                    \o
+/bot art Fenna #nederland 2.14 |\c01,01                                    \o
+
+/bot art Sanne #nieuws 1 |\c01,01                                    \o
+/bot art Sanne #nieuws 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Sanne #nieuws 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Sanne #nieuws 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Sanne #nieuws 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Sanne #nieuws 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Sanne #nieuws 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Sanne #nieuws 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Sanne #nieuws 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Sanne #nieuws 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Sanne #nieuws 11 |\c01,01                                    \o
+/bot art Sanne #nieuws 12 |\c00,01              #nieuws               \o
+/bot art Sanne #nieuws 13 |\c01,01                                    \o
+/bot art Sanne #nieuws 2.1 |\c01,01                                    \o
+/bot art Sanne #nieuws 2.2 |\c14,14                                    \o
+/bot art Sanne #nieuws 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sanne #nieuws 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sanne #nieuws 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sanne #nieuws 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sanne #nieuws 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sanne #nieuws 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sanne #nieuws 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sanne #nieuws 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Sanne #nieuws 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Sanne #nieuws 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Sanne #nieuws 2.13 |\c14,14                                    \o
+/bot art Sanne #nieuws 2.14 |\c01,01                                    \o
+
+/bot art Wout #vlaanderen 1 |\c01,01                                    \o
+/bot art Wout #vlaanderen 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Wout #vlaanderen 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Wout #vlaanderen 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Wout #vlaanderen 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Wout #vlaanderen 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Wout #vlaanderen 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Wout #vlaanderen 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Wout #vlaanderen 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Wout #vlaanderen 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Wout #vlaanderen 11 |\c01,01                                    \o
+/bot art Wout #vlaanderen 12 |\c00,01            #vlaanderen             \o
+/bot art Wout #vlaanderen 13 |\c01,01                                    \o
+/bot art Wout #vlaanderen 2.1 |\c01,01                                    \o
+/bot art Wout #vlaanderen 2.2 |\c14,14                                    \o
+/bot art Wout #vlaanderen 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wout #vlaanderen 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wout #vlaanderen 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wout #vlaanderen 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wout #vlaanderen 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wout #vlaanderen 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wout #vlaanderen 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wout #vlaanderen 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Wout #vlaanderen 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Wout #vlaanderen 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Wout #vlaanderen 2.13 |\c14,14                                    \o
+/bot art Wout #vlaanderen 2.14 |\c01,01                                    \o
+
+/bot art Bram #achtergrond 1 |\c01,01                                    \o
+/bot art Bram #achtergrond 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Bram #achtergrond 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Bram #achtergrond 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Bram #achtergrond 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Bram #achtergrond 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Bram #achtergrond 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Bram #achtergrond 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Bram #achtergrond 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Bram #achtergrond 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Bram #achtergrond 11 |\c01,01                                    \o
+/bot art Bram #achtergrond 12 |\c00,01            #achtergrond            \o
+/bot art Bram #achtergrond 13 |\c01,01                                    \o
+/bot art Bram #achtergrond 2.1 |\c01,01                                    \o
+/bot art Bram #achtergrond 2.2 |\c14,14                                    \o
+/bot art Bram #achtergrond 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bram #achtergrond 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bram #achtergrond 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Bram #achtergrond 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bram #achtergrond 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bram #achtergrond 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bram #achtergrond 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Bram #achtergrond 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Bram #achtergrond 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Bram #achtergrond 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Bram #achtergrond 2.13 |\c14,14                                    \o
+/bot art Bram #achtergrond 2.14 |\c01,01                                    \o
+
+/bot art Tijs #techniek 1 |\c01,01                                    \o
+/bot art Tijs #techniek 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Tijs #techniek 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Tijs #techniek 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Tijs #techniek 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Tijs #techniek 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Tijs #techniek 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Tijs #techniek 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Tijs #techniek 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Tijs #techniek 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Tijs #techniek 11 |\c01,01                                    \o
+/bot art Tijs #techniek 12 |\c11,01             #techniek              \o
+/bot art Tijs #techniek 13 |\c01,01                                    \o
+/bot art Tijs #techniek 2.1 |\c01,01                                    \o
+/bot art Tijs #techniek 2.2 |\c14,14                                    \o
+/bot art Tijs #techniek 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Tijs #techniek 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Tijs #techniek 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Tijs #techniek 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Tijs #techniek 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Tijs #techniek 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Tijs #techniek 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Tijs #techniek 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Tijs #techniek 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Tijs #techniek 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Tijs #techniek 2.13 |\c14,14                                    \o
+/bot art Tijs #techniek 2.14 |\c01,01                                    \o
+
+/bot art Marijke #beveiliging 1 |\c01,01                                    \o
+/bot art Marijke #beveiliging 2 |\c01,01            \c15,15            \c01,01            \o
+/bot art Marijke #beveiliging 3 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Marijke #beveiliging 4 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Marijke #beveiliging 5 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Marijke #beveiliging 6 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Marijke #beveiliging 7 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Marijke #beveiliging 8 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Marijke #beveiliging 9 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Marijke #beveiliging 10 |\c01,01                                    \o
+/bot art Marijke #beveiliging 11 |\c08,01            #beveiliging            \o
+/bot art Marijke #beveiliging 12 |\c01,01                                    \o
+/bot art Marijke #beveiliging 2.1 |\c01,01                                    \o
+/bot art Marijke #beveiliging 2.2 |\c14,14                                    \o
+/bot art Marijke #beveiliging 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marijke #beveiliging 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marijke #beveiliging 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Marijke #beveiliging 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Marijke #beveiliging 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Marijke #beveiliging 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Marijke #beveiliging 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Marijke #beveiliging 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Marijke #beveiliging 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Marijke #beveiliging 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Marijke #beveiliging 2.13 |\c14,14                                    \o
+/bot art Marijke #beveiliging 2.14 |\c01,01                                    \o
+
+/bot art Johan #voetbal 1 |\c01,01                                    \o
+/bot art Johan #voetbal 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Johan #voetbal 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Johan #voetbal 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Johan #voetbal 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Johan #voetbal 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Johan #voetbal 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Johan #voetbal 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Johan #voetbal 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Johan #voetbal 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Johan #voetbal 11 |\c01,01                                    \o
+/bot art Johan #voetbal 12 |\c00,01              #voetbal              \o
+/bot art Johan #voetbal 13 |\c01,01                                    \o
+/bot art Johan #voetbal 2.1 |\c01,01                                    \o
+/bot art Johan #voetbal 2.2 |\c14,14                                    \o
+/bot art Johan #voetbal 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Johan #voetbal 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Johan #voetbal 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Johan #voetbal 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Johan #voetbal 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Johan #voetbal 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Johan #voetbal 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Johan #voetbal 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Johan #voetbal 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Johan #voetbal 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Johan #voetbal 2.13 |\c14,14                                    \o
+/bot art Johan #voetbal 2.14 |\c01,01                                    \o
+
+/bot art Lieke #wetenschap 1 |\c01,01                                    \o
+/bot art Lieke #wetenschap 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Lieke #wetenschap 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Lieke #wetenschap 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Lieke #wetenschap 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Lieke #wetenschap 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Lieke #wetenschap 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Lieke #wetenschap 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Lieke #wetenschap 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Lieke #wetenschap 10 |\c01,01                                    \o
+/bot art Lieke #wetenschap 11 |\c07,01            #wetenschap             \o
+/bot art Lieke #wetenschap 12 |\c01,01                                    \o
+/bot art Lieke #wetenschap 2.1 |\c01,01                                    \o
+/bot art Lieke #wetenschap 2.2 |\c14,14                                    \o
+/bot art Lieke #wetenschap 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lieke #wetenschap 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lieke #wetenschap 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Lieke #wetenschap 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lieke #wetenschap 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lieke #wetenschap 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lieke #wetenschap 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Lieke #wetenschap 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Lieke #wetenschap 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Lieke #wetenschap 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Lieke #wetenschap 2.13 |\c14,14                                    \o
+/bot art Lieke #wetenschap 2.14 |\c01,01                                    \o
+
+/bot art Daan #ondernemen 1 |\c01,01                                    \o
+/bot art Daan #ondernemen 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Daan #ondernemen 8 |\c14,14                                    \o
+/bot art Daan #ondernemen 9 |\c01,01                                    \o
+/bot art Daan #ondernemen 10 |\c08,01            #ondernemen             \o
+/bot art Daan #ondernemen 11 |\c01,01                                    \o
+/bot art Daan #ondernemen 2.1 |\c01,01                                    \o
+/bot art Daan #ondernemen 2.2 |\c14,14                                    \o
+/bot art Daan #ondernemen 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Daan #ondernemen 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Daan #ondernemen 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Daan #ondernemen 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daan #ondernemen 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daan #ondernemen 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daan #ondernemen 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daan #ondernemen 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Daan #ondernemen 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Daan #ondernemen 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Daan #ondernemen 2.13 |\c14,14                                    \o
+/bot art Daan #ondernemen 2.14 |\c01,01                                    \o
+
+/bot art Kees #auto 1 |\c01,01                                    \o
+/bot art Kees #auto 2 |\c01,01          \c04,04            \c01,01              \o
+/bot art Kees #auto 3 |\c01,01        \c04,04  \c11,11    \c04,04    \c11,11    \c04,04  \c01,01            \o
+/bot art Kees #auto 4 |\c01,01    \c04,04                          \c01,01      \o
+/bot art Kees #auto 5 |\c01,01  \c04,04                            \c08,08  \c01,01    \o
+/bot art Kees #auto 6 |\c01,01    \c14,14    \c01,01              \c14,14    \c01,01          \o
+/bot art Kees #auto 7 |\c01,01    \c14,14    \c01,01              \c14,14    \c01,01          \o
+/bot art Kees #auto 8 |\c01,01                                    \o
+/bot art Kees #auto 9 |\c04,01               #auto                \o
+/bot art Kees #auto 10 |\c01,01                                    \o
+/bot art Kees #auto 2.1 |\c01,01                                    \o
+/bot art Kees #auto 2.2 |\c14,14                                    \o
+/bot art Kees #auto 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kees #auto 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kees #auto 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Kees #auto 2.6 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kees #auto 2.7 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kees #auto 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kees #auto 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kees #auto 2.10 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Kees #auto 2.11 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Kees #auto 2.12 |\c14,14  \c12,12                                \c14,14  \o
+/bot art Kees #auto 2.13 |\c14,14                                    \o
+/bot art Kees #auto 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

@@ -84,10 +84,11 @@
   <strong>art</strong>
   {dgettext(
     "help_bots",
-    "— Give a channel a picture in text art, which the bot draws above its welcome there. Send one numbered line at a time; everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes it. The bot must be in the channel first."
+    "— Give a channel pictures in text art, which the bot draws above its welcome there, each as a message of its own. Send one numbered line at a time: 5 is line 5 of the first picture, 2.5 of the second, up to three. Everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes them. The bot must be in the channel first."
   )}
 </p>
 <pre>/bot art GreeterBot #general 1 |\c04,01  welcome!  \o
+/bot art GreeterBot #general 2.1 |\c12,12      \o
 /bot art GreeterBot #general clear</pre>
 
 <p>

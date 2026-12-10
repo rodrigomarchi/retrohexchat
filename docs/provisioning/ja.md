@@ -358,6 +358,288 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Yui sources \c05\b[Yui]\o ライフハッカー・ジャパン、\c13一時間ごと\o に取得しています。
 /bot join Yui #jp-life
 /bot rss add Yui https://www.lifehacker.jp/feed/index.xml #jp-life
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Hana #nihon 1 |\c01,01                                    \o
+/bot art Hana #nihon 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Hana #nihon 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Hana #nihon 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Hana #nihon 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Hana #nihon 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Hana #nihon 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Hana #nihon 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Hana #nihon 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Hana #nihon 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Hana #nihon 11 |\c01,01                                    \o
+/bot art Hana #nihon 12 |\c00,01               #nihon               \o
+/bot art Hana #nihon 13 |\c01,01                                    \o
+/bot art Hana #nihon 2.1 |\c01,01                                    \o
+/bot art Hana #nihon 2.2 |\c14,14                                    \o
+/bot art Hana #nihon 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hana #nihon 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hana #nihon 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Hana #nihon 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Hana #nihon 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Hana #nihon 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Hana #nihon 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Hana #nihon 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Hana #nihon 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hana #nihon 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hana #nihon 2.13 |\c14,14                                    \o
+/bot art Hana #nihon 2.14 |\c01,01                                    \o
+
+/bot art Ken #jp-tech 1 |\c01,01                                    \o
+/bot art Ken #jp-tech 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Ken #jp-tech 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Ken #jp-tech 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Ken #jp-tech 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Ken #jp-tech 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Ken #jp-tech 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Ken #jp-tech 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Ken #jp-tech 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Ken #jp-tech 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Ken #jp-tech 11 |\c01,01                                    \o
+/bot art Ken #jp-tech 12 |\c11,01              #jp-tech              \o
+/bot art Ken #jp-tech 13 |\c01,01                                    \o
+/bot art Ken #jp-tech 2.1 |\c01,01                                    \o
+/bot art Ken #jp-tech 2.2 |\c14,14                                    \o
+/bot art Ken #jp-tech 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ken #jp-tech 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ken #jp-tech 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Ken #jp-tech 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Ken #jp-tech 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Ken #jp-tech 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Ken #jp-tech 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Ken #jp-tech 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Ken #jp-tech 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ken #jp-tech 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ken #jp-tech 2.13 |\c14,14                                    \o
+/bot art Ken #jp-tech 2.14 |\c01,01                                    \o
+
+/bot art Mio #jp-gadgets 1 |\c01,01                                    \o
+/bot art Mio #jp-gadgets 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Mio #jp-gadgets 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Mio #jp-gadgets 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Mio #jp-gadgets 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Mio #jp-gadgets 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Mio #jp-gadgets 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Mio #jp-gadgets 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Mio #jp-gadgets 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Mio #jp-gadgets 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Mio #jp-gadgets 11 |\c01,01                                    \o
+/bot art Mio #jp-gadgets 12 |\c11,01            #jp-gadgets             \o
+/bot art Mio #jp-gadgets 13 |\c01,01                                    \o
+/bot art Mio #jp-gadgets 2.1 |\c01,01                                    \o
+/bot art Mio #jp-gadgets 2.2 |\c14,14                                    \o
+/bot art Mio #jp-gadgets 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Mio #jp-gadgets 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Mio #jp-gadgets 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Mio #jp-gadgets 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Mio #jp-gadgets 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Mio #jp-gadgets 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Mio #jp-gadgets 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Mio #jp-gadgets 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Mio #jp-gadgets 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Mio #jp-gadgets 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Mio #jp-gadgets 2.13 |\c14,14                                    \o
+/bot art Mio #jp-gadgets 2.14 |\c01,01                                    \o
+
+/bot art Sora #jp-dev 1 |\c01,01                                    \o
+/bot art Sora #jp-dev 2 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Sora #jp-dev 3 |\c01,01  \c15,15  \c04,04  \c15,15  \c08,08  \c15,15  \c09,09  \c15,15                    \c01,01  \o
+/bot art Sora #jp-dev 4 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Sora #jp-dev 5 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01                        \c15,15  \c01,01  \o
+/bot art Sora #jp-dev 6 |\c01,01  \c15,15  \c01,01    \c09,09  \c01,01                      \c15,15  \c01,01  \o
+/bot art Sora #jp-dev 7 |\c01,01  \c15,15  \c01,01  \c09,09  \c01,01    \c09,09        \c01,01            \c15,15  \c01,01  \o
+/bot art Sora #jp-dev 8 |\c01,01  \c15,15  \c01,01                            \c15,15  \c01,01  \o
+/bot art Sora #jp-dev 9 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Sora #jp-dev 10 |\c01,01                                    \o
+/bot art Sora #jp-dev 11 |\c09,01              #jp-dev               \o
+/bot art Sora #jp-dev 12 |\c01,01                                    \o
+/bot art Sora #jp-dev 2.1 |\c01,01                                    \o
+/bot art Sora #jp-dev 2.2 |\c14,14                                    \o
+/bot art Sora #jp-dev 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sora #jp-dev 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sora #jp-dev 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Sora #jp-dev 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Sora #jp-dev 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Sora #jp-dev 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Sora #jp-dev 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Sora #jp-dev 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Sora #jp-dev 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sora #jp-dev 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sora #jp-dev 2.13 |\c14,14                                    \o
+/bot art Sora #jp-dev 2.14 |\c01,01                                    \o
+
+/bot art Hiro #jp-games 1 |\c01,01                                    \o
+/bot art Hiro #jp-games 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Hiro #jp-games 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Hiro #jp-games 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Hiro #jp-games 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Hiro #jp-games 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Hiro #jp-games 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Hiro #jp-games 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Hiro #jp-games 9 |\c01,01                                    \o
+/bot art Hiro #jp-games 10 |\c13,01             #jp-games              \o
+/bot art Hiro #jp-games 11 |\c01,01                                    \o
+/bot art Hiro #jp-games 2.1 |\c01,01                                    \o
+/bot art Hiro #jp-games 2.2 |\c14,14                                    \o
+/bot art Hiro #jp-games 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hiro #jp-games 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hiro #jp-games 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Hiro #jp-games 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Hiro #jp-games 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Hiro #jp-games 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Hiro #jp-games 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Hiro #jp-games 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Hiro #jp-games 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hiro #jp-games 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Hiro #jp-games 2.13 |\c14,14                                    \o
+/bot art Hiro #jp-games 2.14 |\c01,01                                    \o
+
+/bot art Kenji #jp-soccer 1 |\c01,01                                    \o
+/bot art Kenji #jp-soccer 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Kenji #jp-soccer 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Kenji #jp-soccer 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Kenji #jp-soccer 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Kenji #jp-soccer 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Kenji #jp-soccer 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Kenji #jp-soccer 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Kenji #jp-soccer 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Kenji #jp-soccer 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Kenji #jp-soccer 11 |\c01,01                                    \o
+/bot art Kenji #jp-soccer 12 |\c00,01             #jp-soccer             \o
+/bot art Kenji #jp-soccer 13 |\c01,01                                    \o
+/bot art Kenji #jp-soccer 2.1 |\c01,01                                    \o
+/bot art Kenji #jp-soccer 2.2 |\c14,14                                    \o
+/bot art Kenji #jp-soccer 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kenji #jp-soccer 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kenji #jp-soccer 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Kenji #jp-soccer 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Kenji #jp-soccer 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Kenji #jp-soccer 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Kenji #jp-soccer 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Kenji #jp-soccer 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Kenji #jp-soccer 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kenji #jp-soccer 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Kenji #jp-soccer 2.13 |\c14,14                                    \o
+/bot art Kenji #jp-soccer 2.14 |\c01,01                                    \o
+
+/bot art Daichi #jp-yakyu 1 |\c01,01                                    \o
+/bot art Daichi #jp-yakyu 2 |\c01,01          \c00,00            \c01,01              \o
+/bot art Daichi #jp-yakyu 3 |\c01,01        \c00,00  \c04,04  \c00,00        \c04,04  \c00,00  \c01,01            \o
+/bot art Daichi #jp-yakyu 4 |\c01,01      \c00,00  \c04,04  \c00,00            \c04,04  \c00,00  \c01,01          \o
+/bot art Daichi #jp-yakyu 5 |\c01,01      \c00,00  \c04,04  \c00,00            \c04,04  \c00,00  \c01,01          \o
+/bot art Daichi #jp-yakyu 6 |\c01,01      \c00,00  \c04,04  \c00,00            \c04,04  \c00,00  \c01,01          \o
+/bot art Daichi #jp-yakyu 7 |\c01,01        \c00,00  \c04,04  \c00,00        \c04,04  \c00,00  \c01,01            \o
+/bot art Daichi #jp-yakyu 8 |\c01,01          \c00,00            \c01,01              \o
+/bot art Daichi #jp-yakyu 9 |\c01,01                                    \o
+/bot art Daichi #jp-yakyu 10 |\c00,01             #jp-yakyu              \o
+/bot art Daichi #jp-yakyu 11 |\c01,01                                    \o
+/bot art Daichi #jp-yakyu 2.1 |\c01,01                                    \o
+/bot art Daichi #jp-yakyu 2.2 |\c14,14                                    \o
+/bot art Daichi #jp-yakyu 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daichi #jp-yakyu 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daichi #jp-yakyu 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Daichi #jp-yakyu 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Daichi #jp-yakyu 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Daichi #jp-yakyu 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Daichi #jp-yakyu 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Daichi #jp-yakyu 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Daichi #jp-yakyu 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daichi #jp-yakyu 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Daichi #jp-yakyu 2.13 |\c14,14                                    \o
+/bot art Daichi #jp-yakyu 2.14 |\c01,01                                    \o
+
+/bot art Nozomi #jp-science 1 |\c01,01                                    \o
+/bot art Nozomi #jp-science 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Nozomi #jp-science 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Nozomi #jp-science 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Nozomi #jp-science 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Nozomi #jp-science 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Nozomi #jp-science 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Nozomi #jp-science 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Nozomi #jp-science 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Nozomi #jp-science 10 |\c01,01                                    \o
+/bot art Nozomi #jp-science 11 |\c07,01            #jp-science             \o
+/bot art Nozomi #jp-science 12 |\c01,01                                    \o
+/bot art Nozomi #jp-science 2.1 |\c01,01                                    \o
+/bot art Nozomi #jp-science 2.2 |\c14,14                                    \o
+/bot art Nozomi #jp-science 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Nozomi #jp-science 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Nozomi #jp-science 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Nozomi #jp-science 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Nozomi #jp-science 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Nozomi #jp-science 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Nozomi #jp-science 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Nozomi #jp-science 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Nozomi #jp-science 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Nozomi #jp-science 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Nozomi #jp-science 2.13 |\c14,14                                    \o
+/bot art Nozomi #jp-science 2.14 |\c01,01                                    \o
+
+/bot art Akira #jp-money 1 |\c01,01                                    \o
+/bot art Akira #jp-money 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Akira #jp-money 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Akira #jp-money 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Akira #jp-money 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Akira #jp-money 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Akira #jp-money 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Akira #jp-money 8 |\c14,14                                    \o
+/bot art Akira #jp-money 9 |\c01,01                                    \o
+/bot art Akira #jp-money 10 |\c08,01             #jp-money              \o
+/bot art Akira #jp-money 11 |\c01,01                                    \o
+/bot art Akira #jp-money 2.1 |\c01,01                                    \o
+/bot art Akira #jp-money 2.2 |\c14,14                                    \o
+/bot art Akira #jp-money 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Akira #jp-money 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Akira #jp-money 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Akira #jp-money 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Akira #jp-money 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Akira #jp-money 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Akira #jp-money 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Akira #jp-money 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Akira #jp-money 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Akira #jp-money 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Akira #jp-money 2.13 |\c14,14                                    \o
+/bot art Akira #jp-money 2.14 |\c01,01                                    \o
+
+/bot art Yui #jp-life 1 |\c01,01                                    \o
+/bot art Yui #jp-life 2 |\c01,01          \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01            \o
+/bot art Yui #jp-life 3 |\c01,01        \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01              \o
+/bot art Yui #jp-life 4 |\c01,01      \c00,00                  \c01,01            \o
+/bot art Yui #jp-life 5 |\c01,01      \c00,00  \c05,05              \c00,00      \c01,01        \o
+/bot art Yui #jp-life 6 |\c01,01      \c00,00  \c05,05              \c00,00  \c01,01  \c00,00  \c01,01        \o
+/bot art Yui #jp-life 7 |\c01,01      \c00,00                      \c01,01        \o
+/bot art Yui #jp-life 8 |\c01,01        \c00,00              \c01,01              \o
+/bot art Yui #jp-life 9 |\c01,01    \c15,15                      \c01,01          \o
+/bot art Yui #jp-life 10 |\c01,01                                    \o
+/bot art Yui #jp-life 11 |\c07,01              #jp-life              \o
+/bot art Yui #jp-life 12 |\c01,01                                    \o
+/bot art Yui #jp-life 2.1 |\c01,01                                    \o
+/bot art Yui #jp-life 2.2 |\c14,14                                    \o
+/bot art Yui #jp-life 2.3 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yui #jp-life 2.4 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yui #jp-life 2.5 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Yui #jp-life 2.6 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Yui #jp-life 2.7 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Yui #jp-life 2.8 |\c14,14  \c00,00        \c04,04                \c00,00        \c14,14  \o
+/bot art Yui #jp-life 2.9 |\c14,14  \c00,00          \c04,04            \c00,00          \c14,14  \o
+/bot art Yui #jp-life 2.10 |\c14,14  \c00,00            \c04,04        \c00,00            \c14,14  \o
+/bot art Yui #jp-life 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yui #jp-life 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yui #jp-life 2.13 |\c14,14                                    \o
+/bot art Yui #jp-life 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

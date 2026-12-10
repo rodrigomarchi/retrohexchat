@@ -769,22 +769,6 @@ included, is joined explicitly.
 /bot join Pixel #scummvm-fotaq
 /bot join Pixel #scummvm-lure
 /bot join Pixel #scummvm-soltys
-# Each room's picture: drawn above Pixel's welcome, privately, for whoever
-# arrives — a visitor every time, a member with the welcome. One numbered line
-# per command; everything after the | is the line as drawn, its colours as
-# escapes. A black panel 36 columns wide, so a phone shows it whole.
-/bot art Pixel #doom-shareware 1 |\c01,01                                    \o
-/bot art Pixel #doom-shareware 2 |\c01,01 \c08,08      \c01,01   \c08,08     \c01,01   \c08,08     \c01,01  \c08,08  \c01,01     \c08,08  \c01,01  \o
-/bot art Pixel #doom-shareware 3 |\c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08   \c01,01   \c08,08   \c01,01  \o
-/bot art Pixel #doom-shareware 4 |\c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01 \c07,07 \c01,01 \c07,07 \c01,01 \c07,07  \c01,01  \o
-/bot art Pixel #doom-shareware 5 |\c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01  \c04,04 \c01,01  \c04,04  \c01,01  \o
-/bot art Pixel #doom-shareware 6 |\c01,01 \c05,05      \c01,01   \c05,05     \c01,01   \c05,05     \c01,01  \c05,05  \c01,01     \c05,05  \c01,01  \o
-/bot art Pixel #doom-shareware 7 |\c01,01  \c04,04 \c01,01   \c07,07 \c01,01  \c04,04 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \c04,04 \c01,01  \c07,07 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \o
-/bot art Pixel #doom-shareware 8 |\c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c01,01 \o
-/bot art Pixel #doom-shareware 9 |\c01,01                                    \o
-/bot art Pixel #doom-shareware 10 |\c15,01       KNEE-DEEP IN THE DEAD        \o
-/bot art Pixel #doom-shareware 11 |\c14,01  nine levels · 1993 · id Software  \o
-/bot art Pixel #doom-shareware 12 |\c01,01                                    \o
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1177,6 +1161,819 @@ included, is joined explicitly.
 /bot join Scoreboard #hex-sudoku
 /bot join Scoreboard #hex-blocks
 /bot join Scoreboard #retro-games
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Patches #lobby 1 |\c01,01                                    \o
+/bot art Patches #lobby 2 |\c01,01        \c05,05                    \c01,01        \o
+/bot art Patches #lobby 3 |\c01,01        \c05,05  \c07,07                \c05,05  \c01,01        \o
+/bot art Patches #lobby 4 |\c01,01        \c05,05  \c07,07                \c05,05  \c01,01        \o
+/bot art Patches #lobby 5 |\c01,01    \c05,05      \c07,07                \c05,05      \c01,01    \o
+/bot art Patches #lobby 6 |\c01,01    \c05,05  \c07,07    \c05,05                \c07,07    \c05,05  \c01,01    \o
+/bot art Patches #lobby 7 |\c01,01    \c05,05  \c07,07                        \c05,05  \c01,01    \o
+/bot art Patches #lobby 8 |\c01,01    \c05,05                            \c01,01    \o
+/bot art Patches #lobby 9 |\c01,01      \c05,05    \c01,01                \c05,05    \c01,01      \o
+/bot art Patches #lobby 10 |\c01,01                                    \o
+/bot art Patches #lobby 11 |\c08,01             THE LOBBY              \o
+/bot art Patches #lobby 12 |\c14,01pull up a chair, the pixels are warm\o
+/bot art Patches #lobby 13 |\c01,01                                    \o
+
+/bot art Wanda #trivia 1 |\c01,01                                    \o
+/bot art Wanda #trivia 2 |\c01,01          \c08,08              \c01,01            \o
+/bot art Wanda #trivia 3 |\c01,01        \c08,08    \c01,01          \c08,08    \c01,01          \o
+/bot art Wanda #trivia 4 |\c01,01                      \c08,08    \c01,01          \o
+/bot art Wanda #trivia 5 |\c01,01                    \c08,08    \c01,01            \o
+/bot art Wanda #trivia 6 |\c01,01                \c08,08      \c01,01              \o
+/bot art Wanda #trivia 7 |\c01,01                \c08,08    \c01,01                \o
+/bot art Wanda #trivia 8 |\c01,01                                    \o
+/bot art Wanda #trivia 9 |\c01,01                \c08,08    \c01,01                \o
+/bot art Wanda #trivia 10 |\c01,01                                    \o
+/bot art Wanda #trivia 11 |\c08,01               TRIVIA               \o
+/bot art Wanda #trivia 12 |\c14,01six categories · !Wanda trivia start\o
+/bot art Wanda #trivia 13 |\c01,01                                    \o
+
+/bot art Pixel #arcade 1 |\c01,01                                    \o
+/bot art Pixel #arcade 2 |\c01,01        \c06,06                    \c01,01        \o
+/bot art Pixel #arcade 3 |\c01,01        \c06,06  \c13,13                \c06,06  \c01,01        \o
+/bot art Pixel #arcade 4 |\c01,01        \c06,06                    \c01,01        \o
+/bot art Pixel #arcade 5 |\c01,01        \c06,06  \c02,02                \c06,06  \c01,01        \o
+/bot art Pixel #arcade 6 |\c01,01        \c06,06  \c02,02    \c09,09  \c01,01    \c09,09  \c02,02    \c06,06  \c01,01        \o
+/bot art Pixel #arcade 7 |\c01,01        \c06,06  \c02,02  \c09,09            \c02,02  \c06,06  \c01,01        \o
+/bot art Pixel #arcade 8 |\c01,01        \c06,06  \c02,02  \c09,09  \c01,01  \c09,09    \c01,01  \c09,09  \c02,02  \c06,06  \c01,01        \o
+/bot art Pixel #arcade 9 |\c01,01        \c06,06  \c02,02                \c06,06  \c01,01        \o
+/bot art Pixel #arcade 10 |\c01,01      \c06,06                        \c01,01      \o
+/bot art Pixel #arcade 11 |\c01,01      \c06,06      \c04,04  \c06,06        \c08,08  \c06,06  \c08,08  \c06,06    \c01,01    \o
+/bot art Pixel #arcade 12 |\c01,01      \c06,06                        \c01,01      \o
+/bot art Pixel #arcade 13 |\c01,01        \c06,06                    \c01,01        \o
+/bot art Pixel #arcade 14 |\c01,01                                    \o
+/bot art Pixel #arcade 15 |\c13,01             THE ARCADE             \o
+/bot art Pixel #arcade 16 |\c14,01    18 classics in your browser     \o
+/bot art Pixel #arcade 17 |\c01,01                                    \o
+
+/bot art Pixel #retro 1 |\c01,01                                    \o
+/bot art Pixel #retro 2 |\c01,01      \c02,02                          \c01,01    \o
+/bot art Pixel #retro 3 |\c01,01      \c02,02    \c01,01  \c15,15            \c01,01    \c02,02    \c01,01    \o
+/bot art Pixel #retro 4 |\c01,01      \c02,02    \c01,01  \c15,15    \c01,01  \c14,14  \c15,15    \c01,01    \c02,02    \c01,01    \o
+/bot art Pixel #retro 5 |\c01,01      \c02,02    \c01,01  \c15,15            \c01,01    \c02,02    \c01,01    \o
+/bot art Pixel #retro 6 |\c01,01      \c02,02                          \c01,01    \o
+/bot art Pixel #retro 7 |\c01,01      \c02,02    \c00,00                  \c02,02    \c01,01    \o
+/bot art Pixel #retro 8 |\c01,01      \c02,02    \c00,00  \c14,14              \c00,00  \c02,02    \c01,01    \o
+/bot art Pixel #retro 9 |\c01,01      \c02,02    \c00,00                  \c02,02    \c01,01    \o
+/bot art Pixel #retro 10 |\c01,01      \c02,02                          \c01,01    \o
+/bot art Pixel #retro 11 |\c01,01                                    \o
+/bot art Pixel #retro 12 |\c11,01          RETRO COMPUTING           \o
+/bot art Pixel #retro 13 |\c14,01     if it booted from a floppy     \o
+/bot art Pixel #retro 14 |\c01,01                                    \o
+
+/bot art Murphy #tech 1 |\c01,01                                    \o
+/bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o
+/bot art Murphy #tech 3 |\c01,01        \c04,04  \c07,07  \c04,04  \c01,01  \c04,04  \c07,07  \c04,04  \c01,01  \c04,04  \c07,07  \c04,04  \c01,01      \o
+/bot art Murphy #tech 4 |\c01,01        \c04,04  \c08,08  \c07,07  \c04,04  \c07,07  \c08,08  \c07,07  \c04,04  \c08,08  \c07,07  \c04,04  \c01,01      \o
+/bot art Murphy #tech 5 |\c01,01      \c14,14                        \c01,01      \o
+/bot art Murphy #tech 6 |\c01,01      \c14,14  \c01,01  \c09,09    \c01,01          \c04,04  \c01,01  \c14,14  \c01,01      \o
+/bot art Murphy #tech 7 |\c01,01      \c14,14                        \c01,01      \o
+/bot art Murphy #tech 8 |\c01,01      \c14,14  \c01,01  \c09,09    \c01,01          \c09,09  \c01,01  \c14,14  \c01,01      \o
+/bot art Murphy #tech 9 |\c01,01      \c14,14                        \c01,01      \o
+/bot art Murphy #tech 10 |\c01,01      \c14,14  \c01,01  \c09,09    \c01,01          \c09,09  \c01,01  \c14,14  \c01,01      \o
+/bot art Murphy #tech 11 |\c01,01      \c14,14                        \c01,01      \o
+/bot art Murphy #tech 12 |\c01,01                                    \o
+/bot art Murphy #tech 13 |\c07,01             TECH TALK              \o
+/bot art Murphy #tech 14 |\c14,01hardware, self-hosting, war stories \o
+/bot art Murphy #tech 15 |\c01,01                                    \o
+
+/bot art Gazeta #news 1 |\c01,01                                    \o
+/bot art Gazeta #news 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Gazeta #news 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Gazeta #news 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Gazeta #news 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Gazeta #news 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Gazeta #news 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Gazeta #news 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Gazeta #news 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Gazeta #news 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Gazeta #news 11 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Gazeta #news 12 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Gazeta #news 13 |\c01,01                                    \o
+/bot art Gazeta #news 14 |\c00,01                NEWS                \o
+/bot art Gazeta #news 15 |\c14,01  headlines, pulled from the feeds  \o
+/bot art Gazeta #news 16 |\c01,01                                    \o
+
+/bot art Harold #help 1 |\c01,01                                    \o
+/bot art Harold #help 2 |\c01,01            \c04,04            \c01,01            \o
+/bot art Harold #help 3 |\c01,01        \c04,04                    \c01,01        \o
+/bot art Harold #help 4 |\c01,01      \c00,00    \c04,04    \c01,01        \c04,04    \c00,00    \c01,01      \o
+/bot art Harold #help 5 |\c01,01      \c00,00    \c01,01                \c00,00    \c01,01      \o
+/bot art Harold #help 6 |\c01,01      \c00,00    \c01,01                \c00,00    \c01,01      \o
+/bot art Harold #help 7 |\c01,01      \c00,00    \c01,01                \c00,00    \c01,01      \o
+/bot art Harold #help 8 |\c01,01      \c00,00    \c04,04    \c01,01        \c04,04    \c00,00    \c01,01      \o
+/bot art Harold #help 9 |\c01,01        \c04,04                    \c01,01        \o
+/bot art Harold #help 10 |\c01,01            \c04,04            \c01,01            \o
+/bot art Harold #help 11 |\c01,01                                    \o
+/bot art Harold #help 12 |\c04,01                HELP                \o
+/bot art Harold #help 13 |\c14,01   lost? ask here, or type /help    \o
+/bot art Harold #help 14 |\c01,01                                    \o
+
+/bot art Freeman #foss 1 |\c01,01                                    \o
+/bot art Freeman #foss 2 |\c01,01            \c14,14            \c01,01            \o
+/bot art Freeman #foss 3 |\c01,01          \c14,14                \c01,01          \o
+/bot art Freeman #foss 4 |\c01,01          \c14,14  \c00,00    \c14,14    \c00,00    \c14,14  \c01,01          \o
+/bot art Freeman #foss 5 |\c01,01          \c14,14  \c00,00  \c01,01  \c14,14    \c01,01  \c00,00  \c14,14  \c01,01          \o
+/bot art Freeman #foss 6 |\c01,01          \c14,14    \c08,08        \c14,14    \c01,01          \o
+/bot art Freeman #foss 7 |\c01,01        \c14,14    \c00,00    \c08,08    \c00,00    \c14,14    \c01,01        \o
+/bot art Freeman #foss 8 |\c01,01        \c14,14  \c00,00                \c14,14  \c01,01        \o
+/bot art Freeman #foss 9 |\c01,01      \c14,14    \c00,00                \c14,14    \c01,01      \o
+/bot art Freeman #foss 10 |\c01,01        \c14,14  \c00,00                \c14,14  \c01,01        \o
+/bot art Freeman #foss 11 |\c01,01        \c08,08      \c14,14        \c08,08      \c01,01        \o
+/bot art Freeman #foss 12 |\c01,01                                    \o
+/bot art Freeman #foss 13 |\c09,01           FREE SOFTWARE            \o
+/bot art Freeman #foss 14 |\c14,01     releases, kernels, distros     \o
+/bot art Freeman #foss 15 |\c01,01                                    \o
+
+/bot art Cassandra #security 1 |\c01,01                                    \o
+/bot art Cassandra #security 2 |\c01,01            \c15,15            \c01,01            \o
+/bot art Cassandra #security 3 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Cassandra #security 4 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Cassandra #security 5 |\c01,01          \c15,15    \c01,01        \c15,15    \c01,01          \o
+/bot art Cassandra #security 6 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Cassandra #security 7 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Cassandra #security 8 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Cassandra #security 9 |\c01,01        \c08,08        \c01,01    \c08,08        \c01,01        \o
+/bot art Cassandra #security 10 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Cassandra #security 11 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Cassandra #security 12 |\c01,01                                    \o
+/bot art Cassandra #security 13 |\c08,01              SECURITY              \o
+/bot art Cassandra #security 14 |\c14,01 read the advisory before you patch \o
+/bot art Cassandra #security 15 |\c01,01                                    \o
+
+/bot art Ada #ai 1 |\c01,01                                    \o
+/bot art Ada #ai 2 |\c01,01                \c04,04    \c01,01                \o
+/bot art Ada #ai 3 |\c01,01                \c14,14    \c01,01                \o
+/bot art Ada #ai 4 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Ada #ai 5 |\c01,01        \c15,15  \c01,01  \c11,11    \c01,01    \c11,11    \c01,01  \c15,15  \c01,01        \o
+/bot art Ada #ai 6 |\c01,01        \c15,15  \c01,01  \c11,11    \c01,01    \c11,11    \c01,01  \c15,15  \c01,01        \o
+/bot art Ada #ai 7 |\c01,01        \c15,15  \c01,01                \c15,15  \c01,01        \o
+/bot art Ada #ai 8 |\c01,01        \c15,15  \c01,01  \c09,09            \c01,01  \c15,15  \c01,01        \o
+/bot art Ada #ai 9 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Ada #ai 10 |\c01,01            \c15,15            \c01,01            \o
+/bot art Ada #ai 11 |\c01,01                                    \o
+/bot art Ada #ai 12 |\c11,01          MACHINE LEARNING          \o
+/bot art Ada #ai 13 |\c14,01 arXiv preprints and model releases \o
+/bot art Ada #ai 14 |\c01,01                                    \o
+
+/bot art Curie #science 1 |\c01,01                                    \o
+/bot art Curie #science 2 |\c01,01    \c00,00  \c01,01                      \c00,00  \c01,01      \o
+/bot art Curie #science 3 |\c01,01              \c07,07        \c01,01              \o
+/bot art Curie #science 4 |\c01,01          \c07,07                \c01,01          \o
+/bot art Curie #science 5 |\c01,01    \c15,15    \c01,01  \c07,07                \c01,01  \c15,15    \c01,01    \o
+/bot art Curie #science 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Curie #science 7 |\c01,01          \c07,07                \c01,01          \o
+/bot art Curie #science 8 |\c01,01              \c07,07        \c01,01              \o
+/bot art Curie #science 9 |\c00,00  \c01,01                            \c00,00  \c01,01    \o
+/bot art Curie #science 10 |\c01,01                                    \o
+/bot art Curie #science 11 |\c07,01              SCIENCE               \o
+/bot art Curie #science 12 |\c14,01 astrophysics, NASA and discoveries \o
+/bot art Curie #science 13 |\c01,01                                    \o
+
+/bot art Yuki #anime 1 |\c01,01                                    \o
+/bot art Yuki #anime 2 |\c01,01                \c13,13    \c01,01                \o
+/bot art Yuki #anime 3 |\c01,01              \c13,13        \c01,01              \o
+/bot art Yuki #anime 4 |\c01,01    \c13,13      \c01,01    \c13,13        \c01,01    \c13,13      \c01,01    \o
+/bot art Yuki #anime 5 |\c01,01    \c13,13        \c01,01    \c13,13    \c01,01    \c13,13        \c01,01    \o
+/bot art Yuki #anime 6 |\c01,01      \c13,13        \c01,01  \c08,08    \c01,01  \c13,13        \c01,01      \o
+/bot art Yuki #anime 7 |\c01,01              \c08,08        \c01,01              \o
+/bot art Yuki #anime 8 |\c01,01        \c13,13      \c01,01  \c08,08    \c01,01  \c13,13      \c01,01        \o
+/bot art Yuki #anime 9 |\c01,01      \c13,13        \c01,01        \c13,13        \c01,01      \o
+/bot art Yuki #anime 10 |\c01,01      \c13,13      \c01,01            \c13,13      \c01,01      \o
+/bot art Yuki #anime 11 |\c01,01                                    \o
+/bot art Yuki #anime 12 |\c13,01               ANIME                \o
+/bot art Yuki #anime 13 |\c14,01   news and episodes as they land   \o
+/bot art Yuki #anime 14 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-pong 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-pong 2 |\c01,01                                    \o
+/bot art Scoreboard #hex-pong 3 |\c01,01  \c11,11    \c01,01            \c14,14  \c01,01                \o
+/bot art Scoreboard #hex-pong 4 |\c01,01  \c11,11    \c01,01                              \o
+/bot art Scoreboard #hex-pong 5 |\c01,01  \c11,11    \c01,01            \c14,14  \c01,01      \c00,00  \c01,01        \o
+/bot art Scoreboard #hex-pong 6 |\c01,01  \c11,11    \c01,01                              \o
+/bot art Scoreboard #hex-pong 7 |\c01,01                  \c14,14  \c01,01            \c13,13    \o
+/bot art Scoreboard #hex-pong 8 |\c01,01                                \c13,13    \o
+/bot art Scoreboard #hex-pong 9 |\c01,01                  \c14,14  \c01,01            \c13,13    \o
+/bot art Scoreboard #hex-pong 10 |\c01,01                                \c13,13    \o
+/bot art Scoreboard #hex-pong 11 |\c01,01                                    \o
+/bot art Scoreboard #hex-pong 12 |\c11,01              HEX PONG              \o
+/bot art Scoreboard #hex-pong 13 |\c14,01       first to 11 · win by 2       \o
+/bot art Scoreboard #hex-pong 14 |\c01,01                                    \o
+
+/bot art Scoreboard #light-trails 1 |\c01,01                                    \o
+/bot art Scoreboard #light-trails 2 |\c01,01                                    \o
+/bot art Scoreboard #light-trails 3 |\c01,01  \c11,11                    \c01,01              \o
+/bot art Scoreboard #light-trails 4 |\c01,01                    \c11,11  \c01,01              \o
+/bot art Scoreboard #light-trails 5 |\c01,01                    \c11,11  \c01,01    \c07,07        \c01,01  \o
+/bot art Scoreboard #light-trails 6 |\c01,01                    \c11,11  \c00,00  \c01,01  \c07,07  \c01,01        \o
+/bot art Scoreboard #light-trails 7 |\c01,01                          \c07,07  \c01,01        \o
+/bot art Scoreboard #light-trails 8 |\c01,01  \c07,07                          \c01,01        \o
+/bot art Scoreboard #light-trails 9 |\c01,01                                    \o
+/bot art Scoreboard #light-trails 10 |\c01,01                                    \o
+/bot art Scoreboard #light-trails 11 |\c11,01            LIGHT TRAILS            \o
+/bot art Scoreboard #light-trails 12 |\c14,01 trap your rival, never hit a trail \o
+/bot art Scoreboard #light-trails 13 |\c01,01                                    \o
+
+/bot art Scoreboard #pixel-tanks 1 |\c01,01                                    \o
+/bot art Scoreboard #pixel-tanks 2 |\c14,14                                    \o
+/bot art Scoreboard #pixel-tanks 3 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Scoreboard #pixel-tanks 4 |\c14,14  \c01,01    \c03,03              \c01,01              \c14,14  \o
+/bot art Scoreboard #pixel-tanks 5 |\c14,14  \c01,01    \c09,09  \c03,03          \c09,09  \c01,01              \c14,14  \o
+/bot art Scoreboard #pixel-tanks 6 |\c14,14  \c01,01    \c09,09  \c03,03    \c09,09    \c03,03              \c01,01    \c14,14  \o
+/bot art Scoreboard #pixel-tanks 7 |\c14,14  \c01,01    \c09,09  \c03,03          \c09,09  \c01,01              \c14,14  \o
+/bot art Scoreboard #pixel-tanks 8 |\c14,14  \c01,01    \c03,03              \c01,01      \c00,00  \c01,01      \c14,14  \o
+/bot art Scoreboard #pixel-tanks 9 |\c14,14  \c01,01                                \c14,14  \o
+/bot art Scoreboard #pixel-tanks 10 |\c14,14                                    \o
+/bot art Scoreboard #pixel-tanks 11 |\c01,01                                    \o
+/bot art Scoreboard #pixel-tanks 12 |\c09,01            PIXEL TANKS             \o
+/bot art Scoreboard #pixel-tanks 13 |\c14,01  shots bounce off the first wall   \o
+/bot art Scoreboard #pixel-tanks 14 |\c01,01                                    \o
+
+/bot art Scoreboard #star-duel 1 |\c01,01                                    \o
+/bot art Scoreboard #star-duel 2 |\c01,01    \c00,00  \c01,01                    \c00,00  \c01,01        \o
+/bot art Scoreboard #star-duel 3 |\c01,01                                    \o
+/bot art Scoreboard #star-duel 4 |\c01,01  \c11,11    \c01,01                        \c13,13    \c01,01  \o
+/bot art Scoreboard #star-duel 5 |\c01,01  \c11,11        \c01,01      \c08,08  \c01,01        \c13,13        \c01,01  \o
+/bot art Scoreboard #star-duel 6 |\c01,01  \c11,11    \c01,01                        \c13,13    \c01,01  \o
+/bot art Scoreboard #star-duel 7 |\c01,01                \c00,00  \c01,01                  \o
+/bot art Scoreboard #star-duel 8 |\c00,00  \c01,01                          \c00,00  \c01,01      \o
+/bot art Scoreboard #star-duel 9 |\c01,01                                    \o
+/bot art Scoreboard #star-duel 10 |\c11,01             STAR DUEL              \o
+/bot art Scoreboard #star-duel 11 |\c14,01 thrust, rotate, fire · first to 7  \o
+/bot art Scoreboard #star-duel 12 |\c01,01                                    \o
+
+/bot art Scoreboard #gravity-well 1 |\c01,01                                    \o
+/bot art Scoreboard #gravity-well 2 |\c01,01          \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01            \o
+/bot art Scoreboard #gravity-well 3 |\c01,01      \c14,14  \c01,01                    \c14,14  \c01,01      \o
+/bot art Scoreboard #gravity-well 4 |\c01,01    \c14,14  \c01,01          \c08,08    \c01,01          \c14,14  \c01,01    \o
+/bot art Scoreboard #gravity-well 5 |\c01,01    \c14,14  \c01,01      \c08,08            \c01,01      \c14,14  \c01,01    \o
+/bot art Scoreboard #gravity-well 6 |\c01,01    \c14,14  \c01,01      \c08,08            \c01,01      \c11,11  \c01,01    \o
+/bot art Scoreboard #gravity-well 7 |\c01,01    \c14,14  \c01,01          \c08,08    \c01,01          \c14,14  \c01,01    \o
+/bot art Scoreboard #gravity-well 8 |\c01,01      \c14,14  \c01,01                    \c14,14  \c01,01      \o
+/bot art Scoreboard #gravity-well 9 |\c01,01          \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01            \o
+/bot art Scoreboard #gravity-well 10 |\c01,01                                    \o
+/bot art Scoreboard #gravity-well 11 |\c08,01            GRAVITY WELL            \o
+/bot art Scoreboard #gravity-well 12 |\c14,01  slingshot round the star, not in  \o
+/bot art Scoreboard #gravity-well 13 |\c01,01                                    \o
+
+/bot art Scoreboard #debris-field 1 |\c01,01                                    \o
+/bot art Scoreboard #debris-field 2 |\c01,01    \c05,05    \c01,01                  \c14,14    \c01,01      \o
+/bot art Scoreboard #debris-field 3 |\c01,01  \c05,05        \c01,01              \c14,14        \c01,01    \o
+/bot art Scoreboard #debris-field 4 |\c01,01    \c05,05    \c01,01      \c11,11  \c01,01          \c14,14    \c01,01      \o
+/bot art Scoreboard #debris-field 5 |\c01,01              \c11,11      \c01,01                \o
+/bot art Scoreboard #debris-field 6 |\c01,01    \c14,14      \c01,01    \c11,11  \c01,01          \c05,05      \c01,01    \o
+/bot art Scoreboard #debris-field 7 |\c01,01  \c14,14          \c01,01            \c05,05          \c01,01  \o
+/bot art Scoreboard #debris-field 8 |\c01,01    \c14,14      \c01,01                \c05,05      \c01,01    \o
+/bot art Scoreboard #debris-field 9 |\c01,01                                    \o
+/bot art Scoreboard #debris-field 10 |\c15,01            DEBRIS FIELD            \o
+/bot art Scoreboard #debris-field 11 |\c14,01      use the rocks for cover       \o
+/bot art Scoreboard #debris-field 12 |\c01,01                                    \o
+
+/bot art Scoreboard #block-breakers 1 |\c01,01                                    \o
+/bot art Scoreboard #block-breakers 2 |\c01,01        \c11,11                    \c01,01        \o
+/bot art Scoreboard #block-breakers 3 |\c01,01                                    \o
+/bot art Scoreboard #block-breakers 4 |\c04,04    \c01,01  \c07,07    \c01,01  \c08,08    \c01,01  \c09,09    \c01,01  \c12,12    \c01,01  \c13,13    \c01,01  \o
+/bot art Scoreboard #block-breakers 5 |\c01,01  \c13,13    \c01,01  \c04,04    \c01,01  \c07,07    \c01,01  \c08,08    \c01,01  \c09,09    \c01,01  \c12,12    \o
+/bot art Scoreboard #block-breakers 6 |\c01,01                                    \o
+/bot art Scoreboard #block-breakers 7 |\c01,01                  \c00,00  \c01,01                \o
+/bot art Scoreboard #block-breakers 8 |\c01,01                                    \o
+/bot art Scoreboard #block-breakers 9 |\c01,01        \c11,11                    \c01,01        \o
+/bot art Scoreboard #block-breakers 10 |\c01,01                                    \o
+/bot art Scoreboard #block-breakers 11 |\c07,01           BLOCK BREAKERS           \o
+/bot art Scoreboard #block-breakers 12 |\c14,01  two paddles, one wall of bricks   \o
+/bot art Scoreboard #block-breakers 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-warlords 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-warlords 2 |\c04,04  \c01,01  \c04,04  \c01,01  \c04,04  \c01,01                \c12,12  \c01,01  \c12,12  \c01,01  \c12,12  \o
+/bot art Scoreboard #hex-warlords 3 |\c04,04          \c01,01                \c12,12          \o
+/bot art Scoreboard #hex-warlords 4 |\c04,04  \c08,08    \c04,04    \c01,01        \c07,07  \c01,01      \c12,12    \c08,08    \c12,12  \o
+/bot art Scoreboard #hex-warlords 5 |\c04,04          \c01,01      \c07,07  \c08,08  \c07,07  \c01,01    \c12,12          \o
+/bot art Scoreboard #hex-warlords 6 |\c04,04          \c01,01        \c07,07  \c01,01      \c12,12          \o
+/bot art Scoreboard #hex-warlords 7 |\c01,01                                    \o
+/bot art Scoreboard #hex-warlords 8 |\c07,01            HEX WARLORDS            \o
+/bot art Scoreboard #hex-warlords 9 |\c14,01      last king standing wins       \o
+/bot art Scoreboard #hex-warlords 10 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-raid 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-raid 2 |\c14,14          \c09,09                \c14,14          \o
+/bot art Scoreboard #hex-raid 3 |\c14,14        \c09,09                    \c14,14        \o
+/bot art Scoreboard #hex-raid 4 |\c14,14        \c09,09        \c00,00  \c09,09          \c14,14        \o
+/bot art Scoreboard #hex-raid 5 |\c14,14      \c09,09        \c00,00      \c09,09          \c14,14      \o
+/bot art Scoreboard #hex-raid 6 |\c14,14      \c09,09          \c00,00  \c09,09            \c14,14      \o
+/bot art Scoreboard #hex-raid 7 |\c14,14        \c09,09            \c04,04    \c09,09    \c14,14        \o
+/bot art Scoreboard #hex-raid 8 |\c14,14          \c09,09                \c14,14          \o
+/bot art Scoreboard #hex-raid 9 |\c01,01                                    \o
+/bot art Scoreboard #hex-raid 10 |\c09,01              HEX RAID              \o
+/bot art Scoreboard #hex-raid 11 |\c14,01   race the canal, steal the fuel   \o
+/bot art Scoreboard #hex-raid 12 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-boxing 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-boxing 2 |\c01,01                                    \o
+/bot art Scoreboard #hex-boxing 3 |\c01,01    \c04,04        \c01,01            \c12,12        \c01,01    \o
+/bot art Scoreboard #hex-boxing 4 |\c01,01  \c04,04            \c01,01        \c12,12            \c01,01  \o
+/bot art Scoreboard #hex-boxing 5 |\c01,01  \c04,04            \c01,01        \c12,12            \c01,01  \o
+/bot art Scoreboard #hex-boxing 6 |\c01,01  \c04,04          \c01,01            \c12,12          \c01,01  \o
+/bot art Scoreboard #hex-boxing 7 |\c01,01    \c00,00      \c01,01                \c00,00      \c01,01    \o
+/bot art Scoreboard #hex-boxing 8 |\c01,01                                    \o
+/bot art Scoreboard #hex-boxing 9 |\c04,01             HEX BOXING             \o
+/bot art Scoreboard #hex-boxing 10 |\c14,01  best of 3 rounds · KO or points   \o
+/bot art Scoreboard #hex-boxing 11 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-outlaw 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-outlaw 2 |\c01,01                            \c08,08    \c01,01    \o
+/bot art Scoreboard #hex-outlaw 3 |\c01,01                \c03,03    \c01,01      \c08,08        \c01,01  \o
+/bot art Scoreboard #hex-outlaw 4 |\c01,01      \c03,03    \c01,01      \c03,03    \c01,01        \c08,08    \c01,01    \o
+/bot art Scoreboard #hex-outlaw 5 |\c01,01      \c03,03    \c01,01      \c03,03    \c01,01      \c03,03    \c01,01      \o
+/bot art Scoreboard #hex-outlaw 6 |\c01,01      \c03,03              \c01,01      \c03,03    \c01,01      \o
+/bot art Scoreboard #hex-outlaw 7 |\c01,01                \c03,03              \c01,01      \o
+/bot art Scoreboard #hex-outlaw 8 |\c01,01                \c03,03    \c01,01                \o
+/bot art Scoreboard #hex-outlaw 9 |\c07,07                                    \o
+/bot art Scoreboard #hex-outlaw 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-outlaw 11 |\c07,01             HEX OUTLAW             \o
+/bot art Scoreboard #hex-outlaw 12 |\c14,01    two gunslingers, one cactus     \o
+/bot art Scoreboard #hex-outlaw 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-invaders 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-invaders 2 |\c01,01        \c09,09  \c01,01                \c09,09  \c01,01        \o
+/bot art Scoreboard #hex-invaders 3 |\c01,01          \c09,09  \c01,01            \c09,09  \c01,01          \o
+/bot art Scoreboard #hex-invaders 4 |\c01,01        \c09,09                    \c01,01        \o
+/bot art Scoreboard #hex-invaders 5 |\c01,01      \c09,09    \c01,01  \c09,09            \c01,01  \c09,09    \c01,01      \o
+/bot art Scoreboard #hex-invaders 6 |\c01,01    \c09,09                            \c01,01    \o
+/bot art Scoreboard #hex-invaders 7 |\c01,01    \c09,09  \c01,01  \c09,09                    \c01,01  \c09,09  \c01,01    \o
+/bot art Scoreboard #hex-invaders 8 |\c01,01    \c09,09  \c01,01  \c09,09  \c01,01                \c09,09  \c01,01  \c09,09  \c01,01    \o
+/bot art Scoreboard #hex-invaders 9 |\c01,01          \c09,09    \c01,01        \c09,09    \c01,01          \o
+/bot art Scoreboard #hex-invaders 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-invaders 11 |\c09,01            HEX INVADERS            \o
+/bot art Scoreboard #hex-invaders 12 |\c14,01   your kills land on your rival    \o
+/bot art Scoreboard #hex-invaders 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-enduro 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-enduro 2 |\c11,11                                    \o
+/bot art Scoreboard #hex-enduro 3 |\c11,11                                    \o
+/bot art Scoreboard #hex-enduro 4 |\c03,03                \c01,01    \c03,03                \o
+/bot art Scoreboard #hex-enduro 5 |\c03,03              \c01,01        \c03,03              \o
+/bot art Scoreboard #hex-enduro 6 |\c03,03            \c01,01      \c00,00  \c01,01    \c03,03            \o
+/bot art Scoreboard #hex-enduro 7 |\c03,03          \c01,01                \c03,03          \o
+/bot art Scoreboard #hex-enduro 8 |\c03,03        \c01,01    \c04,04        \c01,01        \c03,03        \o
+/bot art Scoreboard #hex-enduro 9 |\c03,03      \c01,01      \c04,04  \c01,01    \c04,04  \c01,01          \c03,03      \o
+/bot art Scoreboard #hex-enduro 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-enduro 11 |\c04,01             HEX ENDURO             \o
+/bot art Scoreboard #hex-enduro 12 |\c14,01      day, snow, fog and night      \o
+/bot art Scoreboard #hex-enduro 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-tennis 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-tennis 2 |\c00,00                                    \o
+/bot art Scoreboard #hex-tennis 3 |\c00,00  \c03,03                \c15,15  \c03,03              \c00,00  \o
+/bot art Scoreboard #hex-tennis 4 |\c00,00  \c03,03    \c04,04  \c03,03          \c15,15  \c03,03              \c00,00  \o
+/bot art Scoreboard #hex-tennis 5 |\c00,00  \c03,03    \c04,04  \c03,03          \c15,15  \c03,03        \c08,08  \c03,03    \c00,00  \o
+/bot art Scoreboard #hex-tennis 6 |\c00,00                  \c15,15  \c00,00                \o
+/bot art Scoreboard #hex-tennis 7 |\c00,00  \c03,03                \c15,15  \c03,03      \c12,12  \c03,03      \c00,00  \o
+/bot art Scoreboard #hex-tennis 8 |\c00,00  \c03,03                \c15,15  \c03,03      \c12,12  \c03,03      \c00,00  \o
+/bot art Scoreboard #hex-tennis 9 |\c00,00                                    \o
+/bot art Scoreboard #hex-tennis 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-tennis 11 |\c09,01             HEX TENNIS             \o
+/bot art Scoreboard #hex-tennis 12 |\c14,01    a full set, tiebreak at 6-6     \o
+/bot art Scoreboard #hex-tennis 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-skiing 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-skiing 2 |\c00,00                                    \o
+/bot art Scoreboard #hex-skiing 3 |\c00,00  \c04,04  \c00,00                          \c12,12  \c00,00    \o
+/bot art Scoreboard #hex-skiing 4 |\c00,00  \c04,04  \c00,00            \c07,07  \c00,00            \c12,12  \c00,00    \o
+/bot art Scoreboard #hex-skiing 5 |\c00,00              \c13,13      \c00,00                \o
+/bot art Scoreboard #hex-skiing 6 |\c00,00                \c13,13  \c00,00                  \o
+/bot art Scoreboard #hex-skiing 7 |\c00,00            \c14,14    \c00,00  \c14,14    \c00,00              \o
+/bot art Scoreboard #hex-skiing 8 |\c00,00                          \c09,09  \c00,00        \o
+/bot art Scoreboard #hex-skiing 9 |\c00,00                        \c09,09      \c00,00      \o
+/bot art Scoreboard #hex-skiing 10 |\c00,00                          \c05,05  \c00,00        \o
+/bot art Scoreboard #hex-skiing 11 |\c01,01                                    \o
+/bot art Scoreboard #hex-skiing 12 |\c11,01             HEX SKIING             \o
+/bot art Scoreboard #hex-skiing 13 |\c14,01 slalom gates, outrun the avalanche \o
+/bot art Scoreboard #hex-skiing 14 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-frost 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-frost 2 |\c01,01                                    \o
+/bot art Scoreboard #hex-frost 3 |\c01,01            \c00,00            \c01,01            \o
+/bot art Scoreboard #hex-frost 4 |\c01,01        \c00,00    \c15,15  \c00,00    \c15,15  \c00,00        \c01,01        \o
+/bot art Scoreboard #hex-frost 5 |\c01,01      \c00,00          \c15,15  \c00,00            \c01,01      \o
+/bot art Scoreboard #hex-frost 6 |\c01,01      \c00,00  \c15,15  \c00,00    \c01,01        \c00,00    \c15,15  \c00,00  \c01,01      \o
+/bot art Scoreboard #hex-frost 7 |\c01,01      \c00,00        \c01,01        \c00,00        \c01,01      \o
+/bot art Scoreboard #hex-frost 8 |\c12,12                                    \o
+/bot art Scoreboard #hex-frost 9 |\c12,12    \c11,11      \c12,12        \c11,11      \c12,12      \c11,11      \o
+/bot art Scoreboard #hex-frost 10 |\c12,12                                    \o
+/bot art Scoreboard #hex-frost 11 |\c01,01                                    \o
+/bot art Scoreboard #hex-frost 12 |\c11,01             HEX FROST              \o
+/bot art Scoreboard #hex-frost 13 |\c14,01  build your igloo, steal the ice   \o
+/bot art Scoreboard #hex-frost 14 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-hockey 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-hockey 2 |\c00,00        \c12,12  \c00,00        \c04,04  \c00,00        \c12,12  \c00,00      \o
+/bot art Scoreboard #hex-hockey 3 |\c00,00        \c12,12  \c00,00        \c04,04  \c00,00        \c12,12  \c00,00  \c04,04    \o
+/bot art Scoreboard #hex-hockey 4 |\c00,00        \c12,12  \c00,00    \c05,05  \c00,00  \c04,04  \c00,00        \c12,12  \c00,00  \c04,04  \c00,00  \o
+/bot art Scoreboard #hex-hockey 5 |\c00,00        \c12,12  \c00,00      \c05,05  \c04,04  \c00,00      \c01,01  \c12,12  \c00,00  \c04,04  \c00,00  \o
+/bot art Scoreboard #hex-hockey 6 |\c00,00        \c12,12  \c00,00      \c05,05      \c00,00      \c12,12  \c00,00  \c04,04  \c00,00  \o
+/bot art Scoreboard #hex-hockey 7 |\c00,00        \c12,12  \c00,00        \c04,04  \c00,00        \c12,12  \c00,00  \c04,04    \o
+/bot art Scoreboard #hex-hockey 8 |\c00,00        \c12,12  \c00,00        \c04,04  \c00,00        \c12,12  \c00,00      \o
+/bot art Scoreboard #hex-hockey 9 |\c01,01                                    \o
+/bot art Scoreboard #hex-hockey 10 |\c11,01             HEX HOCKEY             \o
+/bot art Scoreboard #hex-hockey 11 |\c14,013 periods, your goalie at your back \o
+/bot art Scoreboard #hex-hockey 12 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-jungle 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-jungle 2 |\c03,03      \c09,09  \c03,03                  \c09,09  \c03,03        \o
+/bot art Scoreboard #hex-jungle 3 |\c03,03  \c09,09  \c03,03        \c09,09  \c03,03        \c09,09  \c03,03        \c09,09  \c03,03  \o
+/bot art Scoreboard #hex-jungle 4 |\c01,01    \c05,05    \c01,01      \c03,03  \c01,01        \c05,05    \c01,01        \o
+/bot art Scoreboard #hex-jungle 5 |\c01,01    \c05,05    \c01,01      \c03,03  \c01,01        \c05,05    \c01,01        \o
+/bot art Scoreboard #hex-jungle 6 |\c01,01    \c05,05    \c01,01      \c03,03  \c01,01  \c07,07  \c01,01    \c05,05    \c01,01  \c08,08    \c01,01  \o
+/bot art Scoreboard #hex-jungle 7 |\c01,01    \c05,05    \c01,01          \c07,07      \c05,05    \c01,01  \c08,08    \c01,01  \o
+/bot art Scoreboard #hex-jungle 8 |\c01,01    \c05,05    \c01,01        \c07,07  \c01,01      \c05,05    \c01,01        \o
+/bot art Scoreboard #hex-jungle 9 |\c07,07            \c12,12            \c07,07            \o
+/bot art Scoreboard #hex-jungle 10 |\c07,07            \c12,12  \c03,03        \c12,12  \c07,07            \o
+/bot art Scoreboard #hex-jungle 11 |\c01,01                                    \o
+/bot art Scoreboard #hex-jungle 12 |\c09,01             HEX JUNGLE             \o
+/bot art Scoreboard #hex-jungle 13 |\c14,01   32 treasures in twenty minutes   \o
+/bot art Scoreboard #hex-jungle 14 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-solitaire 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-solitaire 2 |\c01,01    \c00,00              \c01,01  \c00,00              \c01,01  \o
+/bot art Scoreboard #hex-solitaire 3 |\c01,01    \c00,00              \c01,01  \c00,00              \c01,01  \o
+/bot art Scoreboard #hex-solitaire 4 |\c01,01    \c00,00  \c04,04    \c00,00  \c04,04    \c00,00  \c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \o
+/bot art Scoreboard #hex-solitaire 5 |\c01,01    \c00,00  \c04,04          \c00,00  \c01,01  \c00,00    \c01,01      \c00,00    \c01,01  \o
+/bot art Scoreboard #hex-solitaire 6 |\c01,01    \c00,00    \c04,04      \c00,00    \c01,01  \c00,00  \c01,01          \c00,00  \c01,01  \o
+/bot art Scoreboard #hex-solitaire 7 |\c01,01    \c00,00      \c04,04  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \o
+/bot art Scoreboard #hex-solitaire 8 |\c01,01    \c00,00              \c01,01  \c00,00              \c01,01  \o
+/bot art Scoreboard #hex-solitaire 9 |\c01,01    \c00,00              \c01,01  \c00,00              \c01,01  \o
+/bot art Scoreboard #hex-solitaire 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-solitaire 11 |\c09,01           HEX SOLITAIRE            \o
+/bot art Scoreboard #hex-solitaire 12 |\c14,01 Klondike, from the ace to the king \o
+/bot art Scoreboard #hex-solitaire 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-freecell 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-freecell 2 |\c01,01  \c14,14      \c01,01  \c14,14      \c01,01  \c14,14      \c01,01  \c14,14      \c01,01    \o
+/bot art Scoreboard #hex-freecell 3 |\c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01  \c14,14  \c01,01    \o
+/bot art Scoreboard #hex-freecell 4 |\c01,01  \c14,14      \c01,01  \c14,14      \c01,01  \c14,14      \c01,01  \c14,14      \c01,01    \o
+/bot art Scoreboard #hex-freecell 5 |\c01,01                                    \o
+/bot art Scoreboard #hex-freecell 6 |\c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01    \o
+/bot art Scoreboard #hex-freecell 7 |\c01,01  \c00,00  \c04,04  \c00,00  \c01,01  \c00,00  \c01,01  \c00,00  \c01,01  \c00,00  \c04,04  \c00,00  \c01,01  \c00,00  \c01,01  \c00,00  \c01,01    \o
+/bot art Scoreboard #hex-freecell 8 |\c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01    \o
+/bot art Scoreboard #hex-freecell 9 |\c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01  \c00,00      \c01,01    \o
+/bot art Scoreboard #hex-freecell 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-freecell 11 |\c09,01            HEX FREECELL            \o
+/bot art Scoreboard #hex-freecell 12 |\c14,01 every card face up from the start  \o
+/bot art Scoreboard #hex-freecell 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-spider 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-spider 2 |\c01,01                \c15,15  \c01,01                  \o
+/bot art Scoreboard #hex-spider 3 |\c01,01                \c15,15  \c01,01                  \o
+/bot art Scoreboard #hex-spider 4 |\c01,01      \c15,15  \c01,01      \c14,14      \c01,01      \c15,15  \c01,01        \o
+/bot art Scoreboard #hex-spider 5 |\c01,01        \c15,15  \c01,01  \c14,14          \c01,01  \c15,15  \c01,01          \o
+/bot art Scoreboard #hex-spider 6 |\c01,01    \c15,15        \c14,14  \c04,04      \c14,14  \c15,15        \c01,01      \o
+/bot art Scoreboard #hex-spider 7 |\c01,01        \c15,15  \c01,01  \c14,14          \c01,01  \c15,15  \c01,01          \o
+/bot art Scoreboard #hex-spider 8 |\c01,01      \c15,15  \c01,01      \c14,14      \c01,01      \c15,15  \c01,01        \o
+/bot art Scoreboard #hex-spider 9 |\c01,01                                    \o
+/bot art Scoreboard #hex-spider 10 |\c15,01             HEX SPIDER             \o
+/bot art Scoreboard #hex-spider 11 |\c14,01 king down to ace, eight suits away \o
+/bot art Scoreboard #hex-spider 12 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-mines 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-mines 2 |\c15,15                                    \o
+/bot art Scoreboard #hex-mines 3 |\c15,15              \c01,01  \c15,15            \c04,04  \c15,15      \o
+/bot art Scoreboard #hex-mines 4 |\c15,15        \c01,01  \c15,15  \c01,01      \c15,15  \c01,01  \c15,15      \c04,04    \c15,15    \o
+/bot art Scoreboard #hex-mines 5 |\c15,15          \c01,01          \c15,15        \c04,04      \c15,15  \o
+/bot art Scoreboard #hex-mines 6 |\c15,15      \c01,01      \c00,00  \c01,01          \c15,15    \c14,14  \c15,15      \o
+/bot art Scoreboard #hex-mines 7 |\c15,15          \c01,01              \c15,15    \c14,14  \c15,15      \o
+/bot art Scoreboard #hex-mines 8 |\c15,15        \c01,01  \c15,15  \c01,01      \c15,15  \c01,01  \c15,15    \c14,14      \c15,15    \o
+/bot art Scoreboard #hex-mines 9 |\c15,15              \c01,01  \c15,15                    \o
+/bot art Scoreboard #hex-mines 10 |\c01,01                                    \o
+/bot art Scoreboard #hex-mines 11 |\c15,01             HEX MINES              \o
+/bot art Scoreboard #hex-mines 12 |\c14,01  a 9x9 field with 10 mines hiding  \o
+/bot art Scoreboard #hex-mines 13 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-sudoku 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-sudoku 2 |\c01,01    \c14,14                          \c01,01      \o
+/bot art Scoreboard #hex-sudoku 3 |\c01,01    \c14,14  \c00,00  \c12,12  \c00,00  \c14,14  \c00,00    \c12,12  \c14,14  \c00,00      \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 4 |\c01,01    \c14,14  \c00,00      \c14,14  \c12,12  \c00,00    \c14,14  \c00,00  \c12,12  \c00,00  \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 5 |\c01,01    \c14,14  \c12,12  \c00,00    \c14,14  \c00,00      \c14,14  \c12,12  \c00,00    \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 6 |\c01,01    \c14,14                          \c01,01      \o
+/bot art Scoreboard #hex-sudoku 7 |\c01,01    \c14,14  \c00,00      \c14,14  \c00,00  \c12,12  \c00,00  \c14,14  \c00,00      \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 8 |\c01,01    \c14,14  \c00,00    \c12,12  \c14,14  \c00,00      \c14,14  \c00,00    \c12,12  \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 9 |\c01,01    \c14,14  \c00,00      \c14,14  \c00,00    \c12,12  \c14,14  \c00,00      \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 10 |\c01,01    \c14,14                          \c01,01      \o
+/bot art Scoreboard #hex-sudoku 11 |\c01,01    \c14,14  \c00,00  \c12,12  \c00,00  \c14,14  \c00,00      \c14,14  \c00,00  \c12,12  \c00,00  \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 12 |\c01,01    \c14,14  \c00,00      \c14,14  \c12,12  \c00,00    \c14,14  \c00,00      \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 13 |\c01,01    \c14,14  \c12,12  \c00,00    \c14,14  \c00,00      \c14,14  \c12,12  \c00,00    \c14,14  \c01,01      \o
+/bot art Scoreboard #hex-sudoku 14 |\c01,01    \c14,14                          \c01,01      \o
+/bot art Scoreboard #hex-sudoku 15 |\c01,01                                    \o
+/bot art Scoreboard #hex-sudoku 16 |\c11,01             HEX SUDOKU             \o
+/bot art Scoreboard #hex-sudoku 17 |\c14,01     1 to 9, once in every row      \o
+/bot art Scoreboard #hex-sudoku 18 |\c01,01                                    \o
+
+/bot art Scoreboard #hex-blocks 1 |\c01,01                                    \o
+/bot art Scoreboard #hex-blocks 2 |\c01,01            \c08,08    \c01,01                    \o
+/bot art Scoreboard #hex-blocks 3 |\c01,01        \c08,08            \c01,01                \o
+/bot art Scoreboard #hex-blocks 4 |\c01,01                                    \o
+/bot art Scoreboard #hex-blocks 5 |\c01,01                            \c12,12    \c01,01    \o
+/bot art Scoreboard #hex-blocks 6 |\c12,12    \c01,01    \c13,13    \c01,01            \c12,12        \c01,01    \o
+/bot art Scoreboard #hex-blocks 7 |\c12,12    \c13,13        \c09,09    \c01,01    \c11,11    \c12,12    \c07,07    \c01,01    \o
+/bot art Scoreboard #hex-blocks 8 |\c12,12        \c09,09        \c11,11        \c07,07        \c13,13    \o
+/bot art Scoreboard #hex-blocks 9 |\c01,01                                    \o
+/bot art Scoreboard #hex-blocks 10 |\c08,01             HEX BLOCKS             \o
+/bot art Scoreboard #hex-blocks 11 |\c14,01 the Marathon and the 40-row Sprint \o
+/bot art Scoreboard #hex-blocks 12 |\c01,01                                    \o
+
+/bot art Scoreboard #retro-games 1 |\c01,01                                    \o
+/bot art Scoreboard #retro-games 2 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Scoreboard #retro-games 3 |\c01,01    \c08,08                            \c01,01    \o
+/bot art Scoreboard #retro-games 4 |\c01,01    \c08,08  \c01,01  \c08,08                    \c01,01  \c08,08  \c01,01    \o
+/bot art Scoreboard #retro-games 5 |\c01,01      \c08,08                        \c01,01      \o
+/bot art Scoreboard #retro-games 6 |\c01,01          \c08,08                \c01,01          \o
+/bot art Scoreboard #retro-games 7 |\c01,01              \c08,08        \c01,01              \o
+/bot art Scoreboard #retro-games 8 |\c01,01                \c08,08    \c01,01                \o
+/bot art Scoreboard #retro-games 9 |\c01,01            \c07,07            \c01,01            \o
+/bot art Scoreboard #retro-games 10 |\c01,01          \c07,07                \c01,01          \o
+/bot art Scoreboard #retro-games 11 |\c01,01                                    \o
+/bot art Scoreboard #retro-games 12 |\c08,01            RETRO GAMES             \o
+/bot art Scoreboard #retro-games 13 |\c14,01     every match as it finishes     \o
+/bot art Scoreboard #retro-games 14 |\c01,01                                    \o
+
+/bot art Pixel #doom-shareware 1 |\c01,01                                    \o
+/bot art Pixel #doom-shareware 2 |\c01,01 \c08,08      \c01,01   \c08,08     \c01,01   \c08,08     \c01,01  \c08,08  \c01,01     \c08,08  \c01,01  \o
+/bot art Pixel #doom-shareware 3 |\c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08   \c01,01   \c08,08   \c01,01  \o
+/bot art Pixel #doom-shareware 4 |\c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01 \c07,07 \c01,01 \c07,07 \c01,01 \c07,07  \c01,01  \o
+/bot art Pixel #doom-shareware 5 |\c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01  \c04,04 \c01,01  \c04,04  \c01,01  \o
+/bot art Pixel #doom-shareware 6 |\c01,01 \c05,05      \c01,01   \c05,05     \c01,01   \c05,05     \c01,01  \c05,05  \c01,01     \c05,05  \c01,01  \o
+/bot art Pixel #doom-shareware 7 |\c01,01  \c04,04 \c01,01   \c07,07 \c01,01  \c04,04 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \c04,04 \c01,01  \c07,07 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \o
+/bot art Pixel #doom-shareware 8 |\c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c01,01 \o
+/bot art Pixel #doom-shareware 9 |\c01,01                                    \o
+/bot art Pixel #doom-shareware 10 |\c15,01       KNEE-DEEP IN THE DEAD        \o
+/bot art Pixel #doom-shareware 11 |\c14,01  nine levels · 1993 · id Software  \o
+/bot art Pixel #doom-shareware 12 |\c01,01                                    \o
+
+/bot art Pixel #freedoom1 1 |\c01,01                                    \o
+/bot art Pixel #freedoom1 2 |\c01,01    \c11,11      \c01,01 \c11,11     \c01,01  \c11,11      \c01,01 \c11,11      \c01,01     \o
+/bot art Pixel #freedoom1 3 |\c01,01    \c11,11  \c01,01     \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01     \c11,11  \c01,01         \o
+/bot art Pixel #freedoom1 4 |\c01,01    \c12,12    \c01,01   \c12,12     \c01,01  \c12,12    \c01,01   \c12,12    \c01,01       \o
+/bot art Pixel #freedoom1 5 |\c01,01    \c12,12  \c01,01     \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01     \c12,12  \c01,01         \o
+/bot art Pixel #freedoom1 6 |\c01,01    \c02,02  \c01,01     \c02,02  \c01,01  \c02,02  \c01,01 \c02,02      \c01,01 \c02,02      \c01,01     \o
+/bot art Pixel #freedoom1 7 |\c01,01                                    \o
+/bot art Pixel #freedoom1 8 |\c01,01    \c11,11     \c01,01   \c11,11    \c01,01   \c11,11    \c01,01  \c11,11  \c01,01   \c11,11  \c01,01    \o
+/bot art Pixel #freedoom1 9 |\c01,01    \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01  \c11,11  \c01,01 \c11,11   \c01,01 \c11,11   \c01,01    \o
+/bot art Pixel #freedoom1 10 |\c01,01    \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01 \c12,12 \c01,01 \c12,12  \c01,01    \o
+/bot art Pixel #freedoom1 11 |\c01,01    \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01   \c12,12  \c01,01    \o
+/bot art Pixel #freedoom1 12 |\c01,01    \c02,02     \c01,01   \c02,02    \c01,01   \c02,02    \c01,01  \c02,02  \c01,01   \c02,02  \c01,01    \o
+/bot art Pixel #freedoom1 13 |\c01,01                                    \o
+/bot art Pixel #freedoom1 14 |\c11,01              PHASE 1               \o
+/bot art Pixel #freedoom1 15 |\c14,01    made by the Freedoom project    \o
+/bot art Pixel #freedoom1 16 |\c01,01                                    \o
+
+/bot art Pixel #freedoom2 1 |\c01,01                                    \o
+/bot art Pixel #freedoom2 2 |\c01,01    \c09,09      \c01,01 \c09,09     \c01,01  \c09,09      \c01,01 \c09,09      \c01,01     \o
+/bot art Pixel #freedoom2 3 |\c01,01    \c09,09  \c01,01     \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01     \c09,09  \c01,01         \o
+/bot art Pixel #freedoom2 4 |\c01,01    \c03,03    \c01,01   \c03,03     \c01,01  \c03,03    \c01,01   \c03,03    \c01,01       \o
+/bot art Pixel #freedoom2 5 |\c01,01    \c03,03  \c01,01     \c03,03  \c01,01 \c03,03  \c01,01  \c03,03  \c01,01     \c03,03  \c01,01         \o
+/bot art Pixel #freedoom2 6 |\c01,01    \c03,03  \c01,01     \c03,03  \c01,01  \c03,03  \c01,01 \c03,03      \c01,01 \c03,03      \c01,01     \o
+/bot art Pixel #freedoom2 7 |\c01,01                                    \o
+/bot art Pixel #freedoom2 8 |\c01,01    \c09,09     \c01,01   \c09,09    \c01,01   \c09,09    \c01,01  \c09,09  \c01,01   \c09,09  \c01,01    \o
+/bot art Pixel #freedoom2 9 |\c01,01    \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09   \c01,01 \c09,09   \c01,01    \o
+/bot art Pixel #freedoom2 10 |\c01,01    \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01 \c03,03 \c01,01 \c03,03  \c01,01    \o
+/bot art Pixel #freedoom2 11 |\c01,01    \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01  \c03,03  \c01,01 \c03,03  \c01,01   \c03,03  \c01,01    \o
+/bot art Pixel #freedoom2 12 |\c01,01    \c03,03     \c01,01   \c03,03    \c01,01   \c03,03    \c01,01  \c03,03  \c01,01   \c03,03  \c01,01    \o
+/bot art Pixel #freedoom2 13 |\c01,01                                    \o
+/bot art Pixel #freedoom2 14 |\c09,01              PHASE 2               \o
+/bot art Pixel #freedoom2 15 |\c14,01    made by the Freedoom project    \o
+/bot art Pixel #freedoom2 16 |\c01,01                                    \o
+
+/bot art Pixel #freedm 1 |\c01,01                                    \o
+/bot art Pixel #freedm 2 |\c01,01    \c13,13      \c01,01 \c13,13     \c01,01  \c13,13      \c01,01 \c13,13      \c01,01     \o
+/bot art Pixel #freedm 3 |\c01,01    \c13,13  \c01,01     \c13,13  \c01,01  \c13,13  \c01,01 \c13,13  \c01,01     \c13,13  \c01,01         \o
+/bot art Pixel #freedm 4 |\c01,01    \c06,06    \c01,01   \c06,06     \c01,01  \c06,06    \c01,01   \c06,06    \c01,01       \o
+/bot art Pixel #freedm 5 |\c01,01    \c06,06  \c01,01     \c06,06  \c01,01 \c06,06  \c01,01  \c06,06  \c01,01     \c06,06  \c01,01         \o
+/bot art Pixel #freedm 6 |\c01,01    \c06,06  \c01,01     \c06,06  \c01,01  \c06,06  \c01,01 \c06,06      \c01,01 \c06,06      \c01,01     \o
+/bot art Pixel #freedm 7 |\c01,01                                    \o
+/bot art Pixel #freedm 8 |\c01,01    \c13,13          \c01,01    \c13,13    \c01,01      \c13,13    \c01,01    \o
+/bot art Pixel #freedm 9 |\c01,01    \c13,13    \c01,01    \c13,13    \c01,01  \c13,13      \c01,01  \c13,13      \c01,01    \o
+/bot art Pixel #freedm 10 |\c01,01    \c06,06    \c01,01    \c06,06    \c01,01  \c06,06    \c01,01  \c06,06  \c01,01  \c06,06    \c01,01    \o
+/bot art Pixel #freedm 11 |\c01,01    \c06,06    \c01,01    \c06,06    \c01,01  \c06,06    \c01,01      \c06,06    \c01,01    \o
+/bot art Pixel #freedm 12 |\c01,01    \c06,06          \c01,01    \c06,06    \c01,01      \c06,06    \c01,01    \o
+/bot art Pixel #freedm 13 |\c01,01                                    \o
+/bot art Pixel #freedm 14 |\c13,01             DEATHMATCH             \o
+/bot art Pixel #freedm 15 |\c14,01  arenas from the Freedoom project  \o
+/bot art Pixel #freedm 16 |\c01,01                                    \o
+
+/bot art Pixel #chex-quest 1 |\c01,01                                    \o
+/bot art Pixel #chex-quest 2 |\c01,01        \c07,07    \c01,01    \c07,07    \c01,01    \c07,07    \c01,01        \o
+/bot art Pixel #chex-quest 3 |\c01,01      \c07,07                        \c01,01      \o
+/bot art Pixel #chex-quest 4 |\c01,01        \c07,07    \c01,01    \c07,07    \c01,01    \c07,07    \c01,01        \o
+/bot art Pixel #chex-quest 5 |\c01,01      \c07,07                        \c01,01      \o
+/bot art Pixel #chex-quest 6 |\c01,01        \c07,07    \c01,01    \c07,07    \c01,01    \c07,07    \c01,01        \o
+/bot art Pixel #chex-quest 7 |\c01,01      \c07,07                        \c01,01      \o
+/bot art Pixel #chex-quest 8 |\c01,01        \c07,07    \c01,01    \c07,07    \c01,01    \c07,07    \c01,01        \o
+/bot art Pixel #chex-quest 9 |\c01,01                                    \o
+/bot art Pixel #chex-quest 10 |\c07,01             CHEX QUEST             \o
+/bot art Pixel #chex-quest 11 |\c14,01   the cereal-box shooter · 1996    \o
+/bot art Pixel #chex-quest 12 |\c01,01                                    \o
+
+/bot art Pixel #hacx 1 |\c01,01                                    \o
+/bot art Pixel #hacx 2 |\c01,01    \c11,11  \c01,01  \c11,11  \c01,01  \c11,11    \c01,01   \c11,11     \c01,01 \c11,11  \c01,01  \c11,11  \c01,01     \o
+/bot art Pixel #hacx 3 |\c01,01    \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01      \c11,11    \c01,01      \o
+/bot art Pixel #hacx 4 |\c01,01    \c10,10      \c01,01 \c10,10      \c01,01 \c10,10  \c01,01       \c10,10  \c01,01       \o
+/bot art Pixel #hacx 5 |\c01,01    \c13,13  \c01,01  \c13,13  \c01,01 \c13,13  \c01,01  \c13,13  \c01,01 \c13,13  \c01,01      \c13,13    \c01,01      \o
+/bot art Pixel #hacx 6 |\c01,01    \c13,13  \c01,01  \c13,13  \c01,01 \c13,13  \c01,01  \c13,13  \c01,01  \c13,13     \c01,01 \c13,13  \c01,01  \c13,13  \c01,01     \o
+/bot art Pixel #hacx 7 |\c01,01                                    \o
+/bot art Pixel #hacx 8 |\c13,01           TWITCH 'N KILL           \o
+/bot art Pixel #hacx 9 |\c14,01     a cyberpunk shooter, free      \o
+/bot art Pixel #hacx 10 |\c01,01                                    \o
+
+/bot art Pixel #rekkr 1 |\c01,01                                    \o
+/bot art Pixel #rekkr 2 |\c15,15  \c01,01                                \c15,15  \o
+/bot art Pixel #rekkr 3 |\c15,15    \c01,01                            \c15,15    \o
+/bot art Pixel #rekkr 4 |\c01,01  \c15,15    \c01,01      \c15,15            \c01,01      \c15,15    \c01,01  \o
+/bot art Pixel #rekkr 5 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #rekkr 6 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Pixel #rekkr 7 |\c01,01        \c15,15    \c01,01    \c15,15    \c01,01    \c15,15    \c01,01        \o
+/bot art Pixel #rekkr 8 |\c01,01        \c15,15    \c01,01    \c15,15    \c01,01    \c15,15    \c01,01        \o
+/bot art Pixel #rekkr 9 |\c01,01        \c15,15                    \c01,01        \o
+/bot art Pixel #rekkr 10 |\c01,01                                    \o
+/bot art Pixel #rekkr 11 |\c01,01 \c08,08     \c01,01  \c08,08      \c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08     \c01,01  \o
+/bot art Pixel #rekkr 12 |\c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01     \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01  \c08,08  \c01,01 \o
+/bot art Pixel #rekkr 13 |\c01,01 \c07,07     \c01,01  \c07,07    \c01,01   \c07,07    \c01,01   \c07,07    \c01,01   \c07,07     \c01,01  \o
+/bot art Pixel #rekkr 14 |\c01,01 \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01     \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \o
+/bot art Pixel #rekkr 15 |\c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05      \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \o
+/bot art Pixel #rekkr 16 |\c01,01                                    \o
+/bot art Pixel #rekkr 17 |\c14,01  a Viking's DOOM · Cacoward 2018   \o
+/bot art Pixel #rekkr 18 |\c01,01                                    \o
+
+/bot art Pixel #quake-shareware 1 |\c01,01                                    \o
+/bot art Pixel #quake-shareware 2 |\c01,01  \c07,07    \c01,01  \c07,07  \c01,01  \c07,07  \c01,01  \c07,07    \c01,01  \c07,07  \c01,01  \c07,07  \c01,01 \c07,07      \c01,01 \o
+/bot art Pixel #quake-shareware 3 |\c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01     \o
+/bot art Pixel #quake-shareware 4 |\c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05      \c01,01 \c05,05    \c01,01   \c05,05    \c01,01   \o
+/bot art Pixel #quake-shareware 5 |\c01,01 \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01     \o
+/bot art Pixel #quake-shareware 6 |\c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05    \c01,01  \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05      \c01,01 \o
+/bot art Pixel #quake-shareware 7 |\c01,01                                    \o
+/bot art Pixel #quake-shareware 8 |\c07,01      DIMENSION OF THE DOOMED       \o
+/bot art Pixel #quake-shareware 9 |\c14,01         id Software · 1996         \o
+/bot art Pixel #quake-shareware 10 |\c01,01                                    \o
+
+/bot art Pixel #librequake 1 |\c01,01                                    \o
+/bot art Pixel #librequake 2 |\c01,01 \c09,09  \c01,01     \c09,09      \c01,01 \c09,09     \c01,01  \c09,09     \c01,01  \c09,09      \c01,01 \o
+/bot art Pixel #librequake 3 |\c01,01 \c09,09  \c01,01       \c09,09  \c01,01   \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01     \o
+/bot art Pixel #librequake 4 |\c01,01 \c10,10  \c01,01       \c10,10  \c01,01   \c10,10     \c01,01  \c10,10     \c01,01  \c10,10    \c01,01   \o
+/bot art Pixel #librequake 5 |\c01,01 \c10,10  \c01,01       \c10,10  \c01,01   \c10,10  \c01,01  \c10,10  \c01,01 \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01     \o
+/bot art Pixel #librequake 6 |\c01,01 \c10,10      \c01,01 \c10,10      \c01,01 \c10,10     \c01,01  \c10,10  \c01,01  \c10,10  \c01,01 \c10,10      \c01,01 \o
+/bot art Pixel #librequake 7 |\c01,01                                    \o
+/bot art Pixel #librequake 8 |\c01,01  \c09,09    \c01,01  \c09,09  \c01,01  \c09,09  \c01,01  \c09,09    \c01,01  \c09,09  \c01,01  \c09,09  \c01,01 \c09,09      \c01,01 \o
+/bot art Pixel #librequake 9 |\c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01 \c09,09  \c01,01 \c09,09  \c01,01  \c09,09  \c01,01     \o
+/bot art Pixel #librequake 10 |\c01,01 \c10,10  \c01,01  \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01 \c10,10      \c01,01 \c10,10    \c01,01   \c10,10    \c01,01   \o
+/bot art Pixel #librequake 11 |\c01,01 \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01  \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01 \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01     \o
+/bot art Pixel #librequake 12 |\c01,01  \c10,10  \c01,01 \c10,10  \c01,01  \c10,10    \c01,01  \c10,10  \c01,01  \c10,10  \c01,01 \c10,10  \c01,01  \c10,10  \c01,01 \c10,10      \c01,01 \o
+/bot art Pixel #librequake 13 |\c01,01                                    \o
+/bot art Pixel #librequake 14 |\c14,01    free levels, art and sounds     \o
+/bot art Pixel #librequake 15 |\c01,01                                    \o
+
+/bot art Pixel #quake2-shareware 1 |\c01,01                                    \o
+/bot art Pixel #quake2-shareware 2 |\c01,01  \c08,08    \c01,01  \c08,08  \c01,01  \c08,08  \c01,01  \c08,08    \c01,01  \c08,08  \c01,01  \c08,08  \c01,01 \c08,08      \c01,01 \o
+/bot art Pixel #quake2-shareware 3 |\c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01 \c08,08  \c01,01 \c08,08  \c01,01  \c08,08  \c01,01     \o
+/bot art Pixel #quake2-shareware 4 |\c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07      \c01,01 \c07,07    \c01,01   \c07,07    \c01,01   \o
+/bot art Pixel #quake2-shareware 5 |\c01,01 \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01 \c07,07  \c01,01 \c07,07  \c01,01  \c07,07  \c01,01     \o
+/bot art Pixel #quake2-shareware 6 |\c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05    \c01,01  \c05,05  \c01,01  \c05,05  \c01,01 \c05,05  \c01,01  \c05,05  \c01,01 \c05,05      \c01,01 \o
+/bot art Pixel #quake2-shareware 7 |\c01,01                                    \o
+/bot art Pixel #quake2-shareware 8 |\c01,01            \c08,08    \c01,01    \c08,08    \c01,01            \o
+/bot art Pixel #quake2-shareware 9 |\c01,01            \c08,08    \c01,01    \c08,08    \c01,01            \o
+/bot art Pixel #quake2-shareware 10 |\c01,01            \c07,07    \c01,01    \c07,07    \c01,01            \o
+/bot art Pixel #quake2-shareware 11 |\c01,01            \c07,07    \c01,01    \c07,07    \c01,01            \o
+/bot art Pixel #quake2-shareware 12 |\c01,01            \c05,05    \c01,01    \c05,05    \c01,01            \o
+/bot art Pixel #quake2-shareware 13 |\c01,01                                    \o
+/bot art Pixel #quake2-shareware 14 |\c07,01              THE DEMO              \o
+/bot art Pixel #quake2-shareware 15 |\c14,01         id Software · 1997         \o
+/bot art Pixel #quake2-shareware 16 |\c01,01                                    \o
+
+/bot art Pixel #wolfenstein-3d 1 |\c01,01                                    \o
+/bot art Pixel #wolfenstein-3d 2 |\c01,01    \c15,15  \c01,01   \c15,15  \c01,01  \c15,15    \c01,01  \c15,15  \c01,01     \c15,15      \c01,01    \o
+/bot art Pixel #wolfenstein-3d 3 |\c01,01    \c15,15  \c01,01   \c15,15  \c01,01 \c15,15  \c01,01  \c15,15  \c01,01 \c15,15  \c01,01     \c15,15  \c01,01        \o
+/bot art Pixel #wolfenstein-3d 4 |\c01,01    \c14,14  \c01,01 \c14,14 \c01,01 \c14,14  \c01,01 \c14,14  \c01,01  \c14,14  \c01,01 \c14,14  \c01,01     \c14,14    \c01,01      \o
+/bot art Pixel #wolfenstein-3d 5 |\c01,01    \c14,14   \c01,01 \c14,14   \c01,01 \c14,14  \c01,01  \c14,14  \c01,01 \c14,14  \c01,01     \c14,14  \c01,01        \o
+/bot art Pixel #wolfenstein-3d 6 |\c01,01    \c14,14  \c01,01   \c14,14  \c01,01  \c14,14    \c01,01  \c14,14      \c01,01 \c14,14  \c01,01        \o
+/bot art Pixel #wolfenstein-3d 7 |\c01,01                                    \o
+/bot art Pixel #wolfenstein-3d 8 |\c01,01    \c04,04          \c01,01    \c04,04          \c01,01        \o
+/bot art Pixel #wolfenstein-3d 9 |\c01,01            \c04,04    \c01,01  \c04,04    \c01,01    \c04,04    \c01,01      \o
+/bot art Pixel #wolfenstein-3d 10 |\c01,01        \c04,04      \c01,01    \c04,04    \c01,01    \c04,04    \c01,01      \o
+/bot art Pixel #wolfenstein-3d 11 |\c01,01            \c05,05    \c01,01  \c05,05    \c01,01    \c05,05    \c01,01      \o
+/bot art Pixel #wolfenstein-3d 12 |\c01,01    \c05,05          \c01,01    \c05,05          \c01,01        \o
+/bot art Pixel #wolfenstein-3d 13 |\c01,01                                    \o
+/bot art Pixel #wolfenstein-3d 14 |\c15,01   ESCAPE FROM CASTLE WOLFENSTEIN   \o
+/bot art Pixel #wolfenstein-3d 15 |\c14,01         id Software · 1992         \o
+/bot art Pixel #wolfenstein-3d 16 |\c01,01                                    \o
+
+/bot art Pixel #halflife-uplink 1 |\c01,01                                    \o
+/bot art Pixel #halflife-uplink 2 |\c01,01          \c07,07      \c01,01                    \o
+/bot art Pixel #halflife-uplink 3 |\c01,01              \c07,07    \c01,01                  \o
+/bot art Pixel #halflife-uplink 4 |\c01,01                \c07,07    \c01,01                \o
+/bot art Pixel #halflife-uplink 5 |\c01,01              \c07,07        \c01,01              \o
+/bot art Pixel #halflife-uplink 6 |\c01,01            \c07,07    \c01,01    \c07,07    \c01,01            \o
+/bot art Pixel #halflife-uplink 7 |\c01,01          \c07,07    \c01,01        \c07,07    \c01,01          \o
+/bot art Pixel #halflife-uplink 8 |\c01,01        \c07,07    \c01,01            \c07,07        \c01,01    \o
+/bot art Pixel #halflife-uplink 9 |\c01,01                                    \o
+/bot art Pixel #halflife-uplink 10 |\c07,01         HALF-LIFE: UPLINK          \o
+/bot art Pixel #halflife-uplink 11 |\c14,01      Valve's free demo · 1999      \o
+/bot art Pixel #halflife-uplink 12 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-bass 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-bass 2 |\c02,02                                    \o
+/bot art Pixel #scummvm-bass 3 |\c02,02      \c14,14    \c02,02                \c14,14    \c02,02      \o
+/bot art Pixel #scummvm-bass 4 |\c02,02      \c14,14  \c08,08  \c02,02    \c14,14      \c02,02      \c14,14  \c08,08  \c02,02      \o
+/bot art Pixel #scummvm-bass 5 |\c02,02  \c14,14        \c02,02    \c14,14  \c08,08  \c14,14  \c02,02    \c14,14        \c02,02    \o
+/bot art Pixel #scummvm-bass 6 |\c02,02  \c14,14  \c08,08  \c14,14      \c02,02  \c14,14        \c02,02  \c14,14  \c08,08  \c14,14      \c02,02  \o
+/bot art Pixel #scummvm-bass 7 |\c02,02  \c14,14      \c08,08  \c14,14        \c08,08  \c14,14          \c08,08  \c14,14  \c02,02  \o
+/bot art Pixel #scummvm-bass 8 |\c14,14    \c08,08  \c14,14        \c08,08  \c14,14        \c08,08  \c14,14          \o
+/bot art Pixel #scummvm-bass 9 |\c14,14                                    \o
+/bot art Pixel #scummvm-bass 10 |\c01,01                                    \o
+/bot art Pixel #scummvm-bass 11 |\c15,01        BENEATH A STEEL SKY         \o
+/bot art Pixel #scummvm-bass 12 |\c14,01     Revolution Software · 1994     \o
+/bot art Pixel #scummvm-bass 13 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-drascula 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-drascula 2 |\c01,01                        \c08,08        \c01,01    \o
+/bot art Pixel #scummvm-drascula 3 |\c01,01                      \c08,08            \c01,01  \o
+/bot art Pixel #scummvm-drascula 4 |\c01,01                      \c08,08            \c01,01  \o
+/bot art Pixel #scummvm-drascula 5 |\c06,06    \c01,01        \c06,06  \c01,01    \c06,06  \c01,01    \c08,08        \c01,01    \o
+/bot art Pixel #scummvm-drascula 6 |\c06,06        \c01,01    \c06,06        \c01,01        \c06,06        \o
+/bot art Pixel #scummvm-drascula 7 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Pixel #scummvm-drascula 8 |\c01,01      \c06,06        \c01,01        \c06,06        \c01,01      \o
+/bot art Pixel #scummvm-drascula 9 |\c01,01        \c06,06  \c01,01                \c06,06  \c01,01        \o
+/bot art Pixel #scummvm-drascula 10 |\c01,01                                    \o
+/bot art Pixel #scummvm-drascula 11 |\c13,01              DRASCULA              \o
+/bot art Pixel #scummvm-drascula 12 |\c14,01  The Vampire Strikes Back · 1996   \o
+/bot art Pixel #scummvm-drascula 13 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-dreamweb 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-dreamweb 2 |\c01,01  \c14,14  \c01,01        \c14,14  \c01,01          \c14,14  \c01,01      \c14,14  \c01,01  \o
+/bot art Pixel #scummvm-dreamweb 3 |\c01,01      \c14,14                \c01,01      \c14,14  \c01,01      \o
+/bot art Pixel #scummvm-dreamweb 4 |\c01,01  \c14,14  \c01,01  \c14,14  \c04,04            \c14,14  \c01,01  \c14,14  \c01,01      \c14,14  \c01,01  \o
+/bot art Pixel #scummvm-dreamweb 5 |\c01,01      \c14,14                \c01,01          \c14,14    \o
+/bot art Pixel #scummvm-dreamweb 6 |\c01,01      \c14,14  \c08,08  \c14,14  \c01,01  \c14,14  \c08,08  \c14,14    \c01,01  \c14,14            \o
+/bot art Pixel #scummvm-dreamweb 7 |\c01,01      \c14,14      \c01,01  \c14,14        \c01,01  \c14,14  \c08,08  \c14,14    \c08,08  \c14,14  \o
+/bot art Pixel #scummvm-dreamweb 8 |\c01,01      \c14,14  \c08,08  \c14,14  \c01,01  \c14,14    \c08,08  \c14,14  \c01,01  \c14,14            \o
+/bot art Pixel #scummvm-dreamweb 9 |\c14,14                                    \o
+/bot art Pixel #scummvm-dreamweb 10 |\c01,01                                    \o
+/bot art Pixel #scummvm-dreamweb 11 |\c04,01              DREAMWEB              \o
+/bot art Pixel #scummvm-dreamweb 12 |\c14,01      Creative Reality · 1994       \o
+/bot art Pixel #scummvm-dreamweb 13 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-fotaq 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-fotaq 2 |\c11,11                                    \o
+/bot art Pixel #scummvm-fotaq 3 |\c11,11            \c00,00  \c11,11                      \o
+/bot art Pixel #scummvm-fotaq 4 |\c11,11    \c00,00                    \c11,11            \o
+/bot art Pixel #scummvm-fotaq 5 |\c11,11          \c00,00      \c11,11                    \o
+/bot art Pixel #scummvm-fotaq 6 |\c11,11                                    \o
+/bot art Pixel #scummvm-fotaq 7 |\c03,03                                    \o
+/bot art Pixel #scummvm-fotaq 8 |\c03,03      \c09,09  \c03,03      \c12,12        \c03,03      \c09,09  \c03,03      \o
+/bot art Pixel #scummvm-fotaq 9 |\c03,03          \c12,12                \c03,03          \o
+/bot art Pixel #scummvm-fotaq 10 |\c01,01                                    \o
+/bot art Pixel #scummvm-fotaq 11 |\c11,01     FLIGHT OF THE AMAZON QUEEN     \o
+/bot art Pixel #scummvm-fotaq 12 |\c14,01  a comic jungle adventure · 1995   \o
+/bot art Pixel #scummvm-fotaq 13 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-lure 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-lure 2 |\c01,01                  \c04,04  \c01,01                \o
+/bot art Pixel #scummvm-lure 3 |\c01,01                  \c04,04    \c01,01              \o
+/bot art Pixel #scummvm-lure 4 |\c01,01                  \c14,14  \c01,01                \o
+/bot art Pixel #scummvm-lure 5 |\c01,01            \c14,14  \c01,01  \c14,14      \c01,01  \c14,14  \c01,01          \o
+/bot art Pixel #scummvm-lure 6 |\c01,01            \c14,14              \c01,01          \o
+/bot art Pixel #scummvm-lure 7 |\c01,01            \c14,14      \c08,08  \c14,14      \c01,01          \o
+/bot art Pixel #scummvm-lure 8 |\c01,01            \c14,14              \c01,01          \o
+/bot art Pixel #scummvm-lure 9 |\c01,01            \c14,14      \c01,01  \c14,14      \c01,01          \o
+/bot art Pixel #scummvm-lure 10 |\c03,03            \c14,14      \c01,01  \c14,14      \c03,03          \o
+/bot art Pixel #scummvm-lure 11 |\c01,01                                    \o
+/bot art Pixel #scummvm-lure 12 |\c08,01       LURE OF THE TEMPTRESS        \o
+/bot art Pixel #scummvm-lure 13 |\c14,01     Revolution Software · 1992     \o
+/bot art Pixel #scummvm-lure 14 |\c01,01                                    \o
+
+/bot art Pixel #scummvm-soltys 1 |\c01,01                                    \o
+/bot art Pixel #scummvm-soltys 2 |\c01,01                \c08,08    \c01,01                \o
+/bot art Pixel #scummvm-soltys 3 |\c01,01            \c08,08            \c01,01            \o
+/bot art Pixel #scummvm-soltys 4 |\c01,01        \c08,08                    \c01,01        \o
+/bot art Pixel #scummvm-soltys 5 |\c01,01    \c08,08                            \c01,01    \o
+/bot art Pixel #scummvm-soltys 6 |\c01,01      \c00,00                        \c01,01      \o
+/bot art Pixel #scummvm-soltys 7 |\c01,01      \c00,00    \c12,12    \c00,00        \c04,04    \c00,00    \c01,01      \o
+/bot art Pixel #scummvm-soltys 8 |\c01,01      \c00,00    \c12,12    \c00,00        \c04,04    \c00,00    \c01,01      \o
+/bot art Pixel #scummvm-soltys 9 |\c01,01      \c00,00                \c04,04    \c00,00    \c01,01      \o
+/bot art Pixel #scummvm-soltys 10 |\c03,03                                    \o
+/bot art Pixel #scummvm-soltys 11 |\c01,01                                    \o
+/bot art Pixel #scummvm-soltys 12 |\c08,01               SOŁTYS               \o
+/bot art Pixel #scummvm-soltys 13 |\c14,01   a Polish village comedy · 1995   \o
+/bot art Pixel #scummvm-soltys 14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

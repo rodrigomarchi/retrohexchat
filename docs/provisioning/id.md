@@ -366,6 +366,289 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot addcmd Rizky main \c12\b[Rizky]\o Buka menu \c10Games\o di bilah atas, {nickname}: DOOM, Quake, Wolfenstein dan enam petualangan ScummVM, semua di peramban.
 /bot join Rizky #gim
 /bot rss add Rizky https://www.gamebrott.com/feed #gim
+
+# ══════════════════════════════════════════════════════════
+#  5. Room pictures
+# ══════════════════════════════════════════════════════════
+# Each room's pictures, drawn by its greeter above the welcome, privately, for
+# whoever arrives: a visitor every time, a member with the private welcome.
+# One numbered line per command — 5 is line 5 of the first picture, 2.5 of the
+# second; everything after the | is the line as drawn, its colours as escapes.
+# Written by scripts/provisioning/room_art.py, where the drawings are kept as
+# rows of letters: change a picture there and run it with --write, never here.
+
+/bot art Ayu #indonesia 1 |\c01,01                                    \o
+/bot art Ayu #indonesia 2 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Ayu #indonesia 3 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Ayu #indonesia 4 |\c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01  \c00,00    \c01,01            \o
+/bot art Ayu #indonesia 5 |\c01,01  \c00,00                      \c01,01            \o
+/bot art Ayu #indonesia 6 |\c01,01      \c00,00    \c01,01      \c13,13                  \c01,01  \o
+/bot art Ayu #indonesia 7 |\c01,01      \c00,00  \c01,01        \c13,13  \c01,01  \c13,13    \c01,01  \c13,13    \c01,01  \c13,13  \c01,01  \o
+/bot art Ayu #indonesia 8 |\c01,01                \c13,13                  \c01,01  \o
+/bot art Ayu #indonesia 9 |\c01,01                            \c13,13    \c01,01    \o
+/bot art Ayu #indonesia 10 |\c01,01                              \c13,13  \c01,01    \o
+/bot art Ayu #indonesia 11 |\c01,01                                    \o
+/bot art Ayu #indonesia 12 |\c00,01             #indonesia             \o
+/bot art Ayu #indonesia 13 |\c01,01                                    \o
+/bot art Ayu #indonesia 2.1 |\c01,01                                    \o
+/bot art Ayu #indonesia 2.2 |\c14,14                                    \o
+/bot art Ayu #indonesia 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ayu #indonesia 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ayu #indonesia 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ayu #indonesia 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ayu #indonesia 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Ayu #indonesia 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ayu #indonesia 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ayu #indonesia 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ayu #indonesia 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ayu #indonesia 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Ayu #indonesia 2.13 |\c14,14                                    \o
+/bot art Ayu #indonesia 2.14 |\c01,01                                    \o
+
+/bot art Rina #berita 1 |\c01,01                                    \o
+/bot art Rina #berita 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Rina #berita 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Rina #berita 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Rina #berita 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Rina #berita 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Rina #berita 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Rina #berita 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Rina #berita 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Rina #berita 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Rina #berita 11 |\c01,01                                    \o
+/bot art Rina #berita 12 |\c00,01              #berita               \o
+/bot art Rina #berita 13 |\c01,01                                    \o
+/bot art Rina #berita 2.1 |\c01,01                                    \o
+/bot art Rina #berita 2.2 |\c14,14                                    \o
+/bot art Rina #berita 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rina #berita 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rina #berita 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rina #berita 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rina #berita 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rina #berita 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rina #berita 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rina #berita 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rina #berita 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rina #berita 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rina #berita 2.13 |\c14,14                                    \o
+/bot art Rina #berita 2.14 |\c01,01                                    \o
+
+/bot art Joko #politik 1 |\c01,01                                    \o
+/bot art Joko #politik 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Joko #politik 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Joko #politik 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Joko #politik 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Joko #politik 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Joko #politik 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Joko #politik 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Joko #politik 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Joko #politik 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Joko #politik 11 |\c01,01                                    \o
+/bot art Joko #politik 12 |\c00,01              #politik              \o
+/bot art Joko #politik 13 |\c01,01                                    \o
+/bot art Joko #politik 2.1 |\c01,01                                    \o
+/bot art Joko #politik 2.2 |\c14,14                                    \o
+/bot art Joko #politik 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Joko #politik 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Joko #politik 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Joko #politik 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Joko #politik 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Joko #politik 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Joko #politik 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Joko #politik 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Joko #politik 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Joko #politik 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Joko #politik 2.13 |\c14,14                                    \o
+/bot art Joko #politik 2.14 |\c01,01                                    \o
+
+/bot art Dewi #dunia 1 |\c01,01                                    \o
+/bot art Dewi #dunia 2 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Dewi #dunia 3 |\c01,01    \c00,00  \c14,14                        \c00,00  \c01,01    \o
+/bot art Dewi #dunia 4 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Dewi #dunia 5 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Dewi #dunia 6 |\c01,01    \c00,00  \c12,12          \c00,00                \c01,01    \o
+/bot art Dewi #dunia 7 |\c01,01    \c00,00  \c12,12          \c00,00  \c14,14            \c00,00  \c01,01    \o
+/bot art Dewi #dunia 8 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Dewi #dunia 9 |\c01,01    \c00,00  \c14,14            \c00,00  \c14,14          \c00,00  \c01,01    \o
+/bot art Dewi #dunia 10 |\c01,01    \c00,00                            \c01,01    \o
+/bot art Dewi #dunia 11 |\c01,01                                    \o
+/bot art Dewi #dunia 12 |\c00,01               #dunia               \o
+/bot art Dewi #dunia 13 |\c01,01                                    \o
+/bot art Dewi #dunia 2.1 |\c01,01                                    \o
+/bot art Dewi #dunia 2.2 |\c14,14                                    \o
+/bot art Dewi #dunia 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dewi #dunia 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dewi #dunia 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dewi #dunia 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dewi #dunia 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Dewi #dunia 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Dewi #dunia 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Dewi #dunia 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Dewi #dunia 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Dewi #dunia 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Dewi #dunia 2.13 |\c14,14                                    \o
+/bot art Dewi #dunia 2.14 |\c01,01                                    \o
+
+/bot art Adi #teknologi 1 |\c01,01                                    \o
+/bot art Adi #teknologi 2 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Adi #teknologi 3 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Adi #teknologi 4 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Adi #teknologi 5 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Adi #teknologi 6 |\c01,01    \c15,15  \c14,14      \c11,11          \c14,14      \c15,15  \c01,01      \o
+/bot art Adi #teknologi 7 |\c01,01      \c14,14      \c11,11          \c14,14      \c01,01        \o
+/bot art Adi #teknologi 8 |\c01,01    \c15,15  \c14,14                      \c15,15  \c01,01      \o
+/bot art Adi #teknologi 9 |\c01,01      \c14,14                      \c01,01        \o
+/bot art Adi #teknologi 10 |\c01,01        \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01  \c15,15  \c01,01          \o
+/bot art Adi #teknologi 11 |\c01,01                                    \o
+/bot art Adi #teknologi 12 |\c11,01             #teknologi             \o
+/bot art Adi #teknologi 13 |\c01,01                                    \o
+/bot art Adi #teknologi 2.1 |\c01,01                                    \o
+/bot art Adi #teknologi 2.2 |\c14,14                                    \o
+/bot art Adi #teknologi 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Adi #teknologi 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Adi #teknologi 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Adi #teknologi 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Adi #teknologi 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Adi #teknologi 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Adi #teknologi 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Adi #teknologi 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Adi #teknologi 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Adi #teknologi 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Adi #teknologi 2.13 |\c14,14                                    \o
+/bot art Adi #teknologi 2.14 |\c01,01                                    \o
+
+/bot art Yusuf #olahraga 1 |\c01,01                                    \o
+/bot art Yusuf #olahraga 2 |\c01,01            \c00,00            \c01,01            \o
+/bot art Yusuf #olahraga 3 |\c01,01        \c00,00        \c14,14    \c00,00        \c01,01        \o
+/bot art Yusuf #olahraga 4 |\c01,01      \c00,00        \c14,14        \c00,00        \c01,01      \o
+/bot art Yusuf #olahraga 5 |\c01,01    \c00,00  \c14,14    \c00,00      \c14,14    \c00,00      \c14,14    \c00,00  \c01,01    \o
+/bot art Yusuf #olahraga 6 |\c01,01    \c00,00  \c14,14  \c00,00                    \c14,14  \c00,00  \c01,01    \o
+/bot art Yusuf #olahraga 7 |\c01,01    \c00,00        \c14,14  \c00,00        \c14,14  \c00,00        \c01,01    \o
+/bot art Yusuf #olahraga 8 |\c01,01      \c00,00    \c14,14      \c00,00    \c14,14      \c00,00    \c01,01      \o
+/bot art Yusuf #olahraga 9 |\c01,01        \c00,00                    \c01,01        \o
+/bot art Yusuf #olahraga 10 |\c01,01            \c00,00            \c01,01            \o
+/bot art Yusuf #olahraga 11 |\c01,01                                    \o
+/bot art Yusuf #olahraga 12 |\c00,01             #olahraga              \o
+/bot art Yusuf #olahraga 13 |\c01,01                                    \o
+/bot art Yusuf #olahraga 2.1 |\c01,01                                    \o
+/bot art Yusuf #olahraga 2.2 |\c14,14                                    \o
+/bot art Yusuf #olahraga 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yusuf #olahraga 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yusuf #olahraga 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yusuf #olahraga 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yusuf #olahraga 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Yusuf #olahraga 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yusuf #olahraga 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yusuf #olahraga 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yusuf #olahraga 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yusuf #olahraga 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Yusuf #olahraga 2.13 |\c14,14                                    \o
+/bot art Yusuf #olahraga 2.14 |\c01,01                                    \o
+
+/bot art Sari #ekonomi 1 |\c01,01                                    \o
+/bot art Sari #ekonomi 2 |\c01,01    \c08,08        \c01,01                \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 3 |\c01,01  \c08,08    \c07,07    \c08,08    \c01,01              \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 4 |\c01,01    \c08,08        \c01,01        \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 5 |\c01,01                    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 6 |\c01,01            \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 7 |\c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \c09,09    \c01,01    \o
+/bot art Sari #ekonomi 8 |\c14,14                                    \o
+/bot art Sari #ekonomi 9 |\c01,01                                    \o
+/bot art Sari #ekonomi 10 |\c08,01              #ekonomi              \o
+/bot art Sari #ekonomi 11 |\c01,01                                    \o
+/bot art Sari #ekonomi 2.1 |\c01,01                                    \o
+/bot art Sari #ekonomi 2.2 |\c14,14                                    \o
+/bot art Sari #ekonomi 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sari #ekonomi 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sari #ekonomi 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sari #ekonomi 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sari #ekonomi 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Sari #ekonomi 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sari #ekonomi 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sari #ekonomi 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sari #ekonomi 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sari #ekonomi 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Sari #ekonomi 2.13 |\c14,14                                    \o
+/bot art Sari #ekonomi 2.14 |\c01,01                                    \o
+
+/bot art Wayan #hiburan 1 |\c01,01                                    \o
+/bot art Wayan #hiburan 2 |\c01,01    \c08,08            \c01,01    \c12,12            \c01,01    \o
+/bot art Wayan #hiburan 3 |\c01,01    \c08,08  \c01,01  \c08,08    \c01,01  \c08,08  \c01,01    \c12,12  \c01,01  \c12,12    \c01,01  \c12,12  \c01,01    \o
+/bot art Wayan #hiburan 4 |\c01,01    \c08,08            \c01,01    \c12,12            \c01,01    \o
+/bot art Wayan #hiburan 5 |\c01,01    \c08,08    \c01,01    \c08,08    \c01,01    \c12,12            \c01,01    \o
+/bot art Wayan #hiburan 6 |\c01,01      \c08,08        \c01,01      \c12,12    \c01,01    \c12,12    \c01,01    \o
+/bot art Wayan #hiburan 7 |\c01,01        \c08,08    \c01,01          \c12,12        \c01,01      \o
+/bot art Wayan #hiburan 8 |\c01,01                                    \o
+/bot art Wayan #hiburan 9 |\c13,01              #hiburan              \o
+/bot art Wayan #hiburan 10 |\c01,01                                    \o
+/bot art Wayan #hiburan 2.1 |\c01,01                                    \o
+/bot art Wayan #hiburan 2.2 |\c14,14                                    \o
+/bot art Wayan #hiburan 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wayan #hiburan 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wayan #hiburan 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wayan #hiburan 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wayan #hiburan 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Wayan #hiburan 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wayan #hiburan 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wayan #hiburan 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wayan #hiburan 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wayan #hiburan 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Wayan #hiburan 2.13 |\c14,14                                    \o
+/bot art Wayan #hiburan 2.14 |\c01,01                                    \o
+
+/bot art Intan #gayahidup 1 |\c01,01                                    \o
+/bot art Intan #gayahidup 2 |\c01,01          \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01            \o
+/bot art Intan #gayahidup 3 |\c01,01        \c15,15  \c01,01    \c15,15  \c01,01    \c15,15  \c01,01              \o
+/bot art Intan #gayahidup 4 |\c01,01      \c00,00                  \c01,01            \o
+/bot art Intan #gayahidup 5 |\c01,01      \c00,00  \c05,05              \c00,00      \c01,01        \o
+/bot art Intan #gayahidup 6 |\c01,01      \c00,00  \c05,05              \c00,00  \c01,01  \c00,00  \c01,01        \o
+/bot art Intan #gayahidup 7 |\c01,01      \c00,00                      \c01,01        \o
+/bot art Intan #gayahidup 8 |\c01,01        \c00,00              \c01,01              \o
+/bot art Intan #gayahidup 9 |\c01,01    \c15,15                      \c01,01          \o
+/bot art Intan #gayahidup 10 |\c01,01                                    \o
+/bot art Intan #gayahidup 11 |\c07,01             #gayahidup             \o
+/bot art Intan #gayahidup 12 |\c01,01                                    \o
+/bot art Intan #gayahidup 2.1 |\c01,01                                    \o
+/bot art Intan #gayahidup 2.2 |\c14,14                                    \o
+/bot art Intan #gayahidup 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Intan #gayahidup 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Intan #gayahidup 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Intan #gayahidup 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Intan #gayahidup 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Intan #gayahidup 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Intan #gayahidup 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Intan #gayahidup 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Intan #gayahidup 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Intan #gayahidup 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Intan #gayahidup 2.13 |\c14,14                                    \o
+/bot art Intan #gayahidup 2.14 |\c01,01                                    \o
+
+/bot art Rizky #gim 1 |\c01,01                                    \o
+/bot art Rizky #gim 2 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rizky #gim 3 |\c01,01  \c06,06                                \c01,01  \o
+/bot art Rizky #gim 4 |\c01,01  \c06,06    \c00,00  \c06,06                  \c04,04  \c06,06      \c01,01  \o
+/bot art Rizky #gim 5 |\c01,01  \c06,06  \c00,00      \c06,06              \c08,08  \c06,06  \c04,04  \c06,06    \c01,01  \o
+/bot art Rizky #gim 6 |\c01,01  \c06,06    \c00,00  \c06,06                  \c08,08  \c06,06      \c01,01  \o
+/bot art Rizky #gim 7 |\c01,01  \c06,06            \c01,01        \c06,06            \c01,01  \o
+/bot art Rizky #gim 8 |\c01,01    \c06,06        \c01,01            \c06,06        \c01,01    \o
+/bot art Rizky #gim 9 |\c01,01                                    \o
+/bot art Rizky #gim 10 |\c13,01                #gim                \o
+/bot art Rizky #gim 11 |\c01,01                                    \o
+/bot art Rizky #gim 2.1 |\c01,01                                    \o
+/bot art Rizky #gim 2.2 |\c14,14                                    \o
+/bot art Rizky #gim 2.3 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rizky #gim 2.4 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rizky #gim 2.5 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rizky #gim 2.6 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rizky #gim 2.7 |\c14,14  \c04,04                                \c14,14  \o
+/bot art Rizky #gim 2.8 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rizky #gim 2.9 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rizky #gim 2.10 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rizky #gim 2.11 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rizky #gim 2.12 |\c14,14  \c00,00                                \c14,14  \o
+/bot art Rizky #gim 2.13 |\c14,14                                    \o
+/bot art Rizky #gim 2.14 |\c01,01                                    \o
+# ── end of the room pictures ──
 ```
 
 ---

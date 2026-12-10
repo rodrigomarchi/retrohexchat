@@ -262,9 +262,36 @@ defmodule RetroHexChat.Bots.Capabilities.GreeterTest do
     end
 
     test "art/1 joins the numbered lines in order, a gap left blank" do
-      assert Greeter.art(%{"art" => %{"2" => "b", "1" => "a", "4" => "d"}}) == "a\nb\n\nd"
-      assert Greeter.art(%{"art" => %{}}) == nil
-      assert Greeter.art(%{}) == nil
+      assert Greeter.art(%{"art" => %{"2" => "b", "1" => "a", "4" => "d"}}) == ["a\nb\n\nd"]
+      assert Greeter.art(%{"art" => %{}}) == []
+      assert Greeter.art(%{}) == []
+    end
+
+    test "art/1 keeps each picture apart, in order: 5 is the first's, 2.5 the second's" do
+      config = %{"art" => %{"2.2" => "y", "1" => "a", "2.1" => "x", "2" => "b", "3.1" => "z"}}
+      assert Greeter.art(config) == ["a\nb", "x\ny", "z"]
+      assert Greeter.art_key(1, 5) == "5"
+      assert Greeter.art_key(2, 5) == "2.5"
+    end
+
+    test "a visitor gets each picture as a block of its own, then the greeting", %{ctx: ctx} do
+      ctx = put_in(ctx, [:config, "art", "2.1"], "flag")
+
+      assert {:multi_output, [first, second, greeting], _state} =
+               Greeter.handle_event(:visitor_arrived, %{nickname: "Guest4821"}, ctx)
+
+      assert first.content == " /\\ \n\n \\/ "
+      assert %{content: "flag", content_format: "irc_art", delivery: "private_notice"} = second
+      assert greeting.content == "Hi Guest4821, you're watching."
+    end
+
+    test "a visitor in a room with pictures and no visitor greeting gets the pictures", %{
+      ctx: ctx
+    } do
+      ctx = put_in(ctx, [:config, "visitor_greeting"], nil)
+
+      assert {:multi_output, [%{content_format: "irc_art"}], _state} =
+               Greeter.handle_event(:visitor_arrived, %{nickname: "Guest4821"}, ctx)
     end
 
     test "a visitor gets the picture above the visitor greeting, privately", %{ctx: ctx} do

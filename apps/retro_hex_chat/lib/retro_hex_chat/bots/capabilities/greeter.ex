@@ -15,11 +15,12 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   - `visitor_greeting` goes, privately, to a visitor without an account who
     starts watching the room. A visitor cannot type a command or a line, so
     they get none of the above — only this, on every arrival, when it is set.
-  - `art` is a picture of the room in text art, one block drawn above the
-    welcome for whoever arrives, visitor or member, privately and whenever the
-    welcome itself is sent. It is set per room (`/bot art`), in the room's
-    capability overrides, as numbered lines: a bot that greets in many rooms
-    draws each its own.
+  - `art` is the room's pictures in text art, each a block of its own, drawn
+    in order above the welcome for whoever arrives, visitor or member,
+    privately and whenever the welcome itself is sent. They are set per room
+    (`/bot art`), in the room's capability overrides, as numbered lines — `5`
+    is line 5 of the first picture, `2.5` line 5 of the second — so a bot that
+    greets in many rooms draws each its own.
 
   Whether somebody is new is `RetroHexChat.Bots.GreetingLedger`'s answer, not a
   timer in this process: the announcement is public and a hundred and forty-four
@@ -41,11 +42,13 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
   alias RetroHexChat.Bots.GreetingLedger
   alias RetroHexChat.Bots.TemplateEngine
-  alias RetroHexChat.Chat.Content.IrcArt
 
   @default_repeat_window_sec 3600
   @delivery_modes ~w(public channel_notice private_notice silent)
   @max_onboarding_lines 4
+  # Each picture is a message of its own, and a welcome is sent unpaced: a
+  # bound keeps an arrival from turning into a slideshow.
+  @max_art_pictures 3
   @onboarding_keys Enum.map(1..@max_onboarding_lines, &"onboarding_#{&1}")
 
   @impl true
@@ -61,24 +64,45 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   def onboarding_keys, do: @onboarding_keys
 
   @doc """
-  The room's text art from a config's numbered `art` lines, in order, or `nil`
-  when it has none.
+  The room's pictures from a config's numbered `art` lines, in order: a line
+  keyed `"5"` belongs to the first picture, one keyed `"2.5"` to the second.
+  A line left out of a picture is drawn blank. Empty when the room has none.
   """
-  @spec art(map()) :: String.t() | nil
+  @spec art(map()) :: [String.t()]
   def art(config) do
     case Map.get(config, "art") do
-      lines when is_map(lines) and map_size(lines) > 0 ->
-        last = lines |> Map.keys() |> Enum.map(&String.to_integer/1) |> Enum.max()
-        Enum.map_join(1..last//1, "\n", &Map.get(lines, Integer.to_string(&1), ""))
+      lines when is_map(lines) ->
+        lines
+        |> Enum.group_by(fn {key, _line} -> key |> art_key() |> elem(0) end)
+        |> Enum.sort_by(fn {picture, _lines} -> picture end)
+        |> Enum.map(fn {_picture, numbered} -> draw(numbered) end)
 
       _none ->
-        nil
+        []
     end
   end
 
-  @doc "The most lines a room's art may have."
-  @spec max_art_lines() :: pos_integer()
-  def max_art_lines, do: IrcArt.max_lines()
+  @doc "The key a picture's line is stored under: `5` in the first picture, `2.5` after it."
+  @spec art_key(pos_integer(), pos_integer()) :: String.t()
+  def art_key(1, line), do: Integer.to_string(line)
+  def art_key(picture, line), do: "#{picture}.#{line}"
+
+  @doc "The most pictures a room may have."
+  @spec max_art_pictures() :: pos_integer()
+  def max_art_pictures, do: @max_art_pictures
+
+  defp art_key(key) do
+    case String.split(key, ".") do
+      [line] -> {1, String.to_integer(line)}
+      [picture, line] -> {String.to_integer(picture), String.to_integer(line)}
+    end
+  end
+
+  defp draw(numbered) do
+    by_line = Map.new(numbered, fn {key, line} -> {key |> art_key() |> elem(1), line} end)
+    last = by_line |> Map.keys() |> Enum.max()
+    Enum.map_join(1..last//1, "\n", &Map.get(by_line, &1, ""))
+  end
 
   @doc "How many lines of onboarding a bot may carry."
   @spec max_onboarding_lines() :: pos_integer()
@@ -104,11 +128,11 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
     visitor_greeting = Map.get(ctx.config, "visitor_greeting")
 
     case art(ctx.config) do
-      nil ->
+      [] ->
         render_if_present(:visitor_greeting, visitor_greeting, nickname, "private_notice", ctx)
 
-      art ->
-        welcome_visitor(art, visitor_greeting, nickname, ctx)
+      pictures ->
+        welcome_visitor(pictures, visitor_greeting, nickname, ctx)
     end
   end
 
@@ -186,12 +210,12 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
   # The same once-per-window as the visitor greeting it is drawn above, keyed
   # on the pair, so a reconnect does not draw the picture twice.
-  @spec welcome_visitor(String.t(), String.t() | nil, String.t(), map()) ::
+  @spec welcome_visitor([String.t()], String.t() | nil, String.t(), map()) ::
           RetroHexChat.Bots.Capability.capability_result()
-  defp welcome_visitor(art, visitor_greeting, nickname, ctx) do
+  defp welcome_visitor(pictures, visitor_greeting, nickname, ctx) do
     greeting = render_line(visitor_greeting, template_vars(nickname, ctx))
     window_sec = repeat_window_sec(ctx.config)
-    key_content = "#{art}\n#{greeting}"
+    key_content = Enum.join(pictures ++ [greeting], "\n")
 
     case record_delivery(
            ctx.capability_state,
@@ -206,10 +230,8 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
       {:ok, new_state} ->
         outputs =
-          [
-            art_output(art, nickname)
-            | List.wrap(greeting && output(greeting, "private_notice", nickname))
-          ]
+          art_outputs(pictures, nickname) ++
+            List.wrap(greeting && output(greeting, "private_notice", nickname))
 
         {:multi_output, outputs, new_state}
     end
@@ -250,9 +272,8 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   defp announcement_outputs(content, :first_time, nickname),
     do: [output(content, "public", nickname)]
 
-  @spec art_outputs(String.t() | nil, String.t()) :: [map()]
-  defp art_outputs(nil, _nickname), do: []
-  defp art_outputs(art, nickname), do: [art_output(art, nickname)]
+  @spec art_outputs([String.t()], String.t()) :: [map()]
+  defp art_outputs(pictures, nickname), do: Enum.map(pictures, &art_output(&1, nickname))
 
   @spec private_outputs([String.t()], String.t(), String.t(), String.t()) :: [map()]
   defp private_outputs([], _greeting_delivery, _onboarding_delivery, _nickname), do: []
