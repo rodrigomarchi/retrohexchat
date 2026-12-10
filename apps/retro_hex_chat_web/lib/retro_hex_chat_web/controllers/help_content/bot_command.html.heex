@@ -7,7 +7,7 @@
 </p>
 
 <.help_h4 icon={:icon_code}>{dgettext("help_bots", "Syntax")}</.help_h4>
-<pre>{dgettext("help_bots", "/bot /bot create <name> [description] /bot destroy <name> /bot list /bot info <name> /bot join <bot> <channel> /bot part <bot> <channel> /bot enable <bot> /bot disable <bot> /bot set <bot> <key> <value> /bot commands <bot> /bot addcmd <bot> <trigger> <response> /bot delcmd <bot> <trigger>")}</pre>
+<pre>{dgettext("help_bots", "/bot /bot create <name> [description] /bot destroy <name> /bot list /bot info <name> /bot join <bot> <channel> /bot part <bot> <channel> /bot enable <bot> /bot disable <bot> /bot set <bot> <key> <value> /bot art <bot> <channel> <n> |<text> /bot commands <bot> /bot addcmd <bot> <trigger> <response> /bot delcmd <bot> <trigger>")}</pre>
 
 <.help_h4 icon={:icon_tag}>{dgettext("help_bots", "Subcommands")}</.help_h4>
 
@@ -79,6 +79,16 @@
   {dgettext("help_bots", "resets formatting.")}
 </p>
 <pre>{dgettext("help_bots", "/bot set GreeterBot greeting \\c03\\bWelcome\\o")} {"{nickname}"}{dgettext("help_bots", "!")}</pre>
+
+<p>
+  <strong>art</strong>
+  {dgettext(
+    "help_bots",
+    "— Give a channel a picture in text art, which the bot draws above its welcome there. Send one numbered line at a time; everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes it. The bot must be in the channel first."
+  )}
+</p>
+<pre>/bot art GreeterBot #general 1 |\c04,01  welcome!  \o
+/bot art GreeterBot #general clear</pre>
 
 <p>
   <strong>commands</strong> {dgettext(

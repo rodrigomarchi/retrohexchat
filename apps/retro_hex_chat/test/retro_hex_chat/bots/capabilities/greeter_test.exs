@@ -247,6 +247,63 @@ defmodule RetroHexChat.Bots.Capabilities.GreeterTest do
     end
   end
 
+  describe "handle_event/3 — the room's picture" do
+    setup do
+      ctx =
+        @ctx
+        |> put_in([:config, "greeting"], "Yo {nickname}.")
+        |> put_in([:config, "greeting_delivery"], "private_notice")
+        |> put_in([:config, "visitor_greeting"], "Hi {nickname}, you're watching.")
+        |> put_in([:config, "repeat_window_sec"], 60)
+        |> put_in([:config, "art"], %{"1" => " /\\ ", "3" => " \\/ "})
+
+      GreetingLedgerStub.put_answer(:first_time)
+      {:ok, ctx: ctx}
+    end
+
+    test "art/1 joins the numbered lines in order, a gap left blank" do
+      assert Greeter.art(%{"art" => %{"2" => "b", "1" => "a", "4" => "d"}}) == "a\nb\n\nd"
+      assert Greeter.art(%{"art" => %{}}) == nil
+      assert Greeter.art(%{}) == nil
+    end
+
+    test "a visitor gets the picture above the visitor greeting, privately", %{ctx: ctx} do
+      assert {:multi_output, [art, greeting], _state} =
+               Greeter.handle_event(:visitor_arrived, %{nickname: "Guest4821"}, ctx)
+
+      assert art == %{
+               content: " /\\ \n\n \\/ ",
+               content_format: "irc_art",
+               delivery: "private_notice",
+               target: "Guest4821"
+             }
+
+      assert greeting.content == "Hi Guest4821, you're watching."
+      assert greeting.delivery == "private_notice"
+    end
+
+    test "a visitor reconnecting inside the window is not drawn it twice", %{ctx: ctx} do
+      assert {:multi_output, _outputs, state} =
+               Greeter.handle_event(:visitor_arrived, %{nickname: "Guest4821"}, ctx)
+
+      ctx = %{ctx | capability_state: state}
+      assert :ignore == Greeter.handle_event(:visitor_arrived, %{nickname: "Guest4821"}, ctx)
+    end
+
+    test "a member gets the picture first, with the welcome", %{ctx: ctx} do
+      assert {:multi_output, [art, greeting]} =
+               Greeter.handle_event(:user_joined, %{nickname: "Alice"}, ctx)
+
+      assert %{content_format: "irc_art", delivery: "private_notice", target: "Alice"} = art
+      assert greeting.content == "Yo Alice."
+    end
+
+    test "a member inside the window gets neither", %{ctx: ctx} do
+      GreetingLedgerStub.put_answer(:within_window)
+      assert :ignore == Greeter.handle_event(:user_joined, %{nickname: "Alice"}, ctx)
+    end
+  end
+
   describe "handle_event/3 — farewells" do
     test "ignores user_left when farewell is nil" do
       assert :ignore == Greeter.handle_event(:user_left, %{nickname: "Alice"}, @ctx)

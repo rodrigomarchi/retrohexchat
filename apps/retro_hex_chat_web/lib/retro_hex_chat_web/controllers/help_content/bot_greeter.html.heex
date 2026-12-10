@@ -78,6 +78,34 @@
 </p>
 <pre>/bot set &lt;name&gt; visitor_greeting &lt;text&gt;</pre>
 
+<.help_h4 icon={:icon_ascii_art}>{dgettext("help_bots", "A picture of the room")}</.help_h4>
+<p>
+  {dgettext("help_bots", "A channel can have a picture in text art, set with %{command}.",
+    command: "/bot art"
+  )}
+  {dgettext("help_bots", "The bot draws it above its welcome, for whoever arrives alone.")}
+  {dgettext(
+    "help_bots",
+    "A visitor sees it each time they open the channel, a member with the private welcome."
+  )}
+  {dgettext(
+    "help_bots",
+    "Each channel has its own, so one bot can greet many rooms with a different picture in each."
+  )}
+  {dgettext(
+    "help_bots",
+    "Write one numbered line at a time, from 1 to 30: everything after the | is drawn as written, spaces included."
+  )}
+  {dgettext(
+    "help_bots",
+    "A colour escape with a background, such as \\c04,04, paints the spaces after it, so a picture can be drawn in solid cells."
+  )}
+  {dgettext("help_bots", "Keep it 40 columns wide or less, and a phone shows it whole.")}
+</p>
+<pre>/bot art &lt;name&gt; &lt;channel&gt; 1 |&lt;text&gt;
+/bot art &lt;name&gt; &lt;channel&gt; 2 |&lt;text&gt;
+/bot art &lt;name&gt; &lt;channel&gt; clear</pre>
+
 <.help_h4 icon={:icon_chat}>{dgettext("help_bots", "Delivery")}</.help_h4>
 <table>
   <thead>

@@ -91,7 +91,9 @@ defmodule RetroHexChatWeb.Components.UI.AdminConsoleDialog do
                 if(Map.get(result, :status) == :error, do: "text-red-400", else: "text-green-400")
               ]}
             >
-              <div :if={Map.get(result, :line)} class="text-yellow-400">
+              <%!-- The line as it was pasted, spaces kept: a picture's line
+                    (/bot art) is its spacing. --%>
+              <div :if={Map.get(result, :line)} class="text-yellow-400 whitespace-pre-wrap">
                 &gt; {Map.get(result, :line, "")}
               </div>
               <span>{Map.get(result, :message, "")}</span>

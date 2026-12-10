@@ -7,7 +7,8 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
   alias RetroHexChat.Bots.{Feeds, Lifecycle, Policy, Queries, Server}
   alias RetroHexChat.ChangesetErrors
   alias RetroHexChat.Channels.Name
-  alias RetroHexChat.Chat.IrcEscapes
+  alias RetroHexChat.Chat.Content.IrcArt
+  alias RetroHexChat.Chat.{Formatter, IrcEscapes}
   alias RetroHexChat.Commands.Handler
   alias RetroHexChat.Locales
 
@@ -140,6 +141,46 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
     do_set(bot_name, key, value)
   end
 
+  # A room's picture, a line at a time: a console runs one line per command, and
+  # a numbered line can be pasted twice without drawing the picture twice.
+  defp run(["art", bot_name, channel, "clear"], _context) do
+    do_art(bot_name, channel, &Map.delete(&1, "art"), fn ->
+      dgettext("commands", "[BotService] %{name} draws no picture in %{channel} now.",
+        name: bot_name,
+        channel: Name.ensure_prefix(channel)
+      )
+    end)
+  end
+
+  defp run(["art", bot_name, channel, number, "|" <> line], _context) do
+    with {:ok, index} <- art_line_number(number),
+         text = IrcEscapes.decode(line),
+         :ok <- art_line_fits(text) do
+      put_line = fn greeter ->
+        Map.update(greeter, "art", %{index => text}, &Map.put(&1, index, text))
+      end
+
+      do_art(bot_name, channel, put_line, fn ->
+        dgettext(
+          "commands",
+          "[BotService] Line %{number} of %{name}'s picture in %{channel} set.",
+          number: index,
+          name: bot_name,
+          channel: Name.ensure_prefix(channel)
+        )
+      end)
+    end
+  end
+
+  defp run(["art" | _], _context) do
+    {:error,
+     dgettext(
+       "commands",
+       "[BotService] Usage: /bot art <bot> <channel> <line 1-%{max}> |<text>, or /bot art <bot> <channel> clear",
+       max: IrcArt.max_lines()
+     )}
+  end
+
   defp run(["commands", bot_name], _context) do
     do_list_commands(bot_name)
   end
@@ -173,7 +214,7 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
             "commands",
             "Subcommands: create, destroy, list, info, join, part, enable, disable, "
           ) <>
-          dgettext("commands", "set, commands, addcmd, delcmd, help.\n") <>
+          dgettext("commands", "set, art, commands, addcmd, delcmd, help.\n") <>
           dgettext(
             "commands",
             "Without arguments, opens the Bot Management dialog (admins) or shows bot list."
@@ -183,6 +224,7 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
         dgettext("commands", "/bot join GreeterBot #general"),
         dgettext("commands", "/bot addcmd GreeterBot rules Read the #rules channel"),
         dgettext("commands", "/bot set GreeterBot greeting Welcome, {nickname}!"),
+        dgettext("commands", "/bot art GreeterBot #general 1 |\\c04 ( welcome ) "),
         dgettext("commands", "/bot info GreeterBot"),
         dgettext("commands", "/bot list"),
         dgettext("commands", "/bot disable GreeterBot")
@@ -427,6 +469,74 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
           {:error, msg} ->
             {:error, dgettext("commands", "[BotService] %{message}", message: msg)}
         end
+    end
+  end
+
+  @spec art_line_number(String.t()) :: {:ok, String.t()} | {:error, String.t()}
+  defp art_line_number(number) do
+    max = IrcArt.max_lines()
+
+    case Integer.parse(number) do
+      {n, ""} when n in 1..max//1 ->
+        {:ok, Integer.to_string(n)}
+
+      _other ->
+        {:error,
+         dgettext("commands", "[BotService] A picture's line is numbered from 1 to %{max}.",
+           max: max
+         )}
+    end
+  end
+
+  @spec art_line_fits(String.t()) :: :ok | {:error, String.t()}
+  defp art_line_fits(text) do
+    max = IrcArt.max_columns()
+
+    if String.length(Formatter.visible_text(text)) <= max,
+      do: :ok,
+      else:
+        {:error,
+         dgettext("commands", "[BotService] A picture's line holds at most %{max} characters.",
+           max: max
+         )}
+  end
+
+  # The picture lives in the greeter's overrides for that one room, so a bot
+  # that greets in many rooms draws each its own, and the running bot is handed
+  # the room's new overrides without a restart.
+  @spec do_art(String.t(), String.t(), (map() -> map()), (-> String.t())) :: Handler.result()
+  defp do_art(bot_name, channel, change, done) do
+    channel = Name.ensure_prefix(channel)
+
+    with {:bot, %{} = bot} <- {:bot, Queries.get_bot_by_name(bot_name)},
+         {:room, %{} = config} <- {:room, Queries.get_channel_config(bot.id, channel)} do
+      greeter = Map.get(config.capability_overrides, "greeter", %{})
+      overrides = Map.put(config.capability_overrides, "greeter", change.(greeter))
+
+      case Queries.put_capability_overrides(config, overrides) do
+        {:ok, saved} ->
+          Lifecycle.if_running(
+            bot.nickname,
+            &Server.put_channel_overrides(&1, channel, saved.capability_overrides)
+          )
+
+          {:ok, :system, %{content: done.()}}
+
+        {:error, changeset} ->
+          {:error, format_changeset_errors(changeset)}
+      end
+    else
+      {:bot, nil} ->
+        {:error, dgettext("commands", "[BotService] Bot '%{name}' not found.", name: bot_name)}
+
+      {:room, nil} ->
+        {:error,
+         dgettext(
+           "commands",
+           "[BotService] Bot '%{name}' is not in %{channel}: /bot join it first.",
+           name: bot_name,
+           channel: channel
+         )}
     end
   end
 
@@ -905,6 +1015,8 @@ defmodule RetroHexChat.Commands.Handlers.Bot do
       /bot enable <bot> — Enable a bot
       /bot disable <bot> — Disable a bot
       /bot set <bot> <key> <value> — Change bot setting
+      /bot art <bot> <channel> <n> |<text> — Line n (1-30) of the picture the bot draws above its welcome in that channel
+      /bot art <bot> <channel> clear — Remove that channel's picture
       /bot commands <bot> — List bot's custom commands
       /bot addcmd <bot> <trigger> <response> — Add custom command
       /bot delcmd <bot> <trigger> — Remove custom command

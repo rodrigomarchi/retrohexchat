@@ -142,7 +142,9 @@ defmodule RetroHexChatWeb.Components.UI.MessageRow do
           nick_color={@nick_color_fn.(@msg.author)}
           locale={Map.get(@msg, :locale)}
         >
-          {raw(formatted_content(@msg, @strip_formatting))}
+          <%!-- A bot's picture of the room arrives as a notice and is a block. --%>
+          <div :if={text_art?(@msg)}>{raw(formatted_content(@msg, @strip_formatting))}</div>
+          <span :if={not text_art?(@msg)}>{raw(formatted_content(@msg, @strip_formatting))}</span>
         </.chat_message>
       <% :announcement -> %>
         <.chat_message

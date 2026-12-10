@@ -11,14 +11,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:776
+#: lib/retro_hex_chat/commands/handlers/bot.ex:886
 #, elixir-autogen, elixir-format
 msgid "  %{command_prefix}%{bot_name} %{trigger} — %{cmd_description_cmd_response}%{status}"
 msgstr ""
 "  %{command_prefix}%{bot_name} %{trigger} — "
 "%{cmd_description_cmd_response}%{status}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:873
+#: lib/retro_hex_chat/commands/handlers/bot.ex:983
 #, elixir-autogen, elixir-format
 msgid "  %{name} [%{status}] — %{description}"
 msgstr "  %{name} [%{status}] — %{description}"
@@ -33,52 +33,52 @@ msgstr "  %{nickname} [%{level}] %{added_by})"
 msgid "  (empty)"
 msgstr "(vuoto)"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:319
+#: lib/retro_hex_chat/commands/handlers/bot.ex:361
 #, elixir-autogen, elixir-format
 msgid "  Channels: %{channels_count}"
 msgstr "  Canali: %{channels_count}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:322
+#: lib/retro_hex_chat/commands/handlers/bot.ex:364
 #, elixir-autogen, elixir-format
 msgid "  Commands: %{commands_count}"
 msgstr "  Comandi: %{commands_count}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:314
+#: lib/retro_hex_chat/commands/handlers/bot.ex:356
 #, elixir-autogen, elixir-format
 msgid "  Cooldown: %{cooldown_ms}ms"
 msgstr "  Raffreddamento: %{cooldown_ms}m"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:318
+#: lib/retro_hex_chat/commands/handlers/bot.ex:360
 #, elixir-autogen, elixir-format
 msgid "  Created by: %{created_by}"
 msgstr "  Creato da: %{created_by}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:893
+#: lib/retro_hex_chat/commands/handlers/bot.ex:1003
 #, elixir-autogen, elixir-format
 msgid "  Description: %{desc}"
 msgstr "  Descrizione: %{desc}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:309
+#: lib/retro_hex_chat/commands/handlers/bot.ex:351
 #, elixir-autogen, elixir-format
 msgid "  Nickname: %{nickname}"
 msgstr "  Soprannome: %{nickname}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:311
+#: lib/retro_hex_chat/commands/handlers/bot.ex:353
 #, elixir-autogen, elixir-format
 msgid "  Prefix: %{command_prefix}"
 msgstr "  Prefisso: %{command_prefix}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:310
+#: lib/retro_hex_chat/commands/handlers/bot.ex:352
 #, elixir-autogen, elixir-format
 msgid "  Status: %{status}"
 msgstr "  Stato: %{status}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:723
+#: lib/retro_hex_chat/commands/handlers/bot.ex:833
 #, elixir-autogen, elixir-format
 msgid "%{cap_name}.%{field} set to %{display}."
 msgstr "%{cap_name}.%{field} impostato su %{display}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:884
+#: lib/retro_hex_chat/commands/handlers/bot.ex:994
 #, elixir-autogen, elixir-format
 msgid "%{field}: %{errors}"
 msgstr "%{field}: %{errors}"
@@ -308,42 +308,42 @@ msgstr "/bio [<text>|clear]"
 msgid "/bio clear"
 msgstr "/bio clear"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:169
+#: lib/retro_hex_chat/commands/handlers/bot.ex:210
 #, elixir-autogen, elixir-format
 msgid "/bot <subcommand> [args]"
 msgstr "/bot <subcommand> [args]"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:184
+#: lib/retro_hex_chat/commands/handlers/bot.ex:225
 #, elixir-autogen, elixir-format
 msgid "/bot addcmd GreeterBot rules Read the #rules channel"
 msgstr "/bot addcmd GreeterBot rules Read the #rules channel"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:182
+#: lib/retro_hex_chat/commands/handlers/bot.ex:223
 #, elixir-autogen, elixir-format
 msgid "/bot create GreeterBot Welcomes new users"
 msgstr "/bot create GreeterBot Welcomes new users"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:188
+#: lib/retro_hex_chat/commands/handlers/bot.ex:230
 #, elixir-autogen, elixir-format
 msgid "/bot disable GreeterBot"
 msgstr "/bot disable GreeterBot"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:186
+#: lib/retro_hex_chat/commands/handlers/bot.ex:228
 #, elixir-autogen, elixir-format
 msgid "/bot info GreeterBot"
 msgstr "/bot info GreeterBot"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:183
+#: lib/retro_hex_chat/commands/handlers/bot.ex:224
 #, elixir-autogen, elixir-format
 msgid "/bot join GreeterBot #general"
 msgstr "/bot join GreeterBot #general"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:187
+#: lib/retro_hex_chat/commands/handlers/bot.ex:229
 #, elixir-autogen, elixir-format
 msgid "/bot list"
 msgstr "/bot list"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:185
+#: lib/retro_hex_chat/commands/handlers/bot.ex:226
 #, elixir-autogen, elixir-format
 msgid "/bot set GreeterBot greeting Welcome, {nickname}!"
 msgstr "/bot set GreeterBot greeting Welcome, {nickname}!"
@@ -1025,7 +1025,7 @@ msgstr "/whowas SomeUser"
 msgid "5:%{seconds}"
 msgstr "5:%{seconds}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:593
+#: lib/retro_hex_chat/commands/handlers/bot.ex:703
 #, elixir-autogen, elixir-format
 msgid "Action must be: warn, mute, or kick."
 msgstr "Azione deve essere: avvertire, muto, o calciare."
@@ -1237,12 +1237,12 @@ msgstr "Configurazione"
 msgid "Configuration: [repeat] <seconds> <command>"
 msgstr "Configurazione:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:458
+#: lib/retro_hex_chat/commands/handlers/bot.ex:568
 #, elixir-autogen, elixir-format
 msgid "Cooldown must be a number."
 msgstr "Cooldown deve essere un numero."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:451
+#: lib/retro_hex_chat/commands/handlers/bot.ex:561
 #, elixir-autogen, elixir-format
 msgid "Cooldown set to %{ms}ms."
 msgstr "Set di raffreddamento a %{ms}Signora."
@@ -1266,7 +1266,7 @@ msgstr ""
 "Supporta $1-$9 per argomenti posizionali, $nick per il tuo soprannome, $chan per il canale corrente.\n"
 "Max 50 alias. Utenti registrati: perseverato. Ospiti: solo sessione."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:171
+#: lib/retro_hex_chat/commands/handlers/bot.ex:212
 #, elixir-autogen, elixir-format
 msgid "Create, manage, and configure bots for your channels.\n"
 msgstr "Crea, gestisci e configura bot per i tuoi canali."
@@ -1281,12 +1281,12 @@ msgstr "Debug info (connessioni, processi, memoria)"
 msgid "Delete your nickname registration"
 msgstr "Cancellare la registrazione soprannome"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:464
+#: lib/retro_hex_chat/commands/handlers/bot.ex:574
 #, elixir-autogen, elixir-format
 msgid "Description updated."
 msgstr "Descrizione aggiornata."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:293
+#: lib/retro_hex_chat/commands/handlers/bot.ex:335
 #, elixir-autogen, elixir-format
 msgid "Disabled"
 msgstr "Disabili"
@@ -1335,7 +1335,7 @@ msgstr "Durata: 5m, 1h, 2d"
 msgid "Edit a user's note"
 msgstr "Modificare la nota di un utente"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:292
+#: lib/retro_hex_chat/commands/handlers/bot.ex:334
 #, elixir-autogen, elixir-format
 msgid "Enabled"
 msgstr "Abilitato"
@@ -1347,12 +1347,12 @@ msgstr ""
 "reset di fabbrica — distruggere tutti i dati tranne l'infrastruttura di "
 "amministratore"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:539
+#: lib/retro_hex_chat/commands/handlers/bot.ex:649
 #, elixir-autogen, elixir-format
 msgid "Farewell disabled."
 msgstr "Addio disabili."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:537
+#: lib/retro_hex_chat/commands/handlers/bot.ex:647
 #, elixir-autogen, elixir-format
 msgid "Farewell set to '%{farewell}'."
 msgstr "Addio a '%{farewell}'."
@@ -1396,12 +1396,12 @@ msgstr "Stato dell'operatore"
 msgid "Grant voice to speak in +m"
 msgstr "Concedere voce per parlare in +m"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:494
+#: lib/retro_hex_chat/commands/handlers/bot.ex:604
 #, elixir-autogen, elixir-format
 msgid "Greeting disabled."
 msgstr "Saluto disabili."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:495
+#: lib/retro_hex_chat/commands/handlers/bot.ex:605
 #, elixir-autogen, elixir-format
 msgid "Greeting set to '%{greeting}'."
 msgstr "Set di saluto a '%{greeting}'."
@@ -1426,7 +1426,7 @@ msgstr "privilegi insufficienti per impostare le modalità di canale"
 msgid "Invalid channel name. Channel names must start with #"
 msgstr "Nome del canale non valido. I nomi dei canali devono iniziare con #"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:454
+#: lib/retro_hex_chat/commands/handlers/bot.ex:564
 #, elixir-autogen, elixir-format
 msgid "Invalid cooldown value."
 msgstr "Valore di arresto non valido."
@@ -1441,7 +1441,7 @@ msgstr "Posizione non valida: %{string_trim_rest}Dev'essere un numero."
 msgid "Invalid positions. Must be numbers."
 msgstr "Posti non validi. Devono essere numeri."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:441
+#: lib/retro_hex_chat/commands/handlers/bot.ex:551
 #, elixir-autogen, elixir-format
 msgid "Invalid prefix."
 msgstr "Prefisso non valido."
@@ -1549,7 +1549,7 @@ msgstr ""
 "Segnati temporaneamente non disponibile, con un messaggio opzionale mostrato in /whois.\n"
 "Con un messaggio: imposta come via. Senza argomenti: cancella il tuo stato di fuga e ti segna come indietro."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:565
+#: lib/retro_hex_chat/commands/handlers/bot.ex:675
 #, elixir-autogen, elixir-format
 msgid "Mention response updated."
 msgstr "Risposte di mento aggiornate."
@@ -1648,7 +1648,7 @@ msgstr "Nickname troppo lungo (max 16 caratteri)"
 msgid "No MOTD has been set."
 msgstr "Nessun MOTD è stato impostato."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:871
+#: lib/retro_hex_chat/commands/handlers/bot.ex:981
 #, elixir-autogen, elixir-format
 msgid "No description"
 msgstr "Nessuna descrizione"
@@ -1674,12 +1674,12 @@ msgstr "Contenuto di avviso"
 msgid "Notices are always routed to the active window."
 msgstr "Le comunicazioni sono sempre indirizzate alla finestra attiva."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:870
+#: lib/retro_hex_chat/commands/handlers/bot.ex:980
 #, elixir-autogen, elixir-format
 msgid "OFF"
 msgstr "OFF"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:870
+#: lib/retro_hex_chat/commands/handlers/bot.ex:980
 #, elixir-autogen, elixir-format
 msgid "ON"
 msgstr "ON"
@@ -1758,12 +1758,12 @@ msgstr "Permesso negato: devi essere un amministratore del server."
 msgid "Permission denied: you must be a server operator."
 msgstr "Permesso negato: è necessario essere un operatore del server."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:438
+#: lib/retro_hex_chat/commands/handlers/bot.ex:548
 #, elixir-autogen, elixir-format
 msgid "Prefix set to '%{value}'."
 msgstr "Prefisso impostato su '%{value}'."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:303
+#: lib/retro_hex_chat/commands/handlers/bot.ex:345
 #, elixir-autogen, elixir-format
 msgid "Process: Not running"
 msgstr "Processo: Non in esecuzione"
@@ -2214,7 +2214,7 @@ msgstr "Subcommand: elenco, aggiungere, rimuovere, chiaro"
 msgid "Subcommand: list, add, remove, move, clear"
 msgstr "Subcommand: elenco, aggiungere, rimuovere, spostare, chiaro"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:172
+#: lib/retro_hex_chat/commands/handlers/bot.ex:213
 #, elixir-autogen, elixir-format
 msgid "Subcommands: create, destroy, list, info, join, part, enable, disable, "
 msgstr ""
@@ -2327,7 +2327,7 @@ msgstr ""
 "Sottocomando di amministrazione sconosciuto: %{subcmd}. Prova: server, "
 "utente, canale, ns, cs, debug, log, turn, nuke"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:663
+#: lib/retro_hex_chat/commands/handlers/bot.ex:773
 #, elixir-autogen, elixir-format
 msgid "Unknown setting '%{key}'. Valid: %{settings}"
 msgstr "Impostazione sconosciuta '%{key}'. Valide: %{settings}"
@@ -2337,7 +2337,7 @@ msgstr "Impostazione sconosciuta '%{key}'. Valide: %{settings}"
 msgid "Unknown user mode: %{flag}"
 msgstr "Modalità utente sconosciuto: %{flag}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:298
+#: lib/retro_hex_chat/commands/handlers/bot.ex:340
 #, elixir-autogen, elixir-format
 msgid "Uptime stats: %{state_stats_messages_handled} msgs handled"
 msgstr "Punti di inattività: %{state_stats_messages_handled} msgs gestito"
@@ -2747,7 +2747,7 @@ msgstr "Voce"
 msgid "Wallops sent."
 msgstr "Wallops mandato."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:177
+#: lib/retro_hex_chat/commands/handlers/bot.ex:218
 #, elixir-autogen, elixir-format
 msgid "Without arguments, opens the Bot Management dialog (admins) or shows bot list."
 msgstr ""
@@ -2825,95 +2825,96 @@ msgstr "Devi essere identificato con NickServ per usare questo comando"
 msgid "You must be the channel owner to use this command"
 msgstr "Devi essere il proprietario del canale per usare questo comando"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:425
-#: lib/retro_hex_chat/commands/handlers/bot.ex:428
+#: lib/retro_hex_chat/commands/handlers/bot.ex:467
+#: lib/retro_hex_chat/commands/handlers/bot.ex:470
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{message}"
 msgstr "[BotService] %{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:761
+#: lib/retro_hex_chat/commands/handlers/bot.ex:871
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{name} has no custom commands."
 msgstr "[BotService] %{name} non ha comandi personalizzati."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:407
+#: lib/retro_hex_chat/commands/handlers/bot.ex:449
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' %{action}."
 msgstr "[BotService]%{name}' %{action}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:276
+#: lib/retro_hex_chat/commands/handlers/bot.ex:318
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' destroyed."
 msgstr "[BotService]%{name}distrutta."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:362
+#: lib/retro_hex_chat/commands/handlers/bot.ex:404
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' is already in %{channel}."
 msgstr "[BotService]%{name}'è già in %{channel}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:354
+#: lib/retro_hex_chat/commands/handlers/bot.ex:396
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' joined %{channel}."
 msgstr "[BotService]%{name}' %{channel}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:384
+#: lib/retro_hex_chat/commands/handlers/bot.ex:426
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' left %{channel}."
 msgstr "[BotService]%{name}sinistra %{channel}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:115
-#: lib/retro_hex_chat/commands/handlers/bot.ex:235
-#: lib/retro_hex_chat/commands/handlers/bot.ex:270
-#: lib/retro_hex_chat/commands/handlers/bot.ex:284
-#: lib/retro_hex_chat/commands/handlers/bot.ex:339
-#: lib/retro_hex_chat/commands/handlers/bot.ex:375
-#: lib/retro_hex_chat/commands/handlers/bot.ex:396
-#: lib/retro_hex_chat/commands/handlers/bot.ex:419
-#: lib/retro_hex_chat/commands/handlers/bot.ex:749
-#: lib/retro_hex_chat/commands/handlers/bot.ex:791
-#: lib/retro_hex_chat/commands/handlers/bot.ex:825
+#: lib/retro_hex_chat/commands/handlers/bot.ex:116
+#: lib/retro_hex_chat/commands/handlers/bot.ex:277
+#: lib/retro_hex_chat/commands/handlers/bot.ex:312
+#: lib/retro_hex_chat/commands/handlers/bot.ex:326
+#: lib/retro_hex_chat/commands/handlers/bot.ex:381
+#: lib/retro_hex_chat/commands/handlers/bot.ex:417
+#: lib/retro_hex_chat/commands/handlers/bot.ex:438
+#: lib/retro_hex_chat/commands/handlers/bot.ex:461
+#: lib/retro_hex_chat/commands/handlers/bot.ex:530
+#: lib/retro_hex_chat/commands/handlers/bot.ex:859
+#: lib/retro_hex_chat/commands/handlers/bot.ex:901
+#: lib/retro_hex_chat/commands/handlers/bot.ex:935
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' not found."
 msgstr "[BotService]%{name}Non trovato."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:308
+#: lib/retro_hex_chat/commands/handlers/bot.ex:350
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot Info: %{name}"
 msgstr "[BotService] Info bot: %{name}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:863
+#: lib/retro_hex_chat/commands/handlers/bot.ex:973
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bots:"
 msgstr "[BotService] Bots:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:834
+#: lib/retro_hex_chat/commands/handlers/bot.ex:944
 #, elixir-autogen, elixir-format
 msgid "[BotService] Command '%{trigger}' removed from %{name}."
 msgstr "[BotService] Comando%{trigger}' rimosso da %{name}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:803
+#: lib/retro_hex_chat/commands/handlers/bot.ex:913
 #, elixir-autogen, elixir-format
 msgid "[BotService] Command '%{trigger}' set for %{name}."
 msgstr "[BotService] Comando%{trigger}Set per %{name}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:767
+#: lib/retro_hex_chat/commands/handlers/bot.ex:877
 #, elixir-autogen, elixir-format
 msgid "[BotService] Commands for %{bot_name}:"
 msgstr "[BotService] Comandamenti %{bot_name}:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:813
+#: lib/retro_hex_chat/commands/handlers/bot.ex:923
 #, elixir-autogen, elixir-format
 msgid "[BotService] Failed to add command '%{trigger}': %{message}"
 msgstr ""
 "[BotService] Non è stato possibile aggiungere il comando '%{trigger}': "
 "%{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:225
+#: lib/retro_hex_chat/commands/handlers/bot.ex:267
 #, elixir-autogen, elixir-format
 msgid "[BotService] Failed to create bot: %{message}"
 msgstr "[BotService] Non creato bot: %{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:859
+#: lib/retro_hex_chat/commands/handlers/bot.ex:969
 #, elixir-autogen, elixir-format
 msgid "[BotService] No bots configured."
 msgstr "[BotService] Nessun bot configurato."
@@ -2949,11 +2950,6 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "server, user, channel, ns, cs, debug, log, turn, or nuke"
 msgstr "server, utente, canale, ns, cs, debug, log, turn, o nuke"
-
-#: lib/retro_hex_chat/commands/handlers/bot.ex:176
-#, elixir-autogen, elixir-format
-msgid "set, commands, addcmd, delcmd, help.\n"
-msgstr "set, comandi, addcmd, delcmd, help."
 
 #: lib/retro_hex_chat/commands/handlers/lobby.ex:67
 #, elixir-autogen, elixir-format
@@ -3131,7 +3127,7 @@ msgstr "Utilizzo: /ns dispositivo di revoca <id|all>"
 msgid "You must be identified to manage trusted terminals."
 msgstr "Devi essere identificato per gestire i terminali di fiducia."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:260
+#: lib/retro_hex_chat/commands/handlers/bot.ex:302
 #: lib/retro_hex_chat/commands/handlers/ns.ex:353
 #, elixir-autogen, elixir-format
 msgid "never"
@@ -3142,57 +3138,57 @@ msgstr "mai"
 msgid "unknown"
 msgstr "sconosciuto"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:256
+#: lib/retro_hex_chat/commands/handlers/bot.ex:298
 #, elixir-autogen, elixir-format
 msgid "  %{id} | %{channel} | %{url} | last checked: %{when}"
 msgstr "  %{id} | %{channel} | %{url} | ultimo controllo: %{when}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:250
+#: lib/retro_hex_chat/commands/handlers/bot.ex:292
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{name} carries no feeds."
 msgstr "[BotService] %{name} non porta feed."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:243
+#: lib/retro_hex_chat/commands/handlers/bot.ex:285
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{reason}"
 msgstr "[BotService] %{reason}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:105
+#: lib/retro_hex_chat/commands/handlers/bot.ex:106
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feed '%{id}' removed from %{name}."
 msgstr "[BotService] Feed '%{id}' rimosso da %{name}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:95
+#: lib/retro_hex_chat/commands/handlers/bot.ex:96
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feed added to %{name}: %{url} → %{channel}"
 msgstr "[BotService] Feed aggiunto a %{name}: %{url} → %{channel}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:264
+#: lib/retro_hex_chat/commands/handlers/bot.ex:306
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feeds for %{name}:"
 msgstr "[BotService] Feed per %{name}:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:698
+#: lib/retro_hex_chat/commands/handlers/bot.ex:808
 #, elixir-autogen, elixir-format
 msgid "%{field} must be one of: %{modes}."
 msgstr "%{field} deve essere uno di: %{modes}."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:524
+#: lib/retro_hex_chat/commands/handlers/bot.ex:634
 #, elixir-autogen, elixir-format
 msgid "Onboarding line %{key} cleared."
 msgstr "Riga di benvenuto %{key} cancellata."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:525
+#: lib/retro_hex_chat/commands/handlers/bot.ex:635
 #, elixir-autogen, elixir-format
 msgid "Onboarding line %{key} set to '%{line}'."
 msgstr "Riga di benvenuto %{key} impostata su '%{line}'."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:504
+#: lib/retro_hex_chat/commands/handlers/bot.ex:614
 #, elixir-autogen, elixir-format
 msgid "Public greeting disabled."
 msgstr "Benvenuto pubblico disattivato."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:505
+#: lib/retro_hex_chat/commands/handlers/bot.ex:615
 #, elixir-autogen, elixir-format
 msgid "Public greeting set to '%{greeting}'."
 msgstr "Benvenuto pubblico impostato su '%{greeting}'."
@@ -3563,12 +3559,12 @@ msgstr ""
 "Nominare una modalità per giocare al posto del gioco standard.\n"
 "Richiede: un soprannome registrato e identificato."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:515
+#: lib/retro_hex_chat/commands/handlers/bot.ex:625
 #, elixir-autogen, elixir-format
 msgid "The bot will greet visitors with '%{greeting}'."
 msgstr "Il bot accoglierà i visitatori con '%{greeting}'."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:514
+#: lib/retro_hex_chat/commands/handlers/bot.ex:624
 #, elixir-autogen, elixir-format
 msgid "The bot will not greet visitors."
 msgstr "Il bot non saluta i visitatori."
@@ -3589,7 +3585,7 @@ msgstr "Lingue: %{codes}"
 msgid "Set the language the channel is spoken in (code|none)"
 msgstr "Imposta la lingua parlata nel canale (codice|none)"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:483
+#: lib/retro_hex_chat/commands/handlers/bot.ex:593
 #: lib/retro_hex_chat/commands/handlers/cs.ex:270
 #, elixir-autogen, elixir-format
 msgid "Unknown language: %{code}. Languages: %{codes}"
@@ -3615,27 +3611,27 @@ msgstr "[ChanServ] In %{channel} si parla %{language} (%{code})."
 msgid "[ChanServ] %{channel} no longer has a language."
 msgstr "[ChanServ] %{channel} non ha più una lingua."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:315
+#: lib/retro_hex_chat/commands/handlers/bot.ex:357
 #, elixir-autogen, elixir-format
 msgid "  Language: %{language}"
 msgstr "  Lingua: %{language}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:471
+#: lib/retro_hex_chat/commands/handlers/bot.ex:581
 #, elixir-autogen, elixir-format
 msgid "%{name} no longer has a language."
 msgstr "%{name} non ha più una lingua."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:475
+#: lib/retro_hex_chat/commands/handlers/bot.ex:585
 #, elixir-autogen, elixir-format
 msgid "%{name} speaks %{language} (%{code})."
 msgstr "%{name} parla %{language} (%{code})."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:489
+#: lib/retro_hex_chat/commands/handlers/bot.ex:599
 #, elixir-autogen, elixir-format
 msgid "The language could not be saved."
 msgstr "Impossibile salvare la lingua."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:316
+#: lib/retro_hex_chat/commands/handlers/bot.ex:358
 #, elixir-autogen, elixir-format
 msgid "none"
 msgstr "nessuna"
@@ -3696,7 +3692,7 @@ msgstr "[ChanServ] %{channel} non ha più una categoria."
 msgid "[ChanServ] Unknown category: %{code}. Categories: %{codes}"
 msgstr "[ChanServ] Categoria sconosciuta: %{code}. Categorie: %{codes}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:658
+#: lib/retro_hex_chat/commands/handlers/bot.ex:768
 #, elixir-autogen, elixir-format
 msgid "%{setting} must be on or off."
 msgstr "%{setting} deve essere acceso o spento."
@@ -3706,7 +3702,7 @@ msgstr "%{setting} deve essere acceso o spento."
 msgid "Write the channel name after the #."
 msgstr "Scrivi il nome del canale dopo il #."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:219
+#: lib/retro_hex_chat/commands/handlers/bot.ex:261
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' created."
 msgstr "[BotService] Bot '%{name}' creato."
@@ -3742,3 +3738,43 @@ msgstr ""
 "Entra in un canale di chat per leggere e inviare messaggi. Crea il canale se non esiste ancora e passa a quello se ci sei già dentro.\n"
 "Il nome del canale deve iniziare con #, massimo 50 caratteri, senza spazi.\n"
 "Massimo 10 canali contemporaneamente. Password richiesta se il canale ha la modalità +k impostata."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:227
+#, elixir-autogen, elixir-format
+msgid "/bot art GreeterBot #general 1 |\\c04 ( welcome ) "
+msgstr "/bot art GreeterBot #general 1 |\\c04 ( welcome ) "
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:148
+#, elixir-autogen, elixir-format
+msgid "[BotService] %{name} draws no picture in %{channel} now."
+msgstr "[BotService] %{name} non disegna nessuna immagine in %{channel} al momento."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:499
+#, elixir-autogen, elixir-format
+msgid "[BotService] A picture's line holds at most %{max} characters."
+msgstr "[BotService] Una riga dell'immagine contiene al massimo %{max} caratteri."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:485
+#, elixir-autogen, elixir-format
+msgid "[BotService] A picture's line is numbered from 1 to %{max}."
+msgstr "[BotService] Le righe dell'immagine sono numerate da 1 a %{max}."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:534
+#, elixir-autogen, elixir-format
+msgid "[BotService] Bot '%{name}' is not in %{channel}: /bot join it first."
+msgstr "[BotService] Il bot '%{name}' non è in %{channel}: /bot prima fallo entrare."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:164
+#, elixir-autogen, elixir-format
+msgid "[BotService] Line %{number} of %{name}'s picture in %{channel} set."
+msgstr "[BotService] Riga %{number} dell'immagine di %{name} in %{channel} impostata."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:177
+#, elixir-autogen, elixir-format
+msgid "[BotService] Usage: /bot art <bot> <channel> <line 1-%{max}> |<text>, or /bot art <bot> <channel> clear"
+msgstr "[BotService] Uso: /bot art <bot> <channel> <line 1-%{max}> |<text>, oppure /bot art <bot> <channel> clear"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:217
+#, elixir-autogen, elixir-format
+msgid "set, art, commands, addcmd, delcmd, help.\n"
+msgstr "set, art, commands, addcmd, delcmd, help."

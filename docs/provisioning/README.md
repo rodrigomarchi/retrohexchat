@@ -88,6 +88,15 @@ which lints all fourteen files against the handlers that have to run them.
   draws the language's flag beside the bot's nickname, the way a person's
   locale does. A bot that spoke another language would belong in that
   language's script, not under a second code here.
+- **A room's picture is drawn by its greeter.** `/bot art <Bot> <#room> <n> |<line>`
+  gives a room a picture in text art, which its greeter draws above the welcome,
+  privately, for whoever arrives — a visitor every time, a member with the
+  private welcome. It is set per room, so one bot that greets many rooms draws
+  each its own. One numbered line per command, like the onboarding lines, so a
+  second paste replaces rather than repeats; everything after the `|` is the line
+  as drawn, spaces included, its colours as escapes (`\c08,08` followed by spaces
+  paints solid cells). The lines follow `/bot join` for that room, and a picture
+  is at most 40 columns wide so a phone shows it whole — the lint checks both.
 - **No farewells.** They become noise on reconnect churn.
 - **A bot only advertises triggers it answers.** `!fontes` in a greeting from a
   bot with no `fontes` command promises silence, and the promise reads as a bug

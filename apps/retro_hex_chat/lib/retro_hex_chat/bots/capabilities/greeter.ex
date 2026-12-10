@@ -15,6 +15,11 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   - `visitor_greeting` goes, privately, to a visitor without an account who
     starts watching the room. A visitor cannot type a command or a line, so
     they get none of the above — only this, on every arrival, when it is set.
+  - `art` is a picture of the room in text art, one block drawn above the
+    welcome for whoever arrives, visitor or member, privately and whenever the
+    welcome itself is sent. It is set per room (`/bot art`), in the room's
+    capability overrides, as numbered lines: a bot that greets in many rooms
+    draws each its own.
 
   Whether somebody is new is `RetroHexChat.Bots.GreetingLedger`'s answer, not a
   timer in this process: the announcement is public and a hundred and forty-four
@@ -36,6 +41,7 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
   alias RetroHexChat.Bots.GreetingLedger
   alias RetroHexChat.Bots.TemplateEngine
+  alias RetroHexChat.Chat.Content.IrcArt
 
   @default_repeat_window_sec 3600
   @delivery_modes ~w(public channel_notice private_notice silent)
@@ -53,6 +59,26 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   @doc "Every config key that holds one line of the onboarding tour, in order."
   @spec onboarding_keys() :: [String.t()]
   def onboarding_keys, do: @onboarding_keys
+
+  @doc """
+  The room's text art from a config's numbered `art` lines, in order, or `nil`
+  when it has none.
+  """
+  @spec art(map()) :: String.t() | nil
+  def art(config) do
+    case Map.get(config, "art") do
+      lines when is_map(lines) and map_size(lines) > 0 ->
+        last = lines |> Map.keys() |> Enum.map(&String.to_integer/1) |> Enum.max()
+        Enum.map_join(1..last//1, "\n", &Map.get(lines, Integer.to_string(&1), ""))
+
+      _none ->
+        nil
+    end
+  end
+
+  @doc "The most lines a room's art may have."
+  @spec max_art_lines() :: pos_integer()
+  def max_art_lines, do: IrcArt.max_lines()
 
   @doc "How many lines of onboarding a bot may carry."
   @spec max_onboarding_lines() :: pos_integer()
@@ -76,7 +102,14 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
   # visitor is kept, so a reconnect is told apart only in this process.
   def handle_event(:visitor_arrived, %{nickname: nickname}, ctx) do
     visitor_greeting = Map.get(ctx.config, "visitor_greeting")
-    render_if_present(:visitor_greeting, visitor_greeting, nickname, "private_notice", ctx)
+
+    case art(ctx.config) do
+      nil ->
+        render_if_present(:visitor_greeting, visitor_greeting, nickname, "private_notice", ctx)
+
+      art ->
+        welcome_visitor(art, visitor_greeting, nickname, ctx)
+    end
   end
 
   def handle_event(:user_left, %{nickname: nickname}, ctx) do
@@ -151,6 +184,41 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
     end
   end
 
+  # The same once-per-window as the visitor greeting it is drawn above, keyed
+  # on the pair, so a reconnect does not draw the picture twice.
+  @spec welcome_visitor(String.t(), String.t() | nil, String.t(), map()) ::
+          RetroHexChat.Bots.Capability.capability_result()
+  defp welcome_visitor(art, visitor_greeting, nickname, ctx) do
+    greeting = render_line(visitor_greeting, template_vars(nickname, ctx))
+    window_sec = repeat_window_sec(ctx.config)
+    key_content = "#{art}\n#{greeting}"
+
+    case record_delivery(
+           ctx.capability_state,
+           :visitor_greeting,
+           nickname,
+           ctx.channel,
+           key_content,
+           window_sec
+         ) do
+      :repeat ->
+        :ignore
+
+      {:ok, new_state} ->
+        outputs =
+          [
+            art_output(art, nickname)
+            | List.wrap(greeting && output(greeting, "private_notice", nickname))
+          ]
+
+        {:multi_output, outputs, new_state}
+    end
+  end
+
+  @spec art_output(String.t(), String.t()) :: map()
+  defp art_output(art, nickname),
+    do: Map.put(output(art, "private_notice", nickname), :content_format, "irc_art")
+
   @spec compose(String.t(), map(), String.t() | nil, [String.t()]) ::
           RetroHexChat.Bots.Capability.capability_result()
   defp compose(nickname, ctx, announcement, private) do
@@ -166,6 +234,7 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
         announcement
         |> announcement_outputs(met_before_or_not, nickname)
+        |> Kernel.++(art_outputs(art(ctx.config), nickname))
         |> Kernel.++(private_outputs(private, greeting_delivery, onboarding_delivery, nickname))
         |> emit()
     end
@@ -180,6 +249,10 @@ defmodule RetroHexChat.Bots.Capabilities.Greeter do
 
   defp announcement_outputs(content, :first_time, nickname),
     do: [output(content, "public", nickname)]
+
+  @spec art_outputs(String.t() | nil, String.t()) :: [map()]
+  defp art_outputs(nil, _nickname), do: []
+  defp art_outputs(art, nickname), do: [art_output(art, nickname)]
 
   @spec private_outputs([String.t()], String.t(), String.t(), String.t()) :: [map()]
   defp private_outputs([], _greeting_delivery, _onboarding_delivery, _nickname), do: []

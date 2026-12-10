@@ -176,13 +176,14 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Messages do
     }
   end
 
-  @spec notice_message(String.t(), String.t()) :: map()
-  def notice_message(author, content) do
+  @doc "A notice row, its text drawn as `content_format` says: an IRC line unless told otherwise."
+  @spec notice_message(String.t(), String.t(), String.t()) :: map()
+  def notice_message(author, content, content_format \\ "irc") do
     %{
       id: "notice-#{System.unique_integer([:positive])}",
       author: author,
       content: content,
-      content_format: "irc",
+      content_format: content_format,
       type: :notice,
       timestamp: DateTime.utc_now()
     }

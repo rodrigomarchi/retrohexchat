@@ -105,6 +105,7 @@ defmodule RetroHexChat.Commands.Parser do
       ["create" | _] -> preserved_args(raw_args, 2)
       ["set" | _] -> preserved_args(raw_args, 3)
       ["addcmd" | _] -> preserved_args(raw_args, 3)
+      ["art" | _] -> preserved_args(raw_args, 4)
       _ -> split_args(raw_args)
     end
   end

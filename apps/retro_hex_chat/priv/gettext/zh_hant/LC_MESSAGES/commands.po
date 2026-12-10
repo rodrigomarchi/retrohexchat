@@ -11,14 +11,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:776
+#: lib/retro_hex_chat/commands/handlers/bot.ex:886
 #, elixir-autogen, elixir-format
 msgid "  %{command_prefix}%{bot_name} %{trigger} — %{cmd_description_cmd_response}%{status}"
 msgstr ""
 "  %{command_prefix}%{bot_name} %{trigger} — "
 "%{cmd_description_cmd_response}%{status}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:873
+#: lib/retro_hex_chat/commands/handlers/bot.ex:983
 #, elixir-autogen, elixir-format
 msgid "  %{name} [%{status}] — %{description}"
 msgstr "  %{name} [%{status}] — %{description}"
@@ -33,52 +33,52 @@ msgstr "  %{nickname} [%{level}](由 %{added_by} 新增)"
 msgid "  (empty)"
 msgstr "  (空)"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:319
+#: lib/retro_hex_chat/commands/handlers/bot.ex:361
 #, elixir-autogen, elixir-format
 msgid "  Channels: %{channels_count}"
 msgstr "  頻道: %{channels_count}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:322
+#: lib/retro_hex_chat/commands/handlers/bot.ex:364
 #, elixir-autogen, elixir-format
 msgid "  Commands: %{commands_count}"
 msgstr "  指令: %{commands_count}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:314
+#: lib/retro_hex_chat/commands/handlers/bot.ex:356
 #, elixir-autogen, elixir-format
 msgid "  Cooldown: %{cooldown_ms}ms"
 msgstr "  冷卻: %{cooldown_ms}ms"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:318
+#: lib/retro_hex_chat/commands/handlers/bot.ex:360
 #, elixir-autogen, elixir-format
 msgid "  Created by: %{created_by}"
 msgstr "  建立者: %{created_by}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:893
+#: lib/retro_hex_chat/commands/handlers/bot.ex:1003
 #, elixir-autogen, elixir-format
 msgid "  Description: %{desc}"
 msgstr "  描述: %{desc}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:309
+#: lib/retro_hex_chat/commands/handlers/bot.ex:351
 #, elixir-autogen, elixir-format
 msgid "  Nickname: %{nickname}"
 msgstr "  暱稱: %{nickname}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:311
+#: lib/retro_hex_chat/commands/handlers/bot.ex:353
 #, elixir-autogen, elixir-format
 msgid "  Prefix: %{command_prefix}"
 msgstr "  前綴: %{command_prefix}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:310
+#: lib/retro_hex_chat/commands/handlers/bot.ex:352
 #, elixir-autogen, elixir-format
 msgid "  Status: %{status}"
 msgstr "  狀態: %{status}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:723
+#: lib/retro_hex_chat/commands/handlers/bot.ex:833
 #, elixir-autogen, elixir-format
 msgid "%{cap_name}.%{field} set to %{display}."
 msgstr "%{cap_name}.%{field} 已設為 %{display}。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:884
+#: lib/retro_hex_chat/commands/handlers/bot.ex:994
 #, elixir-autogen, elixir-format
 msgid "%{field}: %{errors}"
 msgstr "%{field}: %{errors}"
@@ -308,42 +308,42 @@ msgstr "/bio [<text>|clear]"
 msgid "/bio clear"
 msgstr "/bio clear"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:169
+#: lib/retro_hex_chat/commands/handlers/bot.ex:210
 #, elixir-autogen, elixir-format
 msgid "/bot <subcommand> [args]"
 msgstr "/bot <subcommand> [args]"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:184
+#: lib/retro_hex_chat/commands/handlers/bot.ex:225
 #, elixir-autogen, elixir-format
 msgid "/bot addcmd GreeterBot rules Read the #rules channel"
 msgstr "/bot addcmd GreeterBot rules Read the #rules channel"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:182
+#: lib/retro_hex_chat/commands/handlers/bot.ex:223
 #, elixir-autogen, elixir-format
 msgid "/bot create GreeterBot Welcomes new users"
 msgstr "/bot create GreeterBot Welcomes new users"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:188
+#: lib/retro_hex_chat/commands/handlers/bot.ex:230
 #, elixir-autogen, elixir-format
 msgid "/bot disable GreeterBot"
 msgstr "/bot disable GreeterBot"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:186
+#: lib/retro_hex_chat/commands/handlers/bot.ex:228
 #, elixir-autogen, elixir-format
 msgid "/bot info GreeterBot"
 msgstr "/bot info GreeterBot"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:183
+#: lib/retro_hex_chat/commands/handlers/bot.ex:224
 #, elixir-autogen, elixir-format
 msgid "/bot join GreeterBot #general"
 msgstr "/bot join GreeterBot #general"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:187
+#: lib/retro_hex_chat/commands/handlers/bot.ex:229
 #, elixir-autogen, elixir-format
 msgid "/bot list"
 msgstr "/bot list"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:185
+#: lib/retro_hex_chat/commands/handlers/bot.ex:226
 #, elixir-autogen, elixir-format
 msgid "/bot set GreeterBot greeting Welcome, {nickname}!"
 msgstr "/bot set GreeterBot greeting Welcome, {nickname}!"
@@ -1025,7 +1025,7 @@ msgstr "/whowas SomeUser"
 msgid "5:%{seconds}"
 msgstr "5: %{seconds}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:593
+#: lib/retro_hex_chat/commands/handlers/bot.ex:703
 #, elixir-autogen, elixir-format
 msgid "Action must be: warn, mute, or kick."
 msgstr "動作必須是:warn(警告)、mute(靜音)或 kick(踢出)。"
@@ -1229,12 +1229,12 @@ msgstr "設定"
 msgid "Configuration: [repeat] <seconds> <command>"
 msgstr "設定:[repeat] <seconds> <command>"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:458
+#: lib/retro_hex_chat/commands/handlers/bot.ex:568
 #, elixir-autogen, elixir-format
 msgid "Cooldown must be a number."
 msgstr "冷卻時間必須是數字。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:451
+#: lib/retro_hex_chat/commands/handlers/bot.ex:561
 #, elixir-autogen, elixir-format
 msgid "Cooldown set to %{ms}ms."
 msgstr "冷卻時間已設為 %{ms}ms。"
@@ -1258,7 +1258,7 @@ msgstr ""
 "支援以 $1-$9 表示位置參數,$nick 代表你的暱稱,$chan 代表目前頻道。\n"
 "最多 50 個別名。註冊使用者:會保存。訪客:僅限本次連線。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:171
+#: lib/retro_hex_chat/commands/handlers/bot.ex:212
 #, elixir-autogen, elixir-format
 msgid "Create, manage, and configure bots for your channels.\n"
 msgstr ""
@@ -1274,12 +1274,12 @@ msgstr "除錯資訊(連線、處理程序、記憶體)"
 msgid "Delete your nickname registration"
 msgstr "刪除你的暱稱註冊"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:464
+#: lib/retro_hex_chat/commands/handlers/bot.ex:574
 #, elixir-autogen, elixir-format
 msgid "Description updated."
 msgstr "描述已更新。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:293
+#: lib/retro_hex_chat/commands/handlers/bot.ex:335
 #, elixir-autogen, elixir-format
 msgid "Disabled"
 msgstr "已停用"
@@ -1326,7 +1326,7 @@ msgstr "持續時間:5m、1h、2d"
 msgid "Edit a user's note"
 msgstr "編輯使用者的備註"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:292
+#: lib/retro_hex_chat/commands/handlers/bot.ex:334
 #, elixir-autogen, elixir-format
 msgid "Enabled"
 msgstr "已啟用"
@@ -1336,12 +1336,12 @@ msgstr "已啟用"
 msgid "Factory reset — destroy all data except admin infrastructure"
 msgstr "恢復原廠設定——清除除管理基礎架構以外的所有資料"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:539
+#: lib/retro_hex_chat/commands/handlers/bot.ex:649
 #, elixir-autogen, elixir-format
 msgid "Farewell disabled."
 msgstr "已停用道別訊息。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:537
+#: lib/retro_hex_chat/commands/handlers/bot.ex:647
 #, elixir-autogen, elixir-format
 msgid "Farewell set to '%{farewell}'."
 msgstr "道別訊息已設為「%{farewell}」。"
@@ -1385,12 +1385,12 @@ msgstr "授予操作員身分"
 msgid "Grant voice to speak in +m"
 msgstr "授予在 +m 下發言的語音權限"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:494
+#: lib/retro_hex_chat/commands/handlers/bot.ex:604
 #, elixir-autogen, elixir-format
 msgid "Greeting disabled."
 msgstr "已停用歡迎訊息。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:495
+#: lib/retro_hex_chat/commands/handlers/bot.ex:605
 #, elixir-autogen, elixir-format
 msgid "Greeting set to '%{greeting}'."
 msgstr "歡迎訊息已設為「%{greeting}」。"
@@ -1415,7 +1415,7 @@ msgstr "沒有設定頻道模式的權限"
 msgid "Invalid channel name. Channel names must start with #"
 msgstr "無效的頻道名稱。頻道名稱必須以 # 開頭"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:454
+#: lib/retro_hex_chat/commands/handlers/bot.ex:564
 #, elixir-autogen, elixir-format
 msgid "Invalid cooldown value."
 msgstr "無效的冷卻時間值。"
@@ -1430,7 +1430,7 @@ msgstr "無效的位置:%{string_trim_rest}。必須是數字。"
 msgid "Invalid positions. Must be numbers."
 msgstr "無效的位置。必須是數字。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:441
+#: lib/retro_hex_chat/commands/handlers/bot.ex:551
 #, elixir-autogen, elixir-format
 msgid "Invalid prefix."
 msgstr "無效的前綴。"
@@ -1531,7 +1531,7 @@ msgstr ""
 "將自己標示為暫時離開,並可附上訊息顯示在 /whois 中。\n"
 "加上訊息:將你設為離開。不加參數:清除你的離開狀態,並標示你已回來。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:565
+#: lib/retro_hex_chat/commands/handlers/bot.ex:675
 #, elixir-autogen, elixir-format
 msgid "Mention response updated."
 msgstr "提及回應已更新。"
@@ -1629,7 +1629,7 @@ msgstr "暱稱太長(最多 16 個字元)"
 msgid "No MOTD has been set."
 msgstr "尚未設定 MOTD。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:871
+#: lib/retro_hex_chat/commands/handlers/bot.ex:981
 #, elixir-autogen, elixir-format
 msgid "No description"
 msgstr "無描述"
@@ -1655,12 +1655,12 @@ msgstr "通知內容"
 msgid "Notices are always routed to the active window."
 msgstr "通知一律會導向目前使用中的視窗。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:870
+#: lib/retro_hex_chat/commands/handlers/bot.ex:980
 #, elixir-autogen, elixir-format
 msgid "OFF"
 msgstr "關"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:870
+#: lib/retro_hex_chat/commands/handlers/bot.ex:980
 #, elixir-autogen, elixir-format
 msgid "ON"
 msgstr "開"
@@ -1732,12 +1732,12 @@ msgstr "權限不足:你必須是伺服器管理員。"
 msgid "Permission denied: you must be a server operator."
 msgstr "權限不足:你必須是伺服器管理員/操作員。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:438
+#: lib/retro_hex_chat/commands/handlers/bot.ex:548
 #, elixir-autogen, elixir-format
 msgid "Prefix set to '%{value}'."
 msgstr "前綴已設定為「%{value}」。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:303
+#: lib/retro_hex_chat/commands/handlers/bot.ex:345
 #, elixir-autogen, elixir-format
 msgid "Process: Not running"
 msgstr "程序:未執行"
@@ -2159,7 +2159,7 @@ msgstr "子指令:列表、新增、移除、清除"
 msgid "Subcommand: list, add, remove, move, clear"
 msgstr "子指令:列表、新增、移除、移動、清除"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:172
+#: lib/retro_hex_chat/commands/handlers/bot.ex:213
 #, elixir-autogen, elixir-format
 msgid "Subcommands: create, destroy, list, info, join, part, enable, disable, "
 msgstr "子指令:create、destroy、list、info、join、part、enable、disable、"
@@ -2263,7 +2263,7 @@ msgstr "未知的 /notify 子指令。請使用:add、remove、edit、list"
 msgid "Unknown admin subcommand: %{subcmd}. Try: server, user, channel, ns, cs, debug, log, turn, nuke"
 msgstr "未知的管理員子命令: %{subcmd}. 嘗試:服務器、用戶、頻道、ns、cs、調試、日誌、轉彎、核子"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:663
+#: lib/retro_hex_chat/commands/handlers/bot.ex:773
 #, elixir-autogen, elixir-format
 msgid "Unknown setting '%{key}'. Valid: %{settings}"
 msgstr "未知的設定「%{key}」。有效值:%{settings}"
@@ -2273,7 +2273,7 @@ msgstr "未知的設定「%{key}」。有效值:%{settings}"
 msgid "Unknown user mode: %{flag}"
 msgstr "未知的使用者模式:%{flag}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:298
+#: lib/retro_hex_chat/commands/handlers/bot.ex:340
 #, elixir-autogen, elixir-format
 msgid "Uptime stats: %{state_stats_messages_handled} msgs handled"
 msgstr "運作時間統計:已處理 %{state_stats_messages_handled} 則訊息"
@@ -2673,7 +2673,7 @@ msgstr "發言/語音"
 msgid "Wallops sent."
 msgstr "已發送 Wallops。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:177
+#: lib/retro_hex_chat/commands/handlers/bot.ex:218
 #, elixir-autogen, elixir-format
 msgid "Without arguments, opens the Bot Management dialog (admins) or shows bot list."
 msgstr "不帶參數時，會開啟機器人管理對話框（管理員）或顯示機器人列表。"
@@ -2749,93 +2749,94 @@ msgstr "你必須通過 NickServ 身分驗證才能使用此指令"
 msgid "You must be the channel owner to use this command"
 msgstr "你必須是頻道擁有者才能使用此指令"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:425
-#: lib/retro_hex_chat/commands/handlers/bot.ex:428
+#: lib/retro_hex_chat/commands/handlers/bot.ex:467
+#: lib/retro_hex_chat/commands/handlers/bot.ex:470
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{message}"
 msgstr "[BotService] %{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:761
+#: lib/retro_hex_chat/commands/handlers/bot.ex:871
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{name} has no custom commands."
 msgstr "[BotService] %{name} 沒有自訂指令。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:407
+#: lib/retro_hex_chat/commands/handlers/bot.ex:449
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' %{action}."
 msgstr "[BotService] 機器人「%{name}」%{action}。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:276
+#: lib/retro_hex_chat/commands/handlers/bot.ex:318
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' destroyed."
 msgstr "[BotService] 機器人「%{name}」已銷毀。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:362
+#: lib/retro_hex_chat/commands/handlers/bot.ex:404
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' is already in %{channel}."
 msgstr "[BotService] 機器人「%{name}」已經在 %{channel} 中。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:354
+#: lib/retro_hex_chat/commands/handlers/bot.ex:396
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' joined %{channel}."
 msgstr "[BotService] 機器人「%{name}」加入了 %{channel}。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:384
+#: lib/retro_hex_chat/commands/handlers/bot.ex:426
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' left %{channel}."
 msgstr "[BotService] 機器人「%{name}」離開了 %{channel}。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:115
-#: lib/retro_hex_chat/commands/handlers/bot.ex:235
-#: lib/retro_hex_chat/commands/handlers/bot.ex:270
-#: lib/retro_hex_chat/commands/handlers/bot.ex:284
-#: lib/retro_hex_chat/commands/handlers/bot.ex:339
-#: lib/retro_hex_chat/commands/handlers/bot.ex:375
-#: lib/retro_hex_chat/commands/handlers/bot.ex:396
-#: lib/retro_hex_chat/commands/handlers/bot.ex:419
-#: lib/retro_hex_chat/commands/handlers/bot.ex:749
-#: lib/retro_hex_chat/commands/handlers/bot.ex:791
-#: lib/retro_hex_chat/commands/handlers/bot.ex:825
+#: lib/retro_hex_chat/commands/handlers/bot.ex:116
+#: lib/retro_hex_chat/commands/handlers/bot.ex:277
+#: lib/retro_hex_chat/commands/handlers/bot.ex:312
+#: lib/retro_hex_chat/commands/handlers/bot.ex:326
+#: lib/retro_hex_chat/commands/handlers/bot.ex:381
+#: lib/retro_hex_chat/commands/handlers/bot.ex:417
+#: lib/retro_hex_chat/commands/handlers/bot.ex:438
+#: lib/retro_hex_chat/commands/handlers/bot.ex:461
+#: lib/retro_hex_chat/commands/handlers/bot.ex:530
+#: lib/retro_hex_chat/commands/handlers/bot.ex:859
+#: lib/retro_hex_chat/commands/handlers/bot.ex:901
+#: lib/retro_hex_chat/commands/handlers/bot.ex:935
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' not found."
 msgstr "[BotService] 未找到機器人「%{name}」。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:308
+#: lib/retro_hex_chat/commands/handlers/bot.ex:350
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot Info: %{name}"
 msgstr "[BotService] 機器人資訊：%{name}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:863
+#: lib/retro_hex_chat/commands/handlers/bot.ex:973
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bots:"
 msgstr "[BotService] 機器人:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:834
+#: lib/retro_hex_chat/commands/handlers/bot.ex:944
 #, elixir-autogen, elixir-format
 msgid "[BotService] Command '%{trigger}' removed from %{name}."
 msgstr "[BotService] 已從 %{name} 移除指令「%{trigger}」。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:803
+#: lib/retro_hex_chat/commands/handlers/bot.ex:913
 #, elixir-autogen, elixir-format
 msgid "[BotService] Command '%{trigger}' set for %{name}."
 msgstr "[BotService] 已為 %{name} 設定指令「%{trigger}」。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:767
+#: lib/retro_hex_chat/commands/handlers/bot.ex:877
 #, elixir-autogen, elixir-format
 msgid "[BotService] Commands for %{bot_name}:"
 msgstr "[BotService] %{bot_name} 的指令:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:813
+#: lib/retro_hex_chat/commands/handlers/bot.ex:923
 #, elixir-autogen, elixir-format
 msgid "[BotService] Failed to add command '%{trigger}': %{message}"
 msgstr "[BotService] 新增指令「%{trigger}」失敗:%{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:225
+#: lib/retro_hex_chat/commands/handlers/bot.ex:267
 #, elixir-autogen, elixir-format
 msgid "[BotService] Failed to create bot: %{message}"
 msgstr "[BotService] 建立機器人失敗:%{message}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:859
+#: lib/retro_hex_chat/commands/handlers/bot.ex:969
 #, elixir-autogen, elixir-format
 msgid "[BotService] No bots configured."
 msgstr "[BotService] 尚未設定任何機器人。"
@@ -2869,12 +2870,6 @@ msgstr "[NickServ] %{nickname}:註冊時間 %{registered_at},已識別:%{identif
 #, elixir-autogen, elixir-format
 msgid "server, user, channel, ns, cs, debug, log, turn, or nuke"
 msgstr "伺服器、使用者、頻道、ns、cs、除錯、日誌、turn 或 nuke"
-
-#: lib/retro_hex_chat/commands/handlers/bot.ex:176
-#, elixir-autogen, elixir-format
-msgid "set, commands, addcmd, delcmd, help.\n"
-msgstr ""
-"set、commands、addcmd、delcmd、help。\n"
 
 #: lib/retro_hex_chat/commands/handlers/lobby.ex:67
 #, elixir-autogen, elixir-format
@@ -3045,7 +3040,7 @@ msgstr "用法：/ns revoke-device <id|all>"
 msgid "You must be identified to manage trusted terminals."
 msgstr "你必須先通過身分驗證，才能管理信任的終端。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:260
+#: lib/retro_hex_chat/commands/handlers/bot.ex:302
 #: lib/retro_hex_chat/commands/handlers/ns.ex:353
 #, elixir-autogen, elixir-format
 msgid "never"
@@ -3056,57 +3051,57 @@ msgstr "從未"
 msgid "unknown"
 msgstr "未知"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:256
+#: lib/retro_hex_chat/commands/handlers/bot.ex:298
 #, elixir-autogen, elixir-format
 msgid "  %{id} | %{channel} | %{url} | last checked: %{when}"
 msgstr "  %{id} | %{channel} | %{url} | 上次檢查：%{when}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:250
+#: lib/retro_hex_chat/commands/handlers/bot.ex:292
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{name} carries no feeds."
 msgstr "[BotService]%{name}搭載沒有feeds."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:243
+#: lib/retro_hex_chat/commands/handlers/bot.ex:285
 #, elixir-autogen, elixir-format
 msgid "[BotService] %{reason}"
 msgstr "[BotService] %{reason}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:105
+#: lib/retro_hex_chat/commands/handlers/bot.ex:106
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feed '%{id}' removed from %{name}."
 msgstr "[BotService] Feed '%{id}' 從%{name}中移除."
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:95
+#: lib/retro_hex_chat/commands/handlers/bot.ex:96
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feed added to %{name}: %{url} → %{channel}"
 msgstr "[BotService] 已將訂閱源新增到 %{name}: %{url} → %{channel}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:264
+#: lib/retro_hex_chat/commands/handlers/bot.ex:306
 #, elixir-autogen, elixir-format
 msgid "[BotService] Feeds for %{name}:"
 msgstr "[BotService] Feeds用於%{name}:"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:698
+#: lib/retro_hex_chat/commands/handlers/bot.ex:808
 #, elixir-autogen, elixir-format
 msgid "%{field} must be one of: %{modes}."
 msgstr "%{field} 必須是以下之一：%{modes}。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:524
+#: lib/retro_hex_chat/commands/handlers/bot.ex:634
 #, elixir-autogen, elixir-format
 msgid "Onboarding line %{key} cleared."
 msgstr "新人引導訊息 %{key} 已清除。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:525
+#: lib/retro_hex_chat/commands/handlers/bot.ex:635
 #, elixir-autogen, elixir-format
 msgid "Onboarding line %{key} set to '%{line}'."
 msgstr "新人引導訊息 %{key} 已設為 '%{line}'。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:504
+#: lib/retro_hex_chat/commands/handlers/bot.ex:614
 #, elixir-autogen, elixir-format
 msgid "Public greeting disabled."
 msgstr "已停用公開問候。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:505
+#: lib/retro_hex_chat/commands/handlers/bot.ex:615
 #, elixir-autogen, elixir-format
 msgid "Public greeting set to '%{greeting}'."
 msgstr "已將公開問候設為 '%{greeting}'。"
@@ -3486,12 +3481,12 @@ msgstr ""
 "指定模式即可玩該模式，而不是標準遊戲。\n"
 "需求：已註冊且已識別身分的暱稱。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:515
+#: lib/retro_hex_chat/commands/handlers/bot.ex:625
 #, elixir-autogen, elixir-format
 msgid "The bot will greet visitors with '%{greeting}'."
 msgstr "機器人會用「%{greeting}」歡迎訪客。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:514
+#: lib/retro_hex_chat/commands/handlers/bot.ex:624
 #, elixir-autogen, elixir-format
 msgid "The bot will not greet visitors."
 msgstr "機器人不會歡迎訪客。"
@@ -3512,7 +3507,7 @@ msgstr "語言：%{codes}"
 msgid "Set the language the channel is spoken in (code|none)"
 msgstr "設定頻道使用的語言（代碼|none）"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:483
+#: lib/retro_hex_chat/commands/handlers/bot.ex:593
 #: lib/retro_hex_chat/commands/handlers/cs.ex:270
 #, elixir-autogen, elixir-format
 msgid "Unknown language: %{code}. Languages: %{codes}"
@@ -3538,27 +3533,27 @@ msgstr "[ChanServ] %{channel} 使用的語言是 %{language}（%{code}）。"
 msgid "[ChanServ] %{channel} no longer has a language."
 msgstr "[ChanServ] %{channel} 已不再設定語言。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:315
+#: lib/retro_hex_chat/commands/handlers/bot.ex:357
 #, elixir-autogen, elixir-format
 msgid "  Language: %{language}"
 msgstr "  語言：%{language}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:471
+#: lib/retro_hex_chat/commands/handlers/bot.ex:581
 #, elixir-autogen, elixir-format
 msgid "%{name} no longer has a language."
 msgstr "%{name} 已不再設定語言。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:475
+#: lib/retro_hex_chat/commands/handlers/bot.ex:585
 #, elixir-autogen, elixir-format
 msgid "%{name} speaks %{language} (%{code})."
 msgstr "%{name} 使用 %{language}（%{code}）。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:489
+#: lib/retro_hex_chat/commands/handlers/bot.ex:599
 #, elixir-autogen, elixir-format
 msgid "The language could not be saved."
 msgstr "無法儲存語言。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:316
+#: lib/retro_hex_chat/commands/handlers/bot.ex:358
 #, elixir-autogen, elixir-format
 msgid "none"
 msgstr "無"
@@ -3623,7 +3618,7 @@ msgstr "[ChanServ] %{channel} 已不再設定分類。"
 msgid "[ChanServ] Unknown category: %{code}. Categories: %{codes}"
 msgstr "[ChanServ] 未知分類：%{code}。分類：%{codes}"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:658
+#: lib/retro_hex_chat/commands/handlers/bot.ex:768
 #, elixir-autogen, elixir-format
 msgid "%{setting} must be on or off."
 msgstr "%{setting} 必須設為開或關。"
@@ -3633,7 +3628,7 @@ msgstr "%{setting} 必須設為開或關。"
 msgid "Write the channel name after the #."
 msgstr "請在 # 後面寫上頻道名稱。"
 
-#: lib/retro_hex_chat/commands/handlers/bot.ex:219
+#: lib/retro_hex_chat/commands/handlers/bot.ex:261
 #, elixir-autogen, elixir-format
 msgid "[BotService] Bot '%{name}' created."
 msgstr "[BotService] 機器人「%{name}」已建立。"
@@ -3669,3 +3664,43 @@ msgstr ""
 "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\n"
 "Channel name must start with #, max 50 characters, no spaces.\n"
 "Max 10 channels at once. Password required if channel has +k mode set."
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:227
+#, elixir-autogen, elixir-format
+msgid "/bot art GreeterBot #general 1 |\\c04 ( welcome ) "
+msgstr "/bot art GreeterBot #general 1 |\\c04 ( welcome ) "
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:148
+#, elixir-autogen, elixir-format
+msgid "[BotService] %{name} draws no picture in %{channel} now."
+msgstr "[BotService] %{name} 現在不再於 %{channel} 繪製圖片。"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:499
+#, elixir-autogen, elixir-format
+msgid "[BotService] A picture's line holds at most %{max} characters."
+msgstr "[BotService] 圖片的每一行最多可有 %{max} 個字元。"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:485
+#, elixir-autogen, elixir-format
+msgid "[BotService] A picture's line is numbered from 1 to %{max}."
+msgstr "[BotService] 圖片的行號範圍為 1 到 %{max}。"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:534
+#, elixir-autogen, elixir-format
+msgid "[BotService] Bot '%{name}' is not in %{channel}: /bot join it first."
+msgstr "[BotService] 機器人「%{name}」不在 %{channel}:/bot 請先讓它加入。"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:164
+#, elixir-autogen, elixir-format
+msgid "[BotService] Line %{number} of %{name}'s picture in %{channel} set."
+msgstr "[BotService] 已設定 %{channel} 中 %{name} 圖片的第 %{number} 行。"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:177
+#, elixir-autogen, elixir-format
+msgid "[BotService] Usage: /bot art <bot> <channel> <line 1-%{max}> |<text>, or /bot art <bot> <channel> clear"
+msgstr "[BotService] 用法:/bot art <bot> <channel> <line 1-%{max}> |<text>,或 /bot art <bot> <channel> clear"
+
+#: lib/retro_hex_chat/commands/handlers/bot.ex:217
+#, elixir-autogen, elixir-format
+msgid "set, art, commands, addcmd, delcmd, help.\n"
+msgstr "set、art、commands、addcmd、delcmd、help。"

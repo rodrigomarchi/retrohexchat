@@ -744,7 +744,7 @@ included, is joined explicitly.
 /bot set Pixel farewell none
 /bot set Pixel mention_response \c12\b[Pixel]\o Player {nickname} has entered the chat. \c10!games\o for the catalogue — open the Games menu to start a session.
 
-/bot addcmd Pixel games \c12\b[Pixel]\o \c1018 classics\o: DOOM shareware, Freedoom 1 & 2, FreeDM, LibreQuake, Chex Quest, HacX, REKKR, Quake and Quake II shareware, Wolfenstein 3D, Half-Life Uplink, and six ScummVM adventures. All WebAssembly, all in your browser.
+/bot addcmd Pixel games \c12\b[Pixel]\o \c1018 classics\o: DOOM shareware, Freedoom 1 & 2, FreeDM, LibreQuake, Chex Quest, HacX, REKKR, Quake shareware, the Quake II Demo, Wolfenstein 3D, Half-Life Uplink, and six ScummVM adventures. All WebAssembly, all in your browser.
 /bot addcmd Pixel controls \c12\b[Pixel]\o \c10Keyboard and mouse\o for the shooters, keyboard for the adventures. Gamepads work. Each game's help screen has the bindings.
 /bot addcmd Pixel scummvm \c12\b[Pixel]\o Beneath a Steel Sky, Drascula, Dreamweb, Flight of the Amazon Queen, Lure of the Temptress, Soltys — \c10six full adventures\o, no install.
 /bot addcmd Pixel amiga \c12\b[Pixel]\o The Amiga channels of IRC hold sixty-four people between them, {nickname}. The whole retro scene's biggest room has eighty-three. \c10We can do better\o than that here.
@@ -769,6 +769,22 @@ included, is joined explicitly.
 /bot join Pixel #scummvm-fotaq
 /bot join Pixel #scummvm-lure
 /bot join Pixel #scummvm-soltys
+# Each room's picture: drawn above Pixel's welcome, privately, for whoever
+# arrives — a visitor every time, a member with the welcome. One numbered line
+# per command; everything after the | is the line as drawn, its colours as
+# escapes. A black panel 36 columns wide, so a phone shows it whole.
+/bot art Pixel #doom-shareware 1 |\c01,01                                    \o
+/bot art Pixel #doom-shareware 2 |\c01,01 \c08,08      \c01,01   \c08,08     \c01,01   \c08,08     \c01,01  \c08,08  \c01,01     \c08,08  \c01,01  \o
+/bot art Pixel #doom-shareware 3 |\c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08  \c01,01   \c08,08  \c01,01 \c08,08   \c01,01   \c08,08   \c01,01  \o
+/bot art Pixel #doom-shareware 4 |\c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01   \c07,07  \c01,01 \c07,07  \c01,01 \c07,07 \c01,01 \c07,07 \c01,01 \c07,07  \c01,01  \o
+/bot art Pixel #doom-shareware 5 |\c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01   \c04,04  \c01,01 \c04,04  \c01,01  \c04,04 \c01,01  \c04,04  \c01,01  \o
+/bot art Pixel #doom-shareware 6 |\c01,01 \c05,05      \c01,01   \c05,05     \c01,01   \c05,05     \c01,01  \c05,05  \c01,01     \c05,05  \c01,01  \o
+/bot art Pixel #doom-shareware 7 |\c01,01  \c04,04 \c01,01   \c07,07 \c01,01  \c04,04 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \c04,04 \c01,01  \c07,07 \c01,01    \c04,04 \c01,01  \c07,07 \c01,01   \o
+/bot art Pixel #doom-shareware 8 |\c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c07,07 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c05,05 \c04,04 \c01,01 \c04,04 \c07,07 \c04,04 \c05,05 \c01,01 \o
+/bot art Pixel #doom-shareware 9 |\c01,01                                    \o
+/bot art Pixel #doom-shareware 10 |\c15,01       KNEE-DEEP IN THE DEAD        \o
+/bot art Pixel #doom-shareware 11 |\c14,01  nine levels · 1993 · id Software  \o
+/bot art Pixel #doom-shareware 12 |\c01,01                                    \o
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro

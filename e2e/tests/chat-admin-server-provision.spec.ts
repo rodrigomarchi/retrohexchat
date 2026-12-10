@@ -2,6 +2,7 @@
  * @section M - Admin, Server Operations, Bots
  * @flow M21 [done] The production provisioning script runs end to end with every line accepted by the Admin Console
  * @flow M22 [done] A newcomer joining a provisioned channel is greeted, and every advertised bot trigger answers
+ * @flow M54 [done] A visitor opening a provisioned room with a picture (#doom-shareware) is drawn it as text art above the bot's welcome, for their eyes only, on a desktop and on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -17,6 +18,7 @@ import {
   newSignedInUser,
 } from "../helpers/chatUsers";
 import { shot } from "../helpers/screenshots";
+import { channelPath } from "../helpers/urls";
 
 /**
  * Runs docs/provisioning/en.md the way an operator does — paste the block
@@ -67,6 +69,26 @@ function commandLines(script: string): string[] {
     .split("\n")
     .map((l) => l.trim())
     .filter((l) => l.startsWith("/"));
+}
+
+/** Opens a channel's address without an account, as a visitor arriving from a link. */
+async function openAsVisitor(page: Page, channel: string) {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("retro_hex_chat_tips_suppressed", "true");
+    } catch {
+      /* localStorage unavailable — the tips only overlay, they do not block */
+    }
+  });
+  await page.goto(channelPath(channel));
+  await page.waitForFunction(
+    () =>
+      !!document
+        .querySelector("[data-phx-main]")
+        ?.classList.contains("phx-connected"),
+    { timeout: 10_000 },
+  );
+  await expect(page.getByTestId("visitor-composer")).toBeVisible();
 }
 
 async function runInConsole(page: Page, input: string) {
@@ -182,6 +204,60 @@ test.describe("server provisioning script", () => {
       expect(transcript).toContain("dice.default_notation");
     } finally {
       await closeUsers([admin]);
+    }
+  });
+
+  test("a visitor is drawn the room's picture above its welcome (M54)", async ({
+    browser,
+  }) => {
+    const member = await newSignedInUser(browser, "doomer");
+    const desktopCtx = await browser.newContext();
+    const desktop = await desktopCtx.newPage();
+    const phoneCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+    });
+    const phone = await phoneCtx.newPage();
+
+    try {
+      await member.chat.sendMessage("/join #doom-shareware");
+      await member.chat.expectTabVisible("#doom-shareware");
+      // A member arriving is drawn it too, once, with the welcome.
+      const memberArt = member.page
+        .getByTestId("chat-message-list")
+        .locator("pre.irc-art");
+      await expect(memberArt).toHaveCount(1);
+      await expect(memberArt).toContainText("KNEE-DEEP IN THE DEAD");
+      await shot(member.page, "doom-art-member");
+
+      for (const [page, name] of [
+        [desktop, "doom-art-desktop"],
+        [phone, "doom-art-phone"],
+      ] as const) {
+        await openAsVisitor(page, "#doom-shareware");
+        const list = page.getByTestId("chat-message-list");
+
+        // The picture, as a block of text art, then Pixel's line for visitors.
+        const art = list.locator("pre.irc-art").last();
+        await expect(art).toContainText("KNEE-DEEP IN THE DEAD");
+        // Its letters are painted cells, in DOOM's yellow.
+        await expect(art.locator(".irc-bg-8").first()).toBeVisible();
+        await expect(list).toContainText("You're watching #doom-shareware");
+        await art.scrollIntoViewIfNeeded();
+        await shot(page, name);
+
+        // The panel fits the screen: nothing of it is cut at the right edge.
+        const box = await art.boundingBox();
+        const width = page.viewportSize()!.width;
+        expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      }
+
+      // For the visitor's eyes only: the member in the room is not drawn it again.
+      await expect(memberArt).toHaveCount(1);
+    } finally {
+      await desktopCtx.close();
+      await phoneCtx.close();
+      await closeUsers([member]);
     }
   });
 

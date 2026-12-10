@@ -109,6 +109,15 @@ defmodule RetroHexChat.Bots.Server do
     GenServer.cast(via(bot_nickname), {:reload_commands, commands})
   end
 
+  @doc """
+  Hands the running bot what its capabilities read differently in one room,
+  read from the database. A room it does not stand in is left alone.
+  """
+  @spec put_channel_overrides(String.t(), String.t(), map()) :: :ok
+  def put_channel_overrides(bot_nickname, channel_name, overrides) do
+    GenServer.cast(via(bot_nickname), {:put_channel_overrides, channel_name, overrides})
+  end
+
   @spec set_enabled(String.t(), boolean()) :: :ok
   def set_enabled(bot_nickname, enabled) do
     GenServer.call(via(bot_nickname), {:set_enabled, enabled})
@@ -245,6 +254,19 @@ defmodule RetroHexChat.Bots.Server do
   @impl true
   def handle_cast({:reload_commands, commands}, state) do
     {:noreply, %{state | custom_commands: commands}}
+  end
+
+  def handle_cast({:put_channel_overrides, channel_name, overrides}, state) do
+    case Map.fetch(state.channels, channel_name) do
+      {:ok, channel} ->
+        channels =
+          Map.put(state.channels, channel_name, %{channel | capability_overrides: overrides})
+
+        {:noreply, %{state | channels: channels}}
+
+      :error ->
+        {:noreply, state}
+    end
   end
 
   @impl true

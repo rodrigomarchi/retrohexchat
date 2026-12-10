@@ -157,6 +157,23 @@ defmodule RetroHexChat.Bots.Queries do
     :ok
   end
 
+  @doc "The bot's configuration for one room it stands in, or `nil` when it does not."
+  @spec get_channel_config(integer(), String.t()) :: BotChannelConfig.t() | nil
+  def get_channel_config(bot_id, channel_name) do
+    BotChannelConfig
+    |> where(bot_id: ^bot_id, channel_name: ^channel_name)
+    |> Repo.one()
+  end
+
+  @doc "Replaces what the bot's capabilities read differently in that one room."
+  @spec put_capability_overrides(BotChannelConfig.t(), map()) ::
+          {:ok, BotChannelConfig.t()} | {:error, Ecto.Changeset.t()}
+  def put_capability_overrides(%BotChannelConfig{} = config, overrides) do
+    config
+    |> BotChannelConfig.changeset(%{capability_overrides: overrides})
+    |> Repo.update()
+  end
+
   @doc "A bot's channel configuration. Bounded for the same reason as `list_bots/0`."
   @spec list_channel_configs(integer()) :: [BotChannelConfig.t()]
   def list_channel_configs(bot_id) do

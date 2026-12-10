@@ -75,12 +75,14 @@ defmodule RetroHexChat.Chat.Content.IrcArt do
     end
   end
 
-  # The lines as written, without the blank ones a paste leaves at the end.
+  # The lines as written, without the blank ones a paste leaves at the end. A
+  # row of spaces painted a background colour is not blank: it is the bottom of
+  # a picture, so only a line with nothing but whitespace in it is dropped.
   defp lines(content) do
     content
     |> String.split(~r/\r\n|\r|\n/)
     |> Enum.reverse()
-    |> Enum.drop_while(&(String.trim(Formatter.visible_text(&1)) == ""))
+    |> Enum.drop_while(&(String.trim(&1) == ""))
     |> Enum.reverse()
   end
 end

@@ -19,10 +19,11 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
 
   alias RetroHexChat.Bots.Capabilities.Trivia.QuestionBank
   alias RetroHexChat.Channels.Categories
+  alias RetroHexChat.Chat.Content.IrcArt
   alias RetroHexChat.Chat.{Formatter, IrcEscapes}
   alias RetroHexChat.Commands.Handlers.Bot
   alias RetroHexChat.Commands.Handlers.Cs
-  alias RetroHexChat.Commands.Registry
+  alias RetroHexChat.Commands.{Parser, Registry}
   alias RetroHexChat.Games.RoomFacts
   alias RetroHexChat.Locales
 
@@ -405,7 +406,7 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
       # create/set/addcmd/join all carry the bot name in the same position.
       names =
         for ["bot", verb, name | _] <- parsed,
-            verb in ~w(create set addcmd join part info),
+            verb in ~w(create set addcmd join part info art),
             uniq: true,
             do: name
 
@@ -439,13 +440,71 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
 
       referenced =
         for ["bot", verb, name | _] <- parsed,
-            verb in ~w(set addcmd join info),
+            verb in ~w(set addcmd join info art),
             uniq: true,
             do: name
 
       assert referenced -- created == [],
              "#{Path.basename(path)} configures bots it never creates: " <>
                inspect(referenced -- created)
+    end
+  end
+
+  # A room's picture is drawn by the bot that greets there, so the bot must be in
+  # the room before its first line (`/bot art` refuses a room the bot is not
+  # in), and the picture must fit a phone and the chat's text-art block.
+  @art_columns 40
+
+  test "every room's picture is drawn by a bot already in it, and fits a phone",
+       %{scripts: scripts} do
+    for path <- scripts do
+      {_body, lines, parsed} = read(path)
+      file = Path.basename(path)
+
+      {_joined, misplaced} =
+        Enum.reduce(parsed, {MapSet.new(), []}, fn
+          ["bot", "join", bot, chan | _], {joined, bad} ->
+            {MapSet.put(joined, {bot, String.downcase(chan)}), bad}
+
+          ["bot", "art", bot, chan | _], {joined, bad} ->
+            if MapSet.member?(joined, {bot, String.downcase(chan)}),
+              do: {joined, bad},
+              else: {joined, [{bot, chan} | bad]}
+
+          _other, acc ->
+            acc
+        end)
+
+      assert misplaced == [],
+             "#{file}: /bot art before the bot joins the room: #{inspect(Enum.uniq(misplaced))}"
+
+      pictures =
+        lines
+        |> Enum.filter(&String.starts_with?(&1, "/bot art "))
+        |> Enum.map(&Parser.parse/1)
+        |> Enum.group_by(
+          fn {:command, "bot", ["art", bot, chan | _]} -> {bot, chan} end,
+          fn {:command, "bot", ["art", _bot, _chan, n, "|" <> text]} ->
+            {String.to_integer(n), IrcEscapes.decode(text)}
+          end
+        )
+
+      for {{bot, chan}, numbered} <- pictures do
+        numbers = Enum.map(numbered, &elem(&1, 0))
+
+        assert numbers == Enum.to_list(1..length(numbers)),
+               "#{file}: #{bot}'s picture in #{chan} is not numbered 1, 2, 3…: #{inspect(numbers)}"
+
+        assert length(numbers) <= IrcArt.max_lines()
+
+        wide =
+          for {n, text} <- numbered,
+              String.length(Formatter.visible_text(text)) > @art_columns,
+              do: n
+
+        assert wide == [],
+               "#{file}: #{bot}'s picture in #{chan} is wider than #{@art_columns} columns on lines #{inspect(wide)}"
+      end
     end
   end
 

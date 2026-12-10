@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers do
   defdelegate system_message(content), to: __MODULE__.Messages
   defdelegate error_message(content), to: __MODULE__.Messages
   defdelegate service_message(author, content), to: __MODULE__.Messages
-  defdelegate notice_message(author, content), to: __MODULE__.Messages
+  defdelegate notice_message(author, content, content_format \\ "irc"), to: __MODULE__.Messages
   defdelegate push_status_message(socket, content, type), to: __MODULE__.Messages
   defdelegate system_event(socket, content), to: __MODULE__.Messages
   defdelegate error_event(socket, content), to: __MODULE__.Messages

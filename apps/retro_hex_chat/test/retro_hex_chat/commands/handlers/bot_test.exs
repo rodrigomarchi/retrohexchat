@@ -4,7 +4,7 @@ defmodule RetroHexChat.Commands.Handlers.BotTest do
   @moduletag :integration
 
   alias RetroHexChat.Bots.Capabilities.Greeter
-  alias RetroHexChat.Bots.{Queries, Registry, Supervisor}
+  alias RetroHexChat.Bots.{Lifecycle, Queries, Registry, Supervisor}
   alias RetroHexChat.Commands.Handlers.Bot
   alias RetroHexChat.Jobs.RSSPollWorker
   alias RetroHexChat.Topics
@@ -177,6 +177,87 @@ defmodule RetroHexChat.Commands.Handlers.BotTest do
         |> Enum.find(&(&1.trigger == "alert"))
 
       assert cmd.response == @colour <> "04" <> @bold <> "Alert" <> @reset <> " {nickname}"
+    end
+  end
+
+  describe "execute art — a room's picture, a line at a time" do
+    alias RetroHexChat.Commands.Parser
+
+    setup do
+      Bot.execute(["create", "BotCmdTest"], @admin_ctx)
+      bot = Queries.get_bot_by_name("BotCmdTest")
+      {:ok, _} = Queries.add_channel_config(bot.id, "#wire")
+      {:ok, bot: bot}
+    end
+
+    defp art_args(line) do
+      {:command, "bot", args} = Parser.parse(line)
+      args
+    end
+
+    defp greeter_overrides(bot),
+      do: Queries.get_channel_config(bot.id, "#wire").capability_overrides["greeter"]
+
+    test "a script line keeps its spaces and decodes its colours", %{bot: bot} do
+      args = art_args("/bot art BotCmdTest #wire 2 |\\c04,01  ██  ██  \\o")
+
+      assert {:ok, :system, %{content: content}} = Bot.execute(args, @admin_ctx)
+      assert content =~ "Line 2"
+
+      assert greeter_overrides(bot) == %{
+               "art" => %{"2" => @colour <> "04,01  ██  ██  " <> @reset}
+             }
+
+      assert Greeter.art(greeter_overrides(bot)) == "\n" <> @colour <> "04,01  ██  ██  " <> @reset
+    end
+
+    test "pasting a line twice draws it once", %{bot: bot} do
+      args = art_args("/bot art BotCmdTest #wire 1 | /\\")
+      Bot.execute(args, @admin_ctx)
+      Bot.execute(args, @admin_ctx)
+
+      assert greeter_overrides(bot) == %{"art" => %{"1" => " /\\"}}
+    end
+
+    test "clear removes the picture and keeps the rest of the room's overrides", %{bot: bot} do
+      Bot.execute(art_args("/bot art BotCmdTest #wire 1 |x"), @admin_ctx)
+
+      assert {:ok, :system, %{content: content}} =
+               Bot.execute(["art", "BotCmdTest", "#wire", "clear"], @admin_ctx)
+
+      assert content =~ "no picture"
+      assert greeter_overrides(bot) == %{}
+    end
+
+    test "the running bot gets the picture without a restart", %{bot: bot} do
+      Lifecycle.restart_if_running(Queries.get_bot_by_name("BotCmdTest"))
+      Bot.execute(art_args("/bot art BotCmdTest #wire 1 |hi"), @admin_ctx)
+
+      {:ok, pid} = Registry.lookup("BotCmdTest")
+      state = :sys.get_state(pid)
+
+      assert state.channels["#wire"].capability_overrides == %{
+               "greeter" => %{"art" => %{"1" => "hi"}}
+             }
+    end
+
+    test "a room the bot is not in, a bad number and a line too wide are refused" do
+      assert {:error, not_in} =
+               Bot.execute(art_args("/bot art BotCmdTest #lobby 1 |x"), @admin_ctx)
+
+      assert not_in =~ "/bot join"
+
+      assert {:error, number} =
+               Bot.execute(art_args("/bot art BotCmdTest #wire 31 |x"), @admin_ctx)
+
+      assert number =~ "1 to 30"
+
+      wide = "/bot art BotCmdTest #wire 1 |" <> String.duplicate("█", 101)
+      assert {:error, too_wide} = Bot.execute(art_args(wide), @admin_ctx)
+      assert too_wide =~ "100"
+
+      assert {:error, usage} = Bot.execute(art_args("/bot art BotCmdTest #wire 1 x"), @admin_ctx)
+      assert usage =~ "Usage"
     end
   end
 

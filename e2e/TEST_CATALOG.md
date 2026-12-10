@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **298 spec files** under `e2e/tests/`.
-- **800 Playwright `test()` cases**.
-- **741 documented flows**, 740 done, 1 not done.
+- **801 Playwright `test()` cases**.
+- **742 documented flows**, 741 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -416,6 +416,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | M51 | Flight of the Amazon Queen played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, its voices and music decode (no MP3 warning), Esc skips the introduction a scene at a time into Joe's hotel room (read from the picture), a left click walks Joe, and Look at from the panel then the chest makes him say what he sees, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M52 | Lure of the Temptress played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the introduction into Diermot's cell (read from the picture), a right click opens a menu of actions, the down arrow moves it to Status and a left click picks it, a left click walks Diermot, Esc asks whether to quit and N stays, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
 | M53 | Soltys played on a desktop with the mouse: Play from the Adventures folder opens it in its own tab, Esc skips the opening credits into the chief's yard (read from the picture), the line in the panel names what the pointer is on, a left click on the shed's door walks the chief to it, a right click opens it, and End session closes the Arcade | `tests/chat-arcade.spec.ts` | done |
+| M54 | A visitor opening a provisioned room with a picture (#doom-shareware) is drawn it as text art above the bot's welcome, for their eyes only, on a desktop and on a phone | `tests/chat-admin-server-provision.spec.ts` | done |
 
 ### N - P2P, File, Call, Game
 

@@ -11,6 +11,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
   import RetroHexChatWeb.ChatLive.Helpers,
     only: [
       notice_message: 2,
+      notice_message: 3,
       check_flood_and_auto_ignore: 5,
       maybe_highlight: 2,
       maybe_play_highlight_sound: 3,
@@ -152,7 +153,10 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
   end
 
   def handle_info(
-        %{event: "new_notice", payload: %{author: author, content: content, channel: channel}},
+        %{
+          event: "new_notice",
+          payload: %{author: author, content: content, channel: channel} = payload
+        },
         socket
       ) do
     session = socket.assigns.session
@@ -161,7 +165,8 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
       {:halt, socket}
     else
       if channel == session.active_channel do
-        {:halt, MessageViewport.insert(socket, notice_message(author, content))}
+        format = Map.get(payload, :content_format, "irc")
+        {:halt, MessageViewport.insert(socket, notice_message(author, content, format))}
       else
         {:halt, socket}
       end

@@ -31,7 +31,7 @@ defmodule RetroHexChat.Bots.Output do
         send_message(channel, nickname, content, output_message_type(output, :notice), opts)
 
       :private_notice ->
-        send_private_notice(channel, nickname, Map.get(output, :target), content)
+        send_private_notice(channel, nickname, Map.get(output, :target), content, opts)
 
       :silent ->
         :ok
@@ -115,7 +115,7 @@ defmodule RetroHexChat.Bots.Output do
   @spec output_message_opts(map()) :: keyword()
   defp output_message_opts(output) do
     case Map.get(output, :content_format) || Map.get(output, "content_format") do
-      format when format in ~w(irc markdown plain) -> [content_format: format]
+      format when format in ~w(irc irc_art markdown plain) -> [content_format: format]
       _ -> []
     end
   end
@@ -158,14 +158,22 @@ defmodule RetroHexChat.Bots.Output do
       {:error, reason}
   end
 
-  @spec send_private_notice(String.t(), String.t(), String.t() | nil, String.t()) ::
+  # A notice says how its text is drawn only when it is not the usual IRC line,
+  # so every screen that already reads `new_notice` keeps reading it unchanged.
+  @spec send_private_notice(String.t(), String.t(), String.t() | nil, String.t(), keyword()) ::
           :ok | {:error, term()}
-  defp send_private_notice(_channel, _nickname, nil, _content), do: :ok
+  defp send_private_notice(_channel, _nickname, nil, _content, _opts), do: :ok
 
-  defp send_private_notice(channel, nickname, target, content) do
+  defp send_private_notice(channel, nickname, target, content, opts) do
+    payload =
+      case Keyword.get(opts, :content_format) do
+        nil -> %{author: nickname, content: content, channel: channel}
+        format -> %{author: nickname, content: content, channel: channel, content_format: format}
+      end
+
     case Phoenix.PubSub.broadcast(@pubsub, Topics.inbox(target), %{
            event: "new_notice",
-           payload: %{author: nickname, content: content, channel: channel}
+           payload: payload
          }) do
       :ok ->
         :ok

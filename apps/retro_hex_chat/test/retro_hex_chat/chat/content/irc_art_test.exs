@@ -32,6 +32,17 @@ defmodule RetroHexChat.Chat.Content.IrcArtTest do
     end
   end
 
+  describe "the bottom of a picture" do
+    test "a last row of spaces painted a colour is drawn; a bare blank one is not" do
+      art = "#{@color}4,1 ██ \n#{@color}1,1    \n  \n"
+
+      rendered = html(Content.render_html(art, :irc_art))
+
+      assert length(String.split(rendered, "\n")) == 2
+      assert rendered =~ ~r/irc-bg-1[^>]*>    </
+    end
+  end
+
   describe "visible text" do
     test "is the block without codes, and its preview the first drawn line" do
       art = "\n#{@color}4 /\\ #{@color}\n/__\\"
