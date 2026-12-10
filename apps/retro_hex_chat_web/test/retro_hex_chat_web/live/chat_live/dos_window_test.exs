@@ -57,6 +57,15 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
     refute html =~ ~s(data-testid="dos-restart")
   end
 
+  test "its sheet shows the PC's screen, says what runs it and links its licences", ctx do
+    html = render(ctx.view)
+    base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
+
+    assert html =~ ~r{<img[^>]*src="/images/tools/dos_screen[^"]*\.webp"[^>]*alt="[^"]+"}
+    assert html =~ "powered by FreeDOS"
+    assert html =~ ~s(href="#{base}/licenses/freedos.txt")
+  end
+
   test "its menu entry opens it too", ctx do
     render_hook(ctx.view, "open_dos", %{})
 
@@ -84,6 +93,14 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
 
     ready(ctx.view)
     refute has_element?(ctx.view, ~s([data-testid="dos-power-on"][disabled]))
+  end
+
+  # A double click sends the event twice before the button is gone.
+  test "switching it on again while it is on does nothing", ctx do
+    view = power_on(ctx.view)
+
+    render_hook(element(view, "#dos-frame"), "dos_power_on", %{})
+    refute_push_event(view, "dos:power_on", %{})
   end
 
   test "closing it while off closes at once", ctx do

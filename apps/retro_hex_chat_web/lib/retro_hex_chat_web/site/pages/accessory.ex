@@ -22,13 +22,15 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
 
   @dir "/images/tools"
   @pictures ~w(paint ascii_art in_chat radio radio_equalizer dos dos_games dos_code dos_gem)
+  # Taken at one size only, for a window rather than a page.
+  @window_pictures ~w(dos_screen)
   @cards ~w(og/paint og/ascii_art og/radio og/dos)
 
   @manifest_path Path.expand("../../../../priv/static#{@dir}/manifest.json", __DIR__)
   @external_resource @manifest_path
   @manifest @manifest_path |> File.read!() |> Jason.decode!()
 
-  for name <- @pictures ++ @cards, not Map.has_key?(@manifest, name) do
+  for name <- @pictures ++ @window_pictures ++ @cards, not Map.has_key?(@manifest, name) do
     raise "#{@manifest_path} has no #{name}: run make tools.shots"
   end
 
@@ -53,6 +55,21 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
           panes: [{String.t(), String.t(), atom(), (map() -> Phoenix.LiveView.Rendered.t())}],
           how: (map() -> Phoenix.LiveView.Rendered.t())
         }
+
+  @doc """
+  One of the pictures `make tools.shots` took, by name, as an `<img>` takes it:
+  its address and its size. The DOS Prompt's window shows `dos_screen`.
+  """
+  @spec picture(String.t()) :: %{src: String.t(), width: pos_integer(), height: pos_integer()}
+  def picture(name) when name in @window_pictures do
+    %{"width" => width, "height" => height} = @manifest[name]
+
+    %{
+      src: RetroHexChatWeb.Endpoint.static_path("#{@dir}/#{name}.webp"),
+      width: width,
+      height: height
+    }
+  end
 
   @doc "The page's assigns, for its `Site.Page.load/2`."
   @spec load(page(), map()) :: {:ok, map()}

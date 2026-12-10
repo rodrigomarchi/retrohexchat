@@ -5,13 +5,15 @@
  * @flow AC19 [done] With the PC on, closing the window asks first (Cancel keeps the PC, Switch off closes the window and the PC starts afresh next time), Restart asks and then starts the PC again, and Full screen shows the PC's screen alone
  * @flow AC20 [done] Open in a tab opens the PC on the static host in a tab of its own
  * @flow AC21 [done] A visitor who picks Start > Accessories > DOS Prompt is asked to register
+ * @flow AC23 [done] The PC survives the page losing its link to the server: after a reconnect it is still on, with what was typed in it, and its toolbar is back
+ * @flow AC22 [done] On a phone the DOS Prompt's sheet and its buttons are in view, and Switch on puts the PC on the screen
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
  * The PC itself lives on the static host; here that host is answered by
- * `context.route` with a page holding one text field, which catches the tab
- * opened by Open in a tab too.
+ * `context.route` with a page holding one text field (what is typed in the
+ * PC) and a record of the keys its window hears, the way v86 hears them.
  */
 import { Browser, BrowserContext, expect, Page, test } from "@playwright/test";
 import { closeUsers, newSignedInUser, TestUser } from "../helpers/chatUsers";
@@ -26,7 +28,15 @@ async function answerStaticPc(ctx: BrowserContext) {
       contentType: "text/html",
       body: `<!doctype html><title>PC</title>
         <body style="margin:0;background:black">
-        <input data-testid="fake-pc" autofocus></body>`,
+        <input data-testid="fake-pc">
+        <pre data-testid="fake-pc-keys" style="color:white"></pre>
+        <script>
+          // v86 reads keys from the frame's window, whatever has focus in it.
+          addEventListener("keydown", (e) => {
+            if (e.key.length === 1)
+              document.querySelector("pre").textContent += e.key;
+          });
+        </script></body>`,
     }),
   );
 }
@@ -91,9 +101,11 @@ test("the DOS Prompt opens from everywhere it is listed, and the PC gets the key
     await expect(page.getByTestId("dos-sheet")).toBeHidden();
     await expect(page.getByTestId("dos-restart")).toBeInViewport();
     await expect(page.getByTestId("dos-fullscreen")).toBeInViewport();
-    await pc(page).click();
+    // Typed straight away: switching on hands the PC the keyboard.
     await page.keyboard.type("dir");
-    await expect(pc(page)).toHaveValue("dir");
+    await expect(
+      page.frameLocator("[data-dos-screen] iframe").getByTestId("fake-pc-keys"),
+    ).toHaveText("dir");
     await expect(user.chat.chatInput).toHaveValue("");
     await shot(dosWindow(page), "dos prompt on");
 
@@ -194,6 +206,8 @@ test("closing and restarting ask first, and full screen shows the PC alone (AC19
 
     await openFromStart(page);
     await expect(page.getByTestId("dos-sheet")).toBeVisible();
+    await switchOn(page);
+    await expect(pc(page)).toHaveValue("");
   } finally {
     await closeUsers([user]);
   }
@@ -259,5 +273,62 @@ test("a visitor is asked to register for the DOS Prompt (AC21)", async ({
     await expect(dosWindow(page)).toHaveCount(0);
   } finally {
     await ctx.close();
+  }
+});
+
+test("the DOS Prompt switches on on a phone (AC22)", async ({ browser }) => {
+  const user = await signedIn(browser, "dosph");
+  const phone = await user.ctx.newPage();
+  await phone.setViewportSize({ width: 390, height: 844 });
+  try {
+    await phone.goto("/");
+    await phone.waitForFunction(
+      () =>
+        !!document
+          .querySelector("[data-phx-main]")
+          ?.classList.contains("phx-connected"),
+    );
+    const input = phone.getByTestId("chat-input-field");
+    await input.fill("/dos");
+    await input.press("Enter");
+    await expect(dosWindow(phone)).toBeVisible();
+    await expect(dosWindow(phone)).toBeInViewport({ ratio: 0.95 });
+    await expect(phone.getByTestId("dos-open-tab")).toBeInViewport();
+    await shot(phone, "dos sheet on a phone");
+
+    await switchOn(phone);
+    await expect(phone.locator("[data-dos-screen]")).toBeInViewport();
+    await expect(phone.getByTestId("dos-restart")).toBeInViewport();
+    await shot(phone, "dos on a phone");
+  } finally {
+    await closeUsers([user]);
+  }
+});
+
+test("the PC survives a reconnect (AC23)", async ({ browser }) => {
+  const user = await signedIn(browser, "dosrc");
+  const page = user.page;
+  type WithSocket = typeof window & {
+    liveSocket: { connect: () => void; disconnect: () => void };
+  };
+  try {
+    await openFromStart(page);
+    await switchOn(page);
+    await pc(page).fill("kept");
+
+    await page.evaluate(() => (window as WithSocket).liveSocket.disconnect());
+    await expect(page.locator("[data-phx-main]")).not.toHaveClass(
+      /phx-connected/,
+    );
+    await page.evaluate(() => (window as WithSocket).liveSocket.connect());
+    await expect(page.locator("[data-phx-main]")).toHaveClass(/phx-connected/, {
+      timeout: 30_000,
+    });
+
+    await expect(page.getByTestId("dos-restart")).toBeVisible();
+    await expect(page.getByTestId("dos-sheet")).toBeHidden();
+    await expect(pc(page)).toHaveValue("kept");
+  } finally {
+    await closeUsers([user]);
   }
 });

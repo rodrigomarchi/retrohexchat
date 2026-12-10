@@ -21,9 +21,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.RadioWindow do
     only: [radio_player: 1, radio_equalizer: 1, radio_browser: 1, genres: 0]
 
   alias RetroHexChat.Radio
-  alias RetroHexChatWeb.ChatLive.Components.DialogIsland
 
-  use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "hex-radio-window"
+  use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "hex-radio-window", known: [:session]
 
   @max_favorites 50
 
@@ -46,11 +45,6 @@ defmodule RetroHexChatWeb.ChatLive.Components.RadioWindow do
        started?: false
      )}
   end
-
-  @impl true
-  @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
-  def update(assigns, socket),
-    do: {:ok, assign(socket, DialogIsland.known(socket, assigns, [:session]))}
 
   @impl true
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::

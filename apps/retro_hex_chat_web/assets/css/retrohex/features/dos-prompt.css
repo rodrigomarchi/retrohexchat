@@ -23,3 +23,13 @@
 .dos-toolbar {
   @apply border-b border-border bg-surface;
 }
+
+/* The sheet while the PC is off: the PC's own screen, then what it is. */
+.dos-sheet__screen {
+  @apply h-auto w-full max-w-md border border-border bg-black;
+  image-rendering: auto;
+}
+
+.dos-sheet__credits {
+  @apply flex flex-wrap justify-center gap-retro-8 text-muted-foreground;
+}

@@ -148,6 +148,12 @@ describe("the DOS Prompt's screen on the desktop", () => {
     expect(frame().classList.contains("dos-screen__frame--passing")).toBe(false);
   });
 
+  it("a touch drag the browser cancels lets the PC have the pointer back", () => {
+    press("paint-title");
+    document.dispatchEvent(new Event("pointercancel"));
+    expect(frame().classList.contains("dos-screen__frame--passing")).toBe(false);
+  });
+
   it("a click inside the PC reaches its window as a press, which brings it forward", () => {
     const pressed = vi.fn();
     desk.querySelector('[data-window-id="dos"]').addEventListener("pointerdown", pressed);

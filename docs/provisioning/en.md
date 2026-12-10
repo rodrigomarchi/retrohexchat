@@ -534,7 +534,7 @@ included, is joined explicitly.
 /cs register
 /cs language en
 /cs category tech
-/topic DOS Prompt — a FreeDOS PC in your browser: type /dos or open Start > Accessories. DOS games, OpenGEM, Free Pascal, C and BASIC. Whoever switches it on is announced here.
+/topic DOS Prompt — a FreeDOS PC in your browser: https://retrohexchat.app/?open=dos or type /dos. DOS games, OpenGEM, Free Pascal, C and BASIC. Whoever switches it on is announced here.
 /mode +tn
 
 

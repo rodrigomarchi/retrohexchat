@@ -351,6 +351,17 @@ test("captures the pictures of the DOS Prompt page", async ({ browser }) => {
     await page.getByTestId("dos-power-on").click();
     let frame = await pcFrame(page);
     await command(frame, "VER");
+    // The PC's screen alone, for the window's sheet while the PC is off —
+    // the pointer away from it, or the frame's title is drawn over it.
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    const screenPng = await page.locator("[data-dos-screen]").screenshot();
+    const screen = await toWebp(page, screenPng, {
+      quality: WEBP_QUALITY,
+      maxWidth: 640,
+    });
+    writeFileSync(path.join(OUT_DIR, "dos_screen.webp"), screen.webp);
+    manifest["dos_screen"] = { width: screen.width, height: screen.height };
     const dosShot = await save(page, "dos");
     writeFileSync(
       path.join(OUT_DIR, "og", "dos.jpg"),

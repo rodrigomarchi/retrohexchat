@@ -20,10 +20,10 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
 
   alias RetroHexChat.Dos
   alias RetroHexChatWeb.App.SessionHelpers
-  alias RetroHexChatWeb.ChatLive.Components.DialogIsland
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
-  use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "dos-frame"
+  use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "dos-frame", known: [:session]
 
   @tab_path "/play/dos"
 
@@ -37,19 +37,20 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
        on?: false,
        ready?: false,
        asking: nil,
-       tab_path: @tab_path
+       tab_path: @tab_path,
+       screen: Accessory.picture("dos_screen"),
+       licences_url: Dos.licences_url(),
+       source_url: Dos.source_url()
      )}
   end
-
-  @impl true
-  @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
-  def update(assigns, socket),
-    do: {:ok, assign(socket, DialogIsland.known(socket, assigns, [:session]))}
 
   @impl true
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           {:noreply, Phoenix.LiveView.Socket.t()}
   def handle_event("dos_power_on", _params, %{assigns: %{ready?: false}} = socket),
+    do: {:noreply, socket}
+
+  def handle_event("dos_power_on", _params, %{assigns: %{on?: true}} = socket),
     do: {:noreply, socket}
 
   def handle_event("dos_power_on", _params, socket) do
@@ -139,7 +140,14 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
         class="dos-sheet flex flex-1 flex-col items-center justify-center gap-3 p-4 text-center"
         data-testid="dos-sheet"
       >
-        <Icons.icon_dos class="h-12 w-12" />
+        <img
+          src={@screen.src}
+          width={@screen.width}
+          height={@screen.height}
+          alt={dgettext("chat", "The PC at the C:\\> prompt, under its banner")}
+          class="dos-sheet__screen"
+          data-testid="dos-sheet-screen"
+        />
         <p class="max-w-md">
           {dgettext(
             "chat",
@@ -175,6 +183,15 @@ defmodule RetroHexChatWeb.ChatLive.Components.DosWindow do
             {dgettext("chat", "Open in a tab")}
           </.button>
         </div>
+        <p class="dos-sheet__credits text-xs" data-testid="dos-credits">
+          <span>powered by FreeDOS</span>
+          <a href={@licences_url} target="_blank" rel="noopener" class="underline">
+            {dgettext("chat", "Licenses")}
+          </a>
+          <a href={@source_url} target="_blank" rel="noopener" class="underline">
+            {dgettext("chat", "Source code")}
+          </a>
+        </p>
       </div>
 
       <%!-- Shown by `data-on`: LiveView updates only the data attributes of a

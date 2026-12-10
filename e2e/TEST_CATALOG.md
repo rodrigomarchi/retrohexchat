@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **299 spec files** under `e2e/tests/`.
-- **807 Playwright `test()` cases**.
-- **748 documented flows**, 747 done, 1 not done.
+- **809 Playwright `test()` cases**.
+- **750 documented flows**, 749 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1015,6 +1015,8 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC19 | With the PC on, closing the window asks first (Cancel keeps the PC, Switch off closes the window and the PC starts afresh next time), Restart asks and then starts the PC again, and Full screen shows the PC's screen alone | `tests/dos.spec.ts` | done |
 | AC20 | Open in a tab opens the PC on the static host in a tab of its own | `tests/dos.spec.ts` | done |
 | AC21 | A visitor who picks Start > Accessories > DOS Prompt is asked to register | `tests/dos.spec.ts` | done |
+| AC22 | On a phone the DOS Prompt's sheet and its buttons are in view, and Switch on puts the PC on the screen | `tests/dos.spec.ts` | done |
+| AC23 | The PC survives the page losing its link to the server: after a reconnect it is still on, with what was typed in it, and its toolbar is back | `tests/dos.spec.ts` | done |
 
 ### Dialog Gallery
 

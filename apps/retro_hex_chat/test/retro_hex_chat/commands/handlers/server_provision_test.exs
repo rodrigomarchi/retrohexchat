@@ -142,6 +142,8 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     assert body =~ ~r{/join #dos\n/cs register\n/cs language en\n/cs category tech\n}
     assert ["bot", "join", "Pixel", "#dos"] in parsed
     assert ["bot", "join", "Brutus", "#dos"] in parsed
+    # The topic opens the window, as the Accessories' public pages do.
+    assert body =~ ~r{/topic DOS Prompt[^\n]*https://retrohexchat\.app/\?open=dos}
   end
 
   test "only the base script sets server-wide settings", %{scripts: scripts} do

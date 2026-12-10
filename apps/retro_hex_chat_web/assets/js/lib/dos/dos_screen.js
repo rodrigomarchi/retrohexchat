@@ -10,7 +10,8 @@
  * whichever button the page has now.
  *
  * A frame swallows the pointer. While any window is dragged or resized (a
- * press on a title bar or a resize handle, until the pointer is released) the
+ * press on a title bar or a resize handle, until the pointer is released or
+ * the browser cancels it) the
  * frame lets it through. And a click inside the frame reaches this page only
  * as the page losing focus: when the focus went to the PC, its window gets a
  * primary-button press, which the window manager answers by bringing it
@@ -40,6 +41,7 @@ export function createDosScreen(root, { doc = root.ownerDocument } = {}) {
   };
   doc.addEventListener("pointerdown", onPress, true);
   doc.addEventListener("pointerup", onRelease, true);
+  doc.addEventListener("pointercancel", onRelease, true);
   win.addEventListener("blur", onBlur);
 
   const show = () => {
@@ -91,6 +93,7 @@ export function createDosScreen(root, { doc = root.ownerDocument } = {}) {
       unbind();
       doc.removeEventListener("pointerdown", onPress, true);
       doc.removeEventListener("pointerup", onRelease, true);
+      doc.removeEventListener("pointercancel", onRelease, true);
       win.removeEventListener("blur", onBlur);
     },
   };
