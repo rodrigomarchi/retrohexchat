@@ -1094,7 +1094,7 @@ msgid "Games"
 msgstr "Jogos"
 
 #: lib/retro_hex_chat_web/public_pages.ex:106
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:87
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:104
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
 #: lib/retro_hex_chat_web/site/pages/features.ex:111
@@ -1519,7 +1519,7 @@ msgstr "Todos os jogos"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life e aventuras clássicas no browser, além de jogos arcade multijogador com amigos — grátis, sem instalar nada."
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:71
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:88
 #: lib/retro_hex_chat_web/site/pages/game.ex:165
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:61
 #, elixir-autogen, elixir-format
@@ -2148,7 +2148,7 @@ msgstr[1] "Iniciaste este jogo %{count} vezes."
 msgid "How it works"
 msgstr "Como funciona"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:78
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:95
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:71
 #, elixir-autogen, elixir-format
 msgid "How to get in"
@@ -2641,11 +2641,6 @@ msgstr "DOS on-line: um PC FreeDOS em seu navegador"
 msgid "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
 msgstr "Jogos de DOS grátis vêm no PC: blocos caindo, xadrez, minas, sudoku, roguelikes e muito mais."
 
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
-msgstr "Nada é instalado e nada é salvo: cada vez que ele é ligado, o PC começa de novo."
-
 #: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat."
@@ -2660,11 +2655,6 @@ msgstr "Abrir o Prompt do DOS"
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "Área de trabalho OpenGEM"
-
-#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Switch on and wait a few seconds for the C:\\> prompt."
-msgstr "Pressione Ligar e aguarde alguns segundos para o prompt C:\\>."
 
 #: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:2
 #, elixir-autogen, elixir-format
@@ -2681,11 +2671,6 @@ msgstr "Programação"
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt at C:\\> on the chat's desktop"
 msgstr "O pedido do DOS em C:\\> na área de trabalho do chat"
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
-#, elixir-autogen, elixir-format
-msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a window of the chat's desktop."
-msgstr "O DOS Prompt é um PC que inicia o FreeDOS, um DOS gratuito, em uma janela do desktop do chat."
 
 #: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:11
 #, elixir-autogen, elixir-format
@@ -2721,3 +2706,18 @@ msgstr "Use DOS online gratuitamente: um PC que inicia FreeDOS no seu navegador,
 #, elixir-autogen, elixir-format
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "Escreva um programa, compile-o e execute-o, tudo dentro do PC."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+msgstr "Nada é instalado e nada é salvo: cada vez que é aberto, o PC começa de novo."
+
+#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Press Open the PC and wait a few seconds for the C:\\> prompt."
+msgstr "Pressione Abra o PC e espere alguns segundos para o prompt C:\\>."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
+msgstr "O DOS Prompt é um PC que inicia o FreeDOS, um DOS gratuito, em uma aba do seu navegador, aberto a partir do desktop do chat."

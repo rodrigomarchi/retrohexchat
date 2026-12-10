@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **299 spec files** under `e2e/tests/`.
-- **809 Playwright `test()` cases**.
-- **750 documented flows**, 749 done, 1 not done.
+- **806 Playwright `test()` cases**.
+- **747 documented flows**, 746 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1010,13 +1010,10 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC14 | ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees | `tests/accessories.spec.ts` | done |
 | AC15 | ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block, cut at the screen's edge with no scroll bars | `tests/accessories.spec.ts` | done |
 | AC16 | Hex Radio's knobs: the volume slider sets the volume and keeps it, the speaker and M mute the sound without stopping the station, a click on the display turns the bars into the oscilloscope and back, FLAT puts every slider of the equalizer back in the middle, and a minimized window keeps playing | `tests/hex-radio.spec.ts` | done |
-| AC17 | The DOS Prompt opens from Start > Accessories, from /dos, from the Accessories folder on the desktop and from a link (?open=dos), on its sheet with the PC off; Switch on puts the PC in the window and what is typed goes to the PC, never to the composer | `tests/dos.spec.ts` | done |
-| AC18 | Another window dragged across the PC's screen follows the pointer the whole way; a click on the PC's screen brings the DOS window to the front | `tests/dos.spec.ts` | done |
-| AC19 | With the PC on, closing the window asks first (Cancel keeps the PC, Switch off closes the window and the PC starts afresh next time), Restart asks and then starts the PC again, and Full screen shows the PC's screen alone | `tests/dos.spec.ts` | done |
-| AC20 | Open in a tab opens the PC on the static host in a tab of its own | `tests/dos.spec.ts` | done |
+| AC17 | The DOS Prompt opens from Start > Accessories, from /dos, from the Accessories folder on the desktop and from a link (?open=dos), with the PC's screen and Open the PC in view | `tests/dos.spec.ts` | done |
+| AC20 | Open the PC opens the PC on the static host in a tab of its own (through /play/dos); the PC never runs in the chat's page | `tests/dos.spec.ts` | done |
 | AC21 | A visitor who picks Start > Accessories > DOS Prompt is asked to register | `tests/dos.spec.ts` | done |
-| AC22 | On a phone the DOS Prompt's sheet and its buttons are in view, and Switch on puts the PC on the screen | `tests/dos.spec.ts` | done |
-| AC23 | The PC survives the page losing its link to the server: after a reconnect it is still on, with what was typed in it, and its toolbar is back | `tests/dos.spec.ts` | done |
+| AC22 | On a phone the DOS Prompt's window and Open the PC are in view, with no sideways scroll | `tests/dos.spec.ts` | done |
 
 ### Dialog Gallery
 

@@ -702,15 +702,11 @@
         />
       </.desktop_window>
 
-      <%!-- DOS Prompt — always mounted: the PC runs in an iframe the browser
-          makes, which a reconnect must not take down. Its close asks first
-          while the PC is on, so the X is the island's event. Not drawn for a
-          visitor: an island's own events never pass the visitor gate. --%>
+      <%!-- DOS Prompt — server-managed: what the PC is, and the link that
+          opens it in a tab of its own. --%>
       <.desktop_window
-        :if={not @visitor?}
+        :if={"dos" in @open_windows}
         {WindowRegistry.attrs("dos")}
-        open={false}
-        on_close={Phoenix.LiveView.JS.push("dos_close", target: "#dos-frame")}
         body_class="flex min-h-0 flex-col p-0"
         data-testid="dos-window"
       >

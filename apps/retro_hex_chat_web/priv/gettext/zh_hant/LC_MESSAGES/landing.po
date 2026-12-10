@@ -1091,7 +1091,7 @@ msgid "Games"
 msgstr "遊戲"
 
 #: lib/retro_hex_chat_web/public_pages.ex:106
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:87
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:104
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
 #: lib/retro_hex_chat_web/site/pages/features.ex:111
@@ -1507,7 +1507,7 @@ msgstr "全部遊戲"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "在瀏覽器中玩 DOOM、Quake、Wolfenstein 3D、Half-Life 和經典冒險遊戲，還有可與朋友對戰的多人街機遊戲 — 免費，無需安裝。"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:71
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:88
 #: lib/retro_hex_chat_web/site/pages/game.ex:165
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:61
 #, elixir-autogen, elixir-format
@@ -2130,7 +2130,7 @@ msgstr[0] "你已經開始這個遊戲 %{count} 次了。"
 msgid "How it works"
 msgstr "如何運作"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:78
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:95
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:71
 #, elixir-autogen, elixir-format
 msgid "How to get in"
@@ -2623,11 +2623,6 @@ msgstr "DOS 在線: 瀏覽器中的 FreeDOS 個人電腦"
 msgid "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
 msgstr "自由DOS遊戲在PC上登場:摔跤塊,國際象棋,礦井,sudoku,流氓類等等."
 
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
-msgstr "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
-
 #: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat."
@@ -2642,11 +2637,6 @@ msgstr "打開 DOS 提示"
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "OpenGEM 桌面"
-
-#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Switch on and wait a few seconds for the C:\\> prompt."
-msgstr "按下開關並等待幾秒 C:QQ快速."
 
 #: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:2
 #, elixir-autogen, elixir-format
@@ -2663,11 +2653,6 @@ msgstr "方案擬訂"
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt at C:\\> on the chat's desktop"
 msgstr "聊天桌面上的 DOS 提示 :%%% 1"
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
-#, elixir-autogen, elixir-format
-msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a window of the chat's desktop."
-msgstr "DOS Express是一款將 FreeDOS,自由的DOS,放在聊天桌面的窗口中的PC."
 
 #: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:11
 #, elixir-autogen, elixir-format
@@ -2703,3 +2688,18 @@ msgstr "免費在線使用DOS:一個將 FreeDOS 放在瀏覽器中的PC,其中DO
 #, elixir-autogen, elixir-format
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "寫一個程序,編譯並運行,全部在PC內部."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+msgstr "無物被安裝,無物被保存:每打開一次,PC就會重新開始."
+
+#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Press Open the PC and wait a few seconds for the C:\\> prompt."
+msgstr "Press Open the PC and wait a few seconds for the C:\\> prompt."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
+msgstr "DOS Express是一款將FreeDOS,自由的DOS,放在您的瀏覽器的標籤中,從聊天桌面打開的PC."

@@ -5779,16 +5779,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "DOS-prompt"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Niets op de PC wordt opgeslagen: het uitschakelen of sluiten van het venster begint opnieuw"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Opent het DOS-promptvenster, of brengt het naar voren als het al geopend is. Accessoires > DOS Prompt opent. De PC start wanneer u op Schakel in."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5808,3 +5798,13 @@ msgstr "Gebruik de klassieke tools: een editor, een bestandsbeheerder, archivato
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Schrijf programma's in Free Pascal, C, BASIC of montage en voer ze ter plaatse uit"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Niets op de PC wordt opgeslagen: het sluiten van het tabblad of het opnieuw starten start het opnieuw"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Opent het DOS-promptvenster, of brengt het naar voren als het al geopend is. Accessoires > DOS Prompt opent. Open de PC start het in een browser tabblad van zijn eigen."

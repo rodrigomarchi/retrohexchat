@@ -5756,16 +5756,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Командная строка DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "На ПК ничего не сохраняется: выключение или закрытие окна запускает его заново."
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Открывает окно DOS Prompt или переносит его в переднюю часть, когда оно уже открыто — то же самое окно Start > Аксессуары > Открывается DOS Prompt PC начинается, когда вы нажимаете Switch."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5785,3 +5775,13 @@ msgstr "Используйте классические инструменты: 
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Пишите программы в Free Pascal, C, BASIC или сборке и запускайте их на месте."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Ничто на ПК не сохраняется: закрытие вкладки или перезапуск ее начинается заново"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Открывает окно DOS Prompt или переносит его в переднюю часть, когда оно уже открыто — то же самое окно Start > Аксессуары > Открывается DOS Prompt Откройте ПК, запустите его на собственной вкладке браузера."

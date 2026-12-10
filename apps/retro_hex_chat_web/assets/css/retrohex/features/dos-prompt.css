@@ -1,33 +1,12 @@
-/* ── DOS Prompt (live/chat_live/components/dos_window.ex, hooks/dos/) ── */
-/* The PC's screen is an iframe the hook makes inside `#dos-screen`, a part
-   LiveView never patches: only its data attributes follow the server, so it
-   is shown by `data-on`, not by a class. */
-.dos-screen {
-  @apply relative bg-black;
-}
-
-.dos-screen[data-on="false"] {
-  display: none;
-}
-
-.dos-screen > iframe {
-  @apply block h-full w-full border-0;
-}
-
-/* A window is being dragged or resized: the frame would swallow the pointer
-   (lib/dos/dos_screen.js). */
-.dos-screen > iframe.dos-screen__frame--passing {
-  pointer-events: none;
-}
-
-.dos-toolbar {
-  @apply border-b border-border bg-surface;
-}
-
-/* The sheet while the PC is off: the PC's own screen, then what it is. */
+/* ── DOS Prompt (live/chat_live/components/dos_window.ex) ─────── */
+/* The window explains the PC and opens it in a tab of its own. */
 .dos-sheet__screen {
   @apply h-auto w-full max-w-md border border-border bg-black;
   image-rendering: auto;
+}
+
+.dos-sheet__footer {
+  @apply border-t border-border bg-surface;
 }
 
 .dos-sheet__credits {

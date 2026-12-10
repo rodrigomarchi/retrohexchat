@@ -331,14 +331,10 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         opener: "open_radio",
         geometry: geometry(200, 40, 440, 640, 340, 420)
       ),
-      # Always mounted, unlike its neighbours: the PC runs in an iframe the
-      # browser makes, which a reconnect must not take down with the island.
       window("dos", dgettext("chat", "DOS Prompt"), :icon_dos,
+        island: Components.DosWindow,
         opener: "open_dos",
-        managed?: false,
-        render_when: :always,
-        taskbar_when: :always,
-        geometry: geometry(160, 50, 760, 520, 420, 320)
+        geometry: geometry(140, 40, 900, 640, 420, 420)
       )
     ]
   end

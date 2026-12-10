@@ -5797,16 +5797,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Prompt do DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nada no PC é salvo: desligando ou fechando a janela inicia de novo"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Abre a janela Prompt do DOS, ou traz- a para a frente quando já está aberta — a mesma janela Iniciar > Acessórios > O prompt do DOS abre. O PC começa quando carregas em Ligar."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5826,3 +5816,13 @@ msgstr "Usar as ferramentas clássicas: um editor, um gerenciador de arquivos, a
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Escreva programas em Free Pascal, C, BASIC ou montagem e execute-os no local"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nada no PC é salvo: fechando sua aba ou reiniciando-o inicia-o de novo"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Abre a janela Prompt do DOS, ou traz- a para a frente quando já está aberta — a mesma janela Iniciar > Acessórios > O prompt do DOS abre. Abra o PC inicia-o em uma guia de navegador próprio."

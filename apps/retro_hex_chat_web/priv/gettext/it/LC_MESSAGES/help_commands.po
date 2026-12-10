@@ -5766,16 +5766,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Prompt di DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nulla sul PC viene salvato: spegnerlo o chiudere la finestra inizia di nuovo"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Apre la finestra DOS Prompt, o la porta davanti quando è già aperta — la stessa finestra Inizia > Accessori > DOS Prompt si apre. Il PC inizia quando si preme Accendere."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5795,3 +5785,13 @@ msgstr "Utilizzare gli strumenti classici: un editor, un file manager, archivist
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Scrivere programmi in Free Pascal, C, BASIC o assemblaggio e eseguirli sul posto"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nulla sul PC viene salvato: chiudendo la scheda o riavviandolo inizia di nuovo"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Apre la finestra DOS Prompt, o la porta davanti quando è già aperta — la stessa finestra Inizia > Accessori > DOS Prompt si apre. Aprire il PC inizia in una scheda del browser propria."

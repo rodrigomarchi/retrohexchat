@@ -5758,16 +5758,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "DOS-Eingabeaufforderung"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nichts auf dem PC wird gespeichert: Ausschalten oder Schließen des Fensters startet es afresh"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Öffnet das DOS Prompt Fenster, oder bringt es nach vorne, wenn es bereits geöffnet ist — das gleiche Fenster Start > Zubehör > DOS Prompt öffnet. Der PC beginnt, wenn Sie Einschalten drücken."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5787,3 +5777,13 @@ msgstr "Verwenden Sie die klassischen Tools: einen Editor, einen Dateimanager, A
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Schreiben Sie Programme in Free Pascal, C, BASIC oder Montage und führen Sie sie vor Ort"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nichts auf dem PC wird gespeichert: Schließen Sie seine Registerkarte oder Neustart es startet es afresh"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Öffnet das DOS Prompt Fenster, oder bringt es nach vorne, wenn es bereits geöffnet ist — das gleiche Fenster Start > Zubehör > DOS Prompt öffnet. Öffnen Sie den PC startet es in einem Browser-Tab seiner eigenen."

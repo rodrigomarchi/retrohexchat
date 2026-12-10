@@ -5761,16 +5761,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Prompt DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Tidak ada pada PC disimpan: beralih off atau menutup jendela mulai itu afresh"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Buka jendela DOS Prompt, atau bawa ke depan ketika sudah terbuka - jendela yang sama Mulai > Aksesoris > DOS Prompt dibuka. PC dimulai ketika Anda menekan Aktifkan."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5790,3 +5780,13 @@ msgstr "Pakai perkakas klasik: penyunting, manajer berkas, arsip"
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Tulis program dalam Free Pascal, C, BASIC atau perakitan dan jalankan mereka di tempat"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Tidak ada pada PC disimpan: menutup tab atau memulainya lagi"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Buka jendela DOS Prompt, atau bawa ke depan ketika sudah terbuka - jendela yang sama Mulai > Aksesoris > DOS Prompt dibuka. Buka PC dimulai dalam tab browser sendiri."

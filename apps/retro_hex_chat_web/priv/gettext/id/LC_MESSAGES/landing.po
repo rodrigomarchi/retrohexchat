@@ -1101,7 +1101,7 @@ msgid "Games"
 msgstr "Game"
 
 #: lib/retro_hex_chat_web/public_pages.ex:106
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:87
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:104
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
 #: lib/retro_hex_chat_web/site/pages/features.ex:111
@@ -1528,7 +1528,7 @@ msgstr "Semua game"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life, dan petualangan klasik di browser, plus game arkade multipemain bersama teman — gratis, tanpa instalasi."
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:71
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:88
 #: lib/retro_hex_chat_web/site/pages/game.ex:165
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:61
 #, elixir-autogen, elixir-format
@@ -2151,7 +2151,7 @@ msgstr[0] "Anda sudah memulai permainan ini %{count} kali."
 msgid "How it works"
 msgstr "Cara kerjanya"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:78
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:95
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:71
 #, elixir-autogen, elixir-format
 msgid "How to get in"
@@ -2644,11 +2644,6 @@ msgstr "DOS online: sebuah PC FreeDOS dalam peramban Anda"
 msgid "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
 msgstr "Free DOS game datang pada PC: blok jatuh, catur, tambang, sudoku, roguelikes dan lebih."
 
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "Nothing is installed and nothing is saved: every time it is switched on, the PC starts afresh."
-msgstr "Tidak ada yang terpasang dan tidak ada yang disimpan: setiap kali diaktifkan, PC dimulai lagi."
-
 #: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat."
@@ -2663,11 +2658,6 @@ msgstr "Buka Prompt DOS"
 #, elixir-autogen, elixir-format
 msgid "OpenGEM desktop"
 msgstr "Desktop OpenGEM"
-
-#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Switch on and wait a few seconds for the C:\\> prompt."
-msgstr "Tekan Switch dan tunggu beberapa detik untuk prompt C:\\ >."
 
 #: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:2
 #, elixir-autogen, elixir-format
@@ -2684,11 +2674,6 @@ msgstr "Pemrograman"
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt at C:\\> on the chat's desktop"
 msgstr "Prompt DOS di C:\\ > pada desktop obrolan"
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
-#, elixir-autogen, elixir-format
-msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a window of the chat's desktop."
-msgstr "DOS Prompt adalah PC yang memakai sepatu FreeDOS, DOS gratis, di jendela desktop chat."
 
 #: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:11
 #, elixir-autogen, elixir-format
@@ -2724,3 +2709,18 @@ msgstr "Gunakan DOS online secara gratis: sebuah PC yang memakai sepatu FreeDOS 
 #, elixir-autogen, elixir-format
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "Menulis program, mengompile dan menjalankannya, semua di dalam PC."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+msgstr "Tidak ada yang terpasang dan tidak ada yang disimpan: setiap kali dibuka, PC dimulai lagi."
+
+#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Press Open the PC and wait a few seconds for the C:\\> prompt."
+msgstr "Tekan Buka PC dan tunggu beberapa detik untuk prompt C:\\ >."
+
+#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
+msgstr "Program DOS adalah PC yang memakai sepatu FreeDOS, DOS gratis, dalam tab peramban Anda, dibuka dari desktop chat."

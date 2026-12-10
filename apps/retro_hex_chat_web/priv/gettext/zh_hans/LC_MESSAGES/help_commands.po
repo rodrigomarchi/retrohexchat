@@ -5749,16 +5749,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "DOS 命令提示符"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "打开 DOS 提示窗口, 或当窗口已经打开时将其带往前端 — 同一窗口启动 > 附加件 > DOS Express 打开. 电脑从按开关开始。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5778,3 +5768,13 @@ msgstr "使用经典工具:编辑器、文件管理器、归档器"
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "打开 DOS 提示窗口, 或当窗口已经打开时将其带往前端 — 同一窗口启动 > 附加件 > DOS Express 打开. 打开 PC 在自己的浏览器标签中启动 。"

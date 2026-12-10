@@ -5782,16 +5782,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Símbolo del sistema de DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nada en el PC se guarda: apagarlo o cerrar la ventana comienza de nuevo"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Abre la ventana Prompt de DOS, o la lleva al frente cuando ya está abierta, la misma ventana Inicio ≤ Accesorios √≥ DOS Prompt se abre. El PC comienza cuando presionas Switch on."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5811,3 +5801,13 @@ msgstr "Utilice las herramientas clásicas: un editor, un gestor de archivos, ar
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Escribir programas en Free Pascal, C, BASIC o ensamblar y ejecutarlos en el lugar"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nada en el PC se guarda: cerrar su ficha o reiniciarlo comienza de nuevo"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Abre la ventana Prompt de DOS, o la lleva al frente cuando ya está abierta, la misma ventana Inicio ≤ Se abre el Prompt de accesorios. Abrir el PC comienza en una pestaña del navegador de su propio."

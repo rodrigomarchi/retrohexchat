@@ -487,7 +487,7 @@ msgstr "分区"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:79
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -3440,7 +3440,7 @@ msgstr "文件、编辑和视图"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "填充:填充所有相连的同色像素"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3707,97 +3707,97 @@ msgstr "在手机上,屏幕上当前窗口的按钮会显示其名称,其他所�
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
 msgstr "文件 > 发布到频道… 会按频道成员将看到的样子原样显示这幅字符画。它会作为一个整体块发出,每个字符都保持在自己所在的列;在窄屏幕上,该块会在屏幕边缘处被截断。编辑 > 复制 会把这幅字符画连同其颜色代码一起放入剪贴板。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "At the Prompt"
 msgstr "在提示时"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "每个程序在第一次使用时都会下载,所以其第一次启动需要更长的时间"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "全屏幕只显示 PC 屏幕; Esc 离开它"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "GAMES lists the games and the word that starts each one"
 msgstr "GAMES 列出游戏和每个游戏开始的单词"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "GEM starts OpenGEM, a desktop with windows and a mouse"
 msgstr "GEM 启动 OpenGEM, 包含窗口和鼠标的桌面"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "HELP opens FreeDOS's own help about its commands"
 msgstr "帮助打开 FreeDOS 对命令的帮助"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU 打开 PC 上的程序菜单"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:52
-#, elixir-autogen, elixir-format
-msgid "Minimize the window and the PC keeps running; close it and the PC is switched off, after asking"
-msgstr "最小化窗口和 PC 运行; 关闭窗口和 PC 在询问后关闭"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:61
-#, elixir-autogen, elixir-format
-msgid "Nothing is saved: what you write on the PC is lost when it is switched off, restarted or the page is left"
-msgstr "无保存: 关闭、 重新启动或左侧页面时, 在 PC 上写的会丢失"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:16
-#, elixir-autogen, elixir-format
-msgid "Open in a tab starts it in a browser tab of its own, which is the better choice on a slow computer"
-msgstr "在标签中打开它开始于它自己的浏览器标签,这是慢电脑上更好的选择"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:50
-#, elixir-autogen, elixir-format
-msgid "Restart starts the PC again, after asking"
-msgstr "在询问后重新启动 PC"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Switch on starts the PC inside the window; after a few seconds it stops at the C:\\> prompt"
-msgstr "开关在窗口内启动 PC; 几秒钟后, 停止在 C: QQ 提示"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open it from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
-msgstr "DOS Express是一款将自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS)放在您的浏览器中:DOS程序,游戏,编辑和编程语言如Free Pascal,C带有DJGP,BASIC和组装. 从开始打开 > Accessories > DOS Express,桌面上的Accessories文件夹,或输入/dos."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "The Window"
-msgstr "窗口"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "键盘总是美国键盘, 不管你自己的键盘是什么"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:16
 #, elixir-autogen, elixir-format
-msgid "The programs are free software; their licences and sources are linked from the PC's own page"
-msgstr "程序是免费的软件;其许可证和来源与个人电脑的网页相连"
+msgid "After a few seconds the PC stops at the C:\\> prompt, ready to type"
+msgstr "几秒钟后, PC就会停在 C:QQ 快速, 准备输入"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:41
 #, elixir-autogen, elixir-format
-msgid "When somebody switches it on, the #dos channel hears about it, once in a while"
-msgstr "When somebody switches it on, the #dos channel hears about it, once in a while"
+msgid "Click the screen to type in it; on a phone, a tap on the screen opens the phone's keyboard"
+msgstr "点击屏幕键入; 在电话中, 屏幕上的窃听器打开手机的键盘"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "In a program with a mouse, such as OpenGEM, move the mouse over the screen and the PC's pointer follows it"
+msgstr "在带有鼠标的程序中,如OpenGEM,鼠标移动到屏幕上,PC的指针跟着它"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you write on the PC is lost when its tab is closed or the PC is restarted"
+msgstr "无保存:当个人电脑标签关闭或个人电脑重新启动时,您在个人电脑上写的东西丢失"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #, elixir-autogen, elixir-format
-msgid "Starting the PC"
-msgstr "启动 PC"
+msgid "Opening the PC"
+msgstr "打开个人电脑"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:53
 #, elixir-autogen, elixir-format
-msgid "Click the screen to type in it; in a program with a mouse, such as OpenGEM, move the mouse over the screen and the PC's pointer follows it"
-msgstr "单击屏幕在其中键入; 在一个带有鼠标( 如 OpenGEM) 的程序中, 鼠标移动到屏幕上, 而 PC 的指针也跟着它"
+msgid "Restart starts the PC again; click it twice to confirm"
+msgstr "重新启动 PC; 点击两次确认"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open its window from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
+msgstr "DOS Express是一款将自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS)放在您的浏览器中:DOS程序,游戏,编辑和编程语言如Free Pascal,C带有DJGP,BASIC和组装. 从启动打开窗口 > Accessories > DOS Express,桌面上的Accessories文件夹,或输入/dos."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The PC's Tab"
+msgstr "电脑的标签"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "The programs are free software; their licences and sources are linked from the window and from the PC's tab"
+msgstr "程序是免费的软件;它们的许可证和来源从窗口和PC的标签链接"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window tells what the PC is and what is on it; Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever"
+msgstr "窗口显示电脑是什么,上面是什么; 打开 PC 在自己的浏览器标签中启动, 所以聊天会保持一如既往的快"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #dos channel hears about it, once in a while"
+msgstr "When somebody opens the PC, the #dos channel hears about it, once in a while"

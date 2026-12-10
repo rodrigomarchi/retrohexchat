@@ -5800,16 +5800,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Invite de commandes DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Rien sur le PC n'est enregistré : éteindre ou fermer la fenêtre le démarre à nouveau"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Ouvre la fenêtre DOS Prompt, ou l'amène à l'avant quand elle est déjà ouverte — la même fenêtre Démarrer > Accessoires > DOS Prompt ouvre. Le PC commence quand vous appuyez sur Activer."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5829,3 +5819,13 @@ msgstr "Utilisez les outils classiques : un éditeur, un gestionnaire de fichier
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Écrire des programmes en libre Pascal, C, BASIC ou assemblage et les exécuter sur place"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Rien sur le PC n'est enregistré : fermer son onglet ou le redémarrer à nouveau"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Ouvre la fenêtre DOS Prompt, ou l'amène à l'avant quand elle est déjà ouverte — la même fenêtre Démarrer > Accessoires > DOS Prompt ouvre. Ouvrez le PC le démarre dans un onglet de navigateur propre."

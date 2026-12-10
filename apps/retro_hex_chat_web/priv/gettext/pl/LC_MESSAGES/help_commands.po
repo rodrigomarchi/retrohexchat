@@ -5768,16 +5768,6 @@ msgstr "/dos"
 msgid "DOS Prompt"
 msgstr "Wiersz poleceń DOS"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#, elixir-autogen, elixir-format
-msgid "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-msgstr "Nothing on the PC is saved: switching it off or closing the window starts it afresh"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. The PC starts when you press Switch on."
-msgstr "Otwiera okno Prompt DOS lub wprowadza je do przodu, gdy jest już otwarte - to samo okno Uruchom > Akcesoria > DOS Prompt otwiera. PC zaczyna się po naciśnięciu Włącz."
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages."
@@ -5797,3 +5787,13 @@ msgstr "Użyj klasycznych narzędzi: edytora, menedżera plików, archiwistów"
 #, elixir-autogen, elixir-format
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Napisz programy w Free Pascal, C, BASIC lub montaż i uruchom je na miejscu"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
+msgstr "Nic na komputerze nie jest zapisane: zamykanie zakładki lub ponowne uruchamianie na nowo"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
+msgstr "Otwiera okno Prompt DOS lub wprowadza je do przodu, gdy jest już otwarte - to samo okno Uruchom > Akcesoria > DOS Prompt otwiera. Otwórz komputer uruchamia go w zakładce przeglądarki."

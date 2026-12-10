@@ -488,7 +488,7 @@ msgstr "Seções"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:79
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -3511,7 +3511,7 @@ msgstr "Arquivo, Editar e Exibir"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "Preencher: pinta todos os pixels vizinhos da mesma cor"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3778,97 +3778,97 @@ msgstr "No celular, o botão da janela que está na tela mostra o nome dela, e t
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
 msgstr "Arquivo > Publicar no canal… mostra a arte exatamente como o canal a verá. Ela chega como um único bloco, com cada caractere na sua coluna; em uma tela estreita, o bloco é cortado na borda da tela. Editar > Copiar coloca a arte na área de transferência com seus códigos de cor."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "At the Prompt"
 msgstr "No Prompt"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "Cada programa baixa a primeira vez que é usado, então seu primeiro início leva mais tempo"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "Full screen shows only the PC's screen; Esc leaves it"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "GAMES lists the games and the word that starts each one"
 msgstr "Jogos lista os jogos ea palavra que começa cada um"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:33
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "GEM starts OpenGEM, a desktop with windows and a mouse"
 msgstr "O GEM inicia o OpenGEM, uma área de trabalho com janelas e um rato"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "HELP opens FreeDOS's own help about its commands"
 msgstr "AJUDA abre ajuda própria do FreeDOS sobre seus comandos"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU abre um menu dos programas no PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:52
-#, elixir-autogen, elixir-format
-msgid "Minimize the window and the PC keeps running; close it and the PC is switched off, after asking"
-msgstr "Minimize a janela e o PC continua em execução; feche-a e o PC é desligado, depois de perguntar"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:61
-#, elixir-autogen, elixir-format
-msgid "Nothing is saved: what you write on the PC is lost when it is switched off, restarted or the page is left"
-msgstr "Nada é salvo: o que você escreve no PC é perdido quando ele é desligado, reiniciado ou a página é deixada"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:16
-#, elixir-autogen, elixir-format
-msgid "Open in a tab starts it in a browser tab of its own, which is the better choice on a slow computer"
-msgstr "Abrir numa página inicia- a numa página do navegador, que é a melhor escolha num computador lento"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:50
-#, elixir-autogen, elixir-format
-msgid "Restart starts the PC again, after asking"
-msgstr "Reiniciar o PC novamente, depois de perguntar"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Switch on starts the PC inside the window; after a few seconds it stops at the C:\\> prompt"
-msgstr "Switch on starts the PC inside the window; after a few seconds it stops at the C:\\> prompt"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open it from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
-msgstr "O DOS Prompt é um PC que inicia o FreeDOS, um DOS gratuito, mesmo no seu navegador: programas DOS, jogos, editores e linguagens de programação como Free Pascal, C com DJGPP, BASIC e montagem. Abrir a partir de Início > Acessórios > Prompt DOS, a pasta Acessórios na área de trabalho, ou digitando /dos."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:41
-#, elixir-autogen, elixir-format
-msgid "The Window"
-msgstr "A Janela"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "O teclado é sempre o dos EUA, seja qual for o seu próprio teclado"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:16
 #, elixir-autogen, elixir-format
-msgid "The programs are free software; their licences and sources are linked from the PC's own page"
-msgstr "Os programas são software livre; suas licenças e fontes são vinculadas a partir da própria página do PC"
+msgid "After a few seconds the PC stops at the C:\\> prompt, ready to type"
+msgstr "After a few seconds the PC stops at the C:\\> prompt, ready to type"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:41
 #, elixir-autogen, elixir-format
-msgid "When somebody switches it on, the #dos channel hears about it, once in a while"
-msgstr "Quando alguém o liga, o canal #dos ouve sobre ele, de vez em quando"
+msgid "Click the screen to type in it; on a phone, a tap on the screen opens the phone's keyboard"
+msgstr "Click the screen to type in it; on a phone, a tap on the screen opens the phone's keyboard"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "In a program with a mouse, such as OpenGEM, move the mouse over the screen and the PC's pointer follows it"
+msgstr "Em um programa com um mouse, como o OpenGEM, mova o mouse sobre a tela e o ponteiro do PC segue"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you write on the PC is lost when its tab is closed or the PC is restarted"
+msgstr "Nada é salvo: o que você escreve no PC é perdido quando sua aba é fechada ou o PC é reiniciado"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #, elixir-autogen, elixir-format
-msgid "Starting the PC"
-msgstr "Iniciando o PC"
+msgid "Opening the PC"
+msgstr "Abertura do PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:53
 #, elixir-autogen, elixir-format
-msgid "Click the screen to type in it; in a program with a mouse, such as OpenGEM, move the mouse over the screen and the PC's pointer follows it"
-msgstr "Clique na tela para digitar nela; em um programa com um mouse, como o OpenGEM, mova o mouse sobre a tela e o ponteiro do PC o segue"
+msgid "Restart starts the PC again; click it twice to confirm"
+msgstr "Reiniciar o PC novamente; clique duas vezes para confirmar"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open its window from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
+msgstr "O DOS Prompt é um PC que inicia o FreeDOS, um DOS gratuito, mesmo no seu navegador: programas DOS, jogos, editores e linguagens de programação como Free Pascal, C com DJGPP, BASIC e montagem. Abra sua janela a partir de Start > Acessórios > Prompt DOS, a pasta Acessórios na área de trabalho, ou digitando /dos."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The PC's Tab"
+msgstr "Página do PC"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "The programs are free software; their licences and sources are linked from the window and from the PC's tab"
+msgstr "Os programas são software livre; suas licenças e fontes estão ligadas da janela e da guia do PC"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window tells what the PC is and what is on it; Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever"
+msgstr "A janela diz o que é o PC e o que está nele; Abra o PC inicia-o em uma guia do navegador por conta própria, para que o chat permaneça tão rápido como sempre"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #dos channel hears about it, once in a while"
+msgstr "Quando alguém abre o PC, o canal #dos ouve sobre ele, de vez em quando"
