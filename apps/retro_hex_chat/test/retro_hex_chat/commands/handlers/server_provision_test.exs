@@ -133,6 +133,17 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     refute body =~ "https://rss.tecmundo.com.br/feed"
   end
 
+  # RetroHexChat.Dos announces a boot through the room's game bot: without
+  # Pixel in #dos nobody would say anything there.
+  test "the base script opens #dos as a tech room Pixel announces in" do
+    {body, _lines, parsed} = read(@base)
+
+    assert ["join", "#dos"] in parsed
+    assert body =~ ~r{/join #dos\n/cs register\n/cs language en\n/cs category tech\n}
+    assert ["bot", "join", "Pixel", "#dos"] in parsed
+    assert ["bot", "join", "Brutus", "#dos"] in parsed
+  end
+
   test "only the base script sets server-wide settings", %{scripts: scripts} do
     for path <- scripts, path != @base do
       {_body, _lines, parsed} = read(path)

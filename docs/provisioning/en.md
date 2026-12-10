@@ -63,7 +63,7 @@ included, is joined explicitly.
 ```
 # ══════════════════════════════════════════════════════════
 #  RetroHexChat — Production Setup
-#  48 channels · 25 bots · derived from the IRC census
+#  49 channels · 25 bots · derived from the IRC census
 #  The base script. Language scripts in this directory add rooms on top.
 # ══════════════════════════════════════════════════════════
 
@@ -525,6 +525,18 @@ included, is joined explicitly.
 /topic Soltys in your browser: press Play under the topic. Whoever starts it is announced here.
 /mode +tn
 
+# #dos — the DOS Prompt, a PC that boots FreeDOS in the browser (Start >
+# Accessories, or /dos). A tech room, not a game's: what is said here is DOS
+# itself, batch files and Pascal as much as the games. Pixel says in it
+# whoever switches the PC on, once in a while per person, and the day in the
+# daily digest.
+/join #dos
+/cs register
+/cs language en
+/cs category tech
+/topic DOS Prompt — a FreeDOS PC in your browser: type /dos or open Start > Accessories. DOS games, OpenGEM, Free Pascal, C and BASIC. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -607,6 +619,7 @@ included, is joined explicitly.
 /bot join Brutus #scummvm-fotaq
 /bot join Brutus #scummvm-lure
 /bot join Brutus #scummvm-soltys
+/bot join Brutus #dos
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -723,12 +736,13 @@ included, is joined explicitly.
 
 /bot join Wanda #trivia
 
-# ── Pixel — #arcade, #retro and the arcade rooms ─────────
+# ── Pixel — #arcade, #retro, #dos and the arcade rooms ──
 # game_announce on gives Pixel the `game` capability: whoever starts an arcade
 # game is said under its name in that game's room and in #arcade, and each
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
-# room nothing was said in yet with the same. In #retro it has nothing to say.
+# room nothing was said in yet with the same. In #retro it has nothing to say;
+# in #dos only who switched the DOS PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -769,6 +783,7 @@ included, is joined explicitly.
 /bot join Pixel #scummvm-fotaq
 /bot join Pixel #scummvm-lure
 /bot join Pixel #scummvm-soltys
+/bot join Pixel #dos
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1232,6 +1247,31 @@ included, is joined explicitly.
 /bot art Pixel #retro 12 |\c11,01          RETRO COMPUTING           \o
 /bot art Pixel #retro 13 |\c14,01     if it booted from a floppy     \o
 /bot art Pixel #retro 14 |\c01,01                                    \o
+
+/bot art Pixel #dos 1 |\c01,01                                    \o
+/bot art Pixel #dos 2 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #dos 3 |\c01,01    \c15,15  \c01,01                        \c15,15  \c01,01    \o
+/bot art Pixel #dos 4 |\c01,01    \c15,15  \c01,01  \c12,12                    \c01,01  \c15,15  \c01,01    \o
+/bot art Pixel #dos 5 |\c01,01    \c15,15  \c01,01                        \c15,15  \c01,01    \o
+/bot art Pixel #dos 6 |\c01,01    \c15,15  \c01,01  \c00,00  \c01,01                    \c15,15  \c01,01    \o
+/bot art Pixel #dos 7 |\c01,01    \c15,15  \c01,01    \c00,00  \c01,01                  \c15,15  \c01,01    \o
+/bot art Pixel #dos 8 |\c01,01    \c15,15  \c01,01  \c00,00  \c01,01    \c09,09    \c01,01            \c15,15  \c01,01    \o
+/bot art Pixel #dos 9 |\c01,01    \c15,15  \c01,01                        \c15,15  \c01,01    \o
+/bot art Pixel #dos 10 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #dos 11 |\c01,01            \c14,14            \c01,01            \o
+/bot art Pixel #dos 12 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Pixel #dos 13 |\c01,01  \c15,15    \c01,01            \c15,15  \c14,14  \c15,15  \c14,14  \c09,09  \c15,15  \c08,08  \c15,15  \c01,01  \o
+/bot art Pixel #dos 14 |\c01,01  \c15,15                                \c01,01  \o
+/bot art Pixel #dos 15 |\c01,01                                    \o
+/bot art Pixel #dos 16 |\c01,01        \c12,12     \c01,01   \c12,12    \c01,01   \c12,12     \c01,01        \o
+/bot art Pixel #dos 17 |\c01,01        \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01  \c12,12  \c01,01 \c12,12  \c01,01            \o
+/bot art Pixel #dos 18 |\c01,01        \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01  \c11,11  \c01,01  \c11,11    \c01,01         \o
+/bot art Pixel #dos 19 |\c01,01        \c11,11  \c01,01  \c11,11  \c01,01 \c11,11  \c01,01  \c11,11  \c01,01     \c11,11  \c01,01        \o
+/bot art Pixel #dos 20 |\c01,01        \c00,00     \c01,01   \c00,00    \c01,01  \c00,00     \c01,01         \o
+/bot art Pixel #dos 21 |\c01,01                                    \o
+/bot art Pixel #dos 22 |\c15,01      FREEDOS IN YOUR BROWSER       \o
+/bot art Pixel #dos 23 |\c14,01    /dos · games, GEM, Pascal, C    \o
+/bot art Pixel #dos 24 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

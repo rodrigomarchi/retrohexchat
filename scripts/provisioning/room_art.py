@@ -71,6 +71,7 @@ FONT = {
     "O": [".####.", "##..##", "##..##", "##..##", ".####."],
     "Q": [".####.", "##..##", "##..##", "##.##.", ".##.##"],
     "R": ["#####.", "##..##", "#####.", "##.##.", "##..##"],
+    "S": [".#####", "##....", ".####.", "....##", "#####."],
     "U": ["##..##", "##..##", "##..##", "##..##", ".####."],
     "W": ["##...##", "##...##", "##.#.##", "###.###", "##...##"],
     "X": ["##..##", ".####.", "..##..", ".####.", "##..##"],
@@ -242,6 +243,30 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         blank(),
         text("C", "RETRO COMPUTING"),
         text("D", "if it booted from a floppy"),
+    )),
+    # The DOS Prompt: a beige PC at its prompt, under the banner's blue bar,
+    # the case below with its floppy drive and lights.
+    "#dos": ("Pixel", picture(
+        pixels([
+            "..SSSSSSSSSSSSSS..",
+            "..S............S..",
+            "..S.bbbbbbbbbb.S..",
+            "..S............S..",
+            "..S.W..........S..",
+            "..S..W.........S..",
+            "..S.W..LL......S..",
+            "..S............S..",
+            "..SSSSSSSSSSSSSS..",
+            "......DDDDDD......",
+            ".SSSSSSSSSSSSSSSS.",
+            ".SS......SDSDLSYS.",
+            ".SSSSSSSSSSSSSSSS.",
+        ]),
+        blank(),
+        logo("DOS", "bbCCW"),
+        blank(),
+        text("S", "FREEDOS IN YOUR BROWSER"),
+        text("D", "/dos · games, GEM, Pascal, C"),
     )),
     "#tech": ("Murphy", picture(
         pixels([
