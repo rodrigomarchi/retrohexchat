@@ -229,7 +229,7 @@ test.describe("In-chat Arcade", () => {
         expect(new URL(tab.url()).host).toBe("static.retrohexchat.app");
 
         // The canvas shows once the game's data is in: Freedoom's 10 MB
-        // (gzipped) come from Helsinki, slowly from far away.
+        // (gzipped) come from the static host, slowly on a bad link.
         const canvas = tab.locator("#canvas");
         await expect(canvas).toBeVisible({ timeout: 150_000 });
         await expect(tab.getByText(/Downloading/)).toHaveCount(0, {
@@ -273,7 +273,7 @@ test.describe("In-chat Arcade", () => {
     browser,
   }) => {
     // FTEQW fetches LibreQuake's ~110 MB (gzipped) before it starts: minutes
-    // from far from Helsinki.
+    // on a slow link.
     test.setTimeout(15 * 60_000);
     const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
 
@@ -553,7 +553,7 @@ test.describe("In-chat Arcade", () => {
     browser,
   }) => {
     // ScummVM fetches the CD's 72 MB SKY.DSK before the game starts: minutes
-    // from far from Helsinki.
+    // on a slow link.
     test.setTimeout(15 * 60_000);
     const user = await knownSignedInUser(browser, ADMIN_NICK, ADMIN_PW);
 

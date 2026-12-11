@@ -254,8 +254,9 @@ export const startDoom = (
 const ENGINE_WARM_UP_MS = 3000;
 
 /**
- * How long a game's data may take to arrive from Helsinki: Freedoom's 10 MB
- * take half a minute, LibreQuake's ~110 MB (gzipped) six minutes and more.
+ * How long a game's data may take to arrive on a slow link: Freedoom's 10 MB
+ * took half a minute and LibreQuake's ~110 MB (gzipped) six minutes and more
+ * when the static host was far away; the margin stays for bad connections.
  */
 export const DOWNLOAD_MS = 12 * 60_000;
 
