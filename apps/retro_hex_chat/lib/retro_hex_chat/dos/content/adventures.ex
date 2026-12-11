@@ -566,6 +566,50 @@ defmodule RetroHexChat.Dos.Content.Adventures do
           dgettext("dos", "The save stays only until you close the tab.")
         ],
         license: "GNU General Public License, Version 2"
+      },
+      %{
+        id: "lure",
+        command: "LURE",
+        name: "Lure of the Temptress",
+        tagline:
+          dgettext("dos", "Revolution's first adventure: escape the enchantress's dungeon"),
+        about: [
+          dgettext(
+            "dos",
+            "Lure of the Temptress is a point-and-click adventure. You are Diermot, a peasant locked in a dungeon after the enchantress Selena takes over the town, and you explore, talk and solve puzzles to free it. The people of the town go about their own lives while you play."
+          ),
+          dgettext(
+            "dos",
+            "Revolution Software made it in 1992, before Beneath a Steel Sky and Broken Sword, and later released it as freeware. This is the original DOS program."
+          )
+        ],
+        open: %{
+          lines: ["LURE"],
+          note:
+            dgettext(
+              "dos",
+              "Click to move through the opening story. When the game asks a question from the manual, use the menu at the top to restart instead: that skips it."
+            )
+        },
+        keys: [
+          {dpgettext("dos", "key", "Click"), dgettext("dos", "Walk, look and pick actions")},
+          {dgettext("dos", "Top of the screen"),
+           dgettext("dos", "The menu: restart, save and restore")}
+        ],
+        quit: %{
+          key: nil,
+          action:
+            dgettext(
+              "dos",
+              "It is played with the mouse and has no keyboard way out: use Restart in the PC's tab"
+            )
+        },
+        tips: [
+          dgettext("dos", "Right-click a person or object for the list of actions."),
+          dgettext("dos", "Ratpouch, your companion, can be asked to do things for you."),
+          dgettext("dos", "The Arcade also plays this game, through ScummVM.")
+        ],
+        license: "Freeware (Revolution Software)"
       }
     ]
   end

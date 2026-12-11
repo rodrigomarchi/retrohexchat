@@ -536,6 +536,130 @@ defmodule RetroHexChat.Dos.Content.Action do
           )
         ],
         license: "Creative Commons Attribution-NoDerivs 3.0"
+      },
+      %{
+        id: "pinball",
+        command: "PINBALL",
+        name: "Epic Pinball",
+        tagline: dgettext("dos", "The pinball table that showed what a PC could do"),
+        about: [
+          dgettext(
+            "dos",
+            "Epic Pinball puts a whole pinball machine on the screen, scrolling up and down as the ball flies, with ramps, bumpers, a dot-matrix display and music. This shareware edition plays the Android table."
+          ),
+          dgettext(
+            "dos",
+            "James Schmalz programmed it, and Epic MegaGames published it in 1993. It was one of the best-selling shareware games of its time, and Schmalz went on to co-found Digital Extremes, the studio behind Unreal."
+          )
+        ],
+        open: %{
+          lines: ["PINBALL"],
+          note:
+            dgettext(
+              "dos",
+              "The first time it asks for a sound card: choose Sound Blaster 16, accept the settings and a quality, then Exit and Save."
+            )
+        },
+        keys: [
+          {"Left Shift", dgettext("dos", "Left flipper")},
+          {"Right Shift", dgettext("dos", "Right flipper")},
+          {dpgettext("dos", "key", "Space"), dgettext("dos", "Pull and launch the ball")},
+          {"Esc", dgettext("dos", "Leave the table, or the game from the table list")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "In the table list, press Esc, then Y")
+        },
+        tips: [
+          dgettext("dos", "Hold Space longer for a stronger launch."),
+          dgettext("dos", "Ramps and lit lanes score most: watch the display for the next goal."),
+          dgettext("dos", "The other tables of the list belong to the paid editions.")
+        ],
+        license: "Shareware (Epic MegaGames)"
+      },
+      %{
+        id: "catabyss",
+        command: "CATABYSS",
+        name: "The Catacomb Abyss",
+        tagline: dgettext("dos", "A 1992 3D dungeon of magic missiles, from Gamer's Edge"),
+        about: [
+          dgettext(
+            "dos",
+            "In The Catacomb Abyss you walk through crypts, caves and a temple in first person, throwing magick missiles at zombies, demons and trolls. You find keys and scrolls, and gems open the way through the levels."
+          ),
+          dgettext(
+            "dos",
+            "Softdisk's Gamer's Edge line published it in 1992. It descends from the Catacomb games id Software wrote just before Wolfenstein 3D. This is the shareware episode, which Softdisk let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["CATABYSS"],
+          note: dgettext("dos", "A menu opens first: press 6 to play.")
+        },
+        keys: [
+          {"↑ / ↓", dgettext("dos", "Walk forward or back")},
+          {"← / →", dgettext("dos", "Turn")},
+          {"Ctrl", dgettext("dos", "Throw a magick missile")},
+          {"Z", dgettext("dos", "Fire a stream of missiles")},
+          {"C / Space", dgettext("dos", "Cure yourself")},
+          {"1-8", dgettext("dos", "Read a scroll you found")},
+          {"Esc", dgettext("dos", "Leave the game")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "Press Esc, then a key past each closing screen")
+        },
+        tips: [
+          dgettext("dos", "Read every scroll: they hold the clues."),
+          dgettext("dos", "Use the cure potions before your health runs out, not after."),
+          dgettext("dos", "The menu's option 2 explains the whole game.")
+        ],
+        license: "Shareware (Softdisk, Gamer's Edge)"
+      },
+      %{
+        id: "omf",
+        command: "OMF",
+        name: "One Must Fall 2097",
+        tagline:
+          dgettext("dos", "Giant robots fighting in an arena, two players on one keyboard"),
+        about: [
+          dgettext(
+            "dos",
+            "One Must Fall 2097 is a fighting game with giant robots. You choose a pilot and a robot, each with its own strengths and special moves, and fight across arenas with spikes, electric walls and fighter jets. Two people can share the keyboard, and there are tournaments to win."
+          ),
+          dgettext(
+            "dos",
+            "Diversions Entertainment made it, and Epic MegaGames published it in 1994. Diversions declared the full game freeware in 1999."
+          )
+        ],
+        open: %{
+          lines: ["OMF"],
+          note:
+            dgettext(
+              "dos",
+              "It asks for a sound card first: choose Sound Blaster 16 and accept the settings."
+            )
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Move, jump and crouch")},
+          {"Enter", dgettext("dos", "Punch")},
+          {"Right Shift", dgettext("dos", "Kick")},
+          {"P", dgettext("dos", "Pause the fight")},
+          {"Esc", dgettext("dos", "Open the menu during a fight")}
+        ],
+        quit: %{
+          key: "↓ ⏎",
+          action: dgettext("dos", "In the main menu, move down to Exit and press Enter")
+        },
+        tips: [
+          dgettext("dos", "Try Regular Game first, then the tournament."),
+          dgettext(
+            "dos",
+            "Each robot has special moves: combinations of directions and punch or kick."
+          ),
+          dgettext("dos", "The second player's keys are set in Setup.")
+        ],
+        license: "Freeware (Diversions Entertainment, 1999)"
       }
     ]
   end

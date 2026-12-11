@@ -30,7 +30,10 @@ BRAND_RE = re.compile(
     r"Epic MegaGames|Epic Games|Apogee|Infocom|Super ZZT|ZZT|Kroz|Zork|GW-BASIC|Frotz|Umoria|"
     r"Beyond the Titanic|Gamer's Edge|Liero|Sopwith|Scorched Earth|Ken's Labyrinth|Jump 'n Bump|"
     r"Traffic Department 2192|Berkeley Logo|Build engine|Duke Nukem 3D|Duke Nukem|Commander Keen|"
-    r"Brainchild Design|Safari Software|BMB Compuscience)\b"
+    r"Brainchild Design|Safari Software|BMB Compuscience|Epic Pinball|The Catacomb Abyss|Catacomb|"
+    r"One Must Fall 2097|Lure of the Temptress|Revolution Software|Diversions Entertainment|"
+    r"Digital Extremes|Unreal|Beneath a Steel Sky|Broken Sword|Wolfenstein 3D|Softdisk|id Software|"
+    r"Diermot|Ratpouch)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,
