@@ -270,6 +270,272 @@ defmodule RetroHexChat.Dos.Content.Action do
           dgettext("dos", "Run ZMIY /? to see its options.")
         ],
         license: "Simplified (2-Clause) BSD License"
+      },
+      %{
+        id: "sopwith",
+        command: "SOPWITH",
+        name: "Sopwith",
+        tagline: dgettext("dos", "Fly a biplane over the countryside and bomb the enemy base"),
+        about: [
+          dgettext(
+            "dos",
+            "In Sopwith you fly a little First World War biplane side to side over hills, factories and fuel tanks. You take off from your base, shoot down enemy planes, drop bombs on their buildings, and fly home to refuel and rearm before you run out."
+          ),
+          dgettext(
+            "dos",
+            "David L. Clark wrote it in 1984 at BMB Compuscience in Canada, and it became one of the best-known games of the first IBM PCs. He released this Author's Edition under the GNU GPL in 2003."
+          )
+        ],
+        open: %{
+          lines: ["SOPWITH"],
+          note: dgettext("dos", "Press S for a single player, then N for novice.")
+        },
+        keys: [
+          {"X / Z", dgettext("dos", "Speed up or slow down")},
+          {", / /", dgettext("dos", "Pull the nose up or push it down")},
+          {".", dgettext("dos", "Flip the plane over")},
+          {dpgettext("dos", "key", "Space"), dgettext("dos", "Fire the machine gun")},
+          {"B", dgettext("dos", "Drop a bomb")},
+          {"H", dgettext("dos", "Fly back home to land")},
+          {"S", dgettext("dos", "Turn the sound on or off")}
+        ],
+        quit: %{
+          key: "Ctrl+Break",
+          action: dgettext("dos", "Press Ctrl+Break, then N if DOS asks about the batch file")
+        },
+        tips: [
+          dgettext("dos", "Gain speed on the runway with X before you pull up."),
+          dgettext("dos", "Press H to fly home automatically when fuel or bombs run low."),
+          dgettext(
+            "dos",
+            "The radar strip at the bottom shows the whole map and where the targets are."
+          ),
+          dgettext("dos", "Ctrl+Break is Ctrl with the Pause/Break key.")
+        ],
+        license: "GNU General Public License, Version 2"
+      },
+      %{
+        id: "liero",
+        command: "LIERO",
+        name: "Liero",
+        tagline: dgettext("dos", "Two worms, a destructible cave and forty weapons"),
+        about: [
+          dgettext(
+            "dos",
+            "Liero is a real-time duel between two worms in a cave you can dig through. Each worm swings a ninja rope, jumps and picks among dozens of weapons, from shotguns to mines, and the walls crumble under every blast. Two people share the keyboard."
+          ),
+          dgettext(
+            "dos",
+            "Joosa Riekkinen made Liero in Finland in 1998, and it became a favourite of Finnish players. He released its data and program under the WTFPL, one of the most permissive licenses there is."
+          )
+        ],
+        open: %{
+          lines: ["LIERO"],
+          note: dgettext("dos", "Press a key, then choose NEW GAME in the menu.")
+        },
+        keys: [
+          {"D / G", dgettext("dos", "Player 1: move left or right")},
+          {"R / F", dgettext("dos", "Player 1: aim up or down")},
+          {"Left Ctrl", dgettext("dos", "Player 1: fire")},
+          {"Left Alt", dgettext("dos", "Player 1: jump")},
+          {"← → ↑ ↓", dgettext("dos", "Player 2: move and aim")},
+          {"Right Ctrl", dgettext("dos", "Player 2: fire")},
+          {"Esc", dgettext("dos", "Back to the menu")}
+        ],
+        quit: %{
+          key: "Esc ⏎",
+          action: dgettext("dos", "In the menu, press Esc to reach QUIT TO OS, then Enter")
+        },
+        tips: [
+          dgettext("dos", "Hold the change-weapon key and press left or right to pick a weapon."),
+          dgettext("dos", "Change weapon plus jump throws the ninja rope."),
+          dgettext("dos", "Dig by holding one direction and tapping the other one quickly."),
+          dgettext("dos", "In OPTIONS you can play against the computer.")
+        ],
+        license: "WTFPL (Joosa Riekkinen)"
+      },
+      %{
+        id: "kenslab",
+        command: "KENLAB",
+        name: "Ken's Labyrinth",
+        tagline: dgettext("dos", "A 3D maze full of monsters, by the author of the Build engine"),
+        about: [
+          dgettext(
+            "dos",
+            "Ken's Labyrinth is a first-person maze game: you walk through corridors, collect keys and coins, open doors and shoot the creatures that chase you. Soda and slot machines sell you power-ups, and there are three episodes to finish."
+          ),
+          dgettext(
+            "dos",
+            "Ken Silverman wrote it as a teenager, and Epic MegaGames published it in 1993. He went on to write the Build engine behind Duke Nukem 3D. In 1999 he let everyone copy the full game freely."
+          )
+        ],
+        open: %{
+          lines: ["KENLAB"],
+          note: dgettext("dos", "Press Enter to skip the introduction and choose an episode.")
+        },
+        keys: [
+          {"↑ / ↓", dgettext("dos", "Walk forward or back")},
+          {"← / →", dgettext("dos", "Turn")},
+          {"Left Ctrl", dgettext("dos", "Shoot")},
+          {"Left Shift", dgettext("dos", "Run")},
+          {dpgettext("dos", "key", "Space"),
+           dgettext("dos", "Open, unlock or use what is in front of you")},
+          {"F1-F3", dgettext("dos", "Choose a weapon")},
+          {"Esc", dgettext("dos", "Open the menu")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "Press Esc, choose Exit to DOS and confirm with Enter")
+        },
+        tips: [
+          dgettext("dos", "Gold keys open gold doors and silver keys silver ones."),
+          dgettext(
+            "dos",
+            "Save coins for the soda machines: they sell health and better weapons."
+          ),
+          dgettext("dos", "The easy level is called Don't touch me."),
+          dgettext(
+            "dos",
+            "The menu still says not shareware, but the author freed the game in 1999."
+          )
+        ],
+        license: "Freeware (Ken Silverman, 1999)"
+      },
+      %{
+        id: "jumpbump",
+        command: "JUMPBUMP",
+        name: "Jump 'n Bump",
+        tagline: dgettext("dos", "Bunnies jumping on each other's heads, for several players"),
+        about: [
+          dgettext(
+            "dos",
+            "Jump 'n Bump is a party game for up to four bunnies in one arena. The only rule is to land on top of the others: each bunny you squash scores a point, and the screen fills with fur. Two people can share the keyboard."
+          ),
+          dgettext(
+            "dos",
+            "Mattias and Andreas Brynervall and their friends at Brainchild Design made it in Sweden in 1998, and asked only for an e-mail in return. They encouraged everyone to share it."
+          )
+        ],
+        open: %{
+          lines: ["JUMPBUMP"],
+          note: dgettext("dos", "Jump over the log and hop off to the right to start a round.")
+        },
+        keys: [
+          {"← → ↑", dgettext("dos", "Dott: move and jump")},
+          {"A D W", dgettext("dos", "Jiffy: move and jump")},
+          {"Esc", dgettext("dos", "Leave the game")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "Press Esc on the title screen")
+        },
+        tips: [
+          dgettext("dos", "Bunnies that are not played stand still, so call a friend."),
+          dgettext("dos", "Jump from higher up to land on someone's head."),
+          dgettext(
+            "dos",
+            "The packed level file can be changed with the tools in its MODIFY folder."
+          )
+        ],
+        license: "Freeware (Brainchild Design)"
+      },
+      %{
+        id: "scorch",
+        command: "SCORCH",
+        name: "Scorched Earth",
+        tagline: dgettext("dos", "\"The Mother of All Games\": tanks, angles and nukes"),
+        about: [
+          dgettext(
+            "dos",
+            "Scorched Earth is a turn-based artillery game: tanks sit on a hilly landscape, and on your turn you set the angle and power of your shot and fire. Wind, gravity and the terrain matter, and between rounds you spend your winnings on bigger weapons and shields."
+          ),
+          dgettext(
+            "dos",
+            "Wendell Hicken released it as shareware in 1991, and it inspired games like Worms. This is the shareware version 1.5, which he lets anyone share."
+          )
+        ],
+        open: %{
+          lines: ["SCORCH"],
+          note: dgettext("dos", "Press S to start and set up the players.")
+        },
+        keys: [
+          {"← / →", dgettext("dos", "Change the angle")},
+          {"↑ / ↓", dgettext("dos", "Change the power")},
+          {dpgettext("dos", "key", "Space"), dgettext("dos", "Fire")},
+          {"Tab", dgettext("dos", "Choose a weapon")},
+          {"F1", dgettext("dos", "Open the system menu")}
+        ],
+        quit: %{
+          key: "F1",
+          action: dgettext("dos", "Press F1, then Q for Quit Game, Y, and any key")
+        },
+        tips: [
+          dgettext(
+            "dos",
+            "Press Tab before the computer joins: it lists the computer opponents."
+          ),
+          dgettext("dos", "Turn on Trace in the options to see where your shots go."),
+          dgettext("dos", "Buy a Baby Nuke after your first win."),
+          dgettext(
+            "dos",
+            "The mouse works too: click the power and angle, then both buttons to fire."
+          )
+        ],
+        license: "Shareware (Wendell Hicken)"
+      },
+      %{
+        id: "td2192",
+        command: "TD1",
+        name: "Traffic Department 2192",
+        tagline: dgettext("dos", "Fly a police ship through a city at war, in three episodes"),
+        about: [
+          dgettext(
+            "dos",
+            "Traffic Department 2192 is a top-down shooter with a story: you are a pilot of the city's police, flying a hover ship against a gang that has taken over the streets. Between missions, comic-style scenes move the story on, and each episode ends in a big battle."
+          ),
+          dgettext(
+            "dos",
+            "John Pallett-Plowright made the trilogy, and Safari Software published it in 1994. In 2007 he released the full games under a Creative Commons license."
+          )
+        ],
+        open: %{
+          lines: ["TD1"],
+          note:
+            dgettext(
+              "dos",
+              "Press Esc to skip the opening, then 1 for the original script or 2 for the edited one."
+            )
+        },
+        variants: [
+          %{command: "TD2", name: "Traffic Department 2192: Episode 2"},
+          %{command: "TD3", name: "Traffic Department 2192: Episode 3"}
+        ],
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Fly")},
+          {dpgettext("dos", "key", "Space"), dgettext("dos", "Shoot guns or missiles")},
+          {"Tab", dgettext("dos", "Switch between guns and missiles")},
+          {"0 / +", dgettext("dos", "Fire the afterburner")},
+          {"F5", dgettext("dos", "Show the mission map")},
+          {"Alt", dgettext("dos", "Infra-red view at night")},
+          {"Esc", dgettext("dos", "Open the menu")}
+        ],
+        quit: %{
+          key: "↑ ⏎",
+          action: dgettext("dos", "In the menu, move up to QUIT TO DOS, press Enter, then Y")
+        },
+        tips: [
+          dgettext(
+            "dos",
+            "The original script has coarse language; press 2 for the edited version."
+          ),
+          dgettext("dos", "Read each briefing: it says which targets matter."),
+          dgettext("dos", "Save the afterburner for escaping crowded streets."),
+          dgettext(
+            "dos",
+            "Sound effects play through the Sound Blaster; the music is AdLib, which this PC lacks."
+          )
+        ],
+        license: "Creative Commons Attribution-NoDerivs 3.0"
       }
     ]
   end

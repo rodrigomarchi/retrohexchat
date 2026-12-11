@@ -394,6 +394,49 @@ defmodule RetroHexChat.Dos.Content.Programming do
         license: "GNU General Public License, Version 2"
       },
       %{
+        id: "logo",
+        command: "LOGO",
+        name: "Berkeley Logo",
+        tagline:
+          dgettext("dos", "Teach the turtle to draw: the language of school computer rooms"),
+        about: [
+          dgettext(
+            "dos",
+            "Logo is the language where you steer a turtle with commands like FORWARD 100 and RIGHT 90, and it draws as it goes. With REPEAT and your own procedures, squares become stars and spirals, and schools all over the world, Brazil included, taught children programming with it."
+          ),
+          dgettext(
+            "dos",
+            "Seymour Papert, Wally Feurzeig and Cynthia Solomon created Logo in 1967. Brian Harvey wrote Berkeley Logo at the University of California for his books on computer science, and released it under the GNU GPL."
+          )
+        ],
+        open: %{
+          lines: ["LOGO"],
+          note: dgettext("dos", "It shows a question mark when it is ready for a command.")
+        },
+        keys: [
+          {"FD 50", dgettext("dos", "Move the turtle forward 50 steps")},
+          {"RT 90", dgettext("dos", "Turn right 90 degrees (LT turns left)")},
+          {"REPEAT 4 [...]", dgettext("dos", "Repeat the commands in brackets")},
+          {"PU / PD", dgettext("dos", "Lift the pen or put it down")},
+          {"CS", dgettext("dos", "Clear the screen and bring the turtle home")},
+          {"BYE", dgettext("dos", "Leave Logo")}
+        ],
+        quit: %{
+          key: "BYE ⏎",
+          action: dgettext("dos", "Type BYE and press Enter")
+        },
+        tips: [
+          dgettext(
+            "dos",
+            "Try REPEAT 36 [RT 10 REPEAT 4 [FD 90 RT 90]] for a flower of squares."
+          ),
+          dgettext("dos", "TO SQUARE, then the commands, then END teaches Logo a new word."),
+          dgettext("dos", "HELP lists every command, and HELP \"FD explains one."),
+          dgettext("dos", "Nothing is saved when you close the tab, so copy what you write.")
+        ],
+        license: "GNU General Public License, Version 2"
+      },
+      %{
         id: "lua",
         command: "LUA",
         name: "Lua",

@@ -28,7 +28,9 @@ BRAND_RE = re.compile(
     # The DOS PC's classic programs and their makers: "Epic MegaGames" came
     # back as "MegaGames Épicos" in pt_BR.
     r"Epic MegaGames|Epic Games|Apogee|Infocom|Super ZZT|ZZT|Kroz|Zork|GW-BASIC|Frotz|Umoria|"
-    r"Beyond the Titanic|Gamer's Edge)\b"
+    r"Beyond the Titanic|Gamer's Edge|Liero|Sopwith|Scorched Earth|Ken's Labyrinth|Jump 'n Bump|"
+    r"Traffic Department 2192|Berkeley Logo|Build engine|Duke Nukem 3D|Duke Nukem|Commander Keen|"
+    r"Brainchild Design|Safari Software|BMB Compuscience)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,
