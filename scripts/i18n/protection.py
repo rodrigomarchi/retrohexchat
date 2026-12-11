@@ -33,7 +33,8 @@ BRAND_RE = re.compile(
     r"Brainchild Design|Safari Software|BMB Compuscience|Epic Pinball|The Catacomb Abyss|Catacomb|"
     r"One Must Fall 2097|Lure of the Temptress|Revolution Software|Diversions Entertainment|"
     r"Digital Extremes|Unreal|Beneath a Steel Sky|Broken Sword|Wolfenstein 3D|Softdisk|id Software|"
-    r"Diermot|Ratpouch)\b"
+    r"Diermot|Ratpouch|Commander Keen|Cosmo's Cosmic Adventure|Cosmo|Crystal Caves|Secret Agent|"
+    r"Mylo Steamwitz|Billy Blaze|Vorticons|Shikadi|Gnosticus IV|Paddle War|Apogee Software)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

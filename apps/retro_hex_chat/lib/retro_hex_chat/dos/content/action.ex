@@ -660,6 +660,202 @@ defmodule RetroHexChat.Dos.Content.Action do
           dgettext("dos", "The second player's keys are set in Setup.")
         ],
         license: "Freeware (Diversions Entertainment, 1999)"
+      },
+      %{
+        id: "keen1",
+        command: "KEEN1",
+        name: "Commander Keen: Marooned on Mars",
+        tagline: dgettext("dos", "The boy genius in a football helmet, stranded on Mars"),
+        about: [
+          dgettext(
+            "dos",
+            "Billy Blaze, eight years old, builds a spaceship in his backyard and flies to Mars as Commander Keen. The Vorticons steal four parts of his ship, and he hops, pogo-jumps and zaps his way through the Martian cities to get them back."
+          ),
+          dgettext(
+            "dos",
+            "id Software made it in 1990, the year before Wolfenstein 3D, and Apogee sold it as shareware: the first episode free, the rest by mail. It was the first PC game to scroll smoothly like a console. This is that free first episode."
+          )
+        ],
+        open: %{
+          lines: ["KEEN1"],
+          note: dgettext("dos", "Press a key at the title for the menu, and choose New Game.")
+        },
+        keys: [
+          {"← / →", dgettext("dos", "Walk")},
+          {"Ctrl", dgettext("dos", "Jump")},
+          {"Alt", dgettext("dos", "Pogo stick, once you find it")},
+          {"Ctrl+Alt", dgettext("dos", "Fire the raygun")},
+          {"F1", dgettext("dos", "Help")},
+          {"Esc", dgettext("dos", "The menu, and quit from there")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "Press Esc, then Y")
+        },
+        tips: [
+          dgettext("dos", "Find the pogo stick early: it reaches places a jump cannot."),
+          dgettext("dos", "Raygun charges are few; jump over the slow creatures instead."),
+          dgettext("dos", "Each city on the map is a level; the ship parts hide in four of them.")
+        ],
+        license: "Shareware (id Software, distributed by Apogee)"
+      },
+      %{
+        id: "keen4",
+        command: "KEEN4",
+        name: "Commander Keen: Secret of the Oracle",
+        tagline: dgettext("dos", "Keen's bigger adventure: rescue the Council of the Oracle"),
+        about: [
+          dgettext(
+            "dos",
+            "In Goodbye, Galaxy! Keen learns the Shikadi plan to blow up the galaxy, and goes to the planet Gnosticus IV to rescue the eight members of the Oracle's council who could warn him how. The worlds are bigger, the graphics richer, and you walk a map between levels."
+          ),
+          dgettext(
+            "dos",
+            "id Software made it in 1991, and Apogee distributed this fourth episode as shareware. Its music is for the AdLib card, which this PC lacks, so it plays with PC speaker effects."
+          )
+        ],
+        open: %{
+          lines: ["KEEN4"],
+          note: dgettext("dos", "Press a key at the first screen, then Esc for the main menu.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, look and enter doors")},
+          {"Ctrl", dgettext("dos", "Jump")},
+          {"Alt", dgettext("dos", "Pogo stick")},
+          {dpgettext("dos", "key", "Space"), dgettext("dos", "Fire the neural stunner")},
+          {"Enter", dgettext("dos", "Show your status")},
+          {"Esc", dgettext("dos", "The main menu")}
+        ],
+        quit: %{
+          key: "Esc",
+          action:
+            dgettext(
+              "dos",
+              "Press Esc for the main menu, then Esc again (or choose Quit) and answer Y"
+            )
+        },
+        tips: [
+          dgettext("dos", "Lifewater drops give extra lives: collect a hundred."),
+          dgettext("dos", "The menu has Paddle War, a little Pong game of its own."),
+          dgettext(
+            "dos",
+            "Save in the menu before a hard level; the save lasts until you close the tab."
+          )
+        ],
+        license: "Shareware (id Software, distributed by Apogee)"
+      },
+      %{
+        id: "cosmo",
+        command: "COSMO",
+        name: "Cosmo's Cosmic Adventure",
+        tagline:
+          dgettext("dos", "A little green alien with suction-cup hands, lost on a strange planet"),
+        about: [
+          dgettext(
+            "dos",
+            "Cosmo crash-lands with his parents on an unknown planet on the way to Disneyworld, and they vanish. He climbs walls with his suction-cup hands, bounces on enemies and throws bombs through colorful levels to find them."
+          ),
+          dgettext(
+            "dos",
+            "Todd Replogle made it at Apogee in 1992. This is the first of its three episodes, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["COSMO"],
+          note: dgettext("dos", "Press a key past the title for the main menu, then B to begin.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, climb and look")},
+          {"F1", dgettext("dos", "Help, with the other keys")},
+          {"Esc", dgettext("dos", "Back to the main menu, and quit from there")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "In the main menu, press Esc (or Q), then Y")
+        },
+        tips: [
+          dgettext("dos", "Jump on enemies' heads to defeat them, like in the console games."),
+          dgettext("dos", "Hold toward a wall in the air to cling to it."),
+          dgettext("dos", "Stars give points; hearts give back health.")
+        ],
+        license: "Shareware (Apogee)"
+      },
+      %{
+        id: "crystal",
+        command: "CRYSTAL",
+        name: "Crystal Caves",
+        tagline:
+          dgettext("dos", "Mylo Steamwitz mines crystals to get rich, with traps everywhere"),
+        about: [
+          dgettext(
+            "dos",
+            "Mylo Steamwitz, a space trader in debt, sets out to mine crystals in the caves of a distant planet to buy a twibble farm. Each cave is one screen full of crystals, switches, traps and creatures, and you leave only when every crystal is yours."
+          ),
+          dgettext(
+            "dos",
+            "Apogee made it in 1991, with Scott Miller's design and Jim Norwood's art. This is its first volume, Troubles with Twibbles, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["CRYSTAL"],
+          note: dgettext("dos", "Press a key at the title for the menu, then N for a new game.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, jump and climb")},
+          {"F1", dgettext("dos", "The help menu, with the other keys")},
+          {"Q", dgettext("dos", "End the game, then leave from the menu")}
+        ],
+        quit: %{
+          key: "Q",
+          action: dgettext("dos", "In the main menu, press Q, then Y")
+        },
+        tips: [
+          dgettext("dos", "Pick up every crystal: the exit opens only then."),
+          dgettext("dos", "Switches turn the lights and machines on and off."),
+          dgettext("dos", "Shoot from a distance: most creatures hurt on touch.")
+        ],
+        license: "Shareware (Apogee)"
+      },
+      %{
+        id: "secretag",
+        command: "SECRETAG",
+        name: "Secret Agent",
+        tagline: dgettext("dos", "Agent 006 blows up a villain's island bases"),
+        about: [
+          dgettext(
+            "dos",
+            "As Agent 006 you parachute onto an island fortress, collect the codes and dynamite you need, and blow up the radar dish of each base before you move on. Guards, robots and spies patrol every level."
+          ),
+          dgettext(
+            "dos",
+            "Peder Jungck programmed it, with George Broussard's art, and Apogee published it in 1992. This is its first episode, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["SECRETAG"],
+          note:
+            dgettext(
+              "dos",
+              "Press a key past the title for the main menu, then N for a new game."
+            )
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, jump and enter doors")},
+          {"F1", dgettext("dos", "Help, with the other keys")},
+          {"Q", dgettext("dos", "End the game, then leave from the menu")}
+        ],
+        quit: %{
+          key: "Q",
+          action: dgettext("dos", "In the main menu, press Q, then Y")
+        },
+        tips: [
+          dgettext(
+            "dos",
+            "Find the dynamite before the radar dish: you need it to blow the dish up."
+          ),
+          dgettext("dos", "Doors need the right colored key.")
+        ],
+        license: "Shareware (Apogee)"
       }
     ]
   end
