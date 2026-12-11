@@ -21,7 +21,9 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   alias RetroHexChatWeb.Icons
 
   @category_icons %{
-    games: :icon_dos_games,
+    action: :icon_dos_action,
+    adventures: :icon_dos_adventures,
+    puzzles: :icon_dos_puzzles,
     desktops: :icon_dos_desktops,
     editors: :icon_dos_editors,
     tools: :icon_dos_tools,
@@ -34,7 +36,9 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
 
   @doc "A category's name, as its tab and heading read."
   @spec category_name(atom()) :: String.t()
-  def category_name(:games), do: dpgettext("dos", "dos-category", "Games")
+  def category_name(:action), do: dpgettext("dos", "dos-category", "Action")
+  def category_name(:adventures), do: dpgettext("dos", "dos-category", "Adventures")
+  def category_name(:puzzles), do: dpgettext("dos", "dos-category", "Puzzles and Board Games")
   def category_name(:desktops), do: dpgettext("dos", "dos-category", "Desktops")
   def category_name(:editors), do: dpgettext("dos", "dos-category", "Editors")
   def category_name(:tools), do: dpgettext("dos", "dos-category", "Tools")
@@ -42,8 +46,22 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
 
   @doc "What a category holds, in a sentence."
   @spec category_blurb(atom()) :: String.t()
-  def category_blurb(:games),
-    do: dgettext("dos", "Games made for DOS: arcade, puzzles, board games and dungeons.")
+  def category_blurb(:action),
+    do: dgettext("dos", "Arcade and platform games: run, jump, shoot and dodge.")
+
+  def category_blurb(:adventures),
+    do:
+      dgettext(
+        "dos",
+        "Text adventures, role-playing games and dungeons: explore, read and decide."
+      )
+
+  def category_blurb(:puzzles),
+    do:
+      dgettext(
+        "dos",
+        "Falling blocks, mines, chess and other board games: think before you move."
+      )
 
   def category_blurb(:desktops),
     do: dgettext("dos", "Windows, icons and menus over the prompt, for the mouse and the arrows.")
@@ -285,14 +303,14 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "dos",
-              "It is free software, written and kept up to date by volunteers ever since. Every program on this PC is free software too."
+              "It is free software, written and kept up to date by volunteers ever since. Most programs on this PC are free software too, and the classic games are freeware or shareware their owners let anyone share."
             )}
           </p>
         </.section>
         <.section icon={:icon_dos_games} title={dgettext("dos", "What is on this PC?")}>
           <ul class="space-y-retro-4 text-sm">
             <li
-              :for={category <- [:games, :desktops, :editors, :tools, :programming]}
+              :for={category <- RetroHexChat.Dos.Catalog.categories()}
               class="flex items-start gap-retro-6"
             >
               {apply(Icons, category_icon(category), [%{class: "h-4 w-4 flex-shrink-0"}])}
@@ -346,11 +364,11 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
           )}
         </p>
       </.section>
-      <.section icon={:icon_rules} title={dgettext("dos", "Free and open")}>
+      <.section icon={:icon_rules} title={dgettext("dos", "Free to use and share")}>
         <p class="text-sm leading-relaxed">
           {dgettext(
             "dos",
-            "FreeDOS, v86 and every program here are free software. Their licenses and their source code are linked below."
+            "FreeDOS, v86 and most programs here are free software; the classic games are shared at no charge with their owners' leave. Every license, and the source code where there is one, is linked below."
           )}
         </p>
       </.section>
@@ -481,6 +499,19 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
             <.keycap :for={line <- @program.open.lines}>{line}</.keycap>
           </div>
           <p :if={@program.open.note} class="mt-retro-6 text-sm">{@program.open.note}</p>
+          <div
+            :if={@program[:variants] not in [nil, []]}
+            class="mt-retro-6"
+            data-testid="dos-variants"
+          >
+            <p class="mb-retro-4 text-sm">{dgettext("dos", "The other games of the series:")}</p>
+            <ul class="flex flex-col gap-retro-4 text-sm">
+              <li :for={variant <- @program.variants} class="flex items-center gap-retro-6">
+                <.keycap>{variant.command}</.keycap>
+                <span>{variant.name}</span>
+              </li>
+            </ul>
+          </div>
           <p class="mt-retro-6 flex items-center gap-retro-6 text-sm" data-testid="dos-quit">
             <Icons.icon_warning class="h-4 w-4 flex-shrink-0" />
             <span :if={@program.quit.key}>

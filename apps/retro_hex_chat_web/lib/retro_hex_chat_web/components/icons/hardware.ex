@@ -523,4 +523,131 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  # -- DOS action games: an arcade screen with an invader and a ship firing, a red-ball joystick in front (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_action(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_action(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="27" height="21" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="27" height="21" fill="#c0c0c0" stroke="#000" />
+      <rect x="3" y="3" width="25" height="1" fill="#fff" />
+      <rect x="4" y="5" width="23" height="16" fill="#000" stroke="#404040" />
+      <rect x="7" y="7" width="1" height="1" fill="#fff" />
+      <rect x="22" y="9" width="1" height="1" fill="#fff" />
+      <rect x="12" y="18" width="1" height="1" fill="#808080" />
+      <rect x="16" y="7" width="6" height="1" fill="#e000e0" />
+      <rect x="15" y="8" width="8" height="2" fill="#e000e0" />
+      <rect x="16" y="8" width="1" height="1" fill="#000" />
+      <rect x="21" y="8" width="1" height="1" fill="#000" />
+      <rect x="15" y="10" width="1" height="1" fill="#e000e0" />
+      <rect x="17" y="10" width="1" height="1" fill="#e000e0" />
+      <rect x="20" y="10" width="1" height="1" fill="#e000e0" />
+      <rect x="22" y="10" width="1" height="1" fill="#e000e0" />
+      <rect x="11" y="12" width="1" height="2" fill="#fcfc00" />
+      <rect x="11" y="15" width="1" height="1" fill="#fcfc00" />
+      <rect x="10" y="17" width="3" height="1" fill="#00e000" />
+      <rect x="9" y="18" width="5" height="2" fill="#00e000" />
+      <rect x="11" y="16" width="1" height="1" fill="#00e000" />
+      <rect x="17" y="24" width="13" height="6" fill="#000" transform="translate(1,1)" />
+      <rect x="17" y="24" width="13" height="6" fill="#303030" stroke="#000" />
+      <rect x="18" y="25" width="11" height="1" fill="#686868" />
+      <rect x="26" y="27" width="2" height="1" fill="#fc5454" />
+      <rect x="21" y="18" width="2" height="7" fill="#a0a0a0" stroke="#000" />
+      <circle cx="22" cy="16" r="3.5" fill="#e00000" stroke="#000" />
+      <rect x="20" y="14" width="2" height="1" fill="#ff9c9c" />
+    </svg>
+    """
+  end
+
+  # -- DOS adventures: an old treasure map with a dotted trail to the X, and a brass key (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_adventures(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_adventures(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="4" width="26" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="4" width="26" height="22" fill="#e8d098" stroke="#000" />
+      <rect x="3" y="5" width="24" height="1" fill="#fcecc0" />
+      <rect x="1" y="3" width="3" height="24" fill="#c8a868" stroke="#000" />
+      <rect x="26" y="3" width="3" height="24" fill="#c8a868" stroke="#000" />
+      <rect x="2" y="4" width="1" height="22" fill="#e8c890" />
+      <rect x="27" y="4" width="1" height="22" fill="#e8c890" />
+      <rect x="6" y="8" width="6" height="4" fill="#58a058" />
+      <rect x="7" y="7" width="3" height="1" fill="#58a058" />
+      <rect x="8" y="9" width="2" height="1" fill="#2c702c" />
+      <rect x="14" y="17" width="8" height="5" fill="#7898d0" />
+      <rect x="15" y="16" width="5" height="1" fill="#7898d0" />
+      <rect x="16" y="19" width="3" height="1" fill="#a8c0f0" />
+      <rect x="7" y="14" width="1" height="1" fill="#c00000" />
+      <rect x="9" y="16" width="1" height="1" fill="#c00000" />
+      <rect x="11" y="18" width="1" height="1" fill="#c00000" />
+      <rect x="11" y="21" width="1" height="1" fill="#c00000" />
+      <rect x="9" y="23" width="1" height="1" fill="#c00000" />
+      <rect x="20" y="9" width="1" height="1" fill="#c00000" />
+      <rect x="18" y="11" width="1" height="1" fill="#c00000" />
+      <rect x="21" y="7" width="3" height="1" fill="#c00000" />
+      <path d="M20 6 L24 10 M24 6 L20 10" stroke="#c00000" stroke-width="1.6" />
+      <rect x="17" y="24" width="12" height="5" fill="#000" transform="translate(1,1)" />
+      <rect x="19" y="26" width="9" height="2" fill="#f0c000" stroke="#000" />
+      <rect x="25" y="28" width="2" height="2" fill="#f0c000" stroke="#000" />
+      <circle cx="18" cy="27" r="3" fill="#f0c000" stroke="#000" />
+      <circle cx="18" cy="27" r="1" fill="#000" />
+      <rect x="16" y="25" width="2" height="1" fill="#fce878" />
+    </svg>
+    """
+  end
+
+  # -- DOS puzzles and board games: a chessboard with a pawn, a falling block and a die (32×32) --
+
+  attr :class, :string, default: nil
+
+  @spec icon_dos_puzzles(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dos_puzzles(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="12" width="18" height="18" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="12" width="18" height="18" fill="#f0e8d0" stroke="#000" />
+      <rect x="2" y="12" width="4" height="4" fill="#704020" />
+      <rect x="10" y="12" width="4" height="4" fill="#704020" />
+      <rect x="6" y="16" width="4" height="4" fill="#704020" />
+      <rect x="14" y="16" width="4" height="4" fill="#704020" />
+      <rect x="2" y="20" width="4" height="4" fill="#704020" />
+      <rect x="10" y="20" width="4" height="4" fill="#704020" />
+      <rect x="6" y="24" width="4" height="4" fill="#704020" />
+      <rect x="14" y="24" width="4" height="4" fill="#704020" />
+      <rect x="2" y="28" width="4" height="2" fill="#704020" />
+      <rect x="10" y="28" width="4" height="2" fill="#704020" />
+      <rect x="2" y="12" width="18" height="18" fill="none" stroke="#000" />
+      <rect x="7" y="18" width="5" height="1" fill="#000" />
+      <rect x="8" y="14" width="3" height="4" fill="#fff" stroke="#000" />
+      <rect x="7" y="19" width="5" height="3" fill="#fff" stroke="#000" />
+      <rect x="6" y="22" width="7" height="2" fill="#fff" stroke="#000" />
+      <rect x="9" y="15" width="1" height="2" fill="#c0c0c0" />
+      <rect x="21" y="2" width="4" height="4" fill="#000" transform="translate(1,1)" />
+      <rect x="17" y="6" width="12" height="4" fill="#000" transform="translate(1,1)" />
+      <rect x="21" y="2" width="4" height="4" fill="#00b8e8" stroke="#000" />
+      <rect x="17" y="6" width="4" height="4" fill="#00b8e8" stroke="#000" />
+      <rect x="21" y="6" width="4" height="4" fill="#00b8e8" stroke="#000" />
+      <rect x="25" y="6" width="4" height="4" fill="#00b8e8" stroke="#000" />
+      <rect x="22" y="3" width="2" height="1" fill="#a0f0ff" />
+      <rect x="18" y="7" width="2" height="1" fill="#a0f0ff" />
+      <rect x="22" y="7" width="2" height="1" fill="#a0f0ff" />
+      <rect x="26" y="7" width="2" height="1" fill="#a0f0ff" />
+      <rect x="23" y="14" width="1" height="2" fill="#808080" />
+      <rect x="23" y="18" width="1" height="2" fill="#808080" />
+      <rect x="22" y="22" width="8" height="8" fill="#000" transform="translate(1,1)" />
+      <rect x="22" y="22" width="8" height="8" fill="#e00000" stroke="#000" />
+      <rect x="23" y="23" width="6" height="1" fill="#ff8080" />
+      <circle cx="24" cy="26" r="1" fill="#fff" />
+      <circle cx="28" cy="28" r="1" fill="#fff" />
+      <circle cx="26" cy="27" r="0.01" fill="#fff" />
+    </svg>
+    """
+  end
 end

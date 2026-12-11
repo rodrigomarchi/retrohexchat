@@ -994,7 +994,9 @@ _CONTEXT_ROWS = {
     # The DOS Prompt's PC starting again, never a game starting over.
     ("dos", "Restart"): ("Reiniciar", "Reiniciar", "Reiniciar", "Redémarrer", "Neu starten", "Riavvia", "Opnieuw opstarten", "Uruchom ponownie", "Перезагрузить", "Mulai ulang", "再起動", "重启", "重新啟動"),
     # The DOS Prompt's window: its categories and a tab, never the words elsewhere.
-    ("dos-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
+    ("dos-category", "Action"): ("Ação", "Ação", "Acción", "Action", "Action", "Azione", "Actie", "Akcja", "Экшен", "Aksi", "アクション", "动作", "動作"),
+    ("dos-category", "Adventures"): ("Aventuras", "Aventuras", "Aventuras", "Aventures", "Abenteuer", "Avventure", "Avonturen", "Przygodówki", "Приключения", "Petualangan", "アドベンチャー", "冒险", "冒險"),
+    ("dos-category", "Puzzles and Board Games"): ("Tabuleiro e quebra-cabeça", "Tabuleiro e quebra-cabeças", "Tablero y rompecabezas", "Plateau et réflexion", "Brett- und Denkspiele", "Giochi da tavolo e rompicapo", "Bord- en denkspellen", "Planszówki i łamigłówki", "Настольные игры и головоломки", "Papan dan teka-teki", "ボードとパズル", "棋盘与益智", "棋盤與益智"),
     ("dos-category", "Desktops"): ("Desktops", "Ambientes de trabalho", "Escritorios", "Bureaux", "Desktops", "Desktop", "Bureaus", "Pulpity", "Рабочие столы", "Desktop", "デスクトップ", "桌面", "桌面"),
     ("dos-category", "Editors"): ("Editores", "Editores", "Editores", "Éditeurs", "Editoren", "Editor", "Editors", "Edytory", "Редакторы", "Editor", "エディター", "编辑器", "編輯器"),
     ("dos-category", "Tools"): ("Ferramentas", "Ferramentas", "Herramientas", "Outils", "Werkzeuge", "Strumenti", "Hulpmiddelen", "Narzędzia", "Инструменты", "Alat", "ツール", "工具", "工具"),

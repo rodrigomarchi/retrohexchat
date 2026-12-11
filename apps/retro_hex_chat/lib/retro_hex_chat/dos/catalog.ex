@@ -8,13 +8,19 @@ defmodule RetroHexChat.Dos.Catalog do
   (`priv/dos/programs.json`, `make test.dos.programs`); a test here keeps the
   two lists the same. Each category's texts live in its own module under
   `RetroHexChat.Dos.Content`, in the `dos` gettext domain.
+
+  A program may stand for a series (the Kroz games, Zork I to III): its
+  `variants` are the other games of the series, each with its own command,
+  shown on the same sheet.
   """
 
   alias RetroHexChat.Dos.Content
 
-  @type category :: :games | :desktops | :editors | :tools | :programming
+  @type category ::
+          :action | :adventures | :puzzles | :desktops | :editors | :tools | :programming
 
   @type program :: %{
+          optional(:variants) => [%{command: String.t(), name: String.t()}],
           id: String.t(),
           command: String.t(),
           category: category(),
@@ -29,7 +35,9 @@ defmodule RetroHexChat.Dos.Catalog do
         }
 
   @categories [
-    games: Content.Games,
+    action: Content.Action,
+    adventures: Content.Adventures,
+    puzzles: Content.Puzzles,
     desktops: Content.Desktops,
     editors: Content.Editors,
     tools: Content.Tools,

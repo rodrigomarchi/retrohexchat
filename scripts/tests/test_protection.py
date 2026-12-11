@@ -46,6 +46,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"/chat/help", "/join"})
 
+    def test_masks_the_dos_classics_and_their_makers(self):
+        # "Epic MegaGames" came back as "MegaGames Épicos, jogos épicos".
+        _, replacements = protect("Tim Sweeney made ZZT at Epic MegaGames, today's Epic Games")
+
+        self.assertEqual(set(replacements.values()), {"ZZT", "Epic MegaGames", "Epic Games"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

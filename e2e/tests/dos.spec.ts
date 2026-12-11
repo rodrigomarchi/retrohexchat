@@ -184,9 +184,9 @@ test("the window explains DOS and opens each program's sheet in place (AC23)", a
     await expect(win.getByTestId("dos-page-first-steps")).toBeVisible();
     await shot(win, "dos tab first steps");
 
-    await win.getByTestId("dos-tab-games").click();
+    await win.getByTestId("dos-tab-puzzles").click();
     await expect(win.getByTestId("dos-card-vitetris")).toBeVisible();
-    await shot(win, "dos tab games");
+    await shot(win, "dos tab puzzles");
 
     await win.getByTestId("dos-card-vitetris").click();
     await expect(win.getByTestId("dos-sheet-vitetris")).toBeVisible();
@@ -196,7 +196,24 @@ test("the window explains DOS and opens each program's sheet in place (AC23)", a
     await win.getByTestId("dos-back").click();
     await expect(win.getByTestId("dos-card-vitetris")).toBeVisible();
 
-    for (const tab of ["desktops", "editors", "tools", "programming"]) {
+    // A series keeps its other games on its sheet, each with its command.
+    await win.getByTestId("dos-tab-action").click();
+    await win.getByTestId("dos-card-kroz").click();
+    await expect(win.getByTestId("dos-variants")).toContainText("CAVERNS");
+    await expect(win.getByTestId("dos-variants")).toContainText(
+      "Return to Kroz",
+    );
+    await shot(win, "dos sheet kroz with its series");
+    await win.getByTestId("dos-back").click();
+
+    for (const tab of [
+      "action",
+      "adventures",
+      "desktops",
+      "editors",
+      "tools",
+      "programming",
+    ]) {
       await win.getByTestId(`dos-tab-${tab}`).click();
       await expect(win.getByTestId(`dos-category-${tab}`)).toBeVisible();
       await shot(win, `dos tab ${tab}`);
@@ -212,7 +229,7 @@ test("the window explains DOS and opens each program's sheet in place (AC23)", a
     const small = dosWindow(phone);
     await expect(small).toBeVisible();
     await shot(phone, "dos on a phone, first tab");
-    await small.getByTestId("dos-tab-games").click();
+    await small.getByTestId("dos-tab-adventures").click();
     await small.getByTestId("dos-card-nethack").click();
     await expect(small.getByTestId("dos-sheet-nethack")).toBeVisible();
     expect(

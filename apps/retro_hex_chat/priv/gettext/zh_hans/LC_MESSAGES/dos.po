@@ -11,64 +11,64 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lib/retro_hex_chat/dos/content/games.ex:144
+#: lib/retro_hex_chat/dos/content/action.ex:110
 #, elixir-autogen, elixir-format
 msgid "'Pong Clock' is a demo that shows the time in place of the scores."
 msgstr "\"Pong Clock\"是一个演示,显示得分的替换时间."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:533
+#: lib/retro_hex_chat/dos/content/programming.ex:574
 #, elixir-autogen, elixir-format
 msgid ".save overwrites a file with the same name without asking."
 msgstr ".save 覆盖一个同名文件而不询问。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:566
+#: lib/retro_hex_chat/dos/content/adventures.ex:397
 #, elixir-autogen, elixir-format
 msgid "3D dungeon crawler in the style of 1990s role-playing games"
 msgstr "3D dungeon crawler in the style of 1990s role-playing games"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:350
+#: lib/retro_hex_chat/dos/content/programming.ex:391
 #, elixir-autogen, elixir-format
 msgid "A .COM file must stay under 63 KB, or DOS will not run it."
 msgstr "一个.COM文件必须停留在63 KB以下,否则DOS不会运行."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:567
-#: lib/retro_hex_chat/dos/content/programming.ex:613
-#: lib/retro_hex_chat/dos/content/programming.ex:697
+#: lib/retro_hex_chat/dos/content/programming.ex:608
+#: lib/retro_hex_chat/dos/content/programming.ex:654
+#: lib/retro_hex_chat/dos/content/programming.ex:738
 #, elixir-autogen, elixir-format
 msgid "A .COM program starts at address 100h, so begin the source with org 100h."
 msgstr "一个.COM程序从地址100h开始,所以从Org 100h开始源."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:229
+#: lib/retro_hex_chat/dos/content/programming.ex:270
 #, elixir-autogen, elixir-format
 msgid "A BASIC compiler that makes DOS programs"
 msgstr "BASIC 编译器,可以制作 DOS 程序"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:273
+#: lib/retro_hex_chat/dos/content/programming.ex:314
 #, elixir-autogen, elixir-format
 msgid "A classic BASIC you type in line by line"
 msgstr "按行键输入的经典 BASIC"
 
-#: lib/retro_hex_chat/dos/content/games.ex:340
+#: lib/retro_hex_chat/dos/content/adventures.ex:251
 #, elixir-autogen, elixir-format
 msgid "A classic text roguelike: find the Orb of Zot"
 msgstr "经典文本类似: 找到 Zot 的 Orb"
 
-#: lib/retro_hex_chat/dos/content/games.ex:48
+#: lib/retro_hex_chat/dos/content/puzzles.ex:48
 #, elixir-autogen, elixir-format
 msgid "A color bomb removes every block of its color from the stack."
 msgstr "彩色炸弹从堆栈中移除其颜色的每个块."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:488
+#: lib/retro_hex_chat/dos/content/programming.ex:529
 #, elixir-autogen, elixir-format
 msgid "A database you query with SQL at a prompt"
 msgstr "您在提示时使用 SQL 查询的数据库"
 
-#: lib/retro_hex_chat/dos/content/games.ex:375
+#: lib/retro_hex_chat/dos/content/adventures.ex:286
 #, elixir-autogen, elixir-format
 msgid "A dwarf, orc, ogre or troll Fighter is a good first choice."
 msgstr "侏儒,兽人,食人怪或巨怪斗士是很好的第一选择."
 
-#: lib/retro_hex_chat/dos/content/games.ex:15
+#: lib/retro_hex_chat/dos/content/puzzles.ex:15
 #, elixir-autogen, elixir-format
 msgid "A falling block puzzle you play with the mouse"
 msgstr "你和鼠标玩的块状谜题"
@@ -78,7 +78,7 @@ msgstr "你和鼠标玩的块状谜题"
 msgid "A fast and tiny hex editor"
 msgstr "快速而微小的六进制编辑器"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:587
+#: lib/retro_hex_chat/dos/content/programming.ex:628
 #, elixir-autogen, elixir-format
 msgid "A fast x86 assembler that builds itself"
 msgstr "一个快速的x86装配器,可以自行构建"
@@ -88,7 +88,7 @@ msgstr "一个快速的x86装配器,可以自行构建"
 msgid "A file manager with menus, in the style of the old DOSSHELL"
 msgstr "带有菜单的文件管理器, 以旧的 DOSSHELL 风格"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:256
+#: lib/retro_hex_chat/dos/content/programming.ex:297
 #, elixir-autogen, elixir-format
 msgid "A first program is one line: PRINT \"Hello\""
 msgstr "第一个程序是一行:PRINT\"你好\""
@@ -98,7 +98,7 @@ msgstr "第一个程序是一行:PRINT\"你好\""
 msgid "A first program: #include <stdio.h> int main(void) { printf(\"Hello\\n\"); return 0; }"
 msgstr "第一个程序: #include <stdio.h> 英寸主( void) { printf( \"Hello\\n\" ); 返回 0; }"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:348
+#: lib/retro_hex_chat/dos/content/programming.ex:389
 #, elixir-autogen, elixir-format
 msgid "A first program: main() { printf(\"Hello\\n\"); }"
 msgstr "第一个程序: 主( ) { printf( \"Hello\\n\" );}"
@@ -109,12 +109,12 @@ msgstr "第一个程序: 主( ) { printf( \"Hello\\n\" );}"
 msgid "A first program: program Hello; begin WriteLn('Hello'); end."
 msgstr "第一个程序:程序 Hello; 开始 WriteLn('Hello'); 结束 。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:432
+#: lib/retro_hex_chat/dos/content/programming.ex:473
 #, elixir-autogen, elixir-format
 msgid "A first program: puts(1, \"Hello\\n\")"
 msgstr "第一个程序: put(1, \"Hello\\n\")"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:476
+#: lib/retro_hex_chat/dos/content/programming.ex:517
 #, elixir-autogen, elixir-format
 msgid "A first script is one line: say \"Hello\""
 msgstr "第一个剧本是一行:说\"你好\""
@@ -154,7 +154,7 @@ msgstr "一个编译和运行 Pascal 的全屏幕编辑器"
 msgid "A graphical desktop with windows, icons and a mouse"
 msgstr "带有窗口、图标和鼠标的图形桌面"
 
-#: lib/retro_hex_chat/dos/content/games.ex:294
+#: lib/retro_hex_chat/dos/content/adventures.ex:205
 #, elixir-autogen, elixir-format
 msgid "A graphical roguelike adventure with permanent death"
 msgstr "永久死亡的无赖冒险"
@@ -164,7 +164,7 @@ msgstr "永久死亡的无赖冒险"
 msgid "A graphical text editor with Unicode and image viewing"
 msgstr "一个带有 Unicode 和图像查看的图形文本编辑器"
 
-#: lib/retro_hex_chat/dos/content/games.ex:959
+#: lib/retro_hex_chat/dos/content/action.ex:265
 #, elixir-autogen, elixir-format
 msgid "A higher score makes the snake faster at the start of the next level."
 msgstr "较高的分数使得蛇在下一个关卡开始时更快."
@@ -174,7 +174,7 @@ msgstr "较高的分数使得蛇在下一个关卡开始时更快."
 msgid "A menu that lists your programs and starts them"
 msgstr "列出程序并启动程序的菜单"
 
-#: lib/retro_hex_chat/dos/content/games.ex:847
+#: lib/retro_hex_chat/dos/content/puzzles.ex:406
 #, elixir-autogen, elixir-format
 msgid "A mouse is required."
 msgstr "需要一个鼠标 。"
@@ -189,12 +189,12 @@ msgstr "一只老鼠最有效 有了默认的主题和密钥,作者表示需要�
 msgid "A mouse works too: click a menu, then an item."
 msgstr "鼠标也起作用:单击菜单,然后是项目。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:238
+#: lib/retro_hex_chat/dos/content/puzzles.ex:153
 #, elixir-autogen, elixir-format
 msgid "A move is the start square and the end square, such as g1f3. You can also type a piece letter and square, such as nf3."
 msgstr "A move is the start square and the end square, such as g1f3. You can also type a piece letter and square, such as nf3."
 
-#: lib/retro_hex_chat/dos/content/games.ex:190
+#: lib/retro_hex_chat/dos/content/puzzles.ex:105
 #, elixir-autogen, elixir-format
 msgid "A number tells how many mines touch that square."
 msgstr "数字显示有多少地雷触碰了那个广场。"
@@ -219,12 +219,12 @@ msgstr "Borland IDE 风格的程序员编辑器"
 msgid "A public domain editor for text and binary files"
 msgstr "文本和二进制文件的公有领域编辑器"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:449
+#: lib/retro_hex_chat/dos/content/programming.ex:490
 #, elixir-autogen, elixir-format
 msgid "A scripting language designed to be easy to use"
 msgstr "设计为易于使用的脚本语言"
 
-#: lib/retro_hex_chat/dos/content/games.ex:921
+#: lib/retro_hex_chat/dos/content/puzzles.ex:480
 #, elixir-autogen, elixir-format
 msgid "A short delay before a piece locks lets you slide it at the last moment."
 msgstr "一小段锁前的短暂延迟让你在最后一刻滑动."
@@ -239,12 +239,12 @@ msgstr "屏幕上显示其命令的简单编辑器"
 msgid "A simple text-mode desktop with a file manager"
 msgstr "带有文件管理器的简单文本模式桌面"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:405
+#: lib/retro_hex_chat/dos/content/programming.ex:446
 #, elixir-autogen, elixir-format
 msgid "A simple, fast language for DOS programs and games"
 msgstr "DOS 程序和游戏的简单快速语言"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:321
+#: lib/retro_hex_chat/dos/content/programming.ex:362
 #, elixir-autogen, elixir-format
 msgid "A small C compiler for classic 8086 programs"
 msgstr "经典 8086 程序的小型 C 编译器"
@@ -264,22 +264,22 @@ msgstr "一个看起来像经典 DOS EDIT 的小编辑器"
 msgid "A small hex viewer and editor"
 msgstr "一个小的十六进制查看器和编辑器"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:359
+#: lib/retro_hex_chat/dos/content/programming.ex:400
 #, elixir-autogen, elixir-format
 msgid "A small, fast scripting language"
 msgstr "一个小而快速的脚本语言"
 
-#: lib/retro_hex_chat/dos/content/games.ex:825
+#: lib/retro_hex_chat/dos/content/action.ex:229
 #, elixir-autogen, elixir-format
 msgid "A smiley that leaves the screen costs a life."
 msgstr "A smiley that leaves the screen costs a life."
 
-#: lib/retro_hex_chat/dos/content/games.ex:428
+#: lib/retro_hex_chat/dos/content/adventures.ex:297
 #, elixir-autogen, elixir-format
 msgid "A spy game: explore hideouts across Europe"
 msgstr "间谍游戏:探索整个欧洲的藏身之处"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:365
+#: lib/retro_hex_chat/dos/content/programming.ex:406
 #, elixir-autogen, elixir-format
 msgid "A team at PUC-Rio, the Pontifical Catholic University of Rio de Janeiro in Brazil, develops Lua. Its authors are Roberto Ierusalimschy, Luiz Henrique de Figueiredo and Waldemar Celes. This DOS edition of Lua 5.5.1 was built with DJGPP by Alexander Walz."
 msgstr "巴西里约热内卢天主教宗座大学PUC-Rio的一个团队开发了Lua. 其作者有罗伯托·伊埃鲁萨利姆希(Roberto Ierusalimschy),路易斯·恩里克·德·菲盖雷多(Luiz Henrique de Figueiredo)和瓦尔德马尔·塞莱斯(Waldemar Celes). 这个DOS版的Lua 5.5.1是亚历山大·瓦尔兹与DJGPP一起建造的."
@@ -294,7 +294,7 @@ msgstr "强大的 Unicode 支持的文本编辑器"
 msgid "A text viewer that shows many world alphabets"
 msgstr "一个显示许多世界字母的文本查看器"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:670
+#: lib/retro_hex_chat/dos/content/programming.ex:711
 #, elixir-autogen, elixir-format
 msgid "A tiny 8086 assembler with NASM-style syntax"
 msgstr "一个装配NASM风格语法的小型8086装配器"
@@ -319,7 +319,7 @@ msgstr "一个带有内置zip工具的双板文件管理器"
 msgid "A viewer for the bytes and code inside any file"
 msgstr "任意文件内的字节和代码查看器"
 
-#: lib/retro_hex_chat/dos/content/games.ex:739
+#: lib/retro_hex_chat/dos/content/puzzles.ex:337
 #, elixir-autogen, elixir-format
 msgid "A wrong block costs a try. When the tries run out, the game is over."
 msgstr "一个错误的块需要尝试。 当尝试耗尽时,游戏就结束了."
@@ -339,7 +339,7 @@ msgstr "关于MSEdit"
 msgid "About window"
 msgstr "关于窗口"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:340
+#: lib/retro_hex_chat/dos/content/programming.ex:381
 #, elixir-autogen, elixir-format
 msgid "Accept some ANSI C"
 msgstr "接受一些ANSI C语"
@@ -399,17 +399,17 @@ msgstr "添加一个文件名打开该文件, 例如 PICO Note 。 TXT. (英语)
 msgid "Add a file name to open that file, for example VIM NOTES.TXT."
 msgstr "添加文件名打开该文件, 例如 VIM Notes. TXT. (英语)."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:287
+#: lib/retro_hex_chat/dos/content/programming.ex:328
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in BWBASIC PROG.BAS, to run a program and return to the prompt."
 msgstr "如BWBASIC PROG.BAS中那样,添加一个文件名称来运行一个程序并返回到提示中."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:372
+#: lib/retro_hex_chat/dos/content/programming.ex:413
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in LUA HELLO.LUA, to run a script."
 msgstr "如LUA HelloO.LUA中的那样,添加一个文件名称来运行一个脚本."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:502
+#: lib/retro_hex_chat/dos/content/programming.ex:543
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in SQLITE3 MY.DB, to open or create a database file."
 msgstr "添加文件名, 如 SQLITE3 MY. DB 中的文件名, 以打开或创建数据库文件 。"
@@ -434,12 +434,12 @@ msgstr "添加数学库( 总是在结尾)"
 msgid "Add to memory (M+)"
 msgstr "添加到内存( M+)"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:690
+#: lib/retro_hex_chat/dos/content/programming.ex:731
 #, elixir-autogen, elixir-format
 msgid "Add to the line to define a label"
 msgstr "添加到行中以定义标签"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:689
+#: lib/retro_hex_chat/dos/content/programming.ex:730
 #, elixir-autogen, elixir-format
 msgid "Add to the line to write a listing file"
 msgstr "添加到行中写入列表文件"
@@ -469,7 +469,7 @@ msgstr "在从 Run 结尾发出命令后, 按下任意键返回 。"
 msgid "After a run, a box shows the program's exit code. Close it with Enter, then press Alt+F5 to see the output."
 msgstr "运行后,一个盒子会显示程序的退出代码. 与 Enter 关闭,然后按 Alt+F5 查看输出."
 
-#: lib/retro_hex_chat/dos/content/games.ex:453
+#: lib/retro_hex_chat/dos/content/adventures.ex:322
 #, elixir-autogen, elixir-format
 msgid "Aim before you shoot"
 msgstr "开枪前瞄准"
@@ -479,7 +479,7 @@ msgstr "开枪前瞄准"
 msgid "All commands that start with a colon end with Enter."
 msgstr "所有以 Enter 结尾的冒号开头的命令 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:87
+#: lib/retro_hex_chat/dos/content/adventures.ex:181
 #, elixir-autogen, elixir-format
 msgid "Also leaves Eliza"
 msgstr "同时离开伊丽莎"
@@ -509,12 +509,12 @@ msgstr "Alt+X标记了这里的一个溪流街区. 它不会离开。"
 msgid "An About box appears first. Press Enter to close it."
 msgstr "先出现一个关于盒子。 按 Enter 键将其关闭。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:630
+#: lib/retro_hex_chat/dos/content/programming.ex:671
 #, elixir-autogen, elixir-format
 msgid "An assembler that reads MASM-style source"
 msgstr "一个读取 MASM 风格源的装配器"
 
-#: lib/retro_hex_chat/dos/content/games.ex:624
+#: lib/retro_hex_chat/dos/content/puzzles.ex:222
 #, elixir-autogen, elixir-format
 msgid "An intro plays first, then the main menu appears."
 msgstr "内幕先播放,然后主菜单出现."
@@ -524,49 +524,49 @@ msgstr "内幕先播放,然后主菜单出现."
 msgid "An on-screen calculator with very exact results"
 msgstr "屏幕计算器,结果非常准确"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:235
+#: lib/retro_hex_chat/dos/content/programming.ex:276
 #, elixir-autogen, elixir-format
 msgid "Andre Victor T. Vicentini founded the project in 2004 and led it until 2010. A team of developers keeps it going, and Daniel Verkamp made the DOS port. This PC has version 1.10.1."
 msgstr "安德烈·维克多·T·维森蒂尼于2004年创立了该项目,并一直领导到2010年. 一组开发人员继续前进,丹尼尔·韦尔坎普制作了DOS端口. 这个PC有1.10.1版本."
 
-#: lib/retro_hex_chat/dos/content/games.ex:534
+#: lib/retro_hex_chat/dos/content/action.ex:167
 #, elixir-autogen, elixir-format
 msgid "Andrea Fazzi wrote this graphical version of the classic snake game around 2000, in C++ with a small VGA graphics engine. It is free software under the GNU GPL."
 msgstr "Andrea Fazzi在2000年前后用一个小VGA图形引擎在C++中写下了这个经典蛇游戏的图形版本. 它是GNU GPL下的自由软件."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:636
+#: lib/retro_hex_chat/dos/content/programming.ex:677
 #, elixir-autogen, elixir-format
 msgid "Andreas Grech, known as Japheth, wrote it. JWasm has its roots in Wasm, the assembler of Open Watcom. This PC runs JWASMR, the version that works in plain real mode, at version 2.18."
 msgstr "安德烈亚斯·格里奇(Andreas Grech),又称雅菲(Japheth),是该书的作者. JWasm的起源于Open Watcom的组装商Wasm. 这个PC运行JWASMR,这个版本在普通真实模式下有效,在2.18版本."
 
-#: lib/retro_hex_chat/dos/content/games.ex:671
+#: lib/retro_hex_chat/dos/content/puzzles.ex:269
 #, elixir-autogen, elixir-format
 msgid "Andreas K. Foerster wrote it between 2016 and 2023. The same program also runs on GNU/Linux, Windows and the web. This DOS version draws the board with text characters."
 msgstr "安德烈亚斯·K·福尔斯特(Andreas K. Foerster)在2016年至2023年间撰写. 同一程序也在GNU/Linux,Windows和网络上运行. 这个DOS版本用文本字符绘制板."
 
-#: lib/retro_hex_chat/dos/content/games.ex:768
+#: lib/retro_hex_chat/dos/content/puzzles.ex:366
 #, elixir-autogen, elixir-format
 msgid "Ask to quit and forfeit the game"
 msgstr "Ask to quit and forfeit the game"
 
-#: lib/retro_hex_chat/dos/content/games.ex:496
+#: lib/retro_hex_chat/dos/content/adventures.ex:365
 #, elixir-autogen, elixir-format
 msgid "Ask what a symbol on the screen means"
 msgstr "问屏幕上的符号意味着什么"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:606
+#: lib/retro_hex_chat/dos/content/programming.ex:647
 #, elixir-autogen, elixir-format
 msgid "Assemble and let FASM choose the output name"
 msgstr "集合并让 FASM 选择输出名称"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:604
-#: lib/retro_hex_chat/dos/content/programming.ex:647
-#: lib/retro_hex_chat/dos/content/programming.ex:687
+#: lib/retro_hex_chat/dos/content/programming.ex:645
+#: lib/retro_hex_chat/dos/content/programming.ex:688
+#: lib/retro_hex_chat/dos/content/programming.ex:728
 #, elixir-autogen, elixir-format
 msgid "Assemble into HELLO.COM"
 msgstr "集合进HelloO.COM"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:558
+#: lib/retro_hex_chat/dos/content/programming.ex:599
 #, elixir-autogen, elixir-format
 msgid "Assemble into a .COM program"
 msgstr "集成一个 .COM 程序"
@@ -576,32 +576,32 @@ msgstr "集成一个 .COM 程序"
 msgid "At the FILENAME: prompt, type a file name and press Enter. You can also add the name to the command, for example E3 NOTE.TXT."
 msgstr "在 FILENME 中: 迅速, 输入文件名并按 Enter 键 。 也可以将名称添加到命令中,例如E3 Note. TXT. (英语)."
 
-#: lib/retro_hex_chat/dos/content/games.ex:597
+#: lib/retro_hex_chat/dos/content/adventures.ex:428
 #, elixir-autogen, elixir-format
 msgid "At the sound menu, 1 is the PC speaker, 2 is Adlib and 5 quits at once."
 msgstr "在音效菜单上,1位是PC扬声器,2位是Adlib,5位同时退出."
 
-#: lib/retro_hex_chat/dos/content/games.ex:681
+#: lib/retro_hex_chat/dos/content/puzzles.ex:279
 #, elixir-autogen, elixir-format
 msgid "At the start: one player against the computer"
 msgstr "开头: 一个玩家对电脑"
 
-#: lib/retro_hex_chat/dos/content/games.ex:371
+#: lib/retro_hex_chat/dos/content/adventures.ex:282
 #, elixir-autogen, elixir-format
 msgid "At the start: press Enter for the name, then X in the species menu"
 msgstr "起始时:按 Enter 名称,然后在物种菜单中按 X"
 
-#: lib/retro_hex_chat/dos/content/games.ex:682
+#: lib/retro_hex_chat/dos/content/puzzles.ex:280
 #, elixir-autogen, elixir-format
 msgid "At the start: two players"
 msgstr "开始时:两个玩家"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:323
+#: lib/retro_hex_chat/dos/content/programming.ex:364
 #, elixir-autogen, elixir-format
 msgid "BCC is a simple C compiler that makes small programs for the 8086, the processor of the first IBM PCs. It understands the older K&R style of C. With the -Md option it makes DOS .COM files."
 msgstr "BCC是一个简单的C编译器,为第一台IBM PC的处理器8086制作小程序. 它理解C的更古老的K&R风格. 有了-Md选项,它就可以使DOS.COM文件."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:334
+#: lib/retro_hex_chat/dos/content/programming.ex:375
 #, elixir-autogen, elixir-format
 msgid "BCC wants its file names in small letters, as here."
 msgstr "BCC想要它的文件名称用小字母,如这里."
@@ -631,37 +631,37 @@ msgstr "大数字切换到科学标记,如1E+12."
 msgid "Blocek is a text editor that runs in a graphics mode, so it can show thousands of Unicode characters instead of the usual 256. It works with UTF-8 and UTF-16 files, has several keyboard layouts and interface languages, and keeps seven separate clipboards."
 msgstr "Blocek是一个以图形模式运行的文本编辑器,因此它可以显示数千个Unicode字符,而不是通常的256个. 它与UTF-8和UTF-16文件合作,拥有数个键盘布局和界面语言,并保存7个独立的剪贴板."
 
-#: lib/retro_hex_chat/dos/content/games.ex:695
+#: lib/retro_hex_chat/dos/content/puzzles.ex:293
 #, elixir-autogen, elixir-format
 msgid "Block the other player when they have three in a line."
 msgstr "当另一个玩家一行有3个时,就阻止他们."
 
-#: lib/retro_hex_chat/dos/content/games.ex:613
+#: lib/retro_hex_chat/dos/content/puzzles.ex:211
 #, elixir-autogen, elixir-format
 msgid "Blocks fall into a well. You move and turn them so they fill complete lines, which then disappear. Besides the classic mode there is a Destroyer mode, where some blocks carry bombs that blow away nearby blocks. Two people can also play side by side on one keyboard."
 msgstr "块落井. 你移动和转动它们,让他们填满整行,然后消失。 除了经典模式外,还有破坏者模式,一些街区携带炸弹,炸掉附近的街区. 两人也可以在一个键盘上并肩演奏."
 
-#: lib/retro_hex_chat/dos/content/games.ex:747
+#: lib/retro_hex_chat/dos/content/puzzles.ex:345
 #, elixir-autogen, elixir-format
 msgid "Board game from ancient Egypt for two players"
 msgstr "古埃及两玩家的棋盘游戏"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:327
+#: lib/retro_hex_chat/dos/content/programming.ex:368
 #, elixir-autogen, elixir-format
 msgid "Bruce Evans wrote it, and Robert de Bath packaged it for DOS. It can also make programs for Linux-86. This PC has version 0.16.10a."
 msgstr "布鲁斯·埃文斯(Bruce Evans)撰写,罗伯特·德·巴斯(Robert de Bath)为DOS包装. 它也可以为Linux-86制作程序. 这个PC有0.16.10a版本."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:275
+#: lib/retro_hex_chat/dos/content/programming.ex:316
 #, elixir-autogen, elixir-format
 msgid "Bywater BASIC is an interpreter: you type BASIC lines and it runs them right away. Give a line a number to store it in a program, then type RUN. You can list, save and load programs, as on early home computers."
 msgstr "bywater BASIC是一个解释器:你输入BASIC的线条,它会马上运行。 给出一个行号将其存储在一个程序中,然后键入 RUN. 您可以像早期家用电脑一样列出、保存和加载程序。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:499
+#: lib/retro_hex_chat/dos/content/adventures.ex:368
 #, elixir-autogen, elixir-format
 msgid "Cancel a question"
 msgstr "取消一个问题"
 
-#: lib/retro_hex_chat/dos/content/games.ex:224
+#: lib/retro_hex_chat/dos/content/puzzles.ex:139
 #, elixir-autogen, elixir-format
 msgid "Castle on the king side (o-o-o for the queen side)"
 msgstr "国王一侧的城堡(O-o-o为女王一侧)"
@@ -671,7 +671,7 @@ msgstr "国王一侧的城堡(O-o-o为女王一侧)"
 msgid "Change mode: binary, text, hex or disassembler"
 msgstr "更改模式:二进制、文本、六进制或拆卸器"
 
-#: lib/retro_hex_chat/dos/content/games.ex:948
+#: lib/retro_hex_chat/dos/content/action.ex:254
 #, elixir-autogen, elixir-format
 msgid "Change the direction of the snake"
 msgstr "改变蛇的方向"
@@ -681,42 +681,42 @@ msgstr "改变蛇的方向"
 msgid "Changed bytes are shown in another color until you save."
 msgstr "更改的字节以其它颜色显示, 直到保存为止 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:68
+#: lib/retro_hex_chat/dos/content/adventures.ex:162
 #, elixir-autogen, elixir-format
 msgid "Chat with one of the first computer chatbots"
 msgstr "和第一个电脑聊天员聊天"
 
-#: lib/retro_hex_chat/dos/content/games.ex:139
+#: lib/retro_hex_chat/dos/content/action.ex:105
 #, elixir-autogen, elixir-format
 msgid "Choose 'Play vs CPU' for a game against the computer."
 msgstr "Choose 'Play vs CPU' for a game against the computer."
 
-#: lib/retro_hex_chat/dos/content/games.ex:678
+#: lib/retro_hex_chat/dos/content/puzzles.ex:276
 #, elixir-autogen, elixir-format
 msgid "Choose 1 to play the computer or 2 to play a friend."
 msgstr "Choose 1 to play the computer or 2 to play a friend."
 
-#: lib/retro_hex_chat/dos/content/games.ex:283
+#: lib/retro_hex_chat/dos/content/puzzles.ex:198
 #, elixir-autogen, elixir-format
 msgid "Choose Play, then pick a word list with the arrow keys and Enter."
 msgstr "选择 Play, 然后选择一个带有箭头键的单词列表并 Enter."
 
-#: lib/retro_hex_chat/dos/content/games.ex:327
+#: lib/retro_hex_chat/dos/content/adventures.ex:238
 #, elixir-autogen, elixir-format
 msgid "Choose Start Game and type a name for your hero."
 msgstr "选择开始游戏并输入您英雄的名字 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:854
+#: lib/retro_hex_chat/dos/content/puzzles.ex:413
 #, elixir-autogen, elixir-format
 msgid "Choose a digit"
 msgstr "选择数字"
 
-#: lib/retro_hex_chat/dos/content/games.ex:851
+#: lib/retro_hex_chat/dos/content/puzzles.ex:410
 #, elixir-autogen, elixir-format
 msgid "Choose a digit on the left, or place it in a square"
 msgstr "选择左边的位数, 或将其放置在正方形"
 
-#: lib/retro_hex_chat/dos/content/games.ex:185
+#: lib/retro_hex_chat/dos/content/puzzles.ex:100
 #, elixir-autogen, elixir-format
 msgid "Choose a level in the menu. Easy is 8 by 8 squares with 10 mines."
 msgstr "Choose a level in the menu. Easy is 8 by 8 squares with 10 mines."
@@ -726,23 +726,23 @@ msgstr "Choose a level in the menu. Easy is 8 by 8 squares with 10 mines."
 msgid "Choose an item, or select an icon"
 msgstr "Choose an item, or select an icon"
 
-#: lib/retro_hex_chat/dos/content/games.ex:310
+#: lib/retro_hex_chat/dos/content/adventures.ex:221
 #, elixir-autogen, elixir-format
 msgid "Choose in the main menu (5 is Quit)"
 msgstr "在主菜单中选择( 5 是退出)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:127
+#: lib/retro_hex_chat/dos/content/action.ex:93
 #, elixir-autogen, elixir-format
 msgid "Choose in the menu, or move your paddle"
 msgstr "在菜单中选择,或移动桨"
 
-#: lib/retro_hex_chat/dos/content/games.ex:627
-#: lib/retro_hex_chat/dos/content/games.ex:901
+#: lib/retro_hex_chat/dos/content/puzzles.ex:225
+#: lib/retro_hex_chat/dos/content/puzzles.ex:460
 #, elixir-autogen, elixir-format
 msgid "Choose in the menus"
 msgstr "在菜单中选择"
 
-#: lib/retro_hex_chat/dos/content/games.ex:274
+#: lib/retro_hex_chat/dos/content/puzzles.ex:189
 #, elixir-autogen, elixir-format
 msgid "Choose the menu item"
 msgstr "选择菜单项"
@@ -752,7 +752,7 @@ msgstr "选择菜单项"
 msgid "Choose the name of the program file"
 msgstr "选择程序文件的名称"
 
-#: lib/retro_hex_chat/dos/content/games.ex:855
+#: lib/retro_hex_chat/dos/content/puzzles.ex:414
 #, elixir-autogen, elixir-format
 msgid "Choose the next digit"
 msgstr "选择下一个数字"
@@ -762,17 +762,17 @@ msgstr "选择下一个数字"
 msgid "Choose the selected item"
 msgstr "选择选中的项目"
 
-#: lib/retro_hex_chat/dos/content/games.ex:448
+#: lib/retro_hex_chat/dos/content/adventures.ex:317
 #, elixir-autogen, elixir-format
 msgid "Choose the sound at the start"
 msgstr "选择起始时的声音"
 
-#: lib/retro_hex_chat/dos/content/games.ex:222
+#: lib/retro_hex_chat/dos/content/puzzles.ex:137
 #, elixir-autogen, elixir-format
 msgid "Choose the time level at the start"
 msgstr "选择起始时的时间级别"
 
-#: lib/retro_hex_chat/dos/content/games.ex:452
+#: lib/retro_hex_chat/dos/content/adventures.ex:321
 #, elixir-autogen, elixir-format
 msgid "Choose, or shoot"
 msgstr "选择或射击"
@@ -782,7 +782,7 @@ msgstr "选择或射击"
 msgid "Christopher Robert Evans wrote it in 2013 for FreeDOS with Borland C, and it also builds on Linux. It loads the whole file into memory."
 msgstr "克里斯托弗·罗伯特·埃文斯(Christopher Robert Evans)于2013年为FreeDOS与Borland C合写,它也以Linux为基础. 它将整个文件装入内存."
 
-#: lib/retro_hex_chat/dos/content/games.ex:473
+#: lib/retro_hex_chat/dos/content/adventures.ex:342
 #, elixir-autogen, elixir-format
 msgid "Classic dungeon adventure drawn with text symbols"
 msgstr "用文字符号绘制的经典地牢冒险"
@@ -792,7 +792,7 @@ msgstr "用文字符号绘制的经典地牢冒险"
 msgid "Clear all (AC)"
 msgstr "清除全部 (AC)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:856
+#: lib/retro_hex_chat/dos/content/puzzles.ex:415
 #, elixir-autogen, elixir-format
 msgid "Clear the grid"
 msgstr "清除网格"
@@ -807,7 +807,7 @@ msgstr "清除图像"
 msgid "Clear the last digit (C)"
 msgstr "清除最后一个数字( C)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:647
+#: lib/retro_hex_chat/dos/content/puzzles.ex:245
 #, elixir-autogen, elixir-format
 msgid "Clearing several lines at once gives many more points than one line at a time."
 msgstr "Clearing several lines at once gives many more points than one line at a time."
@@ -817,12 +817,12 @@ msgstr "Clearing several lines at once gives many more points than one line at a
 msgid "Click a drive, then a folder, to see its files."
 msgstr "单击驱动器,然后是文件夹,查看其文件。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:191
+#: lib/retro_hex_chat/dos/content/puzzles.ex:106
 #, elixir-autogen, elixir-format
 msgid "Click the button at the lower right of the menu to change the photo theme."
 msgstr "单击菜单右下角的按钮以更改照片主题。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:361
+#: lib/retro_hex_chat/dos/content/adventures.ex:272
 #, elixir-autogen, elixir-format
 msgid "Climb stairs up or down"
 msgstr "上或下爬楼梯"
@@ -864,22 +864,22 @@ msgstr "关闭菜单"
 msgid "Close the window"
 msgstr "关闭窗口"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:621
+#: lib/retro_hex_chat/dos/content/programming.ex:662
 #, elixir-autogen, elixir-format
 msgid "Code is 16-bit by default. Use use32 for 32-bit code."
 msgstr "代码默认为16位. 对32位码使用用法32."
 
-#: lib/retro_hex_chat/dos/content/games.ex:17
+#: lib/retro_hex_chat/dos/content/puzzles.ex:17
 #, elixir-autogen, elixir-format
 msgid "Colored blocks fall straight down into a stack, and you cannot steer them. You click on groups of three or more blocks of the same color to remove them and keep the stack low. Bigger groups give more points, and special blocks act like bombs."
 msgstr "彩色的块直落成堆积物,你不能引导它们。 您单击相同颜色的3个或3个以上块的组合来删除它们,并保持堆栈低。 大团体给予更多的分数,特殊块的行为就像炸弹."
 
-#: lib/retro_hex_chat/dos/content/games.ex:693
+#: lib/retro_hex_chat/dos/content/puzzles.ex:291
 #, elixir-autogen, elixir-format
 msgid "Columns are numbered 1 to 7 above and below the board."
 msgstr "栏号为上下栏号1至7."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:312
+#: lib/retro_hex_chat/dos/content/programming.ex:353
 #, elixir-autogen, elixir-format
 msgid "Commands are not case sensitive: run and RUN are the same."
 msgstr "命令不区分大小写:运行和运行相同。"
@@ -909,13 +909,13 @@ msgstr "编译 C++ 程序"
 msgid "Compile if needed, then run the program"
 msgstr "如果需要编译, 然后运行程序"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:338
+#: lib/retro_hex_chat/dos/content/programming.ex:379
 #, elixir-autogen, elixir-format
 msgid "Compile into a DOS .COM program"
 msgstr "编译为 DOS .COM 程序"
 
 #: lib/retro_hex_chat/dos/content/programming.ex:150
-#: lib/retro_hex_chat/dos/content/programming.ex:246
+#: lib/retro_hex_chat/dos/content/programming.ex:287
 #, elixir-autogen, elixir-format
 msgid "Compile it into HELLO.EXE"
 msgstr "把它编成HelloO.EXE"
@@ -930,7 +930,7 @@ msgstr "编译当前文件"
 msgid "Compile the file in the active window"
 msgstr "在活动窗口中编译文件"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:248
+#: lib/retro_hex_chat/dos/content/programming.ex:289
 #, elixir-autogen, elixir-format
 msgid "Compile using the qb dialect"
 msgstr "使用 qb 方言编译"
@@ -940,13 +940,13 @@ msgstr "使用 qb 方言编译"
 msgid "Compile, link and run the program"
 msgstr "编译、链接和运行程序"
 
-#: lib/retro_hex_chat/dos/content/games.ex:628
-#: lib/retro_hex_chat/dos/content/games.ex:902
+#: lib/retro_hex_chat/dos/content/puzzles.ex:226
+#: lib/retro_hex_chat/dos/content/puzzles.ex:461
 #, elixir-autogen, elixir-format
 msgid "Confirm a menu choice"
 msgstr "确认菜单选择"
 
-#: lib/retro_hex_chat/dos/content/games.ex:769
+#: lib/retro_hex_chat/dos/content/puzzles.ex:367
 #, elixir-autogen, elixir-format
 msgid "Confirm quitting"
 msgstr "确认退出"
@@ -1034,22 +1034,22 @@ msgstr "监督事务司 Shell 在一个屏幕上显示您的驱动器、文件�
 msgid "DOSHEXED shows a file as rows of hexadecimal numbers, with the same bytes as letters on the right. You can scroll, search for text, jump to a position and change single bytes."
 msgstr "DOSHEXED将一个文件显示为十六进制数的行,其字节与右边的字母相同. 您可以滚动,搜索文本,跳到位置并更改单字节."
 
-#: lib/retro_hex_chat/dos/content/games.ex:434
+#: lib/retro_hex_chat/dos/content/adventures.ex:303
 #, elixir-autogen, elixir-format
 msgid "Daniel Monteiro made the game, with code by Mateus Mesquita and art by Livia Valle. It is copyright 2018 to 2020 by The Brotherhood of 13th. Some textures come from the Stone Soup project, and the city pictures come from public photo collections."
 msgstr "Daniel Monteiro made the game, with code by Mateus Mesquita and art by Livia Valle. It is copyright 2018 to 2020 by The Brotherhood of 13th. Some textures come from the Stone Soup project, and the city pictures come from public photo collections."
 
-#: lib/retro_hex_chat/dos/content/games.ex:572
+#: lib/retro_hex_chat/dos/content/adventures.ex:403
 #, elixir-autogen, elixir-format
 msgid "Daniel Monteiro wrote it in C++ as a love letter to the role-playing games of the 1990s. It began as a virtual reality game for Android and later moved to real DOS. This is version 1.2, from 2022."
 msgstr "Daniel Monteiro wrote it in C++ as a love letter to the role-playing games of the 1990s. It began as a virtual reality game for Android and later moved to real DOS. This is version 1.2, from 2022."
 
-#: lib/retro_hex_chat/dos/content/games.ex:617
+#: lib/retro_hex_chat/dos/content/puzzles.ex:215
 #, elixir-autogen, elixir-format
 msgid "David A. Capello wrote it between 1999 and 2002 with the Allegro game library. It follows the idea of Tetris by Alexey Pajitnov. The name comes from the British band Queen, as the whole game is a tribute to them."
 msgstr "大卫·A·卡佩洛(David A. Capello)在1999年至2002年间与Allegro游戏库共同撰写. 它遵循了阿列克谢·帕吉特诺夫(英语:Alexey Pajitnov)的\"俄罗斯方块\"思想. 这个名字来源于英国乐队Queen,因为整个游戏是对他们致敬."
 
-#: lib/retro_hex_chat/dos/content/games.ex:328
+#: lib/retro_hex_chat/dos/content/adventures.ex:239
 #, elixir-autogen, elixir-format
 msgid "Death is permanent. You get one life per game."
 msgstr "死亡是永恒的。 你每场比赛都有一条命"
@@ -1070,7 +1070,7 @@ msgstr "Delete the character under the cursor"
 msgid "Delete the line"
 msgstr "删除该行"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:296
+#: lib/retro_hex_chat/dos/content/programming.ex:337
 #, elixir-autogen, elixir-format
 msgid "Delete the program in memory"
 msgstr "删除内存中的程序"
@@ -1081,7 +1081,7 @@ msgstr "删除内存中的程序"
 msgid "Delete the whole line"
 msgstr "删除整行"
 
-#: lib/retro_hex_chat/dos/content/games.ex:868
+#: lib/retro_hex_chat/dos/content/puzzles.ex:427
 #, elixir-autogen, elixir-format
 msgid "Digits are placed with the mouse; the keyboard only chooses which digit."
 msgstr "数字用鼠标放置;键盘只选择哪个数字。"
@@ -1096,7 +1096,7 @@ msgstr "目录列表"
 msgid "Do not edit C:\\KERNEL.SYS. Practise on a copy of a file instead."
 msgstr "不要编辑 C:\\KERNEL.SYS 。 在文件副本上练习。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:417
+#: lib/retro_hex_chat/dos/content/action.ex:150
 #, elixir-autogen, elixir-format
 msgid "Do not keep your cursor still in the middle of your own fighters."
 msgstr "Do not keep your cursor still in the middle of your own fighters."
@@ -1121,42 +1121,42 @@ msgstr "将文件拖放到垃圾桶中删除 。 删除是永久的。"
 msgid "Draw a pixel"
 msgstr "绘制像素"
 
-#: lib/retro_hex_chat/dos/content/games.ex:683
+#: lib/retro_hex_chat/dos/content/puzzles.ex:281
 #, elixir-autogen, elixir-format
 msgid "Drop a chip into that column"
 msgstr "把芯片扔进柱子"
 
-#: lib/retro_hex_chat/dos/content/games.ex:906
+#: lib/retro_hex_chat/dos/content/puzzles.ex:465
 #, elixir-autogen, elixir-format
 msgid "Drop at once"
 msgstr "马上放下"
 
-#: lib/retro_hex_chat/dos/content/games.ex:665
+#: lib/retro_hex_chat/dos/content/puzzles.ex:263
 #, elixir-autogen, elixir-format
 msgid "Drop chips into columns and line up four"
 msgstr "将芯片扔入列中, 排成四行"
 
-#: lib/retro_hex_chat/dos/content/games.ex:905
+#: lib/retro_hex_chat/dos/content/puzzles.ex:464
 #, elixir-autogen, elixir-format
 msgid "Drop faster"
 msgstr "快点放下"
 
-#: lib/retro_hex_chat/dos/content/games.ex:630
+#: lib/retro_hex_chat/dos/content/puzzles.ex:228
 #, elixir-autogen, elixir-format
 msgid "Drop the block faster"
 msgstr "快丢掉"
 
-#: lib/retro_hex_chat/dos/content/games.ex:342
+#: lib/retro_hex_chat/dos/content/adventures.ex:253
 #, elixir-autogen, elixir-format
 msgid "Dungeon Crawl is a roguelike game drawn with letters and symbols. You choose a species and a class, then go down into a dungeon that is different each game. Your goal is to bring back the Orb of Zot from the depths."
 msgstr "Dungeon Crawl是一个用字母和符号绘制的无赖类游戏. 你选择一个物种和一个阶级, 然后下到一个地牢,这是不同的每场比赛。 你的目标是从深处带回Zot的圆形"
 
-#: lib/retro_hex_chat/dos/content/games.ex:601
+#: lib/retro_hex_chat/dos/content/adventures.ex:432
 #, elixir-autogen, elixir-format
 msgid "Each chapter opens with a story screen. Press Enter to continue."
 msgstr "每章以故事屏开. 按 Enter 继续。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:958
+#: lib/retro_hex_chat/dos/content/action.ex:264
 #, elixir-autogen, elixir-format
 msgid "Each item is worth 10 points."
 msgstr "每件物品价值10分."
@@ -1191,17 +1191,17 @@ msgstr "编辑文件"
 msgid "Edit the selected program"
 msgstr "编辑选中的程序"
 
-#: lib/retro_hex_chat/dos/content/games.ex:100
+#: lib/retro_hex_chat/dos/content/adventures.ex:194
 #, elixir-autogen, elixir-format
 msgid "Eliza does not understand you. It only follows simple word rules, which is the fun of it."
 msgstr "伊丽莎不理解你 它只遵循简单的单词规则,这就是它的乐趣."
 
-#: lib/retro_hex_chat/dos/content/games.ex:70
+#: lib/retro_hex_chat/dos/content/adventures.ex:164
 #, elixir-autogen, elixir-format
 msgid "Eliza is a chat program that acts like a therapist. You type a sentence about how you feel and press Enter. Eliza looks for key words in what you wrote and answers with a question or a comment."
 msgstr "Eliza is a chat program that acts like a therapist. You type a sentence about how you feel and press Enter. Eliza looks for key words in what you wrote and answers with a question or a comment."
 
-#: lib/retro_hex_chat/dos/content/games.ex:95
+#: lib/retro_hex_chat/dos/content/adventures.ex:189
 #, elixir-autogen, elixir-format
 msgid "Eliza reacts to words like 'I feel', 'I want', 'why', 'dream' and 'computer'."
 msgstr "伊丽莎对诸如\"我感觉\",\"我想要\",\"为什么\",\"梦想\"和\"计算机\"等词的反应."
@@ -1216,7 +1216,7 @@ msgstr "猫王是一个像vi一样工作的文本编辑器,Unix系统上的标�
 msgid "Elvis was written by Steve Kirkendall and is free, with its source code available. Its documentation calls it a superset of vi. This is version 2.2. It can even show HTML pages in a formatted view."
 msgstr "猫王由史蒂夫·柯肯达尔(英语:Steve Kirkendall)撰写,是自由的,其源代码可用. 它的文献称它为超群的vi. 这是2.2版。 它甚至可以在格式化视图中显示HTML页面."
 
-#: lib/retro_hex_chat/dos/content/games.ex:113
+#: lib/retro_hex_chat/dos/content/action.ex:79
 #, elixir-autogen, elixir-format
 msgid "Emeritus Pong is a copy of Pong, one of the first video games. You move a paddle up and down to hit a ball back to the other side. You can play against the computer, against a friend on the same keyboard, or alone against a wall."
 msgstr "\"荣耀之邦\"是\"庞\"的复制品,最早的电子游戏之一. 你上下移动一个桨 击球回到另一边。 你可以玩对电脑,对朋友 在同一个键盘上,或独自对墙。"
@@ -1226,24 +1226,24 @@ msgstr "\"荣耀之邦\"是\"庞\"的复制品,最早的电子游戏之一. 你�
 msgid "Empty rectangle"
 msgstr "空矩形"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:521
+#: lib/retro_hex_chat/dos/content/programming.ex:562
 #, elixir-autogen, elixir-format
 msgid "End every SQL command with a semicolon. Without it, SQLite waits for more text."
 msgstr "用分号结束每个 SQL 命令 。 没有它,SQLite就等待更多的文本."
 
-#: lib/retro_hex_chat/dos/content/games.ex:408
+#: lib/retro_hex_chat/dos/content/action.ex:141
 #, elixir-autogen, elixir-format
 msgid "End the current round"
 msgstr "结束本轮"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:575
-#: lib/retro_hex_chat/dos/content/programming.ex:622
-#: lib/retro_hex_chat/dos/content/programming.ex:661
+#: lib/retro_hex_chat/dos/content/programming.ex:616
+#: lib/retro_hex_chat/dos/content/programming.ex:663
+#: lib/retro_hex_chat/dos/content/programming.ex:702
 #, elixir-autogen, elixir-format
 msgid "End the program with mov ax, 4C00h and int 21h to return to DOS."
 msgstr "以mov ax,4C00h和int 21h结束程序返回DOS."
 
-#: lib/retro_hex_chat/dos/content/games.ex:916
+#: lib/retro_hex_chat/dos/content/puzzles.ex:475
 #, elixir-autogen, elixir-format
 msgid "Enter Options to change colours, and Input Setup to change keys."
 msgstr "输入可更改颜色的选项,并输入设置可更改密钥。"
@@ -1263,12 +1263,12 @@ msgstr "Ercan Ersoy为FreeDOS编写,2018年首个版本. 它建立在FDOSTUI图�
 msgid "Esc does not quit the program. Use the Exit menu."
 msgstr "Esc没有退出程序. 使用“退出”菜单。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:407
+#: lib/retro_hex_chat/dos/content/programming.ex:448
 #, elixir-autogen, elixir-format
 msgid "Euphoria is an easy programming language. You write a program in a .EX file and run it with EX, with no compile step. It checks for errors as it runs and gives clear messages when something goes wrong."
 msgstr "优波笈多语是一种简单的编程语言. 您在 . EX 文件中写入一个程序并用 EX 运行, 没有编译步骤 。 它检查运行时的错误,并在出错时发出清晰的信息."
 
-#: lib/retro_hex_chat/dos/content/games.ex:359
+#: lib/retro_hex_chat/dos/content/adventures.ex:270
 #, elixir-autogen, elixir-format
 msgid "Examine what is on the screen"
 msgstr "检查屏幕上的内容"
@@ -1300,9 +1300,9 @@ msgstr "退出 IDE"
 #: lib/retro_hex_chat/dos/content/editors.ex:501
 #: lib/retro_hex_chat/dos/content/editors.ex:557
 #: lib/retro_hex_chat/dos/content/editors.ex:715
-#: lib/retro_hex_chat/dos/content/programming.ex:300
-#: lib/retro_hex_chat/dos/content/programming.ex:379
-#: lib/retro_hex_chat/dos/content/programming.ex:514
+#: lib/retro_hex_chat/dos/content/programming.ex:341
+#: lib/retro_hex_chat/dos/content/programming.ex:420
+#: lib/retro_hex_chat/dos/content/programming.ex:555
 #: lib/retro_hex_chat/dos/content/tools.ex:149
 #: lib/retro_hex_chat/dos/content/tools.ex:153
 #, elixir-autogen, elixir-format
@@ -1383,12 +1383,12 @@ msgstr "F3和Alt+Q退出一个文件. TDE 询问您是否想要保存更改 。"
 msgid "F8 and F9 split the screen to see two places at once."
 msgstr "F8 and F9 split the screen to see two places at once."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:617
+#: lib/retro_hex_chat/dos/content/programming.ex:658
 #, elixir-autogen, elixir-format
 msgid "FASM has no options that change the output. The source file decides the format."
 msgstr "FASM没有改变输出的选项. 源文件决定格式."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:257
+#: lib/retro_hex_chat/dos/content/programming.ex:298
 #, elixir-autogen, elixir-format
 msgid "FBC is only a compiler. Write your code in an editor such as EDIT."
 msgstr "FBC只是编译器. 在 EDIT 等编辑器中写入代码."
@@ -1408,22 +1408,22 @@ msgstr "FED was written by Shawn Hargreaves. It began in 1994 on the Atari ST an
 msgid "FPC is the Free Pascal compiler. You write a program in the Pascal language in a text file, and FPC turns it into a program you can run. Its language is almost compatible with Turbo Pascal 7.0 and with Delphi."
 msgstr "FPC是自由帕斯卡尔编译器. 你用Pascal语言在文本文件中写一个程序,FPC将其变成一个可以运行的程序. 其语言与Turbo Pascal 7.0和德尔菲几乎兼容."
 
-#: lib/retro_hex_chat/dos/content/games.ex:611
+#: lib/retro_hex_chat/dos/content/puzzles.ex:209
 #, elixir-autogen, elixir-format
 msgid "Falling blocks game made as a tribute to the band Queen"
 msgstr "为纪念乐队Queen而制作的摔跤游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:155
+#: lib/retro_hex_chat/dos/content/puzzles.ex:70
 #, elixir-autogen, elixir-format
 msgid "FancyMines is a Minesweeper game. You open squares on a field and use the numbers to find where the mines are hidden, without opening a mine. When you win, the whole background photo is shown."
 msgstr "FancyMines是一款扫雷游戏. 你打开一个球场上的方块,用数字来找到地雷的隐藏地点,而不打开地雷. 胜出时,会显示整个背景照片."
 
-#: lib/retro_hex_chat/dos/content/games.ex:932
+#: lib/retro_hex_chat/dos/content/action.ex:238
 #, elixir-autogen, elixir-format
 msgid "Fast snake game for the oldest PCs"
 msgstr "用于最古老个人电脑的快蛇游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:376
+#: lib/retro_hex_chat/dos/content/adventures.ex:287
 #, elixir-autogen, elixir-format
 msgid "Fight in corridors so monsters come to you one at a time."
 msgstr "在走廊里打架 怪兽一次来找你"
@@ -1451,7 +1451,7 @@ msgstr "向前查找文本"
 msgid "Find text or hex bytes"
 msgstr "查找文本或十六字节"
 
-#: lib/retro_hex_chat/dos/content/games.ex:465
+#: lib/retro_hex_chat/dos/content/adventures.ex:334
 #, elixir-autogen, elixir-format
 msgid "Find the captured agents and collect all the information you can."
 msgstr "找到抓获的特工并收集所有你可能掌握的信息"
@@ -1462,25 +1462,25 @@ msgstr "找到抓获的特工并收集所有你可能掌握的信息"
 msgid "Find the next match"
 msgstr "Find the next match"
 
-#: lib/retro_hex_chat/dos/content/games.ex:442
+#: lib/retro_hex_chat/dos/content/adventures.ex:311
 #, elixir-autogen, elixir-format
 msgid "First it asks for a sound driver: press 4 for no sound. The main menu takes a moment before it answers keys."
 msgstr "First it asks for a sound driver: press 4 for no sound. The main menu takes a moment before it answers keys."
 
-#: lib/retro_hex_chat/dos/content/games.ex:579
+#: lib/retro_hex_chat/dos/content/adventures.ex:410
 #, elixir-autogen, elixir-format
 msgid "First press a number to choose the sound. 4 means no sound."
 msgstr "首先按一个数字来选择声音。 4表示无声."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:554
-#: lib/retro_hex_chat/dos/content/programming.ex:600
-#: lib/retro_hex_chat/dos/content/programming.ex:643
-#: lib/retro_hex_chat/dos/content/programming.ex:683
+#: lib/retro_hex_chat/dos/content/programming.ex:595
+#: lib/retro_hex_chat/dos/content/programming.ex:641
+#: lib/retro_hex_chat/dos/content/programming.ex:684
+#: lib/retro_hex_chat/dos/content/programming.ex:724
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.ASM, for example with EDIT HELLO.ASM."
 msgstr "首先写HelloO.ASM, 比如EDITHello。 (原始内容存档于2017-09-26). ASM."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:242
+#: lib/retro_hex_chat/dos/content/programming.ex:283
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.BAS, for example with EDIT HELLO.BAS."
 msgstr "首先写HelloO.BAS, 比如EDITHelloO.BAS。"
@@ -1490,7 +1490,7 @@ msgstr "首先写HelloO.BAS, 比如EDITHelloO.BAS。"
 msgid "First write HELLO.C, for example with EDIT HELLO.C."
 msgstr "首先写HelloO.C, 比如EDITHelloO.C。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:418
+#: lib/retro_hex_chat/dos/content/programming.ex:459
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.EX, for example with EDIT HELLO.EX."
 msgstr "首先写HelloO.EX, 比如说EDITHelloO.EX。"
@@ -1500,7 +1500,7 @@ msgstr "首先写HelloO.EX, 比如说EDITHelloO.EX。"
 msgid "First write HELLO.PAS, for example with EDIT HELLO.PAS."
 msgstr "First write HELLO.PAS, for example with EDIT HELLO.PAS."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:462
+#: lib/retro_hex_chat/dos/content/programming.ex:503
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.REX, for example with EDIT HELLO.REX."
 msgstr "首先写HelloO.REX, 比如EDITHelloO.REX。"
@@ -1525,17 +1525,17 @@ msgstr "Florian Klaempfl于1993年开始该项目,名称为FPK-Pascal. 它于199
 msgid "Fold or unfold a block"
 msgstr "折叠或显示块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:654
+#: lib/retro_hex_chat/dos/content/puzzles.ex:252
 #, elixir-autogen, elixir-format
 msgid "For a new record, move left and right to pick a letter, rotate to change it, and press down to accept."
 msgstr "对于新记录,左右移动取信,旋转更改,按下接受."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:351
+#: lib/retro_hex_chat/dos/content/programming.ex:392
 #, elixir-autogen, elixir-format
 msgid "For bigger or modern C programs, use GCC instead."
 msgstr "对于更大的或现代的C程序,使用GCC代替."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:477
+#: lib/retro_hex_chat/dos/content/programming.ex:518
 #, elixir-autogen, elixir-format
 msgid "For error messages in your language, also type SET REGINA_LANG_DIR=C:\\DEVEL\\REGINA. The languages are DE, EN, ES, NO, PL, PT, SV and TR."
 msgstr "对于您语言中的错误消息,请同时输入 SET REGINA LANG DIR=C:\\DEVEL\\REGINA。 语言有DE,EN,ES,NO,PL,PT,SV和TR."
@@ -1550,12 +1550,12 @@ msgstr "强制 FreeDOS 标识"
 msgid "Force the general DOS logo"
 msgstr "强制使用一般监督事务司标识"
 
-#: lib/retro_hex_chat/dos/content/games.ex:667
+#: lib/retro_hex_chat/dos/content/puzzles.ex:265
 #, elixir-autogen, elixir-format
 msgid "Four in a Row is a board game played on an upright grid. Players take turns dropping chips into one of the columns. The first to get four chips in a line wins, across, up or on a diagonal. You can play against a friend or against the computer."
 msgstr "4 in a Row是一款在直立网格上玩的棋盘游戏. 玩家轮流将芯片投入其中一列. 第一位在一线获得4个芯片的选手胜出,横跨,上方或对角. 你可以玩对朋友或电脑。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:694
+#: lib/retro_hex_chat/dos/content/puzzles.ex:292
 #, elixir-autogen, elixir-format
 msgid "Four in a line counts across, up or on a diagonal."
 msgstr "四个在一行中计算过,上或对角."
@@ -1570,7 +1570,7 @@ msgstr "FoxCalc是一个计算器,在屏幕上看起来像一个口袋计算器.
 msgid "FoxType shows a text file one page at a time in a graphics screen. It reads UTF-8 text, so it can show many alphabets in the same file, such as Armenian, Georgian or French accents. Letters it does not know appear as red question marks."
 msgstr "FoxType在图形屏幕上一次显示一个文本文件一页. 它读UTF-8文本,因此可以在同一文件中显示许多字母,如亚美尼亚语,格鲁吉亚语或法语口音. 字母它不知道 显示为红色的问题标记。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:231
+#: lib/retro_hex_chat/dos/content/programming.ex:272
 #, elixir-autogen, elixir-format
 msgid "FreeBASIC turns programs written in BASIC into programs you can run. You write the code in a text file, compile it with FBC, and get an .EXE file. With the -lang option it can follow other dialects of the language."
 msgstr "FreeBASIC将用BASIC编写的程序转换为您可以运行的程序. 在文本文件中写入代码,用FBC编译,并获得一个.EXE文件. 通过-lang选项,它可以跟随语言的其他方言."
@@ -1605,12 +1605,12 @@ msgstr "Freemacs由罗素·纳尔逊(英语:Russell Nelson)撰写. 它的README�
 msgid "GCC turns programs written in C into programs you can run on this PC. Its partner GPP does the same for C++. The programs it makes are 32-bit protected-mode programs that look like normal DOS programs."
 msgstr "GCC turns programs written in C into programs you can run on this PC. Its partner GPP does the same for C++. The programs it makes are 32-bit protected-mode programs that look like normal DOS programs."
 
-#: lib/retro_hex_chat/dos/content/games.ex:208
+#: lib/retro_hex_chat/dos/content/puzzles.ex:123
 #, elixir-autogen, elixir-format
 msgid "GNU Chess is a free chess program from the GNU Project, first written by Stuart Cracraft in 1987. This is version 4.0 patch level 60, ported to DOS by Chua Kong Sian and built with Microsoft C 7.0."
 msgstr "GNU 语言 国际象棋是来自GNU项目的免费国际象棋方案,最早由斯图尔特·克拉克特于1987年编写. 这是4.0的补丁级60,由Chua Kong Sian移植到DOS,并与Microsoft C 7.0."
 
-#: lib/retro_hex_chat/dos/content/games.ex:204
+#: lib/retro_hex_chat/dos/content/puzzles.ex:119
 #, elixir-autogen, elixir-format
 msgid "GNU Chess plays chess against you. The board is drawn with text characters. You type your move, for example e2e4, and the computer answers with its own move. You can also ask it for a hint or take back moves."
 msgstr "GNU 语言 国际象棋对阵你 画板用文字字符绘制. 您输入您的动作, 例如 e2e4, 而计算机用自己的动作来回答 。 也可以要求其提示或退步."
@@ -1630,12 +1630,12 @@ msgstr "返回正常模式"
 msgid "Go back to the start of the file"
 msgstr "返回文件的开始"
 
-#: lib/retro_hex_chat/dos/content/games.ex:455
+#: lib/retro_hex_chat/dos/content/adventures.ex:324
 #, elixir-autogen, elixir-format
 msgid "Go back, or quit from the main menu"
 msgstr "返回或退出主菜单"
 
-#: lib/retro_hex_chat/dos/content/games.ex:491
+#: lib/retro_hex_chat/dos/content/adventures.ex:360
 #, elixir-autogen, elixir-format
 msgid "Go down the stairs"
 msgstr "下楼去"
@@ -1655,7 +1655,7 @@ msgstr "转到文件中的位置"
 msgid "Go to the Find box to search"
 msgstr "转到查找框搜索"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:424
+#: lib/retro_hex_chat/dos/content/programming.ex:465
 #, elixir-autogen, elixir-format
 msgid "Go to the demo programs"
 msgstr "转到演示程序"
@@ -1665,7 +1665,7 @@ msgstr "转到演示程序"
 msgid "Go to the end"
 msgstr "转到结尾"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:249
+#: lib/retro_hex_chat/dos/content/programming.ex:290
 #, elixir-autogen, elixir-format
 msgid "Go to the example programs"
 msgstr "转到示例程序"
@@ -1692,12 +1692,12 @@ msgstr "转到开始"
 msgid "Go to the start / end of the line"
 msgstr "转到行的起始/ 结束"
 
-#: lib/retro_hex_chat/dos/content/games.ex:316
+#: lib/retro_hex_chat/dos/content/adventures.ex:227
 #, elixir-autogen, elixir-format
 msgid "Go up or down stairs"
 msgstr "上下楼梯"
 
-#: lib/retro_hex_chat/dos/content/games.ex:492
+#: lib/retro_hex_chat/dos/content/adventures.ex:361
 #, elixir-autogen, elixir-format
 msgid "Go up the stairs"
 msgstr "上楼去"
@@ -1707,22 +1707,22 @@ msgstr "上楼去"
 msgid "GrafX2 is a paint program for pixel art and pictures with up to 256 colors. You draw with the mouse using brushes, lines, shapes, fills and many effects. Its layout is like the classic Deluxe Paint."
 msgstr "GrafX2是一个用于像素艺术和图片的油漆程序,其颜色可达256种. 用刷子、线条、形状、填充和多种效果绘制鼠标。 它的布局就像经典的豪华画."
 
-#: lib/retro_hex_chat/dos/content/games.ex:275
+#: lib/retro_hex_chat/dos/content/puzzles.ex:190
 #, elixir-autogen, elixir-format
 msgid "Guess a letter"
 msgstr "猜一个信"
 
-#: lib/retro_hex_chat/dos/content/games.ex:256
+#: lib/retro_hex_chat/dos/content/puzzles.ex:171
 #, elixir-autogen, elixir-format
 msgid "Guess the hidden word one letter at a time"
 msgstr "一次猜一个隐藏的字"
 
-#: lib/retro_hex_chat/dos/content/games.ex:258
+#: lib/retro_hex_chat/dos/content/puzzles.ex:173
 #, elixir-autogen, elixir-format
 msgid "Hangman is the classic word game. The computer picks a secret word and you guess it by typing letters. Each wrong letter adds a part to the drawing, and after seven wrong letters you lose."
 msgstr "杭曼是典型的文字游戏. 电脑选一个秘密词,你用打字来猜. 每个错误的字母都增加了一部分的图纸,7个错误字母后你就会输掉."
 
-#: lib/retro_hex_chat/dos/content/games.ex:44
+#: lib/retro_hex_chat/dos/content/puzzles.ex:44
 #, elixir-autogen, elixir-format
 msgid "Hard blocks look like a red X. Only a bomb next to them removes them."
 msgstr "硬块看起来像红X 只有旁边的炸弹能清除它们"
@@ -1732,9 +1732,9 @@ msgstr "硬块看起来像红X 只有旁边的炸弹能清除它们"
 #: lib/retro_hex_chat/dos/content/editors.ex:358
 #: lib/retro_hex_chat/dos/content/editors.ex:556
 #: lib/retro_hex_chat/dos/content/editors.ex:600
-#: lib/retro_hex_chat/dos/content/games.ex:858
 #: lib/retro_hex_chat/dos/content/programming.ex:45
 #: lib/retro_hex_chat/dos/content/programming.ex:98
+#: lib/retro_hex_chat/dos/content/puzzles.ex:417
 #: lib/retro_hex_chat/dos/content/tools.ex:35
 #: lib/retro_hex_chat/dos/content/tools.ex:293
 #, elixir-autogen, elixir-format
@@ -1756,7 +1756,7 @@ msgstr "帮助您使用的部分"
 msgid "Help for what is under the pointer"
 msgstr "帮助指针下的东西"
 
-#: lib/retro_hex_chat/dos/content/games.ex:497
+#: lib/retro_hex_chat/dos/content/adventures.ex:366
 #, elixir-autogen, elixir-format
 msgid "Help menu"
 msgstr "帮助菜单"
@@ -1786,12 +1786,12 @@ msgstr "抓住 Shift 并用箭头键移动以选择文本。 Esc 取消选择。
 msgid "IMGEDIT is a pixel editor for small pictures, sprites and fonts used by DOS games. You draw one pixel at a time with the mouse. It is not meant for photos or big paintings."
 msgstr "IMGEDIT是DOS游戏使用的小型图片,图示和字体的像素编辑器. 用鼠标一次画一个像素. 它不是用来拍照或大画的"
 
-#: lib/retro_hex_chat/dos/content/games.ex:296
+#: lib/retro_hex_chat/dos/content/adventures.ex:207
 #, elixir-autogen, elixir-format
 msgid "IVAN is a roguelike game: you lead one hero through dungeons that are different each time, fighting monsters and finding items. It uses graphics instead of letters and tracks every body part, so you can lose an arm or a leg. When your hero dies, the save is gone."
 msgstr "IVAN是一个流氓般的游戏:你带领一个英雄穿过地牢,每次都是不同的,与怪物战斗和寻找物品. 它使用图形而不是字母和跟踪每个身体部分,这样就可以失去一只手臂或一条腿. 当你的英雄死了,救赎就消失了。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:386
+#: lib/retro_hex_chat/dos/content/programming.ex:427
 #, elixir-autogen, elixir-format
 msgid "If a line is not complete, Lua shows a second prompt and waits for the rest."
 msgstr "如果一行未完成,Lua显示第二个提示,等待其余部分."
@@ -1801,12 +1801,12 @@ msgstr "如果一行未完成,Lua显示第二个提示,等待其余部分."
 msgid "If the file has changes, Q A asks: press Y to leave anyway, N to stay, or W to save and leave."
 msgstr "If the file has changes, Q A asks: press Y to leave anyway, N to stay, or W to save and leave."
 
-#: lib/retro_hex_chat/dos/content/games.ex:57
+#: lib/retro_hex_chat/dos/content/puzzles.ex:57
 #, elixir-autogen, elixir-format
 msgid "If the stack gets too high, you lose a life and start the level again."
 msgstr "如果堆栈过高,则会失去生命,重新开始关卡."
 
-#: lib/retro_hex_chat/dos/content/games.ex:787
+#: lib/retro_hex_chat/dos/content/puzzles.ex:385
 #, elixir-autogen, elixir-format
 msgid "If the throw is zero, you lose your turn."
 msgstr "如果投球是0,你将失去你的转机。"
@@ -1826,7 +1826,7 @@ msgstr "如果你迷路了,请按ESC一两次。 这总是让你回到正常模�
 msgid "If you hide the menu and get stuck, press F10 to show it again."
 msgstr "如果隐藏菜单并卡住,按F10再次显示."
 
-#: lib/retro_hex_chat/dos/content/games.ex:99
+#: lib/retro_hex_chat/dos/content/adventures.ex:193
 #, elixir-autogen, elixir-format
 msgid "If you type the same thing twice, Eliza notices it."
 msgstr "如果你打过两次同样的字 伊丽莎会注意到的"
@@ -1836,17 +1836,17 @@ msgstr "如果你打过两次同样的字 伊丽莎会注意到的"
 msgid "If your keyboard loses a Ctrl key, press Esc twice and then the letter."
 msgstr "如果您的键盘丢失了 Ctrl 键, 请按 Esc 两次然后按下字母 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:140
+#: lib/retro_hex_chat/dos/content/action.ex:106
 #, elixir-autogen, elixir-format
 msgid "In 'Play solo' you play alone against a wall, and the screen shows the speed instead of a score."
 msgstr "在\"Play独奏\"中,你独自在墙上玩,屏幕显示的是速度而不是分数."
 
-#: lib/retro_hex_chat/dos/content/games.ex:651
+#: lib/retro_hex_chat/dos/content/puzzles.ex:249
 #, elixir-autogen, elixir-format
 msgid "In Destroyer mode a bad line arrives every 10 seconds, so play fast."
 msgstr "在破坏者模式下,每10秒就会有一条坏线到达,所以要快速播放."
 
-#: lib/retro_hex_chat/dos/content/games.ex:388
+#: lib/retro_hex_chat/dos/content/action.ex:121
 #, elixir-autogen, elixir-format
 msgid "In Liquid War you do not shoot. You move a cursor, and your army of thousands of tiny fighters flows toward it by the shortest path. When your fighters press against enemy fighters, they eat them and the enemies join your color. The team with the most fighters wins."
 msgstr "在液体战争中你不会开枪 你移动一个光标,你的军队 成千上万的小型战斗机 流向它最短的路径。 当你的战士向敌人的战士施压时, 他们吃了他们,敌人加入你的颜色。 拥有最多战斗机的球队获胜."
@@ -1856,7 +1856,7 @@ msgstr "在液体战争中你不会开枪 你移动一个光标,你的军队 成
 msgid "In a project window, press Ins to add a file such as HELLO.C, then Enter on it to edit it."
 msgstr "在工程窗口中,按 Ins 添加一个文件, 如 HelloO. C, 然后输入它来编辑它 。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:467
+#: lib/retro_hex_chat/dos/content/programming.ex:508
 #, elixir-autogen, elixir-format
 msgid "In a script: show text"
 msgstr "脚本: 显示文本"
@@ -1886,18 +1886,18 @@ msgstr "在帮助中,将光标移动到一个话题,并按Ctrl+F打开. Ctrl+C�
 msgid "In the key names, Ctrl+X Ctrl+S means: hold Ctrl and press X, then hold Ctrl and press S."
 msgstr "在键名中,Ctrl+X Ctrl+S表示:持有Ctrl和按X,然后持有Ctrl和按S."
 
-#: lib/retro_hex_chat/dos/content/games.ex:323
+#: lib/retro_hex_chat/dos/content/adventures.ex:234
 #, elixir-autogen, elixir-format
 msgid "In the main menu, choose Quit to return to the prompt"
 msgstr "在主菜单中,选择退出返回提示"
 
-#: lib/retro_hex_chat/dos/content/games.ex:459
+#: lib/retro_hex_chat/dos/content/adventures.ex:328
 #, elixir-autogen, elixir-format
 msgid "In the main menu, move down to Quit and press Enter"
 msgstr "在主菜单中,下移到退出并按 Enter"
 
-#: lib/retro_hex_chat/dos/content/games.ex:136
-#: lib/retro_hex_chat/dos/content/games.ex:280
+#: lib/retro_hex_chat/dos/content/action.ex:102
+#: lib/retro_hex_chat/dos/content/puzzles.ex:195
 #, elixir-autogen, elixir-format
 msgid "In the main menu, quit to the prompt"
 msgstr "在主菜单中, 退出到提示"
@@ -1927,7 +1927,7 @@ msgstr "它还展示了XMS,EMS和DPMI等内存驱动器."
 msgid "It cannot edit files larger than 64 KB."
 msgstr "它不能编辑大于64 KB的文件."
 
-#: lib/retro_hex_chat/dos/content/games.ex:479
+#: lib/retro_hex_chat/dos/content/adventures.ex:348
 #, elixir-autogen, elixir-format
 msgid "It descends from Rogue and from Hack, which Jay Fenlason wrote. Mike Stephenson merged several versions of Hack into NetHack, and a development team has continued it since. This is version 3.6.7, released in 2023."
 msgstr "它来自罗格和哈克,杰伊·芬拉森写道. 迈克·史蒂芬森(Mike Stephenson)将Hack的几个版本合并为NetHack,一个开发团队从此继续了. 这是在2023年发行的3.6.7版本."
@@ -1937,7 +1937,7 @@ msgstr "它来自罗格和哈克,杰伊·芬拉森写道. 迈克·史蒂芬森(M
 msgid "It does not clear the screen, so earlier text stays above the report."
 msgstr "它没有清除屏幕,所以更早的文本保留在报告之上."
 
-#: lib/retro_hex_chat/dos/content/games.ex:216
+#: lib/retro_hex_chat/dos/content/puzzles.ex:131
 #, elixir-autogen, elixir-format
 msgid "It first asks for a level. Type a number from 1 to 10 and press Enter."
 msgstr "它首先要求一个水平。 键入从 1 到 10 的编号并按 Enter 键。"
@@ -1957,7 +1957,7 @@ msgstr "这是FDSHELL, 免费版本的DOSSHELL程序 与MS-DOS一起来。 从20
 msgid "It is based on GEM, a desktop that Digital Research first released in 1985. GEM was later released under the GNU GPL, and Shane Coughlan put together OpenGEM from that code and the FreeGEM project. This release, Release 7, came out in 2017."
 msgstr "它基于GEM,是数字研究公司于1985年首次发行的桌面. GEM后来在GNU GPL下发布,Shane Coughlan将OpenGEM从该代码和FreeGEM项目中组合起来. 这个发布,第7版于2017年推出."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:349
+#: lib/retro_hex_chat/dos/content/programming.ex:390
 #, elixir-autogen, elixir-format
 msgid "It is not a full ANSI C compiler. Keep the code simple."
 msgstr "它不是一个完整的 ANSI C 编译器 。 保持代码简单。"
@@ -1987,7 +1987,7 @@ msgstr "它需要一个老鼠。"
 msgid "It takes a few seconds to load. Use the mouse to work in it."
 msgstr "装弹需要几秒钟。 用鼠标在其中工作."
 
-#: lib/retro_hex_chat/dos/content/games.ex:167
+#: lib/retro_hex_chat/dos/content/puzzles.ex:82
 #, elixir-autogen, elixir-format
 msgid "It takes a while to load the first time. Then use the mouse, or Esc to leave."
 msgstr "第一次装弹需要一段时间 然后用鼠标,或Esc离开."
@@ -2007,7 +2007,7 @@ msgstr "它由阿根廷的萨尔瓦多·爱德华多·特罗佩亚(Salvador Edua
 msgid "Its roots go back to an editor for Minix by Michiel Huisjes. Achim Mueller brought it to Unix, and Thomas Wolff develops it today. Its help says it was the first editor with Unicode support in a plain text terminal."
 msgstr "Its roots go back to an editor for Minix by Michiel Huisjes. Achim Mueller brought it to Unix, and Thomas Wolff develops it today. Its help says it was the first editor with Unicode support in a plain text terminal."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:632
+#: lib/retro_hex_chat/dos/content/programming.ex:673
 #, elixir-autogen, elixir-format
 msgid "JWasm is an assembler that understands the MASM style of assembly language. You write the code in a text file, and JWasm turns it into an object file or, with -bin, straight into a .COM program. It supports 16-, 32- and 64-bit code."
 msgstr "JWasm是一个能理解MASM风格的组装语言的组装者. 您在文本文件中写入代码, JWasm 将其变成对象文件, 或者, 与 -bin, 直接变成 .COM 程序 。 它支持16-,32-和64位码."
@@ -2017,12 +2017,12 @@ msgstr "JWasm是一个能理解MASM风格的组装语言的组装者. 您在文�
 msgid "Jerome Shidel made it for the Danger Engine, his game engine for DOS, because no free program did what he needed. It still carries an alpha label. A small viewer, IMGVIEW, comes with it."
 msgstr "杰罗姆·希德尔(Jerome Shidel)为\"危险引擎\"(Danger Engine)制作,他为DOS制作的游戏引擎,因为没有任何免费程序能满足他的需求. 仍然带有α标签. 一个小观众,IMGVIEW,也随之而来."
 
-#: lib/retro_hex_chat/dos/content/games.ex:801
+#: lib/retro_hex_chat/dos/content/action.ex:205
 #, elixir-autogen, elixir-format
 msgid "Jerome Shidel made it in 2021, mostly to test his Danger Engine for DOS games. It is an early alpha version. A mouse is highly recommended."
 msgstr "杰罗姆·希德尔(英语:Jerome Shidel)在2021年成功,主要是为了测试他为DOS游戏而设计的\"危险引擎\". 这是一个早期的alpha版本。 鼠标受到高度推荐."
 
-#: lib/retro_hex_chat/dos/content/games.ex:21
+#: lib/retro_hex_chat/dos/content/puzzles.ex:21
 #, elixir-autogen, elixir-format
 msgid "Jerome Shidel wrote BlockDrop in Pascal. Its first alpha version came out in 2022. He describes it as a falling block game that is nothing like Tetris."
 msgstr "杰罗姆·希德尔在帕斯卡写了BlockDrop. 它的第一个α版本于2022年推出. 他形容它是一个坠落的块形游戏,与俄罗斯方块无关."
@@ -2032,7 +2032,7 @@ msgstr "杰罗姆·希德尔在帕斯卡写了BlockDrop. 它的第一个α版本
 msgid "Jerome Shidel wrote PGME as the successor of his earlier PGM 7.2 launcher. It has themes, several languages, screen savers and a font designer. This version is from 2024."
 msgstr "杰罗姆·希德尔(Jerome Shidel)将PGME写成他的早期PGM 7.2发射器的继任者. 它有主题,几种语言,屏幕保护者和字体设计师. 这个版本来自2024年."
 
-#: lib/retro_hex_chat/dos/content/games.ex:710
+#: lib/retro_hex_chat/dos/content/puzzles.ex:308
 #, elixir-autogen, elixir-format
 msgid "Jerome Shidel wrote it in 2022 with his Danger Engine for DOS games. It plays a tone for each block through the PC speaker, and version 0.2 added Adlib sound."
 msgstr "杰罗姆·希德尔(英语:Jerome Shidel)于2022年用他的危险引擎为DOS游戏谱写. 它通过PC扬声器为每个块播放一个音调,0.2版本增加了Adlib音."
@@ -2047,7 +2047,7 @@ msgstr "跳到一个位置"
 msgid "Jump to a position, in hexadecimal"
 msgstr "跳到十六进制的位置"
 
-#: lib/retro_hex_chat/dos/content/games.ex:765
+#: lib/retro_hex_chat/dos/content/puzzles.ex:363
 #, elixir-autogen, elixir-format
 msgid "Jump to your next piece"
 msgstr "跳转到你的下一块"
@@ -2062,47 +2062,47 @@ msgstr "说明该段的理由"
 msgid "Laaca wrote it in 2024 as a DOS version of NeoFetch, a well-known Linux tool. It builds on DOSFETCH by Leah Neukirchen and adds more checks and translations."
 msgstr "Laaca于2024年将其写成DOS版的NeoFetch,一种著名的Linux工具. 它以Leah Neukirchen的DOSFETCH为基础,并增加了更多的检查和翻译。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:784
+#: lib/retro_hex_chat/dos/content/puzzles.ex:382
 #, elixir-autogen, elixir-format
 msgid "Landing on the other player's piece swaps the two pieces."
 msgstr "降落在另一个玩家的棋子上,将两个棋子互换."
 
-#: lib/retro_hex_chat/dos/content/games.ex:811
+#: lib/retro_hex_chat/dos/content/action.ex:215
 #, elixir-autogen, elixir-format
 msgid "Launch the smiley"
 msgstr "启动笑脸"
 
-#: lib/retro_hex_chat/dos/content/games.ex:386
+#: lib/retro_hex_chat/dos/content/action.ex:119
 #, elixir-autogen, elixir-format
 msgid "Lead an army of liquid and swallow your rivals"
 msgstr "统领一支液体军队 吞下你的对手"
 
-#: lib/retro_hex_chat/dos/content/games.ex:86
+#: lib/retro_hex_chat/dos/content/adventures.ex:180
 #, elixir-autogen, elixir-format
 msgid "Leave Eliza"
 msgstr "离开伊丽莎"
 
-#: lib/retro_hex_chat/dos/content/games.ex:231
+#: lib/retro_hex_chat/dos/content/puzzles.ex:146
 #, elixir-autogen, elixir-format
 msgid "Leave GNU Chess"
 msgstr "离开 GNU 棋类"
 
-#: lib/retro_hex_chat/dos/content/games.ex:636
+#: lib/retro_hex_chat/dos/content/puzzles.ex:234
 #, elixir-autogen, elixir-format
 msgid "Leave the game at once"
 msgstr "立刻离开游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:908
+#: lib/retro_hex_chat/dos/content/puzzles.ex:467
 #, elixir-autogen, elixir-format
 msgid "Leave the game, or go back in the menus"
 msgstr "离开游戏,或者回到菜单"
 
-#: lib/retro_hex_chat/dos/content/games.ex:132
+#: lib/retro_hex_chat/dos/content/action.ex:98
 #, elixir-autogen, elixir-format
 msgid "Leave the game, or quit from the menu"
 msgstr "离开游戏, 或者退出菜单"
 
-#: lib/retro_hex_chat/dos/content/games.ex:276
+#: lib/retro_hex_chat/dos/content/puzzles.ex:191
 #, elixir-autogen, elixir-format
 msgid "Leave the round, or quit from the main menu"
 msgstr "离开圆形, 或者退出主菜单"
@@ -2112,12 +2112,12 @@ msgstr "离开圆形, 或者退出主菜单"
 msgid "Left Shift+Alt switches the keyboard layout. The current layout shows at the top right."
 msgstr "左侧Shift+Alt切换键盘布局. 当前布局显示在右上方 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:286
+#: lib/retro_hex_chat/dos/content/puzzles.ex:201
 #, elixir-autogen, elixir-format
 msgid "Letters you already tried are marked under the drawing."
 msgstr "您已经尝试过的信件被标记在绘图下 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:243
+#: lib/retro_hex_chat/dos/content/puzzles.ex:158
 #, elixir-autogen, elixir-format
 msgid "Level 1 gives the computer 60 moves in 5 minutes, so it answers fast."
 msgstr "1级在5分钟内给计算机60个动作,所以答案很快."
@@ -2127,38 +2127,38 @@ msgstr "1级在5分钟内给计算机60个动作,所以答案很快."
 msgid "Line"
 msgstr "行线"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:308
+#: lib/retro_hex_chat/dos/content/programming.ex:349
 #, elixir-autogen, elixir-format
 msgid "Line numbers are optional in files, but they make editing at the prompt easy."
 msgstr "行号在文件中是可选的,但是它们使快速编辑变得容易."
 
-#: lib/retro_hex_chat/dos/content/games.ex:346
+#: lib/retro_hex_chat/dos/content/adventures.ex:257
 #, elixir-autogen, elixir-format
 msgid "Linley Henzell created Crawl, and this is version 4.0.0 beta 26. It is a descendant of the old game Rogue. Jude Hungerford built this DOS version in 2003."
 msgstr "Linley Henzell created Crawl, and this is version 4.0.0 beta 26. It is a descendant of the old game Rogue. Jude Hungerford built this DOS version in 2003."
 
-#: lib/retro_hex_chat/dos/content/games.ex:230
-#: lib/retro_hex_chat/dos/content/games.ex:358
+#: lib/retro_hex_chat/dos/content/adventures.ex:269
+#: lib/retro_hex_chat/dos/content/puzzles.ex:145
 #, elixir-autogen, elixir-format
 msgid "List all commands"
 msgstr "列出所有命令"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:509
+#: lib/retro_hex_chat/dos/content/programming.ex:550
 #, elixir-autogen, elixir-format
 msgid "List the dot commands"
 msgstr "列出点命令"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:510
+#: lib/retro_hex_chat/dos/content/programming.ex:551
 #, elixir-autogen, elixir-format
 msgid "List the tables"
 msgstr "列出表格"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:437
+#: lib/retro_hex_chat/dos/content/programming.ex:478
 #, elixir-autogen, elixir-format
 msgid "Lists in Euphoria are called sequences. They grow and shrink by themselves."
 msgstr "Lists in Euphoria are called sequences. They grow and shrink by themselves."
 
-#: lib/retro_hex_chat/dos/content/games.ex:857
+#: lib/retro_hex_chat/dos/content/puzzles.ex:416
 #, elixir-autogen, elixir-format
 msgid "Load a new puzzle"
 msgstr "装入新拼图"
@@ -2168,17 +2168,17 @@ msgstr "装入新拼图"
 msgid "Load a picture"
 msgstr "装入图片"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:298
+#: lib/retro_hex_chat/dos/content/programming.ex:339
 #, elixir-autogen, elixir-format
 msgid "Load a program from a file"
 msgstr "从文件中装入程序"
 
-#: lib/retro_hex_chat/dos/content/games.ex:860
+#: lib/retro_hex_chat/dos/content/puzzles.ex:419
 #, elixir-autogen, elixir-format
 msgid "Load your saved game"
 msgstr "装入已保存的游戏"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:702
+#: lib/retro_hex_chat/dos/content/programming.ex:743
 #, elixir-autogen, elixir-format
 msgid "Long jumps are not added for you. If a short jump is too far, rewrite it."
 msgstr "长跳不是给你加的 如果短跳太远,则重写."
@@ -2188,17 +2188,17 @@ msgstr "长跳不是给你加的 如果短跳太远,则重写."
 msgid "Long lines wrap at word boundaries."
 msgstr "长行围着字形边界."
 
-#: lib/retro_hex_chat/dos/content/games.ex:963
+#: lib/retro_hex_chat/dos/content/action.ex:269
 #, elixir-autogen, elixir-format
 msgid "Losing a life costs 100 points, so the game also slows down again."
 msgstr "失去一条生命需要100分,因此游戏也再次减速."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:361
+#: lib/retro_hex_chat/dos/content/programming.ex:402
 #, elixir-autogen, elixir-format
 msgid "Lua is a light scripting language. Type LUA to get a prompt where each line you type runs at once, or give it a .LUA file to run a whole script. It has tables, functions and automatic memory management."
 msgstr "Lua是一种轻写语言. 键入 LUA 以获得一个您输入的每行同时运行的提示,或者给它一个 .LUA 文件以运行整个脚本. 它有表格,功能和自动内存管理."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:394
+#: lib/retro_hex_chat/dos/content/programming.ex:435
 #, elixir-autogen, elixir-format
 msgid "Lua is free software, used in many products and projects around the world."
 msgstr "Lua是自由软件,在世界各地许多产品和项目中使用."
@@ -2233,12 +2233,12 @@ msgstr "制作 .ZIP 存档"
 msgid "Make a folder"
 msgstr "创建文件夹"
 
-#: lib/retro_hex_chat/dos/content/games.ex:34
+#: lib/retro_hex_chat/dos/content/puzzles.ex:34
 #, elixir-autogen, elixir-format
 msgid "Make the game faster"
 msgstr "使游戏更快"
 
-#: lib/retro_hex_chat/dos/content/games.ex:35
+#: lib/retro_hex_chat/dos/content/puzzles.ex:35
 #, elixir-autogen, elixir-format
 msgid "Make the game slower"
 msgstr "让游戏慢一点"
@@ -2283,22 +2283,22 @@ msgstr "标记行/ 框/ 流块"
 msgid "Mark the start and end of a block"
 msgstr "标记块的始末"
 
-#: lib/retro_hex_chat/dos/content/games.ex:262
+#: lib/retro_hex_chat/dos/content/puzzles.ex:177
 #, elixir-autogen, elixir-format
 msgid "Mateusz Viste wrote Hangman between 2005 and 2007. It has word lists in English, Polish, French, German, Dutch and Hungarian, with themes such as animals, colors, countries and Norse mythology. Other people contributed the German, Dutch and Hungarian parts."
 msgstr "马特乌什·维斯特(Mateusz Viste)在2005年至2007年间写了\"杭曼\". 它有英语,波兰语,法语,德语,荷兰语和匈牙利语的单词列表,其主题有动物,颜色,国家和诺斯神话等. 其他人贡献了德国,荷兰和匈牙利部分."
 
-#: lib/retro_hex_chat/dos/content/games.ex:840
+#: lib/retro_hex_chat/dos/content/puzzles.ex:399
 #, elixir-autogen, elixir-format
 msgid "Mateusz Viste wrote Sudoku86 in 2014 and 2015. It runs even on PCs with the old 8086 and 8088 processors. It comes with many built-in puzzles of different difficulty."
 msgstr "Mateusz Viste wrote Sudoku86 in 2014 and 2015. It runs even on PCs with the old 8086 and 8088 processors. It comes with many built-in puzzles of different difficulty."
 
-#: lib/retro_hex_chat/dos/content/games.ex:938
+#: lib/retro_hex_chat/dos/content/action.ex:244
 #, elixir-autogen, elixir-format
 msgid "Mateusz Viste wrote Zmiy between 2013 and 2015. It runs even on PCs with the old 8086 and 8088 processors. It draws its graphics with text characters in an 80 by 50 text mode."
 msgstr "Mateusz Viste在2013年至2015年间写下了Zmiy. 它甚至与旧的8086和8088处理器运行在PC上. 它以80乘50的文本模式绘制其带有文本字符的图形."
 
-#: lib/retro_hex_chat/dos/content/games.ex:117
+#: lib/retro_hex_chat/dos/content/action.ex:83
 #, elixir-autogen, elixir-format
 msgid "Mateusz Viste wrote it between 2008 and 2013, with versions for DOS, Windows and Linux. The DOS version plays its sounds on the PC speaker. The original Pong was an arcade game released by Atari in 1972."
 msgstr "Mateusz Viste在2008年到2013年间写下,有DOS,Windows和Linux的版本. DOS版在PC扬声器上播放其声音. 最初的Pong是一款由Atari于1972年发行的街机游戏."
@@ -2308,7 +2308,7 @@ msgstr "Mateusz Viste在2008年到2013年间写下,有DOS,Windows和Linux的版�
 msgid "Mateusz Viste wrote it in 2008 in FreeBASIC because he missed the editor he had used for years. It also has an FB mode for compiling and running FreeBASIC programs from inside the editor."
 msgstr "2008年,Mateusz Viste在FreeBASIC中写下了这首歌,因为他错过了他用过多年的编辑. 它还有一个从编辑器内部编译和运行FreeBASIC程序的FB模式."
 
-#: lib/retro_hex_chat/dos/content/games.ex:159
+#: lib/retro_hex_chat/dos/content/puzzles.ex:74
 #, elixir-autogen, elixir-format
 msgid "Mateusz Viste wrote it in FreeBASIC, with versions for DOS, Windows and Linux. It comes with two photo themes, animals and insects, made from public domain photos."
 msgstr "Mateusz Viste wrote it in FreeBASIC, with versions for DOS, Windows and Linux. It comes with two photo themes, animals and insects, made from public domain photos."
@@ -2328,7 +2328,7 @@ msgstr "Mateusz Viste,简称Fox),于2006年和2007年在FreeBASIC中写作,并�
 msgid "Mateusz Viste, known as Fox, wrote it in FreeBASIC in 2007. It uses the GMP and MPFR math libraries and works with 60 digits inside, so its results are very accurate."
 msgstr "马特乌什·维斯特(Mateusz Viste,简称Fox)于2007年在FreeBASIC中写作. 它使用GMP和MPFR数学库,并用内部的60位数工作,因此其结果非常准确."
 
-#: lib/retro_hex_chat/dos/content/games.ex:704
+#: lib/retro_hex_chat/dos/content/puzzles.ex:302
 #, elixir-autogen, elixir-format
 msgid "Memory game: repeat a growing sequence of tones"
 msgstr "记忆游戏: 重复不断增长的音量序列"
@@ -2343,7 +2343,7 @@ msgstr "Menus可以隐藏这个PC上没有的程序."
 msgid "Michael Braun started MBEDIT in 1992 because he worked on many different computers and wanted one editor that ran on all of them. Its keys follow Intel's Aedit editor."
 msgstr "迈克尔·布劳恩于1992年开始使用MBEDIT,因为他在很多不同的计算机上工作,并且想要一个运行于所有计算机上的编辑器. 它的键跟随英特尔的Aedit编辑器."
 
-#: lib/retro_hex_chat/dos/content/games.ex:74
+#: lib/retro_hex_chat/dos/content/adventures.ex:168
 #, elixir-autogen, elixir-format
 msgid "Michael Day wrote this version in Turbo Pascal in 1988 and gave it to the public domain. He translated it from an older BASIC program for CP/M computers. The package describes Eliza as one of the earliest computer chatbots."
 msgstr "迈克尔·戴于1988年在Turbo Pascal中写下了这个版本,并将其交给公有领域. 他从一个用于CP/M计算机的旧BASIC程序翻译出来. 套件将伊丽莎描述为最早的计算机聊天人之一."
@@ -2358,17 +2358,20 @@ msgstr "MinEd是一个带有拉下菜单,鼠标支持且没有模式的文本编
 msgid "MinEd will not leave a changed text without saving or asking you first."
 msgstr "MinEd 不先保存或询问您不会留下更改的文本 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:153
+#: lib/retro_hex_chat/dos/content/puzzles.ex:68
 #, elixir-autogen, elixir-format
 msgid "Minesweeper with photo themes"
 msgstr "带有照片主题的 扫雷"
 
+#: lib/retro_hex_chat/dos/content/action.ex:47
+#: lib/retro_hex_chat/dos/content/adventures.ex:463
+#: lib/retro_hex_chat/dos/content/adventures.ex:503
 #: lib/retro_hex_chat/dos/content/tools.ex:39
 #, elixir-autogen, elixir-format
 msgid "Move"
 msgstr "移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:464
+#: lib/retro_hex_chat/dos/content/adventures.ex:333
 #, elixir-autogen, elixir-format
 msgid "Move along the walls to stay hidden and avoid detection."
 msgstr "沿着墙壁移动,保持隐蔽,避免被发现."
@@ -2383,12 +2386,13 @@ msgstr "在菜单间移动"
 msgid "Move between the menus on the bar"
 msgstr "在栏上的菜单之间移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:312
+#: lib/retro_hex_chat/dos/content/action.ex:48
+#: lib/retro_hex_chat/dos/content/adventures.ex:223
 #, elixir-autogen, elixir-format
 msgid "Move diagonally"
 msgstr "对角移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:273
+#: lib/retro_hex_chat/dos/content/puzzles.ex:188
 #, elixir-autogen, elixir-format
 msgid "Move down in the main menu"
 msgstr "在主菜单中下移"
@@ -2398,32 +2402,32 @@ msgstr "在主菜单中下移"
 msgid "Move forward / back one character"
 msgstr "向前/ 后退一个字符"
 
-#: lib/retro_hex_chat/dos/content/games.ex:449
+#: lib/retro_hex_chat/dos/content/adventures.ex:318
 #, elixir-autogen, elixir-format
 msgid "Move forward and back, or move in menus"
 msgstr "Move forward and back, or move in menus"
 
-#: lib/retro_hex_chat/dos/content/games.ex:764
+#: lib/retro_hex_chat/dos/content/puzzles.ex:362
 #, elixir-autogen, elixir-format
 msgid "Move forward or back along the path of the board"
 msgstr "沿棋盘路径向前或向后移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:223
+#: lib/retro_hex_chat/dos/content/puzzles.ex:138
 #, elixir-autogen, elixir-format
 msgid "Move from e2 to e4"
 msgstr "从e2移至e4"
 
-#: lib/retro_hex_chat/dos/content/games.ex:357
+#: lib/retro_hex_chat/dos/content/adventures.ex:268
 #, elixir-autogen, elixir-format
 msgid "Move in eight directions (or the keypad with Num Lock off)"
 msgstr "移动到八个方向( 或键盘与 Num Lock 关闭)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:490
+#: lib/retro_hex_chat/dos/content/adventures.ex:359
 #, elixir-autogen, elixir-format
 msgid "Move in the direction of the number pad, diagonals included"
 msgstr "向数字垫的方向移动, 包含对角"
 
-#: lib/retro_hex_chat/dos/content/games.ex:272
+#: lib/retro_hex_chat/dos/content/puzzles.ex:187
 #, elixir-autogen, elixir-format
 msgid "Move in the menus"
 msgstr "在菜单中移动"
@@ -2458,17 +2462,17 @@ msgstr "移动一页"
 msgid "Move one screen"
 msgstr "移动一个屏幕"
 
-#: lib/retro_hex_chat/dos/content/games.ex:489
+#: lib/retro_hex_chat/dos/content/adventures.ex:358
 #, elixir-autogen, elixir-format
 msgid "Move one step"
 msgstr "移动一步"
 
-#: lib/retro_hex_chat/dos/content/games.ex:311
+#: lib/retro_hex_chat/dos/content/adventures.ex:222
 #, elixir-autogen, elixir-format
 msgid "Move or attack"
 msgstr "移动或攻击"
 
-#: lib/retro_hex_chat/dos/content/games.ex:629
+#: lib/retro_hex_chat/dos/content/puzzles.ex:227
 #, elixir-autogen, elixir-format
 msgid "Move the block"
 msgstr "移动块"
@@ -2494,48 +2498,48 @@ msgstr "在文本中移动光标"
 msgid "Move the edit box over the image"
 msgstr "将编辑框移到图像上"
 
-#: lib/retro_hex_chat/dos/content/games.ex:406
+#: lib/retro_hex_chat/dos/content/action.ex:139
 #, elixir-autogen, elixir-format
 msgid "Move the info zone around the screen"
 msgstr "将信息区域移动到屏幕周围"
 
-#: lib/retro_hex_chat/dos/content/games.ex:815
+#: lib/retro_hex_chat/dos/content/action.ex:219
 #, elixir-autogen, elixir-format
 msgid "Move the paddle left or right"
 msgstr "左右移动划桨"
 
-#: lib/retro_hex_chat/dos/content/games.ex:814
+#: lib/retro_hex_chat/dos/content/action.ex:218
 #, elixir-autogen, elixir-format
 msgid "Move the paddle up or down"
 msgstr "将划桨上下移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:813
+#: lib/retro_hex_chat/dos/content/action.ex:217
 #, elixir-autogen, elixir-format
 msgid "Move the paddle; a click launches the smiley"
 msgstr "移动划桨; 单击时启动微笑"
 
-#: lib/retro_hex_chat/dos/content/games.ex:903
+#: lib/retro_hex_chat/dos/content/puzzles.ex:462
 #, elixir-autogen, elixir-format
 msgid "Move the piece"
 msgstr "移动棋子"
 
-#: lib/retro_hex_chat/dos/content/games.ex:130
+#: lib/retro_hex_chat/dos/content/action.ex:96
 #, elixir-autogen, elixir-format
 msgid "Move the second player's paddle down"
 msgstr "将第二个玩家的划桨向下移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:129
+#: lib/retro_hex_chat/dos/content/action.ex:95
 #, elixir-autogen, elixir-format
 msgid "Move the second player's paddle up"
 msgstr "移动第二个玩家的划桨"
 
-#: lib/retro_hex_chat/dos/content/games.ex:766
-#: lib/retro_hex_chat/dos/content/games.ex:767
+#: lib/retro_hex_chat/dos/content/puzzles.ex:364
+#: lib/retro_hex_chat/dos/content/puzzles.ex:365
 #, elixir-autogen, elixir-format
 msgid "Move the selected piece"
 msgstr "移动选中的部件"
 
-#: lib/retro_hex_chat/dos/content/games.ex:763
+#: lib/retro_hex_chat/dos/content/puzzles.ex:361
 #, elixir-autogen, elixir-format
 msgid "Move to another square"
 msgstr "移动到另一方"
@@ -2550,7 +2554,7 @@ msgstr "移动到下一行/ 上行"
 msgid "Move up / down"
 msgstr "上下移动"
 
-#: lib/retro_hex_chat/dos/content/games.ex:403
+#: lib/retro_hex_chat/dos/content/action.ex:136
 #, elixir-autogen, elixir-format
 msgid "Move your cursor (first team)"
 msgstr "移动光标( 第一小组)"
@@ -2560,22 +2564,22 @@ msgstr "移动光标( 第一小组)"
 msgid "MySysInf prints a short report about the computer: DOS version, processor, memory, disk drives, code page and more. A logo appears beside the list. It prints the report and returns to the prompt."
 msgstr "系统 Inf打印关于计算机的简短报告:DOS版本,处理器,内存,磁盘驱动器,代码页等. 列表旁边出现一个标志 。 它打印报告,然后返回到提示中。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:547
+#: lib/retro_hex_chat/dos/content/programming.ex:588
 #, elixir-autogen, elixir-format
 msgid "NASM has been developed since 1996 by the NASM authors, with Peter Anvin as maintainer. Its syntax is simple and close to the Intel manuals. This PC has version 3.02."
 msgstr "NASM自1996年起由NASM作者开发,由彼得·安文担任维护者. 其语法简单,接近英特尔手册. 这个PC有3.02版本."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:543
+#: lib/retro_hex_chat/dos/content/programming.ex:584
 #, elixir-autogen, elixir-format
 msgid "NASM is an assembler: it turns assembly language, the processor's own instructions written as text, into a program. With the bin format it makes small DOS .COM files directly. It can also make many other kinds of output files."
 msgstr "NASM是一个组装器:它将组装语言,处理器自己的指令,写成文本,变成一个程序. 使用bin格式,它直接使DOS.COM文件变得小. 它还可以制作许多其他类型的输出文件."
 
-#: lib/retro_hex_chat/dos/content/games.ex:475
+#: lib/retro_hex_chat/dos/content/adventures.ex:344
 #, elixir-autogen, elixir-format
 msgid "NetHack is a single player adventure in a dungeon drawn with letters and symbols. You are the @ sign. You explore each level, fight monsters, collect items and take the stairs down. To win, you must find the Amulet of Yendor deep in the dungeon and bring it back out."
 msgstr "NetHack is a single player adventure in a dungeon drawn with letters and symbols. You are the @ sign. You explore each level, fight monsters, collect items and take the stairs down. To win, you must find the Amulet of Yendor deep in the dungeon and bring it back out."
 
-#: lib/retro_hex_chat/dos/content/games.ex:49
+#: lib/retro_hex_chat/dos/content/puzzles.ex:49
 #, elixir-autogen, elixir-format
 msgid "Never click the skull and crossbones block. It ends your game at once."
 msgstr "不要点击头骨和交叉骨块。 它立刻结束你的游戏。"
@@ -2601,12 +2605,12 @@ msgstr "下一个窗口"
 msgid "Nickols_K started BIEW in 1995 because no viewer had all the features he wanted. Version 6.1.0 came out in December 2009. The project was later renamed Beye."
 msgstr "Nickols K于1995年开始BIEW,因为没有观众拥有他想要的所有特性. 6.1.0版本于2009年12月推出。 该项目后来更名为贝耶."
 
-#: lib/retro_hex_chat/dos/content/games.ex:753
+#: lib/retro_hex_chat/dos/content/puzzles.ex:351
 #, elixir-autogen, elixir-format
 msgid "Nobody wrote down the original rules, so historians disagree on the details. Jim Hall chose a common rule set. He first released a Senet program in 2011 and rewrote it for FreeDOS in 2020. This version is for two people at one keyboard."
 msgstr "没有人写下原来的规则,所以历史学家在细节上有分歧. 吉姆·霍尔选择了一套共同的规则. 他于2011年首次发布Senet程序,并于2020年为FreeDOS改写. 这个版本在一个键盘上供两个人使用."
 
-#: lib/retro_hex_chat/dos/content/games.ex:186
+#: lib/retro_hex_chat/dos/content/puzzles.ex:101
 #, elixir-autogen, elixir-format
 msgid "Normal is 16 by 16 with 40 mines, and Hard is 32 by 32 with 200 mines."
 msgstr "正常为16比16有40枚地雷,硬为32比32有200枚地雷."
@@ -2614,7 +2618,7 @@ msgstr "正常为16比16有40枚地雷,硬为32比32有200枚地雷."
 #: lib/retro_hex_chat/dos/content/programming.ex:62
 #: lib/retro_hex_chat/dos/content/programming.ex:169
 #: lib/retro_hex_chat/dos/content/programming.ex:218
-#: lib/retro_hex_chat/dos/content/programming.ex:262
+#: lib/retro_hex_chat/dos/content/programming.ex:303
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved when the PC restarts, so keep a copy of code you want to keep."
 msgstr "当 PC 重新启动时, 没有保存任何内容, 所以保留您想要保存的代码副本 。"
@@ -2634,12 +2638,12 @@ msgstr "OSPlus文本编辑器是一个友好的编辑器,带有拉下菜单,状�
 msgid "On a DOS driver or program, F8 shows its header, and Enter jumps to its entry point."
 msgstr "在DOS驱动程序或程序上,F8显示其头,Enter跳转到其入口."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:701
+#: lib/retro_hex_chat/dos/content/programming.ex:742
 #, elixir-autogen, elixir-format
 msgid "Only 8086 instructions and a few directives are supported."
 msgstr "只有8086条指令和少数指令得到支持."
 
-#: lib/retro_hex_chat/dos/content/games.ex:420
+#: lib/retro_hex_chat/dos/content/action.ex:153
 #, elixir-autogen, elixir-format
 msgid "Open Map to choose another battlefield."
 msgstr "打开地图选择另一个战场."
@@ -2649,12 +2653,12 @@ msgstr "打开地图选择另一个战场."
 msgid "Open README.HTM in the Elvis folder to see Elvis display an HTML page."
 msgstr "在猫王文件夹中打开 README.HTM 看猫王显示 HTML 页面."
 
-#: lib/retro_hex_chat/dos/content/games.ex:419
+#: lib/retro_hex_chat/dos/content/action.ex:152
 #, elixir-autogen, elixir-format
 msgid "Open Teams to set who controls each team and to change the keys."
 msgstr "Open Teams 设置控制每组谁并更改密钥."
 
-#: lib/retro_hex_chat/dos/content/games.ex:360
+#: lib/retro_hex_chat/dos/content/adventures.ex:271
 #, elixir-autogen, elixir-format
 msgid "Open a door"
 msgstr "开门"
@@ -2687,7 +2691,7 @@ msgstr "打开菜单, 例如 Alt+F 文件"
 msgid "Open a picture file with F3 to use Blocek as an image viewer."
 msgstr "用 F3 打开一个图片文件以使用 Blocek 作为图像查看器."
 
-#: lib/retro_hex_chat/dos/content/games.ex:174
+#: lib/retro_hex_chat/dos/content/puzzles.ex:89
 #, elixir-autogen, elixir-format
 msgid "Open a square, or choose a menu button"
 msgstr "打开正方形,或选择菜单按钮"
@@ -2698,7 +2702,7 @@ msgstr "打开正方形,或选择菜单按钮"
 msgid "Open another file"
 msgstr "打开另一个文件"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:512
+#: lib/retro_hex_chat/dos/content/programming.ex:553
 #, elixir-autogen, elixir-format
 msgid "Open or create a database file"
 msgstr "打开或创建数据库文件"
@@ -2748,7 +2752,7 @@ msgstr "打开全屏自由 Pascal IDE"
 msgid "Open the full-screen RHIDE editor instead"
 msgstr "打开全屏 RHIDE 编辑器"
 
-#: lib/retro_hex_chat/dos/content/games.ex:635
+#: lib/retro_hex_chat/dos/content/puzzles.ex:233
 #, elixir-autogen, elixir-format
 msgid "Open the game menu, or go back"
 msgstr "打开游戏菜单, 或者返回"
@@ -2802,7 +2806,7 @@ msgstr "打开所选菜单或运行所选项目"
 msgid "OpenGEM gives DOS a graphical desktop. You see disk drives as icons, open them into windows and start programs with the mouse. It works one program at a time."
 msgstr "OpenGEM给DOS一个图形桌面. 您将磁盘驱动器视为图标, 打开它们进入窗口, 用鼠标启动程序 。 一次操作一个程序."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:676
+#: lib/retro_hex_chat/dos/content/programming.ex:717
 #, elixir-autogen, elixir-format
 msgid "Oscar Toledo G. wrote it in 2019, in three days, so people could assemble his boot sector games on real PC XT machines. NASM does not run on those old processors."
 msgstr "奥斯卡·托莱多·G(Oscar Toledo G.)于2019年写下,三天后,人们就可以在真正的PC XT机上组装他的靴子区游戏. NASM不运行在这些老处理器上。"
@@ -2840,55 +2844,57 @@ msgstr "从剪贴板 1 粘贴到 7"
 msgid "Paste what you cut"
 msgstr "粘贴剪掉的东西"
 
-#: lib/retro_hex_chat/dos/content/games.ex:633
-#: lib/retro_hex_chat/dos/content/games.ex:950
+#: lib/retro_hex_chat/dos/content/action.ex:256
+#: lib/retro_hex_chat/dos/content/puzzles.ex:231
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "暂停"
 
-#: lib/retro_hex_chat/dos/content/games.ex:907
+#: lib/retro_hex_chat/dos/content/puzzles.ex:466
 #, elixir-autogen, elixir-format
 msgid "Pause a single-player game (Enter also works)"
 msgstr "暂停单人游戏( Enter 也工作)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:33
+#: lib/retro_hex_chat/dos/content/puzzles.ex:33
 #, elixir-autogen, elixir-format
 msgid "Pause or resume the game"
 msgstr "暂停或恢复游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:404
+#: lib/retro_hex_chat/dos/content/action.ex:51
+#: lib/retro_hex_chat/dos/content/action.ex:137
+#: lib/retro_hex_chat/dos/content/adventures.ex:466
 #, elixir-autogen, elixir-format
 msgid "Pause the game"
 msgstr "暂停游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:131
-#: lib/retro_hex_chat/dos/content/games.ex:177
+#: lib/retro_hex_chat/dos/content/action.ex:97
+#: lib/retro_hex_chat/dos/content/puzzles.ex:92
 #, elixir-autogen, elixir-format
 msgid "Pause the game; any key resumes"
 msgstr "暂停游戏;任何密钥恢复"
 
-#: lib/retro_hex_chat/dos/content/games.ex:949
+#: lib/retro_hex_chat/dos/content/action.ex:255
 #, elixir-autogen, elixir-format
 msgid "Pause, or continue after a message"
 msgstr "暂停,或在消息发出后继续"
 
-#: lib/retro_hex_chat/dos/content/games.ex:362
-#: lib/retro_hex_chat/dos/content/games.ex:587
+#: lib/retro_hex_chat/dos/content/adventures.ex:273
+#: lib/retro_hex_chat/dos/content/adventures.ex:418
 #, elixir-autogen, elixir-format
 msgid "Pick up an item"
 msgstr "拿起一个东西"
 
-#: lib/retro_hex_chat/dos/content/games.ex:315
+#: lib/retro_hex_chat/dos/content/adventures.ex:226
 #, elixir-autogen, elixir-format
 msgid "Pick up items"
 msgstr "拿东西"
 
-#: lib/retro_hex_chat/dos/content/games.ex:454
+#: lib/retro_hex_chat/dos/content/adventures.ex:323
 #, elixir-autogen, elixir-format
 msgid "Pick up objects"
 msgstr "拾取对象"
 
-#: lib/retro_hex_chat/dos/content/games.ex:493
+#: lib/retro_hex_chat/dos/content/adventures.ex:362
 #, elixir-autogen, elixir-format
 msgid "Pick up what is on the floor"
 msgstr "拿起地板上的东西"
@@ -2903,27 +2909,27 @@ msgstr "Pico is a very simple text editor. As you type, the characters go straig
 msgid "Pico was made at the University of Washington by Michael Seibel and Laurence Lundblade as the message composer of the Pine email program. It was first derived from MicroEmacs 3.6. This DOS version, taken from Pine 3.96, was ported by Tim Van Holder."
 msgstr "皮科是迈克尔·塞贝尔和劳伦斯·伦德布拉德在华盛顿大学制作的,是松电子邮件程序的信息作曲家. 它最早来源于MicroEmacs 3.6. 这个DOS版本取自Pine 3.96,由Tim Van Holder移植."
 
-#: lib/retro_hex_chat/dos/content/games.ex:887
+#: lib/retro_hex_chat/dos/content/puzzles.ex:446
 #, elixir-autogen, elixir-format
 msgid "Pieces fall into a well. You move and rotate them to fill complete lines, which then disappear. The A-type game goes on as long as you last. In a B-type game the goal is to clear 25 lines."
 msgstr "Pieces fall into a well. You move and rotate them to fill complete lines, which then disappear. The A-type game goes on as long as you last. In a B-type game the goal is to clear 25 lines."
 
-#: lib/retro_hex_chat/dos/content/games.ex:780
+#: lib/retro_hex_chat/dos/content/puzzles.ex:378
 #, elixir-autogen, elixir-format
 msgid "Pieces move in a backwards S: left to right, then right to left, then left to right."
 msgstr "片子向后移动 S:左向右,然后右向左,然后左向右."
 
-#: lib/retro_hex_chat/dos/content/games.ex:202
+#: lib/retro_hex_chat/dos/content/puzzles.ex:117
 #, elixir-autogen, elixir-format
 msgid "Play chess against the computer by typing moves"
 msgstr "Play chess against the computer by typing moves"
 
-#: lib/retro_hex_chat/dos/content/games.ex:652
+#: lib/retro_hex_chat/dos/content/puzzles.ex:250
 #, elixir-autogen, elixir-format
 msgid "Player 2 uses A and D to move, S to drop, and 1 and 2 to rotate."
 msgstr "Player 2 uses A and D to move, S to drop, and 1 and 2 to rotate."
 
-#: lib/retro_hex_chat/dos/content/games.ex:795
+#: lib/retro_hex_chat/dos/content/action.ex:199
 #, elixir-autogen, elixir-format
 msgid "Pong-style game: keep the smiley face in play"
 msgstr "Pong-style game: keep the smiley face in play"
@@ -2943,17 +2949,17 @@ msgstr "电源"
 msgid "Press . or , to make the brush bigger or smaller."
 msgstr "按..或,使刷子大或小。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:515
+#: lib/retro_hex_chat/dos/content/adventures.ex:384
 #, elixir-autogen, elixir-format
 msgid "Press / and point at anything on the map to learn what it is."
 msgstr "按 / 并指向地图上的任何东西来学习它是什么."
 
-#: lib/retro_hex_chat/dos/content/games.ex:326
+#: lib/retro_hex_chat/dos/content/adventures.ex:237
 #, elixir-autogen, elixir-format
 msgid "Press ? in the game to see every command."
 msgstr "按下游戏中的每个命令。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:520
+#: lib/retro_hex_chat/dos/content/adventures.ex:389
 #, elixir-autogen, elixir-format
 msgid "Press ? whenever you are lost. The help menu lists every command."
 msgstr "按键? 每当你迷失。 帮助菜单列出每个命令."
@@ -2978,12 +2984,12 @@ msgstr "Press Ctrl+J to play the built-in falling blocks game."
 msgid "Press Enter on a .ZIP file to look inside it."
 msgstr "按 Enter 在一个 .ZIP 文件上查看其内部。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:541
+#: lib/retro_hex_chat/dos/content/action.ex:174
 #, elixir-autogen, elixir-format
 msgid "Press Enter on the title screen to start."
 msgstr "按 Enter 在标题屏幕上开始 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:641
+#: lib/retro_hex_chat/dos/content/puzzles.ex:239
 #, elixir-autogen, elixir-format
 msgid "Press Esc in the main menu to leave the game. Ctrl+Q leaves at once."
 msgstr "在主菜单中按 Esc 离开游戏. Ctrl+Q 立即离开."
@@ -2998,7 +3004,7 @@ msgstr "按 Esc 或 Ctrl+C 取消您启动的任何命令 。"
 msgid "Press Esc whenever you are not sure which mode you are in."
 msgstr "不确定您在哪种模式时按 Esc 键。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:774
+#: lib/retro_hex_chat/dos/content/puzzles.ex:372
 #, elixir-autogen, elixir-format
 msgid "Press Esc, then Y to forfeit. Then press any key to return to the prompt."
 msgstr "按Esc键,然后Y 没收。 然后按下任何键返回提示 。"
@@ -3024,17 +3030,17 @@ msgstr "按下 F1 两次查看函数键的快速列表."
 msgid "Press F10 to reach the menus, or hold Alt and press the highlighted letter."
 msgstr "按 F10 以达到菜单,或者按住 Alt 按下突出显示的字母."
 
-#: lib/retro_hex_chat/dos/content/games.ex:873
+#: lib/retro_hex_chat/dos/content/puzzles.ex:432
 #, elixir-autogen, elixir-format
 msgid "Press N if a puzzle is too hard, to get another one."
 msgstr "如果谜题太难, 请按 N 键, 以获得另一个 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:516
+#: lib/retro_hex_chat/dos/content/adventures.ex:385
 #, elixir-autogen, elixir-format
 msgid "Press S to save. Start again with the same name and your game continues."
 msgstr "按 S 键保存 。 再次以同名开始,你的游戏继续."
 
-#: lib/retro_hex_chat/dos/content/games.ex:603
+#: lib/retro_hex_chat/dos/content/adventures.ex:434
 #, elixir-autogen, elixir-format
 msgid "Press S to see your other items, then Space to use the one shown."
 msgstr "按 S 键查看您的其他项目, 然后使用显示的 。"
@@ -3044,17 +3050,17 @@ msgstr "按 S 键查看您的其他项目, 然后使用显示的 。"
 msgid "Press Shift+` to swap the front and back colors."
 msgstr "按 Shift QQ 以交换前后颜色 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:823
+#: lib/retro_hex_chat/dos/content/action.ex:227
 #, elixir-autogen, elixir-format
 msgid "Press Space or click to send the smiley moving."
 msgstr "按 Space 键或点击以发送微笑移动 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:378
+#: lib/retro_hex_chat/dos/content/adventures.ex:289
 #, elixir-autogen, elixir-format
 msgid "Press X for a map of the whole level."
 msgstr "按 X 按下整个关卡的地图 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:717
+#: lib/retro_hex_chat/dos/content/puzzles.ex:315
 #, elixir-autogen, elixir-format
 msgid "Press a key or click to skip the opening pictures."
 msgstr "按键或点击以跳过打开的图片 。"
@@ -3069,27 +3075,27 @@ msgstr "按下并发布以选择菜单栏"
 msgid "Press s to turn the button sounds on or off."
 msgstr "按 S 键打开或关闭按钮 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:722
+#: lib/retro_hex_chat/dos/content/puzzles.ex:320
 #, elixir-autogen, elixir-format
 msgid "Press the bottom block"
 msgstr "按下块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:723
+#: lib/retro_hex_chat/dos/content/puzzles.ex:321
 #, elixir-autogen, elixir-format
 msgid "Press the left block"
 msgstr "按左键块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:724
+#: lib/retro_hex_chat/dos/content/puzzles.ex:322
 #, elixir-autogen, elixir-format
 msgid "Press the right block"
 msgstr "按右键块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:721
+#: lib/retro_hex_chat/dos/content/puzzles.ex:319
 #, elixir-autogen, elixir-format
 msgid "Press the top block"
 msgstr "按上块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:634
+#: lib/retro_hex_chat/dos/content/puzzles.ex:232
 #, elixir-autogen, elixir-format
 msgid "Previous or next song"
 msgstr "上一首或下一首歌"
@@ -3104,7 +3110,7 @@ msgstr "上一页/下一页"
 msgid "Program Manager Eternity, or PGME, is a program launcher. It shows menus of programs on the screen. You pick one and PGME starts it, then comes back when the program ends."
 msgstr "程序管理员永恒(英語:Programmaner Eternity),或称PGME,是一个程序启动器. 它在屏幕上显示程序菜单. 你选一个然后PGME启动,然后当程序结束时回来."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:313
+#: lib/retro_hex_chat/dos/content/programming.ex:354
 #, elixir-autogen, elixir-format
 msgid "Programs are plain text files, so you can also write them with EDIT."
 msgstr "程序是纯文本文件,因此也可以用EDIT书写."
@@ -3114,7 +3120,7 @@ msgstr "程序是纯文本文件,因此也可以用EDIT书写."
 msgid "Put -lm at the end of the line when your program uses math functions like sin or sqrt."
 msgstr "当您的程序使用诸如罪恶或 sqrt 等数学函数时, 将 -lm 放在行尾 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:176
+#: lib/retro_hex_chat/dos/content/puzzles.ex:91
 #, elixir-autogen, elixir-format
 msgid "Put a flag; again for a question mark; again to clear"
 msgstr "Put a flag; again for a question mark; again to clear"
@@ -3134,7 +3140,7 @@ msgstr "在 UHEX 之后加上任何文件名 。 添加/RO以打开它只读."
 msgid "Put the name of any text file after FOXTYPE."
 msgstr "在 FOXTYPE 之后插入任意文本文件的名称 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:366
+#: lib/retro_hex_chat/dos/content/adventures.ex:277
 #, elixir-autogen, elixir-format
 msgid "Quit (your hero dies)"
 msgstr "放弃(你的英雄死了)"
@@ -3149,43 +3155,43 @@ msgstr "退出当前文件"
 msgid "Quit the file; quitting the last file returns to the prompt. At the first file name prompt, Esc exits."
 msgstr "退出文件; 退出最后一个文件返回提示 。 在第一个文件名提示时, Esc 退出."
 
-#: lib/retro_hex_chat/dos/content/games.ex:37
-#: lib/retro_hex_chat/dos/content/games.ex:178
+#: lib/retro_hex_chat/dos/content/puzzles.ex:37
+#: lib/retro_hex_chat/dos/content/puzzles.ex:93
 #, elixir-autogen, elixir-format
 msgid "Quit the game"
 msgstr "退出游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:319
+#: lib/retro_hex_chat/dos/content/adventures.ex:230
 #, elixir-autogen, elixir-format
 msgid "Quit the game (asks to confirm)"
 msgstr "退出游戏( 任务确认)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:409
+#: lib/retro_hex_chat/dos/content/action.ex:142
 #, elixir-autogen, elixir-format
 msgid "Quit the game at once"
 msgstr "立即退出游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:730
+#: lib/retro_hex_chat/dos/content/puzzles.ex:328
 #, elixir-autogen, elixir-format
 msgid "Quit the game, then the closing picture is shown"
 msgstr "退出游戏,然后显示关闭图片"
 
+#: lib/retro_hex_chat/dos/content/action.ex:182
+#: lib/retro_hex_chat/dos/content/action.ex:220
+#: lib/retro_hex_chat/dos/content/action.ex:257
+#: lib/retro_hex_chat/dos/content/adventures.ex:421
 #: lib/retro_hex_chat/dos/content/desktops.ex:182
 #: lib/retro_hex_chat/dos/content/desktops.ex:186
 #: lib/retro_hex_chat/dos/content/editors.ex:42
 #: lib/retro_hex_chat/dos/content/editors.ex:205
-#: lib/retro_hex_chat/dos/content/games.ex:41
-#: lib/retro_hex_chat/dos/content/games.ex:182
-#: lib/retro_hex_chat/dos/content/games.ex:549
-#: lib/retro_hex_chat/dos/content/games.ex:590
-#: lib/retro_hex_chat/dos/content/games.ex:686
-#: lib/retro_hex_chat/dos/content/games.ex:690
-#: lib/retro_hex_chat/dos/content/games.ex:726
-#: lib/retro_hex_chat/dos/content/games.ex:816
-#: lib/retro_hex_chat/dos/content/games.ex:861
-#: lib/retro_hex_chat/dos/content/games.ex:865
-#: lib/retro_hex_chat/dos/content/games.ex:909
-#: lib/retro_hex_chat/dos/content/games.ex:951
+#: lib/retro_hex_chat/dos/content/puzzles.ex:41
+#: lib/retro_hex_chat/dos/content/puzzles.ex:97
+#: lib/retro_hex_chat/dos/content/puzzles.ex:284
+#: lib/retro_hex_chat/dos/content/puzzles.ex:288
+#: lib/retro_hex_chat/dos/content/puzzles.ex:324
+#: lib/retro_hex_chat/dos/content/puzzles.ex:420
+#: lib/retro_hex_chat/dos/content/puzzles.ex:424
+#: lib/retro_hex_chat/dos/content/puzzles.ex:468
 #: lib/retro_hex_chat/dos/content/tools.ex:46
 #: lib/retro_hex_chat/dos/content/tools.ex:50
 #: lib/retro_hex_chat/dos/content/tools.ex:92
@@ -3200,23 +3206,23 @@ msgstr "退出游戏,然后显示关闭图片"
 msgid "Quit to the prompt"
 msgstr "退出到提示"
 
-#: lib/retro_hex_chat/dos/content/games.ex:913
-#: lib/retro_hex_chat/dos/content/games.ex:955
+#: lib/retro_hex_chat/dos/content/action.ex:261
+#: lib/retro_hex_chat/dos/content/puzzles.ex:472
 #, elixir-autogen, elixir-format
 msgid "Quit to the prompt at once"
 msgstr "立即退出到提示处"
 
-#: lib/retro_hex_chat/dos/content/games.ex:413
+#: lib/retro_hex_chat/dos/content/action.ex:146
 #, elixir-autogen, elixir-format
 msgid "Quit to the prompt at once, without asking"
 msgstr "Quit to the prompt at once, without asking"
 
-#: lib/retro_hex_chat/dos/content/games.ex:594
+#: lib/retro_hex_chat/dos/content/adventures.ex:425
 #, elixir-autogen, elixir-format
 msgid "Quit to the prompt during play"
 msgstr "Quit to the prompt during play"
 
-#: lib/retro_hex_chat/dos/content/games.ex:553
+#: lib/retro_hex_chat/dos/content/action.ex:186
 #, elixir-autogen, elixir-format
 msgid "Quit to the prompt, from the title screen or during play"
 msgstr "从标题屏幕或播放时退出到提示"
@@ -3236,7 +3242,7 @@ msgstr "Quit to the prompt. With a file open, Blocek asks Really quit? Press Y."
 msgid "Quit to the prompt; with unsaved changes press Esc twice"
 msgstr "退出到提示; 未保存的更改按 Esc 两次"
 
-#: lib/retro_hex_chat/dos/content/games.ex:820
+#: lib/retro_hex_chat/dos/content/action.ex:224
 #, elixir-autogen, elixir-format
 msgid "Quit to the prompt; your final score is shown"
 msgstr "退出提示; 显示您的最终分数"
@@ -3251,7 +3257,7 @@ msgstr "退出或关闭窗口"
 msgid "Quit; if the picture has changes it asks first"
 msgstr "退出; 如果图片有变化, 请先询问"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:451
+#: lib/retro_hex_chat/dos/content/programming.ex:492
 #, elixir-autogen, elixir-format
 msgid "REXX is a scripting language made to be easy for people new to programming. You write a script in a text file and run it with REXX. The SAY command shows text on the screen."
 msgstr "REXX是一种编程语言,为新人编程而制作的文字语言. 你在文本文件中写一个脚本,然后用REXX运行. Say命令在屏幕上显示文字."
@@ -3261,17 +3267,17 @@ msgstr "REXX是一种编程语言,为新人编程而制作的文字语言. 你�
 msgid "RHIDE is a full-screen workplace for writing C and C++ programs with the DJGPP compiler. You edit your code in windows with coloured syntax, then compile, link and run it with one key. It has menus, a project manager and a built-in debugger."
 msgstr "RHIDE是一个全屏工作场所,用于使用DJGP编译器编写C和C++程序. 用彩色语法编辑窗口中的代码,然后编译,链接并用一个密钥运行. 它有菜单,一个项目管理员和一个内置调试器."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:411
+#: lib/retro_hex_chat/dos/content/programming.ex:452
 #, elixir-autogen, elixir-format
 msgid "Rapid Deployment Software released version 1.0 in July 1993. On DOS it was used for many action games with Sound Blaster sound. This PC has version 3.2, which adds the Lib2 library by Shian Lee to Euphoria 3.1.1."
 msgstr "1993年7月,快速部署软件发布了1.0版. 在DOS上,它被用于许多带有Sound Blaster声音的动作游戏. 这款PC有3.2版本,将Shian Lee的Lib2库添加到Euphoria 3.1.1."
 
-#: lib/retro_hex_chat/dos/content/games.ex:826
+#: lib/retro_hex_chat/dos/content/action.ex:230
 #, elixir-autogen, elixir-format
 msgid "Reaching certain scores earns an extra life."
 msgstr "达到一定的分数 赚额外的生命。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:462
+#: lib/retro_hex_chat/dos/content/adventures.ex:331
 #, elixir-autogen, elixir-format
 msgid "Read Help in the main menu for the story and controls."
 msgstr "在故事和控制的主菜单中读取帮助."
@@ -3297,7 +3303,7 @@ msgstr "重做"
 msgid "Redraw the screen"
 msgstr "重新绘制屏幕"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:455
+#: lib/retro_hex_chat/dos/content/programming.ex:496
 #, elixir-autogen, elixir-format
 msgid "Regina is a free REXX interpreter by Anders Christensen. Mark Hessling has maintained it since 1993. This PC has version 3.97."
 msgstr "Regina是安德斯·克里斯滕森(Anders Christensen)的免费REXX翻译. 马克·赫斯林自1993年起一直维护. 这个PC有3.97版本."
@@ -3307,31 +3313,31 @@ msgstr "Regina是安德斯·克里斯滕森(Anders Christensen)的免费REXX翻�
 msgid "Replace"
 msgstr "替换"
 
-#: lib/retro_hex_chat/dos/content/games.ex:317
+#: lib/retro_hex_chat/dos/content/adventures.ex:228
 #, elixir-autogen, elixir-format
 msgid "Rest and heal"
 msgstr "休息和疗伤"
 
-#: lib/retro_hex_chat/dos/content/games.ex:364
+#: lib/retro_hex_chat/dos/content/adventures.ex:275
 #, elixir-autogen, elixir-format
 msgid "Rest for one turn"
 msgstr "休息一转"
 
-#: lib/retro_hex_chat/dos/content/games.ex:377
+#: lib/retro_hex_chat/dos/content/adventures.ex:288
 #, elixir-autogen, elixir-format
 msgid "Rest to heal between fights, and run away from what you cannot beat."
 msgstr "Rest to heal between fights, and run away from what you cannot beat."
 
 #: lib/retro_hex_chat/dos/content/programming.ex:157
 #: lib/retro_hex_chat/dos/content/programming.ex:206
-#: lib/retro_hex_chat/dos/content/programming.ex:253
-#: lib/retro_hex_chat/dos/content/programming.ex:345
-#: lib/retro_hex_chat/dos/content/programming.ex:429
-#: lib/retro_hex_chat/dos/content/programming.ex:473
-#: lib/retro_hex_chat/dos/content/programming.ex:564
-#: lib/retro_hex_chat/dos/content/programming.ex:610
-#: lib/retro_hex_chat/dos/content/programming.ex:653
+#: lib/retro_hex_chat/dos/content/programming.ex:294
+#: lib/retro_hex_chat/dos/content/programming.ex:386
+#: lib/retro_hex_chat/dos/content/programming.ex:470
+#: lib/retro_hex_chat/dos/content/programming.ex:514
+#: lib/retro_hex_chat/dos/content/programming.ex:605
+#: lib/retro_hex_chat/dos/content/programming.ex:651
 #: lib/retro_hex_chat/dos/content/programming.ex:694
+#: lib/retro_hex_chat/dos/content/programming.ex:735
 #: lib/retro_hex_chat/dos/content/tools.ex:424
 #, elixir-autogen, elixir-format
 msgid "Returns to the prompt by itself"
@@ -3347,80 +3353,80 @@ msgstr "Right-click a character to see information about it."
 msgid "Robert Hoehne wrote it and released version 1.0 in December 1996. The name comes from his initials, RH, plus IDE. It works like the Borland Turbo C++ 3.1 environment."
 msgstr "罗伯特·霍恩(Robert Hoehne)写了这首歌,并在1996年12月发布了1.0版本. 这个名字来源于他的首字母RH,加上IDE. 它的工作方式类似Borland Turbo C++ 3.1环境."
 
-#: lib/retro_hex_chat/dos/content/games.ex:904
+#: lib/retro_hex_chat/dos/content/puzzles.ex:463
 #: lib/retro_hex_chat/dos/content/tools.ex:146
 #, elixir-autogen, elixir-format
 msgid "Rotate"
 msgstr "旋转"
 
-#: lib/retro_hex_chat/dos/content/games.ex:631
+#: lib/retro_hex_chat/dos/content/puzzles.ex:229
 #, elixir-autogen, elixir-format
 msgid "Rotate the block left"
 msgstr "向左旋转块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:632
+#: lib/retro_hex_chat/dos/content/puzzles.ex:230
 #, elixir-autogen, elixir-format
 msgid "Rotate the block right"
 msgstr "向右旋转块"
 
-#: lib/retro_hex_chat/dos/content/games.ex:964
+#: lib/retro_hex_chat/dos/content/action.ex:270
 #, elixir-autogen, elixir-format
 msgid "Run ZMIY /? to see its options."
 msgstr "运行 ZMIY /? 查看其选项 。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:425
+#: lib/retro_hex_chat/dos/content/programming.ex:466
 #, elixir-autogen, elixir-format
 msgid "Run a demo that times sorting methods"
 msgstr "运行一次排序方法的演示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:293
+#: lib/retro_hex_chat/dos/content/programming.ex:334
 #, elixir-autogen, elixir-format
 msgid "Run a line, or store it if it starts with a number"
 msgstr "运行一条线, 或以数字开头存储它"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:378
+#: lib/retro_hex_chat/dos/content/programming.ex:419
 #, elixir-autogen, elixir-format
 msgid "Run a script file from the prompt"
 msgstr "从提示中运行脚本文件"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:423
+#: lib/retro_hex_chat/dos/content/programming.ex:464
 #, elixir-autogen, elixir-format
 msgid "Run it; EX adds .EX for you"
 msgstr "运行; EX 为您添加. EX"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:508
+#: lib/retro_hex_chat/dos/content/programming.ex:549
 #, elixir-autogen, elixir-format
 msgid "Run the command; SQL must end with ;"
 msgstr "运行命令; SQL 必须结束为 ;"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:375
+#: lib/retro_hex_chat/dos/content/programming.ex:416
 #, elixir-autogen, elixir-format
 msgid "Run the line you typed"
 msgstr "运行您输入的行"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:422
+#: lib/retro_hex_chat/dos/content/programming.ex:463
 #, elixir-autogen, elixir-format
 msgid "Run the program"
 msgstr "运行程序"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:294
+#: lib/retro_hex_chat/dos/content/programming.ex:335
 #, elixir-autogen, elixir-format
 msgid "Run the program in memory"
 msgstr "在内存中运行程序"
 
 #: lib/retro_hex_chat/dos/content/programming.ex:151
 #: lib/retro_hex_chat/dos/content/programming.ex:198
-#: lib/retro_hex_chat/dos/content/programming.ex:247
-#: lib/retro_hex_chat/dos/content/programming.ex:339
-#: lib/retro_hex_chat/dos/content/programming.ex:559
-#: lib/retro_hex_chat/dos/content/programming.ex:605
-#: lib/retro_hex_chat/dos/content/programming.ex:648
-#: lib/retro_hex_chat/dos/content/programming.ex:688
+#: lib/retro_hex_chat/dos/content/programming.ex:288
+#: lib/retro_hex_chat/dos/content/programming.ex:380
+#: lib/retro_hex_chat/dos/content/programming.ex:600
+#: lib/retro_hex_chat/dos/content/programming.ex:646
+#: lib/retro_hex_chat/dos/content/programming.ex:689
+#: lib/retro_hex_chat/dos/content/programming.ex:729
 #, elixir-autogen, elixir-format
 msgid "Run the program you made"
 msgstr "运行您制作的程序"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:466
+#: lib/retro_hex_chat/dos/content/programming.ex:507
 #, elixir-autogen, elixir-format
 msgid "Run the script"
 msgstr "运行脚本"
@@ -3430,12 +3436,12 @@ msgstr "运行脚本"
 msgid "SETEDIT is a powerful editor made for programmers, with windows, menus, syntax colors, macros and a built-in help reader. It was designed to feel like the Borland C++ IDE editor and supports many WordStar and CUA keys."
 msgstr "STEDIT是为程序员制作的强大的编辑器,有窗口,菜单,语法颜色,宏和一个内置的帮助阅读器. 它被设计成感觉像Borland C++ IDE编辑器,并支持许多WordStar和CUA密钥."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:490
+#: lib/retro_hex_chat/dos/content/programming.ex:531
 #, elixir-autogen, elixir-format
 msgid "SQLite is a database in a single file. SQLITE3 gives you a prompt where you type SQL commands to create tables, add rows and ask questions about your data. Commands that start with a dot control the program itself."
 msgstr "SQLite是一个单一文件中的数据库. SQLITE3 给您输入 SQL 命令的提示以创建表格,添加行并询问您的数据。 以点控制程序本身开头的命令 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:725
+#: lib/retro_hex_chat/dos/content/puzzles.ex:323
 #, elixir-autogen, elixir-format
 msgid "Same blocks from the number keys"
 msgstr "数字键的相同块"
@@ -3487,7 +3493,7 @@ msgstr "需要保存并退出"
 msgid "Save the changes"
 msgstr "保存更改"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:513
+#: lib/retro_hex_chat/dos/content/programming.ex:554
 #, elixir-autogen, elixir-format
 msgid "Save the database in memory to a file"
 msgstr "将数据库保存为内存文件"
@@ -3510,22 +3516,23 @@ msgstr "保存文件"
 msgid "Save the file and exit"
 msgstr "保存文件并退出"
 
-#: lib/retro_hex_chat/dos/content/games.ex:318
+#: lib/retro_hex_chat/dos/content/adventures.ex:229
+#: lib/retro_hex_chat/dos/content/adventures.ex:467
 #, elixir-autogen, elixir-format
 msgid "Save the game"
 msgstr "保存游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:365
+#: lib/retro_hex_chat/dos/content/adventures.ex:276
 #, elixir-autogen, elixir-format
 msgid "Save the game and exit"
 msgstr "保存游戏并退出"
 
-#: lib/retro_hex_chat/dos/content/games.ex:498
+#: lib/retro_hex_chat/dos/content/adventures.ex:367
 #, elixir-autogen, elixir-format
 msgid "Save the game and leave"
 msgstr "保存游戏并离开"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:297
+#: lib/retro_hex_chat/dos/content/programming.ex:338
 #, elixir-autogen, elixir-format
 msgid "Save the program as a text file"
 msgstr "将程序保存为文本文件"
@@ -3541,17 +3548,17 @@ msgstr "将报告保存到使用 MYSYSINF > INFO 的文件。 TXT. (英语)."
 msgid "Save to a file (then press Enter)"
 msgstr "保存到文件( 然后按 Enter)"
 
-#: lib/retro_hex_chat/dos/content/games.ex:859
+#: lib/retro_hex_chat/dos/content/puzzles.ex:418
 #, elixir-autogen, elixir-format
 msgid "Save your game"
 msgstr "保存游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:735
+#: lib/retro_hex_chat/dos/content/puzzles.ex:333
 #, elixir-autogen, elixir-format
 msgid "Saying the directions to yourself, like up, left, left, helps you remember."
 msgstr "向自己说方向,像上,左,左,帮助你记住."
 
-#: lib/retro_hex_chat/dos/content/games.ex:706
+#: lib/retro_hex_chat/dos/content/puzzles.ex:304
 #, elixir-autogen, elixir-format
 msgid "SaysWho is a memory game. The computer lights up blocks and plays a tone for each, one after another. You repeat the same sequence. Each round adds one more step to remember."
 msgstr "说 谁是一个记忆游戏。 电脑灯光照亮了各个街区,并播放了每个,一个接一个的调子. 你重复同样的顺序。 每轮都增加了一步来纪念."
@@ -3600,7 +3607,7 @@ msgstr "搜索和替换"
 msgid "Search as you type"
 msgstr "按键搜索"
 
-#: lib/retro_hex_chat/dos/content/games.ex:495
+#: lib/retro_hex_chat/dos/content/adventures.ex:364
 #, elixir-autogen, elixir-format
 msgid "Search for hidden doors and traps"
 msgstr "搜索隐藏的门和陷阱"
@@ -3626,12 +3633,12 @@ msgstr "选择文件"
 msgid "Select text"
 msgstr "选择文本"
 
-#: lib/retro_hex_chat/dos/content/games.ex:85
+#: lib/retro_hex_chat/dos/content/adventures.ex:179
 #, elixir-autogen, elixir-format
 msgid "Send your sentence and read the answer"
 msgstr "发送你的句子,读答案"
 
-#: lib/retro_hex_chat/dos/content/games.ex:749
+#: lib/retro_hex_chat/dos/content/puzzles.ex:347
 #, elixir-autogen, elixir-format
 msgid "Senet is one of the oldest known board games, from ancient Egypt. Two players race five pieces each along a board of three rows. The game throws sticks for you, and the number of white sides tells how far a piece moves. The first player to move all pieces off the board wins."
 msgstr "Senet is one of the oldest known board games, from ancient Egypt. Two players race five pieces each along a board of three rows. The game throws sticks for you, and the number of white sides tells how far a piece moves. The first player to move all pieces off the board wins."
@@ -3651,12 +3658,12 @@ msgstr "安装"
 msgid "Shift the whole image"
 msgstr "移动整个图像"
 
-#: lib/retro_hex_chat/dos/content/games.ex:313
+#: lib/retro_hex_chat/dos/content/adventures.ex:224
 #, elixir-autogen, elixir-format
 msgid "Show all keys"
 msgstr "显示全部密钥"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:469
+#: lib/retro_hex_chat/dos/content/programming.ex:510
 #, elixir-autogen, elixir-format
 msgid "Show error messages in another language (see tips)"
 msgstr "用其他语言显示错误消息( 见提示)"
@@ -3666,7 +3673,7 @@ msgstr "用其他语言显示错误消息( 见提示)"
 msgid "Show help"
 msgstr "显示帮助"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:299
+#: lib/retro_hex_chat/dos/content/programming.ex:340
 #, elixir-autogen, elixir-format
 msgid "Show help for a command or function"
 msgstr "显示命令或函数的帮助"
@@ -3676,17 +3683,17 @@ msgstr "显示命令或函数的帮助"
 msgid "Show help for the current window"
 msgstr "显示当前窗口的帮助"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:511
+#: lib/retro_hex_chat/dos/content/programming.ex:552
 #, elixir-autogen, elixir-format
 msgid "Show how the tables are made"
 msgstr "显示表格的制作方式"
 
-#: lib/retro_hex_chat/dos/content/games.ex:405
+#: lib/retro_hex_chat/dos/content/action.ex:138
 #, elixir-autogen, elixir-format
 msgid "Show or hide the info zone"
 msgstr "显示或隐藏信息区"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:376
+#: lib/retro_hex_chat/dos/content/programming.ex:417
 #, elixir-autogen, elixir-format
 msgid "Show text on the screen"
 msgstr "在屏幕上显示文字"
@@ -3706,13 +3713,13 @@ msgstr "在后面显示 DOS 屏幕"
 msgid "Show the cursor position"
 msgstr "显示光标位置"
 
-#: lib/retro_hex_chat/dos/content/games.ex:314
-#: lib/retro_hex_chat/dos/content/games.ex:363
+#: lib/retro_hex_chat/dos/content/adventures.ex:225
+#: lib/retro_hex_chat/dos/content/adventures.ex:274
 #, elixir-autogen, elixir-format
 msgid "Show the inventory"
 msgstr "显示目录"
 
-#: lib/retro_hex_chat/dos/content/games.ex:685
+#: lib/retro_hex_chat/dos/content/puzzles.ex:283
 #, elixir-autogen, elixir-format
 msgid "Show the license"
 msgstr "显示许可证"
@@ -3722,18 +3729,18 @@ msgstr "显示许可证"
 msgid "Show the list of keys"
 msgstr "显示密钥列表"
 
-#: lib/retro_hex_chat/dos/content/games.ex:225
+#: lib/retro_hex_chat/dos/content/puzzles.ex:140
 #, elixir-autogen, elixir-format
 msgid "Show the move the computer expects"
 msgstr "显示计算机预期的移动"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:560
-#: lib/retro_hex_chat/dos/content/programming.ex:649
+#: lib/retro_hex_chat/dos/content/programming.ex:601
+#: lib/retro_hex_chat/dos/content/programming.ex:690
 #, elixir-autogen, elixir-format
 msgid "Show the options"
 msgstr "显示选项"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:295
+#: lib/retro_hex_chat/dos/content/programming.ex:336
 #, elixir-autogen, elixir-format
 msgid "Show the program lines"
 msgstr "显示程序行"
@@ -3758,12 +3765,12 @@ msgstr "显示结果"
 msgid "Show the screen your program left behind"
 msgstr "显示您留下的程序的屏幕"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:341
+#: lib/retro_hex_chat/dos/content/programming.ex:382
 #, elixir-autogen, elixir-format
 msgid "Show the source after the preprocessor"
 msgstr "在预处理器后显示源"
 
-#: lib/retro_hex_chat/dos/content/games.ex:494
+#: lib/retro_hex_chat/dos/content/adventures.ex:363
 #, elixir-autogen, elixir-format
 msgid "Show what you carry"
 msgstr "显示您携带的"
@@ -3773,37 +3780,37 @@ msgstr "显示您携带的"
 msgid "Shows facts about this PC next to a DOS logo"
 msgstr "在 DOS 标志旁边显示此 PC 的事实"
 
-#: lib/retro_hex_chat/dos/content/games.ex:720
+#: lib/retro_hex_chat/dos/content/puzzles.ex:318
 #, elixir-autogen, elixir-format
 msgid "Skip the intro, start a round"
 msgstr "跳过介绍,开始一个回合"
 
-#: lib/retro_hex_chat/dos/content/games.ex:36
+#: lib/retro_hex_chat/dos/content/puzzles.ex:36
 #, elixir-autogen, elixir-format
 msgid "Skip the level, at the start of a level"
 msgstr "跳过关卡, 从关卡开始"
 
-#: lib/retro_hex_chat/dos/content/games.ex:797
+#: lib/retro_hex_chat/dos/content/action.ex:201
 #, elixir-autogen, elixir-format
 msgid "Smiley is a simple game in the style of Pong. A smiley face bounces around the screen and you move a paddle to keep it from getting past you. You earn points as it bounces, and the game speeds up as the score grows."
 msgstr "\"笑脸\"是庞 the风格的简单游戏. 一个笑脸在屏幕上反弹 你移动一个桨防止它穿过你。 反弹时你得到积分,而比赛则随着积分的增长而加快."
 
-#: lib/retro_hex_chat/dos/content/games.ex:528
+#: lib/retro_hex_chat/dos/content/action.ex:161
 #, elixir-autogen, elixir-format
 msgid "Snake game: steer a growing worm to the food"
 msgstr "蛇游戏:将生长的蠕虫引向食物"
 
-#: lib/retro_hex_chat/dos/content/games.ex:285
+#: lib/retro_hex_chat/dos/content/puzzles.ex:200
 #, elixir-autogen, elixir-format
 msgid "Sound On in the main menu turns the sound on or off."
 msgstr "声音 主菜单打开或关闭声音。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:917
+#: lib/retro_hex_chat/dos/content/puzzles.ex:476
 #, elixir-autogen, elixir-format
 msgid "Space drops the piece straight down, which saves time at higher levels."
 msgstr "空间将棋子直接放下,这节省了更高水平的时间."
 
-#: lib/retro_hex_chat/dos/content/games.ex:785
+#: lib/retro_hex_chat/dos/content/puzzles.ex:383
 #, elixir-autogen, elixir-format
 msgid "Square 27 is a trap that sends you back to square 15."
 msgstr "Square 27 is a trap that sends you back to square 15."
@@ -3818,13 +3825,13 @@ msgstr "平方根"
 msgid "Start Insert mode to type text"
 msgstr "开始插入模式以输入文本"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:657
+#: lib/retro_hex_chat/dos/content/programming.ex:698
 #, elixir-autogen, elixir-format
 msgid "Start a .COM source with .model tiny, .code and org 100h, and end it with end start."
 msgstr "用.model tiny,.code和Org 100h启动一个.COM源头,并以结束起始结束."
 
-#: lib/retro_hex_chat/dos/content/games.ex:229
-#: lib/retro_hex_chat/dos/content/games.ex:684
+#: lib/retro_hex_chat/dos/content/puzzles.ex:144
+#: lib/retro_hex_chat/dos/content/puzzles.ex:282
 #, elixir-autogen, elixir-format
 msgid "Start a new game"
 msgstr "开始新游戏"
@@ -3834,17 +3841,17 @@ msgstr "开始新游戏"
 msgid "Start a new program with File, New, then save it with F2 and a name ending in .PAS."
 msgstr "用 File, New 启动新程序, 然后用 F2 和 . PAS 结尾的名称保存 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:128
+#: lib/retro_hex_chat/dos/content/action.ex:94
 #, elixir-autogen, elixir-format
 msgid "Start the chosen menu item"
 msgstr "启动所选菜单项"
 
-#: lib/retro_hex_chat/dos/content/games.ex:544
+#: lib/retro_hex_chat/dos/content/action.ex:177
 #, elixir-autogen, elixir-format
 msgid "Start the game from the title screen"
 msgstr "从标题屏幕开始游戏"
 
-#: lib/retro_hex_chat/dos/content/games.ex:32
+#: lib/retro_hex_chat/dos/content/puzzles.ex:32
 #, elixir-autogen, elixir-format
 msgid "Start the level, or remove a group of three or more blocks"
 msgstr "启动关卡, 或删除一组三个或更多块"
@@ -3854,12 +3861,12 @@ msgstr "启动关卡, 或删除一组三个或更多块"
 msgid "Start the selected program"
 msgstr "启动选中的程序"
 
-#: lib/retro_hex_chat/dos/content/games.ex:582
+#: lib/retro_hex_chat/dos/content/adventures.ex:413
 #, elixir-autogen, elixir-format
 msgid "Start, and continue past story screens"
 msgstr "开始和继续过去的故事屏幕"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:529
+#: lib/retro_hex_chat/dos/content/programming.ex:570
 #, elixir-autogen, elixir-format
 msgid "Started with no file name, the database lives only in memory and is gone when you quit."
 msgstr "开始没有文件名,数据库仅存于内存中,退出后即消失."
@@ -3869,22 +3876,22 @@ msgstr "开始没有文件名,数据库仅存于内存中,退出后即消失."
 msgid "Starting it may take a few seconds on this PC."
 msgstr "启动它可能需要几秒钟 在这个PC上。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:584
+#: lib/retro_hex_chat/dos/content/adventures.ex:415
 #, elixir-autogen, elixir-format
 msgid "Step back"
 msgstr "退后一点"
 
-#: lib/retro_hex_chat/dos/content/games.ex:583
+#: lib/retro_hex_chat/dos/content/adventures.ex:414
 #, elixir-autogen, elixir-format
 msgid "Step forward"
 msgstr "前进一步"
 
-#: lib/retro_hex_chat/dos/content/games.ex:451
+#: lib/retro_hex_chat/dos/content/adventures.ex:320
 #, elixir-autogen, elixir-format
 msgid "Step left or right"
 msgstr "左边或右边"
 
-#: lib/retro_hex_chat/dos/content/games.ex:586
+#: lib/retro_hex_chat/dos/content/adventures.ex:417
 #, elixir-autogen, elixir-format
 msgid "Step sideways to the left or right"
 msgstr "向左或向右移动"
@@ -3894,12 +3901,12 @@ msgstr "向左或向右移动"
 msgid "Stop inserting and go back to command mode"
 msgstr "停止插入并返回命令模式"
 
-#: lib/retro_hex_chat/dos/content/games.ex:836
+#: lib/retro_hex_chat/dos/content/puzzles.ex:395
 #, elixir-autogen, elixir-format
 msgid "Sudoku is a number puzzle. Fill the grid so that every row, column and 3 by 3 box holds each digit from 1 to 9 once. Pick a digit on the left panel, then click a square to place it. A right click writes a small note instead."
 msgstr "数独是一个数字谜题. 填充网格,使每个行,列和3乘3的框将每个数字从1到9按住一次. 在左面板上选择一个数字,然后点击一个方块将其放置. 右键点击会写一个小注释 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:834
+#: lib/retro_hex_chat/dos/content/puzzles.ex:393
 #, elixir-autogen, elixir-format
 msgid "Sudoku puzzles for the oldest PCs, played with the mouse"
 msgstr "数独 最古老个人电脑的拼图, 使用鼠标播放"
@@ -3909,7 +3916,7 @@ msgstr "数独 最古老个人电脑的拼图, 使用鼠标播放"
 msgid "Sunset Design (G. Dorme and K. Maritaud) wrote it for MS-DOS from 1995 and released the source under the GNU GPL in 2001. The GrafX2 Project Team then ported it to many systems. This is version 2.2, ported back to DOS by Devin Racher."
 msgstr "日落设计(G. Dorme and K. Maritaud)从1995年开始为MS-DOS编写,并于2001年在GNU GPL下发布了源头. GrafX2项目组随后将其移植到许多系统. 这是2.2版,由Devin Raher移植回DOS."
 
-#: lib/retro_hex_chat/dos/content/games.ex:228
+#: lib/retro_hex_chat/dos/content/puzzles.ex:143
 #, elixir-autogen, elixir-format
 msgid "Swap sides with the computer"
 msgstr "用计算机换侧"
@@ -3929,7 +3936,7 @@ msgstr "在十六进制和文本之间切换"
 msgid "Switch to the next window"
 msgstr "切换到下一个窗口"
 
-#: lib/retro_hex_chat/dos/content/games.ex:588
+#: lib/retro_hex_chat/dos/content/adventures.ex:419
 #, elixir-autogen, elixir-format
 msgid "Switch to your next item"
 msgstr "切换到您的下一个项目"
@@ -3939,12 +3946,12 @@ msgstr "切换到您的下一个项目"
 msgid "TDE, the Thomson-Davis Editor, is a fast editor for text and binary files. It can open many files in split windows, mark lines, streams or boxes of text, and color the syntax of programs. It also has a pull-down menu and a read-only viewer mode."
 msgstr "TDE,Thomson-Davis编辑器是文本和二进制文件的快速编辑器. 它可以在分割窗口中打开许多文件,标记行,流或文字框,并给程序的语法配色. 它还有一个拉下菜单和一个只读的查看器模式."
 
-#: lib/retro_hex_chat/dos/content/games.ex:227
+#: lib/retro_hex_chat/dos/content/puzzles.ex:142
 #, elixir-autogen, elixir-format
 msgid "Take back one move for each side"
 msgstr "每边拿回一个动作"
 
-#: lib/retro_hex_chat/dos/content/games.ex:226
+#: lib/retro_hex_chat/dos/content/puzzles.ex:141
 #, elixir-autogen, elixir-format
 msgid "Take back the last move"
 msgstr "收回最后的动作"
@@ -3954,17 +3961,17 @@ msgstr "收回最后的动作"
 msgid "Tap Alt alone to reach the menu bar, press Enter to open File, then X for Exit"
 msgstr "Tap Alt alone to reach the menu bar, press Enter to open File, then X for Exit"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:279
+#: lib/retro_hex_chat/dos/content/programming.ex:320
 #, elixir-autogen, elixir-format
 msgid "Ted A. Campbell released version 2.10 in 1993. Jon B. Volkoff, Paul Edwards and Howard Wulf extended it later. It follows the ANSI Minimal BASIC standard and can imitate many classic BASIC dialects."
 msgstr "泰德·A·坎贝尔于1993年发布了2.10版本. 乔恩·B·沃尔科夫,保罗·爱德华兹和霍华德·武尔夫后来将其延长. 它遵循ANSI最小BASIC标准,可以模仿许多经典BASIC方言."
 
-#: lib/retro_hex_chat/dos/content/games.ex:84
+#: lib/retro_hex_chat/dos/content/adventures.ex:178
 #, elixir-autogen, elixir-format
 msgid "Tell Eliza something"
 msgstr "告诉伊丽莎一件事"
 
-#: lib/retro_hex_chat/dos/content/games.ex:885
+#: lib/retro_hex_chat/dos/content/puzzles.ex:444
 #, elixir-autogen, elixir-format
 msgid "Tetris in text mode, close to the early Nintendo games"
 msgstr "文本模式中的俄罗斯方块, 接近早期任天堂游戏"
@@ -3974,7 +3981,7 @@ msgstr "文本模式中的俄罗斯方块, 接近早期任天堂游戏"
 msgid "Text files such as .TXT and .BAT open in a built-in viewer when you double-click them."
 msgstr "双击时,在内置查看器中打开.TXT和.BAT等文本文件."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:441
+#: lib/retro_hex_chat/dos/content/programming.ex:482
 #, elixir-autogen, elixir-format
 msgid "The DEMO folder has small programs to read and run."
 msgstr "DEMO文件夹有小程序要读和运行."
@@ -4014,12 +4021,12 @@ msgstr "DOS 的 GNU C 和 C++ 编译器"
 msgid "The Help menu has a Keys help page with all the shortcuts."
 msgstr "帮助菜单有一个包含所有快捷键的键帮助页面."
 
-#: lib/retro_hex_chat/dos/content/games.ex:430
+#: lib/retro_hex_chat/dos/content/adventures.ex:299
 #, elixir-autogen, elixir-format
 msgid "The Mistral Report: Invisible Affairs is a turn-based spy role-playing game. You visit hideouts in cities across Europe, explore them in a 3D view, avoid being seen, free captured agents and collect clues that lead to the next mission."
 msgstr "The Mistral Report: Invisible Affairs is a turn-based spy role-playing game. You visit hideouts in cities across Europe, explore them in a 3D view, avoid being seen, free captured agents and collect clues that lead to the next mission."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:541
+#: lib/retro_hex_chat/dos/content/programming.ex:582
 #, elixir-autogen, elixir-format
 msgid "The Netwide Assembler for x86 machine code"
 msgstr "x86 机器代码的 Netwide Assembler"
@@ -4039,12 +4046,12 @@ msgstr "选项菜单有颜色, 以改变外观 。"
 msgid "The Options menu has Enter DOS Commands, to run a command without leaving the desktop."
 msgstr "选项菜单有输入DOS命令,可以运行命令而不离开桌面."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:494
+#: lib/retro_hex_chat/dos/content/programming.ex:535
 #, elixir-autogen, elixir-format
 msgid "The SQLite project started in May 2000. Its source code is in the public domain, and it is the most widely deployed database in the world. This PC has version 3.46.1."
 msgstr "SQLite项目于2000年5月开始. 其源代码属于公有领域,是世界上部署最广泛的数据库. 这个PC有3.46.1版本."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:706
+#: lib/retro_hex_chat/dos/content/programming.ex:747
 #, elixir-autogen, elixir-format
 msgid "The TEST folder has the sources of boot sector games such as INVADERS.ASM and ROGUE.ASM."
 msgstr "TEST文件夹拥有INVADERS.ASM和ROGUE等启动区游戏的来源. (原始内容存档于2017-09-26). ASM."
@@ -4059,7 +4066,7 @@ msgstr "公用事业菜单有一个日历和一个ASCII表格。"
 msgid "The \\ key changes the sign of the number."
 msgstr "The \\ key changes the sign of the number."
 
-#: lib/retro_hex_chat/dos/content/games.ex:145
+#: lib/retro_hex_chat/dos/content/action.ex:111
 #, elixir-autogen, elixir-format
 msgid "The ball gets faster as the rally goes on."
 msgstr "随着集会的进行,球会更快地得到."
@@ -4079,7 +4086,7 @@ msgstr "底线显示页码和密钥."
 msgid "The bottom line shows what each function key does."
 msgstr "底线显示每个函数键的工作。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:111
+#: lib/retro_hex_chat/dos/content/action.ex:77
 #, elixir-autogen, elixir-format
 msgid "The classic Pong table tennis game"
 msgstr "典型的乒乓球比赛"
@@ -4089,12 +4096,12 @@ msgstr "典型的乒乓球比赛"
 msgid "The compiler and its IDE use the same language. FP is easier for longer programs."
 msgstr "编译器及其IDE使用相同的语言. FP比较容易用于更长的节目."
 
-#: lib/retro_hex_chat/dos/content/games.ex:418
+#: lib/retro_hex_chat/dos/content/action.ex:151
 #, elixir-autogen, elixir-format
 msgid "The computer plays poorly, so it is a good first opponent."
 msgstr "电脑表现不佳,所以是很好的第一对手."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:258
+#: lib/retro_hex_chat/dos/content/programming.ex:299
 #, elixir-autogen, elixir-format
 msgid "The examples folder has many small programs. Copy one and compile it to learn."
 msgstr "示例文件夹有许多小程序. 复制一个并编译出来学习."
@@ -4124,12 +4131,12 @@ msgstr "第一次,Freemacs问它是否应该建立它的.ED文件. 按Y然后等
 msgid "The first time, a Setup window shows its settings. Press Enter to accept them."
 msgstr "第一次,一个设置窗口显示了它的设置. 按 Enter 键接受它们。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:589
+#: lib/retro_hex_chat/dos/content/programming.ex:630
 #, elixir-autogen, elixir-format
 msgid "The flat assembler, or FASM, turns assembly language into a program. With no format line in the source it writes a flat binary file, which is what a DOS .COM program is. It makes several passes to keep the machine code small."
 msgstr "平面装配器,或称FASM,将装配语言变成程序. 由于源代码中没有格式行,它会写一个平面二进制文件,这就是DOS.COM程序. 为了保持机器代码小,它做了几次通过."
 
-#: lib/retro_hex_chat/dos/content/games.ex:300
+#: lib/retro_hex_chat/dos/content/adventures.ex:211
 #, elixir-autogen, elixir-format
 msgid "The full name, Iter Vehemens ad Necem, is Latin for 'Violent Road to Death'. Timo Kiviluoto created it, and it is copyright 2001 to 2004. This is version 0.50, built for DOS with DJGPP."
 msgstr "The full name, Iter Vehemens ad Necem, is Latin for 'Violent Road to Death'. Timo Kiviluoto created it, and it is copyright 2001 to 2004. This is version 0.50, built for DOS with DJGPP."
@@ -4139,12 +4146,12 @@ msgstr "The full name, Iter Vehemens ad Necem, is Latin for 'Violent Road to Dea
 msgid "The function key bar at the bottom changes when you hold Shift, Alt or Ctrl."
 msgstr "当您持有 Shift、 Alt 或 Ctrl 时,下方的函数键栏会改变。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:696
+#: lib/retro_hex_chat/dos/content/puzzles.ex:294
 #, elixir-autogen, elixir-format
 msgid "The game ends in a draw when every column is full."
 msgstr "游戏在每个栏目满时以平局结束."
 
-#: lib/retro_hex_chat/dos/content/games.ex:486
+#: lib/retro_hex_chat/dos/content/adventures.ex:355
 #, elixir-autogen, elixir-format
 msgid "The game first asks for your name. Type one and press Enter."
 msgstr "游戏首先问你的名字。 键入 。"
@@ -4164,17 +4171,17 @@ msgstr "左右的Alt或Shift键也可以做相反的事情."
 msgid "The left and right mouse buttons often do different things, even on the tool buttons."
 msgstr "鼠标的左右按钮经常做不同的事情,甚至在工具按钮上也是如此."
 
-#: lib/retro_hex_chat/dos/content/games.ex:824
+#: lib/retro_hex_chat/dos/content/action.ex:228
 #, elixir-autogen, elixir-format
 msgid "The mouse gives finer control than the arrow keys."
 msgstr "鼠标给予比箭头键更精细的控制."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:433
+#: lib/retro_hex_chat/dos/content/programming.ex:474
 #, elixir-autogen, elixir-format
 msgid "The name stands for End User Programming with Hierarchical Objects for Robust Interpreted Applications."
 msgstr "这个名称代表了带有分级对象的端用户编程,用于Robust 解释应用程序."
 
-#: lib/retro_hex_chat/dos/content/games.ex:329
+#: lib/retro_hex_chat/dos/content/adventures.ex:240
 #, elixir-autogen, elixir-format
 msgid "The numbers on the right are your attributes, such as Dex for dexterity and Per for perception."
 msgstr "右侧的数字是您的属性,例如Dex用于dexterity,Per用于感知."
@@ -4209,12 +4216,12 @@ msgstr "标准 FreeDOS 文本编辑器,带有菜单"
 msgid "The start screen lists all the keys. Read it before you type a file name."
 msgstr "启动屏幕列出所有密钥 。 在输入文件名之前读取它 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:557
+#: lib/retro_hex_chat/dos/content/action.ex:190
 #, elixir-autogen, elixir-format
 msgid "The worm grows with each bite, so the level gets harder as you eat."
 msgstr "蠕虫每咬一次都会长出来,所以食用时水平会变硬."
 
-#: lib/retro_hex_chat/dos/content/games.ex:556
+#: lib/retro_hex_chat/dos/content/action.ex:189
 #, elixir-autogen, elixir-format
 msgid "The worm never stops, so plan your turns early."
 msgstr "The worm never stops, so plan your turns early."
@@ -4224,7 +4231,7 @@ msgstr "The worm never stops, so plan your turns early."
 msgid "There are no modes: what you type goes straight into the text."
 msgstr "There are no modes: what you type goes straight into the text."
 
-#: lib/retro_hex_chat/dos/content/games.ex:558
+#: lib/retro_hex_chat/dos/content/action.ex:191
 #, elixir-autogen, elixir-format
 msgid "There is no pause key. Press Esc only when you want to stop."
 msgstr "没有暂停键 。 按 Esc 只当你想停止时。"
@@ -4239,12 +4246,12 @@ msgstr "这个DOS版本用于最多可达32KB的小文件."
 msgid "This is DJGPP, a port of the GNU tools to DOS started by DJ Delorie; the DJ in the name comes from him. A group of volunteers maintains it. This PC has GCC 4.7.1."
 msgstr "这是DJGP,由DJ Delorie开始的GNU工具到DOS的端口;名字中的DJ来自他. 一群志愿者维护着它。 这个PC有GCC 4.7.1."
 
-#: lib/retro_hex_chat/dos/content/games.ex:392
+#: lib/retro_hex_chat/dos/content/action.ex:125
 #, elixir-autogen, elixir-format
 msgid "Thomas Colcombet invented the rules while working on shortest path algorithms. Christian Mauduit, known as U-Foot, wrote the later versions between 1998 and 2007. This is version 5.6.4. Up to six teams can play, and the game is made for many players."
 msgstr "Thomas Colcombet invented the rules while working on shortest path algorithms. Christian Mauduit, known as U-Foot, wrote the later versions between 1998 and 2007. This is version 5.6.4. Up to six teams can play, and the game is made for many players."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:672
+#: lib/retro_hex_chat/dos/content/programming.ex:713
 #, elixir-autogen, elixir-format
 msgid "TinyASM is a small assembler for 8086 and 8088 programs. It reads the same syntax as NASM for the features it has, and it can make .COM programs. It is small enough to run on an original PC XT."
 msgstr "TinyASM是8086和8088程序的小装配器. 它读取它拥有的特性与NASM相同的语法,可以制作.COM程序. 它小到可以运行在原PC XT上."
@@ -4254,17 +4261,17 @@ msgstr "TinyASM是8086和8088程序的小装配器. 它读取它拥有的特性�
 msgid "To leave, use the File menu at the top: Quit takes you back to the prompt."
 msgstr "要离开,请使用顶部的文件菜单: 退出将您带回提示 。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:571
+#: lib/retro_hex_chat/dos/content/programming.ex:612
 #, elixir-autogen, elixir-format
 msgid "To print text, put the address in DX, 9 in AH, and call int 21h. End the text with $."
 msgstr "要打印文字,将地址用DX,9在AH,调用21h. 以$结尾"
 
-#: lib/retro_hex_chat/dos/content/games.ex:242
+#: lib/retro_hex_chat/dos/content/puzzles.ex:157
 #, elixir-autogen, elixir-format
 msgid "To promote a pawn, add the new piece letter, such as e7e8q."
 msgstr "为了推广一个棋子,添加新的棋子字母,如e7e8q."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:593
+#: lib/retro_hex_chat/dos/content/programming.ex:634
 #, elixir-autogen, elixir-format
 msgid "Tomasz Grysztar wrote it. FASM is written in its own language and assembles itself, and its full source code is included. It runs on DOS, Windows and Linux."
 msgstr "Tomasz Grysztar写的。 FASM用自己的语言书写并组装自己,它的全部源代码也包括在内. 它在DOS,Windows和Linux上运行."
@@ -4274,37 +4281,37 @@ msgstr "Tomasz Grysztar写的。 FASM用自己的语言书写并组装自己,它
 msgid "Try F2 to cycle through the view modes on the same file."
 msgstr "尝试 F2 通过同一文件中的视图模式循环."
 
-#: lib/retro_hex_chat/dos/content/games.ex:416
+#: lib/retro_hex_chat/dos/content/action.ex:149
 #, elixir-autogen, elixir-format
 msgid "Try to surround the other team. It works well."
 msgstr "Try to surround the other team. It works well."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:307
+#: lib/retro_hex_chat/dos/content/programming.ex:348
 #, elixir-autogen, elixir-format
 msgid "Try: 10 FOR I = 1 TO 5, then 20 PRINT I, then 30 NEXT I, then RUN."
 msgstr "尝试:10 for I = 1至5,然后20 prINT I,然后30 nexT I,然后运行."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:525
+#: lib/retro_hex_chat/dos/content/programming.ex:566
 #, elixir-autogen, elixir-format
 msgid "Try: CREATE TABLE t(name); INSERT INTO t VALUES('Ann'); SELECT * FROM t;"
 msgstr "尝试: CREATE表 t( 名称); 插入 t VALUES ('Ann'); SELECT * from t;"
 
-#: lib/retro_hex_chat/dos/content/games.ex:450
+#: lib/retro_hex_chat/dos/content/adventures.ex:319
 #, elixir-autogen, elixir-format
 msgid "Turn"
 msgstr "旋转"
 
-#: lib/retro_hex_chat/dos/content/games.ex:546
+#: lib/retro_hex_chat/dos/content/action.ex:179
 #, elixir-autogen, elixir-format
 msgid "Turn down"
 msgstr "低调"
 
-#: lib/retro_hex_chat/dos/content/games.ex:547
+#: lib/retro_hex_chat/dos/content/action.ex:180
 #, elixir-autogen, elixir-format
 msgid "Turn left"
 msgstr "向左转"
 
-#: lib/retro_hex_chat/dos/content/games.ex:585
+#: lib/retro_hex_chat/dos/content/adventures.ex:416
 #, elixir-autogen, elixir-format
 msgid "Turn left or right"
 msgstr "左转或右转"
@@ -4314,7 +4321,7 @@ msgstr "左转或右转"
 msgid "Turn off and exit"
 msgstr "关闭并退出"
 
-#: lib/retro_hex_chat/dos/content/games.ex:548
+#: lib/retro_hex_chat/dos/content/action.ex:181
 #, elixir-autogen, elixir-format
 msgid "Turn right"
 msgstr "向右转"
@@ -4324,12 +4331,12 @@ msgstr "向右转"
 msgid "Turn the calculator off and return to the prompt"
 msgstr "关闭计算器并返回提示"
 
-#: lib/retro_hex_chat/dos/content/games.ex:407
+#: lib/retro_hex_chat/dos/content/action.ex:140
 #, elixir-autogen, elixir-format
 msgid "Turn the wave effect on or off"
 msgstr "打开或关闭波效应"
 
-#: lib/retro_hex_chat/dos/content/games.ex:545
+#: lib/retro_hex_chat/dos/content/action.ex:178
 #, elixir-autogen, elixir-format
 msgid "Turn up"
 msgstr "转过来"
@@ -4339,22 +4346,22 @@ msgstr "转过来"
 msgid "Turns a Pascal program into a DOS program"
 msgstr "将 Pascal 程序转换为 DOS 程序"
 
-#: lib/retro_hex_chat/dos/content/games.ex:504
+#: lib/retro_hex_chat/dos/content/adventures.ex:373
 #, elixir-autogen, elixir-format
 msgid "Type #quit and press Enter, then answer y. The game ends without saving."
 msgstr "#quit型并按 Enter,然后回答y. 游戏结束而不保存."
 
-#: lib/retro_hex_chat/dos/content/games.ex:247
+#: lib/retro_hex_chat/dos/content/puzzles.ex:162
 #, elixir-autogen, elixir-format
 msgid "Type 'list' to write the game to the file CHESS.LST."
 msgstr "键入\"列表\"将游戏写入文件CHESS.LST."
 
-#: lib/retro_hex_chat/dos/content/games.ex:248
+#: lib/retro_hex_chat/dos/content/puzzles.ex:163
 #, elixir-autogen, elixir-format
 msgid "Type 'reverse' to turn the board around."
 msgstr "输入“ 逆向” 来转动棋盘 。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:518
+#: lib/retro_hex_chat/dos/content/programming.ex:559
 #, elixir-autogen, elixir-format
 msgid "Type .quit and press Enter"
 msgstr "类型.quit 并按 Enter"
@@ -4374,12 +4381,12 @@ msgstr "类型 : 帮助阅读猫王内部的完整手册. 它有链接 你可以
 msgid "Type FOXTYPE /? to see the about screen."
 msgstr "输入 FOXTYPE /? 查看屏幕 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:91
+#: lib/retro_hex_chat/dos/content/adventures.ex:185
 #, elixir-autogen, elixir-format
 msgid "Type QUIT and press Enter to return to the prompt"
 msgstr "键入 QUIT 并按 Enter 键返回提示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:304
+#: lib/retro_hex_chat/dos/content/programming.ex:345
 #, elixir-autogen, elixir-format
 msgid "Type SYSTEM (or QUIT) and press Enter"
 msgstr "类型系统(或 QUIT) 并按 Enter"
@@ -4389,17 +4396,17 @@ msgstr "类型系统(或 QUIT) 并按 Enter"
 msgid "Type a number"
 msgstr "键入数字"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:377
+#: lib/retro_hex_chat/dos/content/programming.ex:418
 #, elixir-autogen, elixir-format
 msgid "Type an expression to see its value"
 msgstr "输入表达式以查看其值"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:383
+#: lib/retro_hex_chat/dos/content/programming.ex:424
 #, elixir-autogen, elixir-format
 msgid "Type os.exit() and press Enter"
 msgstr "os.exit() 类型并按 Enter"
 
-#: lib/retro_hex_chat/dos/content/games.ex:235
+#: lib/retro_hex_chat/dos/content/puzzles.ex:150
 #, elixir-autogen, elixir-format
 msgid "Type quit and press Enter to return to the prompt"
 msgstr "类型退出并按 Enter 键返回提示"
@@ -4469,32 +4476,32 @@ msgstr "使用 EDIT /R FILE.TXT 打开文件只读,所以不能错误修改."
 msgid "Use File, New to start an empty document."
 msgstr "使用文件, 新建以启动空文档 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:284
+#: lib/retro_hex_chat/dos/content/puzzles.ex:199
 #, elixir-autogen, elixir-format
 msgid "Use Language in the main menu to switch the menu language."
 msgstr "在主菜单中使用语言来切换菜单语言."
 
-#: lib/retro_hex_chat/dos/content/games.ex:602
+#: lib/retro_hex_chat/dos/content/adventures.ex:433
 #, elixir-autogen, elixir-format
 msgid "Use Z and X to step sideways without turning."
 msgstr "使用Z和X在不转弯的情况下靠边站."
 
-#: lib/retro_hex_chat/dos/content/games.ex:872
+#: lib/retro_hex_chat/dos/content/puzzles.ex:431
 #, elixir-autogen, elixir-format
 msgid "Use right click notes to mark the digits a square could still hold."
 msgstr "使用右键点击注释标记一个方块仍然可以持有的位数 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:589
+#: lib/retro_hex_chat/dos/content/adventures.ex:420
 #, elixir-autogen, elixir-format
 msgid "Use the current item"
 msgstr "使用当前项目"
 
-#: lib/retro_hex_chat/dos/content/games.ex:399
+#: lib/retro_hex_chat/dos/content/action.ex:132
 #, elixir-autogen, elixir-format
 msgid "Use the mouse in the menus. Click Play to start."
 msgstr "在菜单中使用鼠标 。 点击播放开始 。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:891
+#: lib/retro_hex_chat/dos/content/puzzles.ex:450
 #, elixir-autogen, elixir-format
 msgid "Victor Nilsson wrote vitetris between 2007 and 2008. Rotation, scoring, levels and speed follow the early Tetris games by Nintendo. The original Tetris was designed by Alexey Pajitnov in 1985."
 msgstr "Victor Nilsson wrote vitetris between 2007 and 2008. Rotation, scoring, levels and speed follow the early Tetris games by Nintendo. The original Tetris was designed by Alexey Pajitnov in 1985."
@@ -4519,22 +4526,22 @@ msgstr "Vim是一个强大的文本编辑器,你完全从键盘驱动. 它有模
 msgid "Vim means Vi IMproved. It is an almost compatible version of vi, the classic Unix editor, and it is based on an earlier clone called Stevie. Most of Vim was written by Bram Moolenaar. This is version 7.3, the 32-bit DOS build."
 msgstr "维姆意为Vi IMproved. 它是一个几乎兼容的vi版本,经典的Unix编辑器,它基于一个早期的叫做Stevie的克隆. 维姆的大部分由布拉姆·莫勒纳(Bram Moolenaar)书写. 这是7.3版本,32位DOS的构建."
 
-#: lib/retro_hex_chat/dos/content/games.ex:514
+#: lib/retro_hex_chat/dos/content/adventures.ex:383
 #, elixir-autogen, elixir-format
 msgid "Walk into a monster to attack it."
 msgstr "走进一个怪物攻击它。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:733
+#: lib/retro_hex_chat/dos/content/puzzles.ex:331
 #, elixir-autogen, elixir-format
 msgid "Watch and listen first. Play only when the computer has finished."
 msgstr "Watch and listen first. Play only when the computer has finished."
 
-#: lib/retro_hex_chat/dos/content/games.ex:53
+#: lib/retro_hex_chat/dos/content/puzzles.ex:53
 #, elixir-autogen, elixir-format
 msgid "Watch the feed preview at the lower right. It shows the next rows of blocks."
 msgstr "在右下方观看订阅源预览. 显示下一行的区块."
 
-#: lib/retro_hex_chat/dos/content/games.ex:510
+#: lib/retro_hex_chat/dos/content/adventures.ex:379
 #, elixir-autogen, elixir-format
 msgid "When asked \"Shall I pick a character for you?\", answer y and the game chooses one for you."
 msgstr "当被问到\"我该为你挑个角色吗?\"时,回答y,游戏会为你选择一个角色."
@@ -4544,7 +4551,7 @@ msgstr "当被问到\"我该为你挑个角色吗?\"时,回答y,游戏会为你�
 msgid "When it starts, an About box and then a Tip of the day appear. Press Enter to close each one."
 msgstr "当它开始,一个关于盒子,然后是一天的提示。 按 Enter 键关闭每个选项。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:874
+#: lib/retro_hex_chat/dos/content/puzzles.ex:433
 #, elixir-autogen, elixir-format
 msgid "When the grid is solved, a message appears. Press a key or click for the next puzzle."
 msgstr "网格解开后,会出现消息. 按下键或单击下一个谜题。"
@@ -4569,7 +4576,7 @@ msgstr "通过MOD,负数可以给出与其他计算器不同的答案. 作者解
 msgid "With no project, RHIDE names the program after the one open source file, for example HELLO.C makes HELLO.EXE."
 msgstr "如果没有项目,RHIDE将程序以一个开源文件命名,例如HelloO.C制作HelloO.EXE."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:656
+#: lib/retro_hex_chat/dos/content/programming.ex:697
 #, elixir-autogen, elixir-format
 msgid "With only -bin, the output is HELLO.BIN. Use -Fo to name it .COM."
 msgstr "只有 -bin,输出是HelloO.BIN。 用 -Fo 来命名它.COM."
@@ -4579,12 +4586,12 @@ msgstr "只有 -bin,输出是HelloO.BIN。 用 -Fo 来命名它.COM."
 msgid "With the mouse, point at File at the top left and click Quit"
 msgstr "用鼠标指向左上方的文件并单击退出"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:662
+#: lib/retro_hex_chat/dos/content/programming.ex:703
 #, elixir-autogen, elixir-format
 msgid "Without -bin, JWasm makes an .OBJ file for a linker."
 msgstr "没有 -bin, JWasm 制作一个链接器的.OBJ文件."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:576
+#: lib/retro_hex_chat/dos/content/programming.ex:617
 #, elixir-autogen, elixir-format
 msgid "Without -o, the bin format names the output after the source with no extension."
 msgstr "没有-o,bin格式将输出命名在源后,没有扩展名."
@@ -4594,39 +4601,39 @@ msgstr "没有-o,bin格式将输出命名在源后,没有扩展名."
 msgid "Without a file name, TDE shows its help and asks for a file. Type a name and press Enter, or press Enter alone for a list of files."
 msgstr "没有文件名称,TDE会显示它的帮助并要求文件. 输入名称并按 Enter 键,或按 Enter 单为文件列表。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:94
+#: lib/retro_hex_chat/dos/content/adventures.ex:188
 #, elixir-autogen, elixir-format
 msgid "Write full sentences, such as 'I feel tired' or 'I want a holiday'."
 msgstr "写满句子,如\"我感到疲惫\"或\"我想度假\"."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:390
+#: lib/retro_hex_chat/dos/content/programming.ex:431
 #, elixir-autogen, elixir-format
 msgid "Write longer scripts with EDIT HELLO.LUA, then run them with LUA HELLO.LUA."
 msgstr "用EDIT HelloO.LUA写更长的剧本,然后用LUAHelloO.LUA运行."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:421
+#: lib/retro_hex_chat/dos/content/programming.ex:462
 #, elixir-autogen, elixir-format
 msgid "Write or change the program"
 msgstr "写入或更改程序"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:465
+#: lib/retro_hex_chat/dos/content/programming.ex:506
 #, elixir-autogen, elixir-format
 msgid "Write or change the script"
 msgstr "写入或更改脚本"
 
 #: lib/retro_hex_chat/dos/content/programming.ex:149
 #: lib/retro_hex_chat/dos/content/programming.ex:196
-#: lib/retro_hex_chat/dos/content/programming.ex:245
-#: lib/retro_hex_chat/dos/content/programming.ex:337
-#: lib/retro_hex_chat/dos/content/programming.ex:557
-#: lib/retro_hex_chat/dos/content/programming.ex:603
-#: lib/retro_hex_chat/dos/content/programming.ex:646
-#: lib/retro_hex_chat/dos/content/programming.ex:686
+#: lib/retro_hex_chat/dos/content/programming.ex:286
+#: lib/retro_hex_chat/dos/content/programming.ex:378
+#: lib/retro_hex_chat/dos/content/programming.ex:598
+#: lib/retro_hex_chat/dos/content/programming.ex:644
+#: lib/retro_hex_chat/dos/content/programming.ex:687
+#: lib/retro_hex_chat/dos/content/programming.ex:727
 #, elixir-autogen, elixir-format
 msgid "Write or change the source file"
 msgstr "写入或更改源文件"
 
-#: lib/retro_hex_chat/dos/content/games.ex:853
+#: lib/retro_hex_chat/dos/content/puzzles.ex:412
 #, elixir-autogen, elixir-format
 msgid "Write or remove a note, or clear a square"
 msgstr "写或删除笔记, 或清除正方形"
@@ -4641,12 +4648,12 @@ msgstr "Write out (save) the file"
 msgid "You can add a word after PGM to search the menus for it, for example PGM STATIC."
 msgstr "您可以在PGM之后添加一个单词来搜索其菜单,例如PGM STATIC."
 
-#: lib/retro_hex_chat/dos/content/games.ex:734
+#: lib/retro_hex_chat/dos/content/puzzles.ex:332
 #, elixir-autogen, elixir-format
 msgid "You can also click the blocks with the mouse."
 msgstr "也可以用鼠标单击块。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:653
+#: lib/retro_hex_chat/dos/content/puzzles.ex:251
 #, elixir-autogen, elixir-format
 msgid "You can change the keys in OPTIONS, then CONTROLS."
 msgstr "你可以改变选项中的键,然后控制。"
@@ -4661,37 +4668,37 @@ msgstr "只需使用计算器即可启动 MBEDIT 。"
 msgid "You can type DOS commands on the command line under the panels."
 msgstr "您可以在面板下的命令行上键入DOS命令."
 
-#: lib/retro_hex_chat/dos/content/games.ex:463
+#: lib/retro_hex_chat/dos/content/adventures.ex:332
 #, elixir-autogen, elixir-format
 msgid "You must aim with X before you can shoot."
 msgstr "在射击前必须瞄准X"
 
-#: lib/retro_hex_chat/dos/content/games.ex:786
+#: lib/retro_hex_chat/dos/content/puzzles.ex:384
 #, elixir-autogen, elixir-format
 msgid "You must reach square 26 with an exact throw before you can go on."
 msgstr "You must reach square 26 with an exact throw before you can go on."
 
-#: lib/retro_hex_chat/dos/content/games.ex:28
+#: lib/retro_hex_chat/dos/content/puzzles.ex:28
 #, elixir-autogen, elixir-format
 msgid "You need the mouse to play."
 msgstr "你需要老鼠来玩。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:934
+#: lib/retro_hex_chat/dos/content/action.ex:240
 #, elixir-autogen, elixir-format
 msgid "You steer a snake with the arrow keys and collect items for points. Hitting an obstacle kills the snake. If you have 100 points at that moment, they pay for a new try at the same level. Otherwise the game is over."
 msgstr "你用箭键操纵一条蛇,然后收集点数的项目。 撞个障碍物会杀死蛇 如果你在那个时候有100分, 他们支付同样的新尝试。 否则游戏就结束了"
 
-#: lib/retro_hex_chat/dos/content/games.ex:530
+#: lib/retro_hex_chat/dos/content/action.ex:163
 #, elixir-autogen, elixir-format
 msgid "You steer a worm around the screen with the arrow keys. Each piece of food you eat makes the worm longer. Eat all the food on a level to move to the next one. Hitting an obstacle costs a life."
 msgstr "你用箭键把虫子绕在屏幕上 每吃一块食物,就会让蠕虫更长. 将所有的食物都吃在一个水平上,以移动到下一个水平. 撞一个障碍 需要生命。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:568
+#: lib/retro_hex_chat/dos/content/adventures.ex:399
 #, elixir-autogen, elixir-format
 msgid "You walk through a dungeon seen through your own eyes, one step at a time. You play an old knight who was once a priest, sent to a citadel to stop a demon. You fight monks and fallen warriors and pick up weapons and items on the way."
 msgstr "你走进地牢 从你自己的眼里看到,一步一步。 你扮演一个曾经是牧师的老骑士 被送到城堡阻止恶魔 你与僧侣和阵亡的战士战斗,在路上捡起武器和物品."
 
-#: lib/retro_hex_chat/dos/content/games.ex:374
+#: lib/retro_hex_chat/dos/content/adventures.ex:285
 #, elixir-autogen, elixir-format
 msgid "Your first heroes will not last long. That is normal."
 msgstr "你的第一个英雄不会持续多久。 这是正常的。"
@@ -4727,17 +4734,17 @@ msgstr "e3完全由阿尔布雷希特·克莱因(Albrecht Kleine)用组装语言
 msgid "uHex shows a file as hexadecimal numbers and as text side by side, and lets you change bytes. It can handle very large files while using very little memory. Your changes stay in memory until you save them."
 msgstr "uHex 显示文件为十六进制数字和文本并列,并让您更改字节。 它可以处理非常大的文件,同时使用很少的内存. 你的改变会留在记忆中直到你保存它们。"
 
-#: lib/retro_hex_chat/dos/content/games.ex:720
+#: lib/retro_hex_chat/dos/content/puzzles.ex:318
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Any key"
 msgstr "任何密钥"
 
+#: lib/retro_hex_chat/dos/content/action.ex:135
+#: lib/retro_hex_chat/dos/content/adventures.ex:222
 #: lib/retro_hex_chat/dos/content/editors.ex:87
 #: lib/retro_hex_chat/dos/content/editors.ex:303
 #: lib/retro_hex_chat/dos/content/editors.ex:404
-#: lib/retro_hex_chat/dos/content/games.ex:311
-#: lib/retro_hex_chat/dos/content/games.ex:402
 #: lib/retro_hex_chat/dos/content/tools.ex:139
 #: lib/retro_hex_chat/dos/content/tools.ex:290
 #, elixir-autogen, elixir-format
@@ -4746,7 +4753,7 @@ msgid "Arrow keys"
 msgstr "箭头键"
 
 #: lib/retro_hex_chat/dos/content/desktops.ex:32
-#: lib/retro_hex_chat/dos/content/games.ex:31
+#: lib/retro_hex_chat/dos/content/puzzles.ex:31
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Click"
@@ -4758,8 +4765,8 @@ msgctxt "key"
 msgid "Double-click"
 msgstr "双击"
 
-#: lib/retro_hex_chat/dos/content/games.ex:173
-#: lib/retro_hex_chat/dos/content/games.ex:850
+#: lib/retro_hex_chat/dos/content/puzzles.ex:88
+#: lib/retro_hex_chat/dos/content/puzzles.ex:409
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Left click"
@@ -4771,7 +4778,7 @@ msgctxt "key"
 msgid "Left mouse button"
 msgstr "鼠标左键"
 
-#: lib/retro_hex_chat/dos/content/games.ex:812
+#: lib/retro_hex_chat/dos/content/action.ex:216
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Mouse"
@@ -4783,8 +4790,8 @@ msgctxt "key"
 msgid "Point at a menu name"
 msgstr "指向菜单名"
 
-#: lib/retro_hex_chat/dos/content/games.ex:175
-#: lib/retro_hex_chat/dos/content/games.ex:852
+#: lib/retro_hex_chat/dos/content/puzzles.ex:90
+#: lib/retro_hex_chat/dos/content/puzzles.ex:411
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Right click"
@@ -4796,7 +4803,7 @@ msgctxt "key"
 msgid "Right mouse button"
 msgstr "鼠标右键"
 
-#: lib/retro_hex_chat/dos/content/games.ex:84
+#: lib/retro_hex_chat/dos/content/adventures.ex:178
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Type a sentence"
@@ -4806,3 +4813,534 @@ msgstr "键入句子"
 #, elixir-autogen, elixir-format
 msgid "When you quit with changes, choose Stay, Save and quit, or Discard (Quit)."
 msgstr "当您用更改退出时, 请选择 Stay, 保存和退出, 或者丢弃( 退出) 。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:115
+#, elixir-autogen, elixir-format
+msgid "A science fiction text adventure from Apogee"
+msgstr "Apogee的科幻文字冒险"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:561
+#, elixir-autogen, elixir-format
+msgid "A warrior is the easiest hero to start with."
+msgstr "A warrior is the easiest hero to start with."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:443
+#, elixir-autogen, elixir-format
+msgid "Adventures made of text characters, and an editor to make your own"
+msgstr "由文字字符制作的冒险,以及一个自己制作的编辑器"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:493
+#, elixir-autogen, elixir-format
+msgid "Allen Pilgrim and Tim Sweeney made it at Epic MegaGames in 1991. Like ZZT, Epic has let it be passed on at no charge since 1997."
+msgstr "Allen Pilgrim和Tim Sweeney于1991年在Epic MegaGames成功登场. 和ZZT一样,Epic自1997年起允许免费传递."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:478
+#, elixir-autogen, elixir-format
+msgid "Ammo and torches run out, so pick up every one you see."
+msgstr "弹药和火炬都用光了 所以把看到的所有东西都捡起来"
+
+#: lib/retro_hex_chat/dos/content/action.ex:15
+#, elixir-autogen, elixir-format
+msgid "Apogee's first game: whip your way through text-mode dungeons"
+msgstr "Apogee的首场比赛:通过文本模式的地牢"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:473
+#: lib/retro_hex_chat/dos/content/adventures.ex:511
+#, elixir-autogen, elixir-format
+msgid "At the title screen, press Q, then Y"
+msgstr "在标题屏幕,按Q,然后Y"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:86
+#, elixir-autogen, elixir-format
+msgid "Check your health and hunger"
+msgstr "检查你的健康和饥饿"
+
+#: lib/retro_hex_chat/dos/content/action.ex:49
+#, elixir-autogen, elixir-format
+msgid "Crack your whip around you"
+msgstr "鞭子缠着你"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:524
+#, elixir-autogen, elixir-format
+msgid "Descend into the Mines of Moria to face the Balrog"
+msgstr "潜入摩里亚矿区 面对巴尔罗格"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:37
+#, elixir-autogen, elixir-format
+msgid "Describe the place again"
+msgstr "再说一遍这里"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:48
+#, elixir-autogen, elixir-format
+msgid "Draw a map on paper as you go. Every place has exits in several directions."
+msgstr "在纸上画张地图 每个地方都有多个方向的出口."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:52
+#, elixir-autogen, elixir-format
+msgid "EXAMINE everything you find. Many answers hide in the descriptions."
+msgstr "所有你发现的。 许多答案隐藏在描述中."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:41
+#: lib/retro_hex_chat/dos/content/adventures.ex:88
+#: lib/retro_hex_chat/dos/content/adventures.ex:141
+#, elixir-autogen, elixir-format
+msgid "End the game"
+msgstr "结束游戏"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:248
+#, elixir-autogen, elixir-format
+msgid "Erase the program in memory"
+msgstr "清除内存中的程序"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:562
+#, elixir-autogen, elixir-format
+msgid "Every letter on the map is a monster. Press l and point at one to learn its name."
+msgstr "地图上的每一封信都是怪物 按一并指一以学其名."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:96
+#, elixir-autogen, elixir-format
+msgid "Every puzzle has a logical answer: ask yourself what you would do if you were there."
+msgstr "每个谜题都有一个逻辑答案: 问问你自己,如果你在那里你会怎么做。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:95
+#, elixir-autogen, elixir-format
+msgid "Examine everything and make a map as you move."
+msgstr "检查所有东西,并绘制地图 当你移动。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:82
+#: lib/retro_hex_chat/dos/content/adventures.ex:136
+#, elixir-autogen, elixir-format
+msgid "Examine something closely"
+msgstr "仔细检查一下"
+
+#: lib/retro_hex_chat/dos/content/action.ex:64
+#, elixir-autogen, elixir-format
+msgid "Fast monsters cost three gems, slow ones only one."
+msgstr "快速怪物花费了三颗宝石,慢的只有一颗."
+
+#: lib/retro_hex_chat/dos/content/programming.ex:231
+#, elixir-autogen, elixir-format
+msgid "GW-BASIC is the BASIC that millions of people met first on an IBM-compatible PC. You type numbered lines like 10 PRINT \"HELLO\", then RUN them. It draws with SCREEN, LINE and CIRCLE, plays tunes with PLAY and SOUND, and many books and magazines printed games for it."
+msgstr "GW-BASIC is the BASIC that millions of people met first on an IBM-compatible PC. You type numbered lines like 10 PRINT \"HELLO\", then RUN them. It draws with SCREEN, LINE and CIRCLE, plays tunes with PLAY and SOUND, and many books and magazines printed games for it."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:135
+#, elixir-autogen, elixir-format
+msgid "Get a hint for the place you are in"
+msgstr "得到一个提示 你所在的地方"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:545
+#, elixir-autogen, elixir-format
+msgid "Go down or up the stairs"
+msgstr "下楼或上楼"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:36
+#, elixir-autogen, elixir-format
+msgid "Go up or down"
+msgstr "上下两下"
+
+#: lib/retro_hex_chat/dos/content/action.ex:17
+#, elixir-autogen, elixir-format
+msgid "In Kroz you are a smiley face in dungeons drawn with text characters. Monsters chase you, and touching one costs you gems, which are your life. You crack walls with your whip, collect keys and treasure, teleport out of trouble and look for the stairs to the next level."
+msgstr "In Kroz you are a smiley face in dungeons drawn with text characters. Monsters chase you, and touching one costs you gems, which are your life. You crack walls with your whip, collect keys and treasure, teleport out of trouble and look for the stairs to the next level."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:445
+#, elixir-autogen, elixir-format
+msgid "In ZZT you are a smiley face in worlds drawn with text characters. You collect gems and keys, shoot creatures, push boulders and read scrolls that tell the story. It comes with four worlds: Town of ZZT, Caves, Dungeons and City."
+msgstr "在ZZT中,你是一个充满笑脸的面孔,在用文字字符画的世界中。 你收集宝石和钥匙, 拍摄生物, 推巨石和阅读卷轴 讲述故事。 它有四个世界:ZZT镇,洞穴镇,敦煌镇和城市."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:76
+#, elixir-autogen, elixir-format
+msgid "It asks two questions first: press Y for a color screen and 1 for one disk drive. Then press a key twice."
+msgstr "它首先要问两个问题:按Y表示色屏,1表示一个磁盘驱动器. 然后按两次键。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:242
+#, elixir-autogen, elixir-format
+msgid "It shows Ok when it is ready for your program."
+msgstr "它显示OK,当它准备好了你的节目。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:149
+#, elixir-autogen, elixir-format
+msgid "Join commands with a period or THEN: EAST. NORTH. OPEN HATCH."
+msgstr "加入一个周期或之后的命令:东。 北边。 打开帽子。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:100
+#, elixir-autogen, elixir-format
+msgid "Keep an eye on hunger and cold. DIAGNOSE tells you how you are doing."
+msgstr "Keep an eye on hunger and cold. DIAGNOSE tells you how you are doing."
+
+#: lib/retro_hex_chat/dos/content/programming.ex:245
+#, elixir-autogen, elixir-format
+msgid "LIST: show your program"
+msgstr "列表: 显示您的程序"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:249
+#, elixir-autogen, elixir-format
+msgid "Leave GW-BASIC"
+msgstr "离开 GW-BASIC"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:465
+#, elixir-autogen, elixir-format
+msgid "Light a torch in dark rooms"
+msgstr "在黑暗的房间点火"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:140
+#, elixir-autogen, elixir-format
+msgid "List the words the game knows"
+msgstr "列出游戏所知道的单词"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:38
+#: lib/retro_hex_chat/dos/content/adventures.ex:83
+#: lib/retro_hex_chat/dos/content/adventures.ex:137
+#: lib/retro_hex_chat/dos/content/adventures.ex:546
+#, elixir-autogen, elixir-format
+msgid "List what you carry"
+msgstr "列出你携带的"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:85
+#: lib/retro_hex_chat/dos/content/adventures.ex:139
+#, elixir-autogen, elixir-format
+msgid "Look around again"
+msgstr "再看看周围"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:235
+#, elixir-autogen, elixir-format
+msgid "Microsoft shipped GW-BASIC with MS-DOS from 1983 and released its source code under the MIT License in 2020. This copy is built from that source by TK Chia."
+msgstr "微软从1983年开始用MS-DOS运送GW-BASIC,并于2020年根据MIT许可证发布其源代码. 这本是TK Chia从那个来源创造出来的"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:53
+#, elixir-autogen, elixir-format
+msgid "Never walk into a dark place without a light."
+msgstr "永远不要走进一个黑暗的地方 没有光。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:262
+#, elixir-autogen, elixir-format
+msgid "Number your lines by tens, so you can add lines between them later."
+msgstr "将行数为十,以便日后在行数之间添加行数."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:468
+#, elixir-autogen, elixir-format
+msgid "Open the board editor, at the title screen"
+msgstr "在标题屏幕上打开棋盘编辑器"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:261
+#, elixir-autogen, elixir-format
+msgid "PLAY \"CDEFGAB\" plays a scale on the PC speaker."
+msgstr "PLAY\"CDFGAB\"在PC扬声器上播放了规模."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:39
+#, elixir-autogen, elixir-format
+msgid "Pick something up or put it down"
+msgstr "Pick something up or put it down"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:505
+#, elixir-autogen, elixir-format
+msgid "Play, at the title screen"
+msgstr "在标题屏幕上播放"
+
+#: lib/retro_hex_chat/dos/content/action.ex:29
+#, elixir-autogen, elixir-format
+msgid "Press C for color, N for Novice, N to skip the instructions, then any key to begin. Each game of the series has its own command."
+msgstr "按 C 表示颜色, N 表示 Nvice, N 表示跳过指令,然后任意键开始 。 系列的每款游戏都有自己的指令."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:129
+#, elixir-autogen, elixir-format
+msgid "Press C for color, then a key twice. It asks for your code name: type any name and press Enter."
+msgstr "按 C 表示颜色,然后按两次键. 它要求您的代号: 输入任意名称并按 Enter 键 。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:538
+#, elixir-autogen, elixir-format
+msgid "Press Esc after the news. Then choose your race, sex and class with letters, press Esc to accept your abilities, and type a name."
+msgstr "Press Esc after the news. Then choose your race, sex and class with letters, press Esc to accept your abilities, and type a name."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:500
+#, elixir-autogen, elixir-format
+msgid "Press K for the keyboard and C for color, then P to play."
+msgstr "按 K 为键盘,按 C为颜色,然后按 P 播放 。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:457
+#, elixir-autogen, elixir-format
+msgid "Press K for the keyboard and C for color. Press Esc to close the About box, W to pick a world and P to play."
+msgstr "按 K 为键盘, C 为颜色 。 按 Esc 关闭 About 框, W 选择一个世界和 P 玩."
+
+#: lib/retro_hex_chat/dos/content/action.ex:57
+#, elixir-autogen, elixir-format
+msgid "Press Q, then Y to confirm"
+msgstr "按Q,然后Y来确认"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:516
+#, elixir-autogen, elixir-format
+msgid "Proving Grounds is the gentlest of the three worlds."
+msgstr "Proving Grounds is the gentlest of the three worlds."
+
+#: lib/retro_hex_chat/dos/content/programming.ex:246
+#, elixir-autogen, elixir-format
+msgid "RUN: start your program"
+msgstr "启动程序"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:514
+#, elixir-autogen, elixir-format
+msgid "Read the introduction first: it explains the new items."
+msgstr "先看导言:解释新项目."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:506
+#, elixir-autogen, elixir-format
+msgid "Read the introduction, at the title screen"
+msgstr "在标题屏幕上阅读导言"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:530
+#, elixir-autogen, elixir-format
+msgid "Robert Alan Koeneke wrote Moria in 1983 at the University of Oklahoma, inspired by Tolkien. James E. Wilson rewrote it as Umoria, and David Grabiner kept it going. All its authors agreed to release it under the GNU GPL in 2008."
+msgstr "罗伯特·艾伦·科内克(Robert Alan Koeneke)于1983年在俄克拉荷马大学写作莫里亚,灵感来自托尔基安. 詹姆斯·E·威尔逊将它改写为Umoria,大卫·格拉比纳则一直坚持下去. 所有提交人都同意在2008年根据GNU GPL予以释放。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:260
+#, elixir-autogen, elixir-format
+msgid "SCREEN 1 then CIRCLE (160,100),50 draws a circle."
+msgstr "SCREEN 1 然后CIRCLE(160 100),50画一个圆形."
+
+#: lib/retro_hex_chat/dos/content/action.ex:52
+#, elixir-autogen, elixir-format
+msgid "Save or restore the game"
+msgstr "保存或恢复游戏"
+
+#: lib/retro_hex_chat/dos/content/action.ex:21
+#, elixir-autogen, elixir-format
+msgid "Scott Miller made Kroz in 1987, and it founded Apogee, the shareware publisher behind Commander Keen and Duke Nukem. Its games were sold as episodes: try the first for free, then order the rest by mail. Apogee released the whole series as freeware with its source code under the GNU GPL in 2009."
+msgstr "斯科特·米勒在1987年制造了Kroz,它创立了Apogee,是指挥官基恩和公爵纽肯背后的共享软件出版商. 其游戏以剧集形式发售:先免费试玩,然后通过邮寄订购其余游戏. Apogee于2009年在GNU GPL下以自由软件的形式发布了整个系列的源代码."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:121
+#, elixir-autogen, elixir-format
+msgid "Scott Miller wrote Supernova in 1986, as a follow-up to Beyond the Titanic, before Apogee's platform games. It was released as freeware in 1998 and its source code under the GNU GPL in 2009."
+msgstr "斯科特·米勒(Scott Miller)于1986年写作\"超新星\",作为Beyond the Titanic的续作,在Apogee的平台游戏之前. 它于1998年作为自由软件发布,2009年根据GNU GPL发布其源代码."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:68
+#, elixir-autogen, elixir-format
+msgid "Scott Miller wrote it in 1986, the year before he founded Apogee, which went on to publish Commander Keen and Duke Nukem. Apogee released it as freeware in 1998 and its source code under the GNU GPL in 2009."
+msgstr "斯科特·米勒于1986年,也就是他创立Apogee的前一年写成,之后出版指挥官基恩和公爵纽肯. Apogee于1998年作为自由软件发布,并于2009年在GNU GPL下发布其源代码."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:464
+#: lib/retro_hex_chat/dos/content/adventures.ex:504
+#, elixir-autogen, elixir-format
+msgid "Shoot in that direction"
+msgstr "朝那个方向开枪"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:548
+#, elixir-autogen, elixir-format
+msgid "Show every command"
+msgstr "显示每个命令"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:87
+#, elixir-autogen, elixir-format
+msgid "Show your score"
+msgstr "显示成绩"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:476
+#, elixir-autogen, elixir-format
+msgid "Start with the Town of ZZT: it is the original adventure."
+msgstr "从ZZT镇开始:这是最初的冒险."
+
+#: lib/retro_hex_chat/dos/content/programming.ex:247
+#, elixir-autogen, elixir-format
+msgid "Stop a running program (the Ctrl+Break of this PC)"
+msgstr "停止运行程序( 此 PC 的 Ctrl+Break)"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:148
+#, elixir-autogen, elixir-format
+msgid "Stuck? Type CLUE for a hint about where you are."
+msgstr "Stuck? Type CLUE for a hint about where you are."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:489
+#, elixir-autogen, elixir-format
+msgid "Super ZZT keeps ZZT's text-character worlds but makes each board larger than the screen, scrolling as you move. It comes with three adventures: Proving Grounds, Lost Forest and Monster Zoo."
+msgstr "Super ZZT keeps ZZT's text-character worlds but makes each board larger than the screen, scrolling as you move. It comes with three adventures: Proving Grounds, Lost Forest and Monster Zoo."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:62
+#, elixir-autogen, elixir-format
+msgid "Survive the sinking of the Titanic, in text"
+msgstr "在文字中幸存泰坦尼克号的沉没"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:151
+#, elixir-autogen, elixir-format
+msgid "Talk to someone by typing their name first: ALIENS, TELL ME ABOUT THE CRYSTAL."
+msgstr "Talk to someone by typing their name first: ALIENS, TELL ME ABOUT THE CRYSTAL."
+
+#: lib/retro_hex_chat/dos/content/action.ex:50
+#, elixir-autogen, elixir-format
+msgid "Teleport to a random place"
+msgstr "传送到随机地点"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:229
+#, elixir-autogen, elixir-format
+msgid "The BASIC that came with the PCs of the 1980s"
+msgstr "20世纪80年代的电脑公司"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:515
+#, elixir-autogen, elixir-format
+msgid "The board scrolls with you, so explore its edges."
+msgstr "板卷与你,所以探索它的边缘。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:150
+#, elixir-autogen, elixir-format
+msgid "The game reads only the first seven letters of each word."
+msgstr "游戏只读每个单词的前七个字母."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:28
+#, elixir-autogen, elixir-format
+msgid "The game starts at once, west of a white house."
+msgstr "游戏即刻开始,在白屋以西."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:104
+#, elixir-autogen, elixir-format
+msgid "The game still talks about registering, but that offer ended long ago."
+msgstr "游戏中仍然谈论注册,但这个提议早已结束."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:557
+#, elixir-autogen, elixir-format
+msgid "The numbered doors in town are shops. Walk into one to buy food, armor and torches."
+msgstr "The numbered doors in town are shops. Walk into one to buy food, armor and torches."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:566
+#, elixir-autogen, elixir-format
+msgid "The save stays only until you close the tab."
+msgstr "保存只保留到关闭标签为止 。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:15
+#, elixir-autogen, elixir-format
+msgid "The text adventures that made the genre famous"
+msgstr "The text adventures that made the genre famous"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:21
+#, elixir-autogen, elixir-format
+msgid "Tim Anderson, Marc Blank, Bruce Daniels and Dave Lebling wrote the first Zork at MIT in the late 1970s. Infocom split it into three games for home computers. Microsoft released their source under the MIT License in 2025, and these are Infocom's own story files, played with the Frotz interpreter."
+msgstr "蒂姆·安德森(Tim Anderson),马克·布兰克(Marc Blank),布鲁斯·丹尼尔斯(Bruce Daniels)和戴夫·莱布林(Dave Lebling)于20世纪70年代末在麻省理工学院撰写了第一部Zork. Infocom将其分为三款游戏,用于家用电脑. 微软在2025年根据麻省理工学院许可证发布了他们的来源,这些是Infocom自己的故事文件,与Frotz解释器一起播放."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:449
+#, elixir-autogen, elixir-format
+msgid "Tim Sweeney made ZZT in 1991, and it was the first game of Epic MegaGames, today's Epic Games. Its board editor let players build their own worlds, and thousands were shared on bulletin boards. Epic has let it be passed on at no charge since 1997."
+msgstr "蒂姆·斯威尼(Tim Sweeney)于1991年制造了ZZT,这也是Epic MegaGames的第一场比赛,今天的Epic Games. 其版面编辑让玩家建立自己的世界,数千人分享在公告板上. 自1997年以来,Epic一直允许免费转让。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:477
+#, elixir-autogen, elixir-format
+msgid "Touch a scroll to read it, and walk into people to talk."
+msgstr "触一卷以读之,走入人间以谈之."
+
+#: lib/retro_hex_chat/dos/content/action.ex:60
+#, elixir-autogen, elixir-format
+msgid "Touch every new object once: a line at the bottom tells you what it is."
+msgstr "触摸每个新物体一次:底部的一条线告诉你是什么."
+
+#: lib/retro_hex_chat/dos/content/programming.ex:256
+#, elixir-autogen, elixir-format
+msgid "Try 10 PRINT \"HELLO\" then 20 GOTO 10, then RUN. Ctrl+Shift+B stops it."
+msgstr "试试10PRINT\"HELLO\" 然后20GO 10,然后运行。 Ctrl+Shift+B 停下来。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:479
+#, elixir-autogen, elixir-format
+msgid "Try the board editor: it is how a generation learned to make games."
+msgstr "试看板编辑器:一代人如何学会制作游戏."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:45
+#, elixir-autogen, elixir-format
+msgid "Type QUIT, answer Y, then press any key"
+msgstr "QUIT 类型, 回答 Y, 然后按任意键"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:92
+#, elixir-autogen, elixir-format
+msgid "Type QUIT, press N to skip saving, then Y"
+msgstr "QUIT 类型,按 N 跳过保存,然后按 Y"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:145
+#, elixir-autogen, elixir-format
+msgid "Type QUIT, then Y to confirm"
+msgstr "类型 QUIT, 然后 Y 确认"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:253
+#, elixir-autogen, elixir-format
+msgid "Type SYSTEM and press Enter"
+msgstr "系统类型和按 Enter"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:526
+#, elixir-autogen, elixir-format
+msgid "Umoria is a dungeon adventure drawn with letters and symbols, like Rogue and NetHack. You create a hero, shop in the town at the top, then take the stairs down into the mines. Each level is deeper and more dangerous, and the Balrog waits at the bottom."
+msgstr "Umoria是用字母和符号绘制的地牢冒险,如Rogue和NetHack. 你创造了一个英雄,在镇上购物 在顶端,然后走楼梯 下到矿山。 每个关卡都更深,更危险,巴尔罗格人在底部等待."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:40
+#, elixir-autogen, elixir-format
+msgid "Undo your last move"
+msgstr "撤销您的最后一个动作"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:84
+#: lib/retro_hex_chat/dos/content/adventures.ex:138
+#, elixir-autogen, elixir-format
+msgid "Walk in a direction"
+msgstr "朝一个方向走"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:544
+#, elixir-autogen, elixir-format
+msgid "Walk in eight directions with the number keys"
+msgstr "用数字键走八个方向"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:35
+#, elixir-autogen, elixir-format
+msgid "Walk north, south, east or west"
+msgstr "向北、向南、向东或向西走"
+
+#: lib/retro_hex_chat/dos/content/action.ex:65
+#, elixir-autogen, elixir-format
+msgid "Whips are better spent on crumbled walls than on monsters."
+msgstr "鞭子花在破墙上比花在怪物身上好"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:547
+#, elixir-autogen, elixir-format
+msgid "Wield a weapon or wear armor"
+msgstr "拨动武器或穿盔甲"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:117
+#, elixir-autogen, elixir-format
+msgid "You begin as a miner on a remote planet, with nothing to look forward to but another hard day in the mines, until something far bigger comes your way. You read each description, examine what looks important and type sentences like SHOOT THE CREATURE WITH THE RAY GUN. The game knows over 1000 words."
+msgstr "在遥远的星球上,你开始是一个矿工, 没有什么可以期待的,只是矿井里又一个艰难的日子, 直到更大的事情来临。 你读每个描述, 检查什么看起来重要 和类型句子像Shoot The CREATURE with the RAY GUN。 游戏精通1000余字."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:54
+#, elixir-autogen, elixir-format
+msgid "You can type several commands on one line, joined by THEN."
+msgstr "您可以在一条线上键入若干命令, 然后加入 。"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:64
+#, elixir-autogen, elixir-format
+msgid "You stand on the deck of the Titanic on her first voyage, and you know how that night ends. Your goal is to survive and find your way home, typing sentences like OPEN HATCH THEN CLIMB DOWN THE LADDER. The game understands over 750 words and plays sound effects through the PC speaker."
+msgstr "You stand on the deck of the Titanic on her first voyage, and you know how that night ends. Your goal is to survive and find your way home, typing sentences like OPEN HATCH THEN CLIMB DOWN THE LADDER. The game understands over 750 words and plays sound effects through the PC speaker."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:487
+#, elixir-autogen, elixir-format
+msgid "ZZT's sequel, with bigger scrolling worlds"
+msgstr "ZZT的续集,还有更大的滚动世界"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:17
+#, elixir-autogen, elixir-format
+msgid "Zork is a world you explore by typing. The screen describes where you are, and you answer with short sentences like OPEN MAILBOX or GO NORTH. You collect treasures, solve puzzles and try not to be eaten by a grue in the dark."
+msgstr "Zork is a world you explore by typing. The screen describes where you are, and you answer with short sentences like OPEN MAILBOX or GO NORTH. You collect treasures, solve puzzles and try not to be eaten by a grue in the dark."
+
+#: lib/retro_hex_chat/dos/content/action.ex:66
+#, elixir-autogen, elixir-format
+msgid "Scott Miller's own play order: Caverns, Kingdom, Return, Temple, The Final Crusade, Kingdom II."
+msgstr "斯科特·米勒自己的演奏顺序:卡文斯,王国,回归,坦普尔,终极十字军,王国II."
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:469
+#: lib/retro_hex_chat/dos/content/adventures.ex:507
+#, elixir-autogen, elixir-format
+msgid "Leave the world for the title screen, or quit ZZT from there"
+msgstr "离开世界进入标题屏幕, 或者退出 ZZT 从那里"
+
+#: lib/retro_hex_chat/dos/content/action.ex:53
+#, elixir-autogen, elixir-format
+msgid "Quit the game, after a Y to confirm"
+msgstr "退出游戏, 在Y之后确认"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:554
+#, elixir-autogen, elixir-format
+msgid "Save the game and leave it, then press Enter and the space bar"
+msgstr "Save the game and leave it, then press Enter and the space bar"
+
+#: lib/retro_hex_chat/dos/content/adventures.ex:549
+#, elixir-autogen, elixir-format
+msgid "Save the game and leave Moria"
+msgstr "保存游戏并离开莫里亚"

@@ -24,7 +24,11 @@ BRAND_RE = re.compile(
     r"Hex Blocks: Sprint|Hex Blocks|"
     r"Hex Paint|ASCII Art|"
     r"mIRC|IRC|CTCP|DCC|"
-    r"LibreQuake|QuakeSpasm|WebRTC|LiveView|PostgreSQL|Elixir|Phoenix)\b"
+    r"LibreQuake|QuakeSpasm|WebRTC|LiveView|PostgreSQL|Elixir|Phoenix|"
+    # The DOS PC's classic programs and their makers: "Epic MegaGames" came
+    # back as "MegaGames Épicos" in pt_BR.
+    r"Epic MegaGames|Epic Games|Apogee|Infocom|Super ZZT|ZZT|Kroz|Zork|GW-BASIC|Frotz|Umoria|"
+    r"Beyond the Titanic|Gamer's Edge)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

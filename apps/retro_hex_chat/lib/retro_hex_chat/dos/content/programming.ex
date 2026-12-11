@@ -223,6 +223,47 @@ defmodule RetroHexChat.Dos.Content.Programming do
         license: "GNU General Public License"
       },
       %{
+        id: "gwbasic",
+        command: "GWBASIC",
+        name: "GW-BASIC",
+        tagline: dgettext("dos", "The BASIC that came with the PCs of the 1980s"),
+        about: [
+          dgettext(
+            "dos",
+            "GW-BASIC is the BASIC that millions of people met first on an IBM-compatible PC. You type numbered lines like 10 PRINT \"HELLO\", then RUN them. It draws with SCREEN, LINE and CIRCLE, plays tunes with PLAY and SOUND, and many books and magazines printed games for it."
+          ),
+          dgettext(
+            "dos",
+            "Microsoft shipped GW-BASIC with MS-DOS from 1983 and released its source code under the MIT License in 2020. This copy is built from that source by TK Chia."
+          )
+        ],
+        open: %{
+          lines: ["GWBASIC"],
+          note: dgettext("dos", "It shows Ok when it is ready for your program.")
+        },
+        keys: [
+          {"F1", dgettext("dos", "LIST: show your program")},
+          {"F2", dgettext("dos", "RUN: start your program")},
+          {"Ctrl+Shift+B", dgettext("dos", "Stop a running program (the Ctrl+Break of this PC)")},
+          {"NEW", dgettext("dos", "Erase the program in memory")},
+          {"SYSTEM", dgettext("dos", "Leave GW-BASIC")}
+        ],
+        quit: %{
+          key: "SYSTEM ⏎",
+          action: dgettext("dos", "Type SYSTEM and press Enter")
+        },
+        tips: [
+          dgettext(
+            "dos",
+            "Try 10 PRINT \"HELLO\" then 20 GOTO 10, then RUN. Ctrl+Shift+B stops it."
+          ),
+          dgettext("dos", "SCREEN 1 then CIRCLE (160,100),50 draws a circle."),
+          dgettext("dos", "PLAY \"CDEFGAB\" plays a scale on the PC speaker."),
+          dgettext("dos", "Number your lines by tens, so you can add lines between them later.")
+        ],
+        license: "MIT License (Microsoft)"
+      },
+      %{
         id: "fbc",
         command: "FBC HELLO.BAS",
         name: "FreeBASIC",

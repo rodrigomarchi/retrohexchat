@@ -14,7 +14,15 @@ defmodule RetroHexChat.Dos.CatalogTest do
   @builder Path.expand("../../../../../../retro-wasm-builder/priv/dos/programs.json", __DIR__)
 
   test "the categories, in the order the window shows them" do
-    assert Catalog.categories() == [:games, :desktops, :editors, :tools, :programming]
+    assert Catalog.categories() == [
+             :action,
+             :adventures,
+             :puzzles,
+             :desktops,
+             :editors,
+             :tools,
+             :programming
+           ]
   end
 
   test "every program says what it is, how to open it, its keys and how to quit, and its licence" do
@@ -28,6 +36,18 @@ defmodule RetroHexChat.Dos.CatalogTest do
       assert %{action: action} = program.quit
       assert action != "", program.id
       assert program.license != "", program.id
+
+      for variant <- program[:variants] || [] do
+        assert variant.command =~ ~r/\A[A-Z0-9]{1,8}\z/, program.id
+        assert variant.name != "", program.id
+      end
+    end
+  end
+
+  # Epic's own terms forbid calling its programs "freeware".
+  test "no program of Epic MegaGames is called freeware" do
+    for program <- Catalog.programs(), program.license =~ "Epic" do
+      refute program.license =~ ~r/freeware/i, program.id
     end
   end
 
@@ -63,6 +83,9 @@ defmodule RetroHexChat.Dos.CatalogTest do
         assert program.command == command, program.id
         assert command in program.open.lines, program.id
         if folder != "", do: assert(hd(program.open.lines) == "CD #{folder}", program.id)
+
+        proved_variants = for v <- proved[program.id]["variants"] || [], do: v["command"]
+        assert Enum.map(program[:variants] || [], & &1.command) == proved_variants, program.id
       end
     else
       IO.puts("skipped: #{@builder} is not there (retro-wasm-builder beside this repository)")

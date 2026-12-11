@@ -81,7 +81,8 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
          ctx do
       view = open(ctx.view)
 
-      for tab <- ~w(freedos safety first-steps games desktops editors tools programming) do
+      for tab <-
+            ~w(freedos safety first-steps action adventures puzzles desktops editors tools programming) do
         assert has_element?(view, ~s([data-testid="dos-tab-#{tab}"] svg)), tab
       end
 
