@@ -13,6 +13,7 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
   alias RetroHexChat.Repo
   alias RetroHexChat.Services.NickServ
   alias RetroHexChatWeb.Components.UI.AppGroups
+  alias RetroHexChatWeb.Site.Address
 
   setup ctx do
     owner = "Dos#{uid()}"
@@ -155,6 +156,20 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
     refute_push_event(view, "window_command", %{action: "focus", id: "chat"})
   end
 
+  # Only the home's address catching up right after arriving keeps the chat
+  # behind; a later move from / to a conversation is the reader's, and the
+  # chat comes forward.
+  test "going from the home to a conversation later brings the chat forward", ctx do
+    {:ok, view, _html} = ctx.conn |> chat_conn("Mv#{uid()}", pre_identified: true) |> live("/")
+    _ = render(view)
+    lobby = :sys.get_state(view.pid).socket.assigns |> Address.chat_path()
+
+    render_patch(view, "/")
+    flush_window_commands()
+    render_patch(view, lobby)
+    assert_push_event(view, "window_command", %{action: "focus", id: "chat"})
+  end
+
   test "Start > Accessories lists it, by its translated name" do
     assert %{action: "open_dos", icon_fn: :icon_dos, label: "DOS Prompt"} =
              Enum.find(AppGroups.items(:accessories), &(&1[:action] == "open_dos"))
@@ -169,6 +184,14 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
       assert_push_event(view, "analytics", %{name: "signup_prompt", params: %{feature: :dos}})
       assert render(view) =~ "The DOS Prompt is for registered members."
       refute has_element?(view, ~s([data-testid="dos-window"]))
+    end
+  end
+
+  defp flush_window_commands do
+    receive do
+      {_ref, {:push_event, "window_command", _payload}} -> flush_window_commands()
+    after
+      50 -> :ok
     end
   end
 end

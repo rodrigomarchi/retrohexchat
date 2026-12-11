@@ -95,7 +95,17 @@ defmodule RetroHexChatWeb.Site.Documents do
     address = address(uri)
     previous = socket.assigns[:current_address]
     arrival? = is_nil(previous)
-    socket = assign(socket, boot: boot(action, socket.assigns), current_address: address)
+    catching_up? = socket.assigns[:awaiting_catch_up] == true
+
+    socket =
+      assign(socket,
+        boot: boot(action, socket.assigns),
+        current_address: address,
+        # Arriving at the home with a conversation on screen, the address
+        # follows it once (`/` to `/c/lobby`); only that one move is expected.
+        awaiting_catch_up:
+          arrival? and action == :home and Address.chat_path(socket.assigns) != "/"
+      )
 
     cond do
       # A banned nickname keeps the site — anyone can read it — but not the
@@ -105,32 +115,37 @@ defmodule RetroHexChatWeb.Site.Documents do
         redirect(socket, to: Address.localized("/connect?reason=banned"))
 
       action == :home and not socket.assigns.visitor? ->
-        show_chat(socket, "/", stays_behind?(params, previous, "/", socket.assigns))
+        show_chat(socket, "/", stays_behind?(params, previous, "/", catching_up?, socket.assigns))
 
       page = Registry.page(action) ->
         show_page(socket, page, params, address, arrival?)
 
       true ->
         path = canonical_chat_path(action, params)
-        show_chat(socket, path, stays_behind?(params, previous, path, socket.assigns))
+
+        show_chat(
+          socket,
+          path,
+          stays_behind?(params, previous, path, catching_up?, socket.assigns)
+        )
     end
   end
 
   # Whether the chat keeps its place behind the window in front. An address
   # that opens a program (`?open=radio`) leaves the program in front, and so
-  # does the home's address catching up with the conversation already on
-  # screen (`/` becoming `/c/lobby` once the lobby is joined): on a phone only
-  # the front window shows, and a chat brought forward would cover it. Going
-  # to another conversation brings the chat forward.
-  defp stays_behind?(%{"open" => id}, _previous, _path, _assigns),
+  # does the home's address catching up, right after arriving, with the
+  # conversation already on screen (`/` becoming `/c/lobby`): on a phone only
+  # the front window shows, and a chat brought forward would cover it. Any
+  # later move to a conversation is the reader's, and brings the chat forward.
+  defp stays_behind?(%{"open" => id}, _previous, _path, _catching_up?, _assigns),
     do: id in Paths.linkable_windows()
 
-  defp stays_behind?(_params, previous, path, assigns) when is_binary(previous) do
+  defp stays_behind?(_params, previous, path, true, assigns) when is_binary(previous) do
     previous_path = previous |> URI.parse() |> Map.get(:path)
     previous_path in Address.home_paths() and path == Address.chat_path(assigns)
   end
 
-  defp stays_behind?(_params, _previous, _path, _assigns), do: false
+  defp stays_behind?(_params, _previous, _path, _catching_up?, _assigns), do: false
 
   # When the desktop.js starts the chat's LiveSocket (see `lib/site/boot_policy.js`):
   # at once for a member, and for the addresses that are the chat's own or do
