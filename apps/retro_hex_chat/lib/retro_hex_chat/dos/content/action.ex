@@ -856,6 +856,196 @@ defmodule RetroHexChat.Dos.Content.Action do
           dgettext("dos", "Doors need the right colored key.")
         ],
         license: "Shareware (Apogee)"
+      },
+      %{
+        id: "mbash",
+        command: "MBASH",
+        name: "Monster Bash",
+        tagline: dgettext("dos", "A boy with a slingshot against a house full of monsters"),
+        about: [
+          dgettext(
+            "dos",
+            "Johnny Dash sneaks out in his pajamas to free the neighborhood's pets from Count Chuckula's monsters. Armed with a slingshot, he runs and jumps through graveyards and haunted halls, opening cages as he goes."
+          ),
+          dgettext(
+            "dos",
+            "Frank Maddin programmed it, and Apogee published it in 1993. This is the first of its three episodes, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["MBASH"],
+          note: dgettext("dos", "Press a key past the titles for the menu.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Run, jump and duck")},
+          {"Esc", dgettext("dos", "The menu, and quit from there")}
+        ],
+        quit: %{
+          key: nil,
+          action: dgettext("dos", "Press Esc, then Y; Esc closes each ordering screen after it")
+        },
+        tips: [
+          dgettext("dos", "The menu's instructions list every key."),
+          dgettext("dos", "Free every pet in a level before the exit counts."),
+          dgettext("dos", "Its music is AdLib, which this PC lacks; the effects play.")
+        ],
+        license: "Shareware (Apogee)"
+      },
+      %{
+        id: "duke2",
+        command: "DUKE2",
+        name: "Duke Nukem II",
+        tagline: dgettext("dos", "Duke, kidnapped by aliens, shoots his way back to Earth"),
+        about: [
+          dgettext(
+            "dos",
+            "Aliens kidnap Duke in the middle of a TV interview to use his brain in their plan to invade Earth. He breaks out and shoots, jumps and climbs through their bases, collecting weapons and items on the way."
+          ),
+          dgettext(
+            "dos",
+            "Apogee made it in 1993, between the first Duke Nukem and Duke Nukem 3D. This is the shareware episode, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["DUKE2"],
+          note: dgettext("dos", "Press a key past the titles for the main menu.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, look and climb")},
+          {"H", dgettext("dos", "Help, with every key")},
+          {"F1", dgettext("dos", "Options")},
+          {"Esc", dgettext("dos", "Back to the menu")}
+        ],
+        quit: %{
+          key: nil,
+          action:
+            dgettext(
+              "dos",
+              "In the main menu press Q for Quit Game, Enter, then Y; Esc closes the ordering screens"
+            )
+        },
+        tips: [
+          dgettext("dos", "Shoot the boxes: they hide weapons and items."),
+          dgettext("dos", "Press H during play for the controls."),
+          dgettext("dos", "Its music is AdLib, which this PC lacks; the sound effects play.")
+        ],
+        license: "Shareware (Apogee)"
+      },
+      %{
+        id: "hocus",
+        command: "HOCUS",
+        name: "Hocus Pocus",
+        tagline: dgettext("dos", "An apprentice wizard collects crystals to join the Council"),
+        about: [
+          dgettext(
+            "dos",
+            "Hocus, a young wizard, must prove himself to the Council of Wizards by collecting every crystal in each level, with lightning bolts as his weapon and potions to grow stronger. The game is colorful, fast and full of secret passages."
+          ),
+          dgettext(
+            "dos",
+            "Moonlite Software made it, and Apogee published it in 1994. This is the first of its four episodes, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["HOCUS"],
+          note:
+            dgettext(
+              "dos",
+              "The first time, its setup opens: choose Save Settings, and the game starts after it."
+            )
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Walk, jump and enter doors")},
+          {"Esc", dgettext("dos", "Back to the menu")}
+        ],
+        quit: %{
+          key: nil,
+          action:
+            dgettext(
+              "dos",
+              "In the menu press Q for Quit, then Enter; Esc closes the ordering pages after it"
+            )
+        },
+        tips: [
+          dgettext("dos", "The menu's Instructions list every key."),
+          dgettext("dos", "Collect all the crystals: the exit opens only then."),
+          dgettext("dos", "Hidden walls hide secrets; shoot or walk into suspicious spots.")
+        ],
+        license: "Shareware (Moonlite Software, distributed by Apogee)"
+      },
+      %{
+        id: "raptor",
+        command: "RAPTOR",
+        name: "Raptor: Call of the Shadows",
+        tagline: dgettext("dos", "A mercenary fighter pilot in a vertical shooter"),
+        about: [
+          dgettext(
+            "dos",
+            "In Raptor you fly a fighter jet for hire, shooting down waves of enemy planes and ground targets as the landscape scrolls under you. Between missions you spend your earnings on better weapons and shields."
+          ),
+          dgettext(
+            "dos",
+            "Cygnus Studios made it, and Apogee published it in 1994. This is its shareware edition, which Apogee let anyone share."
+          )
+        ],
+        open: %{
+          lines: ["RAPTOR"],
+          note:
+            dgettext(
+              "dos",
+              "The first time, its setup opens: press Enter at every question to keep the keyboard and the Sound Blaster, then Save Settings."
+            )
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Fly")},
+          {"F1", dgettext("dos", "Help, with every key")},
+          {"Esc", dgettext("dos", "Back to the menu")}
+        ],
+        quit: %{
+          key: "↑ ⏎",
+          action:
+            dgettext("dos", "In the main menu, move up to Quit, press Enter, then Enter on Yes")
+        },
+        tips: [
+          dgettext("dos", "Buy shields early: they let you survive the later waves."),
+          dgettext("dos", "Ground targets pay too, not only planes."),
+          dgettext("dos", "Its music needs a MIDI or AdLib card this PC lacks; the effects play.")
+        ],
+        license: "Shareware (Cygnus Studios, distributed by Apogee)"
+      },
+      %{
+        id: "stryker",
+        command: "STRYKER",
+        name: "Major Stryker",
+        tagline: dgettext("dos", "A vertical shooter over fire, ice and alien worlds"),
+        about: [
+          dgettext(
+            "dos",
+            "Major Stryker flies his fighter over a scrolling alien world against waves of enemy ships. Power-ups add guns and shields, and the stages end with big guardians."
+          ),
+          dgettext(
+            "dos",
+            "Allen H. Blum III made it, and Apogee published it in 1993. This is its first episode, which Apogee's license lets anyone share at no charge."
+          )
+        ],
+        open: %{
+          lines: ["STRYKER"],
+          note: dgettext("dos", "Press a key past the titles for the menu.")
+        },
+        keys: [
+          {"← → ↑ ↓", dgettext("dos", "Fly")},
+          {"Esc", dgettext("dos", "Quit, after a Y")}
+        ],
+        quit: %{
+          key: "Esc",
+          action: dgettext("dos", "Press Esc, then Y")
+        },
+        tips: [
+          dgettext("dos", "Collect the power-ups that drift down: they add guns."),
+          dgettext("dos", "The menu explains the other keys."),
+          dgettext("dos", "Its music is AdLib, which this PC lacks.")
+        ],
+        license: "Shareware (Apogee)"
       }
     ]
   end
