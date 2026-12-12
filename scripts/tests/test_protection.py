@@ -58,6 +58,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"Paint", "WordPad", "WineMine", "ReactOS"})
 
+    def test_masks_kolibrios_and_its_programs(self):
+        # The KolibriOS PC's desktop is English: its programs keep their names.
+        _, replacements = protect("Draw in Animage, write in TinyPad, then open RUN on KolibriOS")
+
+        self.assertEqual(set(replacements.values()), {"Animage", "TinyPad", "RUN", "KolibriOS"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

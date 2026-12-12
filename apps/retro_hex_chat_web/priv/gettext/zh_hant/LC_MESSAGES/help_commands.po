@@ -1883,6 +1883,7 @@ msgstr "進入聊天頻道以讀取和傳送訊息。如果該頻道尚不存在
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:34
@@ -1995,6 +1996,7 @@ msgstr "隱藏特定使用者的訊息。被忽略的使用者不會收到通知
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:16
@@ -2534,6 +2536,7 @@ msgstr "根管理員無法透過指令被降級"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:30
@@ -2616,6 +2619,7 @@ msgstr "排程一個指令在延遲後執行,也可選擇以固定間隔重複�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:104
@@ -2801,6 +2805,7 @@ msgstr "子指令"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:7
@@ -5606,6 +5611,7 @@ msgstr "在十六種聊天顏色中,於每邊 32、64 或 128 像素的格線上
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
@@ -5670,6 +5676,7 @@ msgstr "使用鉛筆、線條、矩形、橢圓、填滿和橡皮擦,並支援�
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
@@ -5775,6 +5782,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
@@ -5820,3 +5828,34 @@ msgstr "開啟 ReactOS 視窗,若視窗已開啟,則將其帶到最前面——�
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Spider Solitaire and Minesweeper"
 msgstr "玩 Solitaire、Spider Solitaire 和 踩地雷"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/kolibrios"
+msgstr "/kolibrios"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Draw in Animage, write in TinyPad and play MP3 files with sound"
+msgstr "在 Animage 繪圖、在 TinyPad 編寫文件,還能播放 MP3 檔案並聽到聲音"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS PC: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
+msgstr "開啟 KolibriOS 電腦:一個小巧的免費系統,桌面、遊戲和程式全都裝得進一張軟碟,直接在你的瀏覽器中開機。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "開啟 KolibriOS 視窗,若視窗已開啟,則會將它移到最前面——與「開始」>「附屬應用程式」> KolibriOS 開啟的是同一個視窗。開啟電腦會在獨立的瀏覽器分頁中啟動它。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Tetris, Snake, FreeCell, Minesweeper, Pong and more"
+msgstr "玩 Tetris、Snake、FreeCell、踩地雷、Pong 等遊戲"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Watch plasma, fireworks and 3D demos"
+msgstr "觀看電漿、煙火和 3D 展示"

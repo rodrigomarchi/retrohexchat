@@ -492,6 +492,7 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:95
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
@@ -3446,6 +3447,7 @@ msgstr "填滿：填滿所有相連且顏色相同的像素"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
@@ -3723,6 +3725,7 @@ msgid "Each program downloads the first time it is used, so its first start take
 msgstr "每個程序在第一次使用時都會下載,所以其第一次啓動需要更長的時間"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
@@ -3749,6 +3752,7 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU 打開 PC 上的程序菜單"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
@@ -3775,6 +3779,7 @@ msgid "Nothing is saved: what you write on the PC is lost when its tab is closed
 msgstr "無保存:當個人電腦標籤關閉或個人電腦重新啓動時,您在個人電腦上寫的東西丟失"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
@@ -3791,6 +3796,7 @@ msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your brow
 msgstr "DOS Express是一款將自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS)放在您的瀏覽器中:DOS程序,遊戲,編輯和編程語言如Free Pascal,C帶有DJGP,BASIC和組裝. 從啓動打開窗口 > Accessories > DOS Express,桌面上的Accessories文件夾,或輸入/dos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
@@ -3802,12 +3808,14 @@ msgid "When somebody opens the PC, the #dos channel hears about it, once in a wh
 msgstr "When somebody opens the PC, the #dos channel hears about it, once in a while"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "開啟電腦"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
@@ -3819,6 +3827,7 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "窗口解釋 DOS 和 FreeDOS , 個人電腦如何在瀏覽器中運行, 以及它爲什麼安全, 在提示時的最初步驟; 其其他標籤按類型列出程序, 點擊一個選項顯示其工作表: 它是什麼, 啓動它的命令, 它的密鑰以及如何離開它"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
@@ -3829,6 +3838,7 @@ msgstr "電腦上有什麼"
 msgid "Every program may be shared at no charge: most are free software, and the classic games are freeware or shareware their owners let anyone pass on. The licences and sources are linked from the window and from the PC's tab"
 msgstr "每個程序都可以免費共享:大多數是免費軟件,經典遊戲是免費軟件或共享軟件,其所有者讓任何人通過. 許可證和來源由窗口和PC標籤鏈接"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
@@ -3839,6 +3849,7 @@ msgstr "點一下畫面,你的滑鼠就會控制這台電腦的指標;按 Esc �
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del 是分頁工具列中的一個按鈕,因為瀏覽器會保留那些按鍵"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
@@ -3883,3 +3894,48 @@ msgstr "這個視窗會說明 ReactOS、這台電腦如何在你的瀏覽器中�
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
 msgstr "當有人開啟這台電腦時,#reactos 頻道偶爾會收到通知"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys: on KolibriOS it opens the process list"
+msgstr "Ctrl+Alt+Del 是這個分頁工具列中的按鈕,因為瀏覽器會保留那些按鍵:在 KolibriOS 上,它會開啟處理程序清單"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
+msgstr "KolibriOS 是自由軟體:這張軟碟是專案自己的,只是拿掉了幾個無法顯示授權條款的檔案。它的授權條款與原始碼,都可以從視窗以及這台 PC 的分頁中連結到"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Restart boots the PC again from its floppy; click it twice to confirm"
+msgstr "重新啟動 會讓這台 PC 從它的軟碟再開機一次;按兩下即可確認"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, right in your browser: its games, demos, paint program, text editor, music players and system tools, all on one floppy. Open its window from Start > Accessories > KolibriOS, the Accessories folder on the desktop, or by typing /kolibrios."
+msgstr "KolibriOS 這台 PC 會在你的瀏覽器裡直接開機進入 KolibriOS,一個以組合語言寫成的小型自由作業系統:它的遊戲、展示、小畫家、文字編輯器、音樂播放器和系統工具,全都在同一張軟碟上。你可以從「開始」>「附屬應用程式」>KolibriOS、桌面上的「附屬應用程式」資料夾開啟它的視窗,或是輸入 /kolibrios。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The Menu button at the PC's bottom left opens the menu of its programs; Win+R opens RUN, where a program's path starts it"
+msgstr "這台 PC 左下角的「選單」按鈕會開啟它的程式選單;Win+R 會開啟 RUN,在其中輸入程式的路徑就能執行它"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
+msgstr "這台 PC 每次都從它的軟碟開機:設定畫面會等待五秒,然後出現桌面,全部大約十五秒"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
+msgstr "這台 PC 有聲音:KolibriOS 驅動它的 Sound Blaster 音效卡,它的音樂播放器也會發出聲音"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
+msgstr "這個視窗會說明 KolibriOS、這台 PC 如何在你的瀏覽器中執行、為什麼它是安全的,以及它桌面上的入門步驟;其他分頁依類型列出程式,點一下就會顯示該程式的說明頁:它是什麼、在選單中的位置、它的按鍵,以及如何關閉它"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
+msgstr "有人開啟這台 PC 時,#kolibrios 頻道偶爾會收到通知"

@@ -494,6 +494,7 @@ msgstr "Разделы"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:95
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
@@ -3547,6 +3548,7 @@ msgstr "Заливка: закрашивает все соприкасающие
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
@@ -3824,6 +3826,7 @@ msgid "Each program downloads the first time it is used, so its first start take
 msgstr "Каждая программа загружается с первого раза, поэтому ее первый запуск занимает больше времени."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
@@ -3850,6 +3853,7 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU открывает меню программ на ПК"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
@@ -3876,6 +3880,7 @@ msgid "Nothing is saved: what you write on the PC is lost when its tab is closed
 msgstr "Ничто не сохраняется: то, что вы пишете на ПК, теряется при закрытии вкладки или перезапуске ПК."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
@@ -3892,6 +3897,7 @@ msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your brow
 msgstr "DOS Prompt - это ПК, который загружает FreeDOS, бесплатный DOS, прямо в вашем браузере: программы DOS, игры, редакторы и языки программирования, такие как Free Pascal, C с DJGPP, BASIC и сборка. Откройте окно «Пуск» Accessories > DOS Prompt, папка Accessories на рабочем столе или путем ввода /dos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
@@ -3903,12 +3909,14 @@ msgid "When somebody opens the PC, the #dos channel hears about it, once in a wh
 msgstr "Когда кто-то открывает ПК, канал #dos время от времени слышит об этом."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "Открыть ПК"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
@@ -3920,6 +3928,7 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "Окно объясняет DOS и FreeDOS, как работает компьютер в вашем браузере и почему он безопасен, и первые шаги в подсказке; другие вкладки перечисляют программы по видам, а щелчок по одному показывает его лист: что это такое, команда, которая его запускает, его ключи и как его покинуть."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
@@ -3930,6 +3939,7 @@ msgstr "Что находится на PC"
 msgid "Every program may be shared at no charge: most are free software, and the classic games are freeware or shareware their owners let anyone pass on. The licences and sources are linked from the window and from the PC's tab"
 msgstr "Каждая программа может использоваться бесплатно: большинство из них являются бесплатными программами, а классические игры являются бесплатными или их владельцы позволяют кому-либо передавать их. Лицензии и источники связаны из окна и со вкладки ПК."
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
@@ -3940,6 +3950,7 @@ msgstr "Щёлкните по экрану, и ваша мышь начнёт д
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del — это кнопка на панели инструментов вкладки, поскольку браузер оставляет эти клавиши за собой"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
@@ -3984,3 +3995,48 @@ msgstr "В окне рассказывается о ReactOS, о том, как �
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
 msgstr "Когда кто-нибудь открывает ПК, канал #reactos время от времени узнаёт об этом"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys: on KolibriOS it opens the process list"
+msgstr "Ctrl+Alt+Del — это кнопка на панели инструментов вкладки: браузер сам занимает эти клавиши, поэтому в KolibriOS она открывает список процессов"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
+msgstr "KolibriOS — свободное программное обеспечение: дискета принадлежит самому проекту, из неё убрано лишь несколько файлов, лицензию на которые показать не удалось. Лицензии и исходный код доступны по ссылкам в окне и на вкладке ПК"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Restart boots the PC again from its floppy; click it twice to confirm"
+msgstr "Кнопка «Перезагрузить» заново запускает ПК с его дискеты; нажмите её дважды для подтверждения"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, right in your browser: its games, demos, paint program, text editor, music players and system tools, all on one floppy. Open its window from Start > Accessories > KolibriOS, the Accessories folder on the desktop, or by typing /kolibrios."
+msgstr "ПК KolibriOS загружает KolibriOS — крошечную свободную операционную систему, написанную на языке ассемблера, прямо в вашем браузере: её игры, демо, программа для рисования, текстовый редактор, музыкальные проигрыватели и системные инструменты собраны на одной дискете. Откройте её окно через Пуск > Стандартные > KolibriOS, через папку «Стандартные» на рабочем столе или введя /kolibrios."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The Menu button at the PC's bottom left opens the menu of its programs; Win+R opens RUN, where a program's path starts it"
+msgstr "Кнопка «Меню» в левом нижнем углу ПК открывает меню его программ; Win+R открывает RUN, где путь к программе запускает её"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
+msgstr "ПК каждый раз загружается со своей дискеты: пять секунд ждёт экран настроек, затем появляется рабочий стол, всего около пятнадцати секунд"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
+msgstr "У ПК есть звук: KolibriOS управляет его картой Sound Blaster, а музыкальные проигрыватели играют вслух"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
+msgstr "В окне рассказано о KolibriOS, о том, как ПК работает в вашем браузере и почему это безопасно, а также о первых шагах на его рабочем столе; на других вкладках программы перечислены по видам, а щелчок по программе показывает её карточку: что это такое, где она находится в меню, её клавиши и как её закрыть"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
+msgstr "Когда кто-нибудь открывает ПК, канал #kolibrios время от времени узнаёт об этом"

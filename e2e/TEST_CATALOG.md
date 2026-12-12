@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **300 spec files** under `e2e/tests/`.
-- **812 Playwright `test()` cases**.
-- **753 documented flows**, 752 done, 1 not done.
+- **301 spec files** under `e2e/tests/`.
+- **817 Playwright `test()` cases**.
+- **758 documented flows**, 757 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -986,9 +986,9 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW32 | A trusted terminal set to Auto-login is signed in by the first page it opens after the browser restarts, with no sign-in window or form in between; Log out keeps it out until the browser closes; Log in beside a remembered nickname works before the chat's socket has joined — on a desktop and on a phone | `tests/trusted-terminal-return.spec.ts` | done |
 | PW33 | The public Spaces page shows the world in real pictures — the island, the Construct, the Game Room, the Office and the character creator — on a desktop and a phone, and its way in takes a visitor through creating an account straight into the #lobby Space, put in the channel on arrival | `tests/spaces-page.spec.ts` | done |
 | PW34 | A member's way in on the Spaces page opens the #lobby Space in a tab of its own, and the features window and the home page lead to the Spaces page | `tests/spaces-page.spec.ts` | done |
-| PW40 | /paint, /ascii-art, /radio, /dos and /reactos show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
+| PW40 | /paint, /ascii-art, /radio, /dos, /reactos and /kolibrios show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
 | PW41 | A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop | `tests/accessory-pages.spec.ts` | done |
-| PW42 | /dos and /reactos fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
+| PW42 | /dos, /reactos and /kolibrios fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 
@@ -1020,6 +1020,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC26 | A visitor who picks Start > Accessories > ReactOS is asked to register | `tests/reactos.spec.ts` | done |
 | AC27 | On a phone the ReactOS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=reactos) leaves it in front of the chat | `tests/reactos.spec.ts` | done |
 | AC28 | ReactOS explains itself in tabs (ReactOS, How it works, First steps) and lists its programs by category as cards with pictures; a card opens the program's sheet in the same tab (where it is in the Start menu, its Run command, how to close it) and Back returns to the cards; the same on a phone | `tests/reactos.spec.ts` | done |
+| AC29 | KolibriOS opens from Start > Accessories, from /kolibrios, from the Accessories folder on the desktop and from a link (?open=kolibrios), with the PC's desktop and Open the PC in view | `tests/kolibrios.spec.ts` | done |
+| AC30 | Open the PC opens the KolibriOS PC on the static host in a tab of its own (through /play/kolibrios); the PC never runs in the chat's page | `tests/kolibrios.spec.ts` | done |
+| AC31 | A visitor who picks Start > Accessories > KolibriOS is asked to register | `tests/kolibrios.spec.ts` | done |
+| AC32 | On a phone the KolibriOS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=kolibrios) leaves it in front of the chat | `tests/kolibrios.spec.ts` | done |
+| AC33 | KolibriOS explains itself in tabs (KolibriOS, How it works, First steps) and lists its programs by category (Games, Demos, Accessories, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is in the menu, its RUN path, how to close it) and Back returns to the cards; the same on a phone | `tests/kolibrios.spec.ts` | done |
 
 ### Dialog Gallery
 

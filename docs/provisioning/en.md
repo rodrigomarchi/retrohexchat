@@ -548,6 +548,17 @@ included, is joined explicitly.
 /topic ReactOS — a free Windows-like PC in your browser: https://retrohexchat.app/?open=reactos or type /reactos. Solitaire, Paint, WordPad and screen savers. Whoever switches it on is announced here.
 /mode +tn
 
+# #kolibrios — the KolibriOS PC, a whole system on one floppy in the browser
+# (Start > Accessories, or /kolibrios). A tech room, as #dos: KolibriOS itself,
+# assembly language and tiny systems. Pixel says in it whoever switches the PC
+# on, once in a while per person, and the day in the daily digest.
+/join #kolibrios
+/cs register
+/cs language en
+/cs category tech
+/topic KolibriOS — a whole system on one floppy, in your browser: https://retrohexchat.app/?open=kolibrios or type /kolibrios. Tetris, demos, Animage and TinyPad. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -632,6 +643,7 @@ included, is joined explicitly.
 /bot join Brutus #scummvm-soltys
 /bot join Brutus #dos
 /bot join Brutus #reactos
+/bot join Brutus #kolibrios
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -748,13 +760,13 @@ included, is joined explicitly.
 
 /bot join Wanda #trivia
 
-# ── Pixel — #arcade, #retro, #dos, #reactos and the arcade rooms ──
+# ── Pixel — #arcade, #retro, #dos, #reactos, #kolibrios and the arcade rooms ──
 # game_announce on gives Pixel the `game` capability: whoever starts an arcade
 # game is said under its name in that game's room and in #arcade, and each
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos and #reactos only who switched each PC on.
+# in #dos, #reactos and #kolibrios only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -797,6 +809,7 @@ included, is joined explicitly.
 /bot join Pixel #scummvm-soltys
 /bot join Pixel #dos
 /bot join Pixel #reactos
+/bot join Pixel #kolibrios
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1303,6 +1316,24 @@ included, is joined explicitly.
 /bot art Pixel #reactos 15 |\c15,01 a free system for Windows programs \o
 /bot art Pixel #reactos 16 |\c14,01/reactos · Solitaire, Paint, WordPad\o
 /bot art Pixel #reactos 17 |\c01,01                                    \o
+
+/bot art Pixel #kolibrios 1 |\c01,01                                    \o
+/bot art Pixel #kolibrios 2 |\c01,01    \c02,02                            \c01,01    \o
+/bot art Pixel #kolibrios 3 |\c01,01    \c02,02    \c15,15            \c14,14  \c15,15      \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 4 |\c01,01    \c02,02    \c15,15            \c14,14  \c15,15      \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 5 |\c01,01    \c02,02                            \c01,01    \o
+/bot art Pixel #kolibrios 6 |\c01,01    \c02,02    \c00,00                    \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 7 |\c01,01    \c02,02    \c00,00  \c11,11    \c00,00        \c09,09    \c00,00  \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 8 |\c01,01    \c02,02    \c00,00    \c11,11    \c03,03    \c09,09    \c04,04  \c00,00  \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 9 |\c01,01    \c02,02    \c00,00      \c03,03      \c00,00        \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 10 |\c01,01    \c02,02    \c00,00    \c03,03  \c00,00              \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 11 |\c01,01    \c02,02    \c00,00                    \c02,02    \c01,01    \o
+/bot art Pixel #kolibrios 12 |\c01,01    \c02,02                            \c01,01    \o
+/bot art Pixel #kolibrios 13 |\c01,01                                    \o
+/bot art Pixel #kolibrios 14 |\c11,01     KOLIBRIOS IN YOUR BROWSER      \o
+/bot art Pixel #kolibrios 15 |\c15,01    a whole system on one floppy    \o
+/bot art Pixel #kolibrios 16 |\c14,01/kolibrios · Tetris, demos, Animage \o
+/bot art Pixel #kolibrios 17 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

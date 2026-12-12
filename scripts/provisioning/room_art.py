@@ -289,6 +289,27 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "a free system for Windows programs"),
         text("D", "/reactos · Solitaire, Paint, WordPad"),
     )),
+    # KolibriOS: a navy floppy, its silver shutter at the top and on its
+    # label a hummingbird (a kolibri) with a red beak.
+    "#kolibrios": ("Pixel", picture(
+        pixels([
+            "..BBBBBBBBBBBBBB..",
+            "..BBSSSSSSDSSSBB..",
+            "..BBSSSSSSDSSSBB..",
+            "..BBBBBBBBBBBBBB..",
+            "..BBWWWWWWWWWWBB..",
+            "..BBWCCWWWWLLWBB..",
+            "..BBWWCCGGLLRWBB..",
+            "..BBWWWGGGWWWWBB..",
+            "..BBWWGWWWWWWWBB..",
+            "..BBWWWWWWWWWWBB..",
+            "..BBBBBBBBBBBBBB..",
+        ]),
+        blank(),
+        text("C", "KOLIBRIOS IN YOUR BROWSER"),
+        text("S", "a whole system on one floppy"),
+        text("D", "/kolibrios · Tetris, demos, Animage"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

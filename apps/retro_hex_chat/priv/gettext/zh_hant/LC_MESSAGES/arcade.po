@@ -707,7 +707,7 @@ msgid "You must be registered to play arcade games"
 msgstr "你必須先註冊才能玩街機遊戲"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
-#: lib/retro_hex_chat/pcs/digest.ex:66
+#: lib/retro_hex_chat/pcs/digest.ex:77
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -1631,7 +1631,7 @@ msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
 
-#: lib/retro_hex_chat/pcs/announcer.ex:41
+#: lib/retro_hex_chat/pcs/announcer.ex:42
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the DOS PC"
 msgstr "%{nickname} 打開了 DOS 個人電腦"
@@ -1642,7 +1642,7 @@ msgid "Yesterday, the DOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
 msgstr[0] "昨天,DOS個人電腦被%{players}開機%{count}次."
 
-#: lib/retro_hex_chat/pcs/announcer.ex:44
+#: lib/retro_hex_chat/pcs/announcer.ex:45
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the ReactOS PC"
 msgstr "%{nickname} 開啟了 ReactOS PC"
@@ -1652,3 +1652,14 @@ msgstr "%{nickname} 開啟了 ReactOS PC"
 msgid "Yesterday, the ReactOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the ReactOS PC was switched on %{count} times by %{players}."
 msgstr[0] "昨天,ReactOS PC 被 %{players} 開啟了 %{count} 次。"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:48
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the KolibriOS PC"
+msgstr "%{nickname} 開啟了 KolibriOS 電腦"
+
+#: lib/retro_hex_chat/pcs/digest.ex:66
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the KolibriOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}."
+msgstr[0] "昨天,KolibriOS 電腦被 %{players} 開啟了 %{count} 次。"

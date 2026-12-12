@@ -613,6 +613,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-kolibrios",
+        title: "KolibriOS",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "kolibrios",
+          "/kolibrios",
+          "kolibri",
+          dgettext("help", "floppy"),
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_kolibrios,
+        description:
+          dgettext(
+            "help",
+            "A PC running KolibriOS, a whole desktop system on one floppy, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-hex-radio",
         title: "Hex Radio",
         category: dgettext("help", "User Interface"),

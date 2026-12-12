@@ -1887,6 +1887,7 @@ msgstr "Entra en un canal de chat para leer y enviar mensajes. Si el canal aún 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:34
@@ -1999,6 +2000,7 @@ msgstr "Oculta los mensajes de un usuario concreto. El usuario ignorado no recib
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:16
@@ -2540,6 +2542,7 @@ msgstr "Los administradores raíz no pueden ser degradados mediante comandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:30
@@ -2622,6 +2625,7 @@ msgstr "Programa un comando para que se ejecute tras una espera, repitiéndose o
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:104
@@ -2807,6 +2811,7 @@ msgstr "Subcomandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:7
@@ -5641,6 +5646,7 @@ msgstr "Dibuja sobre una cuadrícula de 32, 64 o 128 píxeles por lado en los di
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
@@ -5705,6 +5711,7 @@ msgstr "Usa un lápiz, líneas, rectángulos, elipses, un relleno y un borrador,
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
@@ -5810,6 +5817,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "Escribir programas en Free Pascal, C, BASIC o ensamblar y ejecutarlos en el lugar"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
@@ -5855,3 +5863,34 @@ msgstr "Abre la ventana de ReactOS, o la trae al frente si ya está abierta; es 
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Spider Solitaire and Minesweeper"
 msgstr "Juega a Solitaire, Spider, Solitaire y Buscaminas"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/kolibrios"
+msgstr "/kolibrios"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Draw in Animage, write in TinyPad and play MP3 files with sound"
+msgstr "Dibuja en Animage, escribe en TinyPad y reproduce archivos MP3 con sonido"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS PC: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
+msgstr "Abre el PC KolibriOS: un pequeño sistema gratuito cuyo escritorio, juegos y programas caben en un solo disquete y arranca en tu navegador."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Abre la ventana de KolibriOS, o la trae al frente si ya está abierta; es la misma ventana que abre Inicio > Accesorios > KolibriOS. Abrir el PC lo inicia en una pestaña propia del navegador."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Tetris, Snake, FreeCell, Minesweeper, Pong and more"
+msgstr "Juega a Tetris, Snake, FreeCell, Buscaminas, Pong y más"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Watch plasma, fireworks and 3D demos"
+msgstr "Mira demos de plasma, fuegos artificiales y 3D"

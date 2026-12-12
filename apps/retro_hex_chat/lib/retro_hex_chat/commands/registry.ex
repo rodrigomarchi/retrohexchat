@@ -55,6 +55,7 @@ defmodule RetroHexChat.Commands.Registry do
     "radio" => RetroHexChat.Commands.Handlers.Radio,
     "dos" => RetroHexChat.Commands.Handlers.Dos,
     "reactos" => RetroHexChat.Commands.Handlers.Reactos,
+    "kolibrios" => RetroHexChat.Commands.Handlers.Kolibrios,
     "setmotd" => RetroHexChat.Commands.Handlers.SetMotd,
     "setwelcome" => RetroHexChat.Commands.Handlers.SetWelcome,
     "slow" => RetroHexChat.Commands.Handlers.Slow,

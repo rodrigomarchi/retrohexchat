@@ -62,6 +62,17 @@ defmodule RetroHexChat.Pcs.Digest do
     )
   end
 
+  def line(:kolibrios, %{boots: boots, people: people}) do
+    dngettext(
+      "arcade",
+      "Yesterday, the KolibriOS PC was switched on once by %{players}.",
+      "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}.",
+      boots,
+      count: boots,
+      players: players(people)
+    )
+  end
+
   defp players(people),
     do: dngettext("arcade", "%{count} player", "%{count} players", people, count: people)
 end

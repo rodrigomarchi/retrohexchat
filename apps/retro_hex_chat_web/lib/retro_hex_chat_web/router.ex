@@ -67,6 +67,7 @@ defmodule RetroHexChatWeb.Router do
         live "/radio", DesktopLive, :radio
         live "/dos", DesktopLive, :dos
         live "/reactos", DesktopLive, :reactos
+        live "/kolibrios", DesktopLive, :kolibrios
         live "/mirc-commands", DesktopLive, :mirc_commands
         live "/mirc-online", DesktopLive, :mirc_online
         live "/irc-chat", DesktopLive, :irc_chat
@@ -169,10 +170,11 @@ defmodule RetroHexChatWeb.Router do
     # `arcade` is a reserved word inside the game namespace, not a game id.
     get "/play/arcade/:game", ArcadeGameController, :show
 
-    # The desktop PCs' addresses, declared before `live "/play/:game"`: `dos`
-    # and `reactos` are not Retro Games.
+    # The desktop PCs' addresses, declared before `live "/play/:game"`: `dos`,
+    # `reactos` and `kolibrios` are not Retro Games.
     get "/play/dos", PcController, :dos
     get "/play/reactos", PcController, :reactos
+    get "/play/kolibrios", PcController, :kolibrios
 
     # `/chat`, which bookmarks, notifications and share cards still carry:
     # answered with a permanent redirect to the desktop's home or a channel's

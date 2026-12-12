@@ -732,6 +732,21 @@
         />
       </.desktop_window>
 
+      <%!-- KolibriOS — server-managed: what the PC is, and the link that
+          opens it in a tab of its own. --%>
+      <.desktop_window
+        :if={"kolibrios" in @open_windows}
+        {WindowRegistry.attrs("kolibrios")}
+        body_class="flex min-h-0 flex-col p-0"
+        data-testid="kolibrios-window"
+      >
+        <.live_component
+          module={RetroHexChatWeb.ChatLive.Components.KolibriosWindow}
+          id={RetroHexChatWeb.ChatLive.Components.KolibriosWindow.id()}
+          session={@session}
+        />
+      </.desktop_window>
+
       <%!-- Timers — server-managed: closing unmounts the island (draft state
           resets by design); reopening mounts a fresh one. --%>
       <.desktop_window

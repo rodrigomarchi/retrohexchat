@@ -1,0 +1,37 @@
+<h1 id="kolibrios-heading" class="text-lg font-bold mb-retro-8 text-text">
+  {dgettext("landing", "KolibriOS online: a whole system on one floppy, in your browser")}
+</h1>
+<p class="text-sm max-w-3xl mb-retro-12">
+  {dgettext(
+    "landing",
+    "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
+  )}
+  {dgettext(
+    "landing",
+    "Its desktop, its games, its demos and its programs all fit on one 1.44 MB floppy: play Tetris or Snake, watch the plasma and 3D demos, draw in Animage, write in TinyPad."
+  )}
+  {dgettext(
+    "landing",
+    "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+  )}
+</p>
+
+<div class="flex flex-wrap items-center gap-retro-8 mb-retro-12" data-testid="kolibrios-actions">
+  <.button patch={@open_path} class="font-bold" data-testid="kolibrios-open">
+    <:icon><Icons.icon_kolibrios class="h-4 w-4" /></:icon>
+    {dgettext("landing", "Open KolibriOS")}
+  </.button>
+  <.button variant="outline" patch={@help["ui-kolibrios"].path} data-testid="kolibrios-how">
+    <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+    {dgettext("landing", "How it works")}
+  </.button>
+</div>
+
+<.inset tone="screen" class="p-1">
+  <.screenshot
+    {@shots["kolibrios"]}
+    alt={dgettext("landing", "The KolibriOS window on the chat's desktop")}
+    sizes="(min-width: 900px) 880px, 100vw"
+    main
+  />
+</.inset>

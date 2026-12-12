@@ -340,6 +340,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.ReactosWindow,
         opener: "open_reactos",
         geometry: geometry(160, 50, 900, 640, 420, 420)
+      ),
+      window("kolibrios", "KolibriOS", :icon_kolibrios,
+        island: Components.KolibriosWindow,
+        opener: "open_kolibrios",
+        geometry: geometry(180, 60, 900, 640, 420, 420)
       )
     ]
   end

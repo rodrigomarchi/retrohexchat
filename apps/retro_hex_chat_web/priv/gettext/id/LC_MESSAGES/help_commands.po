@@ -1885,6 +1885,7 @@ msgstr "Masuk ke kanal obrolan untuk membaca dan mengirim pesan. Jika kanal belu
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:34
@@ -1997,6 +1998,7 @@ msgstr "Sembunyikan pesan dari pengguna tertentu. Pengguna yang diabaikan tidak 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:16
@@ -2536,6 +2538,7 @@ msgstr "Admin root tidak dapat diturunkan melalui perintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:30
@@ -2618,6 +2621,7 @@ msgstr "Jadwalkan perintah agar dijalankan setelah jeda waktu, dengan opsi berul
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:104
@@ -2805,6 +2809,7 @@ msgstr "Subperintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:7
@@ -5620,6 +5625,7 @@ msgstr "Menggambar pada kisi dengan sisi 32, 64, atau 128 piksel dalam enam bela
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
@@ -5684,6 +5690,7 @@ msgstr "Gunakan pensil, garis, persegi panjang, elips, isi, dan penghapus, denga
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
@@ -5789,6 +5796,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "Tulis program dalam Free Pascal, C, BASIC atau perakitan dan jalankan mereka di tempat"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
@@ -5834,3 +5842,34 @@ msgstr "Membuka jendela ReactOS, atau memunculkannya ke depan jika sudah terbuka
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Spider Solitaire and Minesweeper"
 msgstr "Mainkan Solitaire, Spider Solitaire, dan Minesweeper"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/kolibrios"
+msgstr "/kolibrios"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Draw in Animage, write in TinyPad and play MP3 files with sound"
+msgstr "Gambar di Animage, tulis di TinyPad, dan putar berkas MP3 dengan suara"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS PC: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
+msgstr "Membuka PC KolibriOS: sistem mungil gratis yang desktop, permainan, dan programnya semua muat dalam satu disket, berjalan langsung di peramban Anda."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Membuka jendela KolibriOS, atau memunculkannya ke depan jika sudah terbuka — jendela yang sama dengan yang dibuka oleh Start > Accessories > KolibriOS. Buka PC menjalankannya di tab peramban tersendiri."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Tetris, Snake, FreeCell, Minesweeper, Pong and more"
+msgstr "Mainkan Tetris, Snake, FreeCell, Minesweeper, Pong, dan lainnya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Watch plasma, fireworks and 3D demos"
+msgstr "Tonton demo plasma, kembang api, dan 3D"

@@ -1883,6 +1883,7 @@ msgstr "チャットチャンネルに参加して、メッセージの閲覧と
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:34
@@ -1995,6 +1996,7 @@ msgstr "特定のユーザーからのメッセージを非表示にします。
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:21
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:16
@@ -2534,6 +2536,7 @@ msgstr "ルート管理者はコマンドで降格できません"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:90
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_motd.html.heex:30
@@ -2616,6 +2619,7 @@ msgstr "一定時間後に実行するコマンドを予約し、必要に応じ
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_mode.html.heex:104
@@ -2801,6 +2805,7 @@ msgstr "サブコマンド"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_join.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kick.html.heex:8
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_knock.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_lfg.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_list.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_me.html.heex:7
@@ -5603,6 +5608,7 @@ msgstr "チャットの16色を使って、32、64、128ピクセル四方のグ
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
@@ -5667,6 +5673,7 @@ msgstr "鉛筆、直線、四角形、楕円、塗りつぶし、消しゴムを
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
@@ -5772,6 +5779,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "無料のパスカル、C、BASIC、アセンブリでプログラムを作成し、現場で実行します。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
@@ -5817,3 +5825,34 @@ msgstr "ReactOS ウィンドウを開きます。すでに開いている場合�
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Spider Solitaire and Minesweeper"
 msgstr "Solitaire、スパイダー、Solitaire、マインスイーパ で遊べます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/kolibrios"
+msgstr "/kolibrios"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Draw in Animage, write in TinyPad and play MP3 files with sound"
+msgstr "Animage で絵を描き、TinyPad で文章を書き、MP3 ファイルを音付きで再生できます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS PC: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
+msgstr "KolibriOS PC を開きます。デスクトップもゲームもプログラムもすべてフロッピーディスク 1 枚に収まる、小さな無料のシステムで、ブラウザー上で起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "KolibriOS ウィンドウを開きます。すでに開いている場合は最前面に表示します。スタート > アクセサリ > KolibriOS から開くのと同じウィンドウです。「PC を開く」を押すと、専用のブラウザータブで起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Tetris, Snake, FreeCell, Minesweeper, Pong and more"
+msgstr "テトリス、スネーク、フリーセル、マインスイーパ、ポンなどを遊べます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Watch plasma, fireworks and 3D demos"
+msgstr "プラズマ、花火、3Dデモを見る"

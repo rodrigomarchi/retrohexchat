@@ -459,6 +459,23 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the ReactOS PC, a free Windows-like system in your browser.")
       },
       %{
+        id: "cmd-kolibrios",
+        title: "/kolibrios",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: [
+          "kolibrios",
+          "kolibri",
+          dgettext("help", "retro PC"),
+          dgettext("help", "floppy")
+        ],
+        icon: :icon_kolibrios,
+        description:
+          dgettext(
+            "help",
+            "Open the KolibriOS PC, a whole desktop system on one floppy, in your browser."
+          )
+      },
+      %{
         id: "cmd-popups",
         title: "/popups",
         category: dgettext("help", "Automation"),

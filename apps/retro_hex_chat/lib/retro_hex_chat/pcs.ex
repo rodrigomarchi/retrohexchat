@@ -2,7 +2,8 @@ defmodule RetroHexChat.Pcs do
   @moduledoc """
   The desktop's PCs: emulated computers that boot a whole operating system in
   the browser (the v86 emulator), served from the static host beside the
-  arcade games — the DOS Prompt (FreeDOS) and ReactOS. The server's part is
+  arcade games — the DOS Prompt (FreeDOS), ReactOS and
+  KolibriOS. The server's part is
   small: who may switch one on (registered nicknames), where each lives, and
   the record of each boot, which the PC's own channel hears about.
   """
@@ -15,14 +16,16 @@ defmodule RetroHexChat.Pcs do
   alias RetroHexChat.Repo
   alias RetroHexChat.Services.Queries, as: ServiceQueries
 
-  @type pc :: :dos | :reactos
+  @type pc :: :dos | :reactos | :kolibrios
 
   # Each PC: its folder on the static host (also its licence file's name) and
   # the channel that hears who switched it on.
   @pcs [
     dos: %{dir: "freedos", channel: "#dos"},
-    reactos: %{dir: "reactos", channel: "#reactos"}
+    reactos: %{dir: "reactos", channel: "#reactos"},
+    kolibrios: %{dir: "kolibrios", channel: "#kolibrios"}
   ]
+  @pc_names Keyword.keys(@pcs)
 
   # A boot this soon after the same person's last one of the same PC is the
   # same sitting: a double click, a tab opened right after the window.
@@ -30,7 +33,7 @@ defmodule RetroHexChat.Pcs do
 
   @doc "Every PC, in the order they are listed."
   @spec pcs() :: [pc()]
-  def pcs, do: Keyword.keys(@pcs)
+  def pcs, do: @pc_names
 
   @doc """
   Record that a registered nickname switched `pc` on, and enqueue — in the
@@ -40,7 +43,7 @@ defmodule RetroHexChat.Pcs do
   `{:error, :not_registered}`.
   """
   @spec boot(pc(), integer() | nil) :: {:ok, Boot.t()} | {:error, :not_registered | term()}
-  def boot(pc, user_id) when is_map_key(%{dos: 1, reactos: 1}, pc) do
+  def boot(pc, user_id) when pc in @pc_names do
     if ServiceQueries.registered_id?(user_id),
       do: Repo.transaction(fn -> record_boot(pc, user_id) end),
       else: {:error, :not_registered}

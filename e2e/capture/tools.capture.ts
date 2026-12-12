@@ -1,11 +1,12 @@
 /**
  * Captures the pictures of the public pages of Hex Paint (`/paint`), ASCII
- * Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`) and
- * ReactOS (`/reactos`): each program open on the desktop with something made
+ * Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`),
+ * ReactOS (`/reactos`) and KolibriOS (`/kolibrios`): each program open on the desktop with something made
  * in it, the channel those things were posted to, the radio playing with its
  * equalizer open, the DOS PC at its prompt, in a game, in Free Pascal's IDE
  * and in OpenGEM, and the ReactOS PC at its desktop, in Solitaire, in Paint
- * and showing a screen saver.
+ * and showing a screen saver, and the KolibriOS PC at its desktop and with
+ * games, demos and accessories open.
  *
  *   make tools.shots
  *
@@ -26,9 +27,10 @@
  *
  * The ReactOS window shows the PC's desktop (`reactos_screen`), which the
  * app reads at compile time: its first capture is `-g "ReactOS PC"`, then
- * `-g "ReactOS page"` once the app knows it.
+ * `-g "ReactOS page"` once the app knows it; the same for KolibriOS
+ * (`kolibrios_screen`, `-g "KolibriOS PC"`, then `-g "KolibriOS page"`).
  *
- * The DOS and ReactOS PCs are the real builds of `../retro-wasm-builder`, which must be
+ * The DOS, ReactOS and KolibriOS PCs are the real builds of `../retro-wasm-builder`, which must be
  * served (`make serve` there, port 4001): the static host's address is
  * answered from it, without the isolation headers the static host never sends.
  *
@@ -507,10 +509,7 @@ const LOCAL_REACTOS =
 
 // The ReactOS PC's own page, from ../retro-wasm-builder's make serve, at its
 // saved desktop.
-async function openReactos(
-  page: Page,
-  { embed = false } = {},
-): Promise<Page> {
+async function openReactos(page: Page, { embed = false } = {}): Promise<Page> {
   const probe = await fetch(LOCAL_REACTOS + "machine.json").catch((e) => e);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
@@ -597,6 +596,133 @@ test("captures the ReactOS page pictures", async ({ browser }) => {
       await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
     );
     manifest["og/reactos"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});
+
+const LOCAL_KOLIBRIOS =
+  process.env.KOLIBRIOS_PC_BASE || "http://localhost:4001/kolibrios/";
+
+// The KolibriOS PC's own page, from ../retro-wasm-builder's make serve,
+// booted from its floppy and left until the desktop has settled.
+async function openKolibrios(
+  page: Page,
+  { embed = false } = {},
+): Promise<Page> {
+  const probe = await fetch(LOCAL_KOLIBRIOS + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the KolibriOS PC is not served at ${LOCAL_KOLIBRIOS}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  await page.goto(LOCAL_KOLIBRIOS + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcKolibrios, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcKolibrios.ready);
+  // The desktop draws its icons, then keeps loading for a while.
+  await page.waitForTimeout(25_000);
+  return page;
+}
+
+// Win+R (KolibriOS's RUN hotkey), a path and Enter, through v86's own
+// keyboard; then Alt+Tab and Alt+F4 close RUN, each key held, since
+// @TASKBAR polls for them.
+async function runInKolibrios(page: Page, command: string) {
+  const scancodes = (codes: number[]) =>
+    page.evaluate(
+      (c) => (window as any).rhcKolibrios.emulator.keyboard_send_scancodes(c),
+      codes,
+    );
+  const held = async (groups: number[][]) => {
+    for (const codes of groups) {
+      await scancodes(codes);
+      await page.waitForTimeout(150);
+    }
+  };
+  await scancodes([0xe0, 0x5b, 0x13, 0x93, 0xe0, 0xdb]);
+  await page.waitForTimeout(2_500);
+  await page.evaluate(
+    (text) => (window as any).rhcKolibrios.emulator.keyboard_send_text(text),
+    command,
+  );
+  await page.waitForTimeout(500);
+  await scancodes([0x1c, 0x9c]);
+  await page.waitForTimeout(2_000);
+  await held([[0x38], [0x0f], [0x8f], [0xb8]]);
+  await page.waitForTimeout(700);
+  await held([[0x38], [0x3e], [0xbe], [0xb8]]);
+}
+
+test("captures the KolibriOS PC pictures", async ({ browser }) => {
+  test.setTimeout(8 * 60_000);
+
+  // The PC's desktop alone, for the window's KolibriOS tab.
+  const context = await browser.newContext({
+    viewport: { width: 1024, height: 768 },
+  });
+  const screenPage = await openKolibrios(await context.newPage(), {
+    embed: true,
+  });
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.locator("#screen_container canvas").screenshot(),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "kolibrios_screen.webp"), screen.webp);
+  manifest["kolibrios_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, running programs: a fresh PC each time.
+  const shoot = async (name: string, commands: string[], wait: number) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openKolibrios(await ctx.newPage());
+    for (const command of commands) {
+      await runInKolibrios(page, command);
+      await page.waitForTimeout(1_500);
+    }
+    await page.waitForTimeout(wait);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  // Programs whose windows open apart, so none hides another.
+  await shoot(
+    "kolibrios_games",
+    ["/sys/games/tetris", "/sys/games/mine", "/sys/games/flood-it"],
+    3_000,
+  );
+  await shoot("kolibrios_demos", ["/sys/demos/spiral"], 4_000);
+  await shoot(
+    "kolibrios_accessories",
+    ["/sys/media/animage", "/sys/calcplus", "/sys/calendar"],
+    3_000,
+  );
+
+  writeManifest();
+});
+
+test("captures the KolibriOS page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  // The window that explains the PC, on the chat's desktop.
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/kolibrios");
+    await expect(
+      ana.page.getByTestId("kolibrios-page-kolibrios"),
+    ).toBeVisible();
+    const shot = await save(ana.page, "kolibrios");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "kolibrios.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/kolibrios"] = { width: CARD.width, height: CARD.height };
   } finally {
     await closeUsers([ana]);
   }

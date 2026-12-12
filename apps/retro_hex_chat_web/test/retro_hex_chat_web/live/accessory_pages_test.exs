@@ -60,6 +60,15 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       name: "ReactOS",
       pictures:
         ~w(reactos.webp reactos_games.webp reactos_accessories.webp reactos_screensavers.webp)
+    },
+    %{
+      path: "/kolibrios",
+      key: "kolibrios",
+      window: "kolibrios",
+      feature: :kolibrios,
+      name: "KolibriOS",
+      pictures:
+        ~w(kolibrios.webp kolibrios_games.webp kolibrios_demos.webp kolibrios_accessories.webp)
     }
   ]
 

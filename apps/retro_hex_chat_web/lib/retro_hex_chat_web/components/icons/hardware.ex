@@ -816,4 +816,184 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "KolibriOS: a 3½-inch floppy whose label carries a hummingbird (a kolibri)."
+  @spec icon_kolibrios(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_kolibrios(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <path d="M2 2h24l4 4v24H2z" fill="#000" transform="translate(1,1)" />
+      <path d="M2 2h24l4 4v24H2z" fill="#1c3c9c" stroke="#000" />
+      <rect x="3" y="3" width="22" height="1" fill="#4c74d8" />
+      <rect x="9" y="2" width="14" height="10" fill="#c8c8d0" stroke="#000" />
+      <rect x="10" y="3" width="12" height="1" fill="#f0f0f8" />
+      <rect x="17" y="4" width="3" height="6" fill="#1c3c9c" />
+      <rect x="4" y="3" width="2" height="2" fill="#0c1c5c" />
+      <rect x="6" y="15" width="20" height="14" fill="#fffbe8" stroke="#000" />
+      <rect x="7" y="16" width="18" height="1" fill="#e0d8b8" />
+      <rect x="11" y="18" width="4" height="1" fill="#48c8d8" />
+      <rect x="10" y="19" width="5" height="1" fill="#48c8d8" />
+      <rect x="10" y="20" width="4" height="1" fill="#2898b0" />
+      <rect x="17" y="19" width="3" height="3" fill="#2ca84c" />
+      <rect x="18" y="20" width="1" height="1" fill="#000" />
+      <rect x="20" y="20" width="2" height="1" fill="#000" />
+      <rect x="22" y="19" width="2" height="1" fill="#000" />
+      <rect x="12" y="21" width="6" height="2" fill="#2ca84c" />
+      <rect x="17" y="22" width="2" height="1" fill="#e02040" />
+      <rect x="11" y="22" width="2" height="2" fill="#1c7c34" />
+      <rect x="13" y="23" width="4" height="1" fill="#1c7c34" />
+      <rect x="8" y="24" width="4" height="1" fill="#1c7c34" />
+      <rect x="8" y="25" width="2" height="2" fill="#0c5c24" />
+      <rect x="15" y="24" width="1" height="2" fill="#808080" />
+      <rect x="21" y="26" width="3" height="1" fill="#e02040" />
+      <rect x="21" y="27" width="3" height="1" fill="#fcb400" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "KolibriOS's games: falling coloured blocks above a stacked well, and a ball."
+  @spec icon_kolibrios_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_kolibrios_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="2" width="20" height="27" fill="#000" transform="translate(1,1)" />
+      <rect x="3" y="2" width="20" height="27" fill="#101828" stroke="#000" />
+      <rect x="9" y="4" width="4" height="4" fill="#d040d0" stroke="#000" />
+      <rect x="13" y="4" width="4" height="4" fill="#d040d0" stroke="#000" />
+      <rect x="13" y="8" width="4" height="4" fill="#d040d0" stroke="#000" />
+      <rect x="10" y="5" width="1" height="1" fill="#f8a8f8" />
+      <rect x="4" y="21" width="4" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="4" y="25" width="4" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="8" y="25" width="4" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="12" y="25" width="4" height="4" fill="#fcb400" stroke="#000" />
+      <rect x="16" y="25" width="4" height="4" fill="#fcb400" stroke="#000" />
+      <rect x="16" y="21" width="4" height="4" fill="#fcb400" stroke="#000" />
+      <rect x="12" y="21" width="4" height="4" fill="#2ca84c" stroke="#000" />
+      <rect x="18" y="17" width="4" height="4" fill="#2ca84c" stroke="#000" />
+      <rect x="18" y="21" width="4" height="4" fill="#e02040" stroke="#000" />
+      <rect x="5" y="22" width="1" height="1" fill="#8cb4ff" />
+      <rect x="13" y="22" width="1" height="1" fill="#8ce0a0" />
+      <rect x="17" y="26" width="1" height="1" fill="#ffe080" />
+      <rect x="25" y="11" width="5" height="5" fill="#000" transform="translate(1,1)" />
+      <rect x="26" y="11" width="3" height="5" fill="#fff" />
+      <rect x="25" y="12" width="5" height="3" fill="#fff" />
+      <rect x="26" y="12" width="1" height="1" fill="#c0c0c0" />
+      <rect x="25" y="24" width="5" height="2" fill="#000" transform="translate(1,1)" />
+      <rect x="25" y="24" width="5" height="2" fill="#48c8d8" stroke="#000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "KolibriOS's demos: a screen of rainbow plasma with a wireframe cube in front."
+  @spec icon_kolibrios_demos(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_kolibrios_demos(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="2" width="30" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="1" y="2" width="30" height="22" fill="#3c3c44" stroke="#000" />
+      <rect x="3" y="4" width="26" height="18" fill="#200830" />
+      <rect x="3" y="4" width="9" height="4" fill="#e02040" />
+      <rect x="12" y="4" width="8" height="3" fill="#fcb400" />
+      <rect x="20" y="4" width="9" height="5" fill="#d040d0" />
+      <rect x="3" y="8" width="6" height="5" fill="#fcb400" />
+      <rect x="22" y="9" width="7" height="5" fill="#2c64c8" />
+      <rect x="3" y="13" width="5" height="5" fill="#2ca84c" />
+      <rect x="24" y="14" width="5" height="5" fill="#48c8d8" />
+      <rect x="3" y="18" width="10" height="4" fill="#48c8d8" />
+      <rect x="20" y="19" width="9" height="3" fill="#2ca84c" />
+      <rect x="10" y="6" width="13" height="12" fill="#200830" />
+      <rect x="14" y="7" width="8" height="1" fill="#8c8cff" />
+      <rect x="21" y="7" width="1" height="8" fill="#8c8cff" />
+      <rect x="14" y="14" width="8" height="1" fill="#8c8cff" />
+      <rect x="14" y="7" width="1" height="8" fill="#8c8cff" />
+      <rect x="12" y="8" width="2" height="1" fill="#c0c0ff" />
+      <rect x="19" y="8" width="2" height="1" fill="#c0c0ff" />
+      <rect x="19" y="15" width="2" height="1" fill="#c0c0ff" />
+      <rect x="12" y="15" width="2" height="1" fill="#c0c0ff" />
+      <rect x="11" y="9" width="8" height="1" fill="#fff" />
+      <rect x="11" y="9" width="1" height="8" fill="#fff" />
+      <rect x="11" y="16" width="8" height="1" fill="#fff" />
+      <rect x="18" y="9" width="1" height="8" fill="#fff" />
+      <rect x="12" y="25" width="8" height="2" fill="#6c6c78" stroke="#000" />
+      <rect x="7" y="27" width="18" height="3" fill="#3c3c44" stroke="#000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "KolibriOS's accessories: a notepad page with a pencil, beside a calculator."
+  @spec icon_kolibrios_accessories(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_kolibrios_accessories(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="16" height="24" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="3" width="16" height="24" fill="#fffbe8" stroke="#000" />
+      <rect x="2" y="3" width="16" height="3" fill="#2c64c8" stroke="#000" />
+      <rect x="4" y="9" width="12" height="1" fill="#808080" />
+      <rect x="4" y="12" width="10" height="1" fill="#808080" />
+      <rect x="4" y="15" width="12" height="1" fill="#808080" />
+      <rect x="4" y="18" width="7" height="1" fill="#808080" />
+      <rect x="12" y="17" width="2" height="2" fill="#fcb400" />
+      <rect x="10" y="19" width="2" height="2" fill="#fcb400" />
+      <rect x="8" y="21" width="2" height="2" fill="#fcb400" />
+      <rect x="14" y="15" width="2" height="2" fill="#e08080" />
+      <rect x="7" y="23" width="1" height="1" fill="#000" />
+      <rect x="17" y="10" width="13" height="20" fill="#000" transform="translate(1,1)" />
+      <rect x="17" y="10" width="13" height="20" fill="#3c3c44" stroke="#000" />
+      <rect x="19" y="12" width="9" height="4" fill="#9cd89c" stroke="#000" />
+      <rect x="24" y="13" width="3" height="2" fill="#1c4c1c" />
+      <rect x="19" y="18" width="2" height="2" fill="#c8c8d0" />
+      <rect x="22" y="18" width="2" height="2" fill="#c8c8d0" />
+      <rect x="25" y="18" width="3" height="2" fill="#e02040" />
+      <rect x="19" y="21" width="2" height="2" fill="#c8c8d0" />
+      <rect x="22" y="21" width="2" height="2" fill="#c8c8d0" />
+      <rect x="25" y="21" width="3" height="2" fill="#fcb400" />
+      <rect x="19" y="24" width="2" height="2" fill="#c8c8d0" />
+      <rect x="22" y="24" width="2" height="2" fill="#c8c8d0" />
+      <rect x="25" y="24" width="3" height="4" fill="#2c64c8" />
+      <rect x="19" y="27" width="5" height="1" fill="#c8c8d0" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "KolibriOS's system tools: a gear before a process monitor's bars."
+  @spec icon_kolibrios_system(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_kolibrios_system(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="6" y="2" width="24" height="20" fill="#000" transform="translate(1,1)" />
+      <rect x="6" y="2" width="24" height="20" fill="#c0c0c0" stroke="#000" />
+      <rect x="6" y="2" width="24" height="3" fill="#1c3c9c" stroke="#000" />
+      <rect x="26" y="3" width="2" height="1" fill="#fff" />
+      <rect x="8" y="7" width="20" height="13" fill="#0c1c10" stroke="#000" />
+      <rect x="10" y="15" width="2" height="4" fill="#00fc00" />
+      <rect x="13" y="11" width="2" height="8" fill="#00fc00" />
+      <rect x="16" y="13" width="2" height="6" fill="#00fc00" />
+      <rect x="19" y="9" width="2" height="10" fill="#fcfc54" />
+      <rect x="22" y="14" width="2" height="5" fill="#00fc00" />
+      <rect x="25" y="12" width="2" height="7" fill="#00fc00" />
+      <rect x="10" y="17" width="3" height="2" fill="#000" transform="translate(1,1)" />
+      <rect x="10" y="17" width="3" height="13" fill="#6c6c78" stroke="#000" />
+      <rect x="5" y="22" width="13" height="3" fill="#6c6c78" stroke="#000" />
+      <rect x="6" y="18" width="3" height="3" fill="#6c6c78" stroke="#000" />
+      <rect x="14" y="18" width="3" height="3" fill="#6c6c78" stroke="#000" />
+      <rect x="6" y="26" width="3" height="3" fill="#6c6c78" stroke="#000" />
+      <rect x="14" y="26" width="3" height="3" fill="#6c6c78" stroke="#000" />
+      <rect x="7" y="19" width="9" height="9" fill="#6c6c78" />
+      <rect x="8" y="20" width="7" height="7" fill="#8c8c98" />
+      <rect x="8" y="20" width="7" height="1" fill="#b8b8c4" />
+      <rect x="9" y="21" width="5" height="5" fill="#c0c0c0" stroke="#000" />
+      <rect x="10" y="22" width="3" height="3" fill="#3c3c44" />
+    </svg>
+    """
+  end
 end

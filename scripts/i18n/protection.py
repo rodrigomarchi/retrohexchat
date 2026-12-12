@@ -40,7 +40,12 @@ BRAND_RE = re.compile(
     # The ReactOS PC and the programs it ships, named as its English desktop
     # names them.
     r"ReactOS Explorer|ReactOS|ReactX|WineMine|Wine|WordPad|Notepad|Paint|Spider Solitaire|"
-    r"Solitaire|CardLib|Gregor Schneider|J Brown|OpenGL|Sun Microsystems)\b"
+    r"Solitaire|CardLib|Gregor Schneider|J Brown|OpenGL|Sun Microsystems|"
+    # The KolibriOS PC and the programs on its floppy, named as its English
+    # desktop names them.
+    r"KolibriOS|Kolibri|MenuetOS|Ville Turjanmaa|TinyPad|Animage|IconEdit|Palitra|Eolite|KFAR|KFM2|"
+    r"CodeEdit|CEdit|MidAMP|AC97SND|Pixie|Flat Assembler|FASM|Floppy Bird|Kosilka|Xonix|"
+    r"View3DS|HEED|Sound Blaster|Game Center|RUN)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,
