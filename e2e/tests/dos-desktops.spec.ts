@@ -3,6 +3,7 @@
  * @flow AC59 [done] OpenGEM on the DOS Prompt's PC: GEM draws its desktop (drives and wastebasket); after a first click, a double-click on the C drive opens its window, the full box fills the screen, a double-click on README.TXT opens it in the viewer, the close box shuts it, and Ctrl+Q (File, Quit) brings back the prompt
  * @flow AC60 [done] DOS Shell on the PC: its tree and file list; a click on a folder and Enter open it (GAMES, then ZORK and its files); Alt then Enter opens the File menu (Exit, Ctrl+Q); Ctrl+Q brings back the prompt, in the last folder it opened
  * @flow AC61 [done] FreeDOS TUI on the PC: a click on Internal Applications opens its menu (File Manager, Run); Enter opens the File Manager on C:; F6 gives it the keys and G opens its Go menu; F6 hands them back, and E then Enter quit to the prompt
+ * @flow AC63 [done] On a phone, the desktops by its own keyboard: FDTUI typed after a tap on the PC's screen; I opens Internal Applications, Enter the File Manager, E then Enter quit to the prompt; GEM then draws OpenGEM's desktop
  * @flow AC62 [done] Program Manager Eternity on the PC: MENU opens it; a click on the Eternal Menu lists its own items (the screen saver previews); Alt+F and a word search every menu (chess finds Puzzles, with GNU Chess); Alt+Q leaves for the prompt
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -15,6 +16,7 @@ import {
   clickCellOnPc,
   clickOnPc,
   findOnPc,
+  GEM,
   openDosPc,
   pointAtPixel,
   pressOnPc,
@@ -36,17 +38,6 @@ const graphical = (page: Page) =>
   );
 const lastRow = async (page: Page) =>
   (await screenRows(page)).filter((r) => r).pop();
-
-// OpenGEM's desktop, in its 640x480 pixels.
-export const GEM = {
-  empty: [300, 300],
-  driveC: [596, 131],
-  // The full box of the C drive's window where it opens (lower left).
-  fullBox: [533, 328],
-  // README.TXT in the window once it fills the screen, and the viewer's close box.
-  readme: [537, 115],
-  viewerClose: [9, 65],
-} as const;
 
 test("OpenGEM: a drive opens in a window, a text in the viewer, Ctrl+Q leaves (AC59)", async ({
   page,
@@ -177,4 +168,44 @@ test("Program Manager Eternity: the Eternal Menu, a search across menus, Alt+Q (
 
   await pressOnPc(page, "Alt+Q");
   await expect.poll(() => lastRow(page), { timeout: 20_000 }).toBe("C:\\>");
+});
+
+test("on a phone, FDTUI by letters and Enter, then GEM's desktop (AC63)", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 360, height: 640 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await ctx.newPage();
+  try {
+    await openDosPc(page);
+    await page.tap("#stage");
+    await page.keyboard.type("fdtui", { delay: 60 });
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() => screenText(page), { timeout: 30_000 })
+      .toContain("Internal Applications");
+    await page.waitForTimeout(1_500);
+    await page.keyboard.type("i");
+    await expect.poll(() => screenText(page)).toContain("│ File Manager │");
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() => screenText(page), { timeout: 15_000 })
+      .toContain("<DIR>  FDOS");
+    await shot(page, "dos pc fdtui on a phone");
+    await page.keyboard.type("e");
+    await expect.poll(() => screenText(page)).toContain("│ Quit │");
+    await page.keyboard.press("Enter");
+    await expect.poll(() => lastRow(page), { timeout: 20_000 }).toBe("C:\\>");
+    await page.keyboard.type("gem", { delay: 60 });
+    await page.keyboard.press("Enter");
+    await expect.poll(() => graphical(page), { timeout: 30_000 }).toBe(true);
+    await page.waitForTimeout(15_000);
+    await shot(page, "dos pc opengem on a phone");
+  } finally {
+    await ctx.close();
+  }
 });

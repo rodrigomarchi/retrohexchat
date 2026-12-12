@@ -193,8 +193,12 @@ const pointers = new WeakMap<Page, { x: number; y: number }>();
 export async function pointAtPixel(page: Page, x: number, y: number) {
   let at = pointers.get(page);
   if (!at) {
-    await mouseDelta(page, -3000, 3000, 80);
-    at = { x: 0, y: 0 };
+    // To the corner along the left edge, then down it: a diagonal would pass
+    // over the menu bar, and OpenGEM drops a menu down under a passing pointer.
+    await mouseDelta(page, -3000, 0, 80);
+    await mouseDelta(page, 0, 3000, 80);
+    await mouseDelta(page, 0, -y);
+    at = { x: 0, y };
   }
   await mouseDelta(page, x - at.x, -(y - at.y));
   pointers.set(page, { x, y });
@@ -237,3 +241,17 @@ export function redPixelsOnPc(page: Page): Promise<number> {
     return n;
   });
 }
+
+// OpenGEM's desktop, in its 640x480 pixels.
+export const GEM = {
+  empty: [300, 300],
+  driveC: [596, 131],
+  // The full box of the C drive's window where it opens (lower left).
+  fullBox: [533, 328],
+  // README.TXT in the window once it fills the screen, and the viewer's close box.
+  readme: [537, 115],
+  viewerClose: [9, 65],
+  // The File menu's title on the bar, and its Quit item once it drops down.
+  fileMenu: [40, 9],
+  quit: [40, 187],
+} as const;

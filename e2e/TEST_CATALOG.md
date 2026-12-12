@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **307 spec files** under `e2e/tests/`.
-- **846 Playwright `test()` cases**.
-- **787 documented flows**, 786 done, 1 not done.
+- **847 Playwright `test()` cases**.
+- **788 documented flows**, 787 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1054,6 +1054,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC60 | DOS Shell on the PC: its tree and file list; a click on a folder and Enter open it (GAMES, then ZORK and its files); Alt then Enter opens the File menu (Exit, Ctrl+Q); Ctrl+Q brings back the prompt, in the last folder it opened | `tests/dos-desktops.spec.ts` | done |
 | AC61 | FreeDOS TUI on the PC: a click on Internal Applications opens its menu (File Manager, Run); Enter opens the File Manager on C:; F6 gives it the keys and G opens its Go menu; F6 hands them back, and E then Enter quit to the prompt | `tests/dos-desktops.spec.ts` | done |
 | AC62 | Program Manager Eternity on the PC: MENU opens it; a click on the Eternal Menu lists its own items (the screen saver previews); Alt+F and a word search every menu (chess finds Puzzles, with GNU Chess); Alt+Q leaves for the prompt | `tests/dos-desktops.spec.ts` | done |
+| AC63 | On a phone, the desktops by its own keyboard: FDTUI typed after a tap on the PC's screen; I opens Internal Applications, Enter the File Manager, E then Enter quit to the prompt; GEM then draws OpenGEM's desktop | `tests/dos-desktops.spec.ts` | done |
 
 ### Dialog Gallery
 
