@@ -111,7 +111,7 @@ defmodule RetroHexChat.Dos.Content.Desktops do
         about: [
           dgettext(
             "dos",
-            "FreeDOS TUI, or FDTUI, is a small desktop drawn with text characters. Its menu bar opens a file manager and a Run box for typing commands."
+            "FreeDOS TUI, or FDTUI, is a small desktop drawn with text characters. Its menu bar opens a file manager for your drives, folders and files."
           ),
           dgettext(
             "dos",
@@ -138,12 +138,15 @@ defmodule RetroHexChat.Dos.Content.Desktops do
         },
         tips: [
           dgettext("dos", "A mouse works too: click a menu, then an item."),
-          dgettext("dos", "Internal Applications has File Manager and Run."),
+          dgettext("dos", "Internal Applications opens the File Manager."),
           dgettext(
             "dos",
             "The File Manager has File, Edit, View and Go menus, for copying, renaming and deleting files."
           ),
-          dgettext("dos", "After a command from Run ends, press any key to come back."),
+          dgettext(
+            "dos",
+            "On this PC, Run and starting a program from the File Manager freeze the PC: the simulated processor lacks a step FDTUI needs. To start a program, leave FDTUI and type its command."
+          ),
           dgettext("dos", "Esc does not quit the program. Use the Exit menu.")
         ],
         license: "GNU General Public License, Version 2 & 3"

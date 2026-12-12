@@ -169,7 +169,7 @@ msgstr "Графический текстовый редактор с Unicode и
 msgid "A higher score makes the snake faster at the start of the next level."
 msgstr "Более высокий балл делает змею быстрее в начале следующего уровня."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:155
+#: lib/retro_hex_chat/dos/content/desktops.ex:158
 #, elixir-autogen, elixir-format
 msgid "A menu that lists your programs and starts them"
 msgstr "Меню, которое перечисляет ваши программы и запускает их."
@@ -179,7 +179,7 @@ msgstr "Меню, которое перечисляет ваши програм�
 msgid "A mouse is required."
 msgstr "Нужна мышь."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:189
+#: lib/retro_hex_chat/dos/content/desktops.ex:192
 #, elixir-autogen, elixir-format
 msgid "A mouse works best. With the default theme and keys, the author says a mouse is needed."
 msgstr "Мышь работает лучше всего. С помощью темы по умолчанию и клавиш автор говорит, что нужна мышь."
@@ -419,7 +419,7 @@ msgstr "Добавьте имя файла, как в SQLITE3 MY.DB, чтобы 
 msgid "Add a folder or a .ZIP file name to open it in the panel, for example DZ C:\\FDOS."
 msgstr "Добавьте папку или имя файла .ZIP, чтобы открыть его на панели, например DZ C:\\FDOS."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:180
+#: lib/retro_hex_chat/dos/content/desktops.ex:183
 #, elixir-autogen, elixir-format
 msgid "Add a new program to the menu"
 msgstr "Добавить новую программу в меню"
@@ -458,11 +458,6 @@ msgstr "После Ctrl+F9 программа запускается, и IDE в�
 #, elixir-autogen, elixir-format
 msgid "After Shift+F9, type EXIT and press Enter to come back to DOS Shell."
 msgstr "После Shift+F9 введите EXIT и нажмите Enter, чтобы вернуться в DOS Shell."
-
-#: lib/retro_hex_chat/dos/content/desktops.ex:146
-#, elixir-autogen, elixir-format
-msgid "After a command from Run ends, press any key to come back."
-msgstr "После окончания команды Run нажмите любой ключ, чтобы вернуться."
 
 #: lib/retro_hex_chat/dos/content/programming.ex:118
 #, elixir-autogen, elixir-format
@@ -842,8 +837,8 @@ msgstr "Закройте активное окно"
 msgid "Close the current file"
 msgstr "Закройте текущий файл"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:178
-#: lib/retro_hex_chat/dos/content/desktops.ex:179
+#: lib/retro_hex_chat/dos/content/desktops.ex:181
+#: lib/retro_hex_chat/dos/content/desktops.ex:182
 #, elixir-autogen, elixir-format
 msgid "Close the current window"
 msgstr "Закройте текущее окно"
@@ -1186,7 +1181,7 @@ msgstr "Редактировать один байт: дать его полож
 msgid "Edit the file"
 msgstr "Редактировать файл"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:181
+#: lib/retro_hex_chat/dos/content/desktops.ex:184
 #, elixir-autogen, elixir-format
 msgid "Edit the selected program"
 msgstr "Редактировать выбранную программу"
@@ -1258,7 +1253,7 @@ msgstr "Стирать пиксель"
 msgid "Ercan Ersoy wrote it for FreeDOS, with a first version in 2018. It is built on the FDOSTUI library and is translated into several languages."
 msgstr "Эркан Эрсой написал его для FreeDOS, с первой версией в 2018 году. Он построен на библиотеке ФДОСТУИ и переведен на несколько языков."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:147
+#: lib/retro_hex_chat/dos/content/desktops.ex:150
 #, elixir-autogen, elixir-format
 msgid "Esc does not quit the program. Use the Exit menu."
 msgstr "Эск не покидает программу. Используйте меню выхода."
@@ -1575,11 +1570,6 @@ msgstr "FoxType показывает текстовый файл по одной
 msgid "FreeBASIC turns programs written in BASIC into programs you can run. You write the code in a text file, compile it with FBC, and get an .EXE file. With the -lang option it can follow other dialects of the language."
 msgstr "FreeBASIC превращает программы, написанные на BASIC, в программы, которые вы можете запустить. Вы пишете код в текстовом файле, компилируете его с FBC и получаете файл .EXE. С вариантом -lang он может следовать за другими диалектами языка."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:112
-#, elixir-autogen, elixir-format
-msgid "FreeDOS TUI, or FDTUI, is a small desktop drawn with text characters. Its menu bar opens a file manager and a Run box for typing commands."
-msgstr "FreeDOS TUI, или FDTUI, представляет собой небольшой рабочий стол, нарисованный текстовыми символами. Его панель меню открывает файловый менеджер и окно Run для ввода команд."
-
 #: lib/retro_hex_chat/dos/content/tools.ex:82
 #, elixir-autogen, elixir-format
 msgid "Freehand drawing"
@@ -1650,7 +1640,7 @@ msgstr "Перейдите в DOS-подсказку на мгновение"
 msgid "Go to a position in the file"
 msgstr "Перейти на позицию в файле"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:176
+#: lib/retro_hex_chat/dos/content/desktops.ex:179
 #, elixir-autogen, elixir-format
 msgid "Go to the Find box to search"
 msgstr "Перейдите в поле Find для поиска"
@@ -1913,11 +1903,6 @@ msgstr "Включить режим: вводится типизированны
 msgid "Insert text before the cursor"
 msgstr "Вставить текст перед курсором"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:141
-#, elixir-autogen, elixir-format
-msgid "Internal Applications has File Manager and Run."
-msgstr "Внутренние приложения имеют File Manager и Run."
-
 #: lib/retro_hex_chat/dos/content/tools.ex:433
 #, elixir-autogen, elixir-format
 msgid "It also shows memory drivers such as XMS, EMS and DPMI."
@@ -2028,7 +2013,7 @@ msgstr "Джером Шидель сделал это в 2021 году, в ос�
 msgid "Jerome Shidel wrote BlockDrop in Pascal. Its first alpha version came out in 2022. He describes it as a falling block game that is nothing like Tetris."
 msgstr "Джером Шидель написал BlockDrop в Паскале. Его первая альфа-версия вышла в 2022 году. Он описывает игру как падающий блок, который не похож на тетрис."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:161
+#: lib/retro_hex_chat/dos/content/desktops.ex:164
 #, elixir-autogen, elixir-format
 msgid "Jerome Shidel wrote PGME as the successor of his earlier PGM 7.2 launcher. It has themes, several languages, screen savers and a font designer. This version is from 2024."
 msgstr "Джером Шидель написал PGME в качестве преемника своей предыдущей пусковой установки PGM 7.2. У него есть темы, несколько языков, заставки экрана и дизайнер шрифтов. Эта версия с 2024 года."
@@ -2334,7 +2319,7 @@ msgstr "Матеуш Висте, известный как Фокс, напис�
 msgid "Memory game: repeat a growing sequence of tones"
 msgstr "Игра в память: повторение растущей последовательности тонов"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:193
+#: lib/retro_hex_chat/dos/content/desktops.ex:196
 #, elixir-autogen, elixir-format
 msgid "Menus can hide programs that are not on this PC."
 msgstr "Меню может скрывать программы, которых нет на этом ПК."
@@ -2970,7 +2955,7 @@ msgstr "Пресса? Всякий раз, когда вы потерялись.
 msgid "Press Alt or F10 and use the arrow keys to explore the menus. The status bar at the bottom explains each item."
 msgstr "Нажмите Alt или F10 и используйте клавиши со стрелками для изучения меню. Бар статуса внизу объясняет каждый пункт."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:198
+#: lib/retro_hex_chat/dos/content/desktops.ex:201
 #, elixir-autogen, elixir-format
 msgid "Press Alt+H in any window to read help about that window."
 msgstr "Нажмите Alt+H в любом окне, чтобы прочитать информацию об этом окне."
@@ -3106,7 +3091,7 @@ msgstr "Предыдущая или следующая песня"
 msgid "Previous page / next page"
 msgstr "Предыдущая страница / Следующая страница"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:157
+#: lib/retro_hex_chat/dos/content/desktops.ex:160
 #, elixir-autogen, elixir-format
 msgid "Program Manager Eternity, or PGME, is a program launcher. It shows menus of programs on the screen. You pick one and PGME starts it, then comes back when the program ends."
 msgstr "Менеджер программ Eternity, или PGME, является программной установкой. Он показывает меню программ на экране. Выберите один, и PGME запустит его, а затем вернется, когда программа закончится."
@@ -3181,8 +3166,8 @@ msgstr "Выйдите из игры, затем будет показана з�
 #: lib/retro_hex_chat/dos/content/action.ex:220
 #: lib/retro_hex_chat/dos/content/action.ex:257
 #: lib/retro_hex_chat/dos/content/adventures.ex:421
-#: lib/retro_hex_chat/dos/content/desktops.ex:182
-#: lib/retro_hex_chat/dos/content/desktops.ex:186
+#: lib/retro_hex_chat/dos/content/desktops.ex:185
+#: lib/retro_hex_chat/dos/content/desktops.ex:189
 #: lib/retro_hex_chat/dos/content/editors.ex:42
 #: lib/retro_hex_chat/dos/content/editors.ex:205
 #: lib/retro_hex_chat/dos/content/puzzles.ex:41
@@ -3679,7 +3664,7 @@ msgstr "Показать помощь"
 msgid "Show help for a command or function"
 msgstr "Показать помощь для команды или функции"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:177
+#: lib/retro_hex_chat/dos/content/desktops.ex:180
 #, elixir-autogen, elixir-format
 msgid "Show help for the current window"
 msgstr "Показать помощь для текущего окна"
@@ -3857,7 +3842,7 @@ msgstr "Начните игру с экрана заголовка"
 msgid "Start the level, or remove a group of three or more blocks"
 msgstr "Запуск уровня или удаление группы из трех или более блоков"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:175
+#: lib/retro_hex_chat/dos/content/desktops.ex:178
 #, elixir-autogen, elixir-format
 msgid "Start the selected program"
 msgstr "Запуск выбранной программы"
@@ -3987,7 +3972,7 @@ msgstr "Текстовые файлы, такие как .TXT и .BAT, откр�
 msgid "The DEMO folder has small programs to read and run."
 msgstr "В папке DEMO есть небольшие программы для чтения и запуска."
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:194
+#: lib/retro_hex_chat/dos/content/desktops.ex:197
 #, elixir-autogen, elixir-format
 msgid "The Eternal Menu has previews of the screen savers, such as a clock and an old TV with no signal."
 msgstr "В Вечном меню есть предварительные просмотры экранных заставок, таких как часы и старый телевизор без сигнала."
@@ -4646,7 +4631,7 @@ msgstr "Написать или удалить записку, или очист
 msgid "Write out (save) the file"
 msgstr "Записать (сохранить) файл"
 
-#: lib/retro_hex_chat/dos/content/desktops.ex:169
+#: lib/retro_hex_chat/dos/content/desktops.ex:172
 #, elixir-autogen, elixir-format
 msgid "You can add a word after PGM to search the menus for it, for example PGM STATIC."
 msgstr "После PGM можно добавить слово для поиска в меню, например, PGM STATIC."
@@ -6612,3 +6597,18 @@ msgstr "Гуляй, смотри и лазай"
 #, elixir-autogen, elixir-format
 msgid "The first time, its setup opens: choose Save Settings, and the game starts after it."
 msgstr "В первый раз открывается его настройка: выберите Save Settings, и игра начинается после него."
+
+#: lib/retro_hex_chat/dos/content/desktops.ex:112
+#, elixir-autogen, elixir-format
+msgid "FreeDOS TUI, or FDTUI, is a small desktop drawn with text characters. Its menu bar opens a file manager for your drives, folders and files."
+msgstr "FreeDOS TUI, или FDTUI, — это небольшой рабочий стол, нарисованный текстовыми символами. Его строка меню открывает файловый менеджер для ваших дисков, папок и файлов."
+
+#: lib/retro_hex_chat/dos/content/desktops.ex:141
+#, elixir-autogen, elixir-format
+msgid "Internal Applications opens the File Manager."
+msgstr "Internal Applications открывает файловый менеджер."
+
+#: lib/retro_hex_chat/dos/content/desktops.ex:146
+#, elixir-autogen, elixir-format
+msgid "On this PC, Run and starting a program from the File Manager freeze the PC: the simulated processor lacks a step FDTUI needs. To start a program, leave FDTUI and type its command."
+msgstr "На этом ПК команда Run и запуск программы из файлового менеджера приводят к зависанию ПК: в имитируемом процессоре не хватает шага, который нужен FDTUI. Чтобы запустить программу, выйдите из FDTUI и введите её команду."

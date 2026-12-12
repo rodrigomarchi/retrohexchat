@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **306 spec files** under `e2e/tests/`.
-- **842 Playwright `test()` cases**.
-- **783 documented flows**, 782 done, 1 not done.
+- **307 spec files** under `e2e/tests/`.
+- **846 Playwright `test()` cases**.
+- **787 documented flows**, 786 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1050,6 +1050,10 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC56 | A game started by its command at the prompt (KEEN1) runs in a graphics mode, and its own way out (Esc, then Y) brings back the text prompt | `tests/dos-pc.spec.ts` | done |
 | AC57 | MENU opens the Program Manager with one menu per category of the catalogue (Action games, Adventures, Desktops, Editors, Programming, Puzzles, Tools); a click on a category's name opens it, a click on a program's name and Enter start it (DOS Shell) and its own way out returns to the menu; Alt+Q leaves for the prompt | `tests/dos-pc.spec.ts` | done |
 | AC58 | On a phone, a tap on the PC's screen opens its keyboard (the page's own phone field takes the focus), and a command typed on it runs: GAMES lists the games and KEEN1 starts Commander Keen | `tests/dos-pc.spec.ts` | done |
+| AC59 | OpenGEM on the DOS Prompt's PC: GEM draws its desktop (drives and wastebasket); after a first click, a double-click on the C drive opens its window, the full box fills the screen, a double-click on README.TXT opens it in the viewer, the close box shuts it, and Ctrl+Q (File, Quit) brings back the prompt | `tests/dos-desktops.spec.ts` | done |
+| AC60 | DOS Shell on the PC: its tree and file list; a click on a folder and Enter open it (GAMES, then ZORK and its files); Alt then Enter opens the File menu (Exit, Ctrl+Q); Ctrl+Q brings back the prompt, in the last folder it opened | `tests/dos-desktops.spec.ts` | done |
+| AC61 | FreeDOS TUI on the PC: a click on Internal Applications opens its menu (File Manager, Run); Enter opens the File Manager on C:; F6 gives it the keys and G opens its Go menu; F6 hands them back, and E then Enter quit to the prompt | `tests/dos-desktops.spec.ts` | done |
+| AC62 | Program Manager Eternity on the PC: MENU opens it; a click on the Eternal Menu lists its own items (the screen saver previews); Alt+F and a word search every menu (chess finds Puzzles, with GNU Chess); Alt+Q leaves for the prompt | `tests/dos-desktops.spec.ts` | done |
 
 ### Dialog Gallery
 

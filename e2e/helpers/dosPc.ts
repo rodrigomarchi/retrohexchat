@@ -82,8 +82,13 @@ const KEYS: Record<string, number[]> = {
   Space: [0x39, 0xb9],
   ArrowDown: [0xe0, 0x50, 0xe0, 0xd0],
   ArrowUp: [0xe0, 0x48, 0xe0, 0xc8],
+  Tab: [0x0f, 0x8f],
+  F6: [0x40, 0xc0],
+  Alt: [0x38, 0xb8],
   "Alt+X": [0x38, 0x2d, 0xad, 0xb8],
   "Alt+Q": [0x38, 0x10, 0x90, 0xb8],
+  "Alt+F": [0x38, 0x21, 0xa1, 0xb8],
+  "Ctrl+Q": [0x1d, 0x10, 0x90, 0x9d],
 };
 
 /** A key, or a chord such as Alt+X. */
@@ -110,24 +115,29 @@ export async function promptBack(page: Page, timeout = 30_000) {
     .toMatch(/^[A-Z]:\\[^>]*>$/);
 }
 
-// CTMOUSE's text-mode pointer: about 8 mickeys a column and 17 a row, as
-// long as each step stays small (a large one is accelerated).
+// CTMOUSE's text-mode pointer: 8 mickeys a column and 16 a row (a cell is
+// 8x8 of its virtual pixels, two mickeys a pixel down), as long as each step
+// stays small (a large one is accelerated). Steps are whole mickeys: a
+// fraction is dropped on the way and the pointer ends a row off. From the
+// corner, the pointer reads half a cell further than the mickeys sent, so a
+// cell is aimed at a couple of mickeys past its top-left corner.
 const MICKEYS_PER_COLUMN = 8;
-const MICKEYS_PER_ROW = 17;
+const MICKEYS_PER_ROW = 16;
+const AIM = 2;
 
-async function mouseDelta(page: Page, dx: number, dy: number, step = 4) {
+/** The PC's mouse moved by whole mickeys, a step of at most `size` an axis (y up). */
+export async function mouseDelta(page: Page, dx: number, dy: number, step = 4) {
   // In the page, step by step: a call per step costs a round trip each.
   await page.evaluate(
     async ([x, y, size]) => {
-      const steps = Math.max(
-        1,
-        Math.ceil(Math.max(Math.abs(x), Math.abs(y)) / size),
-      );
-      for (let i = 0; i < steps; i++) {
-        (window as any).rhcDos.emulator.bus.send("mouse-delta", [
-          x / steps,
-          y / steps,
-        ]);
+      let restX = Math.round(x);
+      let restY = Math.round(y);
+      while (restX || restY) {
+        const sx = Math.sign(restX) * Math.min(size, Math.abs(restX));
+        const sy = Math.sign(restY) * Math.min(size, Math.abs(restY));
+        (window as any).rhcDos.emulator.bus.send("mouse-delta", [sx, sy]);
+        restX -= sx;
+        restY -= sy;
         await new Promise((resolve) => setTimeout(resolve, 4));
       }
     },
@@ -140,7 +150,11 @@ export async function clickCellOnPc(page: Page, column: number, row: number) {
   // To the top-left corner first, wherever the pointer was: large steps,
   // since the pointer stops at the edge however fast it goes.
   await mouseDelta(page, -800, 800, 80);
-  await mouseDelta(page, column * MICKEYS_PER_COLUMN, -row * MICKEYS_PER_ROW);
+  await mouseDelta(
+    page,
+    column * MICKEYS_PER_COLUMN + AIM,
+    -(row * MICKEYS_PER_ROW + AIM),
+  );
   await page.waitForTimeout(300);
   const send = (down: boolean) =>
     page.evaluate(
@@ -168,4 +182,58 @@ export async function findOnPc(
     if (column >= 0) return { column, row };
   }
   throw new Error(`${text} is not on the PC's screen`);
+}
+
+// In a graphics mode (OpenGEM's 640x480), CTMOUSE moves the pointer a pixel a
+// mickey. The pointer's place is kept per page, so a move goes straight from
+// where it is, as a hand would; the first move starts from the top-left corner.
+const pointers = new WeakMap<Page, { x: number; y: number }>();
+
+/** The PC's pointer moved onto a pixel of a graphics screen. */
+export async function pointAtPixel(page: Page, x: number, y: number) {
+  let at = pointers.get(page);
+  if (!at) {
+    await mouseDelta(page, -3000, 3000, 80);
+    at = { x: 0, y: 0 };
+  }
+  await mouseDelta(page, x - at.x, -(y - at.y));
+  pointers.set(page, { x, y });
+  // A program reads the pointer between clicks: let it settle first.
+  await page.waitForTimeout(700);
+}
+
+/** A click (or a double-click) of the PC's left button where the pointer is. */
+export async function clickOnPc(page: Page, { double = false } = {}) {
+  const send = (down: boolean) =>
+    page.evaluate(
+      (d) =>
+        (window as any).rhcDos.emulator.bus.send("mouse-click", [
+          d,
+          false,
+          false,
+        ]),
+      down,
+    );
+  for (let i = 0; i < (double ? 2 : 1); i++) {
+    await send(true);
+    await page.waitForTimeout(40);
+    await send(false);
+    await page.waitForTimeout(40);
+  }
+}
+
+/** How many pixels of a colour family a graphics screen has (OpenGEM's red bars). */
+export function redPixelsOnPc(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector(
+      "#screen_container canvas",
+    ) as HTMLCanvasElement;
+    const d = canvas
+      .getContext("2d")!
+      .getImageData(0, 0, canvas.width, canvas.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4)
+      if (d[i] > 150 && d[i + 1] < 60 && d[i + 2] < 60) n++;
+    return n;
+  });
 }
