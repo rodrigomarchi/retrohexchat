@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **305 spec files** under `e2e/tests/`.
-- **837 Playwright `test()` cases**.
-- **778 documented flows**, 777 done, 1 not done.
+- **306 spec files** under `e2e/tests/`.
+- **841 Playwright `test()` cases**.
+- **782 documented flows**, 781 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1045,6 +1045,10 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC51 | A visitor who picks Start > Accessories > PDP-11 is asked to register | `tests/pdp11.spec.ts` | done |
 | AC52 | On a phone the PDP-11 window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=pdp11) leaves it in front of the chat | `tests/pdp11.spec.ts` | done |
 | AC53 | PDP-11 explains itself in tabs (PDP-11, How it works, First steps) and lists its programs by category (Games, Tools) as cards with pictures; a card opens the program's sheet in the same tab (which system, its command, how to stop it) and Back returns to the cards; the same on a phone | `tests/pdp11.spec.ts` | done |
+| AC54 | The DOS Prompt's PC boots to its banner (MENU, GAMES, GEM, HELP, README) and the C:\> prompt; DIR /W lists C:'s folders, CD \GAMES enters the games' folder and DIR /W lists one folder per game, CD \ comes back; TYPE README.TXT prints the PC's own guide | `tests/dos-pc.spec.ts` | done |
+| AC55 | HELP opens FreeDOS's help on the PC and Alt+X brings back the prompt; GAMES lists every game with the command that starts it, a screen at a time, and Q leaves it for a clean prompt | `tests/dos-pc.spec.ts` | done |
+| AC56 | A game started by its command at the prompt (KEEN1) runs in a graphics mode, and its own way out (Esc, then Y) brings back the text prompt | `tests/dos-pc.spec.ts` | done |
+| AC57 | MENU opens the Program Manager with one menu per category of the catalogue (Action games, Adventures, Desktops, Editors, Programming, Puzzles, Tools); a click on a category's name opens it, a click on a program's name and Enter start it (DOS Shell) and its own way out returns to the menu; Alt+Q leaves for the prompt | `tests/dos-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
