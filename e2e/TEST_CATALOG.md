@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **307 spec files** under `e2e/tests/`.
-- **847 Playwright `test()` cases**.
-- **788 documented flows**, 787 done, 1 not done.
+- **308 spec files** under `e2e/tests/`.
+- **855 Playwright `test()` cases**.
+- **796 documented flows**, 795 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1055,6 +1055,14 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC61 | FreeDOS TUI on the PC: a click on Internal Applications opens its menu (File Manager, Run); Enter opens the File Manager on C:; F6 gives it the keys and G opens its Go menu; F6 hands them back, and E then Enter quit to the prompt | `tests/dos-desktops.spec.ts` | done |
 | AC62 | Program Manager Eternity on the PC: MENU opens it; a click on the Eternal Menu lists its own items (the screen saver previews); Alt+F and a word search every menu (chess finds Puzzles, with GNU Chess); Alt+Q leaves for the prompt | `tests/dos-desktops.spec.ts` | done |
 | AC63 | On a phone, the desktops by its own keyboard: FDTUI typed after a tap on the PC's screen; I opens Internal Applications, Enter the File Manager, E then Enter quit to the prompt; GEM then draws OpenGEM's desktop | `tests/dos-desktops.spec.ts` | done |
+| AC64 | Doszip Commander on the DOS Prompt's PC: DZ opens its two panels and function-key bar; arrows and Enter open a folder in the left panel, Tab moves to the right one; Alt+X and Enter bring back the prompt | `tests/dos-tools.spec.ts` | done |
+| AC65 | GrafX2 on the PC: its picture and tool bar after the title; a click on the palette picks a colour and a drag draws freehand; Q asks Stay, Save & quit or Discard, and D discards and brings back the prompt | `tests/dos-tools.spec.ts` | done |
+| AC66 | IMGEDIT on the PC opens its editor in a graphics mode and Alt+X brings back the prompt | `tests/dos-tools.spec.ts` | done |
+| AC67 | The hex tools on the PC: BIEW on KERNEL.SYS accepts its first setup with Enter, F2 lists its view modes and Hexadecimal shows the bytes, F10 quits; uHex shows hex and text, Tab moves between them, Esc quits | `tests/dos-tools.spec.ts` | done |
+| AC68 | FoxCalc on the PC: typed 1234*5678 and Enter show 7,006,652; Esc brings back the prompt | `tests/dos-tools.spec.ts` | done |
+| AC69 | FoxType on the PC shows README.TXT a page at a time: Space turns to page 2, Esc brings back the prompt | `tests/dos-tools.spec.ts` | done |
+| AC70 | MySysInf on the PC prints the PC's facts beside a logo: FreeDOS's kernel, its DOS version, its disks and 64 MB of memory | `tests/dos-tools.spec.ts` | done |
+| AC71 | On a phone, the tools by its own keyboard: MYSYSINF typed after a tap on the PC's screen prints the report; FOXCALC opens the calculator and 22/7 then Enter show 3.1428571428571428571428571428 | `tests/dos-tools.spec.ts` | done |
 
 ### Dialog Gallery
 

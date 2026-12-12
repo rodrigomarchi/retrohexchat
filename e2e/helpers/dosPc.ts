@@ -255,3 +255,110 @@ export const GEM = {
   fileMenu: [40, 9],
   quit: [40, 187],
 } as const;
+
+/**
+ * The PC's mouse moved slowly, two mickeys a step: a program that redraws
+ * as it goes (GrafX2) drops a fast move's steps.
+ */
+export async function slowMouseDelta(page: Page, dx: number, dy: number) {
+  await page.evaluate(
+    async ([x, y]) => {
+      let restX = Math.round(x);
+      let restY = Math.round(y);
+      while (restX || restY) {
+        const sx = Math.sign(restX) * Math.min(2, Math.abs(restX));
+        const sy = Math.sign(restY) * Math.min(2, Math.abs(restY));
+        (window as any).rhcDos.emulator.bus.send("mouse-delta", [sx, sy]);
+        restX -= sx;
+        restY -= sy;
+        await new Promise((resolve) => setTimeout(resolve, 12));
+      }
+    },
+    [dx, dy],
+  );
+}
+
+/** The PC's left button pressed or let go, for a drag. */
+export function buttonOnPc(page: Page, down: boolean) {
+  return page.evaluate(
+    (d) =>
+      (window as any).rhcDos.emulator.bus.send("mouse-click", [
+        d,
+        false,
+        false,
+      ]),
+    down,
+  );
+}
+
+// GrafX2 (320x200): about 2.85 mickeys a pixel across and 5.65 down, but not
+// evenly, so a click on a small target is aimed by looking (aimInGraphics).
+export const GRAFX2_MICKEYS = { x: 2.85, y: 5.65 };
+
+/**
+ * The pointer of a graphics screen brought onto a pixel by looking where it
+ * is: the pixels that change when it is nudged and brought back, then a
+ * correction, a few times over.
+ */
+export async function aimInGraphics(
+  page: Page,
+  x: number,
+  y: number,
+  mickeys = GRAFX2_MICKEYS,
+  // How close is close enough, in pixels: a palette cell is about eight wide.
+  tolerance = 1.5,
+) {
+  // Inside the page: two pictures, the pointer nudged between them, and only
+  // the box of what changed comes back (a whole picture each way is slow).
+  const where = () =>
+    page.evaluate(async () => {
+      const c = document.querySelector(
+        "#screen_container canvas",
+      ) as HTMLCanvasElement;
+      const bus = (window as any).rhcDos.emulator.bus;
+      const picture = () =>
+        c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+      const nudge = async (dx: number) => {
+        for (let i = 0; i < 4; i++) {
+          bus.send("mouse-delta", [dx, 0]);
+          await new Promise((r) => setTimeout(r, 12));
+        }
+        await new Promise((r) => setTimeout(r, 250));
+      };
+      const a = picture();
+      await nudge(2);
+      const b = picture();
+      await nudge(-2);
+      let minX = Infinity,
+        minY = Infinity,
+        maxX = -1,
+        maxY = -1;
+      for (let i = 0; i < a.length; i += 4) {
+        const changed =
+          Math.abs(a[i] - b[i]) +
+            Math.abs(a[i + 1] - b[i + 1]) +
+            Math.abs(a[i + 2] - b[i + 2]) >
+          60;
+        if (!changed) continue;
+        const x = (i / 4) % c.width;
+        const y = Math.floor(i / 4 / c.width);
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, y);
+      }
+      return maxX < 0 ? null : [(minX + maxX) / 2 - 1, (minY + maxY) / 2];
+    });
+  for (let n = 0; n < 6; n++) {
+    const at = await where();
+    if (!at) {
+      await slowMouseDelta(page, 20, -20);
+      continue;
+    }
+    const dx = x - at[0];
+    const dy = y - at[1];
+    if (Math.abs(dx) < tolerance && Math.abs(dy) < tolerance) return;
+    await slowMouseDelta(page, dx * mickeys.x, -dy * mickeys.y);
+    await page.waitForTimeout(250);
+  }
+}
