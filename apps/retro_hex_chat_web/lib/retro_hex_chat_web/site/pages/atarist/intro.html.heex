@@ -1,0 +1,37 @@
+<h1 id="atarist-heading" class="text-lg font-bold mb-retro-8 text-text">
+  {dgettext("landing", "Atari ST online: free games and demos in your browser")}
+</h1>
+<p class="text-sm max-w-3xl mb-retro-12">
+  {dgettext(
+    "landing",
+    "The Atari ST runs EmuTOS, a free system for the computer of 1985, in a tab of your browser, opened from the chat's desktop."
+  )}
+  {dgettext(
+    "landing",
+    "Pick a floppy and it starts: land on Uranus, defend the earth, help a frog across the road, or watch a demo made this decade."
+  )}
+  {dgettext(
+    "landing",
+    "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+  )}
+</p>
+
+<div class="flex flex-wrap items-center gap-retro-8 mb-retro-12" data-testid="atarist-actions">
+  <.button patch={@open_path} class="font-bold" data-testid="atarist-open">
+    <:icon><Icons.icon_atarist class="h-4 w-4" /></:icon>
+    {dgettext("landing", "Open the Atari ST")}
+  </.button>
+  <.button variant="outline" patch={@help["ui-atarist"].path} data-testid="atarist-how">
+    <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+    {dgettext("landing", "How it works")}
+  </.button>
+</div>
+
+<.inset tone="screen" class="p-1">
+  <.screenshot
+    {@shots["atarist"]}
+    alt={dgettext("landing", "The Atari ST window on the chat's desktop")}
+    sizes="(min-width: 900px) 880px, 100vw"
+    main
+  />
+</.inset>

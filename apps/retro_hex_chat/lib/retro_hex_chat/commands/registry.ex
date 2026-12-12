@@ -57,6 +57,7 @@ defmodule RetroHexChat.Commands.Registry do
     "reactos" => RetroHexChat.Commands.Handlers.Reactos,
     "kolibrios" => RetroHexChat.Commands.Handlers.Kolibrios,
     "riscos" => RetroHexChat.Commands.Handlers.Riscos,
+    "atarist" => RetroHexChat.Commands.Handlers.Atarist,
     "setmotd" => RetroHexChat.Commands.Handlers.SetMotd,
     "setwelcome" => RetroHexChat.Commands.Handlers.SetWelcome,
     "slow" => RetroHexChat.Commands.Handlers.Slow,

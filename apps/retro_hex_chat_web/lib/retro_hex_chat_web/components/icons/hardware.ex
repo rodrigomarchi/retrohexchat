@@ -1136,4 +1136,136 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "The Atari ST: its grey keyboard-computer wedge with the slanted function keys, a floppy going in."
+  @spec icon_atarist(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_atarist(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="12" width="30" height="15" fill="#000" transform="translate(1,1)" />
+      <path d="M1 16 L4 12 H31 V27 H1 Z" fill="#d8d4c8" stroke="#000" />
+      <rect x="4" y="13" width="26" height="1" fill="#f4f0e4" />
+      <rect x="5" y="15" width="2" height="1" fill="#606060" />
+      <rect x="8" y="14" width="2" height="2" fill="#606060" />
+      <rect x="11" y="14" width="2" height="2" fill="#606060" />
+      <rect x="14" y="14" width="2" height="2" fill="#606060" />
+      <rect x="17" y="14" width="2" height="2" fill="#606060" />
+      <rect x="20" y="14" width="2" height="2" fill="#606060" />
+      <rect x="3" y="18" width="20" height="2" fill="#8c8c8c" />
+      <rect x="3" y="21" width="20" height="2" fill="#8c8c8c" />
+      <rect x="5" y="24" width="14" height="2" fill="#8c8c8c" />
+      <rect x="24" y="18" width="6" height="8" fill="#8c8c8c" />
+      <rect x="4" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="7" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="10" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="13" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="16" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="19" y="19" width="1" height="1" fill="#d8d4c8" />
+      <rect x="6" y="22" width="1" height="1" fill="#d8d4c8" />
+      <rect x="9" y="22" width="1" height="1" fill="#d8d4c8" />
+      <rect x="12" y="22" width="1" height="1" fill="#d8d4c8" />
+      <rect x="15" y="22" width="1" height="1" fill="#d8d4c8" />
+      <rect x="18" y="22" width="1" height="1" fill="#d8d4c8" />
+      <rect x="18" y="2" width="11" height="11" fill="#000" transform="translate(1,1)" />
+      <rect x="18" y="2" width="11" height="11" fill="#2c64c8" stroke="#000" />
+      <rect x="21" y="2" width="5" height="4" fill="#c8c8d0" />
+      <rect x="24" y="3" width="1" height="2" fill="#2c64c8" />
+      <rect x="20" y="8" width="7" height="4" fill="#fff" />
+      <rect x="21" y="9" width="5" height="1" fill="#e02040" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "The Atari ST's games: a black joystick with its red fire button."
+  @spec icon_atarist_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_atarist_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="5" y="18" width="22" height="11" fill="#000" transform="translate(1,1)" />
+      <rect x="5" y="18" width="22" height="11" fill="#202020" stroke="#000" />
+      <rect x="6" y="19" width="20" height="1" fill="#505050" />
+      <rect x="7" y="20" width="5" height="3" fill="#e02040" stroke="#000" />
+      <rect x="8" y="20" width="2" height="1" fill="#ff8090" />
+      <rect x="15" y="4" width="4" height="16" fill="#000" />
+      <rect x="16" y="5" width="2" height="14" fill="#404040" />
+      <rect x="13" y="2" width="8" height="5" fill="#000" />
+      <rect x="14" y="3" width="6" height="3" fill="#303030" />
+      <rect x="14" y="3" width="2" height="1" fill="#707070" />
+      <rect x="13" y="20" width="8" height="2" fill="#606060" />
+      <rect x="2" y="26" width="2" height="2" fill="#808080" />
+      <rect x="1" y="27" width="1" height="3" fill="#808080" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "The Atari ST's demos: a screen of rainbow raster bars with a scrolling line of text."
+  @spec icon_atarist_demos(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_atarist_demos(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="2" width="30" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="1" y="2" width="30" height="22" fill="#3c3c44" stroke="#000" />
+      <rect x="3" y="4" width="26" height="18" fill="#000" />
+      <rect x="3" y="5" width="26" height="1" fill="#e02040" />
+      <rect x="3" y="6" width="26" height="1" fill="#fc6040" />
+      <rect x="3" y="7" width="26" height="1" fill="#fcb400" />
+      <rect x="3" y="8" width="26" height="1" fill="#fcfc54" />
+      <rect x="3" y="10" width="26" height="1" fill="#48c8d8" />
+      <rect x="3" y="11" width="26" height="1" fill="#2c64c8" />
+      <rect x="3" y="12" width="26" height="1" fill="#8040c0" />
+      <rect x="5" y="16" width="2" height="3" fill="#fff" />
+      <rect x="8" y="16" width="2" height="3" fill="#fff" />
+      <rect x="11" y="17" width="2" height="2" fill="#fff" />
+      <rect x="14" y="16" width="2" height="3" fill="#fff" />
+      <rect x="17" y="16" width="3" height="1" fill="#fff" />
+      <rect x="18" y="17" width="1" height="2" fill="#fff" />
+      <rect x="21" y="16" width="2" height="3" fill="#fff" />
+      <rect x="24" y="17" width="2" height="2" fill="#fff" />
+      <rect x="12" y="25" width="8" height="2" fill="#6c6c78" stroke="#000" />
+      <rect x="7" y="27" width="18" height="3" fill="#3c3c44" stroke="#000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "The Atari ST's desktop: the green GEM desktop with its menu bar and two floppy icons."
+  @spec icon_atarist_system(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_atarist_system(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="26" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="28" height="26" fill="#3ca83c" stroke="#000" />
+      <rect x="3" y="3" width="26" height="3" fill="#fff" />
+      <rect x="4" y="4" width="3" height="1" fill="#000" />
+      <rect x="9" y="4" width="3" height="1" fill="#000" />
+      <rect x="14" y="4" width="3" height="1" fill="#000" />
+      <rect x="3" y="6" width="26" height="1" fill="#000" />
+      <rect x="5" y="9" width="7" height="7" fill="#fff" stroke="#000" />
+      <rect x="7" y="9" width="3" height="3" fill="#000" />
+      <rect x="8" y="10" width="1" height="1" fill="#fff" />
+      <rect x="7" y="13" width="3" height="2" fill="#c0c0c0" />
+      <rect x="15" y="9" width="7" height="7" fill="#fff" stroke="#000" />
+      <rect x="17" y="9" width="3" height="3" fill="#000" />
+      <rect x="18" y="10" width="1" height="1" fill="#fff" />
+      <rect x="17" y="13" width="3" height="2" fill="#c0c0c0" />
+      <rect x="4" y="17" width="9" height="2" fill="#fff" />
+      <rect x="14" y="17" width="9" height="2" fill="#fff" />
+      <rect x="5" y="22" width="4" height="5" fill="#fff" stroke="#000" />
+      <rect x="5" y="22" width="4" height="1" fill="#808080" />
+      <rect x="22" y="22" width="6" height="4" fill="#fff" stroke="#000" />
+      <rect x="23" y="20" width="4" height="2" fill="#fff" stroke="#000" />
+      <rect x="25" y="13" width="1" height="1" fill="#fff" />
+      <rect x="25" y="14" width="2" height="1" fill="#fff" />
+      <rect x="25" y="15" width="3" height="1" fill="#fff" />
+      <rect x="25" y="16" width="1" height="2" fill="#fff" />
+    </svg>
+    """
+  end
 end

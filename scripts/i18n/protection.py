@@ -50,7 +50,11 @@ BRAND_RE = re.compile(
     # desktop names them.
     r"RISC OS Open|RISC OS Developments|RISC OS|Risc PC|Archimedes|Acorn Computers|Acorn|RPCEmu|"
     r"HostFS|ShellCLI|Filer_Run|Filer|MineHunt|Meteors|Maestro|SciCalc|CloseUp|Neil Raine|"
-    r"Paul LeBeau|Ran Mokady|Bach)\b"
+    r"Paul LeBeau|Ran Mokady|Bach|"
+    # The Atari ST and the programs on its disks, named as their authors name them.
+    r"Atari ST|Atari|EmuTOS|EstyJS|TOS|GEM|Uranus Lander|Nova Defense|Frank the Frog|CORE|"
+    r"Rayoïd|Ballpark|Square Off|Stepping Back|TSTD0HMG|MegaBuSTers|Chris Collins|Andrew Oakley|"
+    r"Raymond Hill|Djaybee)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

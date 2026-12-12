@@ -14,7 +14,7 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
 
   setup do
     on_exit(fn ->
-      for channel <- ["#dos", "#reactos", "#kolibrios", "#riscos"] do
+      for channel <- ["#dos", "#reactos", "#kolibrios", "#riscos", "#atarist"] do
         case ChannelRegistry.lookup(channel) do
           {:ok, pid} -> ChannelSupervisor.stop_child(pid)
           {:error, :not_found} -> :ok
@@ -80,6 +80,15 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
 
     assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
     assert lines_in("#riscos") == ["ana switched on the RISC OS PC"]
+    assert lines_in_dos() == []
+  end
+
+  test "switching the Atari ST on is said in #atarist", %{ana: ana} do
+    insert_game_announcer(["#dos", "#atarist"], name: "Pixel", nickname: "Pixel")
+    {:ok, boot} = Pcs.boot(:atarist, ana.id)
+
+    assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
+    assert lines_in("#atarist") == ["ana switched on the Atari ST"]
     assert lines_in_dos() == []
   end
 

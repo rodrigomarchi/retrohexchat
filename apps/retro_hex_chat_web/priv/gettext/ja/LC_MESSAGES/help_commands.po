@@ -1863,6 +1863,7 @@ msgstr "チャットチャンネルに参加して、メッセージの閲覧と
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:33
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:30
@@ -1978,6 +1979,7 @@ msgstr "特定のユーザーからのメッセージを非表示にします。
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:16
@@ -2519,6 +2521,7 @@ msgstr "ルート管理者はコマンドで降格できません"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ban.html.heex:27
@@ -2603,6 +2606,7 @@ msgstr "一定時間後に実行するコマンドを予約し、必要に応じ
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:32
@@ -2789,6 +2793,7 @@ msgstr "サブコマンド"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:7
@@ -5612,6 +5617,7 @@ msgid "Draw on a grid of 32, 64 or 128 pixels a side in the sixteen chat colours
 msgstr "チャットの16色を使って、32、64、128ピクセル四方のグリッド上に描画します"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
@@ -5678,6 +5684,7 @@ msgid "Use a pencil, lines, rectangles, ellipses, a fill and an eraser, with und
 msgstr "鉛筆、直線、四角形、楕円、塗りつぶし、消しゴムを使え、元に戻す・やり直しにも対応しています"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
@@ -5785,6 +5792,7 @@ msgstr "古典的なツールを使用する:エディタ、ファイルマネ�
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "無料のパスカル、C、BASIC、アセンブリでプログラムを作成し、現場で実行します。"
 
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
@@ -5895,3 +5903,34 @@ msgstr "RISC OS ウィンドウを開きます。すでに開いている場合�
 #, elixir-autogen, elixir-format
 msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
 msgstr "Meteors、MineHunt、Patience、Blocks、Puzzle で遊びましょう"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/atarist"
+msgstr "/atarist"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Look around EmuTOS's desktop"
+msgstr "EmuTOS のデスクトップを見てみましょう"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST window, or brings it to the front when it is already open — the same window Start > Accessories > Atari ST opens. Open the PC starts it in a browser tab of its own."
+msgstr "Atari ST ウィンドウを開きます。すでに開いている場合は前面に表示します。スタート > アクセサリ > Atari ST から開くウィンドウと同じものです。「PC を開く」を選ぶと、専用のブラウザータブで起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST: the computer of 1985 running the free EmuTOS, with free games and demos, in your browser."
+msgstr "Atari ST を開きます。1985 年のコンピューターで無料の EmuTOS を動かし、無料のゲームやデモをブラウザー上で楽しめます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ballpark and Square Off"
+msgstr "Uranus Lander、Nova Defense、Frank the Frog、CORE、Rayoïd、Ballpark、Square Off で遊べます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Watch two demos from today's demoscene"
+msgstr "現代のデモシーンから 2 本のデモを見られます"

@@ -762,6 +762,21 @@
         />
       </.desktop_window>
 
+      <%!-- Atari ST — server-managed: what the PC is, and the link that
+          opens it in a tab of its own. --%>
+      <.desktop_window
+        :if={"atarist" in @open_windows}
+        {WindowRegistry.attrs("atarist")}
+        body_class="flex min-h-0 flex-col p-0"
+        data-testid="atarist-window"
+      >
+        <.live_component
+          module={RetroHexChatWeb.ChatLive.Components.AtaristWindow}
+          id={RetroHexChatWeb.ChatLive.Components.AtaristWindow.id()}
+          session={@session}
+        />
+      </.desktop_window>
+
       <%!-- Timers — server-managed: closing unmounts the island (draft state
           resets by design); reopening mounts a fresh one. --%>
       <.desktop_window

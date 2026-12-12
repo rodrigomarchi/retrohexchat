@@ -82,8 +82,8 @@ defmodule RetroHexChat.PcsTest do
     end
   end
 
-  test "the PCs are the DOS Prompt, ReactOS, KolibriOS and RISC OS" do
-    assert Pcs.pcs() == [:dos, :reactos, :kolibrios, :riscos]
+  test "the PCs are the DOS Prompt, ReactOS, KolibriOS, RISC OS and the Atari ST" do
+    assert Pcs.pcs() == [:dos, :reactos, :kolibrios, :riscos, :atarist]
   end
 
   test "each PC lives beside the arcade games on the static host" do
@@ -100,6 +100,7 @@ defmodule RetroHexChat.PcsTest do
     assert Pcs.source_url(:kolibrios) == base <> "/kolibrios/source/"
     assert Pcs.url(:riscos) == base <> "/riscos/index.html"
     assert Pcs.licences_url(:riscos) == base <> "/licenses/riscos.txt"
+    assert Pcs.url(:atarist) == base <> "/atarist/index.html"
   end
 
   test "each PC has its own channel" do
@@ -107,5 +108,6 @@ defmodule RetroHexChat.PcsTest do
     assert Pcs.channel(:reactos) == "#reactos"
     assert Pcs.channel(:kolibrios) == "#kolibrios"
     assert Pcs.channel(:riscos) == "#riscos"
+    assert Pcs.channel(:atarist) == "#atarist"
   end
 end

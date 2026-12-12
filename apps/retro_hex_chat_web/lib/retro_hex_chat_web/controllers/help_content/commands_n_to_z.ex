@@ -6,5 +6,5 @@ defmodule RetroHexChatWeb.HelpContent.CommandsNtoZ do
   import RetroHexChatWeb.Components.Diagrams, warn: false
   import RetroHexChatWeb.HelpContent.Helpers
 
-  embed_templates "cmd_{kolibrios*,nick*,notice*,pin*,unpin*,notify*,ns*,op*,p2p*,paint*,part*,perform*,popups*,query*,quit*,radio*,reactos*,riscos*,setmotd*,setwelcome*,slow*,timer*,topic*,transfer*,umode*,unban*,unignore*,unmute*,voice*,wallops*,whois*,whowas*}"
+  embed_templates "cmd_{atarist*,kolibrios*,nick*,notice*,pin*,unpin*,notify*,ns*,op*,p2p*,paint*,part*,perform*,popups*,query*,quit*,radio*,reactos*,riscos*,setmotd*,setwelcome*,slow*,timer*,topic*,transfer*,umode*,unban*,unignore*,unmute*,voice*,wallops*,whois*,whowas*}"
 end

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   @moduledoc """
-  The window of a desktop PC (the DOS Prompt, ReactOS, KolibriOS, RISC OS): the PC's own intro
+  The window of a desktop PC (the DOS Prompt, ReactOS, KolibriOS, RISC OS, the Atari ST): the PC's own intro
   tabs, then a tab per category of programs — cards like the arcade's, each
   opening its sheet in place, with a way back — and a footer with Open the
   PC, what the PC runs on, its licences and its source. The PC itself opens
@@ -8,7 +8,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
 
   What differs per PC comes in: the intro tabs as slots, and a content
   module (`DosCatalog`, `ReactosCatalog`, `KolibriosCatalog`,
-  `RiscosCatalog`) that names, draws and describes the
+  `RiscosCatalog`, `AtaristCatalog`) that names, draws and describes the
   categories and says how a program is opened. The window's events and test
   ids carry the PC's `prefix` (`dos_show`, `reactos-card-…`), which is also
   how the visitor gate knows which PC an event belongs to.

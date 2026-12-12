@@ -484,6 +484,7 @@ msgstr "分区"
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
@@ -3443,6 +3444,7 @@ msgstr "文件、编辑和视图"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "填充:填充所有相连的同色像素"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
@@ -3724,6 +3726,7 @@ msgstr "在提示时"
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "每个程序在第一次使用时都会下载,所以其第一次启动需要更长的时间"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:61
@@ -3752,6 +3755,7 @@ msgstr "帮助打开 FreeDOS 对命令的帮助"
 msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU 打开 PC 上的程序菜单"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
@@ -3780,6 +3784,7 @@ msgstr "在带有鼠标的程序中,如OpenGEM,鼠标移动到屏幕上,PC的指
 msgid "Nothing is saved: what you write on the PC is lost when its tab is closed or the PC is restarted"
 msgstr "无保存:当个人电脑标签关闭或个人电脑重新启动时,您在个人电脑上写的东西丢失"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
@@ -3799,6 +3804,7 @@ msgstr "重新启动 PC; 点击两次确认"
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your browser: DOS programs, games, editors and programming languages such as Free Pascal, C with DJGPP, BASIC and assembly. Open its window from Start > Accessories > DOS Prompt, the Accessories folder on the desktop, or by typing /dos."
 msgstr "DOS Express是一款将自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS)放在您的浏览器中:DOS程序,游戏,编辑和编程语言如Free Pascal,C带有DJGP,BASIC和组装. 从启动打开窗口 > Accessories > DOS Express,桌面上的Accessories文件夹,或输入/dos."
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
@@ -3812,6 +3818,7 @@ msgstr "电脑的标签"
 msgid "When somebody opens the PC, the #dos channel hears about it, once in a while"
 msgstr "When somebody opens the PC, the #dos channel hears about it, once in a while"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
@@ -3820,6 +3827,7 @@ msgstr "When somebody opens the PC, the #dos channel hears about it, once in a w
 msgid "Open the PC"
 msgstr "打开电脑"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
@@ -3833,6 +3841,7 @@ msgstr "打开个人电脑从自己的浏览器标签中开始,所以聊天会�
 msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and why it is safe, and the first steps at the prompt; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, the command that starts it, its keys and how to leave it"
 msgstr "窗口解释 DOS 和 FreeDOS , 个人电脑如何在浏览器中运行, 以及它为什么安全, 在提示时的最初步骤; 其其他标签按类型列出程序, 点击一个选项显示其工作表: 它是什么, 启动它的命令, 它的密钥以及如何离开它"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
@@ -3857,6 +3866,7 @@ msgstr "点击屏幕后,你的鼠标会控制这台 PC 的指针;按 Esc 可以�
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del 是该标签页工具栏中的一个按钮,因为浏览器会保留这些按键"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
@@ -3989,3 +3999,43 @@ msgstr "该窗口介绍了 RISC OS、电脑如何在你的浏览器中运行、�
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
 msgstr "有人打开这台电脑时,#riscos 频道偶尔会收到通知"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "EmuTOS and the emulator are free software, and every program's author lets anyone share it. The licences and sources are linked from the window and from the PC's tab"
+msgstr "EmuTOS 和模拟器都是自由软件,每个程序的作者也都允许任何人分享它。许可证和源代码的链接可在窗口中和该电脑的标签页里找到"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "In the PC's tab, the Disk list picks a program: the ST starts afresh with that floppy, and the program starts by itself"
+msgstr "在该电脑的标签页里,磁盘列表用来选择程序:ST 会用那张软盘重新启动,程序也会自动开始运行"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "Restart starts the ST again; click it twice to confirm"
+msgstr "重启会让 ST 再次启动;点两次以确认"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Sound off, at the top, switches the ST's sound on"
+msgstr "顶部的\"关闭声音\"会打开 ST 的声音"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The Atari ST runs EmuTOS, a free system for the computer of 1985, right in your browser, with free games and demos, each on a floppy of its own. Open its window from Start > Accessories > Atari ST, the Accessories folder on the desktop, or by typing /atarist."
+msgstr "Atari ST 在你的浏览器里直接运行 EmuTOS,这是一套面向 1985 年那台电脑的自由系统,附带免费的游戏和演示,每个都存放在各自的软盘上。你可以通过 开始 > 附件 > Atari ST、桌面上的\"附件\"文件夹,或者输入 /atarist 来打开它的窗口。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The ST's pointer follows your mouse; games use the arrow keys and Space"
+msgstr "ST 的指针会跟随你的鼠标;游戏使用方向键和空格键"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains the Atari ST, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and demos, and a click on one shows its sheet: what it is, its keys and which disk starts it"
+msgstr "窗口里介绍了 Atari ST、它如何在你的浏览器中运行、为什么它是安全的,以及入门步骤;其他标签页列出了游戏和演示,点击其中一项会显示它的说明页:它是什么、操作按键,以及由哪张磁盘启动它"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #atarist channel hears about it, once in a while"
+msgstr "有人打开这台电脑时,#atarist 频道偶尔会收到通知"

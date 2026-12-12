@@ -1865,6 +1865,7 @@ msgstr "Войдите в чат-канал, чтобы читать и отпр
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:33
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:30
@@ -1980,6 +1981,7 @@ msgstr "Скрывать сообщения конкретного пользо�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:16
@@ -2521,6 +2523,7 @@ msgstr "Корневых администраторов нельзя разжа�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ban.html.heex:27
@@ -2605,6 +2608,7 @@ msgstr "Запланируйте выполнение команды с заде
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:32
@@ -2793,6 +2797,7 @@ msgstr "Подкоманды"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:7
@@ -5624,6 +5629,7 @@ msgid "Draw on a grid of 32, 64 or 128 pixels a side in the sixteen chat colours
 msgstr "Рисуйте на сетке 32, 64 или 128 пикселей по стороне в шестнадцати цветах чата"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
@@ -5690,6 +5696,7 @@ msgid "Use a pencil, lines, rectangles, ellipses, a fill and an eraser, with und
 msgstr "Используйте карандаш, линии, прямоугольники, эллипсы, заливку и ластик, с отменой и повтором действий"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
@@ -5797,6 +5804,7 @@ msgstr "Используйте классические инструменты: 
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Пишите программы в Free Pascal, C, BASIC или сборке и запускайте их на месте."
 
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
@@ -5907,3 +5915,34 @@ msgstr "Открывает окно RISC OS или выводит его на п
 #, elixir-autogen, elixir-format
 msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
 msgstr "Играйте в Meteors, MineHunt, Пасьянс, Блоки и Пазл"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/atarist"
+msgstr "/atarist"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Look around EmuTOS's desktop"
+msgstr "Осмотрите рабочий стол EmuTOS"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST window, or brings it to the front when it is already open — the same window Start > Accessories > Atari ST opens. Open the PC starts it in a browser tab of its own."
+msgstr "Открывает окно Atari ST или выводит его на передний план, если оно уже открыто — это то же окно, которое открывает Пуск > Стандартные > Atari ST. Кнопка «Открыть ПК» запускает его в отдельной вкладке браузера."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST: the computer of 1985 running the free EmuTOS, with free games and demos, in your browser."
+msgstr "Открывает Atari ST: компьютер 1985 года с бесплатной EmuTOS, бесплатными играми и демо — прямо в браузере."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ballpark and Square Off"
+msgstr "Играйте в Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ballpark и Square Off"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Watch two demos from today's demoscene"
+msgstr "Смотрите два демо с современной демосцены"

@@ -613,6 +613,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-atarist",
+        title: "Atari ST",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "atarist",
+          "/atarist",
+          "atari",
+          "emutos",
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_atarist,
+        description:
+          dgettext(
+            "help",
+            "An Atari ST running the free EmuTOS in your browser: what it is, every game and demo on it and how to start each one, and the computer itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-riscos",
         title: "RISC OS",
         category: dgettext("help", "User Interface"),

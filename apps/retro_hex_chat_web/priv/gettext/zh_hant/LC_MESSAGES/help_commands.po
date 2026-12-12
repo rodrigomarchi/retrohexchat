@@ -1863,6 +1863,7 @@ msgstr "進入聊天頻道以讀取和傳送訊息。如果該頻道尚不存在
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:33
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:43
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:30
@@ -1978,6 +1979,7 @@ msgstr "隱藏特定使用者的訊息。被忽略的使用者不會收到通知
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:16
@@ -2519,6 +2521,7 @@ msgstr "根管理員無法透過指令被降級"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ban.html.heex:27
@@ -2603,6 +2606,7 @@ msgstr "排程一個指令在延遲後執行,也可選擇以固定間隔重複�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:32
@@ -2789,6 +2793,7 @@ msgstr "子指令"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_alias.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_announce.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autojoin.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_autorespond.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_away.html.heex:7
@@ -5615,6 +5620,7 @@ msgid "Draw on a grid of 32, 64 or 128 pixels a side in the sixteen chat colours
 msgstr "在十六種聊天顏色中,於每邊 32、64 或 128 像素的格線上繪圖"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
@@ -5681,6 +5687,7 @@ msgid "Use a pencil, lines, rectangles, ellipses, a fill and an eraser, with und
 msgstr "使用鉛筆、線條、矩形、橢圓、填滿和橡皮擦,並支援復原與取消復原"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
@@ -5788,6 +5795,7 @@ msgstr "使用經典工具:編輯器、文件管理器、歸檔器"
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
@@ -5898,3 +5906,34 @@ msgstr "開啟 RISC OS 視窗;若視窗已經開啟,則將它帶到最前面,和
 #, elixir-autogen, elixir-format
 msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
 msgstr "玩 Meteors、MineHunt、接龍、方塊和拼圖"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/atarist"
+msgstr "/atarist"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Look around EmuTOS's desktop"
+msgstr "看看 EmuTOS 的桌面"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST window, or brings it to the front when it is already open — the same window Start > Accessories > Atari ST opens. Open the PC starts it in a browser tab of its own."
+msgstr "開啟 Atari ST 視窗;如果視窗已經開啟,則將它移到最前面——和「開始 > 附屬應用程式 > Atari ST」開啟的是同一個視窗。「開啟電腦」會在獨立的瀏覽器分頁中啟動它。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST: the computer of 1985 running the free EmuTOS, with free games and demos, in your browser."
+msgstr "開啟 Atari ST:1985 年的電腦,執行免費的 EmuTOS,附有免費遊戲和展示程式,就在你的瀏覽器裡。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ballpark and Square Off"
+msgstr "玩 Uranus Lander、Nova Defense、Frank the Frog、CORE、Rayoïd、Ballpark 和 Square Off"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Watch two demos from today's demoscene"
+msgstr "觀看兩個來自現今電腦特效展示圈(demoscene)的展示作品"

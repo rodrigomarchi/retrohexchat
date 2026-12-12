@@ -77,6 +77,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :riscos,
       name: "RISC OS",
       pictures: ~w(riscos.webp riscos_games.webp riscos_accessories.webp)
+    },
+    %{
+      path: "/atarist",
+      key: "atarist",
+      window: "atarist",
+      feature: :atarist,
+      name: "Atari ST",
+      pictures: ~w(atarist.webp atarist_games.webp atarist_demos.webp)
     }
   ]
 

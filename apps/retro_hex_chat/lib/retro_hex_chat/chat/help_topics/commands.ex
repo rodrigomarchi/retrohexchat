@@ -459,6 +459,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the ReactOS PC, a free Windows-like system in your browser.")
       },
       %{
+        id: "cmd-atarist",
+        title: "/atarist",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["atarist", "atari", "atari st", "emutos", dgettext("help", "retro PC")],
+        icon: :icon_atarist,
+        description:
+          dgettext("help", "Open the Atari ST, with free games and demos, in your browser.")
+      },
+      %{
         id: "cmd-riscos",
         title: "/riscos",
         category: dgettext("help", "Chat & Messaging"),

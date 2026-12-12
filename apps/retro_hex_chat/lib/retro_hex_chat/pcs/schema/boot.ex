@@ -9,7 +9,7 @@ defmodule RetroHexChat.Pcs.Schema.Boot do
   @type t :: %__MODULE__{}
 
   schema "pc_boots" do
-    field :pc, Ecto.Enum, values: [:dos, :reactos, :kolibrios, :riscos]
+    field :pc, Ecto.Enum, values: [:dos, :reactos, :kolibrios, :riscos, :atarist]
     field :user_id, :integer
     field :inserted_at, :utc_datetime_usec
     field :announced_at, :utc_datetime_usec

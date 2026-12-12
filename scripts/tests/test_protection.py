@@ -70,6 +70,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"MineHunt", "Maestro", "RISC OS"})
 
+    def test_masks_atarist_and_its_programs(self):
+        # The Atari ST's programs keep their names, as their authors name them.
+        _, replacements = protect("Play Uranus Lander on the Atari ST with EmuTOS")
+
+        self.assertEqual(set(replacements.values()), {"Uranus Lander", "Atari ST", "EmuTOS"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

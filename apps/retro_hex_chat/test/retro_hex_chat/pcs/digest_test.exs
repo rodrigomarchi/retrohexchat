@@ -15,7 +15,7 @@ defmodule RetroHexChat.Pcs.DigestTest do
 
   setup do
     on_exit(fn ->
-      for channel <- ["#dos", "#reactos", "#kolibrios", "#riscos"] do
+      for channel <- ["#dos", "#reactos", "#kolibrios", "#riscos", "#atarist"] do
         case ChannelRegistry.lookup(channel) do
           {:ok, pid} -> ChannelSupervisor.stop_child(pid)
           {:error, :not_found} -> :ok
@@ -23,7 +23,7 @@ defmodule RetroHexChat.Pcs.DigestTest do
       end
     end)
 
-    insert_game_announcer(["#dos", "#reactos", "#kolibrios", "#riscos"],
+    insert_game_announcer(["#dos", "#reactos", "#kolibrios", "#riscos", "#atarist"],
       name: "Pixel",
       nickname: "Pixel"
     )
@@ -86,8 +86,9 @@ defmodule RetroHexChat.Pcs.DigestTest do
     booted(beto, ~T[11:00:00], :reactos)
     booted(beto, ~T[12:00:00], :kolibrios)
     booted(ana, ~T[13:00:00], :riscos)
+    booted(beto, ~T[14:00:00], :atarist)
 
-    assert {:ok, %{posted: 4}} = Digest.post(@day)
+    assert {:ok, %{posted: 5}} = Digest.post(@day)
     assert lines("#dos") == ["Yesterday, the DOS PC was switched on once by 1 player."]
 
     assert lines("#reactos") == [
@@ -99,6 +100,7 @@ defmodule RetroHexChat.Pcs.DigestTest do
            ]
 
     assert lines("#riscos") == ["Yesterday, the RISC OS PC was switched on once by 1 player."]
+    assert lines("#atarist") == ["Yesterday, the Atari ST was switched on once by 1 player."]
   end
 
   test "a day nobody switched it on says nothing" do

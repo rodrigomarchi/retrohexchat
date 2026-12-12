@@ -930,3 +930,89 @@ test("captures the RISC OS page pictures", async ({ browser }) => {
 
   writeManifest();
 });
+
+const LOCAL_ATARIST =
+  process.env.ATARIST_PC_BASE || "http://localhost:4001/atarist/";
+
+// The Atari ST's own page, from ../retro-wasm-builder's make serve, with a
+// disk in drive A (its program starts as the ST boots), or none.
+async function openAtarist(page: Page, disk: string, { embed = false } = {}) {
+  const probe = await fetch(LOCAL_ATARIST + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the Atari ST is not served at ${LOCAL_ATARIST}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  const query = [embed ? "embed=1" : "", disk ? `disk=${disk}` : ""]
+    .filter(Boolean)
+    .join("&");
+  await page.goto(LOCAL_ATARIST + "index.html" + (query ? "?" + query : ""));
+  await page.waitForFunction(() => (window as any).rhcAtarist, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcAtarist.ready);
+  await page.waitForTimeout(25_000);
+  return page;
+}
+
+test("captures the Atari ST pictures", async ({ browser }) => {
+  test.setTimeout(6 * 60_000);
+
+  // The desktop alone, for the window's Atari ST tab.
+  const context = await browser.newContext({
+    viewport: { width: 640, height: 400 },
+  });
+  const screenPage = await openAtarist(await context.newPage(), "", {
+    embed: true,
+  });
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.locator("#EstyJsOutput").screenshot(),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "atarist_screen.webp"), screen.webp);
+  manifest["atarist_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The ST in its own tab, a program running: a fresh ST each time.
+  const shoot = async (name: string, disk: string, start: boolean) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openAtarist(await ctx.newPage(), disk);
+    if (start) {
+      await page.mouse.click(640, 360);
+      await page.keyboard.down("Space");
+      await page.waitForTimeout(120);
+      await page.keyboard.up("Space");
+      await page.waitForTimeout(3_000);
+    }
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("atarist_games", "nova", true);
+  await shoot("atarist_demos", "stepback", false);
+
+  writeManifest();
+});
+
+test("captures the Atari ST page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/atarist");
+    await expect(ana.page.getByTestId("atarist-page-atarist")).toBeVisible();
+    const shot = await save(ana.page, "atarist");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "atarist.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/atarist"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});

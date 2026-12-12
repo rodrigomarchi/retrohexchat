@@ -330,6 +330,26 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "the Acorn desktop of the 1990s"),
         text("D", "/riscos · Draw, Paint, Meteors"),
     )),
+    # The Atari ST: its green GEM desktop, the white menu bar along the top,
+    # two floppy-disk icons and the trash.
+    "#atarist": ("Pixel", picture(
+        pixels([
+            "..DDDDDDDDDDDDDD..",
+            "..DWWWWWWWWWWWWD..",
+            "..DGGGGGGGGGGGGD..",
+            "..DGWWGGGWWGGGGD..",
+            "..DGWDGGGWDGGGGD..",
+            "..DGWWGGGWWGGGGD..",
+            "..DGGGGGGGGGGGGD..",
+            "..DGWGGGGGGGGWWD..",
+            "..DGGGGGGGGGGGGD..",
+            "..DDDDDDDDDDDDDD..",
+        ]),
+        blank(),
+        text("C", "ATARI ST IN YOUR BROWSER"),
+        text("S", "free games and demos, on EmuTOS"),
+        text("D", "/atarist · Uranus Lander, Nova"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

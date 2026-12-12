@@ -1055,7 +1055,7 @@ msgstr "Добавить пользователя в список уведомл
 msgid "Add an auto-respond rule"
 msgstr "Добавить правило автоответа"
 
-#: lib/retro_hex_chat/commands/registry.ex:84
+#: lib/retro_hex_chat/commands/registry.ex:85
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Дополнительно"
@@ -1099,7 +1099,7 @@ msgstr "Забанить"
 msgid "Ban user from channel"
 msgstr "Заблокировать пользователя на канале"
 
-#: lib/retro_hex_chat/commands/registry.ex:80
+#: lib/retro_hex_chat/commands/registry.ex:81
 #, elixir-autogen, elixir-format
 msgid "Basics"
 msgstr "Основы"
@@ -1143,7 +1143,7 @@ msgstr ""
 "Разрешенные символы: буквы, цифры, [ ] \\ ^   { | } и дефисы.\n"
 "Не можете изменить свое текущее прозвище или уже используемое."
 
-#: lib/retro_hex_chat/commands/registry.ex:81
+#: lib/retro_hex_chat/commands/registry.ex:82
 #, elixir-autogen, elixir-format
 msgid "Channel"
 msgstr "Канал"
@@ -1219,7 +1219,7 @@ msgstr "Очистить весь список автоподключения"
 msgid "Command name to view detailed help"
 msgstr "Название команды для просмотра подробной справки"
 
-#: lib/retro_hex_chat/commands/registry.ex:83
+#: lib/retro_hex_chat/commands/registry.ex:84
 #, elixir-autogen, elixir-format
 msgid "Configuration"
 msgstr "Настройка"
@@ -2546,7 +2546,7 @@ msgstr "Использование: /whois <nickname>"
 msgid "Usage: /whowas <nickname>"
 msgstr "Использование: /whowas <nickname>"
 
-#: lib/retro_hex_chat/commands/registry.ex:82
+#: lib/retro_hex_chat/commands/registry.ex:83
 #, elixir-autogen, elixir-format
 msgid "User"
 msgstr "Пользователь"
@@ -3763,3 +3763,13 @@ msgstr "Откройте RISC OS, рабочий стол Acorn 1990-х, в бр
 #, elixir-autogen, elixir-format
 msgid "Open the RISC OS PC: an Acorn Risc PC running RISC OS 5 in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
 msgstr "Откройте ПК RISC OS: Acorn Risc PC под управлением RISC OS 5 прямо в браузере, с программами «Рисование», Paint, «Изменить», Maestro и играми. После выключения ничего не сохраняется."
+
+#: lib/retro_hex_chat/commands/handlers/atarist.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open the Atari ST, with free games and demos, in your browser."
+msgstr "Откройте Atari ST с бесплатными играми и демо прямо в браузере."
+
+#: lib/retro_hex_chat/commands/handlers/atarist.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open the Atari ST: the computer of 1985, running the free EmuTOS in your browser, with free games and demos, each on its own floppy. Nothing is saved when it is switched off."
+msgstr "Откройте Atari ST: компьютер 1985 года, работающий на бесплатном EmuTOS прямо в браузере, с бесплатными играми и демо, каждая на своей дискете. После выключения ничего не сохраняется."

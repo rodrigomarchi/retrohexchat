@@ -570,6 +570,17 @@ included, is joined explicitly.
 /topic RISC OS — the Acorn desktop in your browser: https://retrohexchat.app/?open=riscos or type /riscos. Draw, Paint, Maestro and Meteors. Whoever switches it on is announced here.
 /mode +tn
 
+# #atarist — the Atari ST, EmuTOS in the browser (Start > Accessories, or
+# /atarist). A tech room, as #dos: the ST, its games, demos and demoscene.
+# Pixel says in it whoever switches the PC on, once in a while per person,
+# and the day in the daily digest.
+/join #atarist
+/cs register
+/cs language en
+/cs category tech
+/topic Atari ST — free games and demos in your browser: https://retrohexchat.app/?open=atarist or type /atarist. Uranus Lander, Nova Defense and the MegaBuSTers' demos. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -656,6 +667,7 @@ included, is joined explicitly.
 /bot join Brutus #reactos
 /bot join Brutus #kolibrios
 /bot join Brutus #riscos
+/bot join Brutus #atarist
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -778,7 +790,7 @@ included, is joined explicitly.
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos, #reactos, #kolibrios and #riscos only who switched each PC on.
+# in #dos, #reactos, #kolibrios, #riscos and #atarist only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -823,6 +835,7 @@ included, is joined explicitly.
 /bot join Pixel #reactos
 /bot join Pixel #kolibrios
 /bot join Pixel #riscos
+/bot join Pixel #atarist
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1364,6 +1377,23 @@ included, is joined explicitly.
 /bot art Pixel #riscos 14 |\c15,01   the Acorn desktop of the 1990s   \o
 /bot art Pixel #riscos 15 |\c14,01   /riscos · Draw, Paint, Meteors   \o
 /bot art Pixel #riscos 16 |\c01,01                                    \o
+
+/bot art Pixel #atarist 1 |\c01,01                                    \o
+/bot art Pixel #atarist 2 |\c01,01    \c14,14                            \c01,01    \o
+/bot art Pixel #atarist 3 |\c01,01    \c14,14  \c00,00                        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 4 |\c01,01    \c14,14  \c03,03                        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 5 |\c01,01    \c14,14  \c03,03  \c00,00    \c03,03      \c00,00    \c03,03        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 6 |\c01,01    \c14,14  \c03,03  \c00,00  \c14,14  \c03,03      \c00,00  \c14,14  \c03,03        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 7 |\c01,01    \c14,14  \c03,03  \c00,00    \c03,03      \c00,00    \c03,03        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 8 |\c01,01    \c14,14  \c03,03                        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 9 |\c01,01    \c14,14  \c03,03  \c00,00  \c03,03                \c00,00    \c14,14  \c01,01    \o
+/bot art Pixel #atarist 10 |\c01,01    \c14,14  \c03,03                        \c14,14  \c01,01    \o
+/bot art Pixel #atarist 11 |\c01,01    \c14,14                            \c01,01    \o
+/bot art Pixel #atarist 12 |\c01,01                                    \o
+/bot art Pixel #atarist 13 |\c11,01      ATARI ST IN YOUR BROWSER      \o
+/bot art Pixel #atarist 14 |\c15,01  free games and demos, on EmuTOS   \o
+/bot art Pixel #atarist 15 |\c14,01   /atarist · Uranus Lander, Nova   \o
+/bot art Pixel #atarist 16 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

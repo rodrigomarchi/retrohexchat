@@ -69,7 +69,7 @@ defmodule RetroHexChatWeb.ChatLive.UiActionHandlers do
 
   @game_actions ~w(game_lfg)a
 
-  @accessory_actions ~w(open_paint open_ascii_art open_radio open_dos open_reactos open_kolibrios open_riscos)a
+  @accessory_actions ~w(open_paint open_ascii_art open_radio open_dos open_reactos open_kolibrios open_riscos open_atarist)a
 
   @server_message_actions ~w(show_motd set_welcome clear_welcome set_user_mode)a
 

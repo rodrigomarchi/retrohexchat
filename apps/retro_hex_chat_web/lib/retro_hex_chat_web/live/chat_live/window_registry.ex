@@ -350,6 +350,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.RiscosWindow,
         opener: "open_riscos",
         geometry: geometry(200, 70, 900, 640, 420, 420)
+      ),
+      window("atarist", "Atari ST", :icon_atarist,
+        island: Components.AtaristWindow,
+        opener: "open_atarist",
+        geometry: geometry(220, 80, 900, 640, 420, 420)
       )
     ]
   end

@@ -1,7 +1,7 @@
 defmodule RetroHexChatWeb.App.PcController do
   @moduledoc """
   The desktop PCs' own addresses, `/play/dos`, `/play/reactos`,
-  `/play/kolibrios` and `/play/riscos`: the names
+  `/play/kolibrios`, `/play/riscos` and `/play/atarist`: the names
   we can give out for PCs that run on the static host, the way
   `/play/arcade/:game` is the arcade's.
 
@@ -29,6 +29,10 @@ defmodule RetroHexChatWeb.App.PcController do
   @doc "The RISC OS PC."
   @spec riscos(Plug.Conn.t(), map()) :: Plug.Conn.t()
   def riscos(conn, _params), do: open(conn, :riscos)
+
+  @doc "The Atari ST."
+  @spec atarist(Plug.Conn.t(), map()) :: Plug.Conn.t()
+  def atarist(conn, _params), do: open(conn, :atarist)
 
   defp open(conn, pc) do
     window = Atom.to_string(pc)

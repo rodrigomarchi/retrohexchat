@@ -84,6 +84,17 @@ defmodule RetroHexChat.Pcs.Digest do
     )
   end
 
+  def line(:atarist, %{boots: boots, people: people}) do
+    dngettext(
+      "arcade",
+      "Yesterday, the Atari ST was switched on once by %{players}.",
+      "Yesterday, the Atari ST was switched on %{count} times by %{players}.",
+      boots,
+      count: boots,
+      players: players(people)
+    )
+  end
+
   defp players(people),
     do: dngettext("arcade", "%{count} player", "%{count} players", people, count: people)
 end

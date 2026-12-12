@@ -2,7 +2,7 @@ defmodule RetroHexChat.Jobs.GameDigestWorker do
   @moduledoc """
   Says yesterday's digest in every game channel that had a match, in every
   arcade game's channel that had a play, and in the channel of each PC
-  (`#dos`, `#reactos`, `#kolibrios`, `#riscos`)
+  (`#dos`, `#reactos`, `#kolibrios`, `#riscos`, `#atarist`)
   that was switched on.
 
   Daily only, and deliberately not at boot: the digest is a line in a public

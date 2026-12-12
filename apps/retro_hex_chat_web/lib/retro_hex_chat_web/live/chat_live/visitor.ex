@@ -76,6 +76,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     "reactos" => :reactos,
     "kolibrios" => :kolibrios,
     "riscos" => :riscos,
+    "atarist" => :atarist,
     "feature" => :feature
   }
 
@@ -93,6 +94,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
           | :reactos
           | :kolibrios
           | :riscos
+          | :atarist
           | :feature
 
   # Reading the conversation. These reach the chat's own handlers unchanged.
@@ -227,6 +229,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     do: dgettext("chat", "The KolibriOS PC is for registered members.")
 
   def feature_message(:riscos), do: dgettext("chat", "The RISC OS PC is for registered members.")
+  def feature_message(:atarist), do: dgettext("chat", "The Atari ST is for registered members.")
 
   def feature_message(_feature), do: dgettext("chat", "This feature needs an account.")
 
@@ -245,6 +248,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_icon(:reactos), do: :icon_reactos
   def feature_icon(:kolibrios), do: :icon_kolibrios
   def feature_icon(:riscos), do: :icon_riscos
+  def feature_icon(:atarist), do: :icon_atarist
   def feature_icon(_feature), do: :icon_lock
 
   defp maybe_watch(socket, channel, default) when is_binary(channel) and channel != default,
@@ -438,6 +442,9 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp gate("open_riscos", _params, socket),
     do: {:halt, ask_to_sign_in(socket, :riscos, Paths.chat_window_path("riscos"))}
 
+  defp gate("open_atarist", _params, socket),
+    do: {:halt, ask_to_sign_in(socket, :atarist, Paths.chat_window_path("atarist"))}
+
   # A link of ours names where it led: signing in lands there.
   defp gate("visitor_link", %{"path" => path} = params, socket),
     do: {:halt, ask_to_sign_in(socket, feature_of("visitor_link", params), path)}
@@ -467,5 +474,6 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp feature_of("reactos_" <> _rest, _params), do: :reactos
   defp feature_of("kolibrios_" <> _rest, _params), do: :kolibrios
   defp feature_of("riscos_" <> _rest, _params), do: :riscos
+  defp feature_of("atarist_" <> _rest, _params), do: :atarist
   defp feature_of(_event, _params), do: :feature
 end
