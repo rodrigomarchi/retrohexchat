@@ -3,6 +3,7 @@
  * @flow AC54 [done] The DOS Prompt's PC boots to its banner (MENU, GAMES, GEM, HELP, README) and the C:\> prompt; DIR /W lists C:'s folders, CD \GAMES enters the games' folder and DIR /W lists one folder per game, CD \ comes back; TYPE README.TXT prints the PC's own guide
  * @flow AC55 [done] HELP opens FreeDOS's help on the PC and Alt+X brings back the prompt; GAMES lists every game with the command that starts it, a screen at a time, and Q leaves it for a clean prompt
  * @flow AC56 [done] A game started by its command at the prompt (KEEN1) runs in a graphics mode, and its own way out (Esc, then Y) brings back the text prompt
+ * @flow AC58 [done] On a phone, a tap on the PC's screen opens its keyboard (the page's own phone field takes the focus), and a command typed on it runs: GAMES lists the games and KEEN1 starts Commander Keen
  * @flow AC57 [done] MENU opens the Program Manager with one menu per category of the catalogue (Action games, Adventures, Desktops, Editors, Programming, Puzzles, Tools); a click on a category's name opens it, a click on a program's name and Enter start it (DOS Shell) and its own way out returns to the menu; Alt+Q leaves for the prompt
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -165,4 +166,40 @@ test("MENU: a menu per category, a click opens one, Enter starts a program, Alt+
   await expect
     .poll(() => screenText(page), { timeout: 20_000 })
     .toMatch(/C:\\>\s*$/);
+});
+
+test("on a phone, a tap opens the PC's keyboard and typed commands run (AC58)", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 360, height: 640 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await ctx.newPage();
+  try {
+    await openDosPc(page);
+    await page.tap("#stage");
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.className ?? ""))
+      .toContain("phone_keyboard");
+    await page.keyboard.type("games", { delay: 60 });
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() => screenText(page))
+      .toContain("The games on this PC.");
+    await shot(page, "dos pc games on a phone");
+    await page.keyboard.type("q");
+    await expect
+      .poll(async () => (await screenRows(page)).filter((r) => r).pop())
+      .toBe("C:\\>");
+    await page.keyboard.type("keen1", { delay: 60 });
+    await page.keyboard.press("Enter");
+    await expect.poll(() => graphical(page), { timeout: 30_000 }).toBe(true);
+    await page.waitForTimeout(6_000);
+    await shot(page, "dos pc keen on a phone");
+  } finally {
+    await ctx.close();
+  }
 });

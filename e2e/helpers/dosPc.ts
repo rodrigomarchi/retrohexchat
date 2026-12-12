@@ -115,25 +115,31 @@ export async function promptBack(page: Page, timeout = 30_000) {
 const MICKEYS_PER_COLUMN = 8;
 const MICKEYS_PER_ROW = 17;
 
-async function mouseDelta(page: Page, dx: number, dy: number) {
-  const steps = Math.max(
-    1,
-    Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 4),
+async function mouseDelta(page: Page, dx: number, dy: number, step = 4) {
+  // In the page, step by step: a call per step costs a round trip each.
+  await page.evaluate(
+    async ([x, y, size]) => {
+      const steps = Math.max(
+        1,
+        Math.ceil(Math.max(Math.abs(x), Math.abs(y)) / size),
+      );
+      for (let i = 0; i < steps; i++) {
+        (window as any).rhcDos.emulator.bus.send("mouse-delta", [
+          x / steps,
+          y / steps,
+        ]);
+        await new Promise((resolve) => setTimeout(resolve, 4));
+      }
+    },
+    [dx, dy, step],
   );
-  for (let i = 0; i < steps; i++) {
-    await page.evaluate(
-      ([x, y]) =>
-        (window as any).rhcDos.emulator.bus.send("mouse-delta", [x, y]),
-      [dx / steps, dy / steps],
-    );
-    await page.waitForTimeout(8);
-  }
 }
 
 /** The PC's mouse pointer moved onto a text cell (column, row from 0) and clicked. */
 export async function clickCellOnPc(page: Page, column: number, row: number) {
-  // To the top-left corner first, wherever the pointer was.
-  await mouseDelta(page, -800, 800);
+  // To the top-left corner first, wherever the pointer was: large steps,
+  // since the pointer stops at the edge however fast it goes.
+  await mouseDelta(page, -800, 800, 80);
   await mouseDelta(page, column * MICKEYS_PER_COLUMN, -row * MICKEYS_PER_ROW);
   await page.waitForTimeout(300);
   const send = (down: boolean) =>

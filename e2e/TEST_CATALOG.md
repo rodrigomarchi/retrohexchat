@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **306 spec files** under `e2e/tests/`.
-- **841 Playwright `test()` cases**.
-- **782 documented flows**, 781 done, 1 not done.
+- **842 Playwright `test()` cases**.
+- **783 documented flows**, 782 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1049,6 +1049,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC55 | HELP opens FreeDOS's help on the PC and Alt+X brings back the prompt; GAMES lists every game with the command that starts it, a screen at a time, and Q leaves it for a clean prompt | `tests/dos-pc.spec.ts` | done |
 | AC56 | A game started by its command at the prompt (KEEN1) runs in a graphics mode, and its own way out (Esc, then Y) brings back the text prompt | `tests/dos-pc.spec.ts` | done |
 | AC57 | MENU opens the Program Manager with one menu per category of the catalogue (Action games, Adventures, Desktops, Editors, Programming, Puzzles, Tools); a click on a category's name opens it, a click on a program's name and Enter start it (DOS Shell) and its own way out returns to the menu; Alt+Q leaves for the prompt | `tests/dos-pc.spec.ts` | done |
+| AC58 | On a phone, a tap on the PC's screen opens its keyboard (the page's own phone field takes the focus), and a command typed on it runs: GAMES lists the games and KEEN1 starts Commander Keen | `tests/dos-pc.spec.ts` | done |
 
 ### Dialog Gallery
 

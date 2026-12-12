@@ -26,6 +26,7 @@ import {
 } from "../helpers/dosPc";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
+import { startArcadeMirror } from "./arcade-mirror";
 import { Cast, Line } from "./cast";
 import {
   cameraContext,
@@ -60,6 +61,8 @@ test.describe("EP55 FreeDOS, the basics", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
+    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
       await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
@@ -129,14 +132,11 @@ test.describe("EP55 FreeDOS, the basics", () => {
     const tab = await freshPc();
     try {
       await film(tab, shotFor(0), async ({ cue, pace }) => {
-        await pace(1500);
-        await cue("It boots in seconds");
+        await pace(1200);
         await typed(tab, "DIR /W\n");
-        await cue("It has games, editors");
+        // The menu takes seconds to draw: it starts a sentence early.
+        await cue("It boots in seconds");
         await typed(tab, "MENU\n");
-        await expect
-          .poll(() => screenText(tab), { timeout: 30_000 })
-          .toContain("* Tools");
       });
     } finally {
       await tab.close();
@@ -292,10 +292,13 @@ test.describe("EP55 FreeDOS, the basics", () => {
         await pace(600);
         await pressOnPc(tab, "Enter");
         await cue("Here, it is DOS Shell");
+        // DOS Shell's own window, drawn after its copyright notice.
         await expect
           .poll(() => screenText(tab), { timeout: 40_000 })
-          .not.toContain("Program Manager Eternity");
+          .toContain("│■│");
         await cue("When a program closes");
+        // DOS Shell's window stays a moment into the sentence, then closes.
+        await pace(800);
         await tab.evaluate(() =>
           (window as any).rhcDos.emulator.keyboard_send_scancodes(
             [0x1d, 0x10, 0x90, 0x9d],
