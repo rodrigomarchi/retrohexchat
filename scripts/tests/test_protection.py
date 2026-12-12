@@ -64,6 +64,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"Animage", "TinyPad", "RUN", "KolibriOS"})
 
+    def test_masks_riscos_and_its_programs(self):
+        # The RISC OS PC's desktop is English: its programs keep their names.
+        _, replacements = protect("Play MineHunt and write music in Maestro on RISC OS")
+
+        self.assertEqual(set(replacements.values()), {"MineHunt", "Maestro", "RISC OS"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

@@ -345,6 +345,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.KolibriosWindow,
         opener: "open_kolibrios",
         geometry: geometry(180, 60, 900, 640, 420, 420)
+      ),
+      window("riscos", "RISC OS", :icon_riscos,
+        island: Components.RiscosWindow,
+        opener: "open_riscos",
+        geometry: geometry(200, 70, 900, 640, 420, 420)
       )
     ]
   end

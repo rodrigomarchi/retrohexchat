@@ -69,6 +69,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       name: "KolibriOS",
       pictures:
         ~w(kolibrios.webp kolibrios_games.webp kolibrios_demos.webp kolibrios_accessories.webp)
+    },
+    %{
+      path: "/riscos",
+      key: "riscos",
+      window: "riscos",
+      feature: :riscos,
+      name: "RISC OS",
+      pictures: ~w(riscos.webp riscos_games.webp riscos_accessories.webp)
     }
   ]
 

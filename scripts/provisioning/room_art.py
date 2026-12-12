@@ -310,6 +310,26 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "a whole system on one floppy"),
         text("D", "/kolibrios · Tetris, demos, Animage"),
     )),
+    # RISC OS: its grey desktop on a monitor, a window with the cream title
+    # bar, and the icon bar along the bottom with its coloured icons.
+    "#riscos": ("Pixel", picture(
+        pixels([
+            "..SSSSSSSSSSSSSS..",
+            "..SDDDDDDDDDDDDS..",
+            "..SDYYYYYYYYDDDS..",
+            "..SDWWWWWWWWDDDS..",
+            "..SDWBBWBBWWDDDS..",
+            "..SDWWWWWWWWDDDS..",
+            "..SDDDDDDDDDDDDS..",
+            "..SWWWWWWWWWWWWS..",
+            "..SWBWWWWWRYLBWS..",
+            "..SSSSSSSSSSSSSS..",
+        ]),
+        blank(),
+        text("C", "RISC OS IN YOUR BROWSER"),
+        text("S", "the Acorn desktop of the 1990s"),
+        text("D", "/riscos · Draw, Paint, Meteors"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

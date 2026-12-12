@@ -1,0 +1,37 @@
+<h1 id="riscos-heading" class="text-lg font-bold mb-retro-8 text-text">
+  {dgettext("landing", "RISC OS online: the Acorn desktop in your browser")}
+</h1>
+<p class="text-sm max-w-3xl mb-retro-12">
+  {dgettext(
+    "landing",
+    "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
+  )}
+  {dgettext(
+    "landing",
+    "Draw a map in Draw, paint in Paint, play Bach in Maestro, or shoot meteors: the programs come with RISC OS itself."
+  )}
+  {dgettext(
+    "landing",
+    "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+  )}
+</p>
+
+<div class="flex flex-wrap items-center gap-retro-8 mb-retro-12" data-testid="riscos-actions">
+  <.button patch={@open_path} class="font-bold" data-testid="riscos-open">
+    <:icon><Icons.icon_riscos class="h-4 w-4" /></:icon>
+    {dgettext("landing", "Open RISC OS")}
+  </.button>
+  <.button variant="outline" patch={@help["ui-riscos"].path} data-testid="riscos-how">
+    <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+    {dgettext("landing", "How it works")}
+  </.button>
+</div>
+
+<.inset tone="screen" class="p-1">
+  <.screenshot
+    {@shots["riscos"]}
+    alt={dgettext("landing", "The RISC OS window on the chat's desktop")}
+    sizes="(min-width: 900px) 880px, 100vw"
+    main
+  />
+</.inset>

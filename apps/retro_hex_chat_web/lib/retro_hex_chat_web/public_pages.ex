@@ -49,7 +49,8 @@ defmodule RetroHexChatWeb.PublicPages do
     {:radio, "/radio", :icon_radio, Pages.Radio},
     {:dos, "/dos", :icon_dos, Pages.Dos},
     {:reactos, "/reactos", :icon_reactos, Pages.Reactos},
-    {:kolibrios, "/kolibrios", :icon_kolibrios, Pages.Kolibrios}
+    {:kolibrios, "/kolibrios", :icon_kolibrios, Pages.Kolibrios},
+    {:riscos, "/riscos", :icon_riscos, Pages.Riscos}
   ]
 
   @doc "Every public page, in menu order, labelled in the current locale."
@@ -121,4 +122,5 @@ defmodule RetroHexChatWeb.PublicPages do
   defp label(:dos), do: dgettext("landing", "DOS Prompt")
   defp label(:reactos), do: "ReactOS"
   defp label(:kolibrios), do: "KolibriOS"
+  defp label(:riscos), do: "RISC OS"
 end

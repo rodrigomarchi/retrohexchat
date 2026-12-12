@@ -1911,6 +1911,7 @@ msgstr "Neem deel aan een chatkanaal om berichten te lezen en te verzenden. Als 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:80
@@ -2022,6 +2023,7 @@ msgstr "Verberg berichten van een specifieke gebruiker. De genegeerde gebruiker 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:29
@@ -2563,6 +2565,7 @@ msgstr "Rootbeheerders kunnen niet via opdrachten worden gedegradeerd"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:56
@@ -2650,6 +2653,7 @@ msgstr "Plan een opdracht die na een vertraging wordt uitgevoerd, eventueel herh
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:84
@@ -2839,6 +2843,7 @@ msgstr "Subopdrachten"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:17
@@ -5647,6 +5652,7 @@ msgstr "Teken op een raster van 32, 64 of 128 pixels per zijde in de zestien cha
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Needs an account: a visitor is asked to register first"
 msgstr "Heeft een account nodig: een bezoeker moet zich eerst registreren"
@@ -5712,6 +5718,7 @@ msgstr "Gebruik een potlood, lijnen, rechthoeken, ellipsen, vullen en een gum, m
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "What You Can Do There"
 msgstr "Wat je daar kunt doen"
@@ -5816,6 +5823,7 @@ msgstr "Schrijf programma's in Free Pascal, C, BASIC of montage en voer ze ter p
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "Niets op de PC wordt opgeslagen: het sluiten van het tabblad of het opnieuw starten start het opnieuw"
@@ -5891,3 +5899,34 @@ msgstr "Speel Tetris, Snake, FreeCell, Mijnenveger, Pong en meer"
 #, elixir-autogen, elixir-format
 msgid "Watch plasma, fireworks and 3D demos"
 msgstr "Bekijk plasma-, vuurwerk- en 3D-demo's"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/riscos"
+msgstr "/riscos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Draw in Draw, paint in Paint and write music in Maestro"
+msgstr "Tekenen in Draw, schilderen in Paint en muziek schrijven in Maestro"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Look around the Acorn desktop: the icon bar, the filer and its settings"
+msgstr "Neem een kijkje op het Acorn-bureaublad: de pictogrambalk, de bestandsbeheerder en de instellingen ervan"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS PC: an Acorn Risc PC running RISC OS 5, the Acorn desktop, in your browser."
+msgstr "Opent de RISC OS-pc: een Acorn Risc PC met RISC OS 5, het Acorn-bureaublad, in je browser."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS window, or brings it to the front when it is already open — the same window Start > Accessories > RISC OS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Opent het RISC OS-venster, of haalt het naar voren als het al open is — hetzelfde venster als dat van Start > Bureau-accessoires > RISC OS. Open de pc start het in een eigen browsertabblad."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
+msgstr "Speel Meteors, MineHunt, Patience, Blocks en Puzzle"

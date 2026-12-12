@@ -45,7 +45,12 @@ BRAND_RE = re.compile(
     # desktop names them.
     r"KolibriOS|Kolibri|MenuetOS|Ville Turjanmaa|TinyPad|Animage|IconEdit|Palitra|Eolite|KFAR|KFM2|"
     r"CodeEdit|CEdit|MidAMP|AC97SND|Pixie|Flat Assembler|FASM|Floppy Bird|Kosilka|Xonix|"
-    r"View3DS|HEED|Sound Blaster|Game Center|RUN)\b"
+    r"View3DS|HEED|Sound Blaster|Game Center|RUN|"
+    # The RISC OS PC and the programs RISC OS Open ships, named as its English
+    # desktop names them.
+    r"RISC OS Open|RISC OS Developments|RISC OS|Risc PC|Archimedes|Acorn Computers|Acorn|RPCEmu|"
+    r"HostFS|ShellCLI|Filer_Run|Filer|MineHunt|Meteors|Maestro|SciCalc|CloseUp|Neil Raine|"
+    r"Paul LeBeau|Ran Mokady|Bach)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

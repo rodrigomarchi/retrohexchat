@@ -1,7 +1,7 @@
 defmodule RetroHexChatWeb.ChatLive.Components.PcWindow do
   @moduledoc """
   What every PC's window island (`DosWindow`, `ReactosWindow`,
-  `KolibriosWindow`) does: keep the
+  `KolibriosWindow`, `RiscosWindow`) does: keep the
   tab shown and the sheet open, so the window's own updates never send the
   reader back to the first tab, and record a boot when Open the PC is
   followed. Open the PC is a link to `/play/<pc>` in a tab of its own — the

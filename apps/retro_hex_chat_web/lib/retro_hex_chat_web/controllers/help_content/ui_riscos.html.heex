@@ -1,0 +1,86 @@
+<p>
+  {dgettext(
+    "help_ui",
+    "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC right in your browser: Draw, Paint, Edit, Maestro, its games and its settings. Open its window from Start > Accessories > RISC OS, the Accessories folder on the desktop, or by typing /riscos."
+  )}
+</p>
+<.help_h4 icon={:icon_riscos}>{dgettext("help_ui", "Opening the PC")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The window explains RISC OS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is from the icon bar, its keys and how to close it"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The first time, the PC's tab reloads itself once before RISC OS starts"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_riscos}>{dgettext("help_ui", "Open the PC")}</.help_h4>
+<p>
+  {dgettext(
+    "help_ui",
+    "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
+  )}
+</p>
+<.help_h4 icon={:icon_tab_control}>{dgettext("help_ui", "The PC's Tab")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The PC's pointer follows your mouse; the middle button, the wheel, opens RISC OS's menus"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The icon bar along the bottom holds the disc (HostFS), the built-in programs (Apps) and every program running; F12 opens the command line"
+    )}
+  </li>
+  <li>{dgettext("help_ui", "Full screen shows only the PC's screen; Esc leaves it")}</li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Restart starts the PC again; click it twice to confirm"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The keyboard is always the US one, whatever your own keyboard is"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_rules}>{dgettext("help_ui", "Good to Know")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "When somebody opens the PC, the #riscos channel hears about it, once in a while"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "RISC OS 5 is open source, from RISC OS Open: its ROM and disc are RISC OS Open's own, with a few programs whose licence could not be shown left off. Its licences and source are linked from the window and from the PC's tab"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_riscos_games}>{dgettext("help_ui", "What Is on the PC")}</.help_h4>
+<RetroHexChatWeb.Components.UI.RiscosCatalog.riscos_catalog_list
+  categories={RetroHexChatWeb.Riscos.Sheets.categories()}
+  heading="h5"
+/>
+<.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
+<p>
+  <.help_link topic="cmd-riscos">/riscos</.help_link>
+</p>

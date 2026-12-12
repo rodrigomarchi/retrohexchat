@@ -496,13 +496,14 @@ msgstr "Bagian"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:95
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3505,8 +3506,9 @@ msgstr "Isi: mewarnai setiap piksel bersebelahan yang berwarna sama"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "Perlu Diketahui"
@@ -3783,8 +3785,9 @@ msgid "Each program downloads the first time it is used, so its first start take
 msgstr "Setiap program mengunduh saat pertama kali dipakai, jadi awal pertamanya butuh waktu lebih lama"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "Layar penuh hanya menampilkan layar PC; Esc meninggalkannya"
@@ -3810,8 +3813,9 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MenU membuka menu program pada PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "Keyboard selalu salah satu AS, apa pun keyboard Anda sendiri"
@@ -3839,11 +3843,13 @@ msgstr "Tidak ada yang disimpan: apa yang Anda tulis di PC hilang ketika tab dit
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "Membuka PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
 msgstr "Mulai ulang komputer lagi; klik dua kali untuk konfirmasi"
@@ -3856,6 +3862,7 @@ msgstr "DOS Prompt adalah PC yang memakai sepatu FreeDOS, DOS gratis, tepat di p
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "Tab PC"
@@ -3868,6 +3875,7 @@ msgstr "Ketika seseorang membuka PC, saluran #dos mendengar tentang hal itu, sek
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "Buka PC"
@@ -3875,6 +3883,7 @@ msgstr "Buka PC"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "Buka PC dimulai dalam tab browser sendiri, sehingga chatting tetap secepat biasa."
@@ -3885,8 +3894,9 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "Jendela ini menjelaskan DOS dan FreeDOS, bagaimana PC berjalan di peramban Anda dan mengapa aman, dan langkah pertama pada prompt; tab lainnya daftar program dengan baik, dan klik pada satu menunjukkan lembar: apa itu, perintah yang memulainya, kunci dan bagaimana meninggalkannya"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "Apa yang ada di PC"
@@ -3907,23 +3917,24 @@ msgstr "Klik layar dan mouse-mu akan menggerakkan penunjuk PC; tekan Esc untuk m
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del adalah tombol di bilah alat tab, karena peramban menahan tombol-tombol tersebut"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:66
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
 msgstr "Tidak ada yang disimpan: apa pun yang kamu lakukan di PC akan hilang saat tab-nya ditutup atau PC dimulai ulang"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
 msgstr "ReactOS adalah perangkat lunak bebas, dipasang tanpa diubah dan tanpa tambahan apa pun. Lisensi dan kode sumbernya ditautkan dari jendela dan dari tab PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Restart brings back the desktop as it was; click it twice to confirm"
 msgstr "Mulai ulang mengembalikan desktop seperti semula; klik dua kali untuk mengonfirmasi"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
 msgstr "PC ini tidak memiliki suara: ReactOS belum memiliki driver untuk kartu suaranya"
@@ -3948,7 +3959,7 @@ msgstr "Tombol Start di kiri bawah PC membuka menu programnya; Win+R membuka kot
 msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
 msgstr "Jendela ini menjelaskan ReactOS, cara PC berjalan di peramban-mu dan mengapa aman, serta langkah pertama di desktop-nya; tab lainnya mencantumkan program menurut jenisnya, dan klik pada salah satunya menampilkan lembar informasinya: apa itu, letaknya di menu Start, tombol-tombolnya, dan cara menutupnya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
 msgstr "Saat seseorang membuka PC, kanal #reactos akan diberi tahu, sesekali"
@@ -3958,12 +3969,12 @@ msgstr "Saat seseorang membuka PC, kanal #reactos akan diberi tahu, sesekali"
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys: on KolibriOS it opens the process list"
 msgstr "Ctrl+Alt+Del adalah tombol di bilah alat tab, karena peramban menyimpan tombol-tombol itu: di KolibriOS tombol ini membuka daftar proses"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
 msgstr "KolibriOS adalah perangkat lunak bebas: disketnya milik proyek ini sendiri, dengan beberapa berkas yang lisensinya tidak dapat ditampilkan telah dihapus. Lisensi dan kode sumbernya ditautkan dari jendela dan dari tab PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Restart boots the PC again from its floppy; click it twice to confirm"
 msgstr "Mulai ulang menjalankan PC lagi dari disketnya; klik dua kali untuk mengonfirmasi"
@@ -3983,7 +3994,7 @@ msgstr "Tombol Menu di kiri bawah PC membuka menu programnya; Win+R membuka RUN,
 msgid "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
 msgstr "PC selalu menjalankan boot dari disketnya: layar pengaturan menunggu lima detik, lalu desktop muncul, sekitar lima belas detik secara keseluruhan"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
 msgstr "PC ini bersuara: KolibriOS menjalankan kartu Sound Blaster-nya, dan pemutar musiknya memutar suara dengan keras"
@@ -3993,7 +4004,48 @@ msgstr "PC ini bersuara: KolibriOS menjalankan kartu Sound Blaster-nya, dan pemu
 msgid "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
 msgstr "Jendela ini menjelaskan KolibriOS, cara PC berjalan di peramban Anda dan mengapa aman, serta langkah pertama di desktopnya; tab lainnya mencantumkan program menurut jenisnya, dan satu klik pada sebuah program menampilkan lembarnya: apa itu, letaknya di menu, tombol-tombolnya, dan cara menutupnya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
 msgstr "Saat seseorang membuka PC, kanal #kolibrios sesekali mendapat kabar tentangnya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button opens your keyboard"
+msgstr "Di ponsel, seret jari di layar PC untuk menggerakkan penunjuknya, seperti pada touchpad laptop; tombol Keyboard membuka keyboard Anda"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "RISC OS 5 is open source, from RISC OS Open: its ROM and disc are RISC OS Open's own, with a few programs whose licence could not be shown left off. Its licences and source are linked from the window and from the PC's tab"
+msgstr "RISC OS 5 bersifat sumber terbuka, dari RISC OS Open: ROM dan cakramnya adalah milik RISC OS Open sendiri, dengan beberapa program yang lisensinya tidak dapat ditampilkan dihilangkan. Lisensi dan kode sumbernya ditautkan dari jendela dan dari tab PC"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The PC's pointer follows your mouse; the middle button, the wheel, opens RISC OS's menus"
+msgstr "Penunjuk PC mengikuti mouse Anda; tombol tengah, yaitu roda, membuka menu RISC OS"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC right in your browser: Draw, Paint, Edit, Maestro, its games and its settings. Open its window from Start > Accessories > RISC OS, the Accessories folder on the desktop, or by typing /riscos."
+msgstr "PC RISC OS menjalankan RISC OS 5, sistem operasi komputer Acorn, pada Risc PC yang diemulasikan langsung di peramban Anda: Seri, Paint, Sunting, Maestro, permainannya, dan pengaturannya. Buka jendelanya dari Mulai > Aksesori > RISC OS, folder Aksesori di desktop, atau dengan mengetik /riscos."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The first time, the PC's tab reloads itself once before RISC OS starts"
+msgstr "Pada kali pertama, tab PC memuat ulang dirinya sendiri satu kali sebelum RISC OS dimulai"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The icon bar along the bottom holds the disc (HostFS), the built-in programs (Apps) and every program running; F12 opens the command line"
+msgstr "Bilah ikon di sepanjang bagian bawah memuat cakram (HostFS), program bawaan (Apps), dan setiap program yang sedang berjalan; F12 membuka baris perintah"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains RISC OS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is from the icon bar, its keys and how to close it"
+msgstr "Jendela ini menjelaskan RISC OS, cara PC berjalan di peramban Anda dan mengapa aman, serta langkah pertama di desktop-nya; tab lainnya mencantumkan program menurut jenisnya, dan satu klik pada program menampilkan lembarnya: apa itu, di mana letaknya pada bilah ikon, tombol-tombolnya, dan cara menutupnya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
+msgstr "Ketika seseorang membuka PC, kanal #riscos akan mendengar kabarnya, sesekali"

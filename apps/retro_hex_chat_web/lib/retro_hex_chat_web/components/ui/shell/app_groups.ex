@@ -71,7 +71,8 @@ defmodule RetroHexChatWeb.Components.UI.AppGroups do
       action("open_radio", "Hex Radio", :icon_radio),
       action("open_dos", dgettext("ui", "DOS Prompt"), :icon_dos),
       action("open_reactos", "ReactOS", :icon_reactos),
-      action("open_kolibrios", "KolibriOS", :icon_kolibrios)
+      action("open_kolibrios", "KolibriOS", :icon_kolibrios),
+      action("open_riscos", "RISC OS", :icon_riscos)
     ]
   end
 

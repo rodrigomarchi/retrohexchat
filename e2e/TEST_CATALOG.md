@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **301 spec files** under `e2e/tests/`.
-- **817 Playwright `test()` cases**.
-- **758 documented flows**, 757 done, 1 not done.
+- **302 spec files** under `e2e/tests/`.
+- **822 Playwright `test()` cases**.
+- **763 documented flows**, 762 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -986,9 +986,9 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW32 | A trusted terminal set to Auto-login is signed in by the first page it opens after the browser restarts, with no sign-in window or form in between; Log out keeps it out until the browser closes; Log in beside a remembered nickname works before the chat's socket has joined — on a desktop and on a phone | `tests/trusted-terminal-return.spec.ts` | done |
 | PW33 | The public Spaces page shows the world in real pictures — the island, the Construct, the Game Room, the Office and the character creator — on a desktop and a phone, and its way in takes a visitor through creating an account straight into the #lobby Space, put in the channel on arrival | `tests/spaces-page.spec.ts` | done |
 | PW34 | A member's way in on the Spaces page opens the #lobby Space in a tab of its own, and the features window and the home page lead to the Spaces page | `tests/spaces-page.spec.ts` | done |
-| PW40 | /paint, /ascii-art, /radio, /dos, /reactos and /kolibrios show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
+| PW40 | /paint, /ascii-art, /radio, /dos, /reactos, /kolibrios and /riscos show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
 | PW41 | A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop | `tests/accessory-pages.spec.ts` | done |
-| PW42 | /dos, /reactos and /kolibrios fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
+| PW42 | /dos, /reactos, /kolibrios and /riscos fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 
@@ -1025,6 +1025,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC31 | A visitor who picks Start > Accessories > KolibriOS is asked to register | `tests/kolibrios.spec.ts` | done |
 | AC32 | On a phone the KolibriOS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=kolibrios) leaves it in front of the chat | `tests/kolibrios.spec.ts` | done |
 | AC33 | KolibriOS explains itself in tabs (KolibriOS, How it works, First steps) and lists its programs by category (Games, Demos, Accessories, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is in the menu, its RUN path, how to close it) and Back returns to the cards; the same on a phone | `tests/kolibrios.spec.ts` | done |
+| AC34 | RISC OS opens from Start > Accessories, from /riscos, from the Accessories folder on the desktop and from a link (?open=riscos), with the PC's desktop and Open the PC in view | `tests/riscos.spec.ts` | done |
+| AC35 | Open the PC opens the RISC OS PC on the static host in a tab of its own (through /play/riscos); the PC never runs in the chat's page | `tests/riscos.spec.ts` | done |
+| AC36 | A visitor who picks Start > Accessories > RISC OS is asked to register | `tests/riscos.spec.ts` | done |
+| AC37 | On a phone the RISC OS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=riscos) leaves it in front of the chat | `tests/riscos.spec.ts` | done |
+| AC38 | RISC OS explains itself in tabs (RISC OS, How it works, First steps) and lists its programs by category (Games, Accessories, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is from the icon bar, its command line, how to close it) and Back returns to the cards; the same on a phone | `tests/riscos.spec.ts` | done |
 
 ### Dialog Gallery
 

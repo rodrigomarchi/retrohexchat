@@ -996,4 +996,144 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "RISC OS: a monitor showing its grey desktop, a cream-titled window and the icon bar along the bottom."
+  @spec icon_riscos(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_riscos(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="1" width="28" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="1" width="28" height="22" fill="#e8e4d8" stroke="#000" />
+      <rect x="3" y="2" width="26" height="1" fill="#fff" />
+      <rect x="4" y="3" width="24" height="17" fill="#8c8c8c" />
+      <rect x="5" y="4" width="1" height="1" fill="#a8a8a8" />
+      <rect x="11" y="6" width="1" height="1" fill="#a8a8a8" />
+      <rect x="24" y="5" width="1" height="1" fill="#a8a8a8" />
+      <rect x="7" y="5" width="14" height="10" fill="#dcdcdc" stroke="#000" />
+      <rect x="7" y="5" width="14" height="2" fill="#f4e4a0" stroke="#000" />
+      <rect x="8" y="9" width="3" height="3" fill="#2c64c8" />
+      <rect x="13" y="9" width="3" height="3" fill="#2c64c8" />
+      <rect x="8" y="9" width="1" height="1" fill="#8cb4ff" />
+      <rect x="13" y="9" width="1" height="1" fill="#8cb4ff" />
+      <rect x="4" y="17" width="24" height="3" fill="#dcdcdc" />
+      <rect x="4" y="17" width="24" height="1" fill="#fff" />
+      <rect x="5" y="18" width="2" height="2" fill="#fff" stroke="#808080" />
+      <rect x="9" y="18" width="2" height="2" fill="#2c64c8" />
+      <rect x="21" y="18" width="1" height="2" fill="#e02040" />
+      <rect x="22" y="18" width="1" height="2" fill="#fcb400" />
+      <rect x="23" y="18" width="1" height="2" fill="#2ca84c" />
+      <rect x="24" y="18" width="1" height="2" fill="#2c64c8" />
+      <rect x="13" y="23" width="6" height="2" fill="#a8a49c" stroke="#000" />
+      <rect x="7" y="26" width="18" height="4" fill="#000" transform="translate(1,1)" />
+      <rect x="7" y="26" width="18" height="4" fill="#e8e4d8" stroke="#000" />
+      <rect x="21" y="28" width="2" height="1" fill="#00c000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "RISC OS's games: a spaceship firing at a tumbling meteor, beside a mine."
+  @spec icon_riscos_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_riscos_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="22" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="1" y="1" width="22" height="22" fill="#0c0c20" stroke="#000" />
+      <rect x="3" y="3" width="1" height="1" fill="#fff" />
+      <rect x="18" y="4" width="1" height="1" fill="#a8b8ff" />
+      <rect x="6" y="17" width="1" height="1" fill="#fff" />
+      <rect x="12" y="4" width="6" height="2" fill="#48a8e8" />
+      <rect x="11" y="6" width="8" height="5" fill="#48a8e8" />
+      <rect x="12" y="11" width="5" height="2" fill="#48a8e8" />
+      <rect x="13" y="7" width="2" height="2" fill="#0c0c20" />
+      <rect x="16" y="9" width="2" height="1" fill="#0c0c20" />
+      <rect x="12" y="6" width="2" height="1" fill="#a8d8ff" />
+      <rect x="6" y="14" width="1" height="1" fill="#fcfc54" />
+      <rect x="8" y="12" width="1" height="1" fill="#fcfc54" />
+      <rect x="4" y="18" width="2" height="1" fill="#fcfc54" />
+      <rect x="3" y="19" width="4" height="1" fill="#fcfc54" />
+      <rect x="2" y="20" width="2" height="1" fill="#fcfc54" />
+      <rect x="6" y="20" width="2" height="1" fill="#fcfc54" />
+      <rect x="20" y="20" width="10" height="10" fill="#000" transform="translate(1,1)" />
+      <rect x="20" y="20" width="10" height="10" fill="#c0c0c0" stroke="#000" />
+      <rect x="22" y="23" width="6" height="4" fill="#000" />
+      <rect x="23" y="22" width="4" height="6" fill="#000" />
+      <rect x="21" y="24" width="8" height="2" fill="#000" />
+      <rect x="24" y="21" width="2" height="8" fill="#000" />
+      <rect x="23" y="23" width="1" height="1" fill="#fff" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "RISC OS's accessories: a curve drawn on paper with a pen, beside a note on a stave."
+  @spec icon_riscos_accessories(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_riscos_accessories(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="18" height="24" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="18" height="24" fill="#fff" stroke="#000" />
+      <rect x="2" y="2" width="18" height="3" fill="#f4e4a0" stroke="#000" />
+      <rect x="4" y="18" width="2" height="2" fill="#e02040" />
+      <rect x="6" y="15" width="2" height="3" fill="#e02040" />
+      <rect x="8" y="12" width="2" height="3" fill="#e02040" />
+      <rect x="10" y="11" width="2" height="2" fill="#e02040" />
+      <rect x="12" y="12" width="2" height="2" fill="#e02040" />
+      <rect x="14" y="14" width="2" height="3" fill="#e02040" />
+      <rect x="4" y="21" width="12" height="2" fill="#2c64c8" />
+      <rect x="16" y="9" width="2" height="2" fill="#000" />
+      <rect x="15" y="11" width="2" height="2" fill="#606060" />
+      <rect x="17" y="7" width="3" height="2" fill="#fcb400" />
+      <rect x="19" y="5" width="3" height="2" fill="#fcb400" />
+      <rect x="21" y="3" width="2" height="2" fill="#a05020" />
+      <rect x="18" y="16" width="12" height="13" fill="#000" transform="translate(1,1)" />
+      <rect x="18" y="16" width="12" height="13" fill="#fffbe8" stroke="#000" />
+      <rect x="19" y="19" width="10" height="1" fill="#808080" />
+      <rect x="19" y="22" width="10" height="1" fill="#808080" />
+      <rect x="19" y="25" width="10" height="1" fill="#808080" />
+      <rect x="21" y="23" width="3" height="3" fill="#000" />
+      <rect x="23" y="18" width="1" height="6" fill="#000" />
+      <rect x="24" y="18" width="2" height="1" fill="#000" />
+      <rect x="25" y="19" width="1" height="1" fill="#000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "RISC OS's system tools: a filer window of blue folders before a settings cog."
+  @spec icon_riscos_system(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_riscos_system(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="24" height="18" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="2" width="24" height="18" fill="#dcdcdc" stroke="#000" />
+      <rect x="2" y="2" width="24" height="3" fill="#f4e4a0" stroke="#000" />
+      <rect x="4" y="8" width="5" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="4" y="7" width="2" height="1" fill="#2c64c8" />
+      <rect x="11" y="8" width="5" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="11" y="7" width="2" height="1" fill="#2c64c8" />
+      <rect x="18" y="8" width="5" height="4" fill="#2c64c8" stroke="#000" />
+      <rect x="18" y="7" width="2" height="1" fill="#2c64c8" />
+      <rect x="4" y="14" width="5" height="1" fill="#000" />
+      <rect x="11" y="14" width="4" height="1" fill="#000" />
+      <rect x="18" y="14" width="5" height="1" fill="#000" />
+      <rect x="20" y="17" width="3" height="2" fill="#000" transform="translate(1,1)" />
+      <rect x="20" y="17" width="3" height="13" fill="#e02040" stroke="#000" />
+      <rect x="15" y="22" width="13" height="3" fill="#e02040" stroke="#000" />
+      <rect x="16" y="18" width="3" height="3" fill="#e02040" stroke="#000" />
+      <rect x="24" y="18" width="3" height="3" fill="#e02040" stroke="#000" />
+      <rect x="16" y="26" width="3" height="3" fill="#e02040" stroke="#000" />
+      <rect x="24" y="26" width="3" height="3" fill="#e02040" stroke="#000" />
+      <rect x="17" y="19" width="9" height="9" fill="#e02040" />
+      <rect x="18" y="20" width="7" height="7" fill="#f05060" />
+      <rect x="19" y="21" width="5" height="5" fill="#dcdcdc" stroke="#000" />
+      <rect x="20" y="22" width="3" height="3" fill="#606060" />
+    </svg>
+    """
+  end
 end

@@ -1909,6 +1909,7 @@ msgstr "Masuk ke kanal obrolan untuk membaca dan mengirim pesan. Jika kanal belu
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:80
@@ -2020,6 +2021,7 @@ msgstr "Sembunyikan pesan dari pengguna tertentu. Pengguna yang diabaikan tidak 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:29
@@ -2557,6 +2559,7 @@ msgstr "Admin root tidak dapat diturunkan melalui perintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:56
@@ -2644,6 +2647,7 @@ msgstr "Jadwalkan perintah agar dijalankan setelah jeda waktu, dengan opsi berul
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:84
@@ -2833,6 +2837,7 @@ msgstr "Subperintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:17
@@ -5629,6 +5634,7 @@ msgstr "Menggambar pada kisi dengan sisi 32, 64, atau 128 piksel dalam enam bela
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Needs an account: a visitor is asked to register first"
 msgstr "Memerlukan akun: pengunjung diminta mendaftar terlebih dahulu"
@@ -5694,6 +5700,7 @@ msgstr "Gunakan pensil, garis, persegi panjang, elips, isi, dan penghapus, denga
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "What You Can Do There"
 msgstr "Yang Dapat Anda Lakukan di Sana"
@@ -5798,6 +5805,7 @@ msgstr "Tulis program dalam Free Pascal, C, BASIC atau perakitan dan jalankan me
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "Tidak ada pada PC disimpan: menutup tab atau memulainya lagi"
@@ -5873,3 +5881,34 @@ msgstr "Mainkan Tetris, Snake, FreeCell, Minesweeper, Pong, dan lainnya"
 #, elixir-autogen, elixir-format
 msgid "Watch plasma, fireworks and 3D demos"
 msgstr "Tonton demo plasma, kembang api, dan 3D"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/riscos"
+msgstr "/riscos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Draw in Draw, paint in Paint and write music in Maestro"
+msgstr "Menggambar di Draw, melukis di Paint, dan menulis musik di Maestro"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Look around the Acorn desktop: the icon bar, the filer and its settings"
+msgstr "Jelajahi desktop Acorn: bilah ikon, filer, dan pengaturannya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS PC: an Acorn Risc PC running RISC OS 5, the Acorn desktop, in your browser."
+msgstr "Membuka PC RISC OS: sebuah Acorn Risc PC yang menjalankan RISC OS 5, desktop Acorn, di peramban Anda."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS window, or brings it to the front when it is already open — the same window Start > Accessories > RISC OS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Membuka jendela RISC OS, atau memunculkannya ke depan jika sudah terbuka — jendela yang sama dengan yang dibuka oleh Start > Accessories > RISC OS. Buka PC memulainya di tab peramban tersendiri."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
+msgstr "Mainkan Meteors, MineHunt, Patience, Blocks, dan Puzzle"

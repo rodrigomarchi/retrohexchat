@@ -497,13 +497,14 @@ msgstr "Secções"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:95
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3542,8 +3543,9 @@ msgstr "Preencher: pinta todos os píxeis contíguos da mesma cor"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "É bom saber"
@@ -3820,8 +3822,9 @@ msgid "Each program downloads the first time it is used, so its first start take
 msgstr "Cada programa baixa a primeira vez que é usado, então seu primeiro início leva mais tempo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "O ecrã completo mostra apenas o ecrã do PC; Esc deixa- o"
@@ -3847,8 +3850,9 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU abre um menu dos programas no PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "O teclado é sempre o dos EUA, seja qual for o seu próprio teclado"
@@ -3876,11 +3880,13 @@ msgstr "Nada é salvo: o que você escreve no PC é perdido quando sua aba é fe
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "Abertura do PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
 msgstr "Reiniciar o PC novamente; clique duas vezes para confirmar"
@@ -3893,6 +3899,7 @@ msgstr "O DOS Prompt é um PC que inicia o FreeDOS, um DOS gratuito, mesmo no se
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "Página do PC"
@@ -3905,6 +3912,7 @@ msgstr "Quando alguém abre o PC, o canal #dos ouve sobre ele, de vez em quando"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "Abrir o PC"
@@ -3912,6 +3920,7 @@ msgstr "Abrir o PC"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "Abra o PC inicia-o em uma guia do navegador por conta própria, para que o chat permaneça tão rápido quanto sempre."
@@ -3922,8 +3931,9 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "A janela explica DOS e FreeDOS, como o PC é executado em seu navegador e por que é seguro, e os primeiros passos no prompt; suas outras abas listam os programas por tipo, e um clique em um mostra sua planilha: o que é, o comando que o inicia, suas chaves e como deixá-lo"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "O que está no PC"
@@ -3944,23 +3954,24 @@ msgstr "Clique no ecrã e o seu rato passa a mover o ponteiro do PC; prima Esc p
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del é um botão na barra de ferramentas do separador, porque o navegador guarda essas teclas"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:66
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
 msgstr "Nada é guardado: o que fizer no PC perde-se quando o respetivo separador é fechado ou o PC é reiniciado"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
 msgstr "ReactOS é software livre, instalado sem alterações e sem nada acrescentado. As suas licenças e o código-fonte têm ligação a partir da janela e do separador do PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Restart brings back the desktop as it was; click it twice to confirm"
 msgstr "Reiniciar repõe o ambiente de trabalho tal como estava; clique duas vezes para confirmar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
 msgstr "O PC não tem som: o ReactOS ainda não tem controlador para a sua placa de som"
@@ -3985,7 +3996,7 @@ msgstr "O botão Iniciar, no canto inferior esquerdo do PC, abre o menu dos seus
 msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
 msgstr "A janela explica o ReactOS, como o PC funciona no seu navegador e porque é seguro, e os primeiros passos no seu ambiente de trabalho; os outros separadores listam os programas por tipo, e um clique num deles mostra a sua ficha: o que é, onde está no menu Iniciar, as suas teclas e como o fechar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
 msgstr "Quando alguém abre o PC, os canais #reactos ficam a saber, de vez em quando"
@@ -3995,12 +4006,12 @@ msgstr "Quando alguém abre o PC, os canais #reactos ficam a saber, de vez em qu
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys: on KolibriOS it opens the process list"
 msgstr "Ctrl+Alt+Del é um botão na barra de ferramentas do separador, porque o navegador reserva essas teclas: em KolibriOS abre a lista de processos"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
 msgstr "KolibriOS é software livre: a disquete é do próprio projeto, sem alguns ficheiros cuja licença não pôde ser mostrada. As licenças e o código-fonte estão ligados a partir da janela e do separador do PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Restart boots the PC again from its floppy; click it twice to confirm"
 msgstr "Reiniciar volta a arrancar o PC a partir da disquete; clique duas vezes para confirmar"
@@ -4020,7 +4031,7 @@ msgstr "O botão Menu, no canto inferior esquerdo do PC, abre o menu dos seus pr
 msgid "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
 msgstr "O PC arranca a partir da disquete sempre que é ligado: um ecrã de definições espera cinco segundos e depois aparece o ambiente de trabalho, cerca de quinze segundos no total"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
 msgstr "O PC tem som: KolibriOS controla a sua placa Sound Blaster e os seus leitores de música tocam em voz alta"
@@ -4030,7 +4041,48 @@ msgstr "O PC tem som: KolibriOS controla a sua placa Sound Blaster e os seus lei
 msgid "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
 msgstr "A janela explica o KolibriOS, como o PC funciona no seu navegador e porque é seguro, e os primeiros passos no seu ambiente de trabalho; os outros separadores listam os programas por tipo, e um clique num deles mostra a sua ficha: o que é, onde está no menu, as suas teclas e como o fechar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
 msgstr "Quando alguém abre o PC, o canal #kolibrios fica a saber, de vez em quando"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button opens your keyboard"
+msgstr "No telemóvel, arraste um dedo pelo ecrã do PC para mover o ponteiro, como no touchpad de um portátil; o botão Teclado abre o seu teclado"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "RISC OS 5 is open source, from RISC OS Open: its ROM and disc are RISC OS Open's own, with a few programs whose licence could not be shown left off. Its licences and source are linked from the window and from the PC's tab"
+msgstr "O RISC OS 5 é de código aberto, de RISC OS Open: a sua ROM e o seu disco são do próprio RISC OS Open, com alguns programas cuja licença não se pôde comprovar deixados de fora. As suas licenças e o código-fonte estão ligados a partir da janela e do separador do PC"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The PC's pointer follows your mouse; the middle button, the wheel, opens RISC OS's menus"
+msgstr "O ponteiro do PC segue o seu rato; o botão do meio, a roda, abre os menus do RISC OS"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC right in your browser: Draw, Paint, Edit, Maestro, its games and its settings. Open its window from Start > Accessories > RISC OS, the Accessories folder on the desktop, or by typing /riscos."
+msgstr "O PC RISC OS executa o RISC OS 5, o sistema operativo dos computadores Acorn, num Risc PC emulado diretamente no seu navegador: Empate, Paint, Editar, Maestro, os seus jogos e as suas definições. Abra a sua janela em Iniciar > Acessórios > RISC OS, na pasta Acessórios do ambiente de trabalho, ou escrevendo /riscos."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The first time, the PC's tab reloads itself once before RISC OS starts"
+msgstr "Na primeira vez, o separador do PC recarrega-se uma vez antes de o RISC OS arrancar"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The icon bar along the bottom holds the disc (HostFS), the built-in programs (Apps) and every program running; F12 opens the command line"
+msgstr "A barra de ícones ao longo da parte inferior contém o disco (HostFS), os programas incorporados (Apps) e todos os programas em execução; F12 abre a linha de comandos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains RISC OS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is from the icon bar, its keys and how to close it"
+msgstr "A janela explica o RISC OS, como o PC funciona no seu navegador e porque é seguro, e os primeiros passos no seu ambiente de trabalho; os outros separadores listam os programas por tipo, e um clique num deles mostra a sua ficha: o que é, onde encontrá-lo na barra de ícones, as suas teclas e como fechá-lo"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
+msgstr "Quando alguém abre o PC, o canal #riscos é informado, de vez em quando"

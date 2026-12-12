@@ -1,7 +1,7 @@
 /**
  * Captures the pictures of the public pages of Hex Paint (`/paint`), ASCII
  * Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`),
- * ReactOS (`/reactos`) and KolibriOS (`/kolibrios`): each program open on the desktop with something made
+ * ReactOS (`/reactos`), KolibriOS (`/kolibrios`) and RISC OS (`/riscos`): each program open on the desktop with something made
  * in it, the channel those things were posted to, the radio playing with its
  * equalizer open, the DOS PC at its prompt, in a game, in Free Pascal's IDE
  * and in OpenGEM, and the ReactOS PC at its desktop, in Solitaire, in Paint
@@ -28,9 +28,10 @@
  * The ReactOS window shows the PC's desktop (`reactos_screen`), which the
  * app reads at compile time: its first capture is `-g "ReactOS PC"`, then
  * `-g "ReactOS page"` once the app knows it; the same for KolibriOS
- * (`kolibrios_screen`, `-g "KolibriOS PC"`, then `-g "KolibriOS page"`).
+ * (`kolibrios_screen`, `-g "KolibriOS PC"`, then `-g "KolibriOS page"`) and RISC OS
+ * (`riscos_screen`, `-g "RISC OS PC"`, then `-g "RISC OS page"`).
  *
- * The DOS, ReactOS and KolibriOS PCs are the real builds of `../retro-wasm-builder`, which must be
+ * The DOS, ReactOS, KolibriOS and RISC OS PCs are the real builds of `../retro-wasm-builder`, which must be
  * served (`make serve` there, port 4001): the static host's address is
  * answered from it, without the isolation headers the static host never sends.
  *
@@ -723,6 +724,206 @@ test("captures the KolibriOS page pictures", async ({ browser }) => {
       await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
     );
     manifest["og/kolibrios"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});
+
+const LOCAL_RISCOS =
+  process.env.RISCOS_PC_BASE || "http://localhost:4001/riscos/";
+
+// The RISC OS PC's own page, from ../retro-wasm-builder's make serve, booted
+// and left until its !Boot has run.
+async function openRiscos(page: Page, { embed = false } = {}): Promise<Page> {
+  const probe = await fetch(LOCAL_RISCOS + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the RISC OS PC is not served at ${LOCAL_RISCOS}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  await page.goto(LOCAL_RISCOS + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcRiscos, null, {
+    timeout: 120_000,
+  });
+  await page.evaluate(() => (window as any).rhcRiscos.ready);
+  await page.waitForTimeout(50_000);
+  return page;
+}
+
+// RPCEmu polls its keyboard and mouse: keys and clicks are held a moment.
+const RISCOS_SHIFTED: Record<string, string> = {
+  $: "Digit4",
+  "!": "Digit1",
+  ":": "Semicolon",
+  _: "Minus",
+};
+
+async function riscosHold(page: Page, code: string) {
+  await page.keyboard.down(code);
+  await page.waitForTimeout(70);
+  await page.keyboard.up(code);
+  await page.waitForTimeout(50);
+}
+
+async function riscosClick(page: Page, x: number, y: number) {
+  await page.mouse.move(x, y, { steps: 5 });
+  await page.waitForTimeout(400);
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+}
+
+async function riscosType(page: Page, text: string) {
+  for (const ch of text) {
+    if (RISCOS_SHIFTED[ch] || /[A-Z]/.test(ch)) {
+      await page.keyboard.down("Shift");
+      await riscosHold(page, RISCOS_SHIFTED[ch] || "Key" + ch);
+      await page.keyboard.up("Shift");
+    } else if (/[a-z]/.test(ch))
+      await riscosHold(page, "Key" + ch.toUpperCase());
+    else if (/[0-9]/.test(ch)) await riscosHold(page, "Digit" + ch);
+    else if (ch === " ") await riscosHold(page, "Space");
+    else if (ch === ".") await riscosHold(page, "Period");
+  }
+}
+
+// The x of the column of `strip` (a box on the page) that changed most
+// between two moments, or null; the page decodes the PNGs itself.
+async function changedColumn(page: Page, before: Buffer, after: Buffer) {
+  return page.evaluate(
+    async ([a64, b64]) => {
+      const pixels = async (b64: string) => {
+        const bitmap = await createImageBitmap(
+          await (await fetch("data:image/png;base64," + b64)).blob(),
+        );
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const ctx = canvas.getContext("2d")!;
+        ctx.drawImage(bitmap, 0, 0);
+        return ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+      };
+      const [a, b] = [await pixels(a64), await pixels(b64)];
+      let best: number | null = null;
+      let bestScore = 0;
+      for (let x = 0; x < a.width; x++) {
+        let score = 0;
+        for (let y = 0; y < a.height; y++) {
+          const i = (y * a.width + x) * 4;
+          const d =
+            Math.abs(a.data[i] - b.data[i]) +
+            Math.abs(a.data[i + 1] - b.data[i + 1]) +
+            Math.abs(a.data[i + 2] - b.data[i + 2]);
+          if (d > 60) score++;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = x;
+        }
+      }
+      return bestScore > 4 ? best : null;
+    },
+    [before.toString("base64"), after.toString("base64")],
+  );
+}
+
+// F12 (RISC OS's ShellCLI), a command, Return twice; a program that starts
+// on the icon bar then has its new icon clicked to open its window.
+async function runInRiscos(page: Page, command: string, openIcon: boolean) {
+  const stage = (await page.locator("#stage").boundingBox())!;
+  const strip = {
+    x: stage.x,
+    y: stage.y + stage.height * 0.55,
+    width: stage.width,
+    height: stage.height * 0.45,
+  };
+  await riscosClick(
+    page,
+    stage.x + stage.width / 2,
+    stage.y + stage.height / 3,
+  );
+  const before = await page.screenshot({ clip: strip });
+  await riscosHold(page, "F12");
+  await page.waitForTimeout(1_500);
+  await riscosType(page, command);
+  await riscosHold(page, "Enter");
+  await page.waitForTimeout(3_000);
+  await riscosHold(page, "Enter");
+  await page.waitForTimeout(4_000);
+  if (!openIcon) return;
+  const x = await changedColumn(
+    page,
+    before,
+    await page.screenshot({ clip: strip }),
+  );
+  // The icon bar is the strip's lowest band: its icons sit just above their text.
+  if (x !== null)
+    await riscosClick(
+      page,
+      strip.x + x,
+      strip.y + strip.height - stage.height * 0.06,
+    );
+}
+
+test("captures the RISC OS PC pictures", async ({ browser }) => {
+  test.setTimeout(10 * 60_000);
+
+  // The PC's desktop alone, for the window's RISC OS tab.
+  const context = await browser.newContext({
+    viewport: { width: 1100, height: 900 },
+  });
+  const screenPage = await openRiscos(await context.newPage(), { embed: true });
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.screenshot({
+      clip: { x: 150, y: 162, width: 800, height: 600 },
+    }),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "riscos_screen.webp"), screen.webp);
+  manifest["riscos_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, running programs: a fresh PC each time.
+  const shoot = async (name: string, runs: [string, boolean][]) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+    });
+    const page = await openRiscos(await ctx.newPage());
+    for (const [command, openIcon] of runs)
+      await runInRiscos(page, command, openIcon);
+    await page.waitForTimeout(3_000);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("riscos_games", [
+    ["Filer_Run HostFS:$.Diversions.!Meteors", false],
+    ["Filer_Run HostFS:$.Diversions.!MineHunt", true],
+  ]);
+  await shoot("riscos_accessories", [
+    ["Filer_Run HostFS:$.Documents.UserGuide.DrawTutor.Map", false],
+    ["Filer_Run HostFS:$.Documents.Music.Maestro.BachFXVI", false],
+  ]);
+
+  writeManifest();
+});
+
+test("captures the RISC OS page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  // The window that explains the PC, on the chat's desktop.
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/riscos");
+    await expect(ana.page.getByTestId("riscos-page-riscos")).toBeVisible();
+    const shot = await save(ana.page, "riscos");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "riscos.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/riscos"] = { width: CARD.width, height: CARD.height };
   } finally {
     await closeUsers([ana]);
   }

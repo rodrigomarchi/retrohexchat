@@ -613,6 +613,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-riscos",
+        title: "RISC OS",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "riscos",
+          "/riscos",
+          "risc os",
+          "acorn",
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_riscos,
+        description:
+          dgettext(
+            "help",
+            "A PC running RISC OS, the Acorn desktop of the 1990s, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-kolibrios",
         title: "KolibriOS",
         category: dgettext("help", "User Interface"),

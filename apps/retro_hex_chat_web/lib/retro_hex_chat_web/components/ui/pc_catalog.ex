@@ -1,13 +1,14 @@
 defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   @moduledoc """
-  The window of a desktop PC (the DOS Prompt, ReactOS, KolibriOS): the PC's own intro
+  The window of a desktop PC (the DOS Prompt, ReactOS, KolibriOS, RISC OS): the PC's own intro
   tabs, then a tab per category of programs — cards like the arcade's, each
   opening its sheet in place, with a way back — and a footer with Open the
   PC, what the PC runs on, its licences and its source. The PC itself opens
   in a tab of its own.
 
   What differs per PC comes in: the intro tabs as slots, and a content
-  module (`DosCatalog`, `ReactosCatalog`, `KolibriosCatalog`) that names, draws and describes the
+  module (`DosCatalog`, `ReactosCatalog`, `KolibriosCatalog`,
+  `RiscosCatalog`) that names, draws and describes the
   categories and says how a program is opened. The window's events and test
   ids carry the PC's `prefix` (`dos_show`, `reactos-card-…`), which is also
   how the visitor gate knows which PC an event belongs to.
@@ -218,6 +219,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   end
 
   attr :prefix, :string, required: true
+  slot :emulator, doc: "what simulates the PC, when it is not v86"
   slot :inner_block, doc: "the PC's own sections: how it loads, what licenses it"
 
   @doc """
@@ -231,7 +233,12 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2"
       data-testid={"#{@prefix}-page-safety"}
     >
-      <.section icon={:icon_cpu} title={dgettext("dos", "A whole PC, simulated")}>
+      {render_slot(@emulator)}
+      <.section
+        :if={@emulator == []}
+        icon={:icon_cpu}
+        title={dgettext("dos", "A whole PC, simulated")}
+      >
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "dos",

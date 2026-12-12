@@ -1,0 +1,288 @@
+defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
+  @moduledoc """
+  The RISC OS PC's window: what RISC OS is, how the PC runs in the browser
+  and why that is safe, the first steps on its desktop, then a tab per
+  category of programs, each card opening its sheet in place — the shared PC
+  window (`PcCatalog`) with RISC OS's own tabs and words.
+
+  The programs are `RetroHexChat.Riscos.Catalog`'s; their pictures come from
+  `make riscos.shots`.
+  """
+  use RetroHexChatWeb.Component
+
+  import RetroHexChatWeb.Components.UI.Keycap
+  import RetroHexChatWeb.Components.UI.PcCatalog, only: [section: 1]
+
+  alias RetroHexChatWeb.Components.UI.PcCatalog
+  alias RetroHexChatWeb.Icons
+
+  @behaviour PcCatalog
+
+  @category_icons %{
+    games: :icon_riscos_games,
+    accessories: :icon_riscos_accessories,
+    system: :icon_riscos_system
+  }
+
+  @impl PcCatalog
+  @doc "The icon a category and its programs are drawn with."
+  @spec category_icon(atom()) :: atom()
+  def category_icon(category), do: Map.fetch!(@category_icons, category)
+
+  @impl PcCatalog
+  @doc "A category's name, as its tab and heading read."
+  @spec category_name(atom()) :: String.t()
+  def category_name(:games), do: dpgettext("riscos", "riscos-category", "Games")
+  def category_name(:accessories), do: dpgettext("riscos", "riscos-category", "Accessories")
+  def category_name(:system), do: dpgettext("riscos", "riscos-category", "System")
+
+  @impl PcCatalog
+  @doc "What a category holds, in a sentence."
+  @spec category_blurb(atom()) :: String.t()
+  def category_blurb(:games),
+    do: dgettext("riscos", "Meteors, MineHunt, Patience, Blocks and the sliding puzzle.")
+
+  def category_blurb(:accessories),
+    do: dgettext("riscos", "Draw, Paint, Edit, Maestro, a calculator and small tools.")
+
+  def category_blurb(:system),
+    do: dgettext("riscos", "The filer, the settings and how busy the processor is.")
+
+  @impl PcCatalog
+  @spec how_to_open() :: String.t()
+  def how_to_open, do: dgettext("riscos", "Open the PC, then in RISC OS:")
+
+  attr :id, :string, required: true
+  attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
+  attr :selected, :map, default: nil, doc: "the program whose sheet is open"
+  attr :tab, :string, required: true, doc: "the tab shown first"
+  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :target, :any, required: true, doc: "where the window's events go"
+  attr :open_path, :string, required: true
+  attr :licences_url, :string, required: true
+  attr :source_url, :string, required: true
+
+  @spec riscos_catalog(map()) :: Phoenix.LiveView.Rendered.t()
+  def riscos_catalog(assigns) do
+    ~H"""
+    <PcCatalog.pc_catalog
+      id={@id}
+      prefix="riscos"
+      content={__MODULE__}
+      icon={:icon_riscos}
+      powered_by="RISC OS"
+      categories={@categories}
+      selected={@selected}
+      tab={@tab}
+      target={@target}
+      open_path={@open_path}
+      licences_url={@licences_url}
+      source_url={@source_url}
+    >
+      <:intro value="riscos" label="RISC OS" icon={:icon_riscos}>
+        <.riscos_page screen={@screen} />
+      </:intro>
+      <:intro value="safety" label={dgettext("riscos", "How it works")} icon={:icon_shield}>
+        <.riscos_safety />
+      </:intro>
+      <:intro
+        value="first-steps"
+        label={dpgettext("riscos", "riscos-tab", "First steps")}
+        icon={:icon_lightbulb}
+      >
+        <.first_steps_page />
+      </:intro>
+    </PcCatalog.pc_catalog>
+    """
+  end
+
+  attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
+  attr :heading, :string, default: "h3", doc: "each category's heading tag"
+
+  @doc """
+  Everything on the PC as a list, category by category: each program's name,
+  its line and its command. The public page and the help show this; the
+  window shows the same programs as cards with full sheets.
+  """
+  @spec riscos_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
+  def riscos_catalog_list(assigns) do
+    ~H"""
+    <PcCatalog.pc_catalog_list
+      prefix="riscos"
+      content={__MODULE__}
+      categories={@categories}
+      heading={@heading}
+    />
+    """
+  end
+
+  attr :screen, :map, required: true
+
+  defp riscos_page(assigns) do
+    ~H"""
+    <div class="flex flex-col gap-retro-10" data-testid="riscos-page-riscos">
+      <div class="flex flex-wrap items-center gap-retro-12">
+        <Icons.icon_riscos class="h-12 w-12 flex-shrink-0" />
+        <div class="min-w-[12rem] flex-1">
+          <h2 class="text-lg font-bold leading-tight">
+            {dgettext("riscos", "The Acorn desktop, in your browser")}
+          </h2>
+          <p class="text-sm">
+            {dgettext(
+              "riscos",
+              "RISC OS 5.30 on an emulated Risc PC, with its drawing, painting, music and games."
+            )}
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
+        <img
+          src={@screen.src}
+          width={@screen.width}
+          height={@screen.height}
+          alt={dgettext("riscos", "The RISC OS desktop, with its icon bar along the bottom")}
+          class="dos-catalog__screen"
+          data-testid="riscos-sheet-screen"
+        />
+        <.section icon={:icon_hex_stone} title={dgettext("riscos", "What is RISC OS?")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "RISC OS is the operating system Acorn Computers made in 1987 for its Archimedes, the first computers with an ARM processor, the kind of chip in almost every phone today."
+            )}
+          </p>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "Its desktop has no Start menu: programs sit as icons on the icon bar along the bottom, and every menu opens with the middle mouse button, where the pointer is."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "RISC OS 5 is open source and still made today by RISC OS Open; this PC imitates the Acorn Risc PC of 1994."
+            )}
+          </p>
+        </.section>
+      </div>
+      <.section icon={:icon_riscos_games} title={dgettext("riscos", "What is on this PC?")}>
+        <ul class="space-y-retro-4 text-sm">
+          <li
+            :for={category <- RetroHexChat.Riscos.Catalog.categories()}
+            class="flex items-start gap-retro-6"
+          >
+            {apply(Icons, category_icon(category), [%{class: "h-4 w-4 flex-shrink-0"}])}
+            <span><b>{category_name(category)}</b> — {category_blurb(category)}</span>
+          </li>
+        </ul>
+      </.section>
+    </div>
+    """
+  end
+
+  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @spec riscos_safety(map()) :: Phoenix.LiveView.Rendered.t()
+  def riscos_safety(assigns) do
+    ~H"""
+    <PcCatalog.safety prefix="riscos">
+      <:emulator>
+        <.section icon={:icon_cpu} title={dgettext("riscos", "A whole computer, simulated")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "The Risc PC is simulated by RPCEmu, an emulator: its ARM processor, memory, screen, keyboard and disc exist only in your browser."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "RPCEmu is built as WebAssembly, the fast code every modern browser runs. Nothing is installed on your computer."
+            )}
+          </p>
+        </.section>
+      </:emulator>
+      <.section icon={:icon_browser} title={dgettext("riscos", "In a tab of its own")}>
+        <p class="mb-retro-6 text-sm leading-relaxed">
+          {dgettext(
+            "riscos",
+            "The PC opens in a new tab, so the chat stays fast while it runs. The first time, the tab reloads itself once, then RISC OS starts from its ROM and its disc."
+          )}
+        </p>
+        <p class="text-sm leading-relaxed">
+          {dgettext(
+            "riscos",
+            "The first time, it downloads about 20 megabytes: the emulator, RISC OS and its disc."
+          )}
+        </p>
+      </.section>
+      <.section icon={:icon_rules} title={dgettext("riscos", "Free to use and share")}>
+        <p class="text-sm leading-relaxed">
+          {dgettext(
+            "riscos",
+            "RISC OS 5 is open source, from RISC OS Open, and the emulator is free software. A few programs whose licence could not be shown were left off the disc. Every license, and the source code, is linked below."
+          )}
+        </p>
+      </.section>
+    </PcCatalog.safety>
+    """
+  end
+
+  defp first_steps_page(assigns) do
+    ~H"""
+    <div class="flex flex-col gap-retro-10" data-testid="riscos-page-first-steps">
+      <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
+        <.section icon={:icon_riscos} title={dgettext("riscos", "The icon bar")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "The strip along the bottom is the icon bar. Click HostFS to open the PC's disc, and Apps for the programs built into RISC OS; double-click a program, whose name starts with !, to start it."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "A program starts as an icon on the icon bar: click that icon to open its window."
+            )}
+          </p>
+        </.section>
+        <.section icon={:icon_btn_keyboard} title={dgettext("riscos", "Mouse and keyboard")}>
+          <ul class="space-y-retro-4 text-sm leading-relaxed">
+            <li>
+              {dgettext(
+                "riscos",
+                "The pointer follows your mouse. The left button selects; the middle button, the wheel, opens the menu of whatever is under the pointer; the right button adjusts."
+              )}
+            </li>
+            <li>
+              {dgettext("riscos", "The PC uses an American keyboard, whatever yours is.")}
+            </li>
+            <li>
+              <.keycap>F12</.keycap>
+              {dgettext(
+                "riscos",
+                "opens the command line at the bottom of the screen; Return on an empty line goes back to the desktop."
+              )}
+            </li>
+          </ul>
+        </.section>
+        <.section icon={:icon_warning} title={dgettext("riscos", "Closing a program")}>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "A window's close button is at its top left. A program keeps running on the icon bar: open its menu there and choose Quit. If the PC gets stuck, Restart in its tab starts it again."
+            )}
+          </p>
+        </.section>
+        <.section icon={:icon_radio} title={dgettext("riscos", "On a phone")}>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "riscos",
+              "RISC OS is made for a mouse with three buttons, its menus on the middle one: it is best on a computer with a mouse."
+            )}
+          </p>
+        </.section>
+      </div>
+    </div>
+    """
+  end
+end

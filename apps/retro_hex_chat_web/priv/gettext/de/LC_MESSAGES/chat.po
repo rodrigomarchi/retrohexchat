@@ -715,7 +715,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/live/chat_live/components/hover_card.ex:117
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:160
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:139
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:404
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:409
 #, elixir-autogen, elixir-format
 msgid "Away"
 msgstr "Abwesend"
@@ -888,7 +888,7 @@ msgstr "Kanalbesitz wurde an %{target} übertragen."
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:202
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:138
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:198
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:433
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:438
 #, elixir-autogen, elixir-format
 msgid "Channels"
 msgstr "Kanäle"
@@ -1842,7 +1842,7 @@ msgstr "Symbole"
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:98
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:134
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:159
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:500
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:505
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "System"
@@ -2366,24 +2366,24 @@ msgid "* Missing invite target"
 msgstr "* Kein Ziel für die Einladung angegeben"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_taskbar.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:391
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:396
 #, elixir-autogen, elixir-format
 msgid "Account"
 msgstr "Konto"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:369
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:374
 #, elixir-autogen, elixir-format
 msgid "Alias Editor"
 msgstr "Alias-Editor"
 
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:271
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:273
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:417
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:422
 #, elixir-autogen, elixir-format
 msgid "Arcade"
 msgstr "Arcade"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:366
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:371
 #, elixir-autogen, elixir-format
 msgid "Auto Respond"
 msgstr "Auto-Antwort"
@@ -2398,7 +2398,7 @@ msgstr "Bio"
 msgid "Bio is limited to 200 characters; extra text was not kept."
 msgstr "Die Bio ist auf 200 Zeichen begrenzt; überschüssiger Text wurde nicht übernommen."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:483
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:488
 #, elixir-autogen, elixir-format
 msgid "Bot Management"
 msgstr "Bot-Verwaltung"
@@ -2414,7 +2414,7 @@ msgstr "Hinweis abbrechen"
 msgid "Channel Central"
 msgstr "Kanalzentrale"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:805
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:820
 #, elixir-autogen, elixir-format
 msgid "Channel Central: %{channel}"
 msgstr "Kanalzentrale: %{channel}"
@@ -2445,7 +2445,7 @@ msgstr "Wähle eine Zugriffsebene."
 msgid "Contact note"
 msgstr "Kontakthinweis"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:372
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:377
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "Eigene Menüs"
@@ -2510,7 +2510,7 @@ msgstr "Fehler"
 msgid "Failed to update bot status."
 msgstr "Bot-Status konnte nicht aktualisiert werden."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:383
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:388
 #, elixir-autogen, elixir-format
 msgid "Flood Protection"
 msgstr "Flood-Schutz"
@@ -2579,7 +2579,7 @@ msgid "Loading %{channel}..."
 msgstr "%{channel} wird geladen..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:97
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:451
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:456
 #, elixir-autogen, elixir-format
 msgid "MOTD"
 msgstr "MOTD"
@@ -2677,7 +2677,7 @@ msgstr "Passwort ist erforderlich"
 msgid "Passwords do not match"
 msgstr "Die Passwörter stimmen nicht überein"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:354
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:359
 #, elixir-autogen, elixir-format
 msgid "Perform"
 msgstr "Perform"
@@ -2736,7 +2736,7 @@ msgstr "Notice senden..."
 msgid "Shared channels"
 msgstr "Gemeinsame Kanäle"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:380
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:385
 #, elixir-autogen, elixir-format
 msgid "Sound Settings"
 msgstr "Sound-Einstellungen"
@@ -3151,32 +3151,32 @@ msgstr "Bildschirmfreigabe in der fokussierten P2P-Sitzungskonsole starten oder 
 msgid "Admin tools are restricted to server administrators."
 msgstr "Admin-Tools sind auf Server-Administratoren beschränkt."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:445
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:450
 #, elixir-autogen, elixir-format
 msgid "Audit Log"
 msgstr "Audit-Protokoll"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:463
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:468
 #, elixir-autogen, elixir-format
 msgid "Broadcast"
 msgstr "Rundruf"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:480
 #, elixir-autogen, elixir-format
 msgid "Console"
 msgstr "Konsole"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:469
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:474
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr "Gefahrenzone"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:439
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
 #, elixir-autogen, elixir-format
 msgid "Server Settings"
 msgstr "Servereinstellungen"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:457
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:462
 #, elixir-autogen, elixir-format
 msgid "TURN"
 msgstr "TURN"
@@ -3185,7 +3185,7 @@ msgstr "TURN"
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:80
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:216
 #: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:450
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:432
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "Benutzer"
@@ -3195,7 +3195,7 @@ msgstr "Benutzer"
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} hat die P2P-Anfrage angenommen - Verbindung wird hergestellt..."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:360
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:365
 #, elixir-autogen, elixir-format
 msgid "Auto-Join"
 msgstr "Auto-Join"
@@ -3215,12 +3215,12 @@ msgstr "P2P-Anfrage von %{from} - tritt ihr über die PM-Kopfzeile bei."
 msgid "Use the P2P control in this private message."
 msgstr "Benutze die P2P-Steuerung in dieser privaten Nachricht."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:400
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:405
 #, elixir-autogen, elixir-format
 msgid "Profile"
 msgstr "Profil"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:408
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:413
 #, elixir-autogen, elixir-format
 msgid "User Modes"
 msgstr "Benutzermoden"
@@ -3283,7 +3283,7 @@ msgstr "Sitzung beendet."
 msgid "This terminal is not remembered."
 msgstr "Dieses Terminal ist nicht gemerkt."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:395
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:400
 #, elixir-autogen, elixir-format
 msgid "Trusted Terminals"
 msgstr "Vertrauenswürdige Terminals"
@@ -3643,42 +3643,42 @@ msgstr "Du"
 msgid "file"
 msgstr "Datei"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:506
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:511
 #, elixir-autogen, elixir-format
 msgid "App Info"
 msgstr "App Info"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:529
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:534
 #, elixir-autogen, elixir-format
 msgid "Applications"
 msgstr "Anwendungen"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:560
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:565
 #, elixir-autogen, elixir-format
 msgid "Database Stats"
 msgstr "Datenbankstatistik"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:534
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:539
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
 msgstr "ETS-Tabellen"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:566
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:571
 #, elixir-autogen, elixir-format
 msgid "Live Log"
 msgstr "Live Log"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:549
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:554
 #, elixir-autogen, elixir-format
 msgid "Memory Allocators"
 msgstr "Speicherzuweisung"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:512
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:517
 #, elixir-autogen, elixir-format
 msgid "Metrics"
 msgstr "Metriken"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:554
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:559
 #, elixir-autogen, elixir-format
 msgid "OS Data"
 msgstr "OS Daten"
@@ -3689,17 +3689,17 @@ msgstr "OS Daten"
 msgid "P2P action failed: %{reason}"
 msgstr "P2P-Aktion fehlgeschlagen: %{reason}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:539
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:544
 #, elixir-autogen, elixir-format
 msgid "Ports"
 msgstr "Ports"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:524
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:529
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "Prozesse"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:544
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:549
 #, elixir-autogen, elixir-format
 msgid "Sockets"
 msgstr "Sockets"
@@ -4071,7 +4071,7 @@ msgstr "Wo"
 msgid "Character Portraits"
 msgstr "Charakterporträts"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:488
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:493
 #, elixir-autogen, elixir-format
 msgid "Server Emoji"
 msgstr "Server-Emoji"
@@ -5821,7 +5821,7 @@ msgctxt "space room"
 msgid "Game Room"
 msgstr "Spieleraum"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:309
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:314
 #, elixir-autogen, elixir-format
 msgid "%{channel} is no longer open to visitors."
 msgstr "%{channel} ist nicht mehr für Besucher geöffnet."
@@ -5836,12 +5836,12 @@ msgstr "Besucher"
 msgid "Watching without an account"
 msgstr "Ansehen ohne Konto"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:286
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:291
 #, elixir-autogen, elixir-format
 msgid "%{channel} cannot be watched without an account."
 msgstr "%{channel} kann ohne Konto nicht angesehen werden."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:211
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:213
 #, elixir-autogen, elixir-format
 msgid "Calls are for registered members."
 msgstr "Anrufe sind registrierten Mitgliedern vorbehalten."
@@ -5851,32 +5851,32 @@ msgstr "Anrufe sind registrierten Mitgliedern vorbehalten."
 msgid "Create an account or sign in, and you come back right where you were."
 msgstr "Erstellen Sie ein Konto oder Anmelden, und Sie kommen zurück, wo Sie waren."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:210
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:212
 #, elixir-autogen, elixir-format
 msgid "Games are for registered players."
 msgstr "Spiele sind registrierten Spielern vorbehalten."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:215
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:217
 #, elixir-autogen, elixir-format
 msgid "Private sessions are for registered members."
 msgstr "Private Sitzungen sind registrierten Mitgliedern vorbehalten."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:212
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:214
 #, elixir-autogen, elixir-format
 msgid "Spaces are for registered members."
 msgstr "Räume sind registrierten Mitgliedern vorbehalten."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:231
 #, elixir-autogen, elixir-format
 msgid "This feature needs an account."
 msgstr "Für diese Funktion brauchst du ein Konto."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:209
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:211
 #, elixir-autogen, elixir-format
 msgid "Writing in the chat needs an account."
 msgstr "Zum Schreiben im Chat brauchst du ein Konto."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:217
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
 #, elixir-autogen, elixir-format
 msgid "You need an account to open links."
 msgstr "Du brauchst ein Konto, um Links zu öffnen."
@@ -5940,6 +5940,7 @@ msgstr "Ein direkter Anruf, eine Dateiübertragung oder ein Spiel mit einer Pers
 #: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:2
 #: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:2
 #: lib/retro_hex_chat_web/site/pages/reactos/how.html.heex:2
+#: lib/retro_hex_chat_web/site/pages/riscos/how.html.heex:2
 #: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "An account only needs a nickname and a password."
@@ -6073,12 +6074,12 @@ msgstr "Das Spiel ist abgelaufen, bevor es gestartet wurde."
 msgid "ASCII Art"
 msgstr "ASCII-Art"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:221
 #, elixir-autogen, elixir-format
 msgid "ASCII Art is for registered members."
 msgstr "ASCII-Art ist für registrierte Mitglieder."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:218
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
 #, elixir-autogen, elixir-format
 msgid "Hex Paint is for registered members."
 msgstr "Hex Paint ist nur für registrierte Mitglieder."
@@ -6088,7 +6089,7 @@ msgstr "Hex Paint ist nur für registrierte Mitglieder."
 msgid "Left button colour, right button colour"
 msgstr "Farbe der linken Maustaste, Farbe der rechten Maustaste"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:222
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is for registered members."
 msgstr "Hex Radio ist nur für registrierte Mitglieder."
@@ -6103,17 +6104,22 @@ msgstr "%{nick} lädt dich zu einer P2P-Sitzung ein."
 msgid "DOS Prompt"
 msgstr "DOS-Eingabeaufforderung"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:221
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:223
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is for registered members."
 msgstr "Der DOS Prompt ist für registrierte Mitglieder."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:222
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:224
 #, elixir-autogen, elixir-format
 msgid "The ReactOS PC is for registered members."
 msgstr "Der ReactOS-PC ist für registrierte Mitglieder."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:225
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS PC is for registered members."
 msgstr "Der KolibriOS-PC ist für registrierte Mitglieder."
+
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:229
+#, elixir-autogen, elixir-format
+msgid "The RISC OS PC is for registered members."
+msgstr "Der RISC OS-PC ist für registrierte Mitglieder."

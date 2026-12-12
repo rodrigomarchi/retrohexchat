@@ -1,7 +1,7 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
- * @flow PW40 [done] /paint, /ascii-art, /radio, /dos, /reactos and /kolibrios show the program in real pictures, with its own title and share card
- * @flow PW42 [done] /dos, /reactos and /kolibrios fit a phone: the heading, Open button and pictures in view, with no sideways scroll
+ * @flow PW40 [done] /paint, /ascii-art, /radio, /dos, /reactos, /kolibrios and /riscos show the program in real pictures, with its own title and share card
+ * @flow PW42 [done] /dos, /reactos, /kolibrios and /riscos fit a phone: the heading, Open button and pictures in view, with no sideways scroll
  * @flow PW41 [done] A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -38,6 +38,11 @@ for (const page of [
     path: "/kolibrios",
     heading: "kolibrios-heading",
     card: "/images/tools/og/kolibrios",
+  },
+  {
+    path: "/riscos",
+    heading: "riscos-heading",
+    card: "/images/tools/og/riscos",
   },
 ]) {
   test(`${page.path} shows the program in real pictures, with its own card (PW40)`, async ({
@@ -88,7 +93,7 @@ test("a visitor's Open asks for an account, a member's opens Hex Paint (PW41)", 
   }
 });
 
-for (const pc of ["dos", "reactos", "kolibrios"]) {
+for (const pc of ["dos", "reactos", "kolibrios", "riscos"]) {
   test(`/${pc} fits a phone (PW42)`, async ({ browser }) => {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 844 },

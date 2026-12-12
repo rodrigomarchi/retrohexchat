@@ -711,7 +711,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Du musst registriert sein, um Arcade-Spiele zu spielen"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
-#: lib/retro_hex_chat/pcs/digest.ex:77
+#: lib/retro_hex_chat/pcs/digest.ex:88
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -1671,4 +1671,16 @@ msgstr "%{nickname} hat den KolibriOS-PC eingeschaltet"
 msgid "Yesterday, the KolibriOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}."
 msgstr[0] "Gestern wurde der KolibriOS-PC einmal von %{players} eingeschaltet."
+msgstr[1] "Gestern wurde der DOS-PC %{count} mal von %{players} eingeschaltet."
+
+#: lib/retro_hex_chat/pcs/announcer.ex:51
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the RISC OS PC"
+msgstr "%{nickname} hat den RISC OS-PC eingeschaltet"
+
+#: lib/retro_hex_chat/pcs/digest.ex:77
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the RISC OS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the RISC OS PC was switched on %{count} times by %{players}."
+msgstr[0] "Gestern wurde der RISC OS-PC einmal von %{players} eingeschaltet."
 msgstr[1] "Gestern wurde der DOS-PC %{count} mal von %{players} eingeschaltet."

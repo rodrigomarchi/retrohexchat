@@ -492,13 +492,14 @@ msgstr "セクション"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:95
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3490,8 +3491,9 @@ msgstr "塗りつぶし: つながっている同じ色のピクセルをすべ�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "知っておくべきこと"
@@ -3768,8 +3770,9 @@ msgid "Each program downloads the first time it is used, so its first start take
 msgstr "各プログラムが初めてダウンロードされるので、初回起動が長い"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:49
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:61
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "フルスクリーンはPCの画面だけを示しています。 Escはそれを残します"
@@ -3795,8 +3798,9 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "メニューは、PC上でプログラムのメニューを開きます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "キーボードは、あなたのキーボードが何であるか、常に米国です"
@@ -3824,11 +3828,13 @@ msgstr "保存されていない: タブが閉じられたり、PCが再起動�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "PCを開く"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
 msgstr "再起動は再びPCを起動します。 2回クリックして確認します"
@@ -3841,6 +3847,7 @@ msgstr "DOS Promptは、ブラウザでFreeDOS、無料のDOSをブートするP
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "PCのタブ"
@@ -3853,6 +3860,7 @@ msgstr "誰かがPCを開くと、#dosチャンネルはしばらくの間、そ
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "PC を開く"
@@ -3860,6 +3868,7 @@ msgstr "PC を開く"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "PCを開くと、自分のブラウザタブで起動します。そのため、チャットはこれまで通り高速になります。"
@@ -3870,8 +3879,9 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "ウィンドウは、DOSとFreeDOS、PCがブラウザで動作し、それが安全である理由、そしてプロンプトで最初のステップを説明します。 他のタブは、プログラムを一種のものからリストし、そのシートを1つクリックします。 それが何であるか、それを起動するコマンド、そのキーとそれを残す方法"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "PCには何があるか"
@@ -3892,23 +3902,24 @@ msgstr "画面をクリックするとマウスがPCのポインターを操作�
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del はタブのツールバーにあるボタンです。これらのキーはブラウザーが使うためです"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:66
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
 msgstr "何も保存されません。PCで行った操作は、そのタブを閉じるかPCを再起動すると失われます"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
 msgstr "ReactOS はフリーソフトウェアで、何も追加せずそのままインストールされています。ライセンスとソースコードへのリンクは、ウィンドウとPCのタブにあります"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Restart brings back the desktop as it was; click it twice to confirm"
 msgstr "再起動するとデスクトップが元の状態に戻ります。確認のため、2回クリックしてください"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
 msgstr "PCに音は出ません。ReactOS にはまだサウンドカードのドライバーがありません"
@@ -3933,7 +3944,7 @@ msgstr "PCの左下にあるスタートボタンを押すと、プログラム�
 msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
 msgstr "このウィンドウでは、ReactOS の説明、PCがブラウザー上で動作する仕組みとその安全性、デスクトップでのはじめの一歩を紹介しています。ほかのタブにはプログラムが種類別に並んでおり、クリックすると、プログラムの概要、スタートメニューでの場所、キー操作、終了方法を説明するシートが表示されます"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
 msgstr "誰かがPCを開くと、#reactos チャンネルにときどき通知されます"
@@ -3943,12 +3954,12 @@ msgstr "誰かがPCを開くと、#reactos チャンネルにときどき通知�
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys: on KolibriOS it opens the process list"
 msgstr "Ctrl+Alt+Del はタブのツールバーにあるボタンです。ブラウザーがそれらのキーを使用するため、KolibriOS ではプロセス一覧が開きます"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
 msgstr "KolibriOS はフリーソフトウェアです。フロッピーはプロジェクト独自のもので、ライセンスを表示できなかった一部のファイルは取り除かれています。ライセンスとソースコードへのリンクは、ウィンドウおよび PC のタブにあります"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Restart boots the PC again from its floppy; click it twice to confirm"
 msgstr "「再起動」を押すと、PC がフロッピーから再び起動します。確認のため、2 回クリックしてください"
@@ -3968,7 +3979,7 @@ msgstr "PC の左下にある「メニュー」ボタンで、PC のプログラ
 msgid "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
 msgstr "PC は毎回フロッピーから起動します。まず設定画面が 5 秒間表示され、その後デスクトップが現れます。合計で約 15 秒かかります"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
 msgstr "PC には音が出ます。KolibriOS が Sound Blaster カードを制御し、ミュージックプレーヤーは音を鳴らして再生します"
@@ -3978,7 +3989,48 @@ msgstr "PC には音が出ます。KolibriOS が Sound Blaster カードを制�
 msgid "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
 msgstr "このウィンドウでは、KolibriOS の説明、PC がブラウザー上でどのように動作し、なぜ安全なのか、そしてデスクトップでのはじめの一歩を紹介します。ほかのタブではプログラムが種類別に一覧表示され、クリックするとそのプログラムのシートが表示されます。プログラムの概要、メニュー内の場所、キー操作、終了方法が分かります"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:78
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
 msgstr "誰かが PC を開くと、#kolibrios チャンネルに、ときどきお知らせが届きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button opens your keyboard"
+msgstr "スマホでは、パソコンの画面の上で指をなぞるとポインターが動きます。ノートパソコンのタッチパッドと同じ操作です。「Keyboard」ボタンでキーボードを開けます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "RISC OS 5 is open source, from RISC OS Open: its ROM and disc are RISC OS Open's own, with a few programs whose licence could not be shown left off. Its licences and source are linked from the window and from the PC's tab"
+msgstr "RISC OS 5 はオープンソースで、開発元は RISC OS Open です。ROM とディスクは RISC OS Open 自身のもので、ライセンスを示せなかった一部のプログラムは除いてあります。ライセンスとソースへのリンクは、ウィンドウ内とパソコンのタブにあります"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The PC's pointer follows your mouse; the middle button, the wheel, opens RISC OS's menus"
+msgstr "パソコンのポインターはマウスに合わせて動きます。中ボタン(ホイール)を押すと RISC OS のメニューが開きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC right in your browser: Draw, Paint, Edit, Maestro, its games and its settings. Open its window from Start > Accessories > RISC OS, the Accessories folder on the desktop, or by typing /riscos."
+msgstr "RISC OS のパソコンでは、Acorn コンピューターのオペレーティングシステムである RISC OS 5 が、ブラウザー上のエミュレートされた Risc PC で動きます。ペイント(Draw)、Paint、エディター(Edit)、Maestro、ゲーム、設定もそのまま使えます。開くには、スタート > アクセサリ > RISC OS を選ぶか、デスクトップのアクセサリフォルダーを開くか、/riscos と入力します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The first time, the PC's tab reloads itself once before RISC OS starts"
+msgstr "初回は、RISC OS が起動する前にパソコンのタブが一度だけ自動で再読み込みされます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The icon bar along the bottom holds the disc (HostFS), the built-in programs (Apps) and every program running; F12 opens the command line"
+msgstr "画面下のアイコンバーには、ディスク(HostFS)、内蔵プログラム(Apps)、実行中のプログラムがすべて並びます。F12 でコマンドラインが開きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains RISC OS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is from the icon bar, its keys and how to close it"
+msgstr "ウィンドウでは、RISC OS とは何か、パソコンがブラウザー上でどのように動いて、なぜ安全なのか、そしてデスクトップのはじめの一歩を説明しています。ほかのタブにはプログラムが種類別に並び、クリックすると、そのプログラムの概要、アイコンバーでの場所、キー操作、終了方法が表示されます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
+msgstr "誰かがパソコンを開くと、#riscos チャンネルにときどきお知らせが届きます"

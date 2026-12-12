@@ -1909,6 +1909,7 @@ msgstr "Войдите в чат-канал, чтобы читать и отпр
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:80
@@ -2020,6 +2021,7 @@ msgstr "Скрывать сообщения конкретного пользо�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:29
@@ -2557,6 +2559,7 @@ msgstr "Корневых администраторов нельзя разжа�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:56
@@ -2644,6 +2647,7 @@ msgstr "Запланируйте выполнение команды с заде
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:84
@@ -2833,6 +2837,7 @@ msgstr "Подкоманды"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:17
@@ -5624,6 +5629,7 @@ msgstr "Рисуйте на сетке 32, 64 или 128 пикселей по �
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Needs an account: a visitor is asked to register first"
 msgstr "Нужна учётная запись: посетителю сначала предложат зарегистрироваться"
@@ -5689,6 +5695,7 @@ msgstr "Используйте карандаш, линии, прямоугол�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "What You Can Do There"
 msgstr "Что там можно делать"
@@ -5793,6 +5800,7 @@ msgstr "Пишите программы в Free Pascal, C, BASIC или сбор
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "Ничто на ПК не сохраняется: закрытие вкладки или перезапуск ее начинается заново"
@@ -5868,3 +5876,34 @@ msgstr "Играйте в Тетрис, Змейку, FreeCell, Сапёр, Pong
 #, elixir-autogen, elixir-format
 msgid "Watch plasma, fireworks and 3D demos"
 msgstr "Смотрите демо с плазмой, фейерверками и 3D"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/riscos"
+msgstr "/riscos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Draw in Draw, paint in Paint and write music in Maestro"
+msgstr "Рисуйте в Draw, раскрашивайте в Paint и пишите музыку в Maestro"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Look around the Acorn desktop: the icon bar, the filer and its settings"
+msgstr "Осмотритесь на рабочем столе Acorn: панель значков, файловый менеджер и его настройки"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS PC: an Acorn Risc PC running RISC OS 5, the Acorn desktop, in your browser."
+msgstr "Открывает ПК RISC OS: Acorn Risc PC под управлением RISC OS 5, рабочий стол Acorn, прямо в браузере."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS window, or brings it to the front when it is already open — the same window Start > Accessories > RISC OS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Открывает окно RISC OS или выводит его на передний план, если оно уже открыто — это то же окно, что открывает Пуск > Стандартные > RISC OS. Кнопка «Открыть ПК» запускает его в отдельной вкладке браузера."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
+msgstr "Играйте в Meteors, MineHunt, Пасьянс, Блоки и Пазл"

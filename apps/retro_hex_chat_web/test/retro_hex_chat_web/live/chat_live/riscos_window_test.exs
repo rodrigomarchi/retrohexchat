@@ -1,0 +1,167 @@
+defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
+  @moduledoc """
+  The RISC OS PC, from the desktop: a window that explains the PC and opens
+  it in a tab of its own — the PC never runs inside the chat's page. Opening
+  it records a boot of the RISC OS PC, which `#riscos` hears about.
+  """
+  use RetroHexChatWeb.LiveViewCase, async: false
+
+  @moduletag :liveview
+
+  import Ecto.Query, only: [from: 2]
+
+  alias RetroHexChat.Pcs.Schema.Boot
+  alias RetroHexChat.Repo
+  alias RetroHexChat.Services.NickServ
+  alias RetroHexChatWeb.Components.UI.AppGroups
+
+  setup ctx do
+    owner = "Ros#{uid()}"
+    {:ok, _} = NickServ.register(owner, "password123")
+    {:ok, view, _html} = ctx.conn |> chat_conn(owner, pre_identified: true) |> live("/")
+    %{view: view}
+  end
+
+  defp riscos_boots, do: Repo.aggregate(from(b in Boot, where: b.pc == :riscos), :count)
+
+  defp open(view) do
+    submit_command_sync(view, "/riscos")
+    view
+  end
+
+  test "/riscos opens the window, managed: it is drawn only while open", ctx do
+    refute has_element?(ctx.view, ~s([data-testid="riscos-window"]))
+
+    view = open(ctx.view)
+
+    assert_push_event(view, "window_command", %{action: "open", id: "riscos"})
+    assert has_element?(view, ~s([data-testid="riscos-window"]))
+    assert "riscos" in :sys.get_state(view.pid).socket.assigns.open_windows
+  end
+
+  test "its menu entry opens it too", ctx do
+    render_hook(ctx.view, "open_riscos", %{})
+
+    assert_push_event(ctx.view, "window_command", %{action: "open", id: "riscos"})
+  end
+
+  test "Open the PC is a link to /play/riscos in a new tab, and records a RISC OS boot",
+       ctx do
+    view = open(ctx.view)
+
+    link =
+      ~s(.dos-catalog__footer a[data-testid="riscos-open-pc"][href="/play/riscos"][target="_blank"][rel="noopener"])
+
+    assert has_element?(view, link)
+
+    before = riscos_boots()
+    view |> element(link) |> render_click()
+    assert riscos_boots() == before + 1
+  end
+
+  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+    html = ctx.view |> open() |> render()
+    base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
+
+    assert html =~ ~r{<img[^>]*src="/images/tools/riscos_screen[^"]*\.webp"[^>]*alt="[^"]+"}
+    assert html =~ "powered by RISC OS"
+    assert html =~ ~s(href="#{base}/licenses/riscos.txt")
+    assert html =~ ~s(href="#{base}/riscos/source/")
+  end
+
+  describe "what the window explains" do
+    test "tabs for RISC OS, how it works and first steps, then one per category, each with an icon",
+         ctx do
+      view = open(ctx.view)
+
+      for tab <- ~w(riscos safety first-steps games accessories system) do
+        assert has_element?(view, ~s([data-testid="riscos-tab-#{tab}"] svg)), tab
+      end
+
+      html = render(view)
+      assert html =~ "What is RISC OS?"
+      assert html =~ "Why it is safe"
+      assert html =~ "The icon bar"
+      assert html =~ "F12"
+      assert html =~ "middle button"
+      assert html =~ "simulated by RPCEmu"
+      refute html =~ "simulated by v86"
+    end
+
+    test "a category lists its programs as cards with their pictures; a card opens the sheet, and Back returns",
+         ctx do
+      view = open(ctx.view)
+      assert has_element?(view, ~s([data-testid="riscos-card-minehunt"]))
+      assert render(view) =~ ~r{/images/riscos/minehunt[^"]*\.webp}
+
+      view |> element(~s([data-testid="riscos-card-minehunt"])) |> render_click()
+      assert has_element?(view, ~s([data-testid="riscos-sheet-minehunt"]))
+      command = view |> element(~s([data-testid="riscos-command"])) |> render()
+      assert command =~ "Icon bar ▸ HostFS ▸ Diversions ▸ !MineHunt"
+      assert render(view) =~ "type Filer_Run HostFS:$.Diversions.!MineHunt and press Return twice"
+      assert view |> element(~s([data-testid="riscos-quit"])) |> render() =~ "close button"
+
+      view |> element(~s([data-testid="riscos-back"])) |> render_click()
+      refute has_element?(view, ~s([data-testid="riscos-sheet-minehunt"]))
+      assert has_element?(view, ~s([data-testid="riscos-card-minehunt"]))
+    end
+
+    test "the sheet's Open the PC records a boot too", ctx do
+      view = open(ctx.view)
+      view |> element(~s([data-testid="riscos-tab-accessories"])) |> render_click()
+      view |> element(~s([data-testid="riscos-card-draw"])) |> render_click()
+
+      before = riscos_boots()
+
+      view
+      |> element(~s([data-testid="riscos-sheet-draw"] [data-testid="riscos-open-pc"]))
+      |> render_click()
+
+      assert riscos_boots() == before + 1
+    end
+
+    test "the tab chosen is kept across the window's own updates", ctx do
+      view = open(ctx.view)
+      view |> element(~s([data-testid="riscos-tab-accessories"])) |> render_click()
+      view |> element(~s([data-testid="riscos-card-paint"])) |> render_click()
+
+      assert view |> element(~s([data-testid="riscos-tab-accessories"])) |> render() =~
+               ~s(data-state="active")
+    end
+  end
+
+  test "a link of ours opens it (?open=riscos), as the site's page links it", ctx do
+    {:ok, view, _html} =
+      ctx.conn |> chat_conn("Lnk#{uid()}", pre_identified: true) |> live("/?open=riscos")
+
+    assert_push_event(view, "window_command", %{action: "open", id: "riscos"})
+  end
+
+  test "Start > Accessories lists it, after the DOS Prompt" do
+    items = AppGroups.items(:accessories)
+
+    assert %{action: "open_riscos", icon_fn: :icon_riscos, label: "RISC OS"} =
+             Enum.find(items, &(&1[:action] == "open_riscos"))
+
+    actions = Enum.map(items, & &1[:action])
+
+    assert Enum.find_index(actions, &(&1 == "open_riscos")) >
+             Enum.find_index(actions, &(&1 == "open_dos"))
+  end
+
+  describe "a visitor" do
+    test "asking for it is asked to register, with RISC OS's words and icon", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/")
+
+      render_hook(view, "open_riscos", %{})
+
+      assert_push_event(view, "analytics", %{
+        name: "signup_prompt",
+        params: %{feature: :riscos}
+      })
+
+      assert render(view) =~ "The RISC OS PC is for registered members."
+      refute has_element?(view, ~s([data-testid="riscos-window"]))
+    end
+  end
+end

@@ -1,6 +1,7 @@
 defmodule RetroHexChatWeb.App.PcControllerTest do
   @moduledoc """
-  The desktop PCs' own addresses: `/play/dos`, `/play/reactos` and `/play/kolibrios` send a
+  The desktop PCs' own addresses: `/play/dos`, `/play/reactos` and `/play/kolibrios`,
+  `/play/riscos` send a
   signed-in, identified nickname to the PC on the static host. Recording the
   boot is the window's job, which asked for the tab — the address records
   nothing, so a pasted link is never counted twice.
@@ -12,7 +13,7 @@ defmodule RetroHexChatWeb.App.PcControllerTest do
   alias RetroHexChat.Repo
   alias RetroHexChatWeb.App.Paths
 
-  for pc <- [:dos, :reactos, :kolibrios] do
+  for pc <- [:dos, :reactos, :kolibrios, :riscos] do
     @pc pc
     @path "/play/#{pc}"
     @window Atom.to_string(pc)

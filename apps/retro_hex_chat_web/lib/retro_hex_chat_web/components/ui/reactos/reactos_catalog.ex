@@ -246,6 +246,12 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
               {dgettext("reactos", "The PC uses an American keyboard, whatever yours is.")}
             </li>
             <li>
+              {dgettext(
+                "reactos",
+                "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. The PC is easiest with a mouse."
+              )}
+            </li>
+            <li>
               <.keycap>Ctrl+Alt+Del</.keycap>
               {dgettext(
                 "reactos",

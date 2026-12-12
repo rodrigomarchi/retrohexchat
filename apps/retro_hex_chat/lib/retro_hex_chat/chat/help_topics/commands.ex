@@ -459,6 +459,14 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the ReactOS PC, a free Windows-like system in your browser.")
       },
       %{
+        id: "cmd-riscos",
+        title: "/riscos",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["riscos", "risc os", "acorn", dgettext("help", "retro PC")],
+        icon: :icon_riscos,
+        description: dgettext("help", "Open the RISC OS PC, the Acorn desktop, in your browser.")
+      },
+      %{
         id: "cmd-kolibrios",
         title: "/kolibrios",
         category: dgettext("help", "Chat & Messaging"),

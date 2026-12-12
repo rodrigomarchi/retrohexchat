@@ -168,6 +168,17 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     assert body =~ ~r{/topic KolibriOS[^\n]*https://retrohexchat\.app/\?open=kolibrios}
   end
 
+  # RetroHexChat.Pcs announces a RISC OS boot through #riscos's game bot.
+  test "the base script opens #riscos as a tech room Pixel announces in" do
+    {body, _lines, parsed} = read(@base)
+
+    assert ["join", "#riscos"] in parsed
+    assert body =~ ~r{/join #riscos\n/cs register\n/cs language en\n/cs category tech\n}
+    assert ["bot", "join", "Pixel", "#riscos"] in parsed
+    assert ["bot", "join", "Brutus", "#riscos"] in parsed
+    assert body =~ ~r{/topic RISC OS[^\n]*https://retrohexchat\.app/\?open=riscos}
+  end
+
   test "only the base script sets server-wide settings", %{scripts: scripts} do
     for path <- scripts, path != @base do
       {_body, _lines, parsed} = read(path)

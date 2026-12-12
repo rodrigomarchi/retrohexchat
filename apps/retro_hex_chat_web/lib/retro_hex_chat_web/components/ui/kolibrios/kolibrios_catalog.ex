@@ -257,6 +257,12 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
               {dgettext("kolibrios", "The PC uses an American keyboard, whatever yours is.")}
             </li>
             <li>
+              {dgettext(
+                "kolibrios",
+                "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. The PC is easiest with a mouse."
+              )}
+            </li>
+            <li>
               <.keycap>Win+R</.keycap>
               {dgettext("kolibrios", "opens RUN, where a program's path starts it.")}
             </li>

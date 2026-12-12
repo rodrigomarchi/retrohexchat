@@ -559,6 +559,17 @@ included, is joined explicitly.
 /topic KolibriOS — a whole system on one floppy, in your browser: https://retrohexchat.app/?open=kolibrios or type /kolibrios. Tetris, demos, Animage and TinyPad. Whoever switches it on is announced here.
 /mode +tn
 
+# #riscos — the RISC OS PC, the Acorn desktop in the browser (Start >
+# Accessories, or /riscos). A tech room, as #dos: RISC OS, Acorn and ARM
+# history. Pixel says in it whoever switches the PC on, once in a while per
+# person, and the day in the daily digest.
+/join #riscos
+/cs register
+/cs language en
+/cs category tech
+/topic RISC OS — the Acorn desktop in your browser: https://retrohexchat.app/?open=riscos or type /riscos. Draw, Paint, Maestro and Meteors. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -644,6 +655,7 @@ included, is joined explicitly.
 /bot join Brutus #dos
 /bot join Brutus #reactos
 /bot join Brutus #kolibrios
+/bot join Brutus #riscos
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -760,13 +772,13 @@ included, is joined explicitly.
 
 /bot join Wanda #trivia
 
-# ── Pixel — #arcade, #retro, #dos, #reactos, #kolibrios and the arcade rooms ──
+# ── Pixel — #arcade, #retro, #dos and the PCs' rooms, and the arcade rooms ──
 # game_announce on gives Pixel the `game` capability: whoever starts an arcade
 # game is said under its name in that game's room and in #arcade, and each
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos, #reactos and #kolibrios only who switched each PC on.
+# in #dos, #reactos, #kolibrios and #riscos only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -810,6 +822,7 @@ included, is joined explicitly.
 /bot join Pixel #dos
 /bot join Pixel #reactos
 /bot join Pixel #kolibrios
+/bot join Pixel #riscos
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1334,6 +1347,23 @@ included, is joined explicitly.
 /bot art Pixel #kolibrios 15 |\c15,01    a whole system on one floppy    \o
 /bot art Pixel #kolibrios 16 |\c14,01/kolibrios · Tetris, demos, Animage \o
 /bot art Pixel #kolibrios 17 |\c01,01                                    \o
+
+/bot art Pixel #riscos 1 |\c01,01                                    \o
+/bot art Pixel #riscos 2 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #riscos 3 |\c01,01    \c15,15  \c14,14                        \c15,15  \c01,01    \o
+/bot art Pixel #riscos 4 |\c01,01    \c15,15  \c14,14  \c08,08                \c14,14      \c15,15  \c01,01    \o
+/bot art Pixel #riscos 5 |\c01,01    \c15,15  \c14,14  \c00,00                \c14,14      \c15,15  \c01,01    \o
+/bot art Pixel #riscos 6 |\c01,01    \c15,15  \c14,14  \c00,00  \c02,02    \c00,00  \c02,02    \c00,00    \c14,14      \c15,15  \c01,01    \o
+/bot art Pixel #riscos 7 |\c01,01    \c15,15  \c14,14  \c00,00                \c14,14      \c15,15  \c01,01    \o
+/bot art Pixel #riscos 8 |\c01,01    \c15,15  \c14,14                        \c15,15  \c01,01    \o
+/bot art Pixel #riscos 9 |\c01,01    \c15,15  \c00,00                        \c15,15  \c01,01    \o
+/bot art Pixel #riscos 10 |\c01,01    \c15,15  \c00,00  \c02,02  \c00,00          \c04,04  \c08,08  \c09,09  \c02,02  \c00,00  \c15,15  \c01,01    \o
+/bot art Pixel #riscos 11 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #riscos 12 |\c01,01                                    \o
+/bot art Pixel #riscos 13 |\c11,01      RISC OS IN YOUR BROWSER       \o
+/bot art Pixel #riscos 14 |\c15,01   the Acorn desktop of the 1990s   \o
+/bot art Pixel #riscos 15 |\c14,01   /riscos · Draw, Paint, Meteors   \o
+/bot art Pixel #riscos 16 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o
