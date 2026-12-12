@@ -632,6 +632,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-dsl",
+        title: "Damn Small Linux",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "dsl",
+          "/dsl",
+          "linux",
+          "damn small linux",
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_dsl,
+        description:
+          dgettext(
+            "help",
+            "A PC running Damn Small Linux, a whole Linux desktop in 50 MB, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-riscos",
         title: "RISC OS",
         category: dgettext("help", "User Interface"),

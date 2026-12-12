@@ -1016,3 +1016,142 @@ test("captures the Atari ST page pictures", async ({ browser }) => {
 
   writeManifest();
 });
+
+const LOCAL_DSL = process.env.DSL_PC_BASE || "http://localhost:4001/dsl/";
+
+// The DSL PC's own page, from ../retro-wasm-builder's make serve, booted
+// from its CD (Enter skips the boot prompt). Dillo's welcome page comes up
+// last, over the desktop's icons; once it is up, a terminal (Ctrl+Alt+Enter,
+// JWM's key, which needs no focus) takes it off, and the PC is ready once the
+// ATerm icon shows in the corner (the same wait as scripts/dsl_shots.mjs).
+async function openDsl(page: Page, { embed = false } = {}): Promise<Page> {
+  const probe = await fetch(LOCAL_DSL + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the DSL PC is not served at ${LOCAL_DSL}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  await page.goto(LOCAL_DSL + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcDsl, null, {
+    timeout: 60_000,
+  });
+  await dslKeys(page, [0x1c, 0x9c]);
+  const corner = () =>
+    page.evaluate(() => {
+      const canvas = document.querySelector(
+        "#screen_container canvas",
+      ) as HTMLCanvasElement | null;
+      if (!canvas || canvas.width < 1024) return "booting";
+      const context = canvas.getContext("2d")!;
+      // Dillo's toolbar grey, then (once it is closed) the ATerm icon's.
+      const [r, g, b] = context.getImageData(20, 20, 1, 1).data;
+      if (r === 192 && g === 192 && b === 192) return "dillo";
+      return Math.abs(r - 138) + Math.abs(g - 141) + Math.abs(b - 138) < 12
+        ? "icon"
+        : "empty";
+    });
+  const waitFor = async (wanted: string, seconds: number) => {
+    for (let i = 0; i < seconds; i++) {
+      if ((await corner()) === wanted) return true;
+      await page.waitForTimeout(1_000);
+    }
+    return false;
+  };
+  if (!(await waitFor("dillo", 300)))
+    throw new Error("DSL's welcome page never opened");
+  for (let tries = 0; ; tries++) {
+    await dslKeys(page, [0x1d, 0x38, 0x1c, 0x9c, 0xb8, 0x9d]);
+    await page.waitForTimeout(3_000);
+    await page.evaluate(() =>
+      (window as any).rhcDsl.emulator.keyboard_send_text("killall dillo; exit"),
+    );
+    await page.waitForTimeout(300);
+    await dslKeys(page, [0x1c, 0x9c]);
+    if (await waitFor("icon", 20)) break;
+    if (tries === 2) throw new Error("the DSL desktop never drew its icons");
+  }
+  await page.waitForTimeout(5_000);
+  return page;
+}
+
+// Scancodes one at a time, as X reads held keys.
+async function dslKeys(page: Page, codes: number[]) {
+  for (const code of codes) {
+    await page.evaluate(
+      (c) => (window as any).rhcDsl.emulator.keyboard_send_scancodes([c]),
+      code,
+    );
+    await page.waitForTimeout(80);
+  }
+}
+
+// A program by its menu command, typed into an aterm (Ctrl+Alt+Enter,
+// JWM's key) that closes once it is started.
+async function runInDsl(page: Page, command: string) {
+  await dslKeys(page, [0x1d, 0x38, 0x1c, 0x9c, 0xb8, 0x9d]);
+  await page.waitForTimeout(3_000);
+  await page.evaluate(
+    (text) => (window as any).rhcDsl.emulator.keyboard_send_text(text),
+    `nohup ${command} >/dev/null 2>&1 & sleep 1; exit`,
+  );
+  await page.waitForTimeout(300);
+  await dslKeys(page, [0x1c, 0x9c]);
+}
+
+test("captures the DSL PC pictures", async ({ browser }) => {
+  test.setTimeout(10 * 60_000);
+
+  // The PC's desktop alone, for the window's DSL tab.
+  const context = await browser.newContext({
+    viewport: { width: 1024, height: 768 },
+  });
+  const screenPage = await openDsl(await context.newPage(), { embed: true });
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.locator("#screen_container canvas").screenshot(),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "dsl_screen.webp"), screen.webp);
+  manifest["dsl_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, running programs: a fresh PC each time.
+  const shoot = async (name: string, commands: string[], wait: number) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openDsl(await ctx.newPage());
+    for (const command of commands) {
+      await runInDsl(page, command);
+      await page.waitForTimeout(3_000);
+    }
+    await page.waitForTimeout(wait);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("dsl_games", ["ace_solitaire"], 4_000);
+  await shoot("dsl_apps", ["/usr/bin/X11/mtpaint", "xcalc"], 4_000);
+
+  writeManifest();
+});
+
+test("captures the DSL page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/dsl");
+    await expect(ana.page.getByTestId("dsl-page-dsl")).toBeVisible();
+    const shot = await save(ana.page, "dsl");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "dsl.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/dsl"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});

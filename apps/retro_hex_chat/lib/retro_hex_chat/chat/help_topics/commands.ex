@@ -468,6 +468,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the Atari ST, with free games and demos, in your browser.")
       },
       %{
+        id: "cmd-dsl",
+        title: "/dsl",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["dsl", "damn small linux", "linux", dgettext("help", "retro PC")],
+        icon: :icon_dsl,
+        description:
+          dgettext("help", "Open the DSL PC, a whole Linux desktop from 2008, in your browser.")
+      },
+      %{
         id: "cmd-riscos",
         title: "/riscos",
         category: dgettext("help", "Chat & Messaging"),

@@ -85,6 +85,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :atarist,
       name: "Atari ST",
       pictures: ~w(atarist.webp atarist_games.webp atarist_demos.webp)
+    },
+    %{
+      path: "/dsl",
+      key: "dsl",
+      window: "dsl",
+      feature: :dsl,
+      name: "Damn Small Linux",
+      pictures: ~w(dsl.webp dsl_games.webp dsl_apps.webp)
     }
   ]
 

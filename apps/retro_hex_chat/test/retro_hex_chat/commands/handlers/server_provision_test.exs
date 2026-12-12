@@ -190,6 +190,17 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     assert body =~ ~r{/topic Atari ST[^\n]*https://retrohexchat\.app/\?open=atarist}
   end
 
+  # RetroHexChat.Pcs announces a DSL boot through #dsl's game bot.
+  test "the base script opens #dsl as a tech room Pixel announces in" do
+    {body, _lines, parsed} = read(@base)
+
+    assert ["join", "#dsl"] in parsed
+    assert body =~ ~r{/join #dsl\n/cs register\n/cs language en\n/cs category tech\n}
+    assert ["bot", "join", "Pixel", "#dsl"] in parsed
+    assert ["bot", "join", "Brutus", "#dsl"] in parsed
+    assert body =~ ~r{/topic Damn Small Linux[^\n]*https://retrohexchat\.app/\?open=dsl}
+  end
+
   test "only the base script sets server-wide settings", %{scripts: scripts} do
     for path <- scripts, path != @base do
       {_body, _lines, parsed} = read(path)

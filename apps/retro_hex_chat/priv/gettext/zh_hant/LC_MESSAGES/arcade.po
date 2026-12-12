@@ -707,7 +707,7 @@ msgid "You must be registered to play arcade games"
 msgstr "你必須先註冊才能玩街機遊戲"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
-#: lib/retro_hex_chat/pcs/digest.ex:99
+#: lib/retro_hex_chat/pcs/digest.ex:110
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -1651,7 +1651,7 @@ msgstr "%{nickname} 開啟了 ReactOS PC"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the ReactOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the ReactOS PC was switched on %{count} times by %{players}."
-msgstr[0] "昨天,ReactOS PC 被 %{players} 開啟了 %{count} 次。"
+msgstr[0] "昨天,ReactOS 電腦被 %{players} 開機了 %{count} 次。"
 
 #: lib/retro_hex_chat/pcs/announcer.ex:48
 #, elixir-autogen, elixir-format
@@ -1662,7 +1662,7 @@ msgstr "%{nickname} 開啟了 KolibriOS 電腦"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the KolibriOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}."
-msgstr[0] "昨天,KolibriOS 電腦被 %{players} 開啟了 %{count} 次。"
+msgstr[0] "昨天,KolibriOS 電腦被 %{players} 開機了 %{count} 次。"
 
 #: lib/retro_hex_chat/pcs/announcer.ex:51
 #, elixir-autogen, elixir-format
@@ -1673,7 +1673,7 @@ msgstr "%{nickname} 開啟了 RISC OS 電腦"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the RISC OS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the RISC OS PC was switched on %{count} times by %{players}."
-msgstr[0] "昨天,RISC OS 電腦被 %{players} 開啟了 %{count} 次。"
+msgstr[0] "昨天,RISC OS 電腦被 %{players} 開機了 %{count} 次。"
 
 #: lib/retro_hex_chat/pcs/announcer.ex:54
 #, elixir-autogen, elixir-format
@@ -1684,4 +1684,15 @@ msgstr "%{nickname} 開啟了 Atari ST"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the Atari ST was switched on once by %{players}."
 msgid_plural "Yesterday, the Atari ST was switched on %{count} times by %{players}."
-msgstr[0] "昨天,%{players} 把 Atari ST 開啟了 %{count} 次。"
+msgstr[0] "昨天,Atari ST 被 %{players} 開機了 %{count} 次。"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:57
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the DSL PC"
+msgstr "%{nickname} 開啟了 DSL 電腦"
+
+#: lib/retro_hex_chat/pcs/digest.ex:99
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the DSL PC was switched on once by %{players}."
+msgid_plural "Yesterday, the DSL PC was switched on %{count} times by %{players}."
+msgstr[0] "昨天,DSL 電腦被 %{players} 開機了 %{count} 次。"

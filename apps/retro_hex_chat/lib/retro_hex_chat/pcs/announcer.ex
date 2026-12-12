@@ -1,7 +1,7 @@
 defmodule RetroHexChat.Pcs.Announcer do
   @moduledoc """
   Says in a PC's channel (`#dos`, `#reactos`,
-  `#kolibrios`, `#riscos`, `#atarist`) that somebody switched it on, as
+  `#kolibrios`, `#riscos`, `#atarist`, `#dsl`) that somebody switched it on, as
   the room's bot with the `game` capability — the voice and the rule of the
   games' announcements: a room with no such bot hears nothing, and a player
   switching the same PC on again within a few minutes is said once.
@@ -52,6 +52,9 @@ defmodule RetroHexChat.Pcs.Announcer do
 
   def line(:atarist, nickname),
     do: dgettext("arcade", "%{nickname} switched on the Atari ST", nickname: nickname)
+
+  def line(:dsl, nickname),
+    do: dgettext("arcade", "%{nickname} switched on the DSL PC", nickname: nickname)
 
   defp announced_just_before?(boot) do
     since = DateTime.add(boot.inserted_at, -GamesAnnouncer.interval_ms(), :millisecond)

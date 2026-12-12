@@ -1879,6 +1879,7 @@ msgstr "Masuk ke kanal obrolan untuk membaca dan mengirim pesan. Jika kanal belu
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:39
@@ -1994,6 +1995,7 @@ msgstr "Sembunyikan pesan dari pengguna tertentu. Pengguna yang diabaikan tidak 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:25
@@ -2536,6 +2538,7 @@ msgstr "Admin root tidak dapat diturunkan melalui perintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:33
@@ -2621,6 +2624,7 @@ msgstr "Jadwalkan perintah agar dijalankan setelah jeda waktu, dengan opsi berul
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:61
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:41
@@ -2811,6 +2815,7 @@ msgstr "Subperintah"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:7
@@ -5636,6 +5641,7 @@ msgstr "Menggambar pada kisi dengan sisi 32, 64, atau 128 piksel dalam enam bela
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
@@ -5703,6 +5709,7 @@ msgstr "Gunakan pensil, garis, persegi panjang, elips, isi, dan penghapus, denga
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
@@ -5811,6 +5818,7 @@ msgstr "Tulis program dalam Free Pascal, C, BASIC atau perakitan dan jalankan me
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
@@ -5951,3 +5959,34 @@ msgstr "Mainkan Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ball
 #, elixir-autogen, elixir-format
 msgid "Watch two demos from today's demoscene"
 msgstr "Tonton dua demo dari demoscene masa kini"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/dsl"
+msgstr "/dsl"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the DSL PC: Damn Small Linux, a whole Linux desktop on a 50 MB CD, in your browser, with its card games, office programs and terminal."
+msgstr "Membuka PC DSL: Damn Small Linux, satu desktop Linux lengkap di CD berukuran 50 MB, langsung di peramban Anda, dengan permainan kartu, program kantor, dan terminalnya."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DSL window, or brings it to the front when it is already open — the same window Start > Accessories > Damn Small Linux opens. Open the PC starts it in a browser tab of its own."
+msgstr "Membuka jendela DSL, atau memindahkannya ke depan jika sudah terbuka — jendela yang sama dengan yang dibuka oleh Start > Accessories > Damn Small Linux. Buka PC menjalankannya di tab peramban tersendiri."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Paint in mtPaint, write in Ted and work out sums in Siag"
+msgstr "Paint di mtPaint, menulis di Ted, dan menghitung di Siag"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Solitaire, Freecell, Minesweeper, Taipei and the other Ace of Penguins games"
+msgstr "Mainkan Solitaire, Freecell, Minesweeper, Taipei, dan permainan Ace of Penguins lainnya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Type commands in a real Linux terminal"
+msgstr "Ketik perintah di terminal Linux sungguhan"

@@ -355,6 +355,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.AtaristWindow,
         opener: "open_atarist",
         geometry: geometry(220, 80, 900, 640, 420, 420)
+      ),
+      window("dsl", "Damn Small Linux", :icon_dsl,
+        island: Components.DslWindow,
+        opener: "open_dsl",
+        geometry: geometry(240, 90, 900, 640, 420, 420)
       )
     ]
   end

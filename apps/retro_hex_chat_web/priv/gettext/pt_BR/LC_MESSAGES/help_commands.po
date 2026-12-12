@@ -1884,6 +1884,7 @@ msgstr "Entre em um canal de chat para ler e enviar mensagens. Se o canal ainda 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:54
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:39
@@ -1999,6 +2000,7 @@ msgstr "Oculta as mensagens de um usuário específico. O usuário ignorado não
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:25
@@ -2555,6 +2557,7 @@ msgstr "Os administradores raiz não podem ser rebaixados por comandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:33
@@ -2640,6 +2643,7 @@ msgstr "Agende um comando para ser executado após um atraso, opcionalmente repe
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:61
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:41
@@ -2828,6 +2832,7 @@ msgstr "Subcomandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_deop.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_devoice.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_event.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_help.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ignore.html.heex:7
@@ -5672,6 +5677,7 @@ msgstr "Desenhe numa grade de 32, 64 ou 128 pixels por lado nas dezesseis cores 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
@@ -5739,6 +5745,7 @@ msgstr "Use um lápis, linhas, retângulos, elipses, um preenchimento e uma borr
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_ascii.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
@@ -5847,6 +5854,7 @@ msgstr "Escreva programas em Free Pascal, C, BASIC ou montagem e execute-os no l
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
@@ -5987,3 +5995,34 @@ msgstr "Jogue Uranus Lander, Nova Defense, Frank the Frog, CORE, Rayoïd, Ballpa
 #, elixir-autogen, elixir-format
 msgid "Watch two demos from today's demoscene"
 msgstr "Assista a duas demos da demoscene de hoje"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "/dsl"
+msgstr "/dsl"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the DSL PC: Damn Small Linux, a whole Linux desktop on a 50 MB CD, in your browser, with its card games, office programs and terminal."
+msgstr "Abre o PC DSL: Damn Small Linux, um desktop Linux completo em um CD de 50 MB, no seu navegador, com seus jogos de cartas, programas de escritório e terminal."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DSL window, or brings it to the front when it is already open — the same window Start > Accessories > Damn Small Linux opens. Open the PC starts it in a browser tab of its own."
+msgstr "Abre a janela do DSL ou a traz para a frente quando já está aberta — a mesma janela que Iniciar > Acessórios > Damn Small Linux abre. Abrir o PC inicia em uma aba própria do navegador."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Paint in mtPaint, write in Ted and work out sums in Siag"
+msgstr "Paint no mtPaint, escreva no Ted e faça contas no Siag"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Solitaire, Freecell, Minesweeper, Taipei and the other Ace of Penguins games"
+msgstr "Jogue Solitaire, Freecell, Campo Minado, Taipei e os outros jogos do Ace of Penguins"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Type commands in a real Linux terminal"
+msgstr "Digite comandos em um terminal Linux de verdade"

@@ -350,6 +350,25 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "free games and demos, on EmuTOS"),
         text("D", "/atarist · Uranus Lander, Nova"),
     )),
+    # Damn Small Linux: its CD, the penguin standing in front of it.
+    "#dsl": ("Pixel", picture(
+        pixels([
+            "......DDDDDD......",
+            "....DDSSSSSSDD....",
+            "...DSSCCSSSSSSD...",
+            "..DSSKKSSSS.....D.",
+            "..DSSSS..SS.WW..D.",
+            "..DSSSS..SS.YY..D.",
+            "..DSSSSSSSS.WW..D.",
+            "...DSSSSSSS.WW.D..",
+            "....DDSSSSSYYYY...",
+            "......DDDDDD......",
+        ]),
+        blank(),
+        text("C", "DAMN SMALL LINUX"),
+        text("S", "a whole Linux desktop in 50 MB"),
+        text("D", "/dsl · Solitaire, mtPaint, Ted"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

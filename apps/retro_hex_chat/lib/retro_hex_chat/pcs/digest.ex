@@ -95,6 +95,17 @@ defmodule RetroHexChat.Pcs.Digest do
     )
   end
 
+  def line(:dsl, %{boots: boots, people: people}) do
+    dngettext(
+      "arcade",
+      "Yesterday, the DSL PC was switched on once by %{players}.",
+      "Yesterday, the DSL PC was switched on %{count} times by %{players}.",
+      boots,
+      count: boots,
+      players: players(people)
+    )
+  end
+
   defp players(people),
     do: dngettext("arcade", "%{count} player", "%{count} players", people, count: people)
 end

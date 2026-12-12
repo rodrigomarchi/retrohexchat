@@ -1,0 +1,796 @@
+# "msgid"s in this file come from dsl.pot.  Do not add, change, or remove msgids manually. Use make i18n.gettext.extract and make i18n.gettext.merge DOMAINS=dsl to refresh catalogs.  Locale: ru; status: enabled; wave: 2.
+msgid ""
+msgstr ""
+"Project-Id-Version: RetroHexChat\n"
+"PO-Revision-Date: 2026-05-31 00:00+0000\n"
+"Last-Translator: RetroHexChat Team\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:39
+#, elixir-autogen, elixir-format
+msgid "A Linux terminal, to type commands"
+msgstr "Терминал Linux для ввода команд"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:206
+#, elixir-autogen, elixir-format
+msgid "A colour dragged onto a full cell replaces it."
+msgstr "Цвет, перетащенный на заполненную ячейку, заменяет её."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:41
+#, elixir-autogen, elixir-format
+msgid "A command line for the Linux under DSL: ls lists files, cd moves between folders, top shows what is running."
+msgstr "Командная строка для Linux под DSL: ls показывает список файлов, cd переходит между папками, top показывает, что сейчас запущено."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:36
+#, elixir-autogen, elixir-format
+msgid "A double click sends a card where it can go."
+msgstr "Двойной щелчок отправляет карту туда, куда её можно положить."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:60
+#, elixir-autogen, elixir-format
+msgid "A file manager with two panels"
+msgstr "Файловый менеджер с двумя панелями"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:176
+#, elixir-autogen, elixir-format
+msgid "A month calendar with your own notes"
+msgstr "Календарь на месяц с вашими собственными заметками"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:102
+#, elixir-autogen, elixir-format
+msgid "A new file"
+msgstr "Новый файл"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:31
+#, elixir-autogen, elixir-format
+msgid "A new picture"
+msgstr "Новый рисунок"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:17
+#, elixir-autogen, elixir-format
+msgid "A painting program for pixel art and photos"
+msgstr "Программа для рисования пиксель-арта и работы с фотографиями"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:91
+#, elixir-autogen, elixir-format
+msgid "A patience from the casinos of the 1890s"
+msgstr "Пасьянс из казино 1890-х годов"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:113
+#, elixir-autogen, elixir-format
+msgid "A patience where whole piles move together"
+msgstr "Пасьянс, в котором целые стопки карт переносятся вместе"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:116
+#, elixir-autogen, elixir-format
+msgid "A plain window to type text in, with the usual File, Edit and Search menus."
+msgstr "Простое окно для набора текста с привычными меню «Файл», «Правка» и «Поиск»."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:182
+#, elixir-autogen, elixir-format
+msgid "A right click on a number uncovers its neighbours when it is safe."
+msgstr "Правая кнопка мыши на числе открывает соседние клетки, если это безопасно."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:155
+#, elixir-autogen, elixir-format
+msgid "A scientific calculator from the X Window System"
+msgstr "Научный калькулятор из X Window System"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:71
+#, elixir-autogen, elixir-format
+msgid "A spreadsheet, with formulas in Scheme"
+msgstr "Электронная таблица с формулами на Scheme"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:92
+#, elixir-autogen, elixir-format
+msgid "A text editor with tabs and coloured code"
+msgstr "Текстовый редактор с вкладками и цветной подсветкой кода"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:213
+#, elixir-autogen, elixir-format
+msgid "A tiny web browser, opened on DSL's own guide"
+msgstr "Крошечный веб-браузер, открывающийся на собственном руководстве DSL"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:47
+#, elixir-autogen, elixir-format
+msgid "A word processor for letters and documents"
+msgstr "Текстовый процессор для писем и документов"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:49
+#, elixir-autogen, elixir-format
+msgid "Almost every deal can be won, with enough thought."
+msgstr "Почти любой расклад можно выиграть, если хорошенько подумать."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:155
+#, elixir-autogen, elixir-format
+msgid "Any two colours, or any two directions, make a pair."
+msgstr "Любые два цвета или любые два направления составляют пару."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:143
+#, elixir-autogen, elixir-format
+msgid "Back to commands"
+msgstr "Назад к командам"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:97
+#, elixir-autogen, elixir-format
+msgid "Backgrounds changes the desktop's picture."
+msgstr "«Фоны» меняют картинку рабочего стола."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:98
+#, elixir-autogen, elixir-format
+msgid "Beaver stands for Beaver is an Early AdVanced EditoR."
+msgstr "Beaver означает Beaver is an Early AdVanced EditoR."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:57
+#, elixir-autogen, elixir-format
+msgid "Bold"
+msgstr "Полужирный"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:68
+#, elixir-autogen, elixir-format
+msgid "Clear the stacks one card higher or lower"
+msgstr "Уберите стопки, убирая карты на одну выше или ниже"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:138
+#, elixir-autogen, elixir-format
+msgid "Click two free tiles with the same picture to remove them; a tile is free when nothing lies on it and one side is open."
+msgstr "Щёлкните по двум свободным плиткам с одинаковой картинкой, чтобы убрать их; плитка свободна, если на ней ничего не лежит и одна сторона открыта."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:50
+#, elixir-autogen, elixir-format
+msgid "Close it"
+msgstr "Закрыть его"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:49
+#, elixir-autogen, elixir-format
+msgid "Close the PC's tab to switch it off."
+msgstr "Закройте вкладку ПК, чтобы выключить его."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:29
+#, elixir-autogen, elixir-format
+msgid "Close the window in front"
+msgstr "Закрыть окно на переднем плане"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:45
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Enter opens one anywhere."
+msgstr "Ctrl+Alt+Enter открывает его где угодно."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:17
+#, elixir-autogen, elixir-format
+msgid "DSL's desktop, with its icons and system monitor"
+msgstr "Рабочий стол DSL со значками и системным монитором"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:114
+#, elixir-autogen, elixir-format
+msgid "DSL's own simple text editor"
+msgstr "Собственный простой текстовый редактор DSL"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:86
+#, elixir-autogen, elixir-format
+msgid "DSL's settings, as buttons"
+msgstr "Настройки DSL в виде кнопок"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:88
+#, elixir-autogen, elixir-format
+msgid "Date and time, keyboard, backgrounds, printers, network and more, each a button that opens its tool."
+msgstr "Дата и время, клавиатура, фоны, принтеры, сеть и многое другое — каждая настройка это кнопка, открывающая свой инструмент."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:32
+#: lib/retro_hex_chat/dsl/content/games.ex:55
+#: lib/retro_hex_chat/dsl/content/games.ex:80
+#: lib/retro_hex_chat/dsl/content/games.ex:102
+#: lib/retro_hex_chat/dsl/content/games.ex:125
+#, elixir-autogen, elixir-format
+msgid "Deal a new game"
+msgstr "Раздать новую игру"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:215
+#, elixir-autogen, elixir-format
+msgid "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide the PC shows when it starts."
+msgstr "Dillo — это браузер, достаточно маленький, чтобы уместиться на DSL; он открывает Getting Started with DSL — руководство, которое ПК показывает при запуске."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:215
+#, elixir-autogen, elixir-format
+msgid "Drag a peg over its neighbour into an empty hole to take the neighbour away; you win when a single peg remains."
+msgstr "Перетащите фишку через соседнюю в пустую лунку, чтобы убрать соседнюю; вы выигрываете, когда остаётся одна фишка."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:192
+#, elixir-autogen, elixir-format
+msgid "Drag colours into the top row and ask for its score: a black peg is a right colour in the right place, a white one a right colour in the wrong place."
+msgstr "Перетащите цвета в верхний ряд и запросите его оценку: чёрная фишка — верный цвет на верном месте, белая — верный цвет не на своём месте."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:19
+#, elixir-autogen, elixir-format
+msgid "Draw with brushes, lines, shapes, text and flood fills, on a palette of colours or in full colour."
+msgstr "Рисуйте кистями, линиями, фигурами, текстом и заливкой, используя палитру цветов или полноцветный режим."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:164
+#, elixir-autogen, elixir-format
+msgid "Each number tells how many of the square's neighbours hide a mine; uncover the safe squares and flag the mines."
+msgstr "Каждое число показывает, сколько соседних клеток квадрата скрывают мины; открывайте безопасные клетки и отмечайте мины флажками."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:94
+#, elixir-autogen, elixir-format
+msgid "Edit several files at once, each in its tab, with the words of programming languages in colour."
+msgstr "Редактируйте сразу несколько файлов, каждый в своей вкладке, с цветной подсветкой слов языков программирования."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:106
+#, elixir-autogen, elixir-format
+msgid "Empty columns are refilled from the reserve."
+msgstr "Пустые столбцы заполняются заново из запаса."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:166
+#, elixir-autogen, elixir-format
+msgid "Equals"
+msgstr "Равно"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:142
+#, elixir-autogen, elixir-format
+msgid "Every game can be won: the numbers at the bottom left count the tiles left and the pairs you can take."
+msgstr "Любую игру можно выиграть: числа внизу слева показывают, сколько осталось плиток и сколько пар вы можете убрать."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:107
+#: lib/retro_hex_chat/dsl/content/apps.ex:125
+#, elixir-autogen, elixir-format
+msgid "Files saved on the PC are lost when it is closed."
+msgstr "Файлы, сохранённые на ПК, пропадают при его закрытии."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:200
+#, elixir-autogen, elixir-format
+msgid "Fill the next cell with that colour"
+msgstr "Заполните следующую ячейку этим цветом"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:103
+#: lib/retro_hex_chat/dsl/content/apps.ex:123
+#, elixir-autogen, elixir-format
+msgid "Find"
+msgstr "Найти"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:82
+#, elixir-autogen, elixir-format
+msgid "Finish a cell"
+msgstr "Завершить ячейку"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:176
+#, elixir-autogen, elixir-format
+msgid "Flag a square, then a question mark"
+msgstr "Поставить флажок на клетку, затем знак вопроса"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:226
+#, elixir-autogen, elixir-format
+msgid "Follow a link"
+msgstr "Перейти по ссылке"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:85
+#, elixir-autogen, elixir-format
+msgid "Formulas start with =, as =A1+A2."
+msgstr "Формулы начинаются с =, например =A1+A2."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:23
+#, elixir-autogen, elixir-format
+msgid "From The Ace of Penguins, DJ Delorie's collection of card and puzzle games for Linux."
+msgstr "Из The Ace of Penguins, коллекции карточных игр и головоломок DJ Delorie для Linux."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:37
+#: lib/retro_hex_chat/dsl/content/games.ex:62
+#: lib/retro_hex_chat/dsl/content/games.ex:85
+#: lib/retro_hex_chat/dsl/content/games.ex:156
+#: lib/retro_hex_chat/dsl/content/games.ex:184
+#: lib/retro_hex_chat/dsl/content/games.ex:207
+#: lib/retro_hex_chat/dsl/content/games.ex:235
+#, elixir-autogen, elixir-format
+msgid "GNU GPL (The Ace of Penguins, by DJ Delorie)"
+msgstr "GNU GPL (The Ace of Penguins, автор DJ Delorie)"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:107
+#: lib/retro_hex_chat/dsl/content/games.ex:130
+#, elixir-autogen, elixir-format
+msgid "GNU GPL (The Ace of Penguins, by Martin Thornquist)"
+msgstr "GNU GPL (The Ace of Penguins, автор Martin Thornquist)"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:53
+#, elixir-autogen, elixir-format
+msgid "GNU GPL version 2 (part of Damn Small Linux)"
+msgstr "GNU GPL версии 2 (часть Damn Small Linux)"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:41
+#, elixir-autogen, elixir-format
+msgid "GNU GPL version 2 or later (mtPaint)"
+msgstr "GNU GPL версии 2 или более поздней (mtPaint)"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:190
+#, elixir-autogen, elixir-format
+msgid "Guess the hidden row of four colours"
+msgstr "Угадайте скрытый ряд из четырёх цветов"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:60
+#, elixir-autogen, elixir-format
+msgid "How many cards move at once depends on how many cells are empty."
+msgstr "Сколько карт можно переместить за раз, зависит от того, сколько ячеек свободно."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:19
+#, elixir-autogen, elixir-format
+msgid "Icons for the main programs down the left, a system monitor on the right showing memory, processor and uptime, and the taskbar along the bottom."
+msgstr "Значки основных программ слева, системный монитор справа с данными о памяти, процессоре и времени работы, а внизу панель задач."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:66
+#, elixir-autogen, elixir-format
+msgid "It shows the whole Linux system that runs from the CD."
+msgstr "Показывает всю систему Linux, которая запускается с компакт-диска."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:138
+#, elixir-autogen, elixir-format
+msgid "It starts in command mode: press i to type, Esc to go back."
+msgstr "Запускается в командном режиме: нажмите i, чтобы вводить текст, и Esc, чтобы вернуться."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:58
+#, elixir-autogen, elixir-format
+msgid "Italic"
+msgstr "Курсив"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:206
+#, elixir-autogen, elixir-format
+msgid "Its menu opens with a right click on the player."
+msgstr "Его меню открывается правым щелчком мыши по игроку."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:63
+#, elixir-autogen, elixir-format
+msgid "Its window opens with Ted's own picture: type to start a document."
+msgstr "Его окно открывается с собственной картинкой Ted: начните печатать, чтобы создать документ."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:223
+#, elixir-autogen, elixir-format
+msgid "Jump a peg"
+msgstr "Перепрыгнуть через фишку"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:213
+#, elixir-autogen, elixir-format
+msgid "Jump pegs until only one is left"
+msgstr "Перепрыгивайте через фишки, пока не останется только одна"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:23
+#, elixir-autogen, elixir-format
+msgid "Made for pixel art, it also opens and saves PNG, JPEG and GIF pictures."
+msgstr "Создан для пиксельной графики, также открывает и сохраняет картинки PNG, JPEG и GIF."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:136
+#, elixir-autogen, elixir-format
+msgid "Match free tiles in pairs until the pile is gone"
+msgstr "Убирайте свободные плитки парами, пока вся стопка не закончится"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:101
+#, elixir-autogen, elixir-format
+msgid "Move a card"
+msgstr "Переложить карту"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:123
+#, elixir-autogen, elixir-format
+msgid "Move a card and the cards on it"
+msgstr "Переложить карту вместе с лежащими на ней картами"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:30
+#: lib/retro_hex_chat/dsl/content/games.ex:53
+#, elixir-autogen, elixir-format
+msgid "Move a card or a run of cards"
+msgstr "Переместить карту или несколько карт подряд"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:81
+#, elixir-autogen, elixir-format
+msgid "Move between cells"
+msgstr "Перемещение между ячейками"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:45
+#, elixir-autogen, elixir-format
+msgid "Move every card to the four stacks at the top right, using the four free cells at the top left to hold one card each while you dig."
+msgstr "Переложите все карты в четыре стопки справа вверху, используя четыре свободные ячейки слева вверху, в каждой из которых помещается одна карта, пока вы добираетесь до нужных."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:219
+#, elixir-autogen, elixir-format
+msgid "Nine boards: square ones from easy to hard, and two triangles."
+msgstr "Девять досок: квадратные от лёгких до сложных и две треугольные."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:74
+#, elixir-autogen, elixir-format
+msgid "No card may go on a king."
+msgstr "Ни одну карту нельзя положить на короля."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:184
+#, elixir-autogen, elixir-format
+msgid "Notes are lost when the PC is closed."
+msgstr "Заметки пропадают при закрытии ПК."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:36
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved when the PC is closed: a picture lives only while it runs."
+msgstr "При закрытии ПК ничего не сохраняется: картинка существует, только пока программа запущена."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:179
+#, elixir-autogen, elixir-format
+msgid "One of the small programs DSL wrote for itself, in Lua."
+msgstr "Одна из небольших программ, которые DSL написал для себя на Lua."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:74
+#, elixir-autogen, elixir-format
+msgid "Open a folder or file"
+msgstr "Открыть папку или файл"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:49
+#, elixir-autogen, elixir-format
+msgid "Open a terminal"
+msgstr "Открыть терминал"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:95
+#, elixir-autogen, elixir-format
+msgid "Open a tool"
+msgstr "Открыть инструмент"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:27
+#, elixir-autogen, elixir-format
+msgid "Open the menu"
+msgstr "Откройте меню"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:21
+#, elixir-autogen, elixir-format
+msgid "Or press Ctrl+Alt+Enter anywhere on the desktop."
+msgstr "Или нажмите Ctrl+Alt+Enter в любом месте рабочего стола."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:161
+#, elixir-autogen, elixir-format
+msgid "Part of the X Window System since the 1980s."
+msgstr "Часть системы X Window с 1980-х годов."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:43
+#, elixir-autogen, elixir-format
+msgid "Patience with four free cells to park cards in"
+msgstr "Пасьянс с четырьмя свободными ячейками для временного хранения карт"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:202
+#, elixir-autogen, elixir-format
+msgid "Pause"
+msgstr "Пауза"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:124
+#, elixir-autogen, elixir-format
+msgid "Peek at a hidden card"
+msgstr "Заглянуть в скрытую карту"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:224
+#, elixir-autogen, elixir-format
+msgid "Pick a board"
+msgstr "Выберите доску"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:182
+#, elixir-autogen, elixir-format
+msgid "Pick a day"
+msgstr "Выберите день"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:149
+#, elixir-autogen, elixir-format
+msgid "Pick a tile; click again to drop it"
+msgstr "Выберите плитку; щёлкните ещё раз, чтобы отпустить её"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:177
+#, elixir-autogen, elixir-format
+msgid "Pick the skill level"
+msgstr "Выберите уровень сложности"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:201
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "Играть"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:193
+#, elixir-autogen, elixir-format
+msgid "Plays MP3, Ogg and CD music, with a playlist and an equaliser, in a small skin of its own."
+msgstr "Воспроизводит MP3, Ogg и музыку с компакт-дисков, есть плейлист и эквалайзер, оформлен в собственной небольшой обложке."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:145
+#, elixir-autogen, elixir-format
+msgid "Quit without saving"
+msgstr "Выйти без сохранения"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:144
+#, elixir-autogen, elixir-format
+msgid "Save and quit"
+msgstr "Спасти и бросить"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:201
+#, elixir-autogen, elixir-format
+msgid "Score the guess"
+msgstr "Оценить догадку"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:92
+#, elixir-autogen, elixir-format
+msgid "Settings are lost when the PC is closed: it starts afresh every time."
+msgstr "Настройки пропадают при закрытии ПК: каждый раз всё начинается заново."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:178
+#, elixir-autogen, elixir-format
+msgid "Shows the month; pick a day and add a note to it."
+msgstr "Показывает месяц; выберите день и добавьте к нему заметку."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:77
+#, elixir-autogen, elixir-format
+msgid "Siag stands for Scheme In A Grid: its formulas can be small programs."
+msgstr "Siag означает Scheme In A Grid: его формулы могут быть небольшими программами."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:157
+#, elixir-autogen, elixir-format
+msgid "Sines, logarithms, powers and a memory, with buttons as on a pocket calculator."
+msgstr "Синусы, логарифмы, степени и память, с кнопками как на карманном калькуляторе."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:53
+#, elixir-autogen, elixir-format
+msgid "Small and quick, as everything on DSL."
+msgstr "Маленький и быстрый, как и всё в DSL."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:151
+#: lib/retro_hex_chat/dsl/content/games.ex:178
+#: lib/retro_hex_chat/dsl/content/games.ex:202
+#: lib/retro_hex_chat/dsl/content/games.ex:226
+#, elixir-autogen, elixir-format
+msgid "Start again"
+msgstr "Начать заново"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:142
+#, elixir-autogen, elixir-format
+msgid "Start typing"
+msgstr "Начать ввод"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:203
+#, elixir-autogen, elixir-format
+msgid "Stop"
+msgstr "Остановить"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:73
+#, elixir-autogen, elixir-format
+msgid "Switch panel"
+msgstr "Переключить панель"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:28
+#, elixir-autogen, elixir-format
+msgid "Switch windows"
+msgstr "Переключение между окнами"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:78
+#, elixir-autogen, elixir-format
+msgid "Take a card from a stack or the deck"
+msgstr "Взять карту из стопки или из колоды"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:70
+#, elixir-autogen, elixir-format
+msgid "Take the top card of a stack when it is one higher or lower than the card on the discard row; when you are stuck, turn a card from the deck."
+msgstr "Возьмите верхнюю карту стопки, если она на одно очко выше или ниже карты в ряду сброса; если ходов нет, откройте карту из колоды."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:169
+#, elixir-autogen, elixir-format
+msgid "The DEG button switches between degrees and radians."
+msgstr "Кнопка DEG переключает градусы и радианы."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:23
+#, elixir-autogen, elixir-format
+msgid "The DSL button at the bottom left opens the menu with every program."
+msgstr "Кнопка DSL внизу слева открывает меню со всеми программами."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:219
+#, elixir-autogen, elixir-format
+msgid "The PC has no internet connection, so Dillo shows only the pages on the CD."
+msgstr "У ПК нет доступа в интернет, поэтому Dillo показывает только страницы с компакт-диска."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:197
+#, elixir-autogen, elixir-format
+msgid "The PC has no music of its own: XMMS is here to look at and to try."
+msgstr "У ПК нет собственной музыки: XMMS здесь, чтобы его можно было посмотреть и попробовать."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:32
+#, elixir-autogen, elixir-format
+msgid "The PC starts here after its boot prompt; Enter skips the wait."
+msgstr "ПК запускается здесь после приглашения загрузчика; Enter пропускает ожидание."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:134
+#, elixir-autogen, elixir-format
+msgid "The Vi editor improved, as Unix programmers have used it for decades: you move and edit with keys alone."
+msgstr "Улучшенный редактор Vi, которым программисты Unix пользуются уже десятки лет: перемещаться и править текст можно одними клавишами."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:149
+#, elixir-autogen, elixir-format
+msgid "The Vim licence: free, and charityware"
+msgstr "Лицензия Vim: бесплатная и charityware"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:170
+#, elixir-autogen, elixir-format
+msgid "The X11 licence (the X Window System)"
+msgstr "Лицензия X11 (система X Window System)"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:230
+#, elixir-autogen, elixir-format
+msgid "The best finish leaves the last peg in the hole that was empty at the start."
+msgstr "Лучший результат: последний колышек остаётся в лунке, которая в начале была пустой."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:78
+#, elixir-autogen, elixir-format
+msgid "The buttons in the middle act on the files picked in the left panel."
+msgstr "Кнопки посередине действуют на файлы, выбранные в левой панели."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:119
+#, elixir-autogen, elixir-format
+msgid "The cards that move along do not have to be in order."
+msgstr "Карты, которые переносятся вместе, не обязаны идти по порядку."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:129
+#, elixir-autogen, elixir-format
+msgid "The game moves cards to the stacks by itself when it can."
+msgstr "Игра сама переносит карты в стопки, когда это возможно."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:33
+#: lib/retro_hex_chat/dsl/content/games.ex:56
+#: lib/retro_hex_chat/dsl/content/games.ex:81
+#: lib/retro_hex_chat/dsl/content/games.ex:103
+#: lib/retro_hex_chat/dsl/content/games.ex:126
+#: lib/retro_hex_chat/dsl/content/games.ex:152
+#: lib/retro_hex_chat/dsl/content/games.ex:203
+#, elixir-autogen, elixir-format
+msgid "The game's own help"
+msgstr "Собственная справка игры"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:231
+#, elixir-autogen, elixir-format
+msgid "The guide explains DSL's menus and programs, from the project itself."
+msgstr "Руководство объясняет меню и программы DSL, прямо от разработчиков проекта."
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:13
+#, elixir-autogen, elixir-format
+msgid "The menu opens from the DSL button at the bottom left of the screen, or with Alt+F1."
+msgstr "Меню открывается кнопкой DSL внизу слева на экране или клавишами Alt+F1."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:191
+#, elixir-autogen, elixir-format
+msgid "The music player that looks like Winamp"
+msgstr "Музыкальный проигрыватель в стиле Winamp"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:168
+#, elixir-autogen, elixir-format
+msgid "The penguin at the top looks scared while you click, sad when you lose and cool when you win."
+msgstr "Пингвин вверху пугается, пока вы щёлкаете, грустит при проигрыше и сияет при победе."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:227
+#, elixir-autogen, elixir-format
+msgid "The previous page"
+msgstr "Предыдущая страница"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:132
+#, elixir-autogen, elixir-format
+msgid "The programmer's editor, in a terminal"
+msgstr "Редактор для программистов, в терминале"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:120
+#, elixir-autogen, elixir-format
+msgid "The quickest way to write a note on DSL."
+msgstr "Самый быстрый способ записать заметку в DSL."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:84
+#, elixir-autogen, elixir-format
+msgid "The right button always turns a card from the deck."
+msgstr "Правая кнопка всегда открывает карту из колоды."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:19
+#, elixir-autogen, elixir-format
+msgid "Turn the deck one card at a time and build columns down in alternating colours, then move every card to the four stacks at the top right, ace to king."
+msgstr "Открывайте колоду по одной карте и стройте столбцы сверху вниз с чередованием цветов, затем перенесите все карты в четыре стопки справа вверху, от туза до короля."
+
+#: lib/retro_hex_chat/dsl/content/system.ex:62
+#, elixir-autogen, elixir-format
+msgid "Two lists of files side by side: copy, move, rename and delete between them with the buttons in the middle."
+msgstr "Два списка файлов рядом: копируйте, перемещайте, переименовывайте и удаляйте файлы между ними кнопками посередине."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:148
+#, elixir-autogen, elixir-format
+msgid "Type :help and press Enter for its own guide."
+msgstr "Введите :help и нажмите Enter, чтобы открыть его собственное руководство."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:73
+#, elixir-autogen, elixir-format
+msgid "Type numbers and formulas in its cells, sum columns and draw charts, as in any spreadsheet."
+msgstr "Вводите в ячейки числа и формулы, суммируйте столбцы и стройте диаграммы, как в любой электронной таблице."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:165
+#, elixir-autogen, elixir-format
+msgid "Type the sum"
+msgstr "Введите пример"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:175
+#, elixir-autogen, elixir-format
+msgid "Uncover a square"
+msgstr "Открыть клетку"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:162
+#, elixir-autogen, elixir-format
+msgid "Uncover the field without stepping on a mine"
+msgstr "Откройте поле, не наступив на мину"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:30
+#: lib/retro_hex_chat/dsl/content/apps.ex:59
+#: lib/retro_hex_chat/dsl/content/apps.ex:104
+#: lib/retro_hex_chat/dsl/content/apps.ex:123
+#, elixir-autogen, elixir-format
+msgid "Undo"
+msgstr "Отменить"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:225
+#, elixir-autogen, elixir-format
+msgid "Undo a jump"
+msgstr "Отменить прыжок"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:31
+#: lib/retro_hex_chat/dsl/content/games.ex:54
+#: lib/retro_hex_chat/dsl/content/games.ex:79
+#: lib/retro_hex_chat/dsl/content/games.ex:150
+#, elixir-autogen, elixir-format
+msgid "Undo a move"
+msgstr "Отменить ход"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:196
+#, elixir-autogen, elixir-format
+msgid "Work the hidden row out before you run out of rows."
+msgstr "Разгадайте скрытый ряд, пока не закончились ряды."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:49
+#, elixir-autogen, elixir-format
+msgid "Write and lay out text with fonts, bold and italic, tables and pictures; it reads and writes RTF, which every word processor opens."
+msgstr "Пишите и оформляйте текст со шрифтами, полужирным и курсивом, таблицами и картинками; программа читает и сохраняет RTF, который открывают все текстовые редакторы."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:97
+#, elixir-autogen, elixir-format
+msgid "Written for The Ace of Penguins by Martin Thornquist."
+msgstr "Написано для The Ace of Penguins автором Martin Thornquist."
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:32
+#, elixir-autogen, elixir-format
+msgid "Zoom in and out"
+msgstr "Увеличить и уменьшить"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:34
+#, elixir-autogen, elixir-format
+msgid "or Esc, or the × at the window's top right"
+msgstr "или Esc, или × в правом верхнем углу окна"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:28
+#, elixir-autogen, elixir-format
+msgid "or click the × at the window's top right"
+msgstr "или щёлкните × в правом верхнем углу окна"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:53
+#, elixir-autogen, elixir-format
+msgid "sudo runs a command as the administrator, without a password."
+msgstr "sudo выполняет команду от имени администратора, без пароля."
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:44
+#, elixir-autogen, elixir-format
+msgid "then Enter, or the × at the window's top right"
+msgstr "затем Enter, или × в правом верхнем углу окна"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:39
+#, elixir-autogen, elixir-format
+msgid "then Enter: Vim quits without saving"
+msgstr "затем Enter: Vim закроется без сохранения"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:115
+#, elixir-autogen, elixir-format
+msgid "Move any face-up card onto the next higher card of its kind (a 6 of hearts onto the 7 of hearts), taking every card above it along, and build the four stacks at the top right."
+msgstr "Переместите любую открытую карту на следующую по старшинству карту той же масти (шестёрку червей на семёрку червей), забирая с собой все лежащие на ней карты, и выстройте четыре стопки в правом верхнем углу."
+
+#: lib/retro_hex_chat/dsl/content/games.ex:17
+#, elixir-autogen, elixir-format
+msgid "The classic card game: sort the whole deck, from ace to king"
+msgstr "Классическая карточная игра: рассортируйте всю колоду от туза до короля"
+
+#: lib/retro_hex_chat/dsl/content/games.ex:93
+#, elixir-autogen, elixir-format
+msgid "Build four piles up from the starting card, hearts on hearts and spades on spades, using the reserve pile and the deck; the columns build down in alternating colours."
+msgstr "Стройте четыре стопки вверх, начиная с туза, червы на червы и пики на пики, используя запасную стопку и колоду; столбцы строятся вниз с чередованием цветов."

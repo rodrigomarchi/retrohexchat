@@ -1268,4 +1268,194 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "Damn Small Linux: its CD with the Linux penguin standing in front."
+  @spec icon_dsl(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dsl(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="11" y="3" width="10" height="1" fill="#000" />
+      <rect x="9" y="4" width="13" height="1" fill="#000" />
+      <rect x="7" y="5" width="17" height="1" fill="#000" />
+      <rect x="6" y="6" width="19" height="1" fill="#000" />
+      <rect x="5" y="7" width="21" height="1" fill="#000" />
+      <rect x="5" y="8" width="21" height="1" fill="#000" />
+      <rect x="4" y="9" width="23" height="1" fill="#000" />
+      <rect x="3" y="10" width="24" height="1" fill="#000" />
+      <rect x="3" y="11" width="25" height="1" fill="#000" />
+      <rect x="3" y="12" width="25" height="1" fill="#000" />
+      <rect x="3" y="13" width="25" height="1" fill="#000" />
+      <rect x="3" y="14" width="25" height="1" fill="#000" />
+      <rect x="3" y="15" width="26" height="1" fill="#000" />
+      <rect x="3" y="16" width="25" height="1" fill="#000" />
+      <rect x="3" y="17" width="25" height="1" fill="#000" />
+      <rect x="3" y="18" width="25" height="1" fill="#000" />
+      <rect x="3" y="19" width="25" height="1" fill="#000" />
+      <rect x="3" y="20" width="24" height="1" fill="#000" />
+      <rect x="4" y="21" width="23" height="1" fill="#000" />
+      <rect x="5" y="22" width="21" height="1" fill="#000" />
+      <rect x="5" y="23" width="21" height="1" fill="#000" />
+      <rect x="6" y="24" width="19" height="1" fill="#000" />
+      <rect x="7" y="25" width="17" height="1" fill="#000" />
+      <rect x="9" y="26" width="13" height="1" fill="#000" />
+      <rect x="11" y="27" width="10" height="1" fill="#000" />
+      <rect x="10" y="2" width="10" height="1" fill="#000" />
+      <rect x="8" y="3" width="13" height="1" fill="#000" />
+      <rect x="6" y="4" width="17" height="1" fill="#000" />
+      <rect x="5" y="5" width="19" height="1" fill="#000" />
+      <rect x="4" y="6" width="21" height="1" fill="#000" />
+      <rect x="4" y="7" width="21" height="1" fill="#000" />
+      <rect x="3" y="8" width="23" height="1" fill="#000" />
+      <rect x="2" y="9" width="24" height="1" fill="#000" />
+      <rect x="2" y="10" width="25" height="1" fill="#000" />
+      <rect x="2" y="11" width="25" height="1" fill="#000" />
+      <rect x="2" y="12" width="25" height="1" fill="#000" />
+      <rect x="2" y="13" width="25" height="1" fill="#000" />
+      <rect x="2" y="14" width="26" height="1" fill="#000" />
+      <rect x="2" y="15" width="25" height="1" fill="#000" />
+      <rect x="2" y="16" width="25" height="1" fill="#000" />
+      <rect x="2" y="17" width="25" height="1" fill="#000" />
+      <rect x="2" y="18" width="25" height="1" fill="#000" />
+      <rect x="2" y="19" width="24" height="1" fill="#000" />
+      <rect x="3" y="20" width="23" height="1" fill="#000" />
+      <rect x="4" y="21" width="21" height="1" fill="#000" />
+      <rect x="4" y="22" width="21" height="1" fill="#000" />
+      <rect x="5" y="23" width="19" height="1" fill="#000" />
+      <rect x="6" y="24" width="17" height="1" fill="#000" />
+      <rect x="8" y="25" width="13" height="1" fill="#000" />
+      <rect x="10" y="26" width="10" height="1" fill="#000" />
+      <rect x="10" y="3" width="9" height="1" fill="#d0d4dc" />
+      <rect x="8" y="4" width="13" height="1" fill="#d0d4dc" />
+      <rect x="7" y="5" width="15" height="1" fill="#d0d4dc" />
+      <rect x="6" y="6" width="17" height="1" fill="#d0d4dc" />
+      <rect x="5" y="7" width="19" height="1" fill="#d0d4dc" />
+      <rect x="4" y="8" width="21" height="1" fill="#d0d4dc" />
+      <rect x="4" y="9" width="21" height="1" fill="#d0d4dc" />
+      <rect x="3" y="10" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="11" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="12" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="13" width="23" height="1" fill="#d0d4dc" />
+      <rect x="2" y="14" width="24" height="1" fill="#d0d4dc" />
+      <rect x="3" y="15" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="16" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="17" width="23" height="1" fill="#d0d4dc" />
+      <rect x="3" y="18" width="23" height="1" fill="#d0d4dc" />
+      <rect x="4" y="19" width="21" height="1" fill="#d0d4dc" />
+      <rect x="4" y="20" width="21" height="1" fill="#d0d4dc" />
+      <rect x="5" y="21" width="19" height="1" fill="#d0d4dc" />
+      <rect x="6" y="22" width="17" height="1" fill="#d0d4dc" />
+      <rect x="7" y="23" width="15" height="1" fill="#d0d4dc" />
+      <rect x="8" y="24" width="13" height="1" fill="#d0d4dc" />
+      <rect x="10" y="25" width="9" height="1" fill="#d0d4dc" />
+      <rect x="8" y="6" width="6" height="1" fill="#b8e0f8" />
+      <rect x="7" y="7" width="7" height="1" fill="#c8f0d0" />
+      <rect x="6" y="8" width="8" height="1" fill="#f8f0b8" />
+      <rect x="12" y="11" width="5" height="1" fill="#8890a0" />
+      <rect x="11" y="12" width="7" height="1" fill="#8890a0" />
+      <rect x="11" y="13" width="7" height="1" fill="#8890a0" />
+      <rect x="10" y="14" width="8" height="1" fill="#8890a0" />
+      <rect x="11" y="15" width="7" height="1" fill="#8890a0" />
+      <rect x="11" y="16" width="7" height="1" fill="#8890a0" />
+      <rect x="12" y="17" width="5" height="1" fill="#8890a0" />
+      <rect x="13" y="13" width="3" height="1" fill="#008080" />
+      <rect x="12" y="14" width="4" height="1" fill="#008080" />
+      <rect x="13" y="15" width="3" height="1" fill="#008080" />
+      <rect x="19" y="15" width="10" height="13" fill="#000" />
+      <rect x="21" y="19" width="6" height="8" fill="#fff" />
+      <rect x="21" y="17" width="2" height="2" fill="#fff" />
+      <rect x="25" y="17" width="2" height="2" fill="#fff" />
+      <rect x="22" y="18" width="1" height="1" fill="#000" />
+      <rect x="25" y="18" width="1" height="1" fill="#000" />
+      <rect x="23" y="19" width="2" height="2" fill="#f8b800" />
+      <rect x="18" y="28" width="5" height="2" fill="#f8b800" />
+      <rect x="25" y="28" width="5" height="2" fill="#f8b800" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "DSL's games: a hand of playing cards with a penguin on the ace, as The Ace of Penguins draws it."
+  @spec icon_dsl_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dsl_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="5" width="14" height="20" fill="#000" transform="translate(1,1)" />
+      <rect x="3" y="5" width="14" height="20" fill="#2c64c8" stroke="#000" />
+      <rect x="5" y="7" width="10" height="16" fill="#4888e0" />
+      <rect x="6" y="8" width="2" height="2" fill="#2c64c8" />
+      <rect x="10" y="12" width="2" height="2" fill="#2c64c8" />
+      <rect x="6" y="16" width="2" height="2" fill="#2c64c8" />
+      <rect x="12" y="19" width="2" height="2" fill="#2c64c8" />
+      <rect x="13" y="7" width="15" height="21" fill="#000" transform="translate(1,1)" />
+      <rect x="13" y="7" width="15" height="21" fill="#fff" stroke="#000" />
+      <rect x="15" y="9" width="2" height="3" fill="#e02040" />
+      <rect x="14" y="10" width="4" height="1" fill="#e02040" />
+      <rect x="18" y="13" width="6" height="8" fill="#000" />
+      <rect x="19" y="15" width="4" height="6" fill="#fff" />
+      <rect x="19" y="14" width="1" height="1" fill="#fff" />
+      <rect x="22" y="14" width="1" height="1" fill="#fff" />
+      <rect x="20" y="15" width="2" height="1" fill="#f8b800" />
+      <rect x="17" y="21" width="3" height="1" fill="#f8b800" />
+      <rect x="22" y="21" width="3" height="1" fill="#f8b800" />
+      <rect x="24" y="23" width="2" height="3" fill="#e02040" />
+      <rect x="23" y="24" width="4" height="1" fill="#e02040" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "DSL's programs: a paint palette with a brush over a page of text, mtPaint and Ted."
+  @spec icon_dsl_apps(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dsl_apps(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="4" y="2" width="18" height="24" fill="#000" transform="translate(1,1)" />
+      <rect x="4" y="2" width="18" height="24" fill="#fff" stroke="#000" />
+      <rect x="7" y="5" width="12" height="2" fill="#2c64c8" />
+      <rect x="7" y="9" width="12" height="1" fill="#808080" />
+      <rect x="7" y="11" width="10" height="1" fill="#808080" />
+      <rect x="7" y="13" width="12" height="1" fill="#808080" />
+      <rect x="7" y="15" width="8" height="1" fill="#808080" />
+      <rect x="12" y="16" width="17" height="13" fill="#000" transform="translate(1,1)" />
+      <rect x="12" y="16" width="17" height="13" fill="#d8b070" stroke="#000" />
+      <rect x="14" y="18" width="3" height="3" fill="#e02040" />
+      <rect x="19" y="18" width="3" height="3" fill="#f8d800" />
+      <rect x="24" y="18" width="3" height="3" fill="#2c64c8" />
+      <rect x="14" y="23" width="3" height="3" fill="#30a030" />
+      <rect x="21" y="23" width="5" height="4" fill="#a07840" />
+      <rect x="26" y="4" width="2" height="12" fill="#000" />
+      <rect x="27" y="5" width="1" height="10" fill="#a07840" />
+      <rect x="25" y="15" width="4" height="3" fill="#000" />
+      <rect x="26" y="16" width="2" height="2" fill="#e02040" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "DSL's system: a black terminal window with a green prompt."
+  @spec icon_dsl_system(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_dsl_system(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="4" width="28" height="23" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="4" width="28" height="23" fill="#c8ccd4" stroke="#000" />
+      <rect x="3" y="5" width="26" height="3" fill="#7a5030" />
+      <rect x="25" y="6" width="3" height="1" fill="#fff" />
+      <rect x="4" y="9" width="24" height="16" fill="#101010" />
+      <rect x="6" y="11" width="2" height="1" fill="#40e040" />
+      <rect x="8" y="12" width="2" height="1" fill="#40e040" />
+      <rect x="6" y="13" width="2" height="1" fill="#40e040" />
+      <rect x="12" y="11" width="10" height="1" fill="#c0c0c0" />
+      <rect x="6" y="16" width="14" height="1" fill="#808080" />
+      <rect x="6" y="18" width="10" height="1" fill="#808080" />
+      <rect x="6" y="21" width="2" height="1" fill="#40e040" />
+      <rect x="9" y="20" width="2" height="3" fill="#f0f0f0" />
+    </svg>
+    """
+  end
 end

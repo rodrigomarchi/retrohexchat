@@ -54,7 +54,11 @@ BRAND_RE = re.compile(
     # The Atari ST and the programs on its disks, named as their authors name them.
     r"Atari ST|Atari|EmuTOS|EstyJS|TOS|GEM|Uranus Lander|Nova Defense|Frank the Frog|CORE|"
     r"Rayoïd|Ballpark|Square Off|Stepping Back|TSTD0HMG|MegaBuSTers|Chris Collins|Andrew Oakley|"
-    r"Raymond Hill|Djaybee)\b"
+    r"Raymond Hill|Djaybee|"
+    # Damn Small Linux and the programs on its CD, named as their authors name them.
+    r"Damn Small Linux|DSL|Knoppix|Debian|JWM|Dillo|mtPaint|Ted|Siag|Beaver|Vim|XMMS|aTerm|"
+    r"emelFM|The Ace of Penguins|DJ Delorie|Martin Thornquist|Taipei|Thornq|Canfield|Freecell|"
+    r"Pegged|Mastermind)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

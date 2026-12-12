@@ -70,6 +70,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"MineHunt", "Maestro", "RISC OS"})
 
+    def test_masks_dsl_and_its_programs(self):
+        # DSL's programs keep their names, as their authors name them.
+        _, replacements = protect("Open mtPaint on Damn Small Linux")
+
+        self.assertEqual(set(replacements.values()), {"mtPaint", "Damn Small Linux"})
+
     def test_masks_atarist_and_its_programs(self):
         # The Atari ST's programs keep their names, as their authors name them.
         _, replacements = protect("Play Uranus Lander on the Atari ST with EmuTOS")

@@ -581,6 +581,17 @@ included, is joined explicitly.
 /topic Atari ST — free games and demos in your browser: https://retrohexchat.app/?open=atarist or type /atarist. Uranus Lander, Nova Defense and the MegaBuSTers' demos. Whoever switches it on is announced here.
 /mode +tn
 
+# #dsl — Damn Small Linux in the browser (Start > Accessories, or /dsl). A
+# tech room, as #dos: DSL, Linux on old PCs, its programs and games. Pixel
+# says in it whoever switches the PC on, once in a while per person, and the
+# day in the daily digest.
+/join #dsl
+/cs register
+/cs language en
+/cs category tech
+/topic Damn Small Linux — a whole Linux desktop in your browser: https://retrohexchat.app/?open=dsl or type /dsl. Solitaire, mtPaint, Ted and a real terminal. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -668,6 +679,7 @@ included, is joined explicitly.
 /bot join Brutus #kolibrios
 /bot join Brutus #riscos
 /bot join Brutus #atarist
+/bot join Brutus #dsl
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -790,7 +802,7 @@ included, is joined explicitly.
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos, #reactos, #kolibrios, #riscos and #atarist only who switched each PC on.
+# in #dos, #reactos, #kolibrios, #riscos, #atarist and #dsl only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -836,6 +848,7 @@ included, is joined explicitly.
 /bot join Pixel #kolibrios
 /bot join Pixel #riscos
 /bot join Pixel #atarist
+/bot join Pixel #dsl
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1394,6 +1407,23 @@ included, is joined explicitly.
 /bot art Pixel #atarist 14 |\c15,01  free games and demos, on EmuTOS   \o
 /bot art Pixel #atarist 15 |\c14,01   /atarist · Uranus Lander, Nova   \o
 /bot art Pixel #atarist 16 |\c01,01                                    \o
+
+/bot art Pixel #dsl 1 |\c01,01                                    \o
+/bot art Pixel #dsl 2 |\c01,01            \c14,14            \c01,01            \o
+/bot art Pixel #dsl 3 |\c01,01        \c14,14    \c15,15            \c14,14    \c01,01        \o
+/bot art Pixel #dsl 4 |\c01,01      \c14,14  \c15,15    \c11,11    \c15,15            \c14,14  \c01,01      \o
+/bot art Pixel #dsl 5 |\c01,01    \c14,14  \c15,15    \c13,13    \c15,15        \c01,01          \c14,14  \c01,01  \o
+/bot art Pixel #dsl 6 |\c01,01    \c14,14  \c15,15        \c01,01    \c15,15    \c01,01  \c00,00    \c01,01    \c14,14  \c01,01  \o
+/bot art Pixel #dsl 7 |\c01,01    \c14,14  \c15,15        \c01,01    \c15,15    \c01,01  \c08,08    \c01,01    \c14,14  \c01,01  \o
+/bot art Pixel #dsl 8 |\c01,01    \c14,14  \c15,15                \c01,01  \c00,00    \c01,01    \c14,14  \c01,01  \o
+/bot art Pixel #dsl 9 |\c01,01      \c14,14  \c15,15              \c01,01  \c00,00    \c01,01  \c14,14  \c01,01    \o
+/bot art Pixel #dsl 10 |\c01,01        \c14,14    \c15,15          \c08,08        \c01,01      \o
+/bot art Pixel #dsl 11 |\c01,01            \c14,14            \c01,01            \o
+/bot art Pixel #dsl 12 |\c01,01                                    \o
+/bot art Pixel #dsl 13 |\c11,01          DAMN SMALL LINUX          \o
+/bot art Pixel #dsl 14 |\c15,01   a whole Linux desktop in 50 MB   \o
+/bot art Pixel #dsl 15 |\c14,01   /dsl · Solitaire, mtPaint, Ted   \o
+/bot art Pixel #dsl 16 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

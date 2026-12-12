@@ -489,6 +489,7 @@ msgstr "セクション"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:88
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
@@ -3491,6 +3492,7 @@ msgstr "塗りつぶし: つながっている同じ色のピクセルをすべ�
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
@@ -3773,6 +3775,7 @@ msgstr "各プログラムが初めてダウンロードされるので、初回
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:61
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:43
@@ -3802,6 +3805,7 @@ msgstr "メニューは、PC上でプログラムのメニューを開きます"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
@@ -3831,6 +3835,7 @@ msgstr "保存されていない: タブが閉じられたり、PCが再起動�
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
@@ -3839,6 +3844,7 @@ msgid "Opening the PC"
 msgstr "PCを開く"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3851,6 +3857,7 @@ msgstr "DOS Promptは、ブラウザでFreeDOS、無料のDOSをブートするP
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
@@ -3865,6 +3872,7 @@ msgstr "誰かがPCを開くと、#dosチャンネルはしばらくの間、そ
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
@@ -3874,6 +3882,7 @@ msgstr "PC を開く"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
@@ -3888,6 +3897,7 @@ msgstr "ウィンドウは、DOSとFreeDOS、PCがブラウザで動作し、そ
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
@@ -3912,6 +3922,7 @@ msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps th
 msgstr "Ctrl+Alt+Del はタブのツールバーにあるボタンです。これらのキーはブラウザーが使うためです"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
@@ -4084,3 +4095,48 @@ msgstr "このウィンドウでは、Atari ST の概要、ブラウザー上で
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #atarist channel hears about it, once in a while"
 msgstr "誰かがPCを開くと、#atarist チャンネルに時々お知らせが届きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Click the PC's screen to use the mouse there; Esc gives it back"
+msgstr "PCの画面をクリックすると、そこでマウスを使えます。Escを押すとマウスが戻ります"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "Damn Small Linux and the emulator are free software; the CD is the project's own, unchanged. The licences and sources are linked from the window and from the PC's tab"
+msgstr "Damn Small Linux とエミュレーターはフリーソフトウェアです。CD はプロジェクト独自のもので、改変されていません。ライセンスとソースは、ウィンドウ内とPCのタブからリンクされています"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard"
+msgstr "スマホでは、PCの画面の上で指をドラッグするとポインターが動きます。ノートPCのタッチパッドと同じ操作です。上部のキーボードボタンを押すと、キーボードが開きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The DSL PC runs Damn Small Linux, a whole Linux desktop on a 50 MB CD, right in your browser. Open its window from Start > Accessories > Damn Small Linux, the Accessories folder on the desktop, or by typing /dsl."
+msgstr "DSL PC では Damn Small Linux が動きます。50 MB の CD に収まった Linux デスクトップ丸ごとを、ブラウザー上でそのまま使えます。ウィンドウは、スタート > アクセサリ > Damn Small Linux、デスクトップのアクセサリフォルダー、または /dsl と入力して開きます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "The DSL button at the bottom left, or Alt+F1, opens the menu of every program"
+msgstr "左下の DSL ボタン、または Alt+F1 を押すと、すべてのプログラムのメニューが開きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots from its CD: the boot: prompt waits half a minute, and Enter skips the wait"
+msgstr "PCは CD から起動します。boot: プロンプトは30秒間待機し、Enter を押すと待たずに進みます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "The PC has no internet connection"
+msgstr "PCはインターネットに接続されていません"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains DSL, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and programs, and a click on one shows its sheet: what it is, its keys and where it is in DSL's menu"
+msgstr "ウィンドウでは、DSL とは何か、ブラウザー上でどのように動くのか、なぜ安全なのか、そしてはじめの一歩を説明しています。ほかのタブにはゲームとプログラムが並び、クリックするとそのシートが表示されます。内容は、それが何か、使うキー、そして DSL のメニューのどこにあるかです"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #dsl channel hears about it, once in a while"
+msgstr "誰かがPCを開くと、#dsl チャンネルにときどき通知が届きます"

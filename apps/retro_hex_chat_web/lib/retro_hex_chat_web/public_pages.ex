@@ -51,7 +51,8 @@ defmodule RetroHexChatWeb.PublicPages do
     {:reactos, "/reactos", :icon_reactos, Pages.Reactos},
     {:kolibrios, "/kolibrios", :icon_kolibrios, Pages.Kolibrios},
     {:riscos, "/riscos", :icon_riscos, Pages.Riscos},
-    {:atarist, "/atarist", :icon_atarist, Pages.Atarist}
+    {:atarist, "/atarist", :icon_atarist, Pages.Atarist},
+    {:dsl, "/dsl", :icon_dsl, Pages.Dsl}
   ]
 
   @doc "Every public page, in menu order, labelled in the current locale."
@@ -125,4 +126,5 @@ defmodule RetroHexChatWeb.PublicPages do
   defp label(:kolibrios), do: "KolibriOS"
   defp label(:riscos), do: "RISC OS"
   defp label(:atarist), do: "Atari ST"
+  defp label(:dsl), do: "Damn Small Linux"
 end
