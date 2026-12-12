@@ -651,6 +651,25 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-pdp11",
+        title: "PDP-11",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "pdp11",
+          "/pdp11",
+          "unix",
+          "bsd",
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_pdp11,
+        description:
+          dgettext(
+            "help",
+            "A DEC PDP-11 running Unix V5 from 1974 or 2.11BSD in your browser: what it is, every game and tool on it and how to start each one, and the machine itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-riscos",
         title: "RISC OS",
         category: dgettext("help", "User Interface"),

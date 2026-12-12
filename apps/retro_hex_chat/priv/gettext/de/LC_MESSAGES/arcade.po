@@ -711,7 +711,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Du musst registriert sein, um Arcade-Spiele zu spielen"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
-#: lib/retro_hex_chat/pcs/digest.ex:110
+#: lib/retro_hex_chat/pcs/digest.ex:121
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -1708,3 +1708,15 @@ msgid "Yesterday, the DSL PC was switched on once by %{players}."
 msgid_plural "Yesterday, the DSL PC was switched on %{count} times by %{players}."
 msgstr[0] "Gestern wurde der DSL-PC einmal von %{players} eingeschaltet."
 msgstr[1] "Gestern wurde der DSL-PC %{count}-mal von %{players} eingeschaltet."
+
+#: lib/retro_hex_chat/pcs/announcer.ex:60
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the PDP-11"
+msgstr "%{nickname} hat PDP-11 eingeschaltet"
+
+#: lib/retro_hex_chat/pcs/digest.ex:110
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the PDP-11 was switched on once by %{players}."
+msgid_plural "Yesterday, the PDP-11 was switched on %{count} times by %{players}."
+msgstr[0] "Gestern wurde PDP-11 einmal von %{players} eingeschaltet."
+msgstr[1] "Gestern wurde der DOS-PC %{count} mal von %{players} eingeschaltet."

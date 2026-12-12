@@ -477,6 +477,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the DSL PC, a whole Linux desktop from 2008, in your browser.")
       },
       %{
+        id: "cmd-pdp11",
+        title: "/pdp11",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["pdp11", "pdp-11", "unix", "bsd", dgettext("help", "retro PC")],
+        icon: :icon_pdp11,
+        description:
+          dgettext("help", "Open the PDP-11, with Unix V5 and 2.11BSD, in your browser.")
+      },
+      %{
         id: "cmd-riscos",
         title: "/riscos",
         category: dgettext("help", "Chat & Messaging"),

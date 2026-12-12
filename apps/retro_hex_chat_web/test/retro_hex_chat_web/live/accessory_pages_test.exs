@@ -93,6 +93,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :dsl,
       name: "Damn Small Linux",
       pictures: ~w(dsl.webp dsl_games.webp dsl_apps.webp)
+    },
+    %{
+      path: "/pdp11",
+      key: "pdp11",
+      window: "pdp11",
+      feature: :pdp11,
+      name: "PDP-11",
+      pictures: ~w(pdp11.webp pdp11_games.webp pdp11_tools.webp)
     }
   ]
 

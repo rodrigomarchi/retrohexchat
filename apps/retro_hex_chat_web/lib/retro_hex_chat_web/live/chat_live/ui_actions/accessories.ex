@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.ChatLive.UiActions.Accessories do
   @moduledoc """
   The Accessories — Hex Paint, ASCII Art, Hex Radio, the DOS Prompt,
-  ReactOS, KolibriOS, RISC OS, the Atari ST and DSL — opened by their commands (`/paint`,
+  ReactOS, KolibriOS, RISC OS, the Atari ST, DSL and the PDP-11 — opened by their commands (`/paint`,
   `/ascii`, `/radio`, `/dos`, `/reactos`, `/kolibrios`, `/riscos`,
-  `/atarist`, `/dsl`) the way
+  `/atarist`, `/dsl`, `/pdp11`) the way
   their menu entries open them.
   """
 
@@ -20,4 +20,5 @@ defmodule RetroHexChatWeb.ChatLive.UiActions.Accessories do
   def handle_ui_action(socket, :open_riscos, _payload), do: Windows.open(socket, "riscos")
   def handle_ui_action(socket, :open_atarist, _payload), do: Windows.open(socket, "atarist")
   def handle_ui_action(socket, :open_dsl, _payload), do: Windows.open(socket, "dsl")
+  def handle_ui_action(socket, :open_pdp11, _payload), do: Windows.open(socket, "pdp11")
 end

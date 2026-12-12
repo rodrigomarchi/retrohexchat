@@ -71,6 +71,7 @@ defmodule RetroHexChatWeb.Router do
         live "/riscos", DesktopLive, :riscos
         live "/atarist", DesktopLive, :atarist
         live "/dsl", DesktopLive, :dsl
+        live "/pdp11", DesktopLive, :pdp11
         live "/mirc-commands", DesktopLive, :mirc_commands
         live "/mirc-online", DesktopLive, :mirc_online
         live "/irc-chat", DesktopLive, :irc_chat
@@ -174,13 +175,14 @@ defmodule RetroHexChatWeb.Router do
     get "/play/arcade/:game", ArcadeGameController, :show
 
     # The desktop PCs' addresses, declared before `live "/play/:game"`: `dos`,
-    # `reactos`, `kolibrios`, `riscos`, `atarist` and `dsl` are not Retro Games.
+    # `reactos`, `kolibrios`, `riscos`, `atarist`, `dsl` and `pdp11` are not Retro Games.
     get "/play/dos", PcController, :dos
     get "/play/reactos", PcController, :reactos
     get "/play/kolibrios", PcController, :kolibrios
     get "/play/riscos", PcController, :riscos
     get "/play/atarist", PcController, :atarist
     get "/play/dsl", PcController, :dsl
+    get "/play/pdp11", PcController, :pdp11
 
     # `/chat`, which bookmarks, notifications and share cards still carry:
     # answered with a permanent redirect to the desktop's home or a channel's

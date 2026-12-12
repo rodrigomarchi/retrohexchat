@@ -3,7 +3,7 @@ defmodule RetroHexChat.Pcs do
   The desktop's PCs: emulated computers that boot a whole operating system in
   the browser (the v86 emulator), served from the static host beside the
   arcade games — the DOS Prompt (FreeDOS), ReactOS,
-  KolibriOS, RISC OS, the Atari ST and Damn Small Linux. The server's part is
+  KolibriOS, RISC OS, the Atari ST, Damn Small Linux and the PDP-11. The server's part is
   small: who may switch one on (registered nicknames), where each lives, and
   the record of each boot, which the PC's own channel hears about.
   """
@@ -16,7 +16,7 @@ defmodule RetroHexChat.Pcs do
   alias RetroHexChat.Repo
   alias RetroHexChat.Services.Queries, as: ServiceQueries
 
-  @type pc :: :dos | :reactos | :kolibrios | :riscos | :atarist | :dsl
+  @type pc :: :dos | :reactos | :kolibrios | :riscos | :atarist | :dsl | :pdp11
 
   # Each PC: its folder on the static host (also its licence file's name) and
   # the channel that hears who switched it on.
@@ -26,7 +26,8 @@ defmodule RetroHexChat.Pcs do
     kolibrios: %{dir: "kolibrios", channel: "#kolibrios"},
     riscos: %{dir: "riscos", channel: "#riscos"},
     atarist: %{dir: "atarist", channel: "#atarist"},
-    dsl: %{dir: "dsl", channel: "#dsl"}
+    dsl: %{dir: "dsl", channel: "#dsl"},
+    pdp11: %{dir: "pdp11", channel: "#pdp11"}
   ]
   @pc_names Keyword.keys(@pcs)
 

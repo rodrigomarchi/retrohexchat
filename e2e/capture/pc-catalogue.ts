@@ -6,7 +6,7 @@
  * (`RetroHexChatWeb.Pcs.Sheets`). A program with no picture is reported,
  * never guessed.
  *
- * Used by `dos.capture.ts`, `reactos.capture.ts`, `kolibrios.capture.ts`, `riscos.capture.ts`, `atarist.capture.ts` and `dsl.capture.ts`.
+ * Used by `dos.capture.ts`, `reactos.capture.ts`, `kolibrios.capture.ts`, `riscos.capture.ts`, `atarist.capture.ts`, `dsl.capture.ts` and `pdp11.capture.ts`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

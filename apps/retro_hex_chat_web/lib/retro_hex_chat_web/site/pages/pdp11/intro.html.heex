@@ -1,0 +1,37 @@
+<h1 id="pdp11-heading" class="text-lg font-bold mb-retro-8 text-text">
+  {dgettext("landing", "PDP-11 online: Unix V5 and 2.11BSD in your browser")}
+</h1>
+<p class="text-sm max-w-3xl mb-retro-12">
+  {dgettext(
+    "landing",
+    "The PDP-11 is the minicomputer Unix grew up on; here a PDP-11/70 boots Unix V5 from 1974 or 2.11BSD in a tab of your browser, opened from the chat's desktop."
+  )}
+  {dgettext(
+    "landing",
+    "Explore Colossal Cave in Adventure, the great underground empire in Zork, compile Hello world in C, or read Unix's own source code from 1974."
+  )}
+  {dgettext(
+    "landing",
+    "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+  )}
+</p>
+
+<div class="flex flex-wrap items-center gap-retro-8 mb-retro-12" data-testid="pdp11-actions">
+  <.button patch={@open_path} class="font-bold" data-testid="pdp11-open">
+    <:icon><Icons.icon_pdp11 class="h-4 w-4" /></:icon>
+    {dgettext("landing", "Open the PDP-11")}
+  </.button>
+  <.button variant="outline" patch={@help["ui-pdp11"].path} data-testid="pdp11-how">
+    <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+    {dgettext("landing", "How it works")}
+  </.button>
+</div>
+
+<.inset tone="screen" class="p-1">
+  <.screenshot
+    {@shots["pdp11"]}
+    alt={dgettext("landing", "The PDP-11 window on the chat's desktop")}
+    sizes="(min-width: 900px) 880px, 100vw"
+    main
+  />
+</.inset>

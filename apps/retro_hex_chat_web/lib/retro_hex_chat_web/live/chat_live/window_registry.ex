@@ -360,6 +360,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.DslWindow,
         opener: "open_dsl",
         geometry: geometry(240, 90, 900, 640, 420, 420)
+      ),
+      window("pdp11", "PDP-11", :icon_pdp11,
+        island: Components.Pdp11Window,
+        opener: "open_pdp11",
+        geometry: geometry(260, 100, 900, 640, 420, 420)
       )
     ]
   end

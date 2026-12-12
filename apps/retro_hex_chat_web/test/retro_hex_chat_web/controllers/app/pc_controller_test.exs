@@ -13,7 +13,7 @@ defmodule RetroHexChatWeb.App.PcControllerTest do
   alias RetroHexChat.Repo
   alias RetroHexChatWeb.App.Paths
 
-  for pc <- [:dos, :reactos, :kolibrios, :riscos, :atarist, :dsl] do
+  for pc <- [:dos, :reactos, :kolibrios, :riscos, :atarist, :dsl, :pdp11] do
     @pc pc
     @path "/play/#{pc}"
     @window Atom.to_string(pc)

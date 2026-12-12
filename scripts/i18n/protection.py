@@ -58,7 +58,11 @@ BRAND_RE = re.compile(
     # Damn Small Linux and the programs on its CD, named as their authors name them.
     r"Damn Small Linux|DSL|Knoppix|Debian|JWM|Dillo|mtPaint|Ted|Siag|Beaver|Vim|XMMS|aTerm|"
     r"emelFM|The Ace of Penguins|DJ Delorie|Martin Thornquist|Taipei|Thornq|Canfield|Freecell|"
-    r"Pegged|Mastermind)\b"
+    r"Pegged|Mastermind|"
+    # The PDP-11, its two Unix systems and the programs on their disks.
+    r"PDP-11/70|PDP-11|Unix V5|2\.11BSD|BSD|Caldera|Paul Nankervis|Bell Labs|Berkeley|"
+    r"Ken Thompson|Dennis Ritchie|Adventure|Zork|Dungeon|Colossal Cave|Battlestar|Robots|"
+    r"Mille Bornes|Hunt the Wumpus|Fortune|Moo|Cubic|Will Crowther|Don Woods)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

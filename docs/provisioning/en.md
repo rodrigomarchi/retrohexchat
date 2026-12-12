@@ -592,6 +592,17 @@ included, is joined explicitly.
 /topic Damn Small Linux — a whole Linux desktop in your browser: https://retrohexchat.app/?open=dsl or type /dsl. Solitaire, mtPaint, Ted and a real terminal. Whoever switches it on is announced here.
 /mode +tn
 
+# #pdp11 — the PDP-11, Unix V5 and 2.11BSD in the browser (Start >
+# Accessories, or /pdp11). A tech room, as #dos: early Unix, BSD and the
+# PDP-11. Pixel says in it whoever switches the PC on, once in a while per
+# person, and the day in the daily digest.
+/join #pdp11
+/cs register
+/cs language en
+/cs category tech
+/topic PDP-11 — Unix V5 and 2.11BSD in your browser: https://retrohexchat.app/?open=pdp11 or type /pdp11. Adventure, Zork, vi and the C compiler. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -680,6 +691,7 @@ included, is joined explicitly.
 /bot join Brutus #riscos
 /bot join Brutus #atarist
 /bot join Brutus #dsl
+/bot join Brutus #pdp11
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -802,7 +814,7 @@ included, is joined explicitly.
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos, #reactos, #kolibrios, #riscos, #atarist and #dsl only who switched each PC on.
+# in #dos, #reactos, #kolibrios, #riscos, #atarist, #dsl and #pdp11 only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -849,6 +861,7 @@ included, is joined explicitly.
 /bot join Pixel #riscos
 /bot join Pixel #atarist
 /bot join Pixel #dsl
+/bot join Pixel #pdp11
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1424,6 +1437,23 @@ included, is joined explicitly.
 /bot art Pixel #dsl 14 |\c15,01   a whole Linux desktop in 50 MB   \o
 /bot art Pixel #dsl 15 |\c14,01   /dsl · Solitaire, mtPaint, Ted   \o
 /bot art Pixel #dsl 16 |\c01,01                                    \o
+
+/bot art Pixel #pdp11 1 |\c01,01                                    \o
+/bot art Pixel #pdp11 2 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #pdp11 3 |\c01,01    \c15,15  \c14,14                        \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 4 |\c01,01    \c15,15  \c14,14  \c06,06                    \c14,14  \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 5 |\c01,01    \c15,15  \c14,14  \c04,04  \c14,14  \c04,04  \c14,14    \c04,04    \c14,14  \c04,04  \c14,14    \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 6 |\c01,01    \c15,15  \c14,14    \c04,04  \c14,14  \c04,04  \c14,14      \c04,04  \c14,14  \c04,04  \c14,14  \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 7 |\c01,01    \c15,15  \c14,14  \c04,04    \c06,06    \c04,04    \c06,06    \c04,04    \c14,14  \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 8 |\c01,01    \c15,15  \c14,14                        \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 9 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #pdp11 10 |\c01,01    \c15,15  \c14,14                        \c15,15  \c01,01    \o
+/bot art Pixel #pdp11 11 |\c01,01    \c15,15                            \c01,01    \o
+/bot art Pixel #pdp11 12 |\c01,01                                    \o
+/bot art Pixel #pdp11 13 |\c11,01       PDP-11 IN YOUR BROWSER       \o
+/bot art Pixel #pdp11 14 |\c15,01     Unix V5 (1974) and 2.11BSD     \o
+/bot art Pixel #pdp11 15 |\c14,01    /pdp11 · Adventure, Zork, cc    \o
+/bot art Pixel #pdp11 16 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

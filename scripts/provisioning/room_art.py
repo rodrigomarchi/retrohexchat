@@ -369,6 +369,26 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "a whole Linux desktop in 50 MB"),
         text("D", "/dsl · Solitaire, mtPaint, Ted"),
     )),
+    # The PDP-11/70: its front panel, the rows of lights over the red and
+    # purple switches.
+    "#pdp11": ("Pixel", picture(
+        pixels([
+            "..SSSSSSSSSSSSSS..",
+            "..SDDDDDDDDDDDDS..",
+            "..SDPPPPPPPPPPDS..",
+            "..SDRDRDDRRDRDDS..",
+            "..SDDRDRDDDRDRDS..",
+            "..SDRRPPRRPPRRDS..",
+            "..SDDDDDDDDDDDDS..",
+            "..SSSSSSSSSSSSSS..",
+            "..SDDDDDDDDDDDDS..",
+            "..SSSSSSSSSSSSSS..",
+        ]),
+        blank(),
+        text("C", "PDP-11 IN YOUR BROWSER"),
+        text("S", "Unix V5 (1974) and 2.11BSD"),
+        text("D", "/pdp11 · Adventure, Zork, cc"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

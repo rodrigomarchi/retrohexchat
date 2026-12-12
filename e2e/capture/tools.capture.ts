@@ -1155,3 +1155,94 @@ test("captures the DSL page pictures", async ({ browser }) => {
 
   writeManifest();
 });
+
+const LOCAL_PDP11 = process.env.PDP11_PC_BASE || "http://localhost:4001/pdp11/";
+
+// The PDP-11's own page, from ../retro-wasm-builder's make serve: it boots
+// 2.11BSD and logs in as root by itself (window.rhcPdp11.ready).
+async function openPdp11(page: Page, { embed = false } = {}): Promise<Page> {
+  const probe = await fetch(LOCAL_PDP11 + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the PDP-11 is not served at ${LOCAL_PDP11}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  await page.goto(LOCAL_PDP11 + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcPdp11, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcPdp11.ready);
+  await page.waitForTimeout(1_500);
+  return page;
+}
+
+// A command typed at the prompt, on a cleared screen.
+async function runOnPdp11(page: Page, command: string, wait: number) {
+  // The old lines scrolled off the terminal's screen (newlines to the display
+  // only) and the console's scrollback emptied.
+  await page.evaluate(() => {
+    for (let i = 0; i < 30; i++) (window as any).vt52Write(0, 10);
+    (document.getElementById("tty0_textarea") as HTMLTextAreaElement).value =
+      "";
+  });
+  await page.evaluate(
+    (text) => (window as any).rhcPdp11.type(text),
+    command + "\r",
+  );
+  await page.waitForTimeout(wait);
+}
+
+test("captures the PDP-11 pictures", async ({ browser }) => {
+  test.setTimeout(6 * 60_000);
+
+  // The console logged in, for the window's PDP-11 tab.
+  const context = await browser.newContext({
+    viewport: { width: 1024, height: 640 },
+  });
+  const screenPage = await openPdp11(await context.newPage(), { embed: true });
+  await runOnPdp11(screenPage, "uname -a; who", 3_000);
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.locator("#tty0_textarea").screenshot(),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "pdp11_screen.webp"), screen.webp);
+  manifest["pdp11_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, a program running: a fresh PC each time.
+  const shoot = async (name: string, command: string, wait: number) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openPdp11(await ctx.newPage());
+    await runOnPdp11(page, command, wait);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("pdp11_games", "/usr/games/robots", 5_000);
+  await shoot("pdp11_tools", "cat /hello.c; cc /hello.c && ./a.out", 15_000);
+
+  writeManifest();
+});
+
+test("captures the PDP-11 page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/pdp11");
+    await expect(ana.page.getByTestId("pdp11-page-pdp11")).toBeVisible();
+    const shot = await save(ana.page, "pdp11");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "pdp11.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/pdp11"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});

@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **304 spec files** under `e2e/tests/`.
-- **832 Playwright `test()` cases**.
-- **773 documented flows**, 772 done, 1 not done.
+- **305 spec files** under `e2e/tests/`.
+- **837 Playwright `test()` cases**.
+- **778 documented flows**, 777 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -986,9 +986,9 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW32 | A trusted terminal set to Auto-login is signed in by the first page it opens after the browser restarts, with no sign-in window or form in between; Log out keeps it out until the browser closes; Log in beside a remembered nickname works before the chat's socket has joined — on a desktop and on a phone | `tests/trusted-terminal-return.spec.ts` | done |
 | PW33 | The public Spaces page shows the world in real pictures — the island, the Construct, the Game Room, the Office and the character creator — on a desktop and a phone, and its way in takes a visitor through creating an account straight into the #lobby Space, put in the channel on arrival | `tests/spaces-page.spec.ts` | done |
 | PW34 | A member's way in on the Spaces page opens the #lobby Space in a tab of its own, and the features window and the home page lead to the Spaces page | `tests/spaces-page.spec.ts` | done |
-| PW40 | /paint, /ascii-art, /radio, /dos, /reactos, /kolibrios, /riscos, /atarist and /dsl show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
+| PW40 | /paint, /ascii-art, /radio, /dos, /reactos, /kolibrios, /riscos, /atarist, /dsl and /pdp11 show the program in real pictures, with its own title and share card | `tests/accessory-pages.spec.ts` | done |
 | PW41 | A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop | `tests/accessory-pages.spec.ts` | done |
-| PW42 | /dos, /reactos, /kolibrios, /riscos, /atarist and /dsl fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
+| PW42 | /dos, /reactos, /kolibrios, /riscos, /atarist, /dsl and /pdp11 fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 
@@ -1040,6 +1040,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC46 | A visitor who picks Start > Accessories > Damn Small Linux is asked to register | `tests/dsl.spec.ts` | done |
 | AC47 | On a phone the Damn Small Linux window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=dsl) leaves it in front of the chat | `tests/dsl.spec.ts` | done |
 | AC48 | Damn Small Linux explains itself in tabs (DSL, How it works, First steps) and lists its programs by category (Games, Programs, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is in the menu, its keys, how to close it) and Back returns to the cards; the same on a phone | `tests/dsl.spec.ts` | done |
+| AC49 | PDP-11 opens from Start > Accessories, from /pdp11, from the Accessories folder on the desktop and from a link (?open=pdp11), with the PC's desktop and Open the PC in view | `tests/pdp11.spec.ts` | done |
+| AC50 | Open the PC opens the PDP-11 PC on the static host in a tab of its own (through /play/pdp11); the PC never runs in the chat's page | `tests/pdp11.spec.ts` | done |
+| AC51 | A visitor who picks Start > Accessories > PDP-11 is asked to register | `tests/pdp11.spec.ts` | done |
+| AC52 | On a phone the PDP-11 window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=pdp11) leaves it in front of the chat | `tests/pdp11.spec.ts` | done |
+| AC53 | PDP-11 explains itself in tabs (PDP-11, How it works, First steps) and lists its programs by category (Games, Tools) as cards with pictures; a card opens the program's sheet in the same tab (which system, its command, how to stop it) and Back returns to the cards; the same on a phone | `tests/pdp11.spec.ts` | done |
 
 ### Dialog Gallery
 

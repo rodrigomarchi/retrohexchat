@@ -70,6 +70,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"MineHunt", "Maestro", "RISC OS"})
 
+    def test_masks_pdp11_and_its_programs(self):
+        # The PDP-11's systems and games keep their names.
+        _, replacements = protect("Play Zork on Unix V5 on the PDP-11")
+
+        self.assertEqual(set(replacements.values()), {"Zork", "Unix V5", "PDP-11"})
+
     def test_masks_dsl_and_its_programs(self):
         # DSL's programs keep their names, as their authors name them.
         _, replacements = protect("Open mtPaint on Damn Small Linux")

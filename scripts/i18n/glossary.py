@@ -1029,6 +1029,10 @@ _CONTEXT_ROWS = {
     ("dsl-category", "Programs"): ("Programas", "Programas", "Programas", "Programmes", "Programme", "Programmi", "Programma's", "Programy", "Программы", "Program", "プログラム", "程序", "程式"),
     ("dsl-category", "System"): ("Sistema", "Sistema", "Sistema", "Système", "System", "Sistema", "Systeem", "System", "Система", "Sistem", "システム", "系统", "系統"),
     ("dsl-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
+    # The PDP-11's window: its categories and a tab, never the words elsewhere.
+    ("pdp11-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
+    ("pdp11-category", "Tools"): ("Ferramentas", "Ferramentas", "Herramientas", "Outils", "Werkzeuge", "Strumenti", "Hulpmiddelen", "Narzędzia", "Инструменты", "Alat", "ツール", "工具", "工具"),
+    ("pdp11-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
     ("radio", "Play"): ("Tocar", "Tocar", "Reproducir", "Lire", "Abspielen", "Riproduci", "Afspelen", "Odtwórz", "Воспроизвести", "Putar", "再生", "播放", "播放"),
     ("radio", "Stopped"): ("Parado", "Parado", "Detenido", "Arrêté", "Gestoppt", "Fermo", "Gestopt", "Zatrzymano", "Остановлено", "Berhenti", "停止中", "已停止", "已停止"),
     # The Enter key, never going in: the help's bare "Enter" came back as

@@ -59,6 +59,7 @@ defmodule RetroHexChat.Commands.Registry do
     "riscos" => RetroHexChat.Commands.Handlers.Riscos,
     "atarist" => RetroHexChat.Commands.Handlers.Atarist,
     "dsl" => RetroHexChat.Commands.Handlers.Dsl,
+    "pdp11" => RetroHexChat.Commands.Handlers.Pdp11,
     "setmotd" => RetroHexChat.Commands.Handlers.SetMotd,
     "setwelcome" => RetroHexChat.Commands.Handlers.SetWelcome,
     "slow" => RetroHexChat.Commands.Handlers.Slow,

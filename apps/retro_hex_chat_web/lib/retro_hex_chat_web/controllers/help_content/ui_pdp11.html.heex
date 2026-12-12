@@ -1,0 +1,79 @@
+<p>
+  {dgettext(
+    "help_ui",
+    "The PDP-11 runs Unix V5 from 1974 or 2.11BSD on a simulated DEC PDP-11/70, right in your browser. Open its window from Start > Accessories > PDP-11, the Accessories folder on the desktop, or by typing /pdp11."
+  )}
+</p>
+<.help_h4 icon={:icon_pdp11}>{dgettext("help_ui", "Opening the PC")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The PC boots the system and logs in as root by itself, in about twenty seconds"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_pdp11}>{dgettext("help_ui", "Open the PC")}</.help_h4>
+<p>
+  {dgettext(
+    "help_ui",
+    "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
+  )}
+</p>
+<.help_h4 icon={:icon_tab_control}>{dgettext("help_ui", "The PC's Tab")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
+    )}
+  </li>
+  <li>{dgettext("help_ui", "Click the console and type a command, then Enter")}</li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The buttons under the console send keys such as ^C and ESC, for a phone"
+    )}
+  </li>
+  <li>{dgettext("help_ui", "Full screen shows only the PC's console; Esc leaves it")}</li>
+  <li>{dgettext("help_ui", "Restart starts the PC again; click it twice to confirm")}</li>
+</ul>
+<.help_h4 icon={:icon_rules}>{dgettext("help_ui", "Good to Know")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+    )}
+  </li>
+  <li>
+    {dgettext("help_ui", "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Delete key does")}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_pdp11_games}>{dgettext("help_ui", "What Is on the PC")}</.help_h4>
+<RetroHexChatWeb.Components.UI.Pdp11Catalog.pdp11_catalog_list
+  categories={RetroHexChatWeb.Pdp11.Sheets.categories()}
+  heading="h5"
+/>
+<.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
+<p>
+  <.help_link topic="cmd-pdp11">/pdp11</.help_link>
+</p>

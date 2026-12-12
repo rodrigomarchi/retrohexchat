@@ -1,0 +1,277 @@
+defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
+  @moduledoc """
+  The DSL PC's window: what DSL is, how the PC runs in the
+  browser and why that is safe, the first steps on its desktop, then a tab
+  per category of programs, each card opening its sheet in place — the shared
+  PC window (`PcCatalog`) with DSL's own tabs and words.
+
+  The programs are `RetroHexChat.Pdp11.Catalog`'s; their pictures come
+  from `make pdp11.shots`.
+  """
+  use RetroHexChatWeb.Component
+
+  import RetroHexChatWeb.Components.UI.PcCatalog, only: [section: 1]
+
+  alias RetroHexChatWeb.Components.UI.PcCatalog
+  alias RetroHexChatWeb.Icons
+
+  @behaviour PcCatalog
+
+  @category_icons %{
+    games: :icon_pdp11_games,
+    tools: :icon_pdp11_tools
+  }
+
+  @impl PcCatalog
+  @doc "The icon a category and its programs are drawn with."
+  @spec category_icon(atom()) :: atom()
+  def category_icon(category), do: Map.fetch!(@category_icons, category)
+
+  @impl PcCatalog
+  @doc "A category's name, as its tab and heading read."
+  @spec category_name(atom()) :: String.t()
+  def category_name(:games), do: dpgettext("pdp11", "pdp11-category", "Games")
+  def category_name(:tools), do: dpgettext("pdp11", "pdp11-category", "Tools")
+
+  @impl PcCatalog
+  @doc "What a category holds, in a sentence."
+  @spec category_blurb(atom()) :: String.t()
+  def category_blurb(:games),
+    do:
+      dgettext(
+        "pdp11",
+        "Adventure, Zork, Star Trek, Robots, Hunt the Wumpus and more, as Unix played them."
+      )
+
+  def category_blurb(:tools),
+    do: dgettext("pdp11", "The C compiler, vi, ed, bc, the manual and Unix's own source code.")
+
+  @impl PcCatalog
+  @spec how_to_open() :: String.t()
+  def how_to_open, do: dgettext("pdp11", "Open the PC, then:")
+
+  attr :id, :string, required: true
+  attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
+  attr :selected, :map, default: nil, doc: "the program whose sheet is open"
+  attr :tab, :string, required: true, doc: "the tab shown first"
+  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :target, :any, required: true, doc: "where the window's events go"
+  attr :open_path, :string, required: true
+  attr :licences_url, :string, required: true
+  attr :source_url, :string, required: true
+
+  @spec pdp11_catalog(map()) :: Phoenix.LiveView.Rendered.t()
+  def pdp11_catalog(assigns) do
+    ~H"""
+    <PcCatalog.pc_catalog
+      id={@id}
+      prefix="pdp11"
+      content={__MODULE__}
+      icon={:icon_pdp11}
+      powered_by="Unix"
+      categories={@categories}
+      selected={@selected}
+      tab={@tab}
+      target={@target}
+      open_path={@open_path}
+      licences_url={@licences_url}
+      source_url={@source_url}
+    >
+      <:intro value="pdp11" label="PDP-11" icon={:icon_pdp11}>
+        <.pdp11_page screen={@screen} />
+      </:intro>
+      <:intro value="safety" label={dgettext("pdp11", "How it works")} icon={:icon_shield}>
+        <.pdp11_safety />
+      </:intro>
+      <:intro
+        value="first-steps"
+        label={dpgettext("pdp11", "pdp11-tab", "First steps")}
+        icon={:icon_lightbulb}
+      >
+        <.first_steps_page />
+      </:intro>
+    </PcCatalog.pc_catalog>
+    """
+  end
+
+  attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
+  attr :heading, :string, default: "h3", doc: "each category's heading tag"
+
+  @doc """
+  Everything on the PC as a list, category by category: each program's name,
+  its line and its RUN path. The public page and the help show this; the
+  window shows the same programs as cards with full sheets.
+  """
+  @spec pdp11_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
+  def pdp11_catalog_list(assigns) do
+    ~H"""
+    <PcCatalog.pc_catalog_list
+      prefix="pdp11"
+      content={__MODULE__}
+      categories={@categories}
+      heading={@heading}
+    />
+    """
+  end
+
+  attr :screen, :map, required: true
+
+  defp pdp11_page(assigns) do
+    ~H"""
+    <div class="flex flex-col gap-retro-10" data-testid="pdp11-page-pdp11">
+      <div class="flex flex-wrap items-center gap-retro-12">
+        <Icons.icon_pdp11 class="h-12 w-12 flex-shrink-0" />
+        <div class="min-w-[12rem] flex-1">
+          <h2 class="text-lg font-bold leading-tight">
+            {dgettext("pdp11", "The computer Unix grew up on, in your browser")}
+          </h2>
+          <p class="text-sm">
+            {dgettext(
+              "pdp11",
+              "A DEC PDP-11/70 running Unix V5 from 1974 or 2.11BSD, with their games and tools."
+            )}
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
+        <img
+          src={@screen.src}
+          width={@screen.width}
+          height={@screen.height}
+          alt={dgettext("pdp11", "The PDP-11's console, logged in as root on 2.11BSD")}
+          class="dos-catalog__screen"
+          data-testid="pdp11-sheet-screen"
+        />
+        <.section icon={:icon_hex_stone} title={dgettext("pdp11", "What is the PDP-11?")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "The PDP-11 was Digital Equipment Corporation's minicomputer of the 1970s, the size of a wardrobe. Ken Thompson and Dennis Ritchie moved Unix to it at Bell Labs, and rewrote Unix in their new language, C."
+            )}
+          </p>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "This one runs two systems: Unix V5, the Fifth Edition from 1974, and 2.11BSD, Berkeley's Unix for the PDP-11, with vi, the C compiler and dozens of games."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "There are no windows and no mouse: you type commands at the # prompt, as people did at a terminal."
+            )}
+          </p>
+        </.section>
+      </div>
+      <.section icon={:icon_pdp11_games} title={dgettext("pdp11", "What is on this PC?")}>
+        <ul class="space-y-retro-4 text-sm">
+          <li
+            :for={category <- RetroHexChat.Pdp11.Catalog.categories()}
+            class="flex items-start gap-retro-6"
+          >
+            {apply(Icons, category_icon(category), [%{class: "h-4 w-4 flex-shrink-0"}])}
+            <span><b>{category_name(category)}</b> — {category_blurb(category)}</span>
+          </li>
+        </ul>
+      </.section>
+    </div>
+    """
+  end
+
+  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @spec pdp11_safety(map()) :: Phoenix.LiveView.Rendered.t()
+  def pdp11_safety(assigns) do
+    ~H"""
+    <PcCatalog.safety prefix="pdp11">
+      <:emulator>
+        <.section icon={:icon_cpu} title={dgettext("pdp11", "A whole computer, simulated")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "The PDP-11/70 is simulated by Paul Nankervis's emulator: its processor, memory, disks and console exist only in your browser."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "The emulator is written in JavaScript, which every modern browser runs. Nothing is installed on your computer."
+            )}
+          </p>
+        </.section>
+      </:emulator>
+      <.section icon={:icon_browser} title={dgettext("pdp11", "In a tab of its own")}>
+        <p class="mb-retro-6 text-sm leading-relaxed">
+          {dgettext(
+            "pdp11",
+            "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about twenty seconds."
+          )}
+        </p>
+        <p class="text-sm leading-relaxed">
+          {dgettext(
+            "pdp11",
+            "The first time, it downloads about half a megabyte; the disk is then read as it is needed."
+          )}
+        </p>
+      </.section>
+      <.section icon={:icon_rules} title={dgettext("pdp11", "Free to use and share")}>
+        <p class="text-sm leading-relaxed">
+          {dgettext(
+            "pdp11",
+            "Unix V5 and the Bell Labs code in 2.11BSD were freed by Caldera's licence of 2002, and Berkeley's code is under the BSD licence. The emulator's author lets anyone use it freely. Every license is linked below."
+          )}
+        </p>
+      </.section>
+    </PcCatalog.safety>
+    """
+  end
+
+  defp first_steps_page(assigns) do
+    ~H"""
+    <div class="flex flex-col gap-retro-10" data-testid="pdp11-page-first-steps">
+      <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
+        <.section icon={:icon_pdp11} title={dgettext("pdp11", "The System list")}>
+          <p class="mb-retro-6 text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "At the top of the PC's tab, the System list picks Unix V5 or 2.11BSD: the PDP-11 boots it again and logs you in as root."
+            )}
+          </p>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "Every sheet here says which system its program is on and the command that starts it."
+            )}
+          </p>
+        </.section>
+        <.section icon={:icon_btn_keyboard} title={dgettext("pdp11", "Typing commands")}>
+          <ul class="space-y-retro-4 text-sm leading-relaxed">
+            <li>
+              {dgettext(
+                "pdp11",
+                "Click the console and type: a command, then Enter. ls lists files, cd moves between folders."
+              )}
+            </li>
+            <li>
+              {dgettext("pdp11", "Unix wants small letters: LS is not ls.")}
+            </li>
+            <li>
+              {dgettext(
+                "pdp11",
+                "The buttons under the console send keys a phone has not got: ^C (Ctrl+C), ESC and the others."
+              )}
+            </li>
+          </ul>
+        </.section>
+        <.section icon={:icon_warning} title={dgettext("pdp11", "Stopping a program")}>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "pdp11",
+              "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Delete key. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
+            )}
+          </p>
+        </.section>
+      </div>
+    </div>
+    """
+  end
+end

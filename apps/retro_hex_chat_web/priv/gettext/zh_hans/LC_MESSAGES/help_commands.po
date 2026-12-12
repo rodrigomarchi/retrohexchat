@@ -1902,6 +1902,7 @@ msgstr "进入一个聊天频道以阅读和发送消息。如果该频道尚不
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pin.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:25
@@ -2016,6 +2017,7 @@ msgstr "隐藏特定用户的消息。被忽略的用户不会收到通知,他�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:13
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:18
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:20
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pin.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:9
@@ -2558,6 +2560,7 @@ msgstr "根管理员不能通过命令降级"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_op.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:43
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pin.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
@@ -2646,6 +2649,7 @@ msgstr "安排命令在延迟后运行,也可按固定间隔重复执行。适�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:52
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pin.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:27
@@ -2836,6 +2840,7 @@ msgstr "子命令"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_p2p.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_part.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_perform.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pin.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:7
@@ -5632,6 +5637,7 @@ msgstr "在边长为 32、64 或 128 像素的网格上,使用十六种聊天颜
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:26
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:29
@@ -5700,6 +5706,7 @@ msgstr "使用铅笔、直线、矩形、椭圆、填充和橡皮擦,并支持�
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:16
@@ -5808,6 +5815,7 @@ msgstr "Write programs in Free Pascal, C, BASIC or assembly and run them on the 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
 #, elixir-autogen, elixir-format
@@ -5978,3 +5986,34 @@ msgstr "玩 Solitaire、Freecell、扫雷、Taipei 以及其他 Ace of Penguins 
 #, elixir-autogen, elixir-format
 msgid "Type commands in a real Linux terminal"
 msgstr "在真正的 Linux 终端中输入命令"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "/pdp11"
+msgstr "/pdp11"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the PDP-11 window, or brings it to the front when it is already open — the same window Start > Accessories > PDP-11 opens. Open the PC starts it in a browser tab of its own."
+msgstr "打开 PDP-11 窗口,如果它已经打开,则将其置于最前面 — 与“开始 > 附件 > PDP-11”打开的是同一个窗口。“打开电脑”会在单独的浏览器标签页中启动它。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the PDP-11: the DEC minicomputer Unix grew up on, running Unix V5 from 1974 or 2.11BSD, in your browser."
+msgstr "打开 PDP-11:Unix 诞生时所用的 DEC 小型机,在你的浏览器中运行 1974 年的 Unix V5 或 2.11BSD"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Play Adventure, Zork, Star Trek, Robots and Hunt the Wumpus"
+msgstr "玩 Adventure、Zork、Star Trek、Robots 和 Hunt the Wumpus"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Read the source code of Unix V5, from 1974"
+msgstr "阅读 1974 年 Unix V5 的源代码"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Compile Hello world in C and edit files in vi or ed"
+msgstr "在 C 中编译 Hello world,并在 vi 或 ed 中编辑文件"

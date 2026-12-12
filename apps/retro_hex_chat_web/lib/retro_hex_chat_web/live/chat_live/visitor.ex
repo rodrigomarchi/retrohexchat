@@ -78,6 +78,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     "riscos" => :riscos,
     "atarist" => :atarist,
     "dsl" => :dsl,
+    "pdp11" => :pdp11,
     "feature" => :feature
   }
 
@@ -97,6 +98,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
           | :riscos
           | :atarist
           | :dsl
+          | :pdp11
           | :feature
 
   # Reading the conversation. These reach the chat's own handlers unchanged.
@@ -233,6 +235,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_message(:riscos), do: dgettext("chat", "The RISC OS PC is for registered members.")
   def feature_message(:atarist), do: dgettext("chat", "The Atari ST is for registered members.")
   def feature_message(:dsl), do: dgettext("chat", "The DSL PC is for registered members.")
+  def feature_message(:pdp11), do: dgettext("chat", "The PDP-11 is for registered members.")
 
   def feature_message(_feature), do: dgettext("chat", "This feature needs an account.")
 
@@ -253,6 +256,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_icon(:riscos), do: :icon_riscos
   def feature_icon(:atarist), do: :icon_atarist
   def feature_icon(:dsl), do: :icon_dsl
+  def feature_icon(:pdp11), do: :icon_pdp11
   def feature_icon(_feature), do: :icon_lock
 
   defp maybe_watch(socket, channel, default) when is_binary(channel) and channel != default,
@@ -452,6 +456,9 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp gate("open_dsl", _params, socket),
     do: {:halt, ask_to_sign_in(socket, :dsl, Paths.chat_window_path("dsl"))}
 
+  defp gate("open_pdp11", _params, socket),
+    do: {:halt, ask_to_sign_in(socket, :pdp11, Paths.chat_window_path("pdp11"))}
+
   # A link of ours names where it led: signing in lands there.
   defp gate("visitor_link", %{"path" => path} = params, socket),
     do: {:halt, ask_to_sign_in(socket, feature_of("visitor_link", params), path)}
@@ -483,5 +490,6 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp feature_of("riscos_" <> _rest, _params), do: :riscos
   defp feature_of("atarist_" <> _rest, _params), do: :atarist
   defp feature_of("dsl_" <> _rest, _params), do: :dsl
+  defp feature_of("pdp11_" <> _rest, _params), do: :pdp11
   defp feature_of(_event, _params), do: :feature
 end

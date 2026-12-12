@@ -499,6 +499,7 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
@@ -3453,6 +3454,7 @@ msgstr "填滿：填滿所有相連且顏色相同的像素"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3794,6 +3796,7 @@ msgstr "無保存:當個人電腦標籤關閉或個人電腦重新啓動時,您�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
@@ -3802,6 +3805,7 @@ msgstr "打開個人電腦"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3816,6 +3820,7 @@ msgstr "DOS Express是一款將自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
@@ -3831,6 +3836,7 @@ msgstr "When somebody opens the PC, the #dos channel hears about it, once in a w
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
@@ -3841,6 +3847,7 @@ msgstr "開啟電腦"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
@@ -3856,6 +3863,7 @@ msgstr "窗口解釋 DOS 和 FreeDOS , 個人電腦如何在瀏覽器中運行, 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
@@ -3881,6 +3889,7 @@ msgstr "Ctrl+Alt+Del 是分頁工具列中的一個按鈕,因為瀏覽器會保�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
@@ -4097,3 +4106,53 @@ msgstr "視窗會說明 DSL、它如何在你的瀏覽器中執行、為什麼�
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #dsl channel hears about it, once in a while"
 msgstr "有人開啟這台 PC 時,#dsl 頻道偶爾會收到通知"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Click the console and type a command, then Enter"
+msgstr "點一下主控台後輸入指令,再按 Enter"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Full screen shows only the PC's console; Esc leaves it"
+msgstr "全螢幕只會顯示這台 PC 的主控台;按 Esc 即可離開"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Delete key does"
+msgstr "在 2.11BSD 上,Ctrl+C 可停止程式;在 Unix V5 上則是按 Delete 鍵"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots the system and logs in as root by itself, in about twenty seconds"
+msgstr "這台 PC 會自動開機並以 root 登入,大約需要二十秒"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The PDP-11 runs Unix V5 from 1974 or 2.11BSD on a simulated DEC PDP-11/70, right in your browser. Open its window from Start > Accessories > PDP-11, the Accessories folder on the desktop, or by typing /pdp11."
+msgstr "PDP-11 可直接在你的瀏覽器中,於模擬的 DEC PDP-11/70 上執行 1974 年的 Unix V5 或 2.11BSD。你可以從「開始 > 附屬應用程式 > PDP-11」、桌面上的「附屬應用程式」資料夾,或輸入 /pdp11 來開啟它的視窗。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
+msgstr "頂端的「系統」清單可選擇 Unix V5 或 2.11BSD;PC 會重新開機進入所選的系統"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
+msgstr "主控台下方的按鈕可傳送 ^C、ESC 等按鍵,方便在手機上使用"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
+msgstr "視窗中會說明 PDP-11、它如何在你的瀏覽器中執行、為什麼安全,以及入門步驟;其他分頁則列出各項遊戲與工具,點一下即可查看說明頁:它是什麼、操作按鍵、屬於哪個系統,以及啟動它的指令"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
+msgstr "Unix V5 與 2.11BSD 依 Caldera 的授權條款及 BSD 授權條款免費提供;授權條款的連結可在視窗中及 PC 的分頁上找到"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
+msgstr "有人開啟這台 PC 時,#pdp11 頻道偶爾會收到通知"

@@ -1458,4 +1458,107 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "The PDP-11/70: its front panel, rows of lights over the red and magenta switches, in a tall cabinet."
+  @spec icon_pdp11(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_pdp11(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="6" y="1" width="20" height="30" fill="#000" transform="translate(1,1)" />
+      <rect x="6" y="1" width="20" height="30" fill="#c8ccd4" stroke="#000" />
+      <rect x="8" y="3" width="16" height="13" fill="#3a3a44" />
+      <rect x="9" y="4" width="14" height="2" fill="#b02060" />
+      <rect x="9" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="11" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="14" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="17" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="18" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="21" y="7" width="1" height="1" fill="#ff5050" />
+      <rect x="10" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="12" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="13" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="16" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="20" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="22" y="9" width="1" height="1" fill="#ff5050" />
+      <rect x="9" y="12" width="2" height="3" fill="#d02840" />
+      <rect x="12" y="12" width="2" height="3" fill="#d02840" />
+      <rect x="15" y="12" width="2" height="3" fill="#b02060" />
+      <rect x="18" y="12" width="2" height="3" fill="#b02060" />
+      <rect x="21" y="12" width="2" height="3" fill="#d02840" />
+      <rect x="9" y="12" width="2" height="1" fill="#ff8090" />
+      <rect x="15" y="12" width="2" height="1" fill="#e070a0" />
+      <rect x="8" y="18" width="16" height="5" fill="#8890a0" />
+      <rect x="9" y="19" width="6" height="3" fill="#202028" />
+      <rect x="10" y="20" width="4" height="1" fill="#4be04b" />
+      <rect x="17" y="19" width="2" height="2" fill="#202028" />
+      <rect x="20" y="19" width="2" height="2" fill="#202028" />
+      <rect x="8" y="25" width="16" height="1" fill="#8890a0" />
+      <rect x="8" y="27" width="16" height="1" fill="#8890a0" />
+      <rect x="8" y="29" width="16" height="1" fill="#8890a0" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "The PDP-11's games: a green terminal screen with a robot chase drawn in letters."
+  @spec icon_pdp11_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_pdp11_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="28" height="21" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="3" width="28" height="21" fill="#d8d4c8" stroke="#000" />
+      <rect x="4" y="5" width="24" height="16" fill="#0a140a" />
+      <rect x="5" y="6" width="22" height="1" fill="#2c8a2c" />
+      <rect x="5" y="19" width="22" height="1" fill="#2c8a2c" />
+      <rect x="9" y="9" width="3" height="1" fill="#4be04b" />
+      <rect x="10" y="8" width="1" height="3" fill="#4be04b" />
+      <rect x="20" y="9" width="3" height="1" fill="#4be04b" />
+      <rect x="21" y="8" width="1" height="3" fill="#4be04b" />
+      <rect x="23" y="14" width="3" height="1" fill="#4be04b" />
+      <rect x="24" y="13" width="1" height="3" fill="#4be04b" />
+      <rect x="14" y="13" width="3" height="3" fill="#a0ffa0" />
+      <rect x="15" y="14" width="1" height="1" fill="#0a140a" />
+      <rect x="7" y="15" width="2" height="1" fill="#4be04b" />
+      <rect x="8" y="16" width="1" height="1" fill="#4be04b" />
+      <rect x="6" y="25" width="20" height="5" fill="#000" transform="translate(1,1)" />
+      <rect x="6" y="25" width="20" height="5" fill="#bcb8ac" stroke="#000" />
+      <rect x="8" y="26" width="16" height="1" fill="#8c887c" />
+      <rect x="8" y="28" width="16" height="1" fill="#8c887c" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "The PDP-11's Unix tools: a page of C code with its braces, beside the # prompt."
+  @spec icon_pdp11_tools(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_pdp11_tools(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="4" y="2" width="20" height="26" fill="#000" transform="translate(1,1)" />
+      <rect x="4" y="2" width="20" height="26" fill="#fff" stroke="#000" />
+      <rect x="7" y="5" width="8" height="1" fill="#2c64c8" />
+      <rect x="7" y="8" width="1" height="3" fill="#000" />
+      <rect x="8" y="7" width="1" height="1" fill="#000" />
+      <rect x="8" y="11" width="1" height="1" fill="#000" />
+      <rect x="10" y="9" width="9" height="1" fill="#808080" />
+      <rect x="10" y="12" width="7" height="1" fill="#808080" />
+      <rect x="10" y="15" width="10" height="1" fill="#808080" />
+      <rect x="7" y="18" width="1" height="3" fill="#000" />
+      <rect x="6" y="17" width="1" height="1" fill="#000" />
+      <rect x="6" y="21" width="1" height="1" fill="#000" />
+      <rect x="10" y="20" width="6" height="1" fill="#808080" />
+      <rect x="16" y="16" width="14" height="13" fill="#000" transform="translate(1,1)" />
+      <rect x="16" y="16" width="14" height="13" fill="#0a140a" stroke="#000" />
+      <rect x="18" y="19" width="1" height="5" fill="#4be04b" />
+      <rect x="20" y="19" width="1" height="5" fill="#4be04b" />
+      <rect x="17" y="20" width="5" height="1" fill="#4be04b" />
+      <rect x="17" y="22" width="5" height="1" fill="#4be04b" />
+      <rect x="24" y="23" width="3" height="1" fill="#4be04b" />
+    </svg>
+    """
+  end
 end

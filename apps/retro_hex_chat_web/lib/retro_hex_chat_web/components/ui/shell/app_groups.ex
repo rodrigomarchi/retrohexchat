@@ -74,7 +74,8 @@ defmodule RetroHexChatWeb.Components.UI.AppGroups do
       action("open_kolibrios", "KolibriOS", :icon_kolibrios),
       action("open_riscos", "RISC OS", :icon_riscos),
       action("open_atarist", "Atari ST", :icon_atarist),
-      action("open_dsl", "Damn Small Linux", :icon_dsl)
+      action("open_dsl", "Damn Small Linux", :icon_dsl),
+      action("open_pdp11", "PDP-11", :icon_pdp11)
     ]
   end
 

@@ -501,6 +501,7 @@ msgstr "Разделы"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
@@ -3554,6 +3555,7 @@ msgstr "Заливка: закрашивает все соприкасающие
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3895,6 +3897,7 @@ msgstr "Ничто не сохраняется: то, что вы пишете �
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
@@ -3903,6 +3906,7 @@ msgstr "Открытие PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3917,6 +3921,7 @@ msgstr "DOS Prompt - это ПК, который загружает FreeDOS, б�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
@@ -3932,6 +3937,7 @@ msgstr "Когда кто-то открывает ПК, канал #dos врем
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
@@ -3942,6 +3948,7 @@ msgstr "Открыть ПК"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
@@ -3957,6 +3964,7 @@ msgstr "Окно объясняет DOS и FreeDOS, как работает ко
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
@@ -3982,6 +3990,7 @@ msgstr "Ctrl+Alt+Del — это кнопка на панели инструме�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
@@ -4198,3 +4207,53 @@ msgstr "В окне рассказывается о DSL, о том, как он 
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #dsl channel hears about it, once in a while"
 msgstr "Когда кто-нибудь открывает ПК, канал #dsl время от времени узнаёт об этом"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Click the console and type a command, then Enter"
+msgstr "Нажмите на консоль и введите команду, затем Enter"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Full screen shows only the PC's console; Esc leaves it"
+msgstr "Кнопка «Во весь экран» показывает только консоль ПК; выйти из этого режима можно клавишей Esc"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Delete key does"
+msgstr "В 2.11BSD остановить программу можно клавишами Ctrl+C, а в Unix V5 — клавишей Delete"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots the system and logs in as root by itself, in about twenty seconds"
+msgstr "ПК сам загружает систему и входит в неё как root примерно за двадцать секунд"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The PDP-11 runs Unix V5 from 1974 or 2.11BSD on a simulated DEC PDP-11/70, right in your browser. Open its window from Start > Accessories > PDP-11, the Accessories folder on the desktop, or by typing /pdp11."
+msgstr "PDP-11 запускает Unix V5 1974 года или 2.11BSD на имитируемой машине DEC PDP-11/70 прямо в вашем браузере. Откройте его окно через Пуск > Стандартные > PDP-11, через папку «Стандартные» на рабочем столе или введя /pdp11."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
+msgstr "В списке «Система» вверху выбирается Unix V5 или 2.11BSD; ПК загружает выбранную систему заново"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
+msgstr "Кнопки под консолью отправляют такие клавиши, как ^C и ESC, — для телефона"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
+msgstr "В окне объясняется, что такое PDP-11, как он работает в вашем браузере и почему это безопасно, а также описаны первые шаги; на других вкладках перечислены игры и инструменты, а щелчок по любому из них открывает его карточку: что это, какие в нём клавиши, в какой системе он работает и какая команда его запускает"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
+msgstr "Unix V5 и 2.11BSD бесплатны по лицензии Caldera и лицензии BSD; ссылки на лицензии есть в окне и на вкладке ПК"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
+msgstr "Когда кто-то открывает ПК, канал #pdp11 время от времени узнаёт об этом"

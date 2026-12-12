@@ -499,6 +499,7 @@ msgstr "セクション"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:76
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:83
@@ -3496,6 +3497,7 @@ msgstr "塗りつぶし: つながっている同じ色のピクセルをすべ�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:57
 #, elixir-autogen, elixir-format
@@ -3837,6 +3839,7 @@ msgstr "保存されていない: タブが閉じられたり、PCが再起動�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:7
 #, elixir-autogen, elixir-format
@@ -3845,6 +3848,7 @@ msgstr "PCを開く"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3859,6 +3863,7 @@ msgstr "DOS Promptは、ブラウザでFreeDOS、無料のDOSをブートするP
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:29
 #, elixir-autogen, elixir-format
@@ -3874,6 +3879,7 @@ msgstr "誰かがPCを開くと、#dosチャンネルはしばらくの間、そ
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:22
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:22
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:22
 #, elixir-autogen, elixir-format
@@ -3884,6 +3890,7 @@ msgstr "PC を開く"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:24
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:24
 #, elixir-autogen, elixir-format
@@ -3899,6 +3906,7 @@ msgstr "ウィンドウは、DOSとFreeDOS、PCがブラウザで動作し、そ
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:71
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:78
 #, elixir-autogen, elixir-format
@@ -3924,6 +3932,7 @@ msgstr "Ctrl+Alt+Del はタブのツールバーにあるボタンです。こ�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:60
 #, elixir-autogen, elixir-format
@@ -4140,3 +4149,53 @@ msgstr "ウィンドウでは、DSL とは何か、ブラウザー上でどの�
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #dsl channel hears about it, once in a while"
 msgstr "誰かがPCを開くと、#dsl チャンネルにときどき通知が届きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Click the console and type a command, then Enter"
+msgstr "コンソールをクリックしてコマンドを入力し、Enter を押します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Full screen shows only the PC's console; Esc leaves it"
+msgstr "全画面ではPCのコンソールだけが表示されます。Esc で全画面を終了します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Delete key does"
+msgstr "2.11BSD では Ctrl+C でプログラムを停止します。Unix V5 では Delete キーで停止します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC boots the system and logs in as root by itself, in about twenty seconds"
+msgstr "PCは約20秒でシステムを起動し、自動的に root でログインします"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The PDP-11 runs Unix V5 from 1974 or 2.11BSD on a simulated DEC PDP-11/70, right in your browser. Open its window from Start > Accessories > PDP-11, the Accessories folder on the desktop, or by typing /pdp11."
+msgstr "PDP-11 は、1974年の Unix V5 または 2.11BSD を、疑似の DEC PDP-11/70 上でブラウザー内でそのまま実行します。ウィンドウは、スタート > アクセサリ > PDP-11、デスクトップのアクセサリフォルダー、または /pdp11 と入力して開けます。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
+msgstr "上部のシステム一覧で Unix V5 か 2.11BSD を選びます。PCはそのシステムで再起動します"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
+msgstr "コンソール下のボタンから ^C や ESC などのキーを送信できます。スマートフォン向けです"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
+msgstr "このウィンドウでは、PDP-11 の概要、ブラウザー内での動作の仕組みと安全である理由、そしてはじめの一歩を説明しています。ほかのタブにはゲームとツールが一覧表示され、クリックすると、それが何か、キー操作、動作するシステム、起動コマンドを記したシートが表示されます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
+msgstr "Unix V5 と 2.11BSD は、Caldera のライセンスと BSD ライセンスのもとで無償で利用できます。ライセンスへのリンクは、このウィンドウとPCのタブにあります"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
+msgstr "誰かがPCを開くと、ときどき #pdp11 チャンネルにそのことが通知されます"
