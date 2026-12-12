@@ -1,9 +1,11 @@
 /**
  * Captures the pictures of the public pages of Hex Paint (`/paint`), ASCII
- * Art (`/ascii-art`), Hex Radio (`/radio`) and the DOS Prompt (`/dos`): each
- * program open on the desktop with something made in it, the channel those
- * things were posted to, the radio playing with its equalizer open, and the
- * DOS PC at its prompt, in a game, in Free Pascal's IDE and in OpenGEM.
+ * Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`) and
+ * ReactOS (`/reactos`): each program open on the desktop with something made
+ * in it, the channel those things were posted to, the radio playing with its
+ * equalizer open, the DOS PC at its prompt, in a game, in Free Pascal's IDE
+ * and in OpenGEM, and the ReactOS PC at its desktop, in Solitaire, in Paint
+ * and showing a screen saver.
  *
  *   make tools.shots
  *
@@ -22,7 +24,11 @@
  * reads every size from `manifest.json` at compile time; each capture adds
  * its own entries to it, so one can be taken again alone (`-g`).
  *
- * The DOS PC is the real build of `../retro-wasm-builder`, which must be
+ * The ReactOS window shows the PC's desktop (`reactos_screen`), which the
+ * app reads at compile time: its first capture is `-g "ReactOS PC"`, then
+ * `-g "ReactOS page"` once the app knows it.
+ *
+ * The DOS and ReactOS PCs are the real builds of `../retro-wasm-builder`, which must be
  * served (`make serve` there, port 4001): the static host's address is
  * answered from it, without the isolation headers the static host never sends.
  *
@@ -495,3 +501,105 @@ async function save(page: Page, name: string): Promise<Buffer> {
   manifest[name] = { width: full.width, height: full.height };
   return full.webp;
 }
+
+const LOCAL_REACTOS =
+  process.env.REACTOS_PC_BASE || "http://localhost:4001/reactos/";
+
+// The ReactOS PC's own page, from ../retro-wasm-builder's make serve, at its
+// saved desktop.
+async function openReactos(
+  page: Page,
+  { embed = false } = {},
+): Promise<Page> {
+  const probe = await fetch(LOCAL_REACTOS + "machine.json").catch((e) => e);
+  if (!(probe instanceof Response) || !probe.ok)
+    throw new Error(
+      `the ReactOS PC is not served at ${LOCAL_REACTOS}: run make serve in ../retro-wasm-builder (${probe})`,
+    );
+  await page.goto(LOCAL_REACTOS + "index.html" + (embed ? "?embed=1" : ""));
+  await page.waitForFunction(() => (window as any).rhcReactos, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcReactos.ready);
+  // The restored desktop draws its first frame.
+  await page.waitForTimeout(3_000);
+  return page;
+}
+
+// Win+R (ReactOS Explorer's Run hotkey), a command and Enter, through v86's
+// own keyboard.
+async function runInReactos(page: Page, command: string) {
+  const scancodes = (codes: number[]) =>
+    page.evaluate(
+      (c) => (window as any).rhcReactos.emulator.keyboard_send_scancodes(c),
+      codes,
+    );
+  await scancodes([0xe0, 0x5b, 0x13, 0x93, 0xe0, 0xdb]);
+  await page.waitForTimeout(2_500);
+  await page.evaluate(
+    (text) => (window as any).rhcReactos.emulator.keyboard_send_text(text),
+    command,
+  );
+  await page.waitForTimeout(500);
+  await scancodes([0x1c, 0x9c]);
+}
+
+test("captures the ReactOS PC pictures", async ({ browser }) => {
+  test.setTimeout(6 * 60_000);
+
+  // The PC's desktop alone, for the window's ReactOS tab.
+  const context = await browser.newContext({
+    viewport: { width: 800, height: 600 },
+  });
+  const screenPage = await openReactos(await context.newPage(), {
+    embed: true,
+  });
+  const screen = await toWebp(
+    screenPage,
+    await screenPage.locator("#screen_container canvas").screenshot(),
+    { quality: WEBP_QUALITY, maxWidth: 640 },
+  );
+  writeFileSync(path.join(OUT_DIR, "reactos_screen.webp"), screen.webp);
+  manifest["reactos_screen"] = { width: screen.width, height: screen.height };
+  await context.close();
+
+  // The PC in its own tab, running a program: a fresh PC each time.
+  const shoot = async (name: string, command: string, wait: number) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
+    const page = await openReactos(await ctx.newPage());
+    await runInReactos(page, command);
+    await page.waitForTimeout(wait);
+    await save(page, name);
+    await ctx.close();
+  };
+
+  await shoot("reactos_games", "sol", 6_000);
+  await shoot("reactos_accessories", "mspaint", 6_000);
+  await shoot("reactos_screensavers", "mazescr.scr /s", 10_000);
+
+  writeManifest();
+});
+
+test("captures the ReactOS page pictures", async ({ browser }) => {
+  test.setTimeout(4 * 60_000);
+  mkdirSync(path.join(OUT_DIR, "og"), { recursive: true });
+
+  // The window that explains the PC, on the chat's desktop.
+  const ana = await newSignedInUser(browser, "pc");
+  try {
+    await ana.chat.sendMessage("/reactos");
+    await expect(ana.page.getByTestId("reactos-page-reactos")).toBeVisible();
+    const shot = await save(ana.page, "reactos");
+    writeFileSync(
+      path.join(OUT_DIR, "og", "reactos.jpg"),
+      await toCard(ana.page, shot, { ...CARD, fit: "crop" }),
+    );
+    manifest["og/reactos"] = { width: CARD.width, height: CARD.height };
+  } finally {
+    await closeUsers([ana]);
+  }
+
+  writeManifest();
+});

@@ -69,7 +69,8 @@ defmodule RetroHexChatWeb.Components.UI.AppGroups do
       action("open_paint", "Hex Paint", :icon_paint),
       action("open_ascii_art", dgettext("ui", "ASCII Art"), :icon_ascii_art),
       action("open_radio", "Hex Radio", :icon_radio),
-      action("open_dos", dgettext("ui", "DOS Prompt"), :icon_dos)
+      action("open_dos", dgettext("ui", "DOS Prompt"), :icon_dos),
+      action("open_reactos", "ReactOS", :icon_reactos)
     ]
   end
 

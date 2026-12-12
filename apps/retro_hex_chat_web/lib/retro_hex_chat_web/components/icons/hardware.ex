@@ -650,4 +650,170 @@ defmodule RetroHexChatWeb.Icons.Hardware do
     </svg>
     """
   end
+
+  attr :class, :string, default: nil
+
+  @doc "The ReactOS PC: a dark monitor on its desktop of planets, the taskbar along the bottom."
+  @spec icon_reactos(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_reactos(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="1" width="28" height="21" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="1" width="28" height="21" fill="#3c3c44" stroke="#000" />
+      <rect x="3" y="2" width="26" height="1" fill="#6c6c78" />
+      <rect x="4" y="3" width="24" height="16" fill="#0c1430" />
+      <rect x="5" y="4" width="1" height="1" fill="#fff" />
+      <rect x="9" y="6" width="1" height="1" fill="#a8b8ff" />
+      <rect x="25" y="5" width="1" height="1" fill="#fff" />
+      <rect x="22" y="9" width="1" height="1" fill="#a8b8ff" />
+      <rect x="13" y="5" width="6" height="1" fill="#2c64c8" />
+      <rect x="12" y="6" width="8" height="5" fill="#2c64c8" />
+      <rect x="13" y="11" width="6" height="1" fill="#2c64c8" />
+      <rect x="13" y="6" width="3" height="2" fill="#5cb85c" />
+      <rect x="16" y="9" width="3" height="2" fill="#5cb85c" />
+      <rect x="12" y="6" width="2" height="1" fill="#e8f0ff" />
+      <rect x="4" y="13" width="24" height="1" fill="#6c8cd8" />
+      <rect x="4" y="14" width="24" height="2" fill="#1c2c5c" />
+      <rect x="4" y="17" width="24" height="2" fill="#202028" />
+      <rect x="5" y="17" width="3" height="2" fill="#5cb85c" />
+      <rect x="24" y="17" width="3" height="2" fill="#6c6c78" />
+      <rect x="6" y="5" width="2" height="2" fill="#fcfc54" />
+      <rect x="6" y="8" width="2" height="2" fill="#fcfc54" />
+      <rect x="13" y="22" width="6" height="2" fill="#6c6c78" stroke="#000" />
+      <rect x="7" y="25" width="18" height="5" fill="#000" transform="translate(1,1)" />
+      <rect x="7" y="25" width="18" height="5" fill="#3c3c44" stroke="#000" />
+      <rect x="8" y="26" width="16" height="1" fill="#6c6c78" />
+      <rect x="21" y="28" width="2" height="1" fill="#00fc00" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "ReactOS's games: two playing cards fanned out beside a mine."
+  @spec icon_reactos_games(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_reactos_games(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="4" width="13" height="18" fill="#000" transform="translate(1,1)" />
+      <rect x="3" y="4" width="13" height="18" fill="#fff" stroke="#000" />
+      <rect x="5" y="6" width="2" height="3" fill="#e00000" />
+      <rect x="8" y="11" width="3" height="1" fill="#e00000" />
+      <rect x="7" y="12" width="5" height="2" fill="#e00000" />
+      <rect x="8" y="14" width="3" height="1" fill="#e00000" />
+      <rect x="9" y="15" width="1" height="1" fill="#e00000" />
+      <rect x="9" y="2" width="13" height="18" fill="#000" transform="translate(1,1)" />
+      <rect x="9" y="2" width="13" height="18" fill="#fff" stroke="#000" />
+      <rect x="11" y="4" width="2" height="3" fill="#000" />
+      <rect x="15" y="8" width="1" height="1" fill="#000" />
+      <rect x="14" y="9" width="3" height="1" fill="#000" />
+      <rect x="13" y="10" width="5" height="2" fill="#000" />
+      <rect x="15" y="12" width="1" height="2" fill="#000" />
+      <rect x="14" y="14" width="3" height="1" fill="#000" />
+      <rect x="18" y="16" width="2" height="2" fill="#000" />
+      <rect x="21" y="19" width="9" height="9" fill="#000" transform="translate(1,1)" />
+      <rect x="21" y="19" width="9" height="9" fill="#c0c0c0" stroke="#000" />
+      <rect x="23" y="22" width="5" height="4" fill="#000" />
+      <rect x="24" y="21" width="3" height="6" fill="#000" />
+      <rect x="22" y="23" width="7" height="2" fill="#000" />
+      <rect x="24" y="22" width="1" height="1" fill="#fff" />
+      <rect x="25" y="20" width="1" height="1" fill="#000" />
+      <rect x="25" y="27" width="1" height="1" fill="#000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "ReactOS's accessories: a painter's palette and brush on a sheet of writing paper."
+  @spec icon_reactos_accessories(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_reactos_accessories(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="2" width="17" height="24" fill="#000" transform="translate(1,1)" />
+      <rect x="3" y="2" width="17" height="24" fill="#fffbe8" stroke="#000" />
+      <rect x="5" y="5" width="13" height="1" fill="#000080" />
+      <rect x="5" y="8" width="11" height="1" fill="#808080" />
+      <rect x="5" y="11" width="13" height="1" fill="#808080" />
+      <rect x="5" y="14" width="9" height="1" fill="#808080" />
+      <rect x="12" y="15" width="16" height="12" fill="#000" transform="translate(1,1)" />
+      <rect x="13" y="15" width="14" height="12" fill="#d8b878" stroke="#000" />
+      <rect x="12" y="17" width="1" height="8" fill="#d8b878" stroke="#000" />
+      <rect x="15" y="17" width="3" height="3" fill="#e00000" />
+      <rect x="20" y="17" width="3" height="3" fill="#fcfc00" />
+      <rect x="15" y="22" width="3" height="3" fill="#0000e0" />
+      <rect x="23" y="21" width="3" height="3" fill="#00a800" />
+      <rect x="20" y="23" width="2" height="2" fill="#f0e0b8" stroke="#a88848" />
+      <rect x="26" y="3" width="2" height="2" fill="#000" />
+      <rect x="25" y="5" width="2" height="2" fill="#a86030" />
+      <rect x="24" y="7" width="2" height="2" fill="#a86030" />
+      <rect x="23" y="9" width="2" height="2" fill="#c0c0c0" />
+      <rect x="22" y="11" width="2" height="2" fill="#e00000" />
+      <rect x="21" y="13" width="1" height="1" fill="#e00000" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "ReactOS's system programs: a settings window with a gear over it."
+  @spec icon_reactos_system(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_reactos_system(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="22" height="18" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="3" width="22" height="18" fill="#c0c0c0" stroke="#000" />
+      <rect x="3" y="4" width="20" height="3" fill="#000080" />
+      <rect x="4" y="5" width="7" height="1" fill="#fff" />
+      <rect x="20" y="5" width="2" height="1" fill="#c0c0c0" />
+      <rect x="4" y="9" width="2" height="2" fill="#fff" stroke="#808080" />
+      <rect x="8" y="9" width="10" height="1" fill="#000" />
+      <rect x="4" y="13" width="2" height="2" fill="#fff" stroke="#808080" />
+      <rect x="8" y="13" width="8" height="1" fill="#000" />
+      <rect x="4" y="17" width="14" height="2" fill="#fff" stroke="#808080" />
+      <rect x="19" y="14" width="10" height="10" fill="#000" transform="translate(1,1)" />
+      <rect x="21" y="14" width="6" height="12" fill="#606878" />
+      <rect x="19" y="16" width="10" height="8" fill="#606878" />
+      <rect x="20" y="15" width="8" height="10" fill="#8890a0" />
+      <rect x="18" y="19" width="12" height="2" fill="#8890a0" />
+      <rect x="23" y="13" width="2" height="14" fill="#8890a0" />
+      <rect x="22" y="18" width="4" height="4" fill="#3c3c44" />
+      <rect x="23" y="19" width="2" height="2" fill="#c0c0c0" />
+    </svg>
+    """
+  end
+
+  attr :class, :string, default: nil
+
+  @doc "ReactOS's screen savers: a dark monitor with green characters raining down it."
+  @spec icon_reactos_screensavers(map()) :: Phoenix.LiveView.Rendered.t()
+  def icon_reactos_screensavers(assigns) do
+    ~H"""
+    <svg class={@class} viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="1" width="28" height="22" fill="#000" transform="translate(1,1)" />
+      <rect x="2" y="1" width="28" height="22" fill="#3c3c44" stroke="#000" />
+      <rect x="4" y="3" width="24" height="17" fill="#000" />
+      <rect x="6" y="4" width="1" height="2" fill="#00a800" />
+      <rect x="6" y="7" width="1" height="2" fill="#00fc00" />
+      <rect x="6" y="10" width="1" height="1" fill="#c8ffc8" />
+      <rect x="10" y="4" width="1" height="5" fill="#005800" />
+      <rect x="10" y="10" width="1" height="3" fill="#00a800" />
+      <rect x="10" y="14" width="1" height="1" fill="#c8ffc8" />
+      <rect x="14" y="6" width="1" height="2" fill="#00a800" />
+      <rect x="14" y="9" width="1" height="1" fill="#c8ffc8" />
+      <rect x="18" y="4" width="1" height="8" fill="#005800" />
+      <rect x="18" y="13" width="1" height="3" fill="#00fc00" />
+      <rect x="18" y="17" width="1" height="1" fill="#c8ffc8" />
+      <rect x="22" y="5" width="1" height="3" fill="#00a800" />
+      <rect x="22" y="9" width="1" height="1" fill="#c8ffc8" />
+      <rect x="25" y="4" width="1" height="6" fill="#005800" />
+      <rect x="25" y="11" width="1" height="2" fill="#00fc00" />
+      <rect x="25" y="14" width="1" height="1" fill="#c8ffc8" />
+      <rect x="13" y="23" width="6" height="2" fill="#6c6c78" stroke="#000" />
+      <rect x="8" y="26" width="16" height="4" fill="#000" transform="translate(1,1)" />
+      <rect x="8" y="26" width="16" height="4" fill="#3c3c44" stroke="#000" />
+      <rect x="9" y="27" width="14" height="1" fill="#6c6c78" />
+    </svg>
+    """
+  end
 end

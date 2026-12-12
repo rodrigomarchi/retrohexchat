@@ -1,8 +1,8 @@
 defmodule RetroHexChat.Jobs.GameDigestWorker do
   @moduledoc """
   Says yesterday's digest in every game channel that had a match, in every
-  arcade game's channel that had a play, and in `#dos` if the DOS PC was
-  switched on.
+  arcade game's channel that had a play, and in the channel of each PC
+  (`#dos`, `#reactos`) that was switched on.
 
   Daily only, and deliberately not at boot: the digest is a line in a public
   channel, and a deploy in the middle of the day would say yesterday a second
@@ -16,10 +16,10 @@ defmodule RetroHexChat.Jobs.GameDigestWorker do
     unique: [fields: [:worker, :args], period: 86_400]
 
   alias RetroHexChat.Arcade.Digest, as: ArcadeDigest
-  alias RetroHexChat.Dos.Digest, as: DosDigest
   alias RetroHexChat.Games.Digest
   alias RetroHexChat.Jobs.ResultMetadata
   alias RetroHexChat.Observability
+  alias RetroHexChat.Pcs.Digest, as: PcsDigest
 
   @impl Oban.Worker
   @spec perform(Oban.Job.t()) :: {:ok, map()} | {:error, term()}
@@ -41,8 +41,8 @@ defmodule RetroHexChat.Jobs.GameDigestWorker do
   defp post(date) do
     {:ok, %{posted: games}} = Digest.post(date)
     {:ok, %{posted: arcade}} = ArcadeDigest.post(date)
-    {:ok, %{posted: dos}} = DosDigest.post(date)
-    {:ok, %{posted: games + arcade + dos}}
+    {:ok, %{posted: pcs}} = PcsDigest.post(date)
+    {:ok, %{posted: games + arcade + pcs}}
   end
 
   @spec result_metadata({:ok, map()} | {:error, term()}) :: map()

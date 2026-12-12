@@ -1912,6 +1912,7 @@ msgstr "Entre em um canal de chat para ler e enviar mensagens. Se o canal ainda 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:80
@@ -2021,6 +2022,7 @@ msgstr "Oculta as mensagens de um usuário específico. O usuário ignorado não
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:29
@@ -2570,6 +2572,7 @@ msgstr "Os administradores raiz não podem ser rebaixados por comandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:56
@@ -2655,6 +2658,7 @@ msgstr "Agende um comando para ser executado após um atraso, opcionalmente repe
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:84
@@ -2840,6 +2844,7 @@ msgstr "Subcomandos"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:10
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:17
@@ -5653,6 +5658,7 @@ msgstr "Desenhe numa grade de 32, 64 ou 128 pixels por lado nas dezesseis cores 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Needs an account: a visitor is asked to register first"
 msgstr "Precisa de uma conta: é pedido ao visitante que se registre primeiro"
@@ -5716,6 +5722,7 @@ msgstr "Use um lápis, linhas, retângulos, elipses, um preenchimento e uma borr
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "What You Can Do There"
 msgstr "O que você pode fazer lá"
@@ -5818,6 +5825,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "Escreva programas em Free Pascal, C, BASIC ou montagem e execute-os no local"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "Nada no PC é salvo: fechando sua aba ou reiniciando-o inicia-o de novo"
@@ -5826,3 +5834,39 @@ msgstr "Nada no PC é salvo: fechando sua aba ou reiniciando-o inicia-o de novo"
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
 msgstr "Abre a janela Prompt do DOS, ou traz- a para a frente quando já está aberta — a mesma janela Iniciar > Acessórios > O prompt do DOS abre. Abra o PC inicia-o em uma guia de navegador próprio."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "/reactos"
+msgstr "/reactos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Draw in Paint and write in WordPad or Notepad"
+msgstr "Desenhe no Paint e escreva no WordPad ou no Notepad"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "It has no sound"
+msgstr "Não tem som"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Look around a system of the early 2000s: Explorer, the Control Panel, Task Manager, screen savers"
+msgstr "Explore um sistema do início dos anos 2000: Explorer, Painel de Controle, Gerenciador de Tarefas, protetores de tela"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser."
+msgstr "Abre o PC ReactOS: um sistema gratuito feito para executar programas do Windows, que abre na área de trabalho dentro do seu navegador."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the ReactOS window, or brings it to the front when it is already open — the same window Start > Accessories > ReactOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "Abre a janela do ReactOS ou a traz para a frente quando já está aberta — a mesma janela que Iniciar > Acessórios > ReactOS abre. Abrir o PC a inicia em uma aba própria do navegador."
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Solitaire, Spider Solitaire and Minesweeper"
+msgstr "Jogue Solitaire, Spider Solitaire e Campo Minado"

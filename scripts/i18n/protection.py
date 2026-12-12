@@ -36,7 +36,11 @@ BRAND_RE = re.compile(
     r"Diermot|Ratpouch|Commander Keen|Cosmo's Cosmic Adventure|Cosmo|Crystal Caves|Secret Agent|"
     r"Mylo Steamwitz|Billy Blaze|Vorticons|Shikadi|Gnosticus IV|Paddle War|Apogee Software|"
     r"Monster Bash|Johnny Dash|Count Chuckula|Duke Nukem II|Hocus Pocus|Hocus|Moonlite Software|"
-    r"Raptor|Cygnus Studios|Major Stryker|Stryker)\b"
+    r"Raptor|Cygnus Studios|Major Stryker|Stryker|"
+    # The ReactOS PC and the programs it ships, named as its English desktop
+    # names them.
+    r"ReactOS Explorer|ReactOS|ReactX|WineMine|Wine|WordPad|Notepad|Paint|Spider Solitaire|"
+    r"Solitaire|CardLib|Gregor Schneider|J Brown|OpenGL|Sun Microsystems)\b"
 )
 
 # Dotted lowercase identifiers are audit-log action keys (channel.create,

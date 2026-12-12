@@ -1905,6 +1905,7 @@ msgstr "チャットチャンネルに参加して、メッセージの閲覧と
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:25
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:50
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:29
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:80
@@ -2014,6 +2015,7 @@ msgstr "特定のユーザーからのメッセージを非表示にします。
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:24
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:9
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:9
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:18
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:29
@@ -2549,6 +2551,7 @@ msgstr "ルート管理者はコマンドで降格できません"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_popups.html.heex:21
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:37
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:23
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:56
@@ -2634,6 +2637,7 @@ msgstr "一定時間後に実行するコマンドを予約し、必要に応じ
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:27
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:84
@@ -2819,6 +2823,7 @@ msgstr "サブコマンド"
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_query.html.heex:10
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_quit.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setmotd.html.heex:14
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_setwelcome.html.heex:7
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_slow.html.heex:17
@@ -5600,6 +5605,7 @@ msgstr "チャットの16色を使って、32、64、128ピクセル四方のグ
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:36
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:45
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Needs an account: a visitor is asked to register first"
 msgstr "アカウントが必要です。ビジターは先に登録するよう求められます"
@@ -5663,6 +5669,7 @@ msgstr "鉛筆、直線、四角形、楕円、塗りつぶし、消しゴムを
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_paint.html.heex:16
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_radio.html.heex:16
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "What You Can Do There"
 msgstr "できること"
@@ -5765,6 +5772,7 @@ msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the s
 msgstr "無料のパスカル、C、BASIC、アセンブリでプログラムを作成し、現場で実行します。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "PC上の何も保存されていません:タブを閉じたり、それを再起動するとafreshが始まります"
@@ -5773,3 +5781,39 @@ msgstr "PC上の何も保存されていません:タブを閉じたり、それ
 #, elixir-autogen, elixir-format
 msgid "Opens the DOS Prompt window, or brings it to the front when it is already open — the same window Start > Accessories > DOS Prompt opens. Open the PC starts it in a browser tab of its own."
 msgstr "DOS Promptウィンドウを開くか、既に開いているときにフロントに持って来るか - 同じウィンドウの開始 > アクセサリー > DOS プロンプトが開きます。 PCを開くと、ブラウザタブで起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:8
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "/reactos"
+msgstr "/reactos"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Draw in Paint and write in WordPad or Notepad"
+msgstr "Paint で絵を描き、WordPad または Notepad で文章を書きます"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "It has no sound"
+msgstr "音は出ません"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Look around a system of the early 2000s: Explorer, the Control Panel, Task Manager, screen savers"
+msgstr "2000 年代前半のシステムを見て回れます。エクスプローラー、コントロール パネル、タスク マネージャー、スクリーンセーバーなど"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser."
+msgstr "ReactOS PC を開きます。Windows のプログラムを実行できるように作られた無料のシステムで、ブラウザー上のデスクトップから起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the ReactOS window, or brings it to the front when it is already open — the same window Start > Accessories > ReactOS opens. Open the PC starts it in a browser tab of its own."
+msgstr "ReactOS ウィンドウを開きます。すでに開いている場合は最前面に表示します。スタート > アクセサリ > ReactOS で開くウィンドウと同じものです。PC を開く を選ぶと、専用のブラウザー タブで起動します。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Play Solitaire, Spider Solitaire and Minesweeper"
+msgstr "Solitaire、スパイダー、Solitaire、マインスイーパ で遊べます"

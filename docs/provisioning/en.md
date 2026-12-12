@@ -537,6 +537,17 @@ included, is joined explicitly.
 /topic DOS Prompt — a FreeDOS PC in your browser: https://retrohexchat.app/?open=dos or type /dos. DOS games, OpenGEM, Free Pascal, C and BASIC. Whoever switches it on is announced here.
 /mode +tn
 
+# #reactos — the ReactOS PC, a free Windows-like system in the browser (Start >
+# Accessories, or /reactos). A tech room, as #dos: ReactOS itself, its programs
+# and the Windows of the 2000s. Pixel says in it whoever switches the PC on,
+# once in a while per person, and the day in the daily digest.
+/join #reactos
+/cs register
+/cs language en
+/cs category tech
+/topic ReactOS — a free Windows-like PC in your browser: https://retrohexchat.app/?open=reactos or type /reactos. Solitaire, Paint, WordPad and screen savers. Whoever switches it on is announced here.
+/mode +tn
+
 
 # ══════════════════════════════════════════════════════════
 #  3. Brutus — moderation, every channel
@@ -620,6 +631,7 @@ included, is joined explicitly.
 /bot join Brutus #scummvm-lure
 /bot join Brutus #scummvm-soltys
 /bot join Brutus #dos
+/bot join Brutus #reactos
 
 # ══════════════════════════════════════════════════════════
 #  4. Channel bots
@@ -736,13 +748,13 @@ included, is joined explicitly.
 
 /bot join Wanda #trivia
 
-# ── Pixel — #arcade, #retro, #dos and the arcade rooms ──
+# ── Pixel — #arcade, #retro, #dos, #reactos and the arcade rooms ──
 # game_announce on gives Pixel the `game` capability: whoever starts an arcade
 # game is said under its name in that game's room and in #arcade, and each
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos only who switched the DOS PC on.
+# in #dos and #reactos only who switched each PC on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on
@@ -784,6 +796,7 @@ included, is joined explicitly.
 /bot join Pixel #scummvm-lure
 /bot join Pixel #scummvm-soltys
 /bot join Pixel #dos
+/bot join Pixel #reactos
 # Low-volume feeds: a couple of posts a week, so a two-hour cadence is plenty.
 /bot set Pixel rss_interval 120
 /bot rss add Pixel https://hackaday.com/category/retrocomputing/feed/ #retro
@@ -1272,6 +1285,24 @@ included, is joined explicitly.
 /bot art Pixel #dos 22 |\c15,01      FREEDOS IN YOUR BROWSER       \o
 /bot art Pixel #dos 23 |\c14,01    /dos · games, GEM, Pascal, C    \o
 /bot art Pixel #dos 24 |\c01,01                                    \o
+
+/bot art Pixel #reactos 1 |\c01,01                                    \o
+/bot art Pixel #reactos 2 |\c01,01    \c14,14                            \c01,01    \o
+/bot art Pixel #reactos 3 |\c01,01    \c14,14  \c01,01  \c00,00  \c01,01        \c12,12      \c01,01    \c00,00  \c14,14  \c01,01    \o
+/bot art Pixel #reactos 4 |\c01,01    \c14,14  \c01,01          \c12,12          \c01,01    \c14,14  \c01,01    \o
+/bot art Pixel #reactos 5 |\c01,01    \c14,14  \c01,01        \c12,12    \c03,03    \c12,12      \c01,01  \c14,14  \c01,01    \o
+/bot art Pixel #reactos 6 |\c01,01    \c14,14  \c01,01  \c00,00  \c01,01    \c12,12        \c03,03    \c12,12  \c01,01  \c14,14  \c01,01    \o
+/bot art Pixel #reactos 7 |\c01,01    \c14,14  \c01,01          \c12,12          \c01,01    \c14,14  \c01,01    \o
+/bot art Pixel #reactos 8 |\c01,01    \c14,14  \c01,01                    \c00,00  \c01,01  \c14,14  \c01,01    \o
+/bot art Pixel #reactos 9 |\c01,01    \c14,14  \c09,09    \c14,14                  \c15,15  \c14,14  \c01,01    \o
+/bot art Pixel #reactos 10 |\c01,01    \c14,14                            \c01,01    \o
+/bot art Pixel #reactos 11 |\c01,01            \c14,14            \c01,01            \o
+/bot art Pixel #reactos 12 |\c01,01        \c14,14                    \c01,01        \o
+/bot art Pixel #reactos 13 |\c01,01                                    \o
+/bot art Pixel #reactos 14 |\c11,01      REACTOS IN YOUR BROWSER       \o
+/bot art Pixel #reactos 15 |\c15,01 a free system for Windows programs \o
+/bot art Pixel #reactos 16 |\c14,01/reactos · Solitaire, Paint, WordPad\o
+/bot art Pixel #reactos 17 |\c01,01                                    \o
 
 /bot art Murphy #tech 1 |\c01,01                                    \o
 /bot art Murphy #tech 2 |\c01,01          \c04,04  \c01,01      \c07,07  \c01,01    \c04,04  \c01,01          \o

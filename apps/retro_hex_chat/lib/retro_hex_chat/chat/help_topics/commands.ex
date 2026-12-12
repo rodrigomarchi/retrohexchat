@@ -450,6 +450,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
           dgettext("help", "Open the DOS Prompt, a PC running FreeDOS in your browser.")
       },
       %{
+        id: "cmd-reactos",
+        title: "/reactos",
+        category: dgettext("help", "Chat & Messaging"),
+        keywords: ["reactos", dgettext("help", "retro PC"), "windows"],
+        icon: :icon_reactos,
+        description:
+          dgettext("help", "Open the ReactOS PC, a free Windows-like system in your browser.")
+      },
+      %{
         id: "cmd-popups",
         title: "/popups",
         category: dgettext("help", "Automation"),

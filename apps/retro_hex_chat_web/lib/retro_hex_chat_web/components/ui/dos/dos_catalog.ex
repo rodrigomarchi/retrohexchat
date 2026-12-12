@@ -12,13 +12,13 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   """
   use RetroHexChatWeb.Component
 
-  import RetroHexChatWeb.Components.UI.Button
   import RetroHexChatWeb.Components.UI.Keycap
-  import RetroHexChatWeb.Components.UI.Tabs
+  import RetroHexChatWeb.Components.UI.PcCatalog, only: [section: 1]
 
-  alias RetroHexChatWeb.Components.UI.GameSheet
-  alias RetroHexChatWeb.Components.UI.Landing.GameCards
+  alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+
+  @behaviour PcCatalog
 
   @category_icons %{
     action: :icon_dos_action,
@@ -30,10 +30,12 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
     programming: :icon_dos_code
   }
 
+  @impl PcCatalog
   @doc "The icon a category and its programs are drawn with."
   @spec category_icon(atom()) :: atom()
   def category_icon(category), do: Map.fetch!(@category_icons, category)
 
+  @impl PcCatalog
   @doc "A category's name, as its tab and heading read."
   @spec category_name(atom()) :: String.t()
   def category_name(:action), do: dpgettext("dos", "dos-category", "Action")
@@ -44,6 +46,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   def category_name(:tools), do: dpgettext("dos", "dos-category", "Tools")
   def category_name(:programming), do: dpgettext("dos", "dos-category", "Programming")
 
+  @impl PcCatalog
   @doc "What a category holds, in a sentence."
   @spec category_blurb(atom()) :: String.t()
   def category_blurb(:action),
@@ -75,6 +78,10 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   def category_blurb(:programming),
     do: dgettext("dos", "Languages, compilers and assemblers: write a program and run it here.")
 
+  @impl PcCatalog
+  @spec how_to_open() :: String.t()
+  def how_to_open, do: dgettext("dos", "Open the PC, then type at C:\\>:")
+
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
@@ -88,81 +95,34 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   @spec dos_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def dos_catalog(assigns) do
     ~H"""
-    <div class="dos-catalog flex min-h-0 flex-1 flex-col" data-testid="dos-catalog">
-      <.tabs :let={builder} id={"#{@id}-tabs"} default={@tab} class="flex min-h-0 flex-1 flex-col">
-        <.tabs_list wrap>
-          <.tabs_trigger
-            :for={{value, label, icon} <- tab_list(@categories)}
-            builder={builder}
-            value={value}
-            phx-click={JS.push("dos_tab", value: %{tab: value}, target: @target)}
-            data-testid={"dos-tab-#{value}"}
-          >
-            <:icon>{apply(Icons, icon, [%{class: "h-4 w-4"}])}</:icon>
-            {label}
-          </.tabs_trigger>
-        </.tabs_list>
-
-        <div class="min-h-0 flex-1 overflow-y-auto p-retro-10">
-          <.tabs_content builder={builder} value="freedos">
-            <.freedos_page screen={@screen} />
-          </.tabs_content>
-          <.tabs_content builder={builder} value="safety">
-            <.dos_safety />
-          </.tabs_content>
-          <.tabs_content builder={builder} value="first-steps">
-            <.first_steps_page />
-          </.tabs_content>
-          <.tabs_content
-            :for={{category, programs} <- @categories}
-            builder={builder}
-            value={Atom.to_string(category)}
-          >
-            <.program_sheet
-              :if={@selected && @selected.category == category}
-              program={@selected}
-              target={@target}
-              open_path={@open_path}
-            />
-            <.category_page
-              :if={!(@selected && @selected.category == category)}
-              category={category}
-              programs={programs}
-              target={@target}
-            />
-          </.tabs_content>
-        </div>
-      </.tabs>
-
-      <div class="dos-catalog__footer flex flex-wrap items-center gap-retro-8 p-retro-6">
-        <.open_pc_button open_path={@open_path} target={@target} />
-        <span class="grow"></span>
-        <p
-          class="dos-catalog__credits flex flex-wrap items-center gap-retro-8 text-xs"
-          data-testid="dos-credits"
-        >
-          <span class="inline-flex items-center gap-retro-4">
-            <Icons.icon_dos class="h-4 w-4" />powered by FreeDOS
-          </span>
-          <a
-            href={@licences_url}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-retro-4 underline"
-          >
-            <Icons.icon_rules class="h-4 w-4" />{dgettext("dos", "Licenses")}
-          </a>
-          <a
-            href={@source_url}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-retro-4 underline"
-          >
-            <Icons.icon_dos_code class="h-4 w-4" />{dgettext("dos", "Source code")}
-          </a>
-        </p>
-      </div>
-    </div>
+    <PcCatalog.pc_catalog
+      id={@id}
+      prefix="dos"
+      content={__MODULE__}
+      icon={:icon_dos}
+      powered_by="FreeDOS"
+      categories={@categories}
+      selected={@selected}
+      tab={@tab}
+      target={@target}
+      open_path={@open_path}
+      licences_url={@licences_url}
+      source_url={@source_url}
+    >
+      <:intro value="freedos" label="FreeDOS" icon={:icon_dos}>
+        <.freedos_page screen={@screen} />
+      </:intro>
+      <:intro value="safety" label={dgettext("dos", "How it works")} icon={:icon_shield}>
+        <.dos_safety />
+      </:intro>
+      <:intro
+        value="first-steps"
+        label={dpgettext("dos", "dos-tab", "First steps")}
+        icon={:icon_lightbulb}
+      >
+        <.first_steps_page />
+      </:intro>
+    </PcCatalog.pc_catalog>
     """
   end
 
@@ -177,69 +137,12 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   @spec dos_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
   def dos_catalog_list(assigns) do
     ~H"""
-    <div class="flex flex-col gap-retro-10" data-testid="dos-catalog-list">
-      <section :for={{category, programs} <- @categories} data-testid={"dos-list-#{category}"}>
-        <.dynamic tag={@heading} class="mb-retro-4 flex items-center gap-retro-6 text-sm font-bold">
-          {apply(Icons, category_icon(category), [%{class: "h-5 w-5 flex-shrink-0"}])}
-          {category_name(category)}
-        </.dynamic>
-        <p class="mb-retro-4 text-xs">{category_blurb(category)}</p>
-        <ul class="space-y-retro-2 text-sm">
-          <li :for={program <- programs} class="flex flex-wrap items-baseline gap-x-retro-6">
-            <b>{program.name}</b>
-            <span>— {program.tagline}</span>
-            <.keycap>{program.command}</.keycap>
-          </li>
-        </ul>
-      </section>
-    </div>
-    """
-  end
-
-  defp tab_list(categories) do
-    [
-      {"freedos", "FreeDOS", :icon_dos},
-      {"safety", dgettext("dos", "How it works"), :icon_shield},
-      {"first-steps", dpgettext("dos", "dos-tab", "First steps"), :icon_lightbulb}
-    ] ++
-      for {category, _programs} <- categories,
-          do: {Atom.to_string(category), category_name(category), category_icon(category)}
-  end
-
-  attr :open_path, :string, required: true
-  attr :target, :any, required: true
-  attr :label, :string, default: nil
-
-  defp open_pc_button(assigns) do
-    ~H"""
-    <.button
-      href={@open_path}
-      target="_blank"
-      rel="noopener"
-      phx-click="dos_open_pc"
-      phx-target={@target}
-      class="font-bold"
-      data-testid="dos-open-pc"
-    >
-      <:icon><Icons.icon_dos class="h-4 w-4" /></:icon>
-      {@label || dgettext("dos", "Open the PC")}
-    </.button>
-    """
-  end
-
-  attr :icon, :atom, required: true
-  attr :title, :string, required: true
-  attr :class, :string, default: nil
-  slot :inner_block, required: true
-
-  defp section(assigns) do
-    ~H"""
-    <fieldset class={["retro-fieldset min-w-0 p-retro-8", @class]}>
-      <legend class="inline-flex items-center gap-retro-4 px-retro-4 text-xs font-bold">
-        {apply(Icons, @icon, [%{class: "h-4 w-4"}])}{@title}
-      </legend>
-      {render_slot(@inner_block)}
-    </fieldset>
+    <PcCatalog.pc_catalog_list
+      prefix="dos"
+      content={__MODULE__}
+      categories={@categories}
+      heading={@heading}
+    />
     """
   end
 
@@ -327,32 +230,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   @spec dos_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def dos_safety(assigns) do
     ~H"""
-    <div
-      class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2"
-      data-testid="dos-page-safety"
-    >
-      <.section icon={:icon_cpu} title={dgettext("dos", "A whole PC, simulated")}>
-        <p class="mb-retro-6 text-sm leading-relaxed">
-          {dgettext(
-            "dos",
-            "The PC is simulated by v86, an emulator: its processor, memory, screen, keyboard and hard disk exist only in your browser."
-          )}
-        </p>
-        <p class="text-sm leading-relaxed">
-          {dgettext(
-            "dos",
-            "v86 is built as WebAssembly, the fast code every modern browser runs. Nothing is installed on your computer."
-          )}
-        </p>
-      </.section>
-      <.section icon={:icon_shield} title={dgettext("dos", "Why it is safe")}>
-        <ul class="list-disc space-y-retro-4 pl-retro-16 text-sm leading-relaxed">
-          <li>{dgettext("dos", "It runs inside the browser's sandbox, like any web page.")}</li>
-          <li>{dgettext("dos", "The PC cannot see your files, your other tabs or your network.")}</li>
-          <li>{dgettext("dos", "It has no internet connection of its own.")}</li>
-          <li>{dgettext("dos", "Close its tab and everything in it is gone.")}</li>
-        </ul>
-      </.section>
+    <PcCatalog.safety prefix="dos">
       <.section icon={:icon_browser} title={dgettext("dos", "In a tab of its own")}>
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext("dos", "The PC opens in a new tab, so the chat stays fast while it runs.")}
@@ -372,7 +250,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
           )}
         </p>
       </.section>
-    </div>
+    </PcCatalog.safety>
     """
   end
 
@@ -446,84 +324,5 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
       {"MENU", dgettext("dos", "A menu of the programs")},
       {"GEM", dgettext("dos", "The OpenGEM desktop")}
     ]
-  end
-
-  attr :category, :atom, required: true
-  attr :programs, :list, required: true
-  attr :target, :any, required: true
-
-  defp category_page(assigns) do
-    ~H"""
-    <div class="flex flex-col gap-retro-10" data-testid={"dos-category-#{@category}"}>
-      <div class="flex items-center gap-retro-10">
-        {apply(Icons, category_icon(@category), [%{class: "h-8 w-8 flex-shrink-0"}])}
-        <div>
-          <h2 class="text-base font-bold leading-tight">{category_name(@category)}</h2>
-          <p class="text-xs">{category_blurb(@category)}</p>
-        </div>
-      </div>
-      <div class="desktop-launcher-cards">
-        <GameCards.game_card
-          :for={program <- @programs}
-          game={program}
-          click="dos_show"
-          value={program.id}
-          target={@target}
-          testid={"dos-card-#{program.id}"}
-        />
-      </div>
-    </div>
-    """
-  end
-
-  attr :program, :map, required: true
-  attr :target, :any, required: true
-  attr :open_path, :string, required: true
-
-  defp program_sheet(assigns) do
-    ~H"""
-    <div class="flex flex-col gap-retro-8" data-testid={"dos-sheet-#{@program.id}"}>
-      <div>
-        <.button variant="outline" phx-click="dos_back" phx-target={@target} data-testid="dos-back">
-          <:icon><Icons.icon_chevron_left class="h-4 w-4" /></:icon>
-          {dgettext("dos", "Back to %{category}", category: category_name(@program.category))}
-        </.button>
-      </div>
-      <GameSheet.game_sheet game={@program}>
-        <:actions>
-          <.open_pc_button open_path={@open_path} target={@target} />
-        </:actions>
-        <:how>
-          <p class="mb-retro-6 text-sm">{dgettext("dos", "Open the PC, then type at C:\\>:")}</p>
-          <div class="flex flex-col items-start gap-retro-4" data-testid="dos-command">
-            <.keycap :for={line <- @program.open.lines}>{line}</.keycap>
-          </div>
-          <p :if={@program.open.note} class="mt-retro-6 text-sm">{@program.open.note}</p>
-          <div
-            :if={@program[:variants] not in [nil, []]}
-            class="mt-retro-6"
-            data-testid="dos-variants"
-          >
-            <p class="mb-retro-4 text-sm">{dgettext("dos", "The other games of the series:")}</p>
-            <ul class="flex flex-col gap-retro-4 text-sm">
-              <li :for={variant <- @program.variants} class="flex items-center gap-retro-6">
-                <.keycap>{variant.command}</.keycap>
-                <span>{variant.name}</span>
-              </li>
-            </ul>
-          </div>
-          <p class="mt-retro-6 flex items-center gap-retro-6 text-sm" data-testid="dos-quit">
-            <Icons.icon_warning class="h-4 w-4 flex-shrink-0" />
-            <span :if={@program.quit.key}>
-              {dgettext("dos", "To leave it:")}
-              <.keycap>{@program.quit.key}</.keycap>
-              {@program.quit.action}
-            </span>
-            <span :if={!@program.quit.key}>{@program.quit.action}</span>
-          </p>
-        </:how>
-      </GameSheet.game_sheet>
-    </div>
-    """
   end
 end

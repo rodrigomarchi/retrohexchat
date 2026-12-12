@@ -52,6 +52,12 @@ class ProtectTest(unittest.TestCase):
 
         self.assertEqual(set(replacements.values()), {"ZZT", "Epic MegaGames", "Epic Games"})
 
+    def test_masks_reactos_and_its_programs(self):
+        # The ReactOS PC's desktop is English: its programs keep their names.
+        _, replacements = protect("Draw in Paint, write in WordPad, play WineMine on ReactOS")
+
+        self.assertEqual(set(replacements.values()), {"Paint", "WordPad", "WineMine", "ReactOS"})
+
     def test_masks_brands(self):
         _, replacements = protect("Register through NickServ and ChanServ")
 

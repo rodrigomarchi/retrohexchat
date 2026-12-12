@@ -499,6 +499,7 @@ msgstr "Разделы"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3546,6 +3547,7 @@ msgstr "Заливка: закрашивает все соприкасающие
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "Полезно знать"
@@ -3816,11 +3818,13 @@ msgid "At the Prompt"
 msgstr "В спешке"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:19
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "Каждая программа загружается с первого раза, поэтому ее первый запуск занимает больше времени."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "Полный экран показывает только экран ПК; Esc покидает его."
@@ -3846,6 +3850,7 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU открывает меню программ на ПК"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "Клавиатура всегда американская, какой бы ни была ваша собственная клавиатура."
@@ -3871,6 +3876,7 @@ msgid "Nothing is saved: what you write on the PC is lost when its tab is closed
 msgstr "Ничто не сохраняется: то, что вы пишете на ПК, теряется при закрытии вкладки или перезапуске ПК."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "Открытие PC"
@@ -3886,6 +3892,7 @@ msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your brow
 msgstr "DOS Prompt - это ПК, который загружает FreeDOS, бесплатный DOS, прямо в вашем браузере: программы DOS, игры, редакторы и языки программирования, такие как Free Pascal, C с DJGPP, BASIC и сборка. Откройте окно «Пуск» Accessories > DOS Prompt, папка Accessories на рабочем столе или путем ввода /dos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "Вкладка PC"
@@ -3896,11 +3903,13 @@ msgid "When somebody opens the PC, the #dos channel hears about it, once in a wh
 msgstr "Когда кто-то открывает ПК, канал #dos время от времени слышит об этом."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "Открыть ПК"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "Откройте ПК, запустите его на собственной вкладке браузера, поэтому чат остается таким же быстрым, как и всегда."
@@ -3911,6 +3920,7 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "Окно объясняет DOS и FreeDOS, как работает компьютер в вашем браузере и почему он безопасен, и первые шаги в подсказке; другие вкладки перечисляют программы по видам, а щелчок по одному показывает его лист: что это такое, команда, которая его запускает, его ключи и как его покинуть."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "Что находится на PC"
@@ -3919,3 +3929,58 @@ msgstr "Что находится на PC"
 #, elixir-autogen, elixir-format
 msgid "Every program may be shared at no charge: most are free software, and the classic games are freeware or shareware their owners let anyone pass on. The licences and sources are linked from the window and from the PC's tab"
 msgstr "Каждая программа может использоваться бесплатно: большинство из них являются бесплатными программами, а классические игры являются бесплатными или их владельцы позволяют кому-либо передавать их. Лицензии и источники связаны из окна и со вкладки ПК."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
+msgstr "Щёлкните по экрану, и ваша мышь начнёт двигать указатель ПК; нажмите Esc, чтобы вернуть мышь себе"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
+msgstr "Ctrl+Alt+Del — это кнопка на панели инструментов вкладки, поскольку браузер оставляет эти клавиши за собой"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+msgstr "Ничего не сохраняется: всё, что вы делаете на ПК, пропадает при закрытии его вкладки или перезагрузке ПК"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
+msgstr "ReactOS — свободное программное обеспечение, оно установлено без изменений и без каких-либо добавлений. Ссылки на его лицензии и исходный код есть в окне и во вкладке ПК"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Restart brings back the desktop as it was; click it twice to confirm"
+msgstr "Перезагрузка возвращает рабочий стол в исходное состояние; нажмите на неё дважды для подтверждения"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
+msgstr "У ПК нет звука: в ReactOS пока нет драйвера для его звуковой карты"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC opens straight at its desktop, in a few seconds: it was switched on once ahead of time and saved there"
+msgstr "ПК открывается сразу на рабочем столе, за несколько секунд: его заранее включили один раз и сохранили в этом состоянии"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, right in your browser: its games, Paint, WordPad, Notepad, the calculator, Explorer, the Control Panel and its screen savers. Open its window from Start > Accessories > ReactOS, the Accessories folder on the desktop, or by typing /reactos."
+msgstr "ПК ReactOS работает под управлением ReactOS, свободной операционной системы, созданной для запуска программ Windows, прямо в вашем браузере: её игры, Paint, WordPad, Notepad, калькулятор, Проводник, Панель управления и заставки. Откройте его окно через Пуск > Стандартные > ReactOS, через папку «Стандартные» на рабочем столе или введя /reactos."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "The Start button at the PC's bottom left opens the menu of its programs; Win+R opens the Run box"
+msgstr "Кнопка «Пуск» в левом нижнем углу ПК открывает меню его программ; Win+R открывает окно «Выполнить»"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
+msgstr "В окне рассказывается о ReactOS, о том, как ПК работает в вашем браузере и почему это безопасно, а также о первых шагах на его рабочем столе; на других вкладках программы перечислены по видам, а щелчок по программе открывает её описание: что это такое, где она находится в меню «Пуск», её клавиши и как её закрыть"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
+msgstr "Когда кто-нибудь открывает ПК, канал #reactos время от времени узнаёт об этом"

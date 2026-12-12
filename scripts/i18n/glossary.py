@@ -1002,6 +1002,12 @@ _CONTEXT_ROWS = {
     ("dos-category", "Tools"): ("Ferramentas", "Ferramentas", "Herramientas", "Outils", "Werkzeuge", "Strumenti", "Hulpmiddelen", "Narzędzia", "Инструменты", "Alat", "ツール", "工具", "工具"),
     ("dos-category", "Programming"): ("Programação", "Programação", "Programación", "Programmation", "Programmierung", "Programmazione", "Programmeren", "Programowanie", "Программирование", "Pemrograman", "プログラミング", "编程", "程式設計"),
     ("dos-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
+    # The ReactOS PC's window: its categories and a tab, never the words elsewhere.
+    ("reactos-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
+    ("reactos-category", "Accessories"): ("Acessórios", "Acessórios", "Accesorios", "Accessoires", "Zubehör", "Accessori", "Bureau-accessoires", "Akcesoria", "Стандартные", "Aksesori", "アクセサリ", "附件", "附屬應用程式"),
+    ("reactos-category", "System"): ("Sistema", "Sistema", "Sistema", "Système", "System", "Sistema", "Systeem", "System", "Система", "Sistem", "システム", "系统", "系統"),
+    ("reactos-category", "Screen Savers"): ("Protetores de tela", "Protetores de ecrã", "Protectores de pantalla", "Économiseurs d'écran", "Bildschirmschoner", "Salvaschermo", "Schermbeveiligingen", "Wygaszacze ekranu", "Заставки", "Screensaver", "スクリーンセーバー", "屏幕保护程序", "螢幕保護程式"),
+    ("reactos-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
     ("radio", "Play"): ("Tocar", "Tocar", "Reproducir", "Lire", "Abspielen", "Riproduci", "Afspelen", "Odtwórz", "Воспроизвести", "Putar", "再生", "播放", "播放"),
     ("radio", "Stopped"): ("Parado", "Parado", "Detenido", "Arrêté", "Gestoppt", "Fermo", "Gestopt", "Zatrzymano", "Остановлено", "Berhenti", "停止中", "已停止", "已停止"),
     # The Enter key, never going in: the help's bare "Enter" came back as

@@ -133,7 +133,7 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     refute body =~ "https://rss.tecmundo.com.br/feed"
   end
 
-  # RetroHexChat.Dos announces a boot through the room's game bot: without
+  # RetroHexChat.Pcs announces a DOS boot through the room's game bot: without
   # Pixel in #dos nobody would say anything there.
   test "the base script opens #dos as a tech room Pixel announces in" do
     {body, _lines, parsed} = read(@base)
@@ -144,6 +144,17 @@ defmodule RetroHexChat.Commands.Handlers.ServerProvisionTest do
     assert ["bot", "join", "Brutus", "#dos"] in parsed
     # The topic opens the window, as the Accessories' public pages do.
     assert body =~ ~r{/topic DOS Prompt[^\n]*https://retrohexchat\.app/\?open=dos}
+  end
+
+  # RetroHexChat.Pcs announces a ReactOS boot through #reactos's game bot.
+  test "the base script opens #reactos as a tech room Pixel announces in" do
+    {body, _lines, parsed} = read(@base)
+
+    assert ["join", "#reactos"] in parsed
+    assert body =~ ~r{/join #reactos\n/cs register\n/cs language en\n/cs category tech\n}
+    assert ["bot", "join", "Pixel", "#reactos"] in parsed
+    assert ["bot", "join", "Brutus", "#reactos"] in parsed
+    assert body =~ ~r{/topic ReactOS[^\n]*https://retrohexchat\.app/\?open=reactos}
   end
 
   test "only the base script sets server-wide settings", %{scripts: scripts} do

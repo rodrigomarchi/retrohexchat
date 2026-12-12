@@ -236,7 +236,9 @@ unique per LiveView).
   in one process and they share the main thread: the DOS Prompt's PC (v86) ran in a window once
   and was moved to `/play/dos` in a new tab, like the arcade's games. The window explains the
   program and links the tab; the link records what it must on `phx-click`, and the browser opens
-  the tab on the click itself (a tab opened later from a server event is a blocked pop-up).
+  the tab on the click itself (a tab opened later from a server event is a blocked pop-up). Every
+  PC (the DOS Prompt, ReactOS) is one such window, built on `PcWindow` + `Components.UI.PcCatalog`:
+  a new PC is a content module, a catalogue and a `use`, never a copy of another PC's window.
 - **A popup anchored inside a scroller is `fixed`, never `absolute`.** A scroll container clips on
   *both* axes — `overflow-y: visible` is not honoured when the other axis is `auto` — so an
   `absolute bottom-full` flyout out of the `overflow-x-auto` taskbar is cut off and its clicks land

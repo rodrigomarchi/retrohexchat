@@ -497,6 +497,7 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3445,6 +3446,7 @@ msgstr "填滿：填滿所有相連且顏色相同的像素"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "小提示"
@@ -3715,11 +3717,13 @@ msgid "At the Prompt"
 msgstr "在提示時"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:19
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "每個程序在第一次使用時都會下載,所以其第一次啓動需要更長的時間"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "全屏幕只顯示 PC 屏幕; Esc 離開它"
@@ -3745,6 +3749,7 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU 打開 PC 上的程序菜單"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "鍵盤總是美國鍵盤, 不管你自己的鍵盤是什麼"
@@ -3770,6 +3775,7 @@ msgid "Nothing is saved: what you write on the PC is lost when its tab is closed
 msgstr "無保存:當個人電腦標籤關閉或個人電腦重新啓動時,您在個人電腦上寫的東西丟失"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "打開個人電腦"
@@ -3785,6 +3791,7 @@ msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your brow
 msgstr "DOS Express是一款將自由DOS(FreeDOS),自由DOS(FreeDOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS,自由DOS)放在您的瀏覽器中:DOS程序,遊戲,編輯和編程語言如Free Pascal,C帶有DJGP,BASIC和組裝. 從啓動打開窗口 > Accessories > DOS Express,桌面上的Accessories文件夾,或輸入/dos."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "電腦的標籤"
@@ -3795,11 +3802,13 @@ msgid "When somebody opens the PC, the #dos channel hears about it, once in a wh
 msgstr "When somebody opens the PC, the #dos channel hears about it, once in a while"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "開啟電腦"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "打開個人電腦從自己的瀏覽器標籤中開始,所以聊天會保持一如既往的快."
@@ -3810,6 +3819,7 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "窗口解釋 DOS 和 FreeDOS , 個人電腦如何在瀏覽器中運行, 以及它爲什麼安全, 在提示時的最初步驟; 其其他標籤按類型列出程序, 點擊一個選項顯示其工作表: 它是什麼, 啓動它的命令, 它的密鑰以及如何離開它"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "電腦上有什麼"
@@ -3818,3 +3828,58 @@ msgstr "電腦上有什麼"
 #, elixir-autogen, elixir-format
 msgid "Every program may be shared at no charge: most are free software, and the classic games are freeware or shareware their owners let anyone pass on. The licences and sources are linked from the window and from the PC's tab"
 msgstr "每個程序都可以免費共享:大多數是免費軟件,經典遊戲是免費軟件或共享軟件,其所有者讓任何人通過. 許可證和來源由窗口和PC標籤鏈接"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
+msgstr "點一下畫面,你的滑鼠就會控制這台電腦的指標;按 Esc 即可取回你的滑鼠"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
+msgstr "Ctrl+Alt+Del 是分頁工具列中的一個按鈕,因為瀏覽器會保留那些按鍵"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+msgstr "這裡不會儲存任何東西:你在這台電腦上所做的一切,會在關閉它的分頁或重新啟動這台電腦時消失"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
+msgstr "ReactOS 是自由軟體,原封不動地安裝,沒有加入任何東西。它的授權條款與原始碼可從視窗和這台電腦的分頁中連結取得"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Restart brings back the desktop as it was; click it twice to confirm"
+msgstr "重新啟動會讓桌面恢復原狀;連按兩下即可確認"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
+msgstr "這台電腦沒有聲音:ReactOS 目前還沒有它的音效卡驅動程式"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC opens straight at its desktop, in a few seconds: it was switched on once ahead of time and saved there"
+msgstr "這台電腦開啟後會直接進入桌面,只需幾秒鐘:它事先已開機一次,並儲存在那個狀態"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, right in your browser: its games, Paint, WordPad, Notepad, the calculator, Explorer, the Control Panel and its screen savers. Open its window from Start > Accessories > ReactOS, the Accessories folder on the desktop, or by typing /reactos."
+msgstr "ReactOS 電腦執行的是 ReactOS,這是一套為了執行 Windows 程式而打造的自由作業系統,就在你的瀏覽器中運作:它的遊戲、Paint、WordPad、Notepad、小算盤、檔案總管、控制台和螢幕保護程式都能使用。你可以從「開始 > 附屬應用程式 > ReactOS」、桌面上的「附屬應用程式」資料夾開啟它的視窗,或是輸入 /reactos。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "The Start button at the PC's bottom left opens the menu of its programs; Win+R opens the Run box"
+msgstr "這台電腦左下角的「開始」按鈕會開啟它的程式選單;按 Win+R 可開啟「執行」方塊"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
+msgstr "這個視窗會說明 ReactOS、這台電腦如何在你的瀏覽器中執行、為什麼它是安全的,以及桌面上的入門步驟;其他分頁則依類型列出各個程式,點一下其中一個就會顯示它的資料頁:它是什麼、在「開始」選單的哪個位置、它的按鍵,以及如何關閉它"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
+msgstr "當有人開啟這台電腦時,#reactos 頻道偶爾會收到通知"

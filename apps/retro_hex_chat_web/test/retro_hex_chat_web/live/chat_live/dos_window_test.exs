@@ -9,7 +9,7 @@ defmodule RetroHexChatWeb.ChatLive.DosWindowTest do
 
   @moduletag :liveview
 
-  alias RetroHexChat.Dos.Schema.Boot
+  alias RetroHexChat.Pcs.Schema.Boot
   alias RetroHexChat.Repo
   alias RetroHexChat.Services.NickServ
   alias RetroHexChatWeb.Components.UI.AppGroups

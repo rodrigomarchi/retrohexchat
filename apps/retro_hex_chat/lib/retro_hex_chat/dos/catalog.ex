@@ -34,37 +34,14 @@ defmodule RetroHexChat.Dos.Catalog do
           license: String.t()
         }
 
-  @categories [
-    action: Content.Action,
-    adventures: Content.Adventures,
-    puzzles: Content.Puzzles,
-    desktops: Content.Desktops,
-    editors: Content.Editors,
-    tools: Content.Tools,
-    programming: Content.Programming
-  ]
-
-  @doc "The categories, in the order they are shown."
-  @spec categories() :: [category()]
-  def categories, do: Keyword.keys(@categories)
-
-  @doc "Every program, category by category."
-  @spec programs() :: [program()]
-  def programs, do: Enum.flat_map(categories(), &programs/1)
-
-  @doc "The programs of one category, in the order they are shown."
-  @spec programs(category()) :: [program()]
-  def programs(category) do
-    module = Keyword.fetch!(@categories, category)
-    Enum.map(module.programs(), &Map.put(&1, :category, category))
-  end
-
-  @doc "A program by its id."
-  @spec get(String.t()) :: {:ok, program()} | :error
-  def get(id) do
-    case Enum.find(programs(), &(&1.id == id)) do
-      nil -> :error
-      program -> {:ok, program}
-    end
-  end
+  use RetroHexChat.Pcs.Catalog,
+    categories: [
+      action: Content.Action,
+      adventures: Content.Adventures,
+      puzzles: Content.Puzzles,
+      desktops: Content.Desktops,
+      editors: Content.Editors,
+      tools: Content.Tools,
+      programming: Content.Programming
+    ]
 end

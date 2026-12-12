@@ -1,0 +1,101 @@
+<p>
+  {dgettext(
+    "help_ui",
+    "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, right in your browser: its games, Paint, WordPad, Notepad, the calculator, Explorer, the Control Panel and its screen savers. Open its window from Start > Accessories > ReactOS, the Accessories folder on the desktop, or by typing /reactos."
+  )}
+</p>
+<.help_h4 icon={:icon_reactos}>{dgettext("help_ui", "Opening the PC")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The PC opens straight at its desktop, in a few seconds: it was switched on once ahead of time and saved there"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Each program downloads the first time it is used, so its first start takes longer"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_reactos}>{dgettext("help_ui", "Open the PC")}</.help_h4>
+<p>
+  {dgettext(
+    "help_ui",
+    "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
+  )}
+</p>
+<.help_h4 icon={:icon_tab_control}>{dgettext("help_ui", "The PC's Tab")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The Start button at the PC's bottom left opens the menu of its programs; Win+R opens the Run box"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
+    )}
+  </li>
+  <li>{dgettext("help_ui", "Full screen shows only the PC's screen; Esc leaves it")}</li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Restart brings back the desktop as it was; click it twice to confirm"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "The keyboard is always the US one, whatever your own keyboard is"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_rules}>{dgettext("help_ui", "Good to Know")}</.help_h4>
+<ul>
+  <li>
+    {dgettext(
+      "help_ui",
+      "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+    )}
+  </li>
+  <li>
+    {dgettext("help_ui", "The PC has no sound: ReactOS has no driver for its sound card yet")}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "When somebody opens the PC, the #reactos channel hears about it, once in a while"
+    )}
+  </li>
+  <li>
+    {dgettext(
+      "help_ui",
+      "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
+    )}
+  </li>
+</ul>
+<.help_h4 icon={:icon_reactos_games}>{dgettext("help_ui", "What Is on the PC")}</.help_h4>
+<RetroHexChatWeb.Components.UI.ReactosCatalog.reactos_catalog_list
+  categories={RetroHexChatWeb.Reactos.Sheets.categories()}
+  heading="h5"
+/>
+<.help_h4 icon={:icon_link}>{dgettext("help_ui", "See Also")}</.help_h4>
+<p>
+  <.help_link topic="cmd-reactos">/reactos</.help_link>
+</p>

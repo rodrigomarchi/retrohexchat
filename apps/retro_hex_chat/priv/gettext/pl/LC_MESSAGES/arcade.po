@@ -709,7 +709,7 @@ msgid "You must be registered to play arcade games"
 msgstr "Musisz być zarejestrowany, aby grać w gry arcade"
 
 #: lib/retro_hex_chat/arcade/digest.ex:47
-#: lib/retro_hex_chat/dos/digest.ex:49
+#: lib/retro_hex_chat/pcs/digest.ex:66
 #, elixir-autogen, elixir-format
 msgid "%{count} player"
 msgid_plural "%{count} players"
@@ -1637,15 +1637,28 @@ msgctxt "key"
 msgid "Alt + X"
 msgstr "Alt + X"
 
-#: lib/retro_hex_chat/dos/announcer.ex:41
+#: lib/retro_hex_chat/pcs/announcer.ex:41
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the DOS PC"
 msgstr "%{nickname} włączył komputer DOS"
 
-#: lib/retro_hex_chat/dos/digest.ex:43
+#: lib/retro_hex_chat/pcs/digest.ex:44
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the DOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
 msgstr[0] "Wczoraj komputer DOS został włączony raz przez %{players}."
 msgstr[1] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
 msgstr[2] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
+
+#: lib/retro_hex_chat/pcs/announcer.ex:44
+#, elixir-autogen, elixir-format
+msgid "%{nickname} switched on the ReactOS PC"
+msgstr "%{nickname} włączył(a) komputer ReactOS"
+
+#: lib/retro_hex_chat/pcs/digest.ex:55
+#, elixir-autogen, elixir-format
+msgid "Yesterday, the ReactOS PC was switched on once by %{players}."
+msgid_plural "Yesterday, the ReactOS PC was switched on %{count} times by %{players}."
+msgstr[0] "Wczoraj komputer ReactOS został włączony raz przez %{players}."
+msgstr[1] "Wczoraj komputer ReactOS został włączony %{count} razy przez %{players}."
+msgstr[2] "Wczoraj komputer ReactOS został włączony %{count} razy przez %{players}."

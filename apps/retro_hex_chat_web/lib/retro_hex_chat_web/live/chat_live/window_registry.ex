@@ -335,6 +335,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         island: Components.DosWindow,
         opener: "open_dos",
         geometry: geometry(140, 40, 900, 640, 420, 420)
+      ),
+      window("reactos", "ReactOS", :icon_reactos,
+        island: Components.ReactosWindow,
+        opener: "open_reactos",
+        geometry: geometry(160, 50, 900, 640, 420, 420)
       )
     ]
   end

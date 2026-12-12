@@ -51,6 +51,15 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :dos,
       name: "DOS Prompt",
       pictures: ~w(dos.webp dos_games.webp dos_code.webp dos_gem.webp)
+    },
+    %{
+      path: "/reactos",
+      key: "reactos",
+      window: "reactos",
+      feature: :reactos,
+      name: "ReactOS",
+      pictures:
+        ~w(reactos.webp reactos_games.webp reactos_accessories.webp reactos_screensavers.webp)
     }
   ]
 

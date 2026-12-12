@@ -1,7 +1,8 @@
 defmodule RetroHexChatWeb.Site.Pages.Accessory do
   @moduledoc """
   The public page of a program of the desktop — Hex Paint (`/paint`), ASCII
-  Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`) — built once: the program open on
+  Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`), ReactOS
+  (`/reactos`) — built once: the program open on
   something made in it, what else it does (the things posted in a channel, the
   equalizer), and how to get in.
 
@@ -21,10 +22,11 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
   alias RetroHexChatWeb.Site.{Shots, Window}
 
   @dir "/images/tools"
-  @pictures ~w(paint ascii_art in_chat radio radio_equalizer dos dos_games dos_code dos_gem)
+  @pictures ~w(paint ascii_art in_chat radio radio_equalizer dos dos_games dos_code dos_gem
+                reactos reactos_games reactos_accessories reactos_screensavers)
   # Taken at one size only, for a window rather than a page.
-  @window_pictures ~w(dos_screen)
-  @cards ~w(og/paint og/ascii_art og/radio og/dos)
+  @window_pictures ~w(dos_screen reactos_screen)
+  @cards ~w(og/paint og/ascii_art og/radio og/dos og/reactos)
 
   @manifest_path Path.expand("../../../../priv/static#{@dir}/manifest.json", __DIR__)
   @external_resource @manifest_path
@@ -58,7 +60,8 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
 
   @doc """
   One of the pictures `make tools.shots` took, by name, as an `<img>` takes it:
-  its address and its size. The DOS Prompt's window shows `dos_screen`.
+  its address and its size. The DOS Prompt's window shows `dos_screen`, the
+  ReactOS one `reactos_screen`.
   """
   @spec picture(String.t()) :: %{src: String.t(), width: pos_integer(), height: pos_integer()}
   def picture(name) when name in @window_pictures do

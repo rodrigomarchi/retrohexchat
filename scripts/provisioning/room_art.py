@@ -268,6 +268,27 @@ ROOMS: dict[str, tuple[str, list[str]]] = {
         text("S", "FREEDOS IN YOUR BROWSER"),
         text("D", "/dos · games, GEM, Pascal, C"),
     )),
+    # ReactOS: a dark monitor on its desktop of a blue planet among stars,
+    # the green Start button and the taskbar along the bottom.
+    "#reactos": ("Pixel", picture(
+        pixels([
+            "..DDDDDDDDDDDDDD..",
+            "..D.W....bbb..WD..",
+            "..D.....bbbbb..D..",
+            "..D....bbGGbbb.D..",
+            "..D.W..bbbbGGb.D..",
+            "..D.....bbbbb..D..",
+            "..D..........W.D..",
+            "..DLLDDDDDDDDDSD..",
+            "..DDDDDDDDDDDDDD..",
+            "......DDDDDD......",
+            "....DDDDDDDDDD....",
+        ]),
+        blank(),
+        text("C", "REACTOS IN YOUR BROWSER"),
+        text("S", "a free system for Windows programs"),
+        text("D", "/reactos · Solitaire, Paint, WordPad"),
+    )),
     "#tech": ("Murphy", picture(
         pixels([
             ".....R...O..R.....",

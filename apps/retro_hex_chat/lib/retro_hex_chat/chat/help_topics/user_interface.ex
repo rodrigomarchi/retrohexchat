@@ -595,6 +595,24 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           )
       },
       %{
+        id: "ui-reactos",
+        title: "ReactOS",
+        category: dgettext("help", "User Interface"),
+        keywords: [
+          "reactos",
+          "/reactos",
+          "windows",
+          dgettext("help", "retro PC"),
+          dgettext("help", "Accessories")
+        ],
+        icon: :icon_reactos,
+        description:
+          dgettext(
+            "help",
+            "A PC running ReactOS, a free Windows-like system, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+          )
+      },
+      %{
         id: "ui-hex-radio",
         title: "Hex Radio",
         category: dgettext("help", "User Interface"),

@@ -1,0 +1,31 @@
+defmodule RetroHexChatWeb.App.PcController do
+  @moduledoc """
+  The desktop PCs' own addresses, `/play/dos` and `/play/reactos`: the names
+  we can give out for PCs that run on the static host, the way
+  `/play/arcade/:game` is the arcade's.
+
+  They only redirect. The boot is recorded by the window that opened the
+  tab, so a link followed twice, or a page reloaded, is not a second boot.
+  """
+  use RetroHexChatWeb, :controller
+
+  alias RetroHexChat.Pcs
+  alias RetroHexChatWeb.App.IdentifiedRedirect
+  alias RetroHexChatWeb.App.Paths
+
+  @doc "The DOS Prompt's PC."
+  @spec dos(Plug.Conn.t(), map()) :: Plug.Conn.t()
+  def dos(conn, _params), do: open(conn, :dos)
+
+  @doc "The ReactOS PC."
+  @spec reactos(Plug.Conn.t(), map()) :: Plug.Conn.t()
+  def reactos(conn, _params), do: open(conn, :reactos)
+
+  defp open(conn, pc) do
+    window = Atom.to_string(pc)
+
+    IdentifiedRedirect.redirect(conn, pc, Paths.chat_window_path(window), fn conn ->
+      redirect(conn, external: Pcs.url(pc))
+    end)
+  end
+end

@@ -73,6 +73,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     "ascii_art" => :ascii_art,
     "radio" => :radio,
     "dos" => :dos,
+    "reactos" => :reactos,
     "feature" => :feature
   }
 
@@ -87,6 +88,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
           | :ascii_art
           | :radio
           | :dos
+          | :reactos
           | :feature
 
   # Reading the conversation. These reach the chat's own handlers unchanged.
@@ -215,6 +217,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_message(:ascii_art), do: dgettext("chat", "ASCII Art is for registered members.")
   def feature_message(:radio), do: dgettext("chat", "Hex Radio is for registered members.")
   def feature_message(:dos), do: dgettext("chat", "The DOS Prompt is for registered members.")
+  def feature_message(:reactos), do: dgettext("chat", "The ReactOS PC is for registered members.")
   def feature_message(_feature), do: dgettext("chat", "This feature needs an account.")
 
   @doc "The icon the sign-in window draws beside `feature_message/1`."
@@ -229,6 +232,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_icon(:ascii_art), do: :icon_ascii_art
   def feature_icon(:radio), do: :icon_radio
   def feature_icon(:dos), do: :icon_dos
+  def feature_icon(:reactos), do: :icon_reactos
   def feature_icon(_feature), do: :icon_lock
 
   defp maybe_watch(socket, channel, default) when is_binary(channel) and channel != default,
@@ -413,6 +417,9 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp gate("open_dos", _params, socket),
     do: {:halt, ask_to_sign_in(socket, :dos, Paths.chat_window_path("dos"))}
 
+  defp gate("open_reactos", _params, socket),
+    do: {:halt, ask_to_sign_in(socket, :reactos, Paths.chat_window_path("reactos"))}
+
   # A link of ours names where it led: signing in lands there.
   defp gate("visitor_link", %{"path" => path} = params, socket),
     do: {:halt, ask_to_sign_in(socket, feature_of("visitor_link", params), path)}
@@ -439,5 +446,6 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   defp feature_of("ascii_" <> _rest, _params), do: :ascii_art
   defp feature_of("radio_" <> _rest, _params), do: :radio
   defp feature_of("dos_" <> _rest, _params), do: :dos
+  defp feature_of("reactos_" <> _rest, _params), do: :reactos
   defp feature_of(_event, _params), do: :feature
 end

@@ -503,6 +503,7 @@ msgstr "Secties"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_saved_window.html.heex:28
 #: lib/retro_hex_chat_web/controllers/help_content/ui_site_pages.html.heex:66
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:120
@@ -3552,6 +3553,7 @@ msgstr "Vullen: schildert alle aangrenzende pixels van dezelfde kleur"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Good to Know"
 msgstr "Goed om te weten"
@@ -3822,11 +3824,13 @@ msgid "At the Prompt"
 msgstr "Bij de Prompt"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:19
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "Elk programma downloadt de eerste keer dat het wordt gebruikt, dus de eerste start duurt langer"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's screen; Esc leaves it"
 msgstr "Volledig scherm toont alleen het scherm van de PC; Esc laat het"
@@ -3852,6 +3856,7 @@ msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU opent een menu van de programma's op de PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "The keyboard is always the US one, whatever your own keyboard is"
 msgstr "Het toetsenbord is altijd de Amerikaanse, wat je eigen toetsenbord ook is"
@@ -3877,6 +3882,7 @@ msgid "Nothing is saved: what you write on the PC is lost when its tab is closed
 msgstr "Niets wordt opgeslagen: wat u schrijft op de PC is verloren wanneer het tabblad is gesloten of de PC wordt herstart"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:7
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Opening the PC"
 msgstr "Het openen van de PC"
@@ -3892,6 +3898,7 @@ msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, right in your brow
 msgstr "De DOS Prompt is een PC die FreeDOS opstart, een gratis DOS, direct in uw browser: DOS programma's, games, editors en programmeertalen zoals Free Pascal, C met DJGPP, BASIC en assemblage. Venster openen vanaf start > Accessoires > DOS Prompt, de map Accessoires op het bureaublad, of door /dos te typen."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "The PC's Tab"
 msgstr "Het tabblad van de PC"
@@ -3902,11 +3909,13 @@ msgid "When somebody opens the PC, the #dos channel hears about it, once in a wh
 msgstr "Als iemand de PC opent, hoort het #dos kanaal het, af en toe"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:25
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Open the PC"
 msgstr "Open de pc"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:27
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
 msgstr "Open de PC start het in een browser tabblad van zijn eigen, zodat de chat blijft zo snel als altijd."
@@ -3917,6 +3926,7 @@ msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and 
 msgstr "Het venster legt uit DOS en FreeDOS, hoe de PC draait in uw browser en waarom het veilig is, en de eerste stappen op de prompt; de andere tabbladen tonen de programma's voor soort, en een klik op een toont zijn blad: wat het is, het commando dat het start, de toetsen en hoe het te verlaten"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What Is on the PC"
 msgstr "Wat is er op de PC"
@@ -3925,3 +3935,58 @@ msgstr "Wat is er op de PC"
 #, elixir-autogen, elixir-format
 msgid "Every program may be shared at no charge: most are free software, and the classic games are freeware or shareware their owners let anyone pass on. The licences and sources are linked from the window and from the PC's tab"
 msgstr "Elk programma kan worden gedeeld zonder kosten: de meeste zijn gratis software, en de klassieke spellen zijn freeware of shareware hun eigenaren laat iedereen door. De licenties en bronnen zijn gekoppeld vanuit het venster en vanuit het tabblad van de PC"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
+msgstr "Klik op het scherm en je muis bestuurt de aanwijzer van de pc; druk op Esc om je muis terug te krijgen"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
+msgstr "Ctrl+Alt+Del is een knop in de werkbalk van het tabblad, omdat de browser die toetsen zelf houdt"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+msgstr "Er wordt niets opgeslagen: wat je op de pc doet gaat verloren als het tabblad wordt gesloten of de pc opnieuw wordt opgestart"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "ReactOS is free software, installed unchanged with nothing added. Its licences and source are linked from the window and from the PC's tab"
+msgstr "ReactOS is vrije software, ongewijzigd geïnstalleerd en zonder iets extra's. De licenties en de broncode staan als link in het venster en in het tabblad van de pc"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Restart brings back the desktop as it was; click it twice to confirm"
+msgstr "Opnieuw opstarten brengt het bureaublad terug zoals het was; klik er twee keer op om te bevestigen"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "The PC has no sound: ReactOS has no driver for its sound card yet"
+msgstr "De pc heeft geen geluid: ReactOS heeft nog geen stuurprogramma voor de geluidskaart"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The PC opens straight at its desktop, in a few seconds: it was switched on once ahead of time and saved there"
+msgstr "De pc opent meteen op het bureaublad, binnen een paar seconden: hij is van tevoren één keer aangezet en daar opgeslagen"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, right in your browser: its games, Paint, WordPad, Notepad, the calculator, Explorer, the Control Panel and its screen savers. Open its window from Start > Accessories > ReactOS, the Accessories folder on the desktop, or by typing /reactos."
+msgstr "De ReactOS-pc draait ReactOS, een vrij besturingssysteem dat gemaakt is om Windows-programma's te draaien, gewoon in je browser: de spellen, Paint, WordPad, Notepad, de rekenmachine, Verkenner, het Configuratiescherm en de schermbeveiligingen. Open het venster via Start > Bureau-accessoires > ReactOS, de map Bureau-accessoires op het bureaublad, of door /reactos te typen."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "The Start button at the PC's bottom left opens the menu of its programs; Win+R opens the Run box"
+msgstr "De Start-knop linksonder op de pc opent het menu met de programma's; Win+R opent het dialoogvenster Uitvoeren"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "The window explains ReactOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the Start menu, its keys and how to close it"
+msgstr "Het venster legt ReactOS uit, hoe de pc in je browser draait en waarom dat veilig is, en de eerste stappen op het bureaublad; de andere tabbladen zetten de programma's op soort op een rij, en een klik op een programma toont het informatieblad: wat het is, waar het in het Start-menu staat, de toetsen en hoe je het sluit"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "When somebody opens the PC, the #reactos channel hears about it, once in a while"
+msgstr "Wanneer iemand de pc opent, hoort het kanaal #reactos dat af en toe"
