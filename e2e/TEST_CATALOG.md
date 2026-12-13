@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **315 spec files** under `e2e/tests/`.
-- **918 Playwright `test()` cases**.
-- **865 documented flows**, 864 done, 1 not done.
+- **316 spec files** under `e2e/tests/`.
+- **924 Playwright `test()` cases**.
+- **871 documented flows**, 870 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1132,6 +1132,12 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC138 | Smiley on the PC: SMILEY, Space launches the smiley; a held arrow moves the paddle | `tests/dos-action.spec.ts` | done |
 | AC139 | Zmiy on the PC: ZMIY starts the snake; the arrow keys turn it | `tests/dos-action.spec.ts` | done |
 | AC140 | On a phone, Sopwith by its own keyboard: sopwith, s and n typed after a tap on the PC's screen; eight taps of x, a comma and a slash fly the plane off the runway and level it | `tests/dos-action.spec.ts` | done |
+| AC141 | GNU Chess on the DOS Prompt's PC: GNUCHESS, level 1; e2e4 is played on the text board and the computer answers with its move; hint suggests one | `tests/dos-puzzles.spec.ts` | done |
+| AC142 | Four in a Row on the PC: ROW4, 1 to play the computer; 4 drops an X into column 4 and the computer answers with an O | `tests/dos-puzzles.spec.ts` | done |
+| AC143 | Senet on the PC: SENET's board of three rows and its throwing sticks; Space moves the selected piece | `tests/dos-puzzles.spec.ts` | done |
+| AC144 | Vitetris on the PC: VITETRIS, Enter through the menu into a game; a piece falls, the arrows move and turn it, Space drops it | `tests/dos-puzzles.spec.ts` | done |
+| AC146 | SaysWho on the PC: SAYSWHO, Space past the opening; the four blocks light a sequence and the arrow keys answer it | `tests/dos-puzzles.spec.ts` | done |
+| AC147 | On a phone, GNU Chess by its own keyboard: gnuchess, 1 and e2e4 typed after a tap on the PC's screen, and the computer answers | `tests/dos-puzzles.spec.ts` | done |
 
 ### Dialog Gallery
 

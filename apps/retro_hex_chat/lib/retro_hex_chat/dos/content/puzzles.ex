@@ -165,44 +165,6 @@ defmodule RetroHexChat.Dos.Content.Puzzles do
         license: "GNU General Public License, Version 2"
       },
       %{
-        id: "hangman",
-        command: "HANGMAN",
-        name: "Hangman",
-        tagline: dgettext("dos", "Guess the hidden word one letter at a time"),
-        about: [
-          dgettext(
-            "dos",
-            "Hangman is the classic word game. The computer picks a secret word and you guess it by typing letters. Each wrong letter adds a part to the drawing, and after seven wrong letters you lose."
-          ),
-          dgettext(
-            "dos",
-            "Mateusz Viste wrote Hangman between 2005 and 2007. It has word lists in English, Polish, French, German, Dutch and Hungarian, with themes such as animals, colors, countries and Norse mythology. Other people contributed the German, Dutch and Hungarian parts."
-          )
-        ],
-        open: %{
-          lines: ["HANGMAN"],
-          note: nil
-        },
-        keys: [
-          {"↑/↓", dgettext("dos", "Move in the menus")},
-          {"Tab", dgettext("dos", "Move down in the main menu")},
-          {"Enter", dgettext("dos", "Choose the menu item")},
-          {"A-Z", dgettext("dos", "Guess a letter")},
-          {"Esc", dgettext("dos", "Leave the round, or quit from the main menu")}
-        ],
-        quit: %{
-          key: "Esc",
-          action: dgettext("dos", "In the main menu, quit to the prompt")
-        },
-        tips: [
-          dgettext("dos", "Choose Play, then pick a word list with the arrow keys and Enter."),
-          dgettext("dos", "Use Language in the main menu to switch the menu language."),
-          dgettext("dos", "Sound On in the main menu turns the sound on or off."),
-          dgettext("dos", "Letters you already tried are marked under the drawing.")
-        ],
-        license: "GNU General Public License, Version 2"
-      },
-      %{
         id: "qtetris",
         command: "QTETRIS",
         name: "TETRIS Queen",
