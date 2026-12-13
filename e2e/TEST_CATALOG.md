@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **310 spec files** under `e2e/tests/`.
-- **880 Playwright `test()` cases**.
-- **821 documented flows**, 820 done, 1 not done.
+- **892 Playwright `test()` cases**.
+- **833 documented flows**, 832 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1088,6 +1088,18 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC94 | Euphoria on the PC: a one-line HELLO.EX written with ECHO runs with EX HELLO.EX and prints its line | `tests/dos-programming.spec.ts` | done |
 | AC95 | Regina REXX on the PC: a one-line HELLO.REX written with ECHO runs with REXX HELLO.REX and prints its line | `tests/dos-programming.spec.ts` | done |
 | AC96 | On a phone, Logo by its own keyboard: LOGO typed after a tap on the PC's screen, then repeat 36 [rt 10 repeat 4 [fd 90 rt 90]] draws the flower in a graphics mode | `tests/dos-programming.spec.ts` | done |
+| AC97 | GCC (DJGPP) on the PC: a one-line hello.c written with ECHO, GCC -o hello.exe hello.c compiles it as C (small letters: a capital .C is C++ to GCC), hello prints its line | `tests/dos-programming.spec.ts` | done |
+| AC98 | Free Pascal on the PC: a one-line HELLO.PAS written with ECHO, FPC HELLO.PAS compiles it, HELLO prints its line | `tests/dos-programming.spec.ts` | done |
+| AC99 | The Free Pascal IDE on the PC: FP HELLO.PAS shows the program in its editor; Ctrl+F9 compiles and runs it; Alt+F5 shows its line on the program's screen; Alt+X leaves | `tests/dos-programming.spec.ts` | done |
+| AC100 | RHIDE on the PC: RHIDE hello.c shows the program in its editor; F9 compiles and links it; Ctrl+F9 runs it, then a box shows the exit code; Enter closes it; Alt+F5 shows the program's line; Alt+X leaves | `tests/dos-programming.spec.ts` | done |
+| AC101 | Bruce's C Compiler on the PC: a one-line hello.c, BCC -Md -o hello.com hello.c makes a .COM program, hello prints its line | `tests/dos-programming.spec.ts` | done |
+| AC102 | NASM on the PC: a seven-line HELLO.ASM written with ECHO, NASM -f bin -o HELLO.COM HELLO.ASM assembles it, HELLO prints its line | `tests/dos-programming.spec.ts` | done |
+| AC103 | The flat assembler on the PC: the same seven lines, FASM HELLO.ASM HELLO.COM, HELLO prints its line | `tests/dos-programming.spec.ts` | done |
+| AC104 | JWasm on the PC: a MASM-style HELLO.ASM, JWASM -bin -FoHELLO.COM HELLO.ASM, HELLO prints its line | `tests/dos-programming.spec.ts` | done |
+| AC105 | TinyASM on the PC: NASM-style lines with 0x numbers and text in double quotes, TINYASM -f bin HELLO.ASM -o HELLO.COM, HELLO prints its line | `tests/dos-programming.spec.ts` | done |
+| AC106 | TinyASM's TEST folder: INVADERS.ASM and PILLMAN.ASM assembled with -dcom_file=1 into .COM programs that start their games in a graphics mode | `tests/dos-programming.spec.ts` | done |
+| AC107 | SQLite on the PC: SQLITE3's prompt; CREATE TABLE, INSERT of two rows, SELECT lists them; .quit leaves | `tests/dos-programming.spec.ts` | done |
+| AC108 | On a phone, TinyASM by its own keyboard: cd to the TEST folder, tinyasm assembles invaders.asm into a .COM, inv starts the game in a graphics mode | `tests/dos-programming.spec.ts` | done |
 
 ### Dialog Gallery
 

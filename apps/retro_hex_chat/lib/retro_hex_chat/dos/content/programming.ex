@@ -105,11 +105,11 @@ defmodule RetroHexChat.Dos.Content.Programming do
         tips: [
           dgettext(
             "dos",
-            "With no project, RHIDE names the program after the one open source file, for example HELLO.C makes HELLO.EXE."
+            "With no project, RHIDE names the program after the one open source file, for example hello.c makes hello.exe."
           ),
           dgettext(
             "dos",
-            "In a project window, press Ins to add a file such as HELLO.C, then Enter on it to edit it."
+            "In a project window, press Ins to add a file such as hello.c, then Enter on it to edit it."
           ),
           dgettext(
             "dos",
@@ -118,6 +118,14 @@ defmodule RetroHexChat.Dos.Content.Programming do
           dgettext(
             "dos",
             "After a run, a box shows the program's exit code. Close it with Enter, then press Alt+F5 to see the output."
+          ),
+          dgettext(
+            "dos",
+            "If Ctrl+F9 builds the program but does not run it, press Ctrl+F9 again: with nothing left to build, it runs."
+          ),
+          dgettext(
+            "dos",
+            "After Alt+X, RHIDE's menu bar and status line stay on the screen. Type CLS to clear it."
           ),
           dgettext(
             "dos",
@@ -175,7 +183,7 @@ defmodule RetroHexChat.Dos.Content.Programming do
       },
       %{
         id: "gcc",
-        command: "GCC -o HELLO.EXE HELLO.C",
+        command: "GCC -o hello.exe hello.c",
         name: "GCC (C and C++, DJGPP)",
         tagline: dgettext("dos", "The GNU C and C++ compiler for DOS"),
         about: [
@@ -189,15 +197,19 @@ defmodule RetroHexChat.Dos.Content.Programming do
           )
         ],
         open: %{
-          lines: ["GCC -o HELLO.EXE HELLO.C", "HELLO"],
-          note: dgettext("dos", "First write HELLO.C, for example with EDIT HELLO.C.")
+          lines: ["GCC -o hello.exe hello.c", "hello"],
+          note:
+            dgettext(
+              "dos",
+              "First write hello.c, for example with EDIT hello.c. Keep .c in small letters: GCC reads a name ending in a capital .C as C++."
+            )
         },
         keys: [
-          {"EDIT HELLO.C", dgettext("dos", "Write or change the source file")},
-          {"GCC -o HELLO.EXE HELLO.C", dgettext("dos", "Compile a C program")},
-          {"HELLO", dgettext("dos", "Run the program you made")},
-          {"GPP -o HELLO.EXE HELLO.CPP", dgettext("dos", "Compile a C++ program")},
-          {"GCC HELLO.C -o HELLO.EXE -lm",
+          {"EDIT hello.c", dgettext("dos", "Write or change the source file")},
+          {"GCC -o hello.exe hello.c", dgettext("dos", "Compile a C program")},
+          {"hello", dgettext("dos", "Run the program you made")},
+          {"GPP -o hello.exe hello.cpp", dgettext("dos", "Compile a C++ program")},
+          {"GCC hello.c -o hello.exe -lm",
            dgettext("dos", "Add the math library (always at the end)")},
           {"RHIDE", dgettext("dos", "Open the full-screen RHIDE editor instead")}
         ],
@@ -780,7 +792,11 @@ defmodule RetroHexChat.Dos.Content.Programming do
         tips: [
           dgettext(
             "dos",
-            "A .COM program starts at address 100h, so begin the source with org 100h."
+            "A .COM program starts at address 0x100, so begin the source with org 0x100. Write hexadecimal numbers as 0x21, not 21h."
+          ),
+          dgettext(
+            "dos",
+            "Put text in double quotes, as in msg: db \"Hello\", 13, 10, \"$\"."
           ),
           dgettext("dos", "Only 8086 instructions and a few directives are supported."),
           dgettext(

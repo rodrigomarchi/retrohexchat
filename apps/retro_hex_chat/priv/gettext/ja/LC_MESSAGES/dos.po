@@ -16,7 +16,7 @@ msgstr ""
 msgid "'Pong Clock' is a demo that shows the time in place of the scores."
 msgstr "「ポン時計」は、スコアの代わりに時間を示すデモです。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:617
+#: lib/retro_hex_chat/dos/content/programming.ex:629
 #, elixir-autogen, elixir-format
 msgid ".save overwrites a file with the same name without asking."
 msgstr ".save はリクエストなしで同じ名前でファイルを上書きします。"
@@ -26,24 +26,23 @@ msgstr ".save はリクエストなしで同じ名前でファイルを上書き
 msgid "3D dungeon crawler in the style of 1990s role-playing games"
 msgstr "1990年代のスタイルの3Dダンジョンクローラーロールプレイングゲーム"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:391
+#: lib/retro_hex_chat/dos/content/programming.ex:403
 #, elixir-autogen, elixir-format
 msgid "A .COM file must stay under 63 KB, or DOS will not run it."
 msgstr ".COM ファイルは 63 KB 以下、または DOS は動作しません。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:651
-#: lib/retro_hex_chat/dos/content/programming.ex:697
-#: lib/retro_hex_chat/dos/content/programming.ex:781
+#: lib/retro_hex_chat/dos/content/programming.ex:663
+#: lib/retro_hex_chat/dos/content/programming.ex:709
 #, elixir-autogen, elixir-format
 msgid "A .COM program starts at address 100h, so begin the source with org 100h."
 msgstr ".COM プログラムは、100h アドレスで起動します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:270
+#: lib/retro_hex_chat/dos/content/programming.ex:282
 #, elixir-autogen, elixir-format
 msgid "A BASIC compiler that makes DOS programs"
 msgstr "DOSプログラムを作るBASICコンパイラ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:314
+#: lib/retro_hex_chat/dos/content/programming.ex:326
 #, elixir-autogen, elixir-format
 msgid "A classic BASIC you type in line by line"
 msgstr "ラインごとにタイプする古典的なBASIC"
@@ -58,7 +57,7 @@ msgstr "古典的なテキストローグライク: Zot の Orb を見つける"
 msgid "A color bomb removes every block of its color from the stack."
 msgstr "色の爆弾はスタックからその色のすべてのブロックを削除します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:572
+#: lib/retro_hex_chat/dos/content/programming.ex:584
 #, elixir-autogen, elixir-format
 msgid "A database you query with SQL at a prompt"
 msgstr "プロンプトでSQLでクエリするデータベース"
@@ -78,7 +77,7 @@ msgstr "マウスで再生する落下ブロックパズル"
 msgid "A fast and tiny hex editor"
 msgstr "高速で小さな六角エディタ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:671
+#: lib/retro_hex_chat/dos/content/programming.ex:683
 #, elixir-autogen, elixir-format
 msgid "A fast x86 assembler that builds itself"
 msgstr "ビルドする高速x86アセンブラ"
@@ -88,33 +87,33 @@ msgstr "ビルドする高速x86アセンブラ"
 msgid "A file manager with menus, in the style of the old DOSSHELL"
 msgstr "古いDOSSHELLのスタイルでメニュー付きのファイルマネージャ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:297
+#: lib/retro_hex_chat/dos/content/programming.ex:309
 #, elixir-autogen, elixir-format
 msgid "A first program is one line: PRINT \"Hello\""
 msgstr "最初のプログラムは1行目です:PRINT \"Hello\""
 
-#: lib/retro_hex_chat/dos/content/programming.ex:209
+#: lib/retro_hex_chat/dos/content/programming.ex:221
 #, elixir-autogen, elixir-format
 msgid "A first program: #include <stdio.h> int main(void) { printf(\"Hello\\n\"); return 0; }"
 msgstr "最初のプログラム: #include <stdio.h> int main(void) { printf(\"Hello\\n\"); 戻り値 0; }"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:389
+#: lib/retro_hex_chat/dos/content/programming.ex:401
 #, elixir-autogen, elixir-format
 msgid "A first program: main() { printf(\"Hello\\n\"); }"
 msgstr "メイン() { printf(\"Hello\\n\"); }"
 
 #: lib/retro_hex_chat/dos/content/programming.ex:57
-#: lib/retro_hex_chat/dos/content/programming.ex:160
+#: lib/retro_hex_chat/dos/content/programming.ex:168
 #, elixir-autogen, elixir-format
 msgid "A first program: program Hello; begin WriteLn('Hello'); end."
 msgstr "最初のプログラム:プログラムこんにちは。Ln('Hello'); 終了を開始します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:516
+#: lib/retro_hex_chat/dos/content/programming.ex:528
 #, elixir-autogen, elixir-format
 msgid "A first program: puts(1, \"Hello\\n\")"
 msgstr "最初のプログラム: 1、 \"Hello\\n\")"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:560
+#: lib/retro_hex_chat/dos/content/programming.ex:572
 #, elixir-autogen, elixir-format
 msgid "A first script is one line: say \"Hello\""
 msgstr "最初のスクリプトは1行です: \"Hello\" と言う"
@@ -219,7 +218,7 @@ msgstr "ボランドのIDEスタイルのプログラマのエディタ"
 msgid "A public domain editor for text and binary files"
 msgstr "テキストとバイナリファイルのためのパブリックドメインエディタ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:533
+#: lib/retro_hex_chat/dos/content/programming.ex:545
 #, elixir-autogen, elixir-format
 msgid "A scripting language designed to be easy to use"
 msgstr "使いやすいスクリプト言語"
@@ -239,12 +238,12 @@ msgstr "画面に示すコマンドを持つシンプルなエディタ"
 msgid "A simple text-mode desktop with a file manager"
 msgstr "ファイルマネージャを備えたシンプルなテキストモードデスクトップ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:489
+#: lib/retro_hex_chat/dos/content/programming.ex:501
 #, elixir-autogen, elixir-format
 msgid "A simple, fast language for DOS programs and games"
 msgstr "DOSプログラムとゲームのためのシンプルで高速な言語"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:362
+#: lib/retro_hex_chat/dos/content/programming.ex:374
 #, elixir-autogen, elixir-format
 msgid "A small C compiler for classic 8086 programs"
 msgstr "クラシック8086プログラム用の小さなCコンパイラ"
@@ -264,7 +263,7 @@ msgstr "古典的な DOS EDIT のように見える小さなエディタ"
 msgid "A small hex viewer and editor"
 msgstr "小さな六角ビューアとエディタ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:443
+#: lib/retro_hex_chat/dos/content/programming.ex:455
 #, elixir-autogen, elixir-format
 msgid "A small, fast scripting language"
 msgstr "小さな高速なスクリプト言語"
@@ -279,7 +278,7 @@ msgstr "画面を離れる笑顔が命を要します。"
 msgid "A spy game: explore hideouts across Europe"
 msgstr "スパイゲーム:ヨーロッパを横断する隠れ家を探る"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:449
+#: lib/retro_hex_chat/dos/content/programming.ex:461
 #, elixir-autogen, elixir-format
 msgid "A team at PUC-Rio, the Pontifical Catholic University of Rio de Janeiro in Brazil, develops Lua. Its authors are Roberto Ierusalimschy, Luiz Henrique de Figueiredo and Waldemar Celes. This DOS edition of Lua 5.5.1 was built with DJGPP by Alexander Walz."
 msgstr "ブラジルのリオ・デ・ジャネイロのポンティフィカル・カトリック大学のPUC-Rioのチーム、ルーアを開発。 著者はロバート・イエルサリムシ、ルイス・ヘニリケ・デ・フィゲレド、ウォルデマール・セレスです。 Lua 5.5.1のこのDOS版はAlexander WalzによってDJGPPと造られました。"
@@ -294,7 +293,7 @@ msgstr "強力なUnicodeサポートを備えたテキストエディタ"
 msgid "A text viewer that shows many world alphabets"
 msgstr "世界の多くのアルファベットを表現するテキストビューア"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:754
+#: lib/retro_hex_chat/dos/content/programming.ex:766
 #, elixir-autogen, elixir-format
 msgid "A tiny 8086 assembler with NASM-style syntax"
 msgstr "NASM スタイルの構文で小さな 8086 のアセンブラ"
@@ -339,7 +338,7 @@ msgstr "MSEditについて"
 msgid "About window"
 msgstr "ウィンドウについて"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:381
+#: lib/retro_hex_chat/dos/content/programming.ex:393
 #, elixir-autogen, elixir-format
 msgid "Accept some ANSI C"
 msgstr "ANSI Cを受け入れる"
@@ -399,17 +398,17 @@ msgstr "PICO Note などのファイルを開くためのファイル名を追�
 msgid "Add a file name to open that file, for example VIM NOTES.TXT."
 msgstr "VIM NoteS などのファイルを開くファイル名を追加します。 TXT。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:328
+#: lib/retro_hex_chat/dos/content/programming.ex:340
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in BWBASIC PROG.BAS, to run a program and return to the prompt."
 msgstr "BWBASIC PROG.BAS でファイル名を追加し、プログラムを実行し、プロンプトに戻る。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:456
+#: lib/retro_hex_chat/dos/content/programming.ex:468
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in LUA HELLO.LUA, to run a script."
 msgstr "スクリプトを実行するには、LUA HELLO.LUA のようにファイル名を追加します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:586
+#: lib/retro_hex_chat/dos/content/programming.ex:598
 #, elixir-autogen, elixir-format
 msgid "Add a file name, as in SQLITE3 MY.DB, to open or create a database file."
 msgstr "SQLITE3 MY.DB にファイル名を追加し、データベースファイルを開いて作成します。"
@@ -424,7 +423,7 @@ msgstr "DZ C:\\FDOSなどのパネルで開くフォルダまたは.ZIPファイ
 msgid "Add a new program to the menu"
 msgstr "メニューに新しいプログラムを追加"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:201
+#: lib/retro_hex_chat/dos/content/programming.ex:213
 #, elixir-autogen, elixir-format
 msgid "Add the math library (always at the end)"
 msgstr "数学ライブラリを追加(最後に横に)"
@@ -434,12 +433,12 @@ msgstr "数学ライブラリを追加(最後に横に)"
 msgid "Add to memory (M+)"
 msgstr "メモリに追加 (M+)"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:774
+#: lib/retro_hex_chat/dos/content/programming.ex:786
 #, elixir-autogen, elixir-format
 msgid "Add to the line to define a label"
 msgstr "ラベルを定義する行に追加"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:773
+#: lib/retro_hex_chat/dos/content/programming.ex:785
 #, elixir-autogen, elixir-format
 msgid "Add to the line to write a listing file"
 msgstr "リストファイルを作成するために行に追加"
@@ -504,7 +503,7 @@ msgstr "Alt+Xはストリームブロックをここにマークします。 出
 msgid "An About box appears first. Press Enter to close it."
 msgstr "まずは「About」が現れます。 プレス 閉じる"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:714
+#: lib/retro_hex_chat/dos/content/programming.ex:726
 #, elixir-autogen, elixir-format
 msgid "An assembler that reads MASM-style source"
 msgstr "MASMスタイルのソースを読み込むアセンブリット"
@@ -519,7 +518,7 @@ msgstr "イントロが最初に再生し、メインメニューが表示され
 msgid "An on-screen calculator with very exact results"
 msgstr "非常に正確な結果を備えた画面上の計算機"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:276
+#: lib/retro_hex_chat/dos/content/programming.ex:288
 #, elixir-autogen, elixir-format
 msgid "Andre Victor T. Vicentini founded the project in 2004 and led it until 2010. A team of developers keeps it going, and Daniel Verkamp made the DOS port. This PC has version 1.10.1."
 msgstr "Andre Victor T. Vicentiniは2004年にプロジェクトを創設し、2010年までそれを導きました。 開発者のチームは、DOSポートを作った、Daniel Verkamp。 このPCはバージョン1.10.1を持っています。"
@@ -529,7 +528,7 @@ msgstr "Andre Victor T. Vicentiniは2004年にプロジェクトを創設し、2
 msgid "Andrea Fazzi wrote this graphical version of the classic snake game around 2000, in C++ with a small VGA graphics engine. It is free software under the GNU GPL."
 msgstr "Andrea Fazziは、2000年頃のクラシックヘビゲームのグラフィカルバージョンで、C++では小型VGAグラフィックスエンジンを搭載しました。 GNU GPL でフリーソフトウェアです。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:720
+#: lib/retro_hex_chat/dos/content/programming.ex:732
 #, elixir-autogen, elixir-format
 msgid "Andreas Grech, known as Japheth, wrote it. JWasm has its roots in Wasm, the assembler of Open Watcom. This PC runs JWASMR, the version that works in plain real mode, at version 2.18."
 msgstr "Andreas Grech, known as Japheth, wrote it. JWasm has its roots in Wasm, the assembler of Open Watcom. This PC runs JWASMR, the version that works in plain real mode, at version 2.18."
@@ -549,19 +548,19 @@ msgstr "Ask to quit and forfeit the game"
 msgid "Ask what a symbol on the screen means"
 msgstr "画面上のシンボルが何を意味するかを尋ねる"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:690
+#: lib/retro_hex_chat/dos/content/programming.ex:702
 #, elixir-autogen, elixir-format
 msgid "Assemble and let FASM choose the output name"
 msgstr "FASM が出力名を選ばせるように組み立て、"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:688
-#: lib/retro_hex_chat/dos/content/programming.ex:731
-#: lib/retro_hex_chat/dos/content/programming.ex:771
+#: lib/retro_hex_chat/dos/content/programming.ex:700
+#: lib/retro_hex_chat/dos/content/programming.ex:743
+#: lib/retro_hex_chat/dos/content/programming.ex:783
 #, elixir-autogen, elixir-format
 msgid "Assemble into HELLO.COM"
 msgstr "HELLO.COMに組み立てる"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:642
+#: lib/retro_hex_chat/dos/content/programming.ex:654
 #, elixir-autogen, elixir-format
 msgid "Assemble into a .COM program"
 msgstr ".COMプログラムに組み立てる"
@@ -591,12 +590,12 @@ msgstr "開始時:名前の入力を押し、その後の種メニューのXを�
 msgid "At the start: two players"
 msgstr "スタート:2人の選手"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:364
+#: lib/retro_hex_chat/dos/content/programming.ex:376
 #, elixir-autogen, elixir-format
 msgid "BCC is a simple C compiler that makes small programs for the 8086, the processor of the first IBM PCs. It understands the older K&R style of C. With the -Md option it makes DOS .COM files."
 msgstr "BCCは8086、最初のIBM PCのプロセッサのための小さなプログラムを作る簡単なCコンパイラです。 これは、Cの古いK&Rスタイルを理解しています。 -Mdオプションを使用すると、DOS .COMファイルになります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:375
+#: lib/retro_hex_chat/dos/content/programming.ex:387
 #, elixir-autogen, elixir-format
 msgid "BCC wants its file names in small letters, as here."
 msgstr "BCCは、ここに小さな文字でファイル名を望んでいます。"
@@ -641,12 +640,12 @@ msgstr "Blocks fall into a well. You move and turn them so they fill complete li
 msgid "Board game from ancient Egypt for two players"
 msgstr "2人の選手のための古代エジプトのボードゲーム"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:368
+#: lib/retro_hex_chat/dos/content/programming.ex:380
 #, elixir-autogen, elixir-format
 msgid "Bruce Evans wrote it, and Robert de Bath packaged it for DOS. It can also make programs for Linux-86. This PC has version 0.16.10a."
 msgstr "ブルース・エヴァンスはそれを書いて、ロバート・デ・バスはDOSのためにそれを包みました。 Linux-86 用のプログラムも作れます。 このPCはバージョン0.16.10aを持っています。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:316
+#: lib/retro_hex_chat/dos/content/programming.ex:328
 #, elixir-autogen, elixir-format
 msgid "Bywater BASIC is an interpreter: you type BASIC lines and it runs them right away. Give a line a number to store it in a program, then type RUN. You can list, save and load programs, as on early home computers."
 msgstr "バイウォーター BASIC は通訳者です。BASIC 線をタイプし、すぐに実行します。 プログラムに保存する番号を行なって、RUN を入力します。 初期のホームコンピューターにプログラムをリスト、保存、読み込みできます。"
@@ -742,7 +741,7 @@ msgstr "メニューで選ぶ"
 msgid "Choose the menu item"
 msgstr "メニュー項目を選択"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:152
+#: lib/retro_hex_chat/dos/content/programming.ex:160
 #, elixir-autogen, elixir-format
 msgid "Choose the name of the program file"
 msgstr "プログラムファイルの名前を選択します。"
@@ -859,7 +858,7 @@ msgstr "メニューを閉じる"
 msgid "Close the window"
 msgstr "ウィンドウを閉じる"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:705
+#: lib/retro_hex_chat/dos/content/programming.ex:717
 #, elixir-autogen, elixir-format
 msgid "Code is 16-bit by default. Use use32 for 32-bit code."
 msgstr "コードはデフォルトで16ビットです。 32ビットコードのuse32を使用してください。"
@@ -874,7 +873,7 @@ msgstr "着色されたブロックはスタックに直進し、それらを操
 msgid "Columns are numbered 1 to 7 above and below the board."
 msgstr "上記1～7項の列は、上記1～7項の欄に記します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:353
+#: lib/retro_hex_chat/dos/content/programming.ex:365
 #, elixir-autogen, elixir-format
 msgid "Commands are not case sensitive: run and RUN are the same."
 msgstr "コマンドは、機密性がない場合: run と RUN は同じです。"
@@ -889,12 +888,12 @@ msgstr "コマンドはコマンドモードでのみ動作します。 テキ�
 msgid "Commands that start with a colon appear on the bottom line. Press Enter to run them."
 msgstr "コロンで始まるコマンドは、下線に表示されます。 Enterを押して実行します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:197
+#: lib/retro_hex_chat/dos/content/programming.ex:209
 #, elixir-autogen, elixir-format
 msgid "Compile a C program"
 msgstr "Cプログラムのコンパイル"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:199
+#: lib/retro_hex_chat/dos/content/programming.ex:211
 #, elixir-autogen, elixir-format
 msgid "Compile a C++ program"
 msgstr "C++プログラムのコンパイル"
@@ -904,13 +903,13 @@ msgstr "C++プログラムのコンパイル"
 msgid "Compile if needed, then run the program"
 msgstr "必要に応じてコンパイルし、プログラムを実行します"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:379
+#: lib/retro_hex_chat/dos/content/programming.ex:391
 #, elixir-autogen, elixir-format
 msgid "Compile into a DOS .COM program"
 msgstr "DOS .COMプログラムへのコンパイル"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:150
-#: lib/retro_hex_chat/dos/content/programming.ex:287
+#: lib/retro_hex_chat/dos/content/programming.ex:158
+#: lib/retro_hex_chat/dos/content/programming.ex:299
 #, elixir-autogen, elixir-format
 msgid "Compile it into HELLO.EXE"
 msgstr "HELLO.EXE にコンパイル"
@@ -925,7 +924,7 @@ msgstr "現在のファイルをコンパイルする"
 msgid "Compile the file in the active window"
 msgstr "アクティブなウィンドウでファイルをコンパイルする"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:289
+#: lib/retro_hex_chat/dos/content/programming.ex:301
 #, elixir-autogen, elixir-format
 msgid "Compile using the qb dialect"
 msgstr "qbダイアレクトを使用したコンパイル"
@@ -964,7 +963,7 @@ msgstr "ブロックをカーソルにコピーする"
 msgid "Copy the selection to clipboard 1 to 7"
 msgstr "選択をクリップボード1〜7にコピーする"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:122
+#: lib/retro_hex_chat/dos/content/programming.ex:130
 #, elixir-autogen, elixir-format
 msgid "Ctrl+C or Ctrl+Break stops a running compiler or program, not RHIDE itself."
 msgstr "Ctrl+C または Ctrl+Break は、RHIDE 自体ではなく、実行中のコンパイラやプログラムを停止します。"
@@ -1065,7 +1064,7 @@ msgstr "Delete the character under the cursor"
 msgid "Delete the line"
 msgstr "ラインを削除"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:337
+#: lib/retro_hex_chat/dos/content/programming.ex:349
 #, elixir-autogen, elixir-format
 msgid "Delete the program in memory"
 msgstr "メモリ内のプログラムを削除"
@@ -1221,7 +1220,7 @@ msgstr "Emeritus Pong is a copy of Pong, one of the first video games. You move 
 msgid "Empty rectangle"
 msgstr "空の長方形"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:605
+#: lib/retro_hex_chat/dos/content/programming.ex:617
 #, elixir-autogen, elixir-format
 msgid "End every SQL command with a semicolon. Without it, SQLite waits for more text."
 msgstr "セミコロンですべてのSQLコマンドを終了します。 それなしで、SQLiteはより多くのテキストを待ちます。"
@@ -1231,9 +1230,9 @@ msgstr "セミコロンですべてのSQLコマンドを終了します。 そ�
 msgid "End the current round"
 msgstr "現在のラウンドを終了"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:659
-#: lib/retro_hex_chat/dos/content/programming.ex:706
-#: lib/retro_hex_chat/dos/content/programming.ex:745
+#: lib/retro_hex_chat/dos/content/programming.ex:671
+#: lib/retro_hex_chat/dos/content/programming.ex:718
+#: lib/retro_hex_chat/dos/content/programming.ex:757
 #, elixir-autogen, elixir-format
 msgid "End the program with mov ax, 4C00h and int 21h to return to DOS."
 msgstr "mov ax、4C00h と int 21h で DOS に戻ります。"
@@ -1258,7 +1257,7 @@ msgstr "Ercan Ersoy氏がFreeDOSに書きました。 FDOSTUIライブラリ上�
 msgid "Esc does not quit the program. Use the Exit menu."
 msgstr "Escはプログラムを終了しません。 出口メニューをご利用ください。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:491
+#: lib/retro_hex_chat/dos/content/programming.ex:503
 #, elixir-autogen, elixir-format
 msgid "Euphoria is an easy programming language. You write a program in a .EX file and run it with EX, with no compile step. It checks for errors as it runs and gives clear messages when something goes wrong."
 msgstr "ユーフォリアは簡単なプログラミング言語です。 .EX ファイルにプログラムを書き、EX で実行し、コンパイルを行わない。 何かが間違って行くとき、エラーが実行され、クリアなメッセージを与えるようにチェックします。"
@@ -1295,9 +1294,9 @@ msgstr "IDEを終了"
 #: lib/retro_hex_chat/dos/content/editors.ex:501
 #: lib/retro_hex_chat/dos/content/editors.ex:557
 #: lib/retro_hex_chat/dos/content/editors.ex:715
-#: lib/retro_hex_chat/dos/content/programming.ex:341
-#: lib/retro_hex_chat/dos/content/programming.ex:463
-#: lib/retro_hex_chat/dos/content/programming.ex:598
+#: lib/retro_hex_chat/dos/content/programming.ex:353
+#: lib/retro_hex_chat/dos/content/programming.ex:475
+#: lib/retro_hex_chat/dos/content/programming.ex:610
 #: lib/retro_hex_chat/dos/content/tools.ex:149
 #: lib/retro_hex_chat/dos/content/tools.ex:153
 #, elixir-autogen, elixir-format
@@ -1378,12 +1377,12 @@ msgstr "F3とAlt+Qはファイルを終了します。 TDEは変更を保存し�
 msgid "F8 and F9 split the screen to see two places at once."
 msgstr "F8とF9は画面を分割して2つの場所を一度に表示します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:701
+#: lib/retro_hex_chat/dos/content/programming.ex:713
 #, elixir-autogen, elixir-format
 msgid "FASM has no options that change the output. The source file decides the format."
 msgstr "FASMには出力を変更するオプションはありません。 ソースファイルがフォーマットを決定します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:298
+#: lib/retro_hex_chat/dos/content/programming.ex:310
 #, elixir-autogen, elixir-format
 msgid "FBC is only a compiler. Write your code in an editor such as EDIT."
 msgstr "FBCはコンパイラです。 EDITなどのエディタでコードを書く。"
@@ -1398,7 +1397,7 @@ msgstr "FED は色構文の強調表示とプルダウンメニューの高速�
 msgid "FED was written by Shawn Hargreaves. It began in 1994 on the Atari ST and was ported to DOS later that year. Robert Riebisch maintains the DOS version. It even hides a small falling blocks game and a screensaver."
 msgstr "FED は Shawn Hargreaves によって書かれました。 1994年、アタリSTで始まり、翌年にはDOSに移植されました。 Robert RiebischはDOSバージョンを維持しています。 小さな落下ブロックゲームやスクリーンセーバーを隠すこともできます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:135
+#: lib/retro_hex_chat/dos/content/programming.ex:143
 #, elixir-autogen, elixir-format
 msgid "FPC is the Free Pascal compiler. You write a program in the Pascal language in a text file, and FPC turns it into a program you can run. Its language is almost compatible with Turbo Pascal 7.0 and with Delphi."
 msgstr "FPCはフリーパスカルコンパイラです。 テキストファイルでパスカル言語でプログラムを書き、FPCは実行できるプログラムに変わります。 その言語は、ターボパスカル7.0とDelphiとほぼ互換性があります。"
@@ -1467,35 +1466,30 @@ msgstr "まずは音のドライバーを聞いてください。音がなくて
 msgid "First press a number to choose the sound. 4 means no sound."
 msgstr "音を選ぶために番号を押下します。 4つは音を意味しません。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:638
-#: lib/retro_hex_chat/dos/content/programming.ex:684
-#: lib/retro_hex_chat/dos/content/programming.ex:727
-#: lib/retro_hex_chat/dos/content/programming.ex:767
+#: lib/retro_hex_chat/dos/content/programming.ex:650
+#: lib/retro_hex_chat/dos/content/programming.ex:696
+#: lib/retro_hex_chat/dos/content/programming.ex:739
+#: lib/retro_hex_chat/dos/content/programming.ex:779
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.ASM, for example with EDIT HELLO.ASM."
 msgstr "まずは、EDIT HELLO など、HELLO.ASM を書きます。 お問い合わせ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:283
+#: lib/retro_hex_chat/dos/content/programming.ex:295
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.BAS, for example with EDIT HELLO.BAS."
 msgstr "まずは、EDIT HELLO.BAS と書きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:193
-#, elixir-autogen, elixir-format
-msgid "First write HELLO.C, for example with EDIT HELLO.C."
-msgstr "まずは EDIT HELLO.C. と書きます。"
-
-#: lib/retro_hex_chat/dos/content/programming.ex:502
+#: lib/retro_hex_chat/dos/content/programming.ex:514
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.EX, for example with EDIT HELLO.EX."
 msgstr "まずは、EdIT HELLO.EX と書きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:146
+#: lib/retro_hex_chat/dos/content/programming.ex:154
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.PAS, for example with EDIT HELLO.PAS."
 msgstr "まずは、EDIT HELLO など、HELLO.PAS を書きます。 パス"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:546
+#: lib/retro_hex_chat/dos/content/programming.ex:558
 #, elixir-autogen, elixir-format
 msgid "First write HELLO.REX, for example with EDIT HELLO.REX."
 msgstr "まずは、EdIT HELLO.REX と書きます。"
@@ -1510,7 +1504,7 @@ msgstr "フリップ"
 msgid "Flood fill"
 msgstr "洪水の盛り土"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:139
+#: lib/retro_hex_chat/dos/content/programming.ex:147
 #, elixir-autogen, elixir-format
 msgid "Florian Klaempfl started the project in 1993, under the name FPK-Pascal. It was released on the Internet in 1996, and version 1.0 came in 2000. This PC has version 3.2.2."
 msgstr "Florian Klaempflは1993年にFPK-Pascalという名前でプロジェクトを開始しました。 1996年にインターネットでリリースされ、2000年にバージョン1.0が発売されました。 このPCはバージョン3.2.2を持っています。"
@@ -1525,12 +1519,12 @@ msgstr "ブロックをフォールドまたはアンフォールドする"
 msgid "For a new record, move left and right to pick a letter, rotate to change it, and press down to accept."
 msgstr "新しいレコードのために、左に移動し、右に手紙をピックアップし、それを変更し、受け入れるためにプレスします。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:392
+#: lib/retro_hex_chat/dos/content/programming.ex:404
 #, elixir-autogen, elixir-format
 msgid "For bigger or modern C programs, use GCC instead."
 msgstr "より大きいか現代Cプログラムのために、GCCを代りに使用して下さい。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:561
+#: lib/retro_hex_chat/dos/content/programming.ex:573
 #, elixir-autogen, elixir-format
 msgid "For error messages in your language, also type SET REGINA_LANG_DIR=C:\\DEVEL\\REGINA. The languages are DE, EN, ES, NO, PL, PT, SV and TR."
 msgstr "言語のエラーメッセージには、SET REGINA LANG DIR=C:\\DEVEL\\REGINAも入力します。 言語は DE、EN、ES、NO、PL、PT、SV、TR です。"
@@ -1565,7 +1559,7 @@ msgstr "FoxCalc は画面上のポケット計算機のように見える計算�
 msgid "FoxType shows a text file one page at a time in a graphics screen. It reads UTF-8 text, so it can show many alphabets in the same file, such as Armenian, Georgian or French accents. Letters it does not know appear as red question marks."
 msgstr "FoxType は、グラフィック画面で1ページずつテキストファイルを表示します。 UTF-8 テキストを読み込むので、アルメニア語、グルジア語、フランス語のアクセントなど、同じファイルに多くのアルファベットを表示できます。 赤い質問のマークとして表示されていない文字。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:272
+#: lib/retro_hex_chat/dos/content/programming.ex:284
 #, elixir-autogen, elixir-format
 msgid "FreeBASIC turns programs written in BASIC into programs you can run. You write the code in a text file, compile it with FBC, and get an .EXE file. With the -lang option it can follow other dialects of the language."
 msgstr "FreeBASIC は、BASIC で書かれたプログラムを、実行できるプログラムに変換します。 テキストファイルでコードを書き、FBCでコンパイルし、.EXEファイルを取得します。 -langオプションを使用すると、言語の他の方言に従うことができます。"
@@ -1590,7 +1584,7 @@ msgstr "Freemacs は GNU Emacs のようなテキストエディタです。 Ctr
 msgid "Freemacs was written by Russell Nelson. Its README says it is the only PC editor that tries to be like GNU Emacs. Later Russell allowed the code to be released under the GNU GPL, and Jim Hall prepared that release for FreeDOS."
 msgstr "Freemacs は Russell ネルソンが執筆しました。 その README は、GNU Emacs のようにしようとする唯一の PC エディタであると言う. その後、RussellはGNU GPLの下でリリースされるコードを許可し、Jim HallはFreeDOSのリリースを準備しました。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:182
+#: lib/retro_hex_chat/dos/content/programming.ex:190
 #, elixir-autogen, elixir-format
 msgid "GCC turns programs written in C into programs you can run on this PC. Its partner GPP does the same for C++. The programs it makes are 32-bit protected-mode programs that look like normal DOS programs."
 msgstr "GCCは、このPC上で実行できるプログラムにCで書かれたプログラムをオンにします。 そのパートナーGPPはC++と同じです。 通常のDOSプログラムのように見える32ビット保護モードプログラムです。"
@@ -1645,7 +1639,7 @@ msgstr "ファイルの位置に移動"
 msgid "Go to the Find box to search"
 msgstr "検索ボックスに移動して検索"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:508
+#: lib/retro_hex_chat/dos/content/programming.ex:520
 #, elixir-autogen, elixir-format
 msgid "Go to the demo programs"
 msgstr "デモプログラムに行く"
@@ -1655,7 +1649,7 @@ msgstr "デモプログラムに行く"
 msgid "Go to the end"
 msgstr "終わりに行く"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:290
+#: lib/retro_hex_chat/dos/content/programming.ex:302
 #, elixir-autogen, elixir-format
 msgid "Go to the example programs"
 msgstr "プログラムの例に行く"
@@ -1782,7 +1776,7 @@ msgstr "IMGEDITはDOSのゲームによって使用される小さい映像、�
 msgid "IVAN is a roguelike game: you lead one hero through dungeons that are different each time, fighting monsters and finding items. It uses graphics instead of letters and tracks every body part, so you can lose an arm or a leg. When your hero dies, the save is gone."
 msgstr "IVANはローグライクなゲームです:あなたは、モンスターとアイテムを見つけること、毎回異なるダンジョンを介して1ヒーローをリードします。 文字の代わりにグラフィックを使用して、すべての身体部分を追跡するので、腕や足を失うことができます。 あなたのヒーローが死ぬとき、保存は消えます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:470
+#: lib/retro_hex_chat/dos/content/programming.ex:482
 #, elixir-autogen, elixir-format
 msgid "If a line is not complete, Lua shows a second prompt and waits for the rest."
 msgstr "ラインが完成していない場合は、 Lua は 2 番目のプロンプトを表示し、残りの部分を待ちます。"
@@ -1802,7 +1796,7 @@ msgstr "スタックが高すぎると、人生を失い、再びレベルを始
 msgid "If the throw is zero, you lose your turn."
 msgstr "スローがゼロの場合、ターンを失います。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:161
+#: lib/retro_hex_chat/dos/content/programming.ex:169
 #, elixir-autogen, elixir-format
 msgid "If there is a mistake, FPC prints the line and column. Fix it and compile again."
 msgstr "間違いがある場合、FPC は行と列を印刷します。 修正してコンパイルします。"
@@ -1842,12 +1836,7 @@ msgstr "Destroyerモードでは、悪い行は10秒ごとに到着します。"
 msgid "In Liquid War you do not shoot. You move a cursor, and your army of thousands of tiny fighters flows toward it by the shortest path. When your fighters press against enemy fighters, they eat them and the enemies join your color. The team with the most fighters wins."
 msgstr "液体戦争では撮影しません。 カーソルを移動し、数千人の小さな戦闘機の軍隊が最短経路で流れます。 戦闘機が敵の戦闘機に対して押し上げると、敵が自分の色に加わります。 ほとんどの戦闘機を持つチームは勝ちます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:110
-#, elixir-autogen, elixir-format
-msgid "In a project window, press Ins to add a file such as HELLO.C, then Enter on it to edit it."
-msgstr "プロジェクトウィンドウで、Insを押してHELLO.Cなどのファイルを追加し、それを入力して編集します。"
-
-#: lib/retro_hex_chat/dos/content/programming.ex:551
+#: lib/retro_hex_chat/dos/content/programming.ex:563
 #, elixir-autogen, elixir-format
 msgid "In a script: show text"
 msgstr "スクリプトで:テキストを表示"
@@ -1943,7 +1932,7 @@ msgstr "MS-DOSを搭載したDOSSHELLプログラムの無料版であるFDSHELL
 msgid "It is based on GEM, a desktop that Digital Research first released in 1985. GEM was later released under the GNU GPL, and Shane Coughlan put together OpenGEM from that code and the FreeGEM project. This release, Release 7, came out in 2017."
 msgstr "1985年にデジタルリサーチが初めてリリースしたデスクトップであるGEMをベースにしています。 GNU GPL の下で GEM がリリースされ、Shane Coughlan は、そのコードと FreeGEM プロジェクトから OpenGEM をまとめました。 2017年リリース7月発売"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:390
+#: lib/retro_hex_chat/dos/content/programming.ex:402
 #, elixir-autogen, elixir-format
 msgid "It is not a full ANSI C compiler. Keep the code simple."
 msgstr "ANSI Cコンパイラは完全ではありません。 コードをシンプルに保ちます。"
@@ -1993,7 +1982,7 @@ msgstr "アルゼンチンのサルバドール・エドゥアルド・トロペ
 msgid "Its roots go back to an editor for Minix by Michiel Huisjes. Achim Mueller brought it to Unix, and Thomas Wolff develops it today. Its help says it was the first editor with Unicode support in a plain text terminal."
 msgstr "Michiel HuisjesによるMinixのエディタに戻ります。 Achim MuellerがUnixに持ち込まれ、 Thomas Wolffは今日も開発しています。 その助けはそれが明白なテキスト ターミナルのUnicodeサポートが付いている最初の編集者であると言う。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:716
+#: lib/retro_hex_chat/dos/content/programming.ex:728
 #, elixir-autogen, elixir-format
 msgid "JWasm is an assembler that understands the MASM style of assembly language. You write the code in a text file, and JWasm turns it into an object file or, with -bin, straight into a .COM program. It supports 16-, 32- and 64-bit code."
 msgstr "JWasmはアセンブリ言語のMASM様式を理解するアセンブリです。 テキストファイルでコードを記述し、JWasm はオブジェクトファイルまたは -bin で、 .COM プログラムへ直接変換します。 16ビット、32ビット、64ビットコードに対応しています。"
@@ -2113,7 +2102,7 @@ msgstr "レベル1はコンピュータ60を5分で動かすので、素早く�
 msgid "Line"
 msgstr "ライン"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:349
+#: lib/retro_hex_chat/dos/content/programming.ex:361
 #, elixir-autogen, elixir-format
 msgid "Line numbers are optional in files, but they make editing at the prompt easy."
 msgstr "Line numbers are optional in files, but they make editing at the prompt easy."
@@ -2129,17 +2118,17 @@ msgstr "Linley Henzell は Crawl を作成しました。これはバージョ�
 msgid "List all commands"
 msgstr "すべてのコマンドをリストする"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:593
+#: lib/retro_hex_chat/dos/content/programming.ex:605
 #, elixir-autogen, elixir-format
 msgid "List the dot commands"
 msgstr "ドットコマンドの一覧"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:594
+#: lib/retro_hex_chat/dos/content/programming.ex:606
 #, elixir-autogen, elixir-format
 msgid "List the tables"
 msgstr "テーブルのリスト"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:521
+#: lib/retro_hex_chat/dos/content/programming.ex:533
 #, elixir-autogen, elixir-format
 msgid "Lists in Euphoria are called sequences. They grow and shrink by themselves."
 msgstr "ユーフォリアのリストはシーケンスと呼ばれています。 彼らは成長し、自分自身で縮小します。"
@@ -2154,7 +2143,7 @@ msgstr "新しいパズルをロードする"
 msgid "Load a picture"
 msgstr "写真をロードする"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:339
+#: lib/retro_hex_chat/dos/content/programming.ex:351
 #, elixir-autogen, elixir-format
 msgid "Load a program from a file"
 msgstr "ファイルからプログラムを読み込む"
@@ -2164,7 +2153,7 @@ msgstr "ファイルからプログラムを読み込む"
 msgid "Load your saved game"
 msgstr "保存したゲームをロード"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:786
+#: lib/retro_hex_chat/dos/content/programming.ex:802
 #, elixir-autogen, elixir-format
 msgid "Long jumps are not added for you. If a short jump is too far, rewrite it."
 msgstr "ロングジャンプは追加されません。 短いジャンプがあまりにも遠くにある場合は、それを書き直します。"
@@ -2179,12 +2168,12 @@ msgstr "長い行は単語境界でラップします。"
 msgid "Losing a life costs 100 points, so the game also slows down again."
 msgstr "人生のコストを100ポイント失うので、ゲームも再び遅くなります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:445
+#: lib/retro_hex_chat/dos/content/programming.ex:457
 #, elixir-autogen, elixir-format
 msgid "Lua is a light scripting language. Type LUA to get a prompt where each line you type runs at once, or give it a .LUA file to run a whole script. It has tables, functions and automatic memory management."
 msgstr "Luaはライトスクリプト言語です。 一度に入力する各行が実行されるか、.LUA ファイルを .LUA ファイルに渡して全スクリプトを実行します。 テーブル、機能、自動メモリ管理があります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:478
+#: lib/retro_hex_chat/dos/content/programming.ex:490
 #, elixir-autogen, elixir-format
 msgid "Lua is free software, used in many products and projects around the world."
 msgstr "Luaは世界中の多くの製品やプロジェクトで使用されているフリーソフトウェアです。"
@@ -2550,12 +2539,12 @@ msgstr "カーソルの移動(最初のチーム)"
 msgid "MySysInf prints a short report about the computer: DOS version, processor, memory, disk drives, code page and more. A logo appears beside the list. It prints the report and returns to the prompt."
 msgstr "マイシス Inf は、DOS バージョン、プロセッサ、メモリ、ディスク ドライブ、コード ページなどに関する短いレポートを表示します。 リストの横にロゴが現れます。 レポートを印刷し、プロンプトに戻ります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:631
+#: lib/retro_hex_chat/dos/content/programming.ex:643
 #, elixir-autogen, elixir-format
 msgid "NASM has been developed since 1996 by the NASM authors, with Peter Anvin as maintainer. Its syntax is simple and close to the Intel manuals. This PC has version 3.02."
 msgstr "NASM は、1996 年に NASM の作者によって開発されました。 その構文はシンプルでインテルのマニュアルに近いです。 このPCはバージョン3.02を持っています。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:627
+#: lib/retro_hex_chat/dos/content/programming.ex:639
 #, elixir-autogen, elixir-format
 msgid "NASM is an assembler: it turns assembly language, the processor's own instructions written as text, into a program. With the bin format it makes small DOS .COM files directly. It can also make many other kinds of output files."
 msgstr "NASM はアセンブラです: アセンブリ言語、プロセッサの指示をプログラムにテキストとして書きます。 DOS .COM ファイルを直接作成する bin 形式のファイルです。 また、他の多くの種類の出力ファイルを作ることもできます。"
@@ -2602,9 +2591,9 @@ msgid "Normal is 16 by 16 with 40 mines, and Hard is 32 by 32 with 200 mines."
 msgstr "Normal is 16 by 16 with 40 mines, and Hard is 32 by 32 with 200 mines."
 
 #: lib/retro_hex_chat/dos/content/programming.ex:62
-#: lib/retro_hex_chat/dos/content/programming.ex:169
-#: lib/retro_hex_chat/dos/content/programming.ex:218
-#: lib/retro_hex_chat/dos/content/programming.ex:303
+#: lib/retro_hex_chat/dos/content/programming.ex:177
+#: lib/retro_hex_chat/dos/content/programming.ex:230
+#: lib/retro_hex_chat/dos/content/programming.ex:315
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved when the PC restarts, so keep a copy of code you want to keep."
 msgstr "PCが再起動すると保存されませんので、保存したいコードのコピーを保持します。"
@@ -2624,7 +2613,7 @@ msgstr "OSPlusテキストエディタは、Turbo Visionプログラムのスタ
 msgid "On a DOS driver or program, F8 shows its header, and Enter jumps to its entry point."
 msgstr "DOSドライバまたはプログラムでは、F8はヘッダーを表示し、エントリポイントにジャンプを入力します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:785
+#: lib/retro_hex_chat/dos/content/programming.ex:801
 #, elixir-autogen, elixir-format
 msgid "Only 8086 instructions and a few directives are supported."
 msgstr "8086 の指示といくつかのディレクティブのみがサポートされています。"
@@ -2688,7 +2677,7 @@ msgstr "正方形を開くか、メニューボタンを選択する"
 msgid "Open another file"
 msgstr "別のファイルを開く"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:596
+#: lib/retro_hex_chat/dos/content/programming.ex:608
 #, elixir-autogen, elixir-format
 msgid "Open or create a database file"
 msgstr "データベースファイルを開くか、または作成する"
@@ -2728,12 +2717,12 @@ msgstr "組み込みヘルプを開きます(Enterキーを押します)"
 msgid "Open the calculator"
 msgstr "計算機を開く"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:153
+#: lib/retro_hex_chat/dos/content/programming.ex:161
 #, elixir-autogen, elixir-format
 msgid "Open the full-screen Free Pascal IDE instead"
 msgstr "フルスクリーンのフリーパスカルIDEを開く"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:202
+#: lib/retro_hex_chat/dos/content/programming.ex:214
 #, elixir-autogen, elixir-format
 msgid "Open the full-screen RHIDE editor instead"
 msgstr "フルスクリーンのRHIDEエディタを開く"
@@ -2792,7 +2781,7 @@ msgstr "選択したメニューを開き、選択した項目を実行する"
 msgid "OpenGEM gives DOS a graphical desktop. You see disk drives as icons, open them into windows and start programs with the mouse. It works one program at a time."
 msgstr "OpenGEMはDOSにグラフィカルなデスクトップを与えます。 ディスクはアイコンとしてドライブし、ウィンドウを開き、マウスでプログラムを起動します。 一度に1つのプログラムを制作します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:760
+#: lib/retro_hex_chat/dos/content/programming.ex:772
 #, elixir-autogen, elixir-format
 msgid "Oscar Toledo G. wrote it in 2019, in three days, so people could assemble his boot sector games on real PC XT machines. NASM does not run on those old processors."
 msgstr "Oscar Toledo G.は3日間で2019年に書いたので、実際のPC XTマシンでブートセクタゲームを組み立てることができます。 NASM は、古いプロセッサーで動作しません。"
@@ -3096,12 +3085,12 @@ msgstr "前のページ / 次のページ"
 msgid "Program Manager Eternity, or PGME, is a program launcher. It shows menus of programs on the screen. You pick one and PGME starts it, then comes back when the program ends."
 msgstr "プログラム・マネージャーの冗長性、またはPGMEはプログラム・ランチャーです。 画面上のプログラムのメニューが表示されます。 1つとPGMEが始まり、プログラムが終了したときに戻ってきます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:354
+#: lib/retro_hex_chat/dos/content/programming.ex:366
 #, elixir-autogen, elixir-format
 msgid "Programs are plain text files, so you can also write them with EDIT."
 msgstr "プログラムはテキストファイルなので、EDITで書き込むこともできます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:214
+#: lib/retro_hex_chat/dos/content/programming.ex:226
 #, elixir-autogen, elixir-format
 msgid "Put -lm at the end of the line when your program uses math functions like sin or sqrt."
 msgstr "プログラムが罪やsqrtのような数学関数を使用するとき、 -lm を行末に置きます。"
@@ -3243,7 +3232,7 @@ msgstr "ウィンドウを終了するか、ウィンドウを閉じる"
 msgid "Quit; if the picture has changes it asks first"
 msgstr "引用; 絵が変更されている場合は、最初に尋ねます"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:535
+#: lib/retro_hex_chat/dos/content/programming.ex:547
 #, elixir-autogen, elixir-format
 msgid "REXX is a scripting language made to be easy for people new to programming. You write a script in a text file and run it with REXX. The SAY command shows text on the screen."
 msgstr "REXXは、新しいプログラミングが簡単にできるスクリプト言語です。 スクリプトをテキストファイルに書き、REXX で実行します。 SAY コマンドは画面上のテキストを表示します。"
@@ -3253,7 +3242,7 @@ msgstr "REXXは、新しいプログラミングが簡単にできるスクリ�
 msgid "RHIDE is a full-screen workplace for writing C and C++ programs with the DJGPP compiler. You edit your code in windows with coloured syntax, then compile, link and run it with one key. It has menus, a project manager and a built-in debugger."
 msgstr "RHIDEは、DJGPPコンパイラでCとC++プログラムを書くためのフルスクリーンの職場です。 ウィンドウのコードを色付きの構文で編集し、コンパイル、リンクして1つのキーで実行します。 メニュー、プロジェクトマネージャー、組み込みデバッガがあります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:495
+#: lib/retro_hex_chat/dos/content/programming.ex:507
 #, elixir-autogen, elixir-format
 msgid "Rapid Deployment Software released version 1.0 in July 1993. On DOS it was used for many action games with Sound Blaster sound. This PC has version 3.2, which adds the Lib2 library by Shian Lee to Euphoria 3.1.1."
 msgstr "急速な展開ソフトウェアは1993年7月に版1.0をリリースしました。 DOSでは、Sound Blasterサウンドで多くのアクションゲームに使われていました。 この PC はバージョン 3.2 で、Shian Lee から Euphoria 3.1.1 に Lib2 ライブラリを追加します。"
@@ -3289,7 +3278,7 @@ msgstr "やり直し"
 msgid "Redraw the screen"
 msgstr "画面を再描画する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:539
+#: lib/retro_hex_chat/dos/content/programming.ex:551
 #, elixir-autogen, elixir-format
 msgid "Regina is a free REXX interpreter by Anders Christensen. Mark Hessling has maintained it since 1993. This PC has version 3.97."
 msgstr "Reginaは、Anders Christensenによる無料のREXX通訳者です。 マーク・ヘスリングは、1993年以降も維持しています。 このPCはバージョン3.97を持っています。"
@@ -3314,16 +3303,16 @@ msgstr "1ターンの間残り"
 msgid "Rest to heal between fights, and run away from what you cannot beat."
 msgstr "戦いを癒すために休息し、ビートできないものから逃げる。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:157
-#: lib/retro_hex_chat/dos/content/programming.ex:206
-#: lib/retro_hex_chat/dos/content/programming.ex:294
-#: lib/retro_hex_chat/dos/content/programming.ex:386
-#: lib/retro_hex_chat/dos/content/programming.ex:513
-#: lib/retro_hex_chat/dos/content/programming.ex:557
-#: lib/retro_hex_chat/dos/content/programming.ex:648
-#: lib/retro_hex_chat/dos/content/programming.ex:694
-#: lib/retro_hex_chat/dos/content/programming.ex:737
-#: lib/retro_hex_chat/dos/content/programming.ex:778
+#: lib/retro_hex_chat/dos/content/programming.ex:165
+#: lib/retro_hex_chat/dos/content/programming.ex:218
+#: lib/retro_hex_chat/dos/content/programming.ex:306
+#: lib/retro_hex_chat/dos/content/programming.ex:398
+#: lib/retro_hex_chat/dos/content/programming.ex:525
+#: lib/retro_hex_chat/dos/content/programming.ex:569
+#: lib/retro_hex_chat/dos/content/programming.ex:660
+#: lib/retro_hex_chat/dos/content/programming.ex:706
+#: lib/retro_hex_chat/dos/content/programming.ex:749
+#: lib/retro_hex_chat/dos/content/programming.ex:790
 #: lib/retro_hex_chat/dos/content/tools.ex:424
 #, elixir-autogen, elixir-format
 msgid "Returns to the prompt by itself"
@@ -3360,59 +3349,59 @@ msgstr "ブロックを右に回転させる"
 msgid "Run ZMIY /? to see its options."
 msgstr "ZMIY /?を実行して、そのオプションを確認します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:509
+#: lib/retro_hex_chat/dos/content/programming.ex:521
 #, elixir-autogen, elixir-format
 msgid "Run a demo that times sorting methods"
 msgstr "時折ソート方法のデモを実行"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:334
+#: lib/retro_hex_chat/dos/content/programming.ex:346
 #, elixir-autogen, elixir-format
 msgid "Run a line, or store it if it starts with a number"
 msgstr "行を実行するか、番号で始まると保存します"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:462
+#: lib/retro_hex_chat/dos/content/programming.ex:474
 #, elixir-autogen, elixir-format
 msgid "Run a script file from the prompt"
 msgstr "プロンプトからスクリプトファイルを実行する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:507
+#: lib/retro_hex_chat/dos/content/programming.ex:519
 #, elixir-autogen, elixir-format
 msgid "Run it; EX adds .EX for you"
 msgstr "実行します。EX は .EX を追加します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:592
+#: lib/retro_hex_chat/dos/content/programming.ex:604
 #, elixir-autogen, elixir-format
 msgid "Run the command; SQL must end with ;"
 msgstr "コマンドを実行します。 SQL は ; で終わる必要があります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:459
+#: lib/retro_hex_chat/dos/content/programming.ex:471
 #, elixir-autogen, elixir-format
 msgid "Run the line you typed"
 msgstr "指定した行を実行します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:506
+#: lib/retro_hex_chat/dos/content/programming.ex:518
 #, elixir-autogen, elixir-format
 msgid "Run the program"
 msgstr "プログラムを実行する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:335
+#: lib/retro_hex_chat/dos/content/programming.ex:347
 #, elixir-autogen, elixir-format
 msgid "Run the program in memory"
 msgstr "メモリ内のプログラムを実行"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:151
-#: lib/retro_hex_chat/dos/content/programming.ex:198
-#: lib/retro_hex_chat/dos/content/programming.ex:288
-#: lib/retro_hex_chat/dos/content/programming.ex:380
-#: lib/retro_hex_chat/dos/content/programming.ex:643
-#: lib/retro_hex_chat/dos/content/programming.ex:689
-#: lib/retro_hex_chat/dos/content/programming.ex:732
-#: lib/retro_hex_chat/dos/content/programming.ex:772
+#: lib/retro_hex_chat/dos/content/programming.ex:159
+#: lib/retro_hex_chat/dos/content/programming.ex:210
+#: lib/retro_hex_chat/dos/content/programming.ex:300
+#: lib/retro_hex_chat/dos/content/programming.ex:392
+#: lib/retro_hex_chat/dos/content/programming.ex:655
+#: lib/retro_hex_chat/dos/content/programming.ex:701
+#: lib/retro_hex_chat/dos/content/programming.ex:744
+#: lib/retro_hex_chat/dos/content/programming.ex:784
 #, elixir-autogen, elixir-format
 msgid "Run the program you made"
 msgstr "あなたが作ったプログラムを実行します"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:550
+#: lib/retro_hex_chat/dos/content/programming.ex:562
 #, elixir-autogen, elixir-format
 msgid "Run the script"
 msgstr "スクリプトを実行する"
@@ -3422,7 +3411,7 @@ msgstr "スクリプトを実行する"
 msgid "SETEDIT is a powerful editor made for programmers, with windows, menus, syntax colors, macros and a built-in help reader. It was designed to feel like the Borland C++ IDE editor and supports many WordStar and CUA keys."
 msgstr "SETEDITは、Windows、メニュー、シンタックスカラー、マクロ、ビルトインヘルプリーダーなど、プログラマ向けに作られた強力なエディタです。 ボーランドC++ IDEエディタのように感じ、多くのWordStarとCUAキーをサポートしています。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:574
+#: lib/retro_hex_chat/dos/content/programming.ex:586
 #, elixir-autogen, elixir-format
 msgid "SQLite is a database in a single file. SQLITE3 gives you a prompt where you type SQL commands to create tables, add rows and ask questions about your data. Commands that start with a dot control the program itself."
 msgstr "SQLiteは単一のファイル内のデータベースです。 SQLITE3 は、SQL コマンドを入力すると、テーブルを作成したり、行を追加したり、データに関する質問をしたりすることができます。 プログラム自体を制御する点で始まるコマンド。"
@@ -3479,7 +3468,7 @@ msgstr "必要に応じて保存して終了"
 msgid "Save the changes"
 msgstr "変更を保存"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:597
+#: lib/retro_hex_chat/dos/content/programming.ex:609
 #, elixir-autogen, elixir-format
 msgid "Save the database in memory to a file"
 msgstr "メモリ内のデータベースをファイルに保存する"
@@ -3518,7 +3507,7 @@ msgstr "ゲームを保存して終了"
 msgid "Save the game and leave"
 msgstr "ゲームの保存と退去"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:338
+#: lib/retro_hex_chat/dos/content/programming.ex:350
 #, elixir-autogen, elixir-format
 msgid "Save the program as a text file"
 msgstr "プログラムをテキストファイルとして保存する"
@@ -3649,7 +3638,7 @@ msgstr "全画像のシフト"
 msgid "Show all keys"
 msgstr "すべてのキーを表示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:553
+#: lib/retro_hex_chat/dos/content/programming.ex:565
 #, elixir-autogen, elixir-format
 msgid "Show error messages in another language (see tips)"
 msgstr "別の言語でエラーメッセージを表示する(ヒントを参照)"
@@ -3659,7 +3648,7 @@ msgstr "別の言語でエラーメッセージを表示する(ヒントを参�
 msgid "Show help"
 msgstr "ヘルプを表示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:340
+#: lib/retro_hex_chat/dos/content/programming.ex:352
 #, elixir-autogen, elixir-format
 msgid "Show help for a command or function"
 msgstr "コマンドや関数のヘルプを表示する"
@@ -3669,7 +3658,7 @@ msgstr "コマンドや関数のヘルプを表示する"
 msgid "Show help for the current window"
 msgstr "現在のウィンドウのヘルプを表示する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:595
+#: lib/retro_hex_chat/dos/content/programming.ex:607
 #, elixir-autogen, elixir-format
 msgid "Show how the tables are made"
 msgstr "テーブルが作られる方法を示す"
@@ -3679,7 +3668,7 @@ msgstr "テーブルが作られる方法を示す"
 msgid "Show or hide the info zone"
 msgstr "情報ゾーンを表示または非表示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:460
+#: lib/retro_hex_chat/dos/content/programming.ex:472
 #, elixir-autogen, elixir-format
 msgid "Show text on the screen"
 msgstr "画面にテキストを表示"
@@ -3720,13 +3709,13 @@ msgstr "キーのリストを表示"
 msgid "Show the move the computer expects"
 msgstr "Show the move the computer expects"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:644
-#: lib/retro_hex_chat/dos/content/programming.ex:733
+#: lib/retro_hex_chat/dos/content/programming.ex:656
+#: lib/retro_hex_chat/dos/content/programming.ex:745
 #, elixir-autogen, elixir-format
 msgid "Show the options"
 msgstr "オプションを表示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:336
+#: lib/retro_hex_chat/dos/content/programming.ex:348
 #, elixir-autogen, elixir-format
 msgid "Show the program lines"
 msgstr "プログラムラインを表示する"
@@ -3751,7 +3740,7 @@ msgstr "結果を表示する"
 msgid "Show the screen your program left behind"
 msgstr "プログラムが残っている画面を表示する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:382
+#: lib/retro_hex_chat/dos/content/programming.ex:394
 #, elixir-autogen, elixir-format
 msgid "Show the source after the preprocessor"
 msgstr "プリプロセッサー後にソースを表示する"
@@ -3811,7 +3800,7 @@ msgstr "スクエアルート"
 msgid "Start Insert mode to type text"
 msgstr "Insert モードを起動してテキストを入力する"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:741
+#: lib/retro_hex_chat/dos/content/programming.ex:753
 #, elixir-autogen, elixir-format
 msgid "Start a .COM source with .model tiny, .code and org 100h, and end it with end start."
 msgstr ".COM ソースを .model の小さな .code と org 100h で起動し、最後に起動します。"
@@ -3852,7 +3841,7 @@ msgstr "選択したプログラムを開始する"
 msgid "Start, and continue past story screens"
 msgstr "スタートし、過去のストーリー画面を継続"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:613
+#: lib/retro_hex_chat/dos/content/programming.ex:625
 #, elixir-autogen, elixir-format
 msgid "Started with no file name, the database lives only in memory and is gone when you quit."
 msgstr "ファイル名が無くなり、データベースはメモリにしか住んでおり、終了時になくなってしまった。"
@@ -3947,7 +3936,7 @@ msgstr "最後の移動を取り戻す"
 msgid "Tap Alt alone to reach the menu bar, press Enter to open File, then X for Exit"
 msgstr "[Alt] をタップしてメニューバーにアクセスし、[Enter] を押して、[File] を開きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:320
+#: lib/retro_hex_chat/dos/content/programming.ex:332
 #, elixir-autogen, elixir-format
 msgid "Ted A. Campbell released version 2.10 in 1993. Jon B. Volkoff, Paul Edwards and Howard Wulf extended it later. It follows the ANSI Minimal BASIC standard and can imitate many classic BASIC dialects."
 msgstr "Ted A. Campbellは1993年にバージョン2.10をリリースしました。 Jon B. Volkoff, Paul Edwards と Howard Wulf がリリースされました。 ANSI Minimal BASIC規格に準拠し、多くの古典的なBASICの文字盤を模倣できます。"
@@ -3967,7 +3956,7 @@ msgstr "テキストモードのTetris、初期ニンテンドーゲームに近
 msgid "Text files such as .TXT and .BAT open in a built-in viewer when you double-click them."
 msgstr ".TXT や .BAT などのテキストファイルをダブルクリックすると、ビルトインビューアで開きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:525
+#: lib/retro_hex_chat/dos/content/programming.ex:537
 #, elixir-autogen, elixir-format
 msgid "The DEMO folder has small programs to read and run."
 msgstr "DEMOフォルダには、読み、実行する小さなプログラムがあります。"
@@ -3997,7 +3986,7 @@ msgstr "ファイルメニューには、実行、コピー、移動、削除、
 msgid "The Free Pascal IDE is a full-screen workplace for the Pascal language. You type your program in an editor window with coloured code, then compile and run it with one key. It also has menus, a debugger and a window for the compiler's messages."
 msgstr "フリーパスカルIDEは、パスカル言語のフルスクリーンの職場です。 エディタウィンドウに色付きのコードを入力し、コンパイルして1つのキーで実行します。 メニュー、デバッガ、コンパイラのメッセージのウィンドウもあります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:180
+#: lib/retro_hex_chat/dos/content/programming.ex:188
 #, elixir-autogen, elixir-format
 msgid "The GNU C and C++ compiler for DOS"
 msgstr "DOS用のGNU CとC++コンパイラ"
@@ -4012,7 +4001,7 @@ msgstr "ヘルプメニューには、すべてのショートカットでキー
 msgid "The Mistral Report: Invisible Affairs is a turn-based spy role-playing game. You visit hideouts in cities across Europe, explore them in a 3D view, avoid being seen, free captured agents and collect clues that lead to the next mission."
 msgstr "ミストラルレポート:見えない問題は、ターンベースのスパイロールプレイングゲームです。 ヨーロッパの都市の隠れ家を訪問し、3Dビューでそれらを探索し、見ているのを避け、無料のキャプチャエージェントと次のミッションにつながる手掛かりを集めます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:625
+#: lib/retro_hex_chat/dos/content/programming.ex:637
 #, elixir-autogen, elixir-format
 msgid "The Netwide Assembler for x86 machine code"
 msgstr "x86の機械コードのためのNetwideのアセンブリ"
@@ -4032,12 +4021,12 @@ msgstr "オプションメニューには色があり、外観を変更します
 msgid "The Options menu has Enter DOS Commands, to run a command without leaving the desktop."
 msgstr "[オプション] メニューには、DOS コマンドを入力し、デスクトップを離れることなくコマンドを実行します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:578
+#: lib/retro_hex_chat/dos/content/programming.ex:590
 #, elixir-autogen, elixir-format
 msgid "The SQLite project started in May 2000. Its source code is in the public domain, and it is the most widely deployed database in the world. This PC has version 3.46.1."
 msgstr "SQLiteプロジェクトは2000年5月に始まりました。 そのソースコードはパブリックドメインにあり、世界で最も広く展開されているデータベースです。 このPCはバージョン3.46.1を持っています。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:790
+#: lib/retro_hex_chat/dos/content/programming.ex:806
 #, elixir-autogen, elixir-format
 msgid "The TEST folder has the sources of boot sector games such as INVADERS.ASM and ROGUE.ASM."
 msgstr "TESTフォルダには、INVADERS.ASMやROGUEなどのブートセクタゲームのソースがあります。 お問い合わせ"
@@ -4077,7 +4066,7 @@ msgstr "一番下の行は、各関数のキーが何をするかを示してい
 msgid "The classic Pong table tennis game"
 msgstr "クラシックポン卓球ゲーム"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:165
+#: lib/retro_hex_chat/dos/content/programming.ex:173
 #, elixir-autogen, elixir-format
 msgid "The compiler and its IDE use the same language. FP is easier for longer programs."
 msgstr "コンパイラとIDEは同じ言語を使用します。 FPはより長いプログラムのために容易です。"
@@ -4087,7 +4076,7 @@ msgstr "コンパイラとIDEは同じ言語を使用します。 FPはより長
 msgid "The computer plays poorly, so it is a good first opponent."
 msgstr "コンピュータは貧しいので、それは良い最初の相手です。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:299
+#: lib/retro_hex_chat/dos/content/programming.ex:311
 #, elixir-autogen, elixir-format
 msgid "The examples folder has many small programs. Copy one and compile it to learn."
 msgstr "サンプルフォルダには多くの小さなプログラムがあります。 コピーして、それをコンパイルして学習します。"
@@ -4117,7 +4106,7 @@ msgstr "初めて、Freemacs は .ED ファイルをビルドするかどうか�
 msgid "The first time, a Setup window shows its settings. Press Enter to accept them."
 msgstr "The first time, a Setup window shows its settings. Press Enter to accept them."
 
-#: lib/retro_hex_chat/dos/content/programming.ex:673
+#: lib/retro_hex_chat/dos/content/programming.ex:685
 #, elixir-autogen, elixir-format
 msgid "The flat assembler, or FASM, turns assembly language into a program. With no format line in the source it writes a flat binary file, which is what a DOS .COM program is. It makes several passes to keep the machine code small."
 msgstr "フラットアセンブラ、またはFASMは、アセンブリ言語をプログラムに変えます。 DOS .COM プログラムが何であるかであるソースのフォーマット ラインが平らなバイナリ ファイルを書きません。 それは機械コードを小さい保つために複数のパスを作ります。"
@@ -4162,7 +4151,7 @@ msgstr "左右のマウスボタンは、ツールボタンでも、さまざま
 msgid "The mouse gives finer control than the arrow keys."
 msgstr "マウスは矢印キーよりも細かい制御を与えます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:517
+#: lib/retro_hex_chat/dos/content/programming.ex:529
 #, elixir-autogen, elixir-format
 msgid "The name stands for End User Programming with Hierarchical Objects for Robust Interpreted Applications."
 msgstr "名前は、ロバスト解釈アプリケーション用の階層オブジェクトを使用してエンドユーザープログラミングを意味します。"
@@ -4227,7 +4216,7 @@ msgstr "一時停止キーはありません。 停止したい時にのみ Esc 
 msgid "This DOS version is for small files of up to about 32 KB."
 msgstr "このDOSバージョンは、最大32 KBの小さなファイルです。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:186
+#: lib/retro_hex_chat/dos/content/programming.ex:194
 #, elixir-autogen, elixir-format
 msgid "This is DJGPP, a port of the GNU tools to DOS started by DJ Delorie; the DJ in the name comes from him. A group of volunteers maintains it. This PC has GCC 4.7.1."
 msgstr "これはDJGPPです, DOSにGNUツールのポートがDJ Delorieによって始まりました; 名前のDJは彼から来ます. ボランティアグループが維持します。 このPCはGCC 4.7.1を持っています。"
@@ -4237,7 +4226,7 @@ msgstr "これはDJGPPです, DOSにGNUツールのポートがDJ Delorieによ�
 msgid "Thomas Colcombet invented the rules while working on shortest path algorithms. Christian Mauduit, known as U-Foot, wrote the later versions between 1998 and 2007. This is version 5.6.4. Up to six teams can play, and the game is made for many players."
 msgstr "Thomas Colcombetは、最も短いパスアルゴリズムで作業中にルールを発明しました。 U-Foot として知られるChristian Mauduit は、1998 年から 2007 年の間に後続版を書きました。 バージョン 5.6.4 です。 6チームまでプレイでき、多くのプレイヤーにゲームが作られています。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:756
+#: lib/retro_hex_chat/dos/content/programming.ex:768
 #, elixir-autogen, elixir-format
 msgid "TinyASM is a small assembler for 8086 and 8088 programs. It reads the same syntax as NASM for the features it has, and it can make .COM programs. It is small enough to run on an original PC XT."
 msgstr "TinyASMは8086および8088のプログラムのための小さいコンパクサです。 同じ構文をNASMと読み、.COMプログラムを作ることができます。 元のPC XTで実行するのに十分小さいです。"
@@ -4247,7 +4236,7 @@ msgstr "TinyASMは8086および8088のプログラムのための小さいコン
 msgid "To leave, use the File menu at the top: Quit takes you back to the prompt."
 msgstr "残すには、ファイルメニューをトップで使用してください。 Quit はプロンプトに戻ります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:655
+#: lib/retro_hex_chat/dos/content/programming.ex:667
 #, elixir-autogen, elixir-format
 msgid "To print text, put the address in DX, 9 in AH, and call int 21h. End the text with $."
 msgstr "テキストを印刷するには、アドレスをDX、AHで9、int21hを呼び出します。 $ でテキストを終了します。"
@@ -4257,7 +4246,7 @@ msgstr "テキストを印刷するには、アドレスをDX、AHで9、int21h�
 msgid "To promote a pawn, add the new piece letter, such as e7e8q."
 msgstr "e7e8qなどの新しいピースレターを追加してください。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:677
+#: lib/retro_hex_chat/dos/content/programming.ex:689
 #, elixir-autogen, elixir-format
 msgid "Tomasz Grysztar wrote it. FASM is written in its own language and assembles itself, and its full source code is included. It runs on DOS, Windows and Linux."
 msgstr "Tomasz Grysztarさんが書いた。 FASMは独自の言語で書かれており、それ自体を組み立て、そのソースコードは含まれています。 DOS、Windows、Linuxで動作します。"
@@ -4272,12 +4261,12 @@ msgstr "F2 を使用して、同じファイルでビューモードを実行し
 msgid "Try to surround the other team. It works well."
 msgstr "他のチームを囲んでみてください。 それはよく働きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:348
+#: lib/retro_hex_chat/dos/content/programming.ex:360
 #, elixir-autogen, elixir-format
 msgid "Try: 10 FOR I = 1 TO 5, then 20 PRINT I, then 30 NEXT I, then RUN."
 msgstr "試してみる: 10 FOR I = 1〜5、それから20PRINT I、その後30 NEXT I、その後RUN。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:609
+#: lib/retro_hex_chat/dos/content/programming.ex:621
 #, elixir-autogen, elixir-format
 msgid "Try: CREATE TABLE t(name); INSERT INTO t VALUES('Ann'); SELECT * FROM t;"
 msgstr "試してみる: TABLE t(名前); t VALUES('Ann'); 選択 * t;"
@@ -4329,7 +4318,7 @@ msgstr "波の効果をオン/オフにして下さい"
 msgid "Turn up"
 msgstr "ターンダウン"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:133
+#: lib/retro_hex_chat/dos/content/programming.ex:141
 #, elixir-autogen, elixir-format
 msgid "Turns a Pascal program into a DOS program"
 msgstr "パスカルプログラムをDOSプログラムに変換"
@@ -4349,7 +4338,7 @@ msgstr "CHESS.LST ファイルにゲームを書き込む 'list' を入力しま
 msgid "Type 'reverse' to turn the board around."
 msgstr "ボードを回す「逆」を入力します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:602
+#: lib/retro_hex_chat/dos/content/programming.ex:614
 #, elixir-autogen, elixir-format
 msgid "Type .quit and press Enter"
 msgstr ".quit と Enter を押します。"
@@ -4374,7 +4363,7 @@ msgstr "Type FOXTYPE /? to see the about screen."
 msgid "Type QUIT and press Enter to return to the prompt"
 msgstr "QUIT と Enter を押してプロンプトに戻ります"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:345
+#: lib/retro_hex_chat/dos/content/programming.ex:357
 #, elixir-autogen, elixir-format
 msgid "Type SYSTEM (or QUIT) and press Enter"
 msgstr "タイプ システム(またはQUIT)および出版物の入て下さい"
@@ -4384,12 +4373,12 @@ msgstr "タイプ システム(またはQUIT)および出版物の入て下さ�
 msgid "Type a number"
 msgstr "番号を入力してください"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:461
+#: lib/retro_hex_chat/dos/content/programming.ex:473
 #, elixir-autogen, elixir-format
 msgid "Type an expression to see its value"
 msgstr "値を見る式を入力します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:467
+#: lib/retro_hex_chat/dos/content/programming.ex:479
 #, elixir-autogen, elixir-format
 msgid "Type os.exit() and press Enter"
 msgstr "タイプ os.exit () および出版物 Enter"
@@ -4444,7 +4433,7 @@ msgstr "ブロックをマークする"
 msgid "Unpack the selected files"
 msgstr "選択したファイルを解凍"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:213
+#: lib/retro_hex_chat/dos/content/programming.ex:225
 #, elixir-autogen, elixir-format
 msgid "Use -o to name the program file, and end the name with .EXE."
 msgstr "-o を使ってプログラムファイルの名前をつけ、.EXE で名前を終わらせます。"
@@ -4559,12 +4548,7 @@ msgstr "(検索)"
 msgid "With MOD, negative numbers can give a different answer than other calculators. The author explains this is a valid method."
 msgstr "MODでは、負の数字は他の計算機よりも異なる応答を与えることができます。 著者はこれが有効な方法であることを記述します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:106
-#, elixir-autogen, elixir-format
-msgid "With no project, RHIDE names the program after the one open source file, for example HELLO.C makes HELLO.EXE."
-msgstr "With no project, RHIDE names the program after the one open source file, for example HELLO.C makes HELLO.EXE."
-
-#: lib/retro_hex_chat/dos/content/programming.ex:740
+#: lib/retro_hex_chat/dos/content/programming.ex:752
 #, elixir-autogen, elixir-format
 msgid "With only -bin, the output is HELLO.BIN. Use -Fo to name it .COM."
 msgstr "-bin だけを使って出力は HELLO.BIN です。 -Fo を使って .COM と名付けます。"
@@ -4574,12 +4558,12 @@ msgstr "-bin だけを使って出力は HELLO.BIN です。 -Fo を使って .C
 msgid "With the mouse, point at File at the top left and click Quit"
 msgstr "マウスで、左上にあるファイルをタップし、[終了]をクリックします。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:746
+#: lib/retro_hex_chat/dos/content/programming.ex:758
 #, elixir-autogen, elixir-format
 msgid "Without -bin, JWasm makes an .OBJ file for a linker."
 msgstr "-bin がなければ、JWasm は .OBJ ファイルをリンカにします。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:660
+#: lib/retro_hex_chat/dos/content/programming.ex:672
 #, elixir-autogen, elixir-format
 msgid "Without -o, the bin format names the output after the source with no extension."
 msgstr "-o がなければ、 bin は拡張子のないソースの後に出力をフォーマットします。"
@@ -4594,29 +4578,29 @@ msgstr "ファイル名がなければ、TDEはヘルプを表示し、ファイ
 msgid "Write full sentences, such as 'I feel tired' or 'I want a holiday'."
 msgstr "「疲れを感じる」や「休日をしたい」など、全文を書きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:474
+#: lib/retro_hex_chat/dos/content/programming.ex:486
 #, elixir-autogen, elixir-format
 msgid "Write longer scripts with EDIT HELLO.LUA, then run them with LUA HELLO.LUA."
 msgstr "長いスクリプトをEDIT HELLO.LUAで書き、LUA HELLO.LUAで実行します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:505
+#: lib/retro_hex_chat/dos/content/programming.ex:517
 #, elixir-autogen, elixir-format
 msgid "Write or change the program"
 msgstr "プログラムの書き込みまたは変更"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:549
+#: lib/retro_hex_chat/dos/content/programming.ex:561
 #, elixir-autogen, elixir-format
 msgid "Write or change the script"
 msgstr "スクリプトの書き込みまたは変更"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:149
-#: lib/retro_hex_chat/dos/content/programming.ex:196
-#: lib/retro_hex_chat/dos/content/programming.ex:286
-#: lib/retro_hex_chat/dos/content/programming.ex:378
-#: lib/retro_hex_chat/dos/content/programming.ex:641
-#: lib/retro_hex_chat/dos/content/programming.ex:687
-#: lib/retro_hex_chat/dos/content/programming.ex:730
-#: lib/retro_hex_chat/dos/content/programming.ex:770
+#: lib/retro_hex_chat/dos/content/programming.ex:157
+#: lib/retro_hex_chat/dos/content/programming.ex:208
+#: lib/retro_hex_chat/dos/content/programming.ex:298
+#: lib/retro_hex_chat/dos/content/programming.ex:390
+#: lib/retro_hex_chat/dos/content/programming.ex:653
+#: lib/retro_hex_chat/dos/content/programming.ex:699
+#: lib/retro_hex_chat/dos/content/programming.ex:742
+#: lib/retro_hex_chat/dos/content/programming.ex:782
 #, elixir-autogen, elixir-format
 msgid "Write or change the source file"
 msgstr "ソースファイルを書き込みまたは変更する"
@@ -4876,7 +4860,7 @@ msgstr "あなたが見つけたすべてを実行します。 多くの回答�
 msgid "End the game"
 msgstr "ゲームを終了"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:248
+#: lib/retro_hex_chat/dos/content/programming.ex:260
 #, elixir-autogen, elixir-format
 msgid "Erase the program in memory"
 msgstr "メモリ内のプログラムを消去する"
@@ -4907,7 +4891,7 @@ msgstr "何かを密接に調べる"
 msgid "Fast monsters cost three gems, slow ones only one."
 msgstr "速いモンスターは3つの宝石を費やし、1つだけ遅くします。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:231
+#: lib/retro_hex_chat/dos/content/programming.ex:243
 #, elixir-autogen, elixir-format
 msgid "GW-BASIC is the BASIC that millions of people met first on an IBM-compatible PC. You type numbered lines like 10 PRINT \"HELLO\", then RUN them. It draws with SCREEN, LINE and CIRCLE, plays tunes with PLAY and SOUND, and many books and magazines printed games for it."
 msgstr "GW-BASIC is the BASIC that millions of people met first on an IBM-compatible PC. You type numbered lines like 10 PRINT \"HELLO\", then RUN them. It draws with SCREEN, LINE and CIRCLE, plays tunes with PLAY and SOUND, and many books and magazines printed games for it."
@@ -4942,7 +4926,7 @@ msgstr "ZZTでは、テキスト文字で描かれた世界の中で笑顔の顔
 msgid "It asks two questions first: press Y for a color screen and 1 for one disk drive. Then press a key twice."
 msgstr "まずは2つの質問をします。カラー画面と1つのディスクドライブでYを押します。 キーを2回押します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:242
+#: lib/retro_hex_chat/dos/content/programming.ex:254
 #, elixir-autogen, elixir-format
 msgid "It shows Ok when it is ready for your program."
 msgstr "プログラムの準備ができたらOKが表示されます。"
@@ -4957,12 +4941,12 @@ msgstr "期間またはTHEN:EASTでコマンドに参加してください。 �
 msgid "Keep an eye on hunger and cold. DIAGNOSE tells you how you are doing."
 msgstr "飢餓や風邪に目を向けてください。 DIAGNOSEは、あなたが何をしているかを教えてくれます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:245
+#: lib/retro_hex_chat/dos/content/programming.ex:257
 #, elixir-autogen, elixir-format
 msgid "LIST: show your program"
 msgstr "リスト: プログラムを表示"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:249
+#: lib/retro_hex_chat/dos/content/programming.ex:261
 #, elixir-autogen, elixir-format
 msgid "Leave GW-BASIC"
 msgstr "GW-BASICを離れる"
@@ -4991,7 +4975,7 @@ msgstr "あなたが運ぶもののリスト"
 msgid "Look around again"
 msgstr "再び見る"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:235
+#: lib/retro_hex_chat/dos/content/programming.ex:247
 #, elixir-autogen, elixir-format
 msgid "Microsoft shipped GW-BASIC with MS-DOS from 1983 and released its source code under the MIT License in 2020. This copy is built from that source by TK Chia."
 msgstr "Microsoft は 1983 年から MS-DOS で GW-BASIC を出荷し、2020 年に MIT ライセンスの下でソースコードをリリースしました。 このコピーはTK Chiaのソースから作られています。"
@@ -5001,7 +4985,7 @@ msgstr "Microsoft は 1983 年から MS-DOS で GW-BASIC を出荷し、2020 年
 msgid "Never walk into a dark place without a light."
 msgstr "光のない暗い場所に歩いていません。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:262
+#: lib/retro_hex_chat/dos/content/programming.ex:274
 #, elixir-autogen, elixir-format
 msgid "Number your lines by tens, so you can add lines between them later."
 msgstr "Number your lines by tens, so you can add lines between them later."
@@ -5011,7 +4995,7 @@ msgstr "Number your lines by tens, so you can add lines between them later."
 msgid "Open the board editor, at the title screen"
 msgstr "タイトル画面でボードエディタを開きます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:261
+#: lib/retro_hex_chat/dos/content/programming.ex:273
 #, elixir-autogen, elixir-format
 msgid "PLAY \"CDEFGAB\" plays a scale on the PC speaker."
 msgstr "「CDEFGAB」はPCスピーカーのスケールを再生します。"
@@ -5061,7 +5045,7 @@ msgstr "Qを押すと、Yは確認します"
 msgid "Proving Grounds is the gentlest of the three worlds."
 msgstr "プロビング・グラウンドは3つの世界の最も穏やかなです。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:246
+#: lib/retro_hex_chat/dos/content/programming.ex:258
 #, elixir-autogen, elixir-format
 msgid "RUN: start your program"
 msgstr "RUN: プログラムを開始"
@@ -5081,7 +5065,7 @@ msgstr "タイトル画面で紹介を読む"
 msgid "Robert Alan Koeneke wrote Moria in 1983 at the University of Oklahoma, inspired by Tolkien. James E. Wilson rewrote it as Umoria, and David Grabiner kept it going. All its authors agreed to release it under the GNU GPL in 2008."
 msgstr "ロバート・アラン・コエンケは、1983年にオクラホマ大学でモリアを書いた。 James E. Wilson は Umoria として書き出し、David Grabiner はそれを行ないました。 2008年にGNU GPLの下でリリースすることに同意したすべての著者。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:260
+#: lib/retro_hex_chat/dos/content/programming.ex:272
 #, elixir-autogen, elixir-format
 msgid "SCREEN 1 then CIRCLE (160,100),50 draws a circle."
 msgstr "SCREEN 1、CIRCLE(160,100)、50は円を描く。"
@@ -5127,7 +5111,7 @@ msgstr "スコアを表示する"
 msgid "Start with the Town of ZZT: it is the original adventure."
 msgstr "ZZTの街からスタート:元の冒険です。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:247
+#: lib/retro_hex_chat/dos/content/programming.ex:259
 #, elixir-autogen, elixir-format
 msgid "Stop a running program (the Ctrl+Break of this PC)"
 msgstr "実行プログラムの停止(このPCのCtrl+Break)"
@@ -5157,7 +5141,7 @@ msgstr "名前を最初に入力することによって誰かに話します。
 msgid "Teleport to a random place"
 msgstr "ランダムな場所への通信"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:229
+#: lib/retro_hex_chat/dos/content/programming.ex:241
 #, elixir-autogen, elixir-format
 msgid "The BASIC that came with the PCs of the 1980s"
 msgstr "1980年代のPCに来たBASIC"
@@ -5217,7 +5201,7 @@ msgstr "スクロールをタッチして、それを読んで、人々を話し
 msgid "Touch every new object once: a line at the bottom tells you what it is."
 msgstr "すべての新しいオブジェクトを一度タッチ:一番下の行は、それが何であるかを教えてくれます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:256
+#: lib/retro_hex_chat/dos/content/programming.ex:268
 #, elixir-autogen, elixir-format
 msgid "Try 10 PRINT \"HELLO\" then 20 GOTO 10, then RUN. Ctrl+Shift+B stops it."
 msgstr "10 PRINT \"HELLO\" を 20 GOTO 10 にしてから、RUN をお試しください。 Ctrl+Shift+B は停止します。"
@@ -5242,7 +5226,7 @@ msgstr "タイプ QUIT、保存をスキップするために N を押して下�
 msgid "Type QUIT, then Y to confirm"
 msgstr "タイプ QUIT、確認するY"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:253
+#: lib/retro_hex_chat/dos/content/programming.ex:265
 #, elixir-autogen, elixir-format
 msgid "Type SYSTEM and press Enter"
 msgstr "タイプ システムおよび出版物 Enter"
@@ -5388,7 +5372,7 @@ msgstr "武器を交換し、忍者ロープを投げます。"
 msgid "Choose a weapon"
 msgstr "武器を選ぶ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:421
+#: lib/retro_hex_chat/dos/content/programming.ex:433
 #, elixir-autogen, elixir-format
 msgid "Clear the screen and bring the turtle home"
 msgstr "スクリーンを取り除き、カメの家を持って下さい"
@@ -5470,7 +5454,7 @@ msgstr "プルアップする前に、X で滑走路上で速度を得る。"
 msgid "Gold keys open gold doors and silver keys silver ones."
 msgstr "金のキーは金のドアおよび銀製のキーの銀製のものを開けます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:434
+#: lib/retro_hex_chat/dos/content/programming.ex:446
 #, elixir-autogen, elixir-format
 msgid "HELP lists every command, and HELP \"FD explains one."
 msgstr "HELP は全てのコマンドをリストし、HELP 「FD は 1 つを説明しています。"
@@ -5505,7 +5489,7 @@ msgstr "メニューで Esc を押して OS に QUIT に達すると、入力し
 msgid "Infra-red view at night"
 msgstr "夜の赤外線ビュー"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:414
+#: lib/retro_hex_chat/dos/content/programming.ex:426
 #, elixir-autogen, elixir-format
 msgid "It shows a question mark when it is ready for a command."
 msgstr "コマンドの準備ができたら問題マークが表示されます。"
@@ -5550,7 +5534,7 @@ msgstr "ケン・シルバーマンはティーンエイジャーとして書き
 msgid "Ken's Labyrinth is a first-person maze game: you walk through corridors, collect keys and coins, open doors and shoot the creatures that chase you. Soda and slot machines sell you power-ups, and there are three episodes to finish."
 msgstr "Ken's Labyrinthは1人目の迷路ゲームです。廊下を歩くと、鍵とコインを集め、ドアを開けて、あなたを追いかける生き物を撃ちます。 ソーダとスロットマシンがパワーアップを販売し、3つのエピソードがあります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:422
+#: lib/retro_hex_chat/dos/content/programming.ex:434
 #, elixir-autogen, elixir-format
 msgid "Leave Logo"
 msgstr "ロゴを残す"
@@ -5566,12 +5550,12 @@ msgstr "ゲームを離れる"
 msgid "Liero is a real-time duel between two worms in a cave you can dig through. Each worm swings a ninja rope, jumps and picks among dozens of weapons, from shotguns to mines, and the walls crumble under every blast. Two people share the keyboard."
 msgstr "Lieroは、あなたが掘ることができる洞窟内の2つのワーム間のリアルタイムのデュルです。 各ワームは忍者のロープを振ります, ジャンプし、武器の数十の間でピック, ショットガンから鉱山へ, すべてのブラストの下で壁が崩れ. 2人がキーボードを共有します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:420
+#: lib/retro_hex_chat/dos/content/programming.ex:432
 #, elixir-autogen, elixir-format
 msgid "Lift the pen or put it down"
 msgstr "ペンを持ち上げるか、またはそれを置きます"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:403
+#: lib/retro_hex_chat/dos/content/programming.ex:415
 #, elixir-autogen, elixir-format
 msgid "Logo is the language where you steer a turtle with commands like FORWARD 100 and RIGHT 90, and it draws as it goes. With REPEAT and your own procedures, squares become stars and spirals, and schools all over the world, Brazil included, taught children programming with it."
 msgstr "ロゴは FORWARD 100 や RIGHT 90 などのコマンドでタートルを操る言語で、そのまま描画します。 REPEATとあなた自身の手順で、正方形は星とスパイラルになり、世界中の学校、ブラジルは、それでプログラミング子供たちを教えました。"
@@ -5581,12 +5565,12 @@ msgstr "ロゴは FORWARD 100 や RIGHT 90 などのコマンドでタートル�
 msgid "Mattias and Andreas Brynervall and their friends at Brainchild Design made it in Sweden in 1998, and asked only for an e-mail in return. They encouraged everyone to share it."
 msgstr "1998年にスウェーデンで作られたBrainchild Designのマティアスとアンドレアス・ブリンナーベールとその友人は、メールの返信だけを求めた。 誰もが共有することを奨励します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:417
+#: lib/retro_hex_chat/dos/content/programming.ex:429
 #, elixir-autogen, elixir-format
 msgid "Move the turtle forward 50 steps"
 msgstr "亀を前進させる50ステップ"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:435
+#: lib/retro_hex_chat/dos/content/programming.ex:447
 #, elixir-autogen, elixir-format
 msgid "Nothing is saved when you close the tab, so copy what you write."
 msgstr "Nothing is saved when you close the tab, so copy what you write."
@@ -5702,7 +5686,7 @@ msgstr "鼻を抜くか、押し下げる"
 msgid "Read each briefing: it says which targets matter."
 msgstr "各ブリーフィングを読んでください: どのターゲットが重要であるかを言います。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:419
+#: lib/retro_hex_chat/dos/content/programming.ex:431
 #, elixir-autogen, elixir-format
 msgid "Repeat the commands in brackets"
 msgstr "括弧内のコマンドを繰り返します"
@@ -5727,7 +5711,7 @@ msgstr "混雑した道路をエスケープするためのアフターバーナ
 msgid "Scorched Earth is a turn-based artillery game: tanks sit on a hilly landscape, and on your turn you set the angle and power of your shot and fire. Wind, gravity and the terrain matter, and between rounds you spend your winnings on bigger weapons and shields."
 msgstr "Scorched Earthはターンベースのアーティレイゲームです:タンクは丘陵地に座り、あなたのターンでは、あなたのショットと火災の角度とパワーを設定します。 風力、重力、地形の問題、そしてあなたが大きな武器やシールドにあなたの賞金を費やすラウンドの間。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:407
+#: lib/retro_hex_chat/dos/content/programming.ex:419
 #, elixir-autogen, elixir-format
 msgid "Seymour Papert, Wally Feurzeig and Cynthia Solomon created Logo in 1967. Brian Harvey wrote Berkeley Logo at the University of California for his books on computer science, and released it under the GNU GPL."
 msgstr "1967年にロゴを制作したSeymour Papert、Wally Feurzeig、Cynthia Solomon。 ブライアン・ハーヴェイは、コンピュータサイエンスに関する書籍のカリフォルニア大学でBerkeley Logoを書いて、GNU GPLの下でリリースしました。"
@@ -5762,12 +5746,12 @@ msgstr "スピードアップまたは減速"
 msgid "Switch between guns and missiles"
 msgstr "Switch between guns and missiles"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:433
+#: lib/retro_hex_chat/dos/content/programming.ex:445
 #, elixir-autogen, elixir-format
 msgid "TO SQUARE, then the commands, then END teaches Logo a new word."
 msgstr "SQUARE、コマンド、ENDは新しい単語をロゴに教えます。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:401
+#: lib/retro_hex_chat/dos/content/programming.ex:413
 #, elixir-autogen, elixir-format
 msgid "Teach the turtle to draw: the language of school computer rooms"
 msgstr "描画する亀を教える:学校のコンピュータ部屋の言語"
@@ -5807,7 +5791,7 @@ msgstr "下部のレーダーストリップは、マップ全体とターゲッ
 msgid "Traffic Department 2192 is a top-down shooter with a story: you are a pilot of the city's police, flying a hover ship against a gang that has taken over the streets. Between missions, comic-style scenes move the story on, and each episode ends in a big battle."
 msgstr "Traffic Department 2192は物語のトップダウンシューターです:あなたは街の警察のパイロットです, ストリートを追い越したギャングに対してホバー船を飛んで. ミッションの間、コミックスタイルのシーンはストーリーを上に移動し、各エピソードは大きな戦いで終わります。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:429
+#: lib/retro_hex_chat/dos/content/programming.ex:441
 #, elixir-autogen, elixir-format
 msgid "Try REPEAT 36 [RT 10 REPEAT 4 [FD 90 RT 90]] for a flower of squares."
 msgstr "四角形の花のためのREPEAT 36 [RT 10 REPEAT 4 [FD 90 RT 90]]をお試しください。"
@@ -5817,7 +5801,7 @@ msgstr "四角形の花のためのREPEAT 36 [RT 10 REPEAT 4 [FD 90 RT 90]]を�
 msgid "Turn on Trace in the options to see where your shots go."
 msgstr "オプションでTraceをオンにして、ショットがどこにあるかを確認します。"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:418
+#: lib/retro_hex_chat/dos/content/programming.ex:430
 #, elixir-autogen, elixir-format
 msgid "Turn right 90 degrees (LT turns left)"
 msgstr "右折 90度(LT左折)"
@@ -5832,7 +5816,7 @@ msgstr "音をオンまたはオフにします"
 msgid "Two worms, a destructible cave and forty weapons"
 msgstr "2つのワーム、破壊的な洞窟と要塞の武器"
 
-#: lib/retro_hex_chat/dos/content/programming.ex:426
+#: lib/retro_hex_chat/dos/content/programming.ex:438
 #, elixir-autogen, elixir-format
 msgid "Type BYE and press Enter"
 msgstr "タイプ BYEおよび出版物 Enter"
@@ -6612,3 +6596,38 @@ msgstr "「Internal Applications」からファイルマネージャーを開き
 #, elixir-autogen, elixir-format
 msgid "On this PC, Run and starting a program from the File Manager freeze the PC: the simulated processor lacks a step FDTUI needs. To start a program, leave FDTUI and type its command."
 msgstr "この PC では、「Run」やファイルマネージャーからのプログラム起動を行うと PC がフリーズします。シミュレートされたプロセッサーに、FDTUI が必要とするステップが備わっていないためです。プログラムを起動するには、FDTUI を終了してコマンドを入力してください。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:793
+#, elixir-autogen, elixir-format
+msgid "A .COM program starts at address 0x100, so begin the source with org 0x100. Write hexadecimal numbers as 0x21, not 21h."
+msgstr ".COM プログラムはアドレス 0x100 から始まるため、ソースの先頭に org 0x100 と書きます。16 進数は 21h ではなく 0x21 の形式で書いてください。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:202
+#, elixir-autogen, elixir-format
+msgid "First write hello.c, for example with EDIT hello.c. Keep .c in small letters: GCC reads a name ending in a capital .C as C++."
+msgstr "まず hello.c を作成します。たとえば EDIT hello.c を使います。.c は小文字のままにしてください。GCC は大文字の .C で終わる名前を C++ として読み込みます。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:110
+#, elixir-autogen, elixir-format
+msgid "In a project window, press Ins to add a file such as hello.c, then Enter on it to edit it."
+msgstr "プロジェクトウィンドウで Ins を押すと hello.c などのファイルを追加でき、そのファイルで Enter を押すと編集できます。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:797
+#, elixir-autogen, elixir-format
+msgid "Put text in double quotes, as in msg: db \"Hello\", 13, 10, \"$\"."
+msgstr "テキストは、msg: db \"Hello\", 13, 10, \"$\" のように二重引用符で囲んで書きます。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:106
+#, elixir-autogen, elixir-format
+msgid "With no project, RHIDE names the program after the one open source file, for example hello.c makes hello.exe."
+msgstr "プロジェクトがない場合、RHIDE は開いている 1 つのソースファイルにちなんでプログラムに名前を付けます。たとえば hello.c からは hello.exe が作られます。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:126
+#, elixir-autogen, elixir-format
+msgid "After Alt+X, RHIDE's menu bar and status line stay on the screen. Type CLS to clear it."
+msgstr "Alt+X の後も、RHIDE のメニューバーとステータスラインは画面に表示されたままです。CLS と入力すると画面をクリアできます。"
+
+#: lib/retro_hex_chat/dos/content/programming.ex:122
+#, elixir-autogen, elixir-format
+msgid "If Ctrl+F9 builds the program but does not run it, press Ctrl+F9 again: with nothing left to build, it runs."
+msgstr "Ctrl+F9 でプログラムはビルドされても実行されない場合は、もう一度 Ctrl+F9 を押してください。ビルドするものが残っていなければ、実行されます。"

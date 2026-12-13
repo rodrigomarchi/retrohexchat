@@ -45,6 +45,11 @@ const SCAN: Record<string, [number, boolean]> = {};
 "!@#$%^&*()_+".split("").forEach((k, i) => (SCAN[k] = [0x02 + i, true]));
 Object.assign(SCAN, {
   ":": [0x27, true],
+  "{": [0x1a, true],
+  "}": [0x1b, true],
+  "|": [0x2b, true],
+  "~": [0x29, true],
+  "`": [0x29, false],
   '"': [0x28, true],
   "<": [0x33, true],
   ">": [0x34, true],
@@ -76,6 +81,31 @@ export async function typeOnPc(page: Page, text: string, gapMs = 40) {
   }
 }
 
+const SHIFT_HOLD_MS = 150;
+
+/**
+ * Text typed with the page's own keyboard, as a phone's keyboard types (one
+ * character apart, slowly enough to film). Playwright types a symbol on a
+ * shifted key, such as _, without Shift; a phone's keyboard sends Shift with
+ * it, and so does this.
+ */
+export async function typeOnPhone(page: Page, text: string, gapMs = 80) {
+  const SHIFTED: Record<string, string> = { _: "Minus" };
+  for (const ch of text) {
+    if (SHIFTED[ch]) {
+      // The PC takes key bytes a gap apart: Shift is held long enough to
+      // reach it before the key, and let go only after.
+      await page.keyboard.down("Shift");
+      await page.waitForTimeout(SHIFT_HOLD_MS);
+      await page.keyboard.press(SHIFTED[ch]);
+      await page.waitForTimeout(SHIFT_HOLD_MS);
+      await page.keyboard.up("Shift");
+    } else if (ch === "\n") await page.keyboard.press("Enter");
+    else await page.keyboard.type(ch);
+    await page.waitForTimeout(gapMs);
+  }
+}
+
 const KEYS: Record<string, number[]> = {
   Enter: [0x1c, 0x9c],
   Escape: [0x01, 0x81],
@@ -87,8 +117,11 @@ const KEYS: Record<string, number[]> = {
   F2: [0x3c, 0xbc],
   F3: [0x3d, 0xbd],
   F6: [0x40, 0xc0],
+  F9: [0x43, 0xc3],
   F10: [0x44, 0xc4],
   Alt: [0x38, 0xb8],
+  "Ctrl+F9": [0x1d, 0x43, 0xc3, 0x9d],
+  "Alt+F5": [0x38, 0x3f, 0xbf, 0xb8],
   "Alt+X": [0x38, 0x2d, 0xad, 0xb8],
   "Alt+Q": [0x38, 0x10, 0x90, 0xb8],
   "Alt+F": [0x38, 0x21, 0xa1, 0xb8],
