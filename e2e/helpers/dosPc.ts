@@ -401,3 +401,70 @@ export async function aimInGraphics(
     await page.waitForTimeout(250);
   }
 }
+
+/**
+ * The shares of the graphics picture in stone greys and in warm straw and
+ * torch colours (red well above green, little blue). Lure of the Temptress's
+ * dungeon cell has both (about 0.13 and 0.02); its logos and story pages lack
+ * the stone.
+ */
+export function stoneAndStrawOnPc(
+  page: Page,
+): Promise<{ grey: number; warm: number }> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector(
+      "#screen_container canvas",
+    ) as HTMLCanvasElement;
+    const { data } = canvas
+      .getContext("2d")!
+      .getImageData(0, 0, canvas.width, canvas.height);
+    let grey = 0;
+    let warm = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+      if (r > 120 && r > g + 40 && g > 50 && b < 70) warm++;
+      else if (
+        Math.abs(r - g) < 12 &&
+        Math.abs(g - b) < 12 &&
+        r > 40 &&
+        r < 170
+      )
+        grey++;
+    }
+    const n = data.length / 4;
+    return { grey: grey / n, warm: warm / n };
+  });
+}
+
+/** True while Lure's dungeon cell is on the screen (stone walls, straw). */
+export async function lureCellShown(page: Page): Promise<boolean> {
+  const { grey, warm } = await stoneAndStrawOnPc(page);
+  return grey > 0.09 && warm > 0.008;
+}
+
+/**
+ * Lure of the Temptress, started and its opening skipped: clicks do not turn
+ * its pages (it plays by itself for minutes); Esc skips a part of it (the
+ * logos, then the story), so it is pressed until Diermot's cell is shown.
+ */
+export async function lureCell(page: Page) {
+  await typeOnPc(page, "LURE\n");
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            getComputedStyle(
+              document.querySelector("#screen_container canvas") as HTMLElement,
+            ).display !== "none",
+        ),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
+  for (let tries = 0; tries < 15; tries++) {
+    await page.waitForTimeout(6_000);
+    if (await lureCellShown(page)) return;
+    await pressOnPc(page, "Escape");
+  }
+  throw new Error("Esc never brought Lure to Diermot's cell");
+}

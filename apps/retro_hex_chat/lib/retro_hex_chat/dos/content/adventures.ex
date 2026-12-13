@@ -588,10 +588,11 @@ defmodule RetroHexChat.Dos.Content.Adventures do
           note:
             dgettext(
               "dos",
-              "Click to move through the opening story. When the game asks a question from the manual, use the menu at the top to restart instead: that skips it."
+              "The opening story plays by itself for a few minutes: press Esc to skip it. When the game asks a question from the manual, use the menu at the top to restart instead: that skips it."
             )
         },
         keys: [
+          {"Esc", dgettext("dos", "Skip the opening story")},
           {dpgettext("dos", "key", "Click"), dgettext("dos", "Walk, look and pick actions")},
           {dgettext("dos", "Top of the screen"),
            dgettext("dos", "The menu: restart, save and restore")}

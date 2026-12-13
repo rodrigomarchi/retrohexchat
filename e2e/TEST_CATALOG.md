@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **311 spec files** under `e2e/tests/`.
-- **899 Playwright `test()` cases**.
-- **839 documented flows**, 838 done, 1 not done.
+- **312 spec files** under `e2e/tests/`.
+- **904 Playwright `test()` cases**.
+- **844 documented flows**, 843 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1106,6 +1106,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC112 | The Mistral Report on the PC: MISTRAL, 4 for no sound, the main menu; Agent log in shows the turn's cities; Investigate opens the 3D view of a hideout, and the arrow keys walk and turn in it | `tests/dos-adventures.spec.ts` | done |
 | AC113 | IVAN on the PC: IVAN's menu, 1 starts a game, a hero's name and the story's pages lead to New Attnam, drawn in graphics; the arrow keys walk the hero | `tests/dos-adventures.spec.ts` | done |
 | AC114 | On a phone, Zork by its own keyboard: zork1 typed after a tap on the PC's screen, open mailbox and read leaflet answered with the leaflet | `tests/dos-adventures.spec.ts` | done |
+| AC115 | Eliza on the DOS Prompt's PC: ELIZA greets as a therapist; I feel, I want, why and dream each get an answer that turns the sentence back; QUIT leaves for the prompt | `tests/dos-classics.spec.ts` | done |
+| AC116 | ZZT on the PC: K for the keyboard, C for colour, Esc closes the About box, P plays the Town of ZZT; the arrow keys walk the smiley face over the board | `tests/dos-classics.spec.ts` | done |
+| AC117 | Super ZZT on the PC: K, C and P start Monster Zoo; Enter turns the story's pages; the arrow keys walk the board | `tests/dos-classics.spec.ts` | done |
+| AC118 | Lure of the Temptress on the PC: LURE plays Revolution's opening story in graphics; Esc skips it to Diermot's cell, and a click walks him across it | `tests/dos-classics.spec.ts` | done |
+| AC119 | On a phone, Eliza by its own keyboard: eliza typed after a tap on the PC's screen, then a sentence about how you feel, and Eliza answers it | `tests/dos-classics.spec.ts` | done |
 
 ### Dialog Gallery
 
