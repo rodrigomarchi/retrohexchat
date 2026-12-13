@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **308 spec files** under `e2e/tests/`.
-- **855 Playwright `test()` cases**.
-- **796 documented flows**, 795 done, 1 not done.
+- **309 spec files** under `e2e/tests/`.
+- **864 Playwright `test()` cases**.
+- **805 documented flows**, 804 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1063,6 +1063,15 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC69 | FoxType on the PC shows README.TXT a page at a time: Space turns to page 2, Esc brings back the prompt | `tests/dos-tools.spec.ts` | done |
 | AC70 | MySysInf on the PC prints the PC's facts beside a logo: FreeDOS's kernel, its DOS version, its disks and 64 MB of memory | `tests/dos-tools.spec.ts` | done |
 | AC71 | On a phone, the tools by its own keyboard: MYSYSINF typed after a tap on the PC's screen prints the report; FOXCALC opens the calculator and 22/7 then Enter show 3.1428571428571428571428571428 | `tests/dos-tools.spec.ts` | done |
+| AC72 | FreeDOS Edit on the DOS Prompt's PC: EDIT NOTE.TXT opens the file, typed text goes in, Alt+X asks to save and Enter (Yes) saves and leaves; TYPE NOTE.TXT prints what was written | `tests/dos-editors.spec.ts` | done |
+| AC73 | MSEdit on the PC: typed text goes in; Alt then Enter opens its File menu, and X leaves without asking | `tests/dos-editors.spec.ts` | done |
+| AC74 | Blocek on the PC: from its folder, BLOCEK opens in a graphics mode; F1 makes a new file and typed text is drawn; Esc asks Really quit? and Y leaves | `tests/dos-editors.spec.ts` | done |
+| AC75 | Pico on the PC: typed text goes in and its keys are listed at the bottom; Ctrl+X asks to save the modified buffer and N leaves | `tests/dos-editors.spec.ts` | done |
+| AC76 | MinEd on the PC: typed text goes straight in; Esc then Q asks to save the modified text and N leaves | `tests/dos-editors.spec.ts` | done |
+| AC77 | e3 on the PC: from its folder, E3 shows its keys and asks for a file name; NOTE.TXT opens it, typed text goes in; Ctrl+K Q asks SAVE? and N leaves | `tests/dos-editors.spec.ts` | done |
+| AC78 | FED on the PC: from its folder, FED opens a new file, typed text goes in; Ctrl+Q asks to abandon the changes and Y leaves | `tests/dos-editors.spec.ts` | done |
+| AC79 | OSPEDIT on the PC: OSPEDIT NOTE.TXT opens a window, typed text goes in; Alt+X asks to save the changed file and N leaves | `tests/dos-editors.spec.ts` | done |
+| AC80 | On a phone, writing by its own keyboard: EDIT NOTE.TXT typed after a tap on the PC's screen opens the file and typed words go in; on a fresh PC, PICO opens and typed words go in | `tests/dos-editors.spec.ts` | done |
 
 ### Dialog Gallery
 
