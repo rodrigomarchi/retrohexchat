@@ -1711,7 +1711,7 @@ msgstr "杭曼是典型的文字游戏. 电脑选一个秘密词,你用打字来
 msgid "Hard blocks look like a red X. Only a bomb next to them removes them."
 msgstr "硬块看起来像红X 只有旁边的炸弹能清除它们"
 
-#: lib/retro_hex_chat/dos/content/action.ex:691
+#: lib/retro_hex_chat/dos/content/action.ex:652
 #: lib/retro_hex_chat/dos/content/editors.ex:204
 #: lib/retro_hex_chat/dos/content/editors.ex:258
 #: lib/retro_hex_chat/dos/content/editors.ex:358
@@ -4272,7 +4272,6 @@ msgid "Try: CREATE TABLE t(name); INSERT INTO t VALUES('Ann'); SELECT * FROM t;"
 msgstr "尝试: CREATE表 t( 名称); 插入 t VALUES ('Ann'); SELECT * from t;"
 
 #: lib/retro_hex_chat/dos/content/action.ex:381
-#: lib/retro_hex_chat/dos/content/action.ex:604
 #: lib/retro_hex_chat/dos/content/adventures.ex:319
 #, elixir-autogen, elixir-format
 msgid "Turn"
@@ -5319,9 +5318,9 @@ msgid "A 3D maze full of monsters, by the author of the Build engine"
 msgstr "Build engine的作者所著的 3D 迷宫充满怪物"
 
 #: lib/retro_hex_chat/dos/content/action.ex:346
-#: lib/retro_hex_chat/dos/content/action.ex:920
-#: lib/retro_hex_chat/dos/content/action.ex:962
-#: lib/retro_hex_chat/dos/content/action.ex:1005
+#: lib/retro_hex_chat/dos/content/action.ex:881
+#: lib/retro_hex_chat/dos/content/action.ex:923
+#: lib/retro_hex_chat/dos/content/action.ex:966
 #, elixir-autogen, elixir-format
 msgid "Back to the menu"
 msgstr "回到菜单"
@@ -5413,8 +5412,8 @@ msgid "Flip the plane over"
 msgstr "把飞机翻过来"
 
 #: lib/retro_hex_chat/dos/content/action.ex:517
-#: lib/retro_hex_chat/dos/content/action.ex:1003
-#: lib/retro_hex_chat/dos/content/action.ex:1039
+#: lib/retro_hex_chat/dos/content/action.ex:964
+#: lib/retro_hex_chat/dos/content/action.ex:1000
 #, elixir-autogen, elixir-format
 msgid "Fly"
 msgstr "飞"
@@ -5530,7 +5529,6 @@ msgid "Leave Logo"
 msgstr "离开日志"
 
 #: lib/retro_hex_chat/dos/content/action.ex:429
-#: lib/retro_hex_chat/dos/content/action.ex:609
 #, elixir-autogen, elixir-format
 msgid "Leave the game"
 msgstr "离开游戏"
@@ -5812,7 +5810,6 @@ msgid "Type BYE and press Enter"
 msgstr "BYE 类型和按 Enter"
 
 #: lib/retro_hex_chat/dos/content/action.ex:380
-#: lib/retro_hex_chat/dos/content/action.ex:603
 #, elixir-autogen, elixir-format
 msgid "Walk forward or back"
 msgstr "往前走还是往后走"
@@ -5827,33 +5824,18 @@ msgstr "温德尔·希肯于1991年作为共享软件发布,它启发了Worms等
 #: lib/retro_hex_chat/dos/content/action.ex:467
 #: lib/retro_hex_chat/dos/content/action.ex:518
 #: lib/retro_hex_chat/dos/content/action.ex:569
-#: lib/retro_hex_chat/dos/content/action.ex:728
+#: lib/retro_hex_chat/dos/content/action.ex:689
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Space"
 msgstr "空格"
 
-#: lib/retro_hex_chat/dos/content/action.ex:587
-#, elixir-autogen, elixir-format
-msgid "A 1992 3D dungeon of magic missiles, from Gamer's Edge"
-msgstr "1992年魔力导弹3D地牢,来自Gamer's Edge"
-
-#: lib/retro_hex_chat/dos/content/action.ex:600
-#, elixir-autogen, elixir-format
-msgid "A menu opens first: press 6 to play."
-msgstr "菜单首先打开:按6来播放."
-
-#: lib/retro_hex_chat/dos/content/action.ex:607
-#, elixir-autogen, elixir-format
-msgid "Cure yourself"
-msgstr "修炼你自己"
-
-#: lib/retro_hex_chat/dos/content/action.ex:633
+#: lib/retro_hex_chat/dos/content/action.ex:594
 #, elixir-autogen, elixir-format
 msgid "Diversions Entertainment made it, and Epic MegaGames published it in 1994. Diversions declared the full game freeware in 1999."
 msgstr "Diversions Entertainment made it, and Epic MegaGames published it in 1994. Diversions declared the full game freeware in 1999."
 
-#: lib/retro_hex_chat/dos/content/action.ex:659
+#: lib/retro_hex_chat/dos/content/action.ex:620
 #, elixir-autogen, elixir-format
 msgid "Each robot has special moves: combinations of directions and punch or kick."
 msgstr "每个机器人都有特殊动作:方向和拳击或踢的组合."
@@ -5863,12 +5845,7 @@ msgstr "每个机器人都有特殊动作:方向和拳击或踢的组合."
 msgid "Epic Pinball puts a whole pinball machine on the screen, scrolling up and down as the ball flies, with ramps, bumpers, a dot-matrix display and music. This shareware edition plays the Android table."
 msgstr "Epic Pinball puts a whole pinball machine on the screen, scrolling up and down as the ball flies, with ramps, bumpers, a dot-matrix display and music. This shareware edition plays the Android table."
 
-#: lib/retro_hex_chat/dos/content/action.ex:606
-#, elixir-autogen, elixir-format
-msgid "Fire a stream of missiles"
-msgstr "发射一串导弹"
-
-#: lib/retro_hex_chat/dos/content/action.ex:627
+#: lib/retro_hex_chat/dos/content/action.ex:588
 #, elixir-autogen, elixir-format
 msgid "Giant robots fighting in an arena, two players on one keyboard"
 msgstr "巨型机器人在竞技场战斗,两个玩家在一个键盘上"
@@ -5878,12 +5855,7 @@ msgstr "巨型机器人在竞技场战斗,两个玩家在一个键盘上"
 msgid "Hold Space longer for a stronger launch."
 msgstr "保持空间,以更强大的发射。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:589
-#, elixir-autogen, elixir-format
-msgid "In The Catacomb Abyss you walk through crypts, caves and a temple in first person, throwing magick missiles at zombies, demons and trolls. You find keys and scrolls, and gems open the way through the levels."
-msgstr "在The Catacomb Abyss中,你行走在地窖,洞穴和第一人称的神庙中,向僵尸,恶魔和巨怪投掷魔力导弹. 你找到钥匙和卷轴, 宝石打开通关。"
-
-#: lib/retro_hex_chat/dos/content/action.ex:655
+#: lib/retro_hex_chat/dos/content/action.ex:616
 #, elixir-autogen, elixir-format
 msgid "In the main menu, move down to Exit and press Enter"
 msgstr "在主菜单中,下移到退出并按 Enter"
@@ -5893,7 +5865,7 @@ msgstr "在主菜单中,下移到退出并按 Enter"
 msgid "In the table list, press Esc, then Y"
 msgstr "在列表中,按 Esc, 然后按 Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:641
+#: lib/retro_hex_chat/dos/content/action.ex:602
 #, elixir-autogen, elixir-format
 msgid "It asks for a sound card first: choose Sound Blaster 16 and accept the settings."
 msgstr "它首先要求发声卡:选择Sound Blaster 16并接受设置."
@@ -5908,7 +5880,7 @@ msgstr "它与鼠标一起播放, 并且没有键盘出路: 在 PC 标签中使�
 msgid "James Schmalz programmed it, and Epic MegaGames published it in 1993. It was one of the best-selling shareware games of its time, and Schmalz went on to co-found Digital Extremes, the studio behind Unreal."
 msgstr "James Schmalz将其编程,Epic MegaGames于1993年出版. 它是其时代最畅销的共享软件游戏之一,施马尔兹继续共同创办了Digital Extremes,是Unreal背后的工作室."
 
-#: lib/retro_hex_chat/dos/content/action.ex:649
+#: lib/retro_hex_chat/dos/content/action.ex:610
 #, elixir-autogen, elixir-format
 msgid "Kick"
 msgstr "踢出"
@@ -5928,37 +5900,32 @@ msgstr "左翻转"
 msgid "Lure of the Temptress is a point-and-click adventure. You are Diermot, a peasant locked in a dungeon after the enchantress Selena takes over the town, and you explore, talk and solve puzzles to free it. The people of the town go about their own lives while you play."
 msgstr "Lure of the Temptress is a point-and-click adventure. You are Diermot, a peasant locked in a dungeon after the enchantress Selena takes over the town, and you explore, talk and solve puzzles to free it. The people of the town go about their own lives while you play."
 
-#: lib/retro_hex_chat/dos/content/action.ex:647
+#: lib/retro_hex_chat/dos/content/action.ex:608
 #, elixir-autogen, elixir-format
 msgid "Move, jump and crouch"
 msgstr "移动、跳跃和蹲下"
 
-#: lib/retro_hex_chat/dos/content/action.ex:629
+#: lib/retro_hex_chat/dos/content/action.ex:590
 #, elixir-autogen, elixir-format
 msgid "One Must Fall 2097 is a fighting game with giant robots. You choose a pilot and a robot, each with its own strengths and special moves, and fight across arenas with spikes, electric walls and fighter jets. Two people can share the keyboard, and there are tournaments to win."
 msgstr "One Must Fall 2097是一款与巨型机器人的战斗游戏. 你选择一个飞行员和一个机器人,每个都有自己的长处和特殊动作,用尖刺,电墙和战斗机横跨竞技场. 两人可以共享键盘,还有比赛可以获胜."
 
-#: lib/retro_hex_chat/dos/content/action.ex:651
+#: lib/retro_hex_chat/dos/content/action.ex:612
 #, elixir-autogen, elixir-format
 msgid "Open the menu during a fight"
 msgstr "在战斗中打开菜单"
 
-#: lib/retro_hex_chat/dos/content/action.ex:650
+#: lib/retro_hex_chat/dos/content/action.ex:611
 #, elixir-autogen, elixir-format
 msgid "Pause the fight"
 msgstr "停止战斗"
-
-#: lib/retro_hex_chat/dos/content/action.ex:613
-#, elixir-autogen, elixir-format
-msgid "Press Esc, then a key past each closing screen"
-msgstr "按 Esc 键,然后在每个关闭屏幕上粘贴一个密钥"
 
 #: lib/retro_hex_chat/dos/content/action.ex:569
 #, elixir-autogen, elixir-format
 msgid "Pull and launch the ball"
 msgstr "拉开并发射球"
 
-#: lib/retro_hex_chat/dos/content/action.ex:648
+#: lib/retro_hex_chat/dos/content/action.ex:609
 #, elixir-autogen, elixir-format
 msgid "Punch"
 msgstr "击打"
@@ -5972,16 +5939,6 @@ msgstr "闪光灯和点亮的车道得分最多:观看下个进球的显示."
 #, elixir-autogen, elixir-format
 msgid "Ratpouch, your companion, can be asked to do things for you."
 msgstr "Ratpouch,你的同伴,可以被要求为你做一些事情."
-
-#: lib/retro_hex_chat/dos/content/action.ex:608
-#, elixir-autogen, elixir-format
-msgid "Read a scroll you found"
-msgstr "读取您找到的卷轴"
-
-#: lib/retro_hex_chat/dos/content/action.ex:616
-#, elixir-autogen, elixir-format
-msgid "Read every scroll: they hold the clues."
-msgstr "阅读每个卷轴:它们持有线索."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:587
 #, elixir-autogen, elixir-format
@@ -6003,11 +5960,6 @@ msgstr "右翻转"
 msgid "Right-click a person or object for the list of actions."
 msgstr "为动作列表右键单击一个人或对象。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:593
-#, elixir-autogen, elixir-format
-msgid "Softdisk's Gamer's Edge line published it in 1992. It descends from the Catacomb games id Software wrote just before Wolfenstein 3D. This is the shareware episode, which Softdisk let anyone share."
-msgstr "Softdisk的Gamer's Edge线于1992年公布. 它从Catacomb游戏id Software在Wolfenstein 3D之前刚刚写的游戏中降下来. 这是共享软件集, Softdisk 让任何人分享。"
-
 #: lib/retro_hex_chat/dos/content/adventures.ex:617
 #, elixir-autogen, elixir-format
 msgid "The Arcade also plays this game, through ScummVM."
@@ -6017,11 +5969,6 @@ msgstr "The Arcade also plays this game, through ScummVM."
 #, elixir-autogen, elixir-format
 msgid "The first time it asks for a sound card: choose Sound Blaster 16, accept the settings and a quality, then Exit and Save."
 msgstr "第一次要求声音卡:选择声音Blaster 16,接受设置和质量,然后退出和保存."
-
-#: lib/retro_hex_chat/dos/content/action.ex:618
-#, elixir-autogen, elixir-format
-msgid "The menu's option 2 explains the whole game."
-msgstr "菜单的选项2解释了整个游戏."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:604
 #, elixir-autogen, elixir-format
@@ -6038,531 +5985,521 @@ msgstr "列表的其他表格属于付费版."
 msgid "The pinball table that showed what a PC could do"
 msgstr "The pinball table that showed what a PC could do"
 
-#: lib/retro_hex_chat/dos/content/action.ex:663
+#: lib/retro_hex_chat/dos/content/action.ex:624
 #, elixir-autogen, elixir-format
 msgid "The second player's keys are set in Setup."
 msgstr "第二玩家的密钥设置在Setup中."
-
-#: lib/retro_hex_chat/dos/content/action.ex:605
-#, elixir-autogen, elixir-format
-msgid "Throw a magick missile"
-msgstr "扔一枚神奇导弹"
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:603
 #, elixir-autogen, elixir-format
 msgid "Top of the screen"
 msgstr "屏幕的顶端"
 
-#: lib/retro_hex_chat/dos/content/action.ex:658
+#: lib/retro_hex_chat/dos/content/action.ex:619
 #, elixir-autogen, elixir-format
 msgid "Try Regular Game first, then the tournament."
 msgstr "先试试常规游戏,然后是联赛."
-
-#: lib/retro_hex_chat/dos/content/action.ex:617
-#, elixir-autogen, elixir-format
-msgid "Use the cure potions before your health runs out, not after."
-msgstr "Use the cure potions before your health runs out, not after."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:602
 #, elixir-autogen, elixir-format
 msgid "Walk, look and pick actions"
 msgstr "Walk, look and pick actions"
 
-#: lib/retro_hex_chat/dos/content/action.ex:755
+#: lib/retro_hex_chat/dos/content/action.ex:716
 #, elixir-autogen, elixir-format
 msgid "A little green alien with suction-cup hands, lost on a strange planet"
 msgstr "一个小绿色的外星人 手握着吸尘器 迷失在陌生星球上"
 
-#: lib/retro_hex_chat/dos/content/action.ex:826
+#: lib/retro_hex_chat/dos/content/action.ex:787
 #, elixir-autogen, elixir-format
 msgid "Agent 006 blows up a villain's island bases"
 msgstr "006探员炸毁了一个恶棍的岛基地"
 
-#: lib/retro_hex_chat/dos/content/action.ex:797
+#: lib/retro_hex_chat/dos/content/action.ex:758
 #, elixir-autogen, elixir-format
 msgid "Apogee made it in 1991, with Scott Miller's design and Jim Norwood's art. This is its first volume, Troubles with Twibbles, which Apogee let anyone share."
 msgstr "Apogee于1991年完成,拥有斯科特·米勒的设计以及吉姆·诺伍德的艺术. 这是它的第一卷\"Twibbles的麻烦\",Apogee让任何人分享."
 
-#: lib/retro_hex_chat/dos/content/action.ex:828
+#: lib/retro_hex_chat/dos/content/action.ex:789
 #, elixir-autogen, elixir-format
 msgid "As Agent 006 you parachute onto an island fortress, collect the codes and dynamite you need, and blow up the radar dish of each base before you move on. Guards, robots and spies patrol every level."
 msgstr "作为006探员,你降落伞 在一个岛屿的堡垒, 收集代码和炸药 你需要, 炸毁每个基地的雷达盘 在你前进之前。 警卫,机器人和间谍在各个级别巡逻."
 
-#: lib/retro_hex_chat/dos/content/action.ex:773
+#: lib/retro_hex_chat/dos/content/action.ex:734
 #, elixir-autogen, elixir-format
 msgid "Back to the main menu, and quit from there"
 msgstr "回到主菜单,然后退出"
 
-#: lib/retro_hex_chat/dos/content/action.ex:673
+#: lib/retro_hex_chat/dos/content/action.ex:634
 #, elixir-autogen, elixir-format
 msgid "Billy Blaze, eight years old, builds a spaceship in his backyard and flies to Mars as Commander Keen. The Vorticons steal four parts of his ship, and he hops, pogo-jumps and zaps his way through the Martian cities to get them back."
 msgstr "Billy Blaze,8岁,在他的后院建造了一艘宇宙飞船,并飞到火星作为Commander Keen. Vorticons窃取了他的飞船的四部分,他跳跃,pogo-jumps和zaps他的方式穿过火星城市以把他们带回来."
 
-#: lib/retro_hex_chat/dos/content/action.ex:757
+#: lib/retro_hex_chat/dos/content/action.ex:718
 #, elixir-autogen, elixir-format
 msgid "Cosmo crash-lands with his parents on an unknown planet on the way to Disneyworld, and they vanish. He climbs walls with his suction-cup hands, bounces on enemies and throws bombs through colorful levels to find them."
 msgstr "Cosmo坠机地 与他的父母在一个未知的星球上 在去迪士尼世界的路上, 他们消失了。 他用吸积的手爬墙,向敌人弹跳,通过多彩的级别投掷炸弹以找到它们."
 
-#: lib/retro_hex_chat/dos/content/action.ex:859
+#: lib/retro_hex_chat/dos/content/action.ex:820
 #, elixir-autogen, elixir-format
 msgid "Doors need the right colored key."
 msgstr "门需要合适的彩色钥匙."
 
-#: lib/retro_hex_chat/dos/content/action.ex:701
+#: lib/retro_hex_chat/dos/content/action.ex:662
 #, elixir-autogen, elixir-format
 msgid "Each city on the map is a level; the ship parts hide in four of them."
 msgstr "地图上的每个城市都是一个级别;舰船零件藏在其中四个."
 
+#: lib/retro_hex_chat/dos/content/action.ex:770
 #: lib/retro_hex_chat/dos/content/action.ex:809
-#: lib/retro_hex_chat/dos/content/action.ex:848
 #, elixir-autogen, elixir-format
 msgid "End the game, then leave from the menu"
 msgstr "游戏结束,然后离开菜单"
 
-#: lib/retro_hex_chat/dos/content/action.ex:855
+#: lib/retro_hex_chat/dos/content/action.ex:816
 #, elixir-autogen, elixir-format
 msgid "Find the dynamite before the radar dish: you need it to blow the dish up."
 msgstr "Find the dynamite before the radar dish: you need it to blow the dish up."
 
-#: lib/retro_hex_chat/dos/content/action.ex:699
+#: lib/retro_hex_chat/dos/content/action.ex:660
 #, elixir-autogen, elixir-format
 msgid "Find the pogo stick early: it reaches places a jump cannot."
 msgstr "早日找到波哥棒:它到达一个跳不下去的地方."
 
-#: lib/retro_hex_chat/dos/content/action.ex:728
+#: lib/retro_hex_chat/dos/content/action.ex:689
 #, elixir-autogen, elixir-format
 msgid "Fire the neural stunner"
 msgstr "点燃神经震荡器"
 
-#: lib/retro_hex_chat/dos/content/action.ex:690
+#: lib/retro_hex_chat/dos/content/action.ex:651
 #, elixir-autogen, elixir-format
 msgid "Fire the raygun"
 msgstr "发射射线枪"
 
-#: lib/retro_hex_chat/dos/content/action.ex:772
-#: lib/retro_hex_chat/dos/content/action.ex:847
+#: lib/retro_hex_chat/dos/content/action.ex:733
+#: lib/retro_hex_chat/dos/content/action.ex:808
 #, elixir-autogen, elixir-format
 msgid "Help, with the other keys"
 msgstr "帮助, 其他密钥"
 
-#: lib/retro_hex_chat/dos/content/action.ex:781
+#: lib/retro_hex_chat/dos/content/action.ex:742
 #, elixir-autogen, elixir-format
 msgid "Hold toward a wall in the air to cling to it."
 msgstr "Hold toward a wall in the air to cling to it."
 
-#: lib/retro_hex_chat/dos/content/action.ex:711
+#: lib/retro_hex_chat/dos/content/action.ex:672
 #, elixir-autogen, elixir-format
 msgid "In Goodbye, Galaxy! Keen learns the Shikadi plan to blow up the galaxy, and goes to the planet Gnosticus IV to rescue the eight members of the Oracle's council who could warn him how. The worlds are bigger, the graphics richer, and you walk a map between levels."
 msgstr "In Goodbye, Galaxy! Keen learns the Shikadi plan to blow up the galaxy, and goes to the planet Gnosticus IV to rescue the eight members of the Oracle's council who could warn him how. The worlds are bigger, the graphics richer, and you walk a map between levels."
 
-#: lib/retro_hex_chat/dos/content/action.ex:777
+#: lib/retro_hex_chat/dos/content/action.ex:738
 #, elixir-autogen, elixir-format
 msgid "In the main menu, press Esc (or Q), then Y"
 msgstr "在主菜单中,按 Esc(或Q),然后按 Y"
 
+#: lib/retro_hex_chat/dos/content/action.ex:774
 #: lib/retro_hex_chat/dos/content/action.ex:813
-#: lib/retro_hex_chat/dos/content/action.ex:852
 #, elixir-autogen, elixir-format
 msgid "In the main menu, press Q, then Y"
 msgstr "在主菜单中,按Q,然后Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:688
-#: lib/retro_hex_chat/dos/content/action.ex:726
+#: lib/retro_hex_chat/dos/content/action.ex:649
+#: lib/retro_hex_chat/dos/content/action.ex:687
 #, elixir-autogen, elixir-format
 msgid "Jump"
 msgstr "跳跃"
 
-#: lib/retro_hex_chat/dos/content/action.ex:780
+#: lib/retro_hex_chat/dos/content/action.ex:741
 #, elixir-autogen, elixir-format
 msgid "Jump on enemies' heads to defeat them, like in the console games."
 msgstr "Jump on enemies' heads to defeat them, like in the console games."
 
-#: lib/retro_hex_chat/dos/content/action.ex:709
+#: lib/retro_hex_chat/dos/content/action.ex:670
 #, elixir-autogen, elixir-format
 msgid "Keen's bigger adventure: rescue the Council of the Oracle"
 msgstr "Keen更大的冒险:拯救甲骨文理事会"
 
-#: lib/retro_hex_chat/dos/content/action.ex:741
+#: lib/retro_hex_chat/dos/content/action.ex:702
 #, elixir-autogen, elixir-format
 msgid "Lifewater drops give extra lives: collect a hundred."
 msgstr "Lifewater drops give extra lives: collect a hundred."
 
-#: lib/retro_hex_chat/dos/content/action.ex:791
+#: lib/retro_hex_chat/dos/content/action.ex:752
 #, elixir-autogen, elixir-format
 msgid "Mylo Steamwitz mines crystals to get rich, with traps everywhere"
 msgstr "Mylo Steamwitz 矿井结晶致富 到处都是陷阱"
 
-#: lib/retro_hex_chat/dos/content/action.ex:793
+#: lib/retro_hex_chat/dos/content/action.ex:754
 #, elixir-autogen, elixir-format
 msgid "Mylo Steamwitz, a space trader in debt, sets out to mine crystals in the caves of a distant planet to buy a twibble farm. Each cave is one screen full of crystals, switches, traps and creatures, and you leave only when every crystal is yours."
 msgstr "Mylo Steamwitz, a space trader in debt, sets out to mine crystals in the caves of a distant planet to buy a twibble farm. Each cave is one screen full of crystals, switches, traps and creatures, and you leave only when every crystal is yours."
 
-#: lib/retro_hex_chat/dos/content/action.ex:832
+#: lib/retro_hex_chat/dos/content/action.ex:793
 #, elixir-autogen, elixir-format
 msgid "Peder Jungck programmed it, with George Broussard's art, and Apogee published it in 1992. This is its first episode, which Apogee let anyone share."
 msgstr "Peder Jungck将其编程,与George Broussard的艺术,Apogee于1992年出版. 这是它的第一集,Apogee让任何人分享."
 
-#: lib/retro_hex_chat/dos/content/action.ex:816
+#: lib/retro_hex_chat/dos/content/action.ex:777
 #, elixir-autogen, elixir-format
 msgid "Pick up every crystal: the exit opens only then."
 msgstr "捡起每个晶体:出口才打开。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:727
+#: lib/retro_hex_chat/dos/content/action.ex:688
 #, elixir-autogen, elixir-format
 msgid "Pogo stick"
 msgstr "宝果棒"
 
-#: lib/retro_hex_chat/dos/content/action.ex:689
+#: lib/retro_hex_chat/dos/content/action.ex:650
 #, elixir-autogen, elixir-format
 msgid "Pogo stick, once you find it"
 msgstr "Pogo棍子,一旦你发现它"
 
-#: lib/retro_hex_chat/dos/content/action.ex:735
+#: lib/retro_hex_chat/dos/content/action.ex:696
 #, elixir-autogen, elixir-format
 msgid "Press Esc for the main menu, then Esc again (or choose Quit) and answer Y"
 msgstr "按 Esc 按主菜单,然后 Esc 再次( 或选择退出) 并回答 Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:696
-#: lib/retro_hex_chat/dos/content/action.ex:1044
+#: lib/retro_hex_chat/dos/content/action.ex:657
+#: lib/retro_hex_chat/dos/content/action.ex:1005
 #, elixir-autogen, elixir-format
 msgid "Press Esc, then Y"
 msgstr "按 Esc 键,然后按 Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:722
+#: lib/retro_hex_chat/dos/content/action.ex:683
 #, elixir-autogen, elixir-format
 msgid "Press a key at the first screen, then Esc for the main menu."
 msgstr "按键在第一个屏幕,然后 Esc 用于主菜单."
 
-#: lib/retro_hex_chat/dos/content/action.ex:684
+#: lib/retro_hex_chat/dos/content/action.ex:645
 #, elixir-autogen, elixir-format
 msgid "Press a key at the title for the menu, and choose New Game."
 msgstr "按菜单的标题键,然后选择新游戏。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:804
+#: lib/retro_hex_chat/dos/content/action.ex:765
 #, elixir-autogen, elixir-format
 msgid "Press a key at the title for the menu, then N for a new game."
 msgstr "按菜单标题上的密钥,然后按N进行新游戏."
 
-#: lib/retro_hex_chat/dos/content/action.ex:768
+#: lib/retro_hex_chat/dos/content/action.ex:729
 #, elixir-autogen, elixir-format
 msgid "Press a key past the title for the main menu, then B to begin."
 msgstr "按键过主菜单的标题,然后开始 B 。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:840
+#: lib/retro_hex_chat/dos/content/action.ex:801
 #, elixir-autogen, elixir-format
 msgid "Press a key past the title for the main menu, then N for a new game."
 msgstr "按键过主菜单标题,然后按N表示新游戏."
 
-#: lib/retro_hex_chat/dos/content/action.ex:700
+#: lib/retro_hex_chat/dos/content/action.ex:661
 #, elixir-autogen, elixir-format
 msgid "Raygun charges are few; jump over the slow creatures instead."
 msgstr "Raygun charges are few; jump over the slow creatures instead."
 
-#: lib/retro_hex_chat/dos/content/action.ex:743
+#: lib/retro_hex_chat/dos/content/action.ex:704
 #, elixir-autogen, elixir-format
 msgid "Save in the menu before a hard level; the save lasts until you close the tab."
 msgstr "在硬关前保存在菜单中;保存持续到关闭标签。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:818
+#: lib/retro_hex_chat/dos/content/action.ex:779
 #, elixir-autogen, elixir-format
 msgid "Shoot from a distance: most creatures hurt on touch."
 msgstr "距离射击:大多数生物在触碰时受伤."
 
-#: lib/retro_hex_chat/dos/content/action.ex:729
+#: lib/retro_hex_chat/dos/content/action.ex:690
 #, elixir-autogen, elixir-format
 msgid "Show your status"
 msgstr "显示您的状态"
 
-#: lib/retro_hex_chat/dos/content/action.ex:782
+#: lib/retro_hex_chat/dos/content/action.ex:743
 #, elixir-autogen, elixir-format
 msgid "Stars give points; hearts give back health."
 msgstr "恒星给出点数; 心给回健康."
 
-#: lib/retro_hex_chat/dos/content/action.ex:817
+#: lib/retro_hex_chat/dos/content/action.ex:778
 #, elixir-autogen, elixir-format
 msgid "Switches turn the lights and machines on and off."
 msgstr "开关打开和关闭灯和机器。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:671
+#: lib/retro_hex_chat/dos/content/action.ex:632
 #, elixir-autogen, elixir-format
 msgid "The boy genius in a football helmet, stranded on Mars"
 msgstr "那个戴着足球头盔的天才 被困在火星上"
 
-#: lib/retro_hex_chat/dos/content/action.ex:808
+#: lib/retro_hex_chat/dos/content/action.ex:769
 #, elixir-autogen, elixir-format
 msgid "The help menu, with the other keys"
 msgstr "帮助菜单和其他键"
 
-#: lib/retro_hex_chat/dos/content/action.ex:730
+#: lib/retro_hex_chat/dos/content/action.ex:691
 #, elixir-autogen, elixir-format
 msgid "The main menu"
 msgstr "主菜单"
 
-#: lib/retro_hex_chat/dos/content/action.ex:742
+#: lib/retro_hex_chat/dos/content/action.ex:703
 #, elixir-autogen, elixir-format
 msgid "The menu has Paddle War, a little Pong game of its own."
 msgstr "菜单有Paddle War,是自己的小庞游戏."
 
-#: lib/retro_hex_chat/dos/content/action.ex:692
-#: lib/retro_hex_chat/dos/content/action.ex:884
+#: lib/retro_hex_chat/dos/content/action.ex:653
+#: lib/retro_hex_chat/dos/content/action.ex:845
 #, elixir-autogen, elixir-format
 msgid "The menu, and quit from there"
 msgstr "菜单,从那里退出"
 
-#: lib/retro_hex_chat/dos/content/action.ex:761
+#: lib/retro_hex_chat/dos/content/action.ex:722
 #, elixir-autogen, elixir-format
 msgid "Todd Replogle made it at Apogee in 1992. This is the first of its three episodes, which Apogee let anyone share."
 msgstr "Todd Replogle于1992年在Apogee制造. 这是其三集的第一部,Apogee让任何人分享."
 
-#: lib/retro_hex_chat/dos/content/action.ex:687
+#: lib/retro_hex_chat/dos/content/action.ex:648
 #, elixir-autogen, elixir-format
 msgid "Walk"
 msgstr "走开"
 
-#: lib/retro_hex_chat/dos/content/action.ex:771
+#: lib/retro_hex_chat/dos/content/action.ex:732
 #, elixir-autogen, elixir-format
 msgid "Walk, climb and look"
 msgstr "走着走着瞧"
 
-#: lib/retro_hex_chat/dos/content/action.ex:807
+#: lib/retro_hex_chat/dos/content/action.ex:768
 #, elixir-autogen, elixir-format
 msgid "Walk, jump and climb"
 msgstr "走 跳 爬 爬 爬 爬 爬 爬 爬"
 
-#: lib/retro_hex_chat/dos/content/action.ex:846
-#: lib/retro_hex_chat/dos/content/action.ex:961
+#: lib/retro_hex_chat/dos/content/action.ex:807
+#: lib/retro_hex_chat/dos/content/action.ex:922
 #, elixir-autogen, elixir-format
 msgid "Walk, jump and enter doors"
 msgstr "走,跳,进入门"
 
-#: lib/retro_hex_chat/dos/content/action.ex:725
+#: lib/retro_hex_chat/dos/content/action.ex:686
 #, elixir-autogen, elixir-format
 msgid "Walk, look and enter doors"
 msgstr "Walk, look and enter doors"
 
-#: lib/retro_hex_chat/dos/content/action.ex:677
+#: lib/retro_hex_chat/dos/content/action.ex:638
 #, elixir-autogen, elixir-format
 msgid "id Software made it in 1990, the year before Wolfenstein 3D, and Apogee sold it as shareware: the first episode free, the rest by mail. It was the first PC game to scroll smoothly like a console. This is that free first episode."
 msgstr "id Software于1990年,即Wolfenstein 3D之前的一年,Apogee将其作为共享软件出售:第一集免费,其余的通过邮寄. 这是第一个像控制台一样顺利滚动的PC游戏. 这是免费的第一集。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:715
+#: lib/retro_hex_chat/dos/content/action.ex:676
 #, elixir-autogen, elixir-format
 msgid "id Software made it in 1991, and Apogee distributed this fourth episode as shareware. Its music is for the AdLib card, which this PC lacks, so it plays with PC speaker effects."
 msgstr "id Software于1991年完成,Apogee将这第四集作为共享软件发行. 它的音乐是针对AdLib卡的,这是这个PC缺乏的,因此它演奏时带有PC扬声器效果."
 
-#: lib/retro_hex_chat/dos/content/action.ex:867
+#: lib/retro_hex_chat/dos/content/action.ex:828
 #, elixir-autogen, elixir-format
 msgid "A boy with a slingshot against a house full of monsters"
 msgstr "一个男孩拿着弹弓对着满屋子的怪物"
 
-#: lib/retro_hex_chat/dos/content/action.ex:983
+#: lib/retro_hex_chat/dos/content/action.ex:944
 #, elixir-autogen, elixir-format
 msgid "A mercenary fighter pilot in a vertical shooter"
 msgstr "一个垂直射击的雇佣军飞行员"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1023
+#: lib/retro_hex_chat/dos/content/action.ex:984
 #, elixir-autogen, elixir-format
 msgid "A vertical shooter over fire, ice and alien worlds"
 msgstr "一个垂直射手在火,冰和外星人的世界之上"
 
-#: lib/retro_hex_chat/dos/content/action.ex:903
+#: lib/retro_hex_chat/dos/content/action.ex:864
 #, elixir-autogen, elixir-format
 msgid "Aliens kidnap Duke in the middle of a TV interview to use his brain in their plan to invade Earth. He breaks out and shoots, jumps and climbs through their bases, collecting weapons and items on the way."
 msgstr "Aliens kidnap Duke in the middle of a TV interview to use his brain in their plan to invade Earth. He breaks out and shoots, jumps and climbs through their bases, collecting weapons and items on the way."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1029
+#: lib/retro_hex_chat/dos/content/action.ex:990
 #, elixir-autogen, elixir-format
 msgid "Allen H. Blum III made it, and Apogee published it in 1993. This is its first episode, which Apogee's license lets anyone share at no charge."
 msgstr "Allen H. Blum III made it, and Apogee published it in 1993. This is its first episode, which Apogee's license lets anyone share at no charge."
 
-#: lib/retro_hex_chat/dos/content/action.ex:941
+#: lib/retro_hex_chat/dos/content/action.ex:902
 #, elixir-autogen, elixir-format
 msgid "An apprentice wizard collects crystals to join the Council"
 msgstr "一个学徒巫师收集水晶加入理事会"
 
-#: lib/retro_hex_chat/dos/content/action.ex:907
+#: lib/retro_hex_chat/dos/content/action.ex:868
 #, elixir-autogen, elixir-format
 msgid "Apogee made it in 1993, between the first Duke Nukem and Duke Nukem 3D. This is the shareware episode, which Apogee let anyone share."
 msgstr "Apogee于1993年在首个Duke Nukem和Duke Nukem 3D之间完成. 这是共享软件集, Apogee 让任何人分享。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1013
+#: lib/retro_hex_chat/dos/content/action.ex:974
 #, elixir-autogen, elixir-format
 msgid "Buy shields early: they let you survive the later waves."
 msgstr "早点买盾牌:他们让你在后来的海浪中生存."
 
-#: lib/retro_hex_chat/dos/content/action.ex:974
+#: lib/retro_hex_chat/dos/content/action.ex:935
 #, elixir-autogen, elixir-format
 msgid "Collect all the crystals: the exit opens only then."
 msgstr "收集所有的晶体: 出口在那时才会打开."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1047
+#: lib/retro_hex_chat/dos/content/action.ex:1008
 #, elixir-autogen, elixir-format
 msgid "Collect the power-ups that drift down: they add guns."
 msgstr "收集向下漂移的动力:它们会添加枪械."
 
-#: lib/retro_hex_chat/dos/content/action.ex:989
+#: lib/retro_hex_chat/dos/content/action.ex:950
 #, elixir-autogen, elixir-format
 msgid "Cygnus Studios made it, and Apogee published it in 1994. This is its shareware edition, which Apogee let anyone share."
 msgstr "Cygnus Studios made it, and Apogee published it in 1994. This is its shareware edition, which Apogee let anyone share."
 
-#: lib/retro_hex_chat/dos/content/action.ex:901
+#: lib/retro_hex_chat/dos/content/action.ex:862
 #, elixir-autogen, elixir-format
 msgid "Duke, kidnapped by aliens, shoots his way back to Earth"
 msgstr "被外星人绑架的杜克 开枪打回地球"
 
-#: lib/retro_hex_chat/dos/content/action.ex:873
+#: lib/retro_hex_chat/dos/content/action.ex:834
 #, elixir-autogen, elixir-format
 msgid "Frank Maddin programmed it, and Apogee published it in 1993. This is the first of its three episodes, which Apogee let anyone share."
 msgstr "Frank Maddin将其编程,Apogee于1993年出版. 这是其三集的第一部,Apogee让任何人分享."
 
-#: lib/retro_hex_chat/dos/content/action.ex:892
+#: lib/retro_hex_chat/dos/content/action.ex:853
 #, elixir-autogen, elixir-format
 msgid "Free every pet in a level before the exit counts."
 msgstr "Free every pet in a level before the exit counts."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1014
+#: lib/retro_hex_chat/dos/content/action.ex:975
 #, elixir-autogen, elixir-format
 msgid "Ground targets pay too, not only planes."
 msgstr "地面目标也付出了代价 不仅仅是飞机"
 
-#: lib/retro_hex_chat/dos/content/action.ex:918
-#: lib/retro_hex_chat/dos/content/action.ex:1004
+#: lib/retro_hex_chat/dos/content/action.ex:879
+#: lib/retro_hex_chat/dos/content/action.ex:965
 #, elixir-autogen, elixir-format
 msgid "Help, with every key"
 msgstr "帮助,用每把钥匙"
 
-#: lib/retro_hex_chat/dos/content/action.ex:975
+#: lib/retro_hex_chat/dos/content/action.ex:936
 #, elixir-autogen, elixir-format
 msgid "Hidden walls hide secrets; shoot or walk into suspicious spots."
 msgstr "隐藏的墙壁隐藏秘密;拍摄或走进可疑地点."
 
-#: lib/retro_hex_chat/dos/content/action.ex:943
+#: lib/retro_hex_chat/dos/content/action.ex:904
 #, elixir-autogen, elixir-format
 msgid "Hocus, a young wizard, must prove himself to the Council of Wizards by collecting every crystal in each level, with lightning bolts as his weapon and potions to grow stronger. The game is colorful, fast and full of secret passages."
 msgstr "Hocus,一位年轻的巫师,必须通过收集各个级别上的每一块晶体来向巫师理事会证明自己,以闪电闪电作为他的武器和药剂来变强. 游戏色彩鲜艳,速度快,充满秘密通道."
 
-#: lib/retro_hex_chat/dos/content/action.ex:985
+#: lib/retro_hex_chat/dos/content/action.ex:946
 #, elixir-autogen, elixir-format
 msgid "In Raptor you fly a fighter jet for hire, shooting down waves of enemy planes and ground targets as the landscape scrolls under you. Between missions you spend your earnings on better weapons and shields."
 msgstr "在Raptor中,您驾驶一架战斗机聘请, 击落了敌机的波浪和地面目标, 作为风景滚动在你下面。 在任务之间,你把收入花在更好的武器和盾牌上。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:925
+#: lib/retro_hex_chat/dos/content/action.ex:886
 #, elixir-autogen, elixir-format
 msgid "In the main menu press Q for Quit Game, Enter, then Y; Esc closes the ordering screens"
 msgstr "在主菜单中按 Q 键进行退出游戏, Enter, 然后是 Y; Esc 关闭命令屏幕"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1010
+#: lib/retro_hex_chat/dos/content/action.ex:971
 #, elixir-autogen, elixir-format
 msgid "In the main menu, move up to Quit, press Enter, then Enter on Yes"
 msgstr "在主菜单中,向上移动到退出,按 Enter,然后在是时输入"
 
-#: lib/retro_hex_chat/dos/content/action.ex:967
+#: lib/retro_hex_chat/dos/content/action.ex:928
 #, elixir-autogen, elixir-format
 msgid "In the menu press Q for Quit, then Enter; Esc closes the ordering pages after it"
 msgstr "在菜单中按 Q 键退出, 然后 Enter; Esc 关闭命令页"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1049
+#: lib/retro_hex_chat/dos/content/action.ex:1010
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks."
 msgstr "它的音乐是AdLib,这是这个PC缺少的."
 
-#: lib/retro_hex_chat/dos/content/action.ex:893
+#: lib/retro_hex_chat/dos/content/action.ex:854
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks; the effects play."
 msgstr "它的音乐是AdLib,这款PC缺乏;效果播放."
 
-#: lib/retro_hex_chat/dos/content/action.ex:933
+#: lib/retro_hex_chat/dos/content/action.ex:894
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks; the sound effects play."
 msgstr "它的音乐是AdLib,这款PC缺少;音效演奏."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1015
+#: lib/retro_hex_chat/dos/content/action.ex:976
 #, elixir-autogen, elixir-format
 msgid "Its music needs a MIDI or AdLib card this PC lacks; the effects play."
 msgstr "它的音乐需要这个PC缺少的MIDI或AdLib卡;效果播放."
 
-#: lib/retro_hex_chat/dos/content/action.ex:869
+#: lib/retro_hex_chat/dos/content/action.ex:830
 #, elixir-autogen, elixir-format
 msgid "Johnny Dash sneaks out in his pajamas to free the neighborhood's pets from Count Chuckula's monsters. Armed with a slingshot, he runs and jumps through graveyards and haunted halls, opening cages as he goes."
 msgstr "Johnny Dash穿着睡衣偷偷溜出去,让邻居的宠物们从Count Chuckula的怪物中解脱出来. 手持弹弓,他跑着并跳过墓地和闹鬼大厅,随即打开笼子."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1025
+#: lib/retro_hex_chat/dos/content/action.ex:986
 #, elixir-autogen, elixir-format
 msgid "Major Stryker flies his fighter over a scrolling alien world against waves of enemy ships. Power-ups add guns and shields, and the stages end with big guardians."
 msgstr "Major Stryker驾驶他的战斗机飞越一个滚动的外星世界,对抗敌舰的波涛. 动力加装枪炮和盾牌,阶段以大型守护者结束."
 
-#: lib/retro_hex_chat/dos/content/action.ex:947
+#: lib/retro_hex_chat/dos/content/action.ex:908
 #, elixir-autogen, elixir-format
 msgid "Moonlite Software made it, and Apogee published it in 1994. This is the first of its four episodes, which Apogee let anyone share."
 msgstr "Moonlite Software made it, and Apogee published it in 1994. This is the first of its four episodes, which Apogee let anyone share."
 
-#: lib/retro_hex_chat/dos/content/action.ex:919
+#: lib/retro_hex_chat/dos/content/action.ex:880
 #, elixir-autogen, elixir-format
 msgid "Options"
 msgstr "选项"
 
-#: lib/retro_hex_chat/dos/content/action.ex:888
+#: lib/retro_hex_chat/dos/content/action.ex:849
 #, elixir-autogen, elixir-format
 msgid "Press Esc, then Y; Esc closes each ordering screen after it"
 msgstr "按 Esc, 然后按 Y; Esc 关闭每个命令屏幕"
 
-#: lib/retro_hex_chat/dos/content/action.ex:932
+#: lib/retro_hex_chat/dos/content/action.ex:893
 #, elixir-autogen, elixir-format
 msgid "Press H during play for the controls."
 msgstr "控件播放时按 H 键 。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:914
+#: lib/retro_hex_chat/dos/content/action.ex:875
 #, elixir-autogen, elixir-format
 msgid "Press a key past the titles for the main menu."
 msgstr "按键过主菜单的标题 。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:880
-#: lib/retro_hex_chat/dos/content/action.ex:1036
+#: lib/retro_hex_chat/dos/content/action.ex:841
+#: lib/retro_hex_chat/dos/content/action.ex:997
 #, elixir-autogen, elixir-format
 msgid "Press a key past the titles for the menu."
 msgstr "按键过菜单标题 。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1040
+#: lib/retro_hex_chat/dos/content/action.ex:1001
 #, elixir-autogen, elixir-format
 msgid "Quit, after a Y"
 msgstr "退出,在Y之后"
 
-#: lib/retro_hex_chat/dos/content/action.ex:883
+#: lib/retro_hex_chat/dos/content/action.ex:844
 #, elixir-autogen, elixir-format
 msgid "Run, jump and duck"
 msgstr "跑,跳和鸭子"
 
-#: lib/retro_hex_chat/dos/content/action.ex:931
+#: lib/retro_hex_chat/dos/content/action.ex:892
 #, elixir-autogen, elixir-format
 msgid "Shoot the boxes: they hide weapons and items."
 msgstr "射击箱子:他们藏有武器和物品。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:997
+#: lib/retro_hex_chat/dos/content/action.ex:958
 #, elixir-autogen, elixir-format
 msgid "The first time, its setup opens: press Enter at every question to keep the keyboard and the Sound Blaster, then Save Settings."
 msgstr "第一次,它的设置打开:在每个问题上按 Enter 来保留键盘和 Sound Blaster,然后保存设置."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1048
+#: lib/retro_hex_chat/dos/content/action.ex:1009
 #, elixir-autogen, elixir-format
 msgid "The menu explains the other keys."
 msgstr "菜单解释了其他钥匙。"
 
-#: lib/retro_hex_chat/dos/content/action.ex:973
+#: lib/retro_hex_chat/dos/content/action.ex:934
 #, elixir-autogen, elixir-format
 msgid "The menu's Instructions list every key."
 msgstr "菜单的指令列出每个密钥."
 
-#: lib/retro_hex_chat/dos/content/action.ex:891
+#: lib/retro_hex_chat/dos/content/action.ex:852
 #, elixir-autogen, elixir-format
 msgid "The menu's instructions list every key."
 msgstr "菜单的指令列出每个密钥."
 
-#: lib/retro_hex_chat/dos/content/action.ex:917
+#: lib/retro_hex_chat/dos/content/action.ex:878
 #, elixir-autogen, elixir-format
 msgid "Walk, look and climb"
 msgstr "走着瞧 爬上去"
 
-#: lib/retro_hex_chat/dos/content/action.ex:955
+#: lib/retro_hex_chat/dos/content/action.ex:916
 #, elixir-autogen, elixir-format
 msgid "The first time, its setup opens: choose Save Settings, and the game starts after it."
 msgstr "第一次,它的设置打开:选择保存设置,游戏从之后开始."

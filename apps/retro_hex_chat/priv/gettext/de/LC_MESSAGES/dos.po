@@ -1711,7 +1711,7 @@ msgstr "Hangman ist das klassische Wortspiel. Der Computer wählt ein geheimes W
 msgid "Hard blocks look like a red X. Only a bomb next to them removes them."
 msgstr "Harte Blöcke sehen aus wie ein rotes X. Nur eine Bombe neben ihnen entfernt sie."
 
-#: lib/retro_hex_chat/dos/content/action.ex:691
+#: lib/retro_hex_chat/dos/content/action.ex:652
 #: lib/retro_hex_chat/dos/content/editors.ex:204
 #: lib/retro_hex_chat/dos/content/editors.ex:258
 #: lib/retro_hex_chat/dos/content/editors.ex:358
@@ -4272,7 +4272,6 @@ msgid "Try: CREATE TABLE t(name); INSERT INTO t VALUES('Ann'); SELECT * FROM t;"
 msgstr "Versuch: KREATE TABELLE t(Name); INSERT INTO t VALUES('Ann'); SELECT * AUS t;"
 
 #: lib/retro_hex_chat/dos/content/action.ex:381
-#: lib/retro_hex_chat/dos/content/action.ex:604
 #: lib/retro_hex_chat/dos/content/adventures.ex:319
 #, elixir-autogen, elixir-format
 msgid "Turn"
@@ -5319,9 +5318,9 @@ msgid "A 3D maze full of monsters, by the author of the Build engine"
 msgstr "Ein 3D-Maze voller Monster, vom Autor des Build engine"
 
 #: lib/retro_hex_chat/dos/content/action.ex:346
-#: lib/retro_hex_chat/dos/content/action.ex:920
-#: lib/retro_hex_chat/dos/content/action.ex:962
-#: lib/retro_hex_chat/dos/content/action.ex:1005
+#: lib/retro_hex_chat/dos/content/action.ex:881
+#: lib/retro_hex_chat/dos/content/action.ex:923
+#: lib/retro_hex_chat/dos/content/action.ex:966
 #, elixir-autogen, elixir-format
 msgid "Back to the menu"
 msgstr "Zurück zum Menü"
@@ -5413,8 +5412,8 @@ msgid "Flip the plane over"
 msgstr "Drehen Sie das Flugzeug über"
 
 #: lib/retro_hex_chat/dos/content/action.ex:517
-#: lib/retro_hex_chat/dos/content/action.ex:1003
-#: lib/retro_hex_chat/dos/content/action.ex:1039
+#: lib/retro_hex_chat/dos/content/action.ex:964
+#: lib/retro_hex_chat/dos/content/action.ex:1000
 #, elixir-autogen, elixir-format
 msgid "Fly"
 msgstr "Fliegen"
@@ -5530,7 +5529,6 @@ msgid "Leave Logo"
 msgstr "Schreibe das Logo"
 
 #: lib/retro_hex_chat/dos/content/action.ex:429
-#: lib/retro_hex_chat/dos/content/action.ex:609
 #, elixir-autogen, elixir-format
 msgid "Leave the game"
 msgstr "Lassen Sie das Spiel"
@@ -5812,7 +5810,6 @@ msgid "Type BYE and press Enter"
 msgstr "Typ BYE und drücken Enter"
 
 #: lib/retro_hex_chat/dos/content/action.ex:380
-#: lib/retro_hex_chat/dos/content/action.ex:603
 #, elixir-autogen, elixir-format
 msgid "Walk forward or back"
 msgstr "Vorwärts oder zurück"
@@ -5827,33 +5824,18 @@ msgstr "Wendell Hicken veröffentlichte es 1991 als Shareware, und es inspiriert
 #: lib/retro_hex_chat/dos/content/action.ex:467
 #: lib/retro_hex_chat/dos/content/action.ex:518
 #: lib/retro_hex_chat/dos/content/action.ex:569
-#: lib/retro_hex_chat/dos/content/action.ex:728
+#: lib/retro_hex_chat/dos/content/action.ex:689
 #, elixir-autogen, elixir-format
 msgctxt "key"
 msgid "Space"
 msgstr "Leertaste"
 
-#: lib/retro_hex_chat/dos/content/action.ex:587
-#, elixir-autogen, elixir-format
-msgid "A 1992 3D dungeon of magic missiles, from Gamer's Edge"
-msgstr "Ein 3D-Teeon der magischen Raketen 1992, von Gamer's Edge"
-
-#: lib/retro_hex_chat/dos/content/action.ex:600
-#, elixir-autogen, elixir-format
-msgid "A menu opens first: press 6 to play."
-msgstr "Ein Menü öffnet sich zuerst: Drücken Sie 6 zum Spielen."
-
-#: lib/retro_hex_chat/dos/content/action.ex:607
-#, elixir-autogen, elixir-format
-msgid "Cure yourself"
-msgstr "Kuriere dich selbst"
-
-#: lib/retro_hex_chat/dos/content/action.ex:633
+#: lib/retro_hex_chat/dos/content/action.ex:594
 #, elixir-autogen, elixir-format
 msgid "Diversions Entertainment made it, and Epic MegaGames published it in 1994. Diversions declared the full game freeware in 1999."
 msgstr "Diversions Entertainment machte es und Epic MegaGames veröffentlichte es 1994. Abwechslungen erklärten die volle Spiel Freeware im Jahr 1999."
 
-#: lib/retro_hex_chat/dos/content/action.ex:659
+#: lib/retro_hex_chat/dos/content/action.ex:620
 #, elixir-autogen, elixir-format
 msgid "Each robot has special moves: combinations of directions and punch or kick."
 msgstr "Jeder Roboter hat spezielle Bewegungen: Kombinationen von Richtungen und Stempel oder Kick."
@@ -5863,12 +5845,7 @@ msgstr "Jeder Roboter hat spezielle Bewegungen: Kombinationen von Richtungen und
 msgid "Epic Pinball puts a whole pinball machine on the screen, scrolling up and down as the ball flies, with ramps, bumpers, a dot-matrix display and music. This shareware edition plays the Android table."
 msgstr "Epic Pinball setzt eine ganze Flippermaschine auf den Bildschirm, scrollen nach oben und unten, wie der Ball fliegt, mit Rampen, Stoßfänger, einem Punkt-Matrix-Display und Musik. Diese Shareware Edition spielt die Android-Tabelle."
 
-#: lib/retro_hex_chat/dos/content/action.ex:606
-#, elixir-autogen, elixir-format
-msgid "Fire a stream of missiles"
-msgstr "Feuern Sie einen Strom von Raketen"
-
-#: lib/retro_hex_chat/dos/content/action.ex:627
+#: lib/retro_hex_chat/dos/content/action.ex:588
 #, elixir-autogen, elixir-format
 msgid "Giant robots fighting in an arena, two players on one keyboard"
 msgstr "Riesenroboter kämpfen in einer Arena, zwei Spieler auf einer Tastatur"
@@ -5878,12 +5855,7 @@ msgstr "Riesenroboter kämpfen in einer Arena, zwei Spieler auf einer Tastatur"
 msgid "Hold Space longer for a stronger launch."
 msgstr "Halten Sie Platz länger für einen stärkeren Start."
 
-#: lib/retro_hex_chat/dos/content/action.ex:589
-#, elixir-autogen, elixir-format
-msgid "In The Catacomb Abyss you walk through crypts, caves and a temple in first person, throwing magick missiles at zombies, demons and trolls. You find keys and scrolls, and gems open the way through the levels."
-msgstr "In The Catacomb Abyss gehen Sie durch Krypta, Höhlen und einen Tempel in der ersten Person, werfen magische Raketen an Zombies, Dämonen und Trolls. Sie finden Schlüssel und Scrollen, und Edelsteine öffnen den Weg durch die Ebenen."
-
-#: lib/retro_hex_chat/dos/content/action.ex:655
+#: lib/retro_hex_chat/dos/content/action.ex:616
 #, elixir-autogen, elixir-format
 msgid "In the main menu, move down to Exit and press Enter"
 msgstr "Im Hauptmenü fahren Sie zum Ausgang und drücken Sie Enter"
@@ -5893,7 +5865,7 @@ msgstr "Im Hauptmenü fahren Sie zum Ausgang und drücken Sie Enter"
 msgid "In the table list, press Esc, then Y"
 msgstr "In der Tabellenliste drücken Sie Esc, dann Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:641
+#: lib/retro_hex_chat/dos/content/action.ex:602
 #, elixir-autogen, elixir-format
 msgid "It asks for a sound card first: choose Sound Blaster 16 and accept the settings."
 msgstr "Es fragt nach einer Soundkarte zuerst: Wählen Sie Sound Blaster 16 und akzeptieren Sie die Einstellungen."
@@ -5908,7 +5880,7 @@ msgstr "Es wird mit der Maus gespielt und hat keine Tastatur Ausweg: Verwenden S
 msgid "James Schmalz programmed it, and Epic MegaGames published it in 1993. It was one of the best-selling shareware games of its time, and Schmalz went on to co-found Digital Extremes, the studio behind Unreal."
 msgstr "James Schmalz programmierte es und Epic MegaGames veröffentlichte es 1993. Es war eines der meistverkauften Shareware-Spiele seiner Zeit, und Schmalz ging mit Digital Extremes, dem Studio hinter Unreal."
 
-#: lib/retro_hex_chat/dos/content/action.ex:649
+#: lib/retro_hex_chat/dos/content/action.ex:610
 #, elixir-autogen, elixir-format
 msgid "Kick"
 msgstr "Kicken"
@@ -5928,37 +5900,32 @@ msgstr "Linker Flipper"
 msgid "Lure of the Temptress is a point-and-click adventure. You are Diermot, a peasant locked in a dungeon after the enchantress Selena takes over the town, and you explore, talk and solve puzzles to free it. The people of the town go about their own lives while you play."
 msgstr "Lure of the Temptress ist ein Point-and-Click-Abenteuer. Sie sind Diermot, ein Bauern in einem Kerker gesperrt, nachdem die Zauberin Selena die Stadt übernimmt, und Sie erkunden, sprechen und lösen Rätsel, um es zu befreien. Die Leute der Stadt gehen über ihr eigenes Leben, während Sie spielen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:647
+#: lib/retro_hex_chat/dos/content/action.ex:608
 #, elixir-autogen, elixir-format
 msgid "Move, jump and crouch"
 msgstr "Bewegung, Springen und Schritt"
 
-#: lib/retro_hex_chat/dos/content/action.ex:629
+#: lib/retro_hex_chat/dos/content/action.ex:590
 #, elixir-autogen, elixir-format
 msgid "One Must Fall 2097 is a fighting game with giant robots. You choose a pilot and a robot, each with its own strengths and special moves, and fight across arenas with spikes, electric walls and fighter jets. Two people can share the keyboard, and there are tournaments to win."
 msgstr "One Must Fall 2097 ist ein Kampfspiel mit riesigen Robotern. Sie wählen einen Piloten und einen Roboter, jeder mit seinen eigenen Stärken und besonderen Bewegungen, und kämpfen über Arenen mit Spikes, elektrischen Wänden und Kampfjets. Zwei Leute können die Tastatur teilen, und es gibt Turniere zu gewinnen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:651
+#: lib/retro_hex_chat/dos/content/action.ex:612
 #, elixir-autogen, elixir-format
 msgid "Open the menu during a fight"
 msgstr "Öffnen Sie das Menü während eines Kampfes"
 
-#: lib/retro_hex_chat/dos/content/action.ex:650
+#: lib/retro_hex_chat/dos/content/action.ex:611
 #, elixir-autogen, elixir-format
 msgid "Pause the fight"
 msgstr "Pause der Kampf"
-
-#: lib/retro_hex_chat/dos/content/action.ex:613
-#, elixir-autogen, elixir-format
-msgid "Press Esc, then a key past each closing screen"
-msgstr "Drücken Sie Esc, dann ein Schlüssel vorbei an jedem Schließbildschirm"
 
 #: lib/retro_hex_chat/dos/content/action.ex:569
 #, elixir-autogen, elixir-format
 msgid "Pull and launch the ball"
 msgstr "Ziehen und starten Sie den Ball"
 
-#: lib/retro_hex_chat/dos/content/action.ex:648
+#: lib/retro_hex_chat/dos/content/action.ex:609
 #, elixir-autogen, elixir-format
 msgid "Punch"
 msgstr "Punch"
@@ -5972,16 +5939,6 @@ msgstr "Ramps und beleuchtete Lanes punkten am meisten: sehen Sie das Display f�
 #, elixir-autogen, elixir-format
 msgid "Ratpouch, your companion, can be asked to do things for you."
 msgstr "Ratpouch, Ihr Begleiter, kann gebeten werden, Dinge für Sie zu tun."
-
-#: lib/retro_hex_chat/dos/content/action.ex:608
-#, elixir-autogen, elixir-format
-msgid "Read a scroll you found"
-msgstr "Lesen Sie ein Scroll, das Sie gefunden haben"
-
-#: lib/retro_hex_chat/dos/content/action.ex:616
-#, elixir-autogen, elixir-format
-msgid "Read every scroll: they hold the clues."
-msgstr "Lesen Sie jeden Scroll: Sie halten die Hinweise."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:587
 #, elixir-autogen, elixir-format
@@ -6003,11 +5960,6 @@ msgstr "Rechts Flipper"
 msgid "Right-click a person or object for the list of actions."
 msgstr "Klicken Sie mit der rechten Maustaste auf eine Person oder ein Objekt für die Liste der Aktionen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:593
-#, elixir-autogen, elixir-format
-msgid "Softdisk's Gamer's Edge line published it in 1992. It descends from the Catacomb games id Software wrote just before Wolfenstein 3D. This is the shareware episode, which Softdisk let anyone share."
-msgstr "Softdisk's Gamer's Edge Line veröffentlichte sie 1992. Es stammt aus den Catacomb-Spielen id Software schrieb kurz vor Wolfenstein 3D. Dies ist die Shareware Episode, die Softdisk jeden teilen lassen."
-
 #: lib/retro_hex_chat/dos/content/adventures.ex:617
 #, elixir-autogen, elixir-format
 msgid "The Arcade also plays this game, through ScummVM."
@@ -6017,11 +5969,6 @@ msgstr "Die Arcade spielt auch dieses Spiel, durch ScummVM."
 #, elixir-autogen, elixir-format
 msgid "The first time it asks for a sound card: choose Sound Blaster 16, accept the settings and a quality, then Exit and Save."
 msgstr "Das erste Mal, wenn es nach einer Soundkarte fragt: Wählen Sie Sound Blaster 16, akzeptieren Sie die Einstellungen und eine Qualität, dann Ausführen und Speichern."
-
-#: lib/retro_hex_chat/dos/content/action.ex:618
-#, elixir-autogen, elixir-format
-msgid "The menu's option 2 explains the whole game."
-msgstr "Die Option 2 des Menüs erklärt das ganze Spiel."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:604
 #, elixir-autogen, elixir-format
@@ -6038,531 +5985,521 @@ msgstr "Die anderen Tabellen der Liste gehören zu den bezahlten Ausgaben."
 msgid "The pinball table that showed what a PC could do"
 msgstr "Der Flipper-Tisch, der zeigte, was ein PC tun könnte"
 
-#: lib/retro_hex_chat/dos/content/action.ex:663
+#: lib/retro_hex_chat/dos/content/action.ex:624
 #, elixir-autogen, elixir-format
 msgid "The second player's keys are set in Setup."
 msgstr "Die Tasten des zweiten Spielers werden in Setup gesetzt."
-
-#: lib/retro_hex_chat/dos/content/action.ex:605
-#, elixir-autogen, elixir-format
-msgid "Throw a magick missile"
-msgstr "Werfen Sie eine magische Rakete"
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:603
 #, elixir-autogen, elixir-format
 msgid "Top of the screen"
 msgstr "Top des Bildschirms"
 
-#: lib/retro_hex_chat/dos/content/action.ex:658
+#: lib/retro_hex_chat/dos/content/action.ex:619
 #, elixir-autogen, elixir-format
 msgid "Try Regular Game first, then the tournament."
 msgstr "Versuchen Sie Regelmäßiges Spiel zuerst, dann das Turnier."
-
-#: lib/retro_hex_chat/dos/content/action.ex:617
-#, elixir-autogen, elixir-format
-msgid "Use the cure potions before your health runs out, not after."
-msgstr "Verwenden Sie die Heilmittel, bevor Ihre Gesundheit ausläuft, nicht danach."
 
 #: lib/retro_hex_chat/dos/content/adventures.ex:602
 #, elixir-autogen, elixir-format
 msgid "Walk, look and pick actions"
 msgstr "Gehen, schauen und wählen Sie Aktionen"
 
-#: lib/retro_hex_chat/dos/content/action.ex:755
+#: lib/retro_hex_chat/dos/content/action.ex:716
 #, elixir-autogen, elixir-format
 msgid "A little green alien with suction-cup hands, lost on a strange planet"
 msgstr "Ein wenig grünes Alien mit Saugnäpfchen Hände, auf einem seltsamen Planeten verloren"
 
-#: lib/retro_hex_chat/dos/content/action.ex:826
+#: lib/retro_hex_chat/dos/content/action.ex:787
 #, elixir-autogen, elixir-format
 msgid "Agent 006 blows up a villain's island bases"
 msgstr "Agent 006 sprengt die Inselbasen eines Bösewichts"
 
-#: lib/retro_hex_chat/dos/content/action.ex:797
+#: lib/retro_hex_chat/dos/content/action.ex:758
 #, elixir-autogen, elixir-format
 msgid "Apogee made it in 1991, with Scott Miller's design and Jim Norwood's art. This is its first volume, Troubles with Twibbles, which Apogee let anyone share."
 msgstr "Apogee machte es 1991, mit Scott Millers Design und Jim Norwoods Kunst. Dies ist seine erste Band, Probleme mit Twibbles, die Apogee jeden teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:828
+#: lib/retro_hex_chat/dos/content/action.ex:789
 #, elixir-autogen, elixir-format
 msgid "As Agent 006 you parachute onto an island fortress, collect the codes and dynamite you need, and blow up the radar dish of each base before you move on. Guards, robots and spies patrol every level."
 msgstr "Als Agent 006 parachutest du auf eine Insel-Festung, sammle die Codes und Dynamit, die du brauchst, und blase die Radarschüssel jeder Basis, bevor du weiterziehst. Wachen, Roboter und Spione patrouillieren jeden Level."
 
-#: lib/retro_hex_chat/dos/content/action.ex:773
+#: lib/retro_hex_chat/dos/content/action.ex:734
 #, elixir-autogen, elixir-format
 msgid "Back to the main menu, and quit from there"
 msgstr "Zurück zum Hauptmenü und von dort aus"
 
-#: lib/retro_hex_chat/dos/content/action.ex:673
+#: lib/retro_hex_chat/dos/content/action.ex:634
 #, elixir-autogen, elixir-format
 msgid "Billy Blaze, eight years old, builds a spaceship in his backyard and flies to Mars as Commander Keen. The Vorticons steal four parts of his ship, and he hops, pogo-jumps and zaps his way through the Martian cities to get them back."
 msgstr "Billy Blaze, acht Jahre alt, baut ein Raumschiff in seinem Hinterhof und fliegt als Commander Keen zum Mars. Der Vorticons stehlen vier Teile seines Schiffes, und er hops, pogo-jumps und zaps seinen Weg durch die Martian Städte, um sie zurück zu bekommen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:757
+#: lib/retro_hex_chat/dos/content/action.ex:718
 #, elixir-autogen, elixir-format
 msgid "Cosmo crash-lands with his parents on an unknown planet on the way to Disneyworld, and they vanish. He climbs walls with his suction-cup hands, bounces on enemies and throws bombs through colorful levels to find them."
 msgstr "Cosmo Absturz mit seinen Eltern auf einem unbekannten Planeten auf dem Weg nach Disneyworld und sie verschwinden. Er klettert Wände mit seinen Saugnäpfchen Hände, schlägt auf Feinde und wirft Bomben durch bunte Ebenen, um sie zu finden."
 
-#: lib/retro_hex_chat/dos/content/action.ex:859
+#: lib/retro_hex_chat/dos/content/action.ex:820
 #, elixir-autogen, elixir-format
 msgid "Doors need the right colored key."
 msgstr "Türen brauchen den rechten farbigen Schlüssel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:701
+#: lib/retro_hex_chat/dos/content/action.ex:662
 #, elixir-autogen, elixir-format
 msgid "Each city on the map is a level; the ship parts hide in four of them."
 msgstr "Jede Stadt auf der Karte ist eine Ebene; die Schiffsteile verstecken sich in vier von ihnen."
 
+#: lib/retro_hex_chat/dos/content/action.ex:770
 #: lib/retro_hex_chat/dos/content/action.ex:809
-#: lib/retro_hex_chat/dos/content/action.ex:848
 #, elixir-autogen, elixir-format
 msgid "End the game, then leave from the menu"
 msgstr "Ende des Spiels, dann verlassen aus dem Menü"
 
-#: lib/retro_hex_chat/dos/content/action.ex:855
+#: lib/retro_hex_chat/dos/content/action.ex:816
 #, elixir-autogen, elixir-format
 msgid "Find the dynamite before the radar dish: you need it to blow the dish up."
 msgstr "Finden Sie den Dynamit vor der Radarschüssel: Sie brauchen es, um die Platte zu blasen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:699
+#: lib/retro_hex_chat/dos/content/action.ex:660
 #, elixir-autogen, elixir-format
 msgid "Find the pogo stick early: it reaches places a jump cannot."
 msgstr "Finden Sie den Pogo-Stick früh: es erreicht Orte einen Sprung kann nicht."
 
-#: lib/retro_hex_chat/dos/content/action.ex:728
+#: lib/retro_hex_chat/dos/content/action.ex:689
 #, elixir-autogen, elixir-format
 msgid "Fire the neural stunner"
 msgstr "Feuern Sie den neuronalen Störer"
 
-#: lib/retro_hex_chat/dos/content/action.ex:690
+#: lib/retro_hex_chat/dos/content/action.ex:651
 #, elixir-autogen, elixir-format
 msgid "Fire the raygun"
 msgstr "Feuern Sie die Raygun"
 
-#: lib/retro_hex_chat/dos/content/action.ex:772
-#: lib/retro_hex_chat/dos/content/action.ex:847
+#: lib/retro_hex_chat/dos/content/action.ex:733
+#: lib/retro_hex_chat/dos/content/action.ex:808
 #, elixir-autogen, elixir-format
 msgid "Help, with the other keys"
 msgstr "Hilfe, mit den anderen Schlüsseln"
 
-#: lib/retro_hex_chat/dos/content/action.ex:781
+#: lib/retro_hex_chat/dos/content/action.ex:742
 #, elixir-autogen, elixir-format
 msgid "Hold toward a wall in the air to cling to it."
 msgstr "Halten Sie sich an eine Wand in der Luft, um daran festzuhalten."
 
-#: lib/retro_hex_chat/dos/content/action.ex:711
+#: lib/retro_hex_chat/dos/content/action.ex:672
 #, elixir-autogen, elixir-format
 msgid "In Goodbye, Galaxy! Keen learns the Shikadi plan to blow up the galaxy, and goes to the planet Gnosticus IV to rescue the eight members of the Oracle's council who could warn him how. The worlds are bigger, the graphics richer, and you walk a map between levels."
 msgstr "Auf Wiedersehen, Galaxy! Keen lernt den Shikadi-Plan, die Galaxie aufzublasen, und geht auf den Planeten Gnosticus IV, um die acht Mitglieder des Oracle-Rates zu retten, die ihn warnen konnten. Die Welten sind größer, die Grafiken reicher, und Sie gehen eine Karte zwischen Ebenen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:777
+#: lib/retro_hex_chat/dos/content/action.ex:738
 #, elixir-autogen, elixir-format
 msgid "In the main menu, press Esc (or Q), then Y"
 msgstr "Im Hauptmenü drücken Sie Esc (oder Q), dann Y"
 
+#: lib/retro_hex_chat/dos/content/action.ex:774
 #: lib/retro_hex_chat/dos/content/action.ex:813
-#: lib/retro_hex_chat/dos/content/action.ex:852
 #, elixir-autogen, elixir-format
 msgid "In the main menu, press Q, then Y"
 msgstr "Im Hauptmenü drücken Sie Q, dann Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:688
-#: lib/retro_hex_chat/dos/content/action.ex:726
+#: lib/retro_hex_chat/dos/content/action.ex:649
+#: lib/retro_hex_chat/dos/content/action.ex:687
 #, elixir-autogen, elixir-format
 msgid "Jump"
 msgstr "Springen"
 
-#: lib/retro_hex_chat/dos/content/action.ex:780
+#: lib/retro_hex_chat/dos/content/action.ex:741
 #, elixir-autogen, elixir-format
 msgid "Jump on enemies' heads to defeat them, like in the console games."
 msgstr "Springe auf die Köpfe der Feinde, um sie zu besiegen, wie in den Konsolenspielen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:709
+#: lib/retro_hex_chat/dos/content/action.ex:670
 #, elixir-autogen, elixir-format
 msgid "Keen's bigger adventure: rescue the Council of the Oracle"
 msgstr "Keens größeres Abenteuer: Rettung des Rates des Orakels"
 
-#: lib/retro_hex_chat/dos/content/action.ex:741
+#: lib/retro_hex_chat/dos/content/action.ex:702
 #, elixir-autogen, elixir-format
 msgid "Lifewater drops give extra lives: collect a hundred."
 msgstr "Lebenswassertropfen geben zusätzliche Leben: sammeln hundert."
 
-#: lib/retro_hex_chat/dos/content/action.ex:791
+#: lib/retro_hex_chat/dos/content/action.ex:752
 #, elixir-autogen, elixir-format
 msgid "Mylo Steamwitz mines crystals to get rich, with traps everywhere"
 msgstr "Mylo Steamwitz Minen Kristalle, um reich zu werden, mit Fallen überall"
 
-#: lib/retro_hex_chat/dos/content/action.ex:793
+#: lib/retro_hex_chat/dos/content/action.ex:754
 #, elixir-autogen, elixir-format
 msgid "Mylo Steamwitz, a space trader in debt, sets out to mine crystals in the caves of a distant planet to buy a twibble farm. Each cave is one screen full of crystals, switches, traps and creatures, and you leave only when every crystal is yours."
 msgstr "Mylo Steamwitz, ein Weltraum-Trader in Schulden, stellt sich heraus, um Kristalle in den Höhlen eines entfernten Planeten zu kaufen, eine Zwiebelfarm. Jede Höhle ist ein Bildschirm voller Kristalle, Schalter, Fallen und Kreaturen, und Sie verlassen nur, wenn jeder Kristall Ihr ist."
 
-#: lib/retro_hex_chat/dos/content/action.ex:832
+#: lib/retro_hex_chat/dos/content/action.ex:793
 #, elixir-autogen, elixir-format
 msgid "Peder Jungck programmed it, with George Broussard's art, and Apogee published it in 1992. This is its first episode, which Apogee let anyone share."
 msgstr "Peder Jungck programmierte es, mit George Broussards Kunst, und Apogee veröffentlichte es 1992. Dies ist seine erste Episode, die Apogee jeden teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:816
+#: lib/retro_hex_chat/dos/content/action.ex:777
 #, elixir-autogen, elixir-format
 msgid "Pick up every crystal: the exit opens only then."
 msgstr "Pick up jeden Kristall: der Ausgang öffnet nur dann."
 
-#: lib/retro_hex_chat/dos/content/action.ex:727
+#: lib/retro_hex_chat/dos/content/action.ex:688
 #, elixir-autogen, elixir-format
 msgid "Pogo stick"
 msgstr "Pogo Stick"
 
-#: lib/retro_hex_chat/dos/content/action.ex:689
+#: lib/retro_hex_chat/dos/content/action.ex:650
 #, elixir-autogen, elixir-format
 msgid "Pogo stick, once you find it"
 msgstr "Pogo Stick, sobald Sie es finden"
 
-#: lib/retro_hex_chat/dos/content/action.ex:735
+#: lib/retro_hex_chat/dos/content/action.ex:696
 #, elixir-autogen, elixir-format
 msgid "Press Esc for the main menu, then Esc again (or choose Quit) and answer Y"
 msgstr "Drücken Sie Esc für das Hauptmenü, dann Esc wieder (oder wählen Sie Quit) und antworten Sie Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:696
-#: lib/retro_hex_chat/dos/content/action.ex:1044
+#: lib/retro_hex_chat/dos/content/action.ex:657
+#: lib/retro_hex_chat/dos/content/action.ex:1005
 #, elixir-autogen, elixir-format
 msgid "Press Esc, then Y"
 msgstr "Drücken Sie Esc, dann Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:722
+#: lib/retro_hex_chat/dos/content/action.ex:683
 #, elixir-autogen, elixir-format
 msgid "Press a key at the first screen, then Esc for the main menu."
 msgstr "Drücken Sie eine Taste am ersten Bildschirm, dann Esc für das Hauptmenü."
 
-#: lib/retro_hex_chat/dos/content/action.ex:684
+#: lib/retro_hex_chat/dos/content/action.ex:645
 #, elixir-autogen, elixir-format
 msgid "Press a key at the title for the menu, and choose New Game."
 msgstr "Drücken Sie einen Schlüssel im Titel für das Menü und wählen Sie Neues Spiel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:804
+#: lib/retro_hex_chat/dos/content/action.ex:765
 #, elixir-autogen, elixir-format
 msgid "Press a key at the title for the menu, then N for a new game."
 msgstr "Drücken Sie eine Taste im Titel für das Menü, dann N für ein neues Spiel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:768
+#: lib/retro_hex_chat/dos/content/action.ex:729
 #, elixir-autogen, elixir-format
 msgid "Press a key past the title for the main menu, then B to begin."
 msgstr "Drücken Sie einen Schlüssel hinter dem Titel für das Hauptmenü, dann B zu beginnen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:840
+#: lib/retro_hex_chat/dos/content/action.ex:801
 #, elixir-autogen, elixir-format
 msgid "Press a key past the title for the main menu, then N for a new game."
 msgstr "Drücken Sie einen Schlüssel hinter dem Titel für das Hauptmenü, dann N für ein neues Spiel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:700
+#: lib/retro_hex_chat/dos/content/action.ex:661
 #, elixir-autogen, elixir-format
 msgid "Raygun charges are few; jump over the slow creatures instead."
 msgstr "Raygun Ladungen sind wenige; springen über die langsamen Kreaturen statt."
 
-#: lib/retro_hex_chat/dos/content/action.ex:743
+#: lib/retro_hex_chat/dos/content/action.ex:704
 #, elixir-autogen, elixir-format
 msgid "Save in the menu before a hard level; the save lasts until you close the tab."
 msgstr "Speichern Sie im Menü vor einem harten Level; der Speicher dauert, bis Sie die Registerkarte schließen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:818
+#: lib/retro_hex_chat/dos/content/action.ex:779
 #, elixir-autogen, elixir-format
 msgid "Shoot from a distance: most creatures hurt on touch."
 msgstr "Schießen Sie aus der Ferne: die meisten Kreaturen verletzt auf Berührung."
 
-#: lib/retro_hex_chat/dos/content/action.ex:729
+#: lib/retro_hex_chat/dos/content/action.ex:690
 #, elixir-autogen, elixir-format
 msgid "Show your status"
 msgstr "Zeigen Sie Ihren Status"
 
-#: lib/retro_hex_chat/dos/content/action.ex:782
+#: lib/retro_hex_chat/dos/content/action.ex:743
 #, elixir-autogen, elixir-format
 msgid "Stars give points; hearts give back health."
 msgstr "Sterne geben Punkte; Herzen geben Gesundheit zurück."
 
-#: lib/retro_hex_chat/dos/content/action.ex:817
+#: lib/retro_hex_chat/dos/content/action.ex:778
 #, elixir-autogen, elixir-format
 msgid "Switches turn the lights and machines on and off."
 msgstr "Schaltet die Lichter und Maschinen ein und aus."
 
-#: lib/retro_hex_chat/dos/content/action.ex:671
+#: lib/retro_hex_chat/dos/content/action.ex:632
 #, elixir-autogen, elixir-format
 msgid "The boy genius in a football helmet, stranded on Mars"
 msgstr "Der junge Genie in einem Fußballhelm, gestrandet auf dem Mars"
 
-#: lib/retro_hex_chat/dos/content/action.ex:808
+#: lib/retro_hex_chat/dos/content/action.ex:769
 #, elixir-autogen, elixir-format
 msgid "The help menu, with the other keys"
 msgstr "Das Hilfemenü mit den anderen Tasten"
 
-#: lib/retro_hex_chat/dos/content/action.ex:730
+#: lib/retro_hex_chat/dos/content/action.ex:691
 #, elixir-autogen, elixir-format
 msgid "The main menu"
 msgstr "Das Hauptmenü"
 
-#: lib/retro_hex_chat/dos/content/action.ex:742
+#: lib/retro_hex_chat/dos/content/action.ex:703
 #, elixir-autogen, elixir-format
 msgid "The menu has Paddle War, a little Pong game of its own."
 msgstr "Das Menü hat Paddle War, ein kleines Pong-Spiel seiner eigenen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:692
-#: lib/retro_hex_chat/dos/content/action.ex:884
+#: lib/retro_hex_chat/dos/content/action.ex:653
+#: lib/retro_hex_chat/dos/content/action.ex:845
 #, elixir-autogen, elixir-format
 msgid "The menu, and quit from there"
 msgstr "Das Menü und von dort aus"
 
-#: lib/retro_hex_chat/dos/content/action.ex:761
+#: lib/retro_hex_chat/dos/content/action.ex:722
 #, elixir-autogen, elixir-format
 msgid "Todd Replogle made it at Apogee in 1992. This is the first of its three episodes, which Apogee let anyone share."
 msgstr "Todd Replogle hat es 1992 bei Apogee gemacht. Dies ist die erste seiner drei Episoden, die Apogee jeden teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:687
+#: lib/retro_hex_chat/dos/content/action.ex:648
 #, elixir-autogen, elixir-format
 msgid "Walk"
 msgstr "Wandern"
 
-#: lib/retro_hex_chat/dos/content/action.ex:771
+#: lib/retro_hex_chat/dos/content/action.ex:732
 #, elixir-autogen, elixir-format
 msgid "Walk, climb and look"
 msgstr "Wandern, klettern und sehen"
 
-#: lib/retro_hex_chat/dos/content/action.ex:807
+#: lib/retro_hex_chat/dos/content/action.ex:768
 #, elixir-autogen, elixir-format
 msgid "Walk, jump and climb"
 msgstr "Wandern, springen und klettern"
 
-#: lib/retro_hex_chat/dos/content/action.ex:846
-#: lib/retro_hex_chat/dos/content/action.ex:961
+#: lib/retro_hex_chat/dos/content/action.ex:807
+#: lib/retro_hex_chat/dos/content/action.ex:922
 #, elixir-autogen, elixir-format
 msgid "Walk, jump and enter doors"
 msgstr "Gehen, springen und Türen eingeben"
 
-#: lib/retro_hex_chat/dos/content/action.ex:725
+#: lib/retro_hex_chat/dos/content/action.ex:686
 #, elixir-autogen, elixir-format
 msgid "Walk, look and enter doors"
 msgstr "Gehen, schauen und betreten Türen"
 
-#: lib/retro_hex_chat/dos/content/action.ex:677
+#: lib/retro_hex_chat/dos/content/action.ex:638
 #, elixir-autogen, elixir-format
 msgid "id Software made it in 1990, the year before Wolfenstein 3D, and Apogee sold it as shareware: the first episode free, the rest by mail. It was the first PC game to scroll smoothly like a console. This is that free first episode."
 msgstr "id Software machte es 1990, das Jahr vor Wolfenstein 3D, und Apogee verkaufte es als Shareware: die erste Episode kostenlos, der Rest per Mail. Es war das erste PC-Spiel glatt wie eine Konsole zu scrollen. Das ist diese kostenlose erste Episode."
 
-#: lib/retro_hex_chat/dos/content/action.ex:715
+#: lib/retro_hex_chat/dos/content/action.ex:676
 #, elixir-autogen, elixir-format
 msgid "id Software made it in 1991, and Apogee distributed this fourth episode as shareware. Its music is for the AdLib card, which this PC lacks, so it plays with PC speaker effects."
 msgstr "id Software machte es 1991, und Apogee verteilte diese vierte Episode als Shareware. Seine Musik ist für die AdLib-Karte, die dieser PC fehlt, so spielt es mit PC-Lautsprecher-Effekten."
 
-#: lib/retro_hex_chat/dos/content/action.ex:867
+#: lib/retro_hex_chat/dos/content/action.ex:828
 #, elixir-autogen, elixir-format
 msgid "A boy with a slingshot against a house full of monsters"
 msgstr "Ein Junge mit einem Slingshot gegen ein Haus voller Monster"
 
-#: lib/retro_hex_chat/dos/content/action.ex:983
+#: lib/retro_hex_chat/dos/content/action.ex:944
 #, elixir-autogen, elixir-format
 msgid "A mercenary fighter pilot in a vertical shooter"
 msgstr "Ein Söldnerkämpfer Pilot in einem vertikalen Shooter"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1023
+#: lib/retro_hex_chat/dos/content/action.ex:984
 #, elixir-autogen, elixir-format
 msgid "A vertical shooter over fire, ice and alien worlds"
 msgstr "A vertical shooter over fire, ice and alien worlds"
 
-#: lib/retro_hex_chat/dos/content/action.ex:903
+#: lib/retro_hex_chat/dos/content/action.ex:864
 #, elixir-autogen, elixir-format
 msgid "Aliens kidnap Duke in the middle of a TV interview to use his brain in their plan to invade Earth. He breaks out and shoots, jumps and climbs through their bases, collecting weapons and items on the way."
 msgstr "Aliens entführt Duke in der Mitte eines Fernsehinterviews, um sein Gehirn in ihrem Plan zu benutzen, um die Erde einzudringen. Er bricht aus und schießt, springt und klettert durch ihre Basen, sammelt Waffen und Gegenstände auf dem Weg."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1029
+#: lib/retro_hex_chat/dos/content/action.ex:990
 #, elixir-autogen, elixir-format
 msgid "Allen H. Blum III made it, and Apogee published it in 1993. This is its first episode, which Apogee's license lets anyone share at no charge."
 msgstr "Allen H. Blum III hat es geschafft, und Apogee veröffentlicht es 1993. Dies ist seine erste Episode, die Apogee Lizenz erlaubt, dass jeder ohne Gebühr teilen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:941
+#: lib/retro_hex_chat/dos/content/action.ex:902
 #, elixir-autogen, elixir-format
 msgid "An apprentice wizard collects crystals to join the Council"
 msgstr "Ein Lehrling-Assistent sammelt Kristalle, um dem Rat beizutreten"
 
-#: lib/retro_hex_chat/dos/content/action.ex:907
+#: lib/retro_hex_chat/dos/content/action.ex:868
 #, elixir-autogen, elixir-format
 msgid "Apogee made it in 1993, between the first Duke Nukem and Duke Nukem 3D. This is the shareware episode, which Apogee let anyone share."
 msgstr "Apogee machte es 1993, zwischen den ersten Duke Nukem und Duke Nukem 3D. Dies ist die Shareware Episode, die Apogee jedem teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1013
+#: lib/retro_hex_chat/dos/content/action.ex:974
 #, elixir-autogen, elixir-format
 msgid "Buy shields early: they let you survive the later waves."
 msgstr "Kaufen Sie Schilde früh: Sie lassen Sie die späteren Wellen überleben."
 
-#: lib/retro_hex_chat/dos/content/action.ex:974
+#: lib/retro_hex_chat/dos/content/action.ex:935
 #, elixir-autogen, elixir-format
 msgid "Collect all the crystals: the exit opens only then."
 msgstr "Sammeln Sie alle Kristalle: der Ausgang öffnet nur dann."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1047
+#: lib/retro_hex_chat/dos/content/action.ex:1008
 #, elixir-autogen, elixir-format
 msgid "Collect the power-ups that drift down: they add guns."
 msgstr "Sammeln Sie die Power-ups, die nach unten treiben: Sie ergänzen Waffen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:989
+#: lib/retro_hex_chat/dos/content/action.ex:950
 #, elixir-autogen, elixir-format
 msgid "Cygnus Studios made it, and Apogee published it in 1994. This is its shareware edition, which Apogee let anyone share."
 msgstr "Cygnus Studios machte es und Apogee veröffentlichte es 1994. Dies ist seine Shareware-Edition, die Apogee jedem teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:901
+#: lib/retro_hex_chat/dos/content/action.ex:862
 #, elixir-autogen, elixir-format
 msgid "Duke, kidnapped by aliens, shoots his way back to Earth"
 msgstr "Duke, entführt von Aliens, erschießt seinen Weg zurück zur Erde"
 
-#: lib/retro_hex_chat/dos/content/action.ex:873
+#: lib/retro_hex_chat/dos/content/action.ex:834
 #, elixir-autogen, elixir-format
 msgid "Frank Maddin programmed it, and Apogee published it in 1993. This is the first of its three episodes, which Apogee let anyone share."
 msgstr "Frank Maddin programmierte es und Apogee veröffentlichte es 1993. Dies ist die erste seiner drei Episoden, die Apogee jeden teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:892
+#: lib/retro_hex_chat/dos/content/action.ex:853
 #, elixir-autogen, elixir-format
 msgid "Free every pet in a level before the exit counts."
 msgstr "Kostenlos jedes Haustier in einer Ebene, bevor der Ausgang zählt."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1014
+#: lib/retro_hex_chat/dos/content/action.ex:975
 #, elixir-autogen, elixir-format
 msgid "Ground targets pay too, not only planes."
 msgstr "Bodenziele zahlen auch, nicht nur Flugzeuge."
 
-#: lib/retro_hex_chat/dos/content/action.ex:918
-#: lib/retro_hex_chat/dos/content/action.ex:1004
+#: lib/retro_hex_chat/dos/content/action.ex:879
+#: lib/retro_hex_chat/dos/content/action.ex:965
 #, elixir-autogen, elixir-format
 msgid "Help, with every key"
 msgstr "Hilfe, mit jedem Schlüssel"
 
-#: lib/retro_hex_chat/dos/content/action.ex:975
+#: lib/retro_hex_chat/dos/content/action.ex:936
 #, elixir-autogen, elixir-format
 msgid "Hidden walls hide secrets; shoot or walk into suspicious spots."
 msgstr "Versteckte Wände verstecken Geheimnisse; schießen oder gehen in verdächtige Flecken."
 
-#: lib/retro_hex_chat/dos/content/action.ex:943
+#: lib/retro_hex_chat/dos/content/action.ex:904
 #, elixir-autogen, elixir-format
 msgid "Hocus, a young wizard, must prove himself to the Council of Wizards by collecting every crystal in each level, with lightning bolts as his weapon and potions to grow stronger. The game is colorful, fast and full of secret passages."
 msgstr "Hocus, ein junger Zauberer, muss sich dem Rat der Zauberer beweisen, indem er jeden Kristall in jeder Ebene sammelt, mit Blitzbolzen als seine Waffe und Tränke stärker wachsen. Das Spiel ist bunt, schnell und voller geheimer Passagen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:985
+#: lib/retro_hex_chat/dos/content/action.ex:946
 #, elixir-autogen, elixir-format
 msgid "In Raptor you fly a fighter jet for hire, shooting down waves of enemy planes and ground targets as the landscape scrolls under you. Between missions you spend your earnings on better weapons and shields."
 msgstr "In Raptor fliegen Sie einen Kampfjet zum Anmieten, schießen Wellen von feindlichen Flugzeugen und Bodenziele, wie die Landschaft unter Ihnen scrollt. Zwischen Missionen verbringen Sie Ihr Einkommen auf bessere Waffen und Schilde."
 
-#: lib/retro_hex_chat/dos/content/action.ex:925
+#: lib/retro_hex_chat/dos/content/action.ex:886
 #, elixir-autogen, elixir-format
 msgid "In the main menu press Q for Quit Game, Enter, then Y; Esc closes the ordering screens"
 msgstr "In der Hauptmenü drücken Q für Quit Game, Enter, dann Y; Esc schließt die Reihenfolge Bildschirme"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1010
+#: lib/retro_hex_chat/dos/content/action.ex:971
 #, elixir-autogen, elixir-format
 msgid "In the main menu, move up to Quit, press Enter, then Enter on Yes"
 msgstr "Im Hauptmenü, bewegen Sie sich bis zu Quit, drücken Sie Enter, dann Enter auf Ja"
 
-#: lib/retro_hex_chat/dos/content/action.ex:967
+#: lib/retro_hex_chat/dos/content/action.ex:928
 #, elixir-autogen, elixir-format
 msgid "In the menu press Q for Quit, then Enter; Esc closes the ordering pages after it"
 msgstr "In der Menüpresse Q for Quit, dann Enter; Esc schließt die Bestellseiten danach"
 
-#: lib/retro_hex_chat/dos/content/action.ex:1049
+#: lib/retro_hex_chat/dos/content/action.ex:1010
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks."
 msgstr "Seine Musik ist AdLib, die dieser PC fehlt."
 
-#: lib/retro_hex_chat/dos/content/action.ex:893
+#: lib/retro_hex_chat/dos/content/action.ex:854
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks; the effects play."
 msgstr "Seine Musik ist AdLib, die dieser PC fehlt; die Effekte spielen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:933
+#: lib/retro_hex_chat/dos/content/action.ex:894
 #, elixir-autogen, elixir-format
 msgid "Its music is AdLib, which this PC lacks; the sound effects play."
 msgstr "Seine Musik ist AdLib, die dieser PC fehlt; die Soundeffekte spielen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1015
+#: lib/retro_hex_chat/dos/content/action.ex:976
 #, elixir-autogen, elixir-format
 msgid "Its music needs a MIDI or AdLib card this PC lacks; the effects play."
 msgstr "Seine Musik braucht eine MIDI oder AdLib-Karte dieser PC fehlt; die Effekte spielen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:869
+#: lib/retro_hex_chat/dos/content/action.ex:830
 #, elixir-autogen, elixir-format
 msgid "Johnny Dash sneaks out in his pajamas to free the neighborhood's pets from Count Chuckula's monsters. Armed with a slingshot, he runs and jumps through graveyards and haunted halls, opening cages as he goes."
 msgstr "Johnny Dash schleicht sich in seinen Pyjamas aus, um die Haustiere der Nachbarschaft von Count Chuckula Monstern zu befreien. Bewaffnet mit einem Slingshot, rennt und springt durch Gräber und gejagte Hallen, öffnet Käfige wie er geht."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1025
+#: lib/retro_hex_chat/dos/content/action.ex:986
 #, elixir-autogen, elixir-format
 msgid "Major Stryker flies his fighter over a scrolling alien world against waves of enemy ships. Power-ups add guns and shields, and the stages end with big guardians."
 msgstr "Major Stryker fliegt seinen Kämpfer über eine scrollende fremde Welt gegen Wellen von feindlichen Schiffen. Power-ups ergänzen Waffen und Schilde, und die Bühnen enden mit großen Wächtern."
 
-#: lib/retro_hex_chat/dos/content/action.ex:947
+#: lib/retro_hex_chat/dos/content/action.ex:908
 #, elixir-autogen, elixir-format
 msgid "Moonlite Software made it, and Apogee published it in 1994. This is the first of its four episodes, which Apogee let anyone share."
 msgstr "Moonlite Software machte es und Apogee veröffentlichte es 1994. Dies ist die erste seiner vier Episoden, die Apogee jeden teilen lassen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:919
+#: lib/retro_hex_chat/dos/content/action.ex:880
 #, elixir-autogen, elixir-format
 msgid "Options"
 msgstr "Optionen"
 
-#: lib/retro_hex_chat/dos/content/action.ex:888
+#: lib/retro_hex_chat/dos/content/action.ex:849
 #, elixir-autogen, elixir-format
 msgid "Press Esc, then Y; Esc closes each ordering screen after it"
 msgstr "Drücken Sie Esc, dann Y; Esc schließt jeden Bestellschirm nach ihm"
 
-#: lib/retro_hex_chat/dos/content/action.ex:932
+#: lib/retro_hex_chat/dos/content/action.ex:893
 #, elixir-autogen, elixir-format
 msgid "Press H during play for the controls."
 msgstr "Drücken Sie H während des Spiels für die Steuerungen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:914
+#: lib/retro_hex_chat/dos/content/action.ex:875
 #, elixir-autogen, elixir-format
 msgid "Press a key past the titles for the main menu."
 msgstr "Drücken Sie einen Schlüssel hinter den Titeln für das Hauptmenü."
 
-#: lib/retro_hex_chat/dos/content/action.ex:880
-#: lib/retro_hex_chat/dos/content/action.ex:1036
+#: lib/retro_hex_chat/dos/content/action.ex:841
+#: lib/retro_hex_chat/dos/content/action.ex:997
 #, elixir-autogen, elixir-format
 msgid "Press a key past the titles for the menu."
 msgstr "Drücken Sie einen Schlüssel hinter den Titeln für das Menü."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1040
+#: lib/retro_hex_chat/dos/content/action.ex:1001
 #, elixir-autogen, elixir-format
 msgid "Quit, after a Y"
 msgstr "Quit, nach einem Y"
 
-#: lib/retro_hex_chat/dos/content/action.ex:883
+#: lib/retro_hex_chat/dos/content/action.ex:844
 #, elixir-autogen, elixir-format
 msgid "Run, jump and duck"
 msgstr "Laufen, springen und Enten"
 
-#: lib/retro_hex_chat/dos/content/action.ex:931
+#: lib/retro_hex_chat/dos/content/action.ex:892
 #, elixir-autogen, elixir-format
 msgid "Shoot the boxes: they hide weapons and items."
 msgstr "Schießen Sie die Boxen: sie verstecken Waffen und Gegenstände."
 
-#: lib/retro_hex_chat/dos/content/action.ex:997
+#: lib/retro_hex_chat/dos/content/action.ex:958
 #, elixir-autogen, elixir-format
 msgid "The first time, its setup opens: press Enter at every question to keep the keyboard and the Sound Blaster, then Save Settings."
 msgstr "Das erste Mal öffnet sich das Setup: Drücken Sie auf jede Frage, um die Tastatur und den Sound Blaster zu halten, dann speichern Sie Einstellungen."
 
-#: lib/retro_hex_chat/dos/content/action.ex:1048
+#: lib/retro_hex_chat/dos/content/action.ex:1009
 #, elixir-autogen, elixir-format
 msgid "The menu explains the other keys."
 msgstr "Das Menü erklärt die anderen Tasten."
 
-#: lib/retro_hex_chat/dos/content/action.ex:973
+#: lib/retro_hex_chat/dos/content/action.ex:934
 #, elixir-autogen, elixir-format
 msgid "The menu's Instructions list every key."
 msgstr "Die Anleitungen des Menüs enthalten jeden Schlüssel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:891
+#: lib/retro_hex_chat/dos/content/action.ex:852
 #, elixir-autogen, elixir-format
 msgid "The menu's instructions list every key."
 msgstr "Die Anweisungen des Menüs enthalten jeden Schlüssel."
 
-#: lib/retro_hex_chat/dos/content/action.ex:917
+#: lib/retro_hex_chat/dos/content/action.ex:878
 #, elixir-autogen, elixir-format
 msgid "Walk, look and climb"
 msgstr "Gehen, schauen und klettern"
 
-#: lib/retro_hex_chat/dos/content/action.ex:955
+#: lib/retro_hex_chat/dos/content/action.ex:916
 #, elixir-autogen, elixir-format
 msgid "The first time, its setup opens: choose Save Settings, and the game starts after it."
 msgstr "Das erste Mal öffnet sich das Setup: Wählen Sie Einstellungen speichern, und das Spiel beginnt danach."

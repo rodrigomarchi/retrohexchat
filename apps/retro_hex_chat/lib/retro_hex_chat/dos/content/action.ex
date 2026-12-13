@@ -581,45 +581,6 @@ defmodule RetroHexChat.Dos.Content.Action do
         license: "Shareware (Epic MegaGames)"
       },
       %{
-        id: "catabyss",
-        command: "CATABYSS",
-        name: "The Catacomb Abyss",
-        tagline: dgettext("dos", "A 1992 3D dungeon of magic missiles, from Gamer's Edge"),
-        about: [
-          dgettext(
-            "dos",
-            "In The Catacomb Abyss you walk through crypts, caves and a temple in first person, throwing magick missiles at zombies, demons and trolls. You find keys and scrolls, and gems open the way through the levels."
-          ),
-          dgettext(
-            "dos",
-            "Softdisk's Gamer's Edge line published it in 1992. It descends from the Catacomb games id Software wrote just before Wolfenstein 3D. This is the shareware episode, which Softdisk let anyone share."
-          )
-        ],
-        open: %{
-          lines: ["CATABYSS"],
-          note: dgettext("dos", "A menu opens first: press 6 to play.")
-        },
-        keys: [
-          {"↑ / ↓", dgettext("dos", "Walk forward or back")},
-          {"← / →", dgettext("dos", "Turn")},
-          {"Ctrl", dgettext("dos", "Throw a magick missile")},
-          {"Z", dgettext("dos", "Fire a stream of missiles")},
-          {"C / Space", dgettext("dos", "Cure yourself")},
-          {"1-8", dgettext("dos", "Read a scroll you found")},
-          {"Esc", dgettext("dos", "Leave the game")}
-        ],
-        quit: %{
-          key: "Esc",
-          action: dgettext("dos", "Press Esc, then a key past each closing screen")
-        },
-        tips: [
-          dgettext("dos", "Read every scroll: they hold the clues."),
-          dgettext("dos", "Use the cure potions before your health runs out, not after."),
-          dgettext("dos", "The menu's option 2 explains the whole game.")
-        ],
-        license: "Shareware (Softdisk, Gamer's Edge)"
-      },
-      %{
         id: "omf",
         command: "OMF",
         name: "One Must Fall 2097",

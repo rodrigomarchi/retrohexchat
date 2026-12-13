@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **314 spec files** under `e2e/tests/`.
-- **912 Playwright `test()` cases**.
-- **859 documented flows**, 858 done, 1 not done.
+- **315 spec files** under `e2e/tests/`.
+- **918 Playwright `test()` cases**.
+- **865 documented flows**, 864 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1126,6 +1126,12 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC132 | Hocus Pocus on the PC: HOCUS, the setup's Save and Exit, Enter held past the title, a new game, the first episode and a skill; the first level, and a held arrow walks Hocus | `tests/dos-shareware.spec.ts` | done |
 | AC133 | Major Stryker on the PC: STRYKER, Enter held past the title, Begin New Game, the Lava Planet and a skill; the first stage scrolls, and a held arrow flies the ship | `tests/dos-shareware.spec.ts` | done |
 | AC134 | On a phone, Kroz by its own keyboard: kingdom, c, n, n and spaces typed after a tap on the PC's screen reach the first level; I, J, K and M walk the smiley face up, left, right and down | `tests/dos-shareware.spec.ts` | done |
+| AC135 | Sopwith on the DOS Prompt's PC: SOPWITH, S for one player, N for novice; X held speeds the plane down the runway and a comma held pulls its nose up into the sky | `tests/dos-action.spec.ts` | done |
+| AC136 | Ken's Labyrinth on the PC: KENLAB, Enter past the introduction and into the first episode; the 3D maze, and a held arrow walks and turns | `tests/dos-action.spec.ts` | done |
+| AC137 | Empong on the PC: EMPONG, Enter on Play vs CPU; the ball in play, and a held arrow moves the paddle | `tests/dos-action.spec.ts` | done |
+| AC138 | Smiley on the PC: SMILEY, Space launches the smiley; a held arrow moves the paddle | `tests/dos-action.spec.ts` | done |
+| AC139 | Zmiy on the PC: ZMIY starts the snake; the arrow keys turn it | `tests/dos-action.spec.ts` | done |
+| AC140 | On a phone, Sopwith by its own keyboard: sopwith, s and n typed after a tap on the PC's screen; eight taps of x, a comma and a slash fly the plane off the runway and level it | `tests/dos-action.spec.ts` | done |
 
 ### Dialog Gallery
 
