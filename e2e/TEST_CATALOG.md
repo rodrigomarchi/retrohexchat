@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **309 spec files** under `e2e/tests/`.
-- **864 Playwright `test()` cases**.
-- **805 documented flows**, 804 done, 1 not done.
+- **872 Playwright `test()` cases**.
+- **813 documented flows**, 812 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1072,6 +1072,14 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC78 | FED on the PC: from its folder, FED opens a new file, typed text goes in; Ctrl+Q asks to abandon the changes and Y leaves | `tests/dos-editors.spec.ts` | done |
 | AC79 | OSPEDIT on the PC: OSPEDIT NOTE.TXT opens a window, typed text goes in; Alt+X asks to save the changed file and N leaves | `tests/dos-editors.spec.ts` | done |
 | AC80 | On a phone, writing by its own keyboard: EDIT NOTE.TXT typed after a tap on the PC's screen opens the file and typed words go in; on a fresh PC, PICO opens and typed words go in | `tests/dos-editors.spec.ts` | done |
+| AC81 | Vim on the PC: VIM NOTE.TXT opens the file; i starts Insert mode and typed text goes in; Esc, then :q! and Enter leave without saving | `tests/dos-editors.spec.ts` | done |
+| AC82 | Elvis on the PC: from its folder, ELVIS opens; i inserts typed text; Esc, then :q! and Enter leave | `tests/dos-editors.spec.ts` | done |
+| AC83 | Freemacs on the PC: from its folder, the first EMACS offers to build its .ED files, Y builds them and any key leaves; EMACS again opens the *scratch* buffer and typed text goes in; Ctrl+X Ctrl+C leaves | `tests/dos-editors.spec.ts` | done |
+| AC84 | TDE on the PC: TDER NOTE.TXT opens the file, typed text goes in; F3 asks to abandon the changes and Y leaves | `tests/dos-editors.spec.ts` | done |
+| AC85 | SETEDIT on the PC: SETEDIT NOTE.TXT opens after its About box and Tip of the day (Enter each); typed text goes in; Alt+X asks to save and N leaves | `tests/dos-editors.spec.ts` | done |
+| AC86 | MBEDIT on the PC: from its folder, MBEDIT NOTE.TXT opens in command mode; I inserts typed text, Esc returns; Q then A asks to abort and Y leaves | `tests/dos-editors.spec.ts` | done |
+| AC87 | On a phone, Vim by its own keyboard: VIM typed after a tap on the PC's screen opens it, i starts Insert mode and typed words go in | `tests/dos-editors.spec.ts` | done |
+| AC88 | A real keyboard types into Vim one letter per key: the browser's key events, not scancodes, reach the PC a byte at a time, so a program reading the keyboard port itself takes no key twice | `tests/dos-editors.spec.ts` | done |
 
 ### Dialog Gallery
 

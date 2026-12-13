@@ -9,6 +9,14 @@
  * @flow AC78 [done] FED on the PC: from its folder, FED opens a new file, typed text goes in; Ctrl+Q asks to abandon the changes and Y leaves
  * @flow AC79 [done] OSPEDIT on the PC: OSPEDIT NOTE.TXT opens a window, typed text goes in; Alt+X asks to save the changed file and N leaves
  * @flow AC80 [done] On a phone, writing by its own keyboard: EDIT NOTE.TXT typed after a tap on the PC's screen opens the file and typed words go in; on a fresh PC, PICO opens and typed words go in
+ * @flow AC81 [done] Vim on the PC: VIM NOTE.TXT opens the file; i starts Insert mode and typed text goes in; Esc, then :q! and Enter leave without saving
+ * @flow AC82 [done] Elvis on the PC: from its folder, ELVIS opens; i inserts typed text; Esc, then :q! and Enter leave
+ * @flow AC83 [done] Freemacs on the PC: from its folder, the first EMACS offers to build its .ED files, Y builds them and any key leaves; EMACS again opens the *scratch* buffer and typed text goes in; Ctrl+X Ctrl+C leaves
+ * @flow AC84 [done] TDE on the PC: TDER NOTE.TXT opens the file, typed text goes in; F3 asks to abandon the changes and Y leaves
+ * @flow AC85 [done] SETEDIT on the PC: SETEDIT NOTE.TXT opens after its About box and Tip of the day (Enter each); typed text goes in; Alt+X asks to save and N leaves
+ * @flow AC86 [done] MBEDIT on the PC: from its folder, MBEDIT NOTE.TXT opens in command mode; I inserts typed text, Esc returns; Q then A asks to abort and Y leaves
+ * @flow AC87 [done] On a phone, Vim by its own keyboard: VIM typed after a tap on the PC's screen opens it, i starts Insert mode and typed words go in
+ * @flow AC88 [done] A real keyboard types into Vim one letter per key: the browser's key events, not scancodes, reach the PC a byte at a time, so a program reading the keyboard port itself takes no key twice
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -246,3 +254,169 @@ for (const [command, ready] of [
     }
   });
 }
+
+test("Vim: i, text, Esc and :q! (AC81)", async ({ page }) => {
+  await openDosPc(page);
+  await typeOnPc(page, "VIM NOTE.TXT\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 20_000 })
+    .toContain('"NOTE.TXT" [New File]');
+  await typeOnPc(page, "i");
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc vim");
+  await pressOnPc(page, "Escape");
+  await typeOnPc(page, ":q!\n");
+  await promptIn(page);
+});
+
+test("Elvis: i, text, Esc and :q! (AC82)", async ({ page }) => {
+  await openDosPc(page);
+  await typeOnPc(page, "CD \\APPS\\ELVIS\n");
+  await typeOnPc(page, "ELVIS\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 20_000 })
+    .toContain("Command");
+  await typeOnPc(page, "i");
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc elvis");
+  await pressOnPc(page, "Escape");
+  await typeOnPc(page, ":q!\n");
+  await promptIn(page, "APPS\\ELVIS");
+});
+
+test("Freemacs: its .ED files built, then *scratch*, Ctrl+X Ctrl+C (AC83)", async ({
+  page,
+}) => {
+  test.setTimeout(6 * 60_000);
+  await openDosPc(page);
+  await typeOnPc(page, "CD \\APPS\\EMACS\n");
+  await typeOnPc(page, "EMACS\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 30_000 })
+    .toContain("Are you ready to build the .ED files");
+  await typeOnPc(page, "y");
+  await expect
+    .poll(() => screenText(page), { timeout: 240_000 })
+    .toContain("Press any key to exit");
+  await typeOnPc(page, " ");
+  await promptIn(page, "APPS\\EMACS");
+  await typeOnPc(page, "EMACS\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 120_000 })
+    .toContain("Emacs: *scratch*");
+  await page.waitForTimeout(1_500);
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc freemacs");
+  await ctrl(page, 0x2d);
+  await page.waitForTimeout(300);
+  await ctrl(page, 0x2e);
+  await page.waitForTimeout(2_000);
+  // A changed *scratch* buffer is not asked about; any question gets yes.
+  if (!/^C:\\/.test(await lastRow(page))) await typeOnPc(page, "y");
+  await promptIn(page, "APPS\\EMACS");
+});
+
+test("TDE: text in, F3 asks to abandon, Y out (AC84)", async ({ page }) => {
+  await openDosPc(page);
+  await typeOnPc(page, "TDER NOTE.TXT\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 20_000 })
+    .toContain("note.txt");
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc tde");
+  await pressOnPc(page, "F3");
+  await expect.poll(() => screenText(page)).toContain("Abandon changes?");
+  await typeOnPc(page, "y");
+  await promptIn(page);
+});
+
+test("SETEDIT: About, Tip, text in, Alt+X and N out (AC85)", async ({
+  page,
+}) => {
+  await openDosPc(page);
+  await typeOnPc(page, "SETEDIT NOTE.TXT\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 60_000 })
+    .toContain("A friendly text editor");
+  await pressOnPc(page, "Enter");
+  await expect
+    .poll(() => screenText(page), { timeout: 20_000 })
+    .toContain("Tip of the day");
+  await pressOnPc(page, "Enter");
+  await page.waitForTimeout(1_500);
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc setedit");
+  await pressOnPc(page, "Alt+X");
+  await expect.poll(() => screenText(page)).toContain("has been modified");
+  await typeOnPc(page, "n");
+  await promptIn(page);
+});
+
+test("MBEDIT: I inserts, Esc, Q A and Y out (AC86)", async ({ page }) => {
+  await openDosPc(page);
+  await typeOnPc(page, "CD \\APPS\\MBEDIT\n");
+  await typeOnPc(page, "MBEDIT NOTE.TXT\n");
+  await expect
+    .poll(() => screenText(page), { timeout: 20_000 })
+    .toContain('mode: "command"');
+  await typeOnPc(page, "i");
+  await typeOnPc(page, TEXT);
+  await expect.poll(() => screenText(page)).toContain(TEXT);
+  await shot(page, "dos pc mbedit");
+  await pressOnPc(page, "Escape");
+  await page.waitForTimeout(500);
+  await typeOnPc(page, "q");
+  await page.waitForTimeout(500);
+  await typeOnPc(page, "a");
+  await expect.poll(() => screenText(page)).toContain("abort anyway");
+  await typeOnPc(page, "y");
+  await promptIn(page, "APPS\\MBEDIT");
+});
+
+test("on a phone, Vim's i and typed words (AC87)", async ({ browser }) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 360, height: 640 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await ctx.newPage();
+  try {
+    await openDosPc(page);
+    await page.tap("#stage");
+    await page.keyboard.type("vim", { delay: 60 });
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() => screenText(page), { timeout: 20_000 })
+      .toMatch(/^~/m);
+    await page.waitForTimeout(1_000);
+    await page.keyboard.type("i", { delay: 60 });
+    await page.keyboard.type("vim on my phone", { delay: 80 });
+    await expect.poll(() => screenText(page)).toContain("vim on my phone");
+    await shot(page, "dos pc vim on a phone");
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("a real keyboard types into Vim one letter per key (AC88)", async ({
+  page,
+}) => {
+  await openDosPc(page);
+  await page.click("#stage");
+  await page.keyboard.type("vim", { delay: 60 });
+  await page.keyboard.press("Enter");
+  await expect.poll(() => screenText(page), { timeout: 20_000 }).toMatch(/^~/m);
+  await page.waitForTimeout(1_000);
+  await page.keyboard.type("i", { delay: 60 });
+  // Fast typing: before the page queued key bytes, Vim read "deessk toopp".
+  await page.keyboard.type("desk top", { delay: 40 });
+  await expect
+    .poll(async () => (await screenText(page)).split("\n")[0].trim())
+    .toBe("desk top");
+});
