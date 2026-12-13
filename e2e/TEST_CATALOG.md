@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **310 spec files** under `e2e/tests/`.
-- **892 Playwright `test()` cases**.
-- **833 documented flows**, 832 done, 1 not done.
+- **311 spec files** under `e2e/tests/`.
+- **899 Playwright `test()` cases**.
+- **839 documented flows**, 838 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1100,6 +1100,12 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC106 | TinyASM's TEST folder: INVADERS.ASM and PILLMAN.ASM assembled with -dcom_file=1 into .COM programs that start their games in a graphics mode | `tests/dos-programming.spec.ts` | done |
 | AC107 | SQLite on the PC: SQLITE3's prompt; CREATE TABLE, INSERT of two rows, SELECT lists them; .quit leaves | `tests/dos-programming.spec.ts` | done |
 | AC108 | On a phone, TinyASM by its own keyboard: cd to the TEST folder, tinyasm assembles invaders.asm into a .COM, inv starts the game in a graphics mode | `tests/dos-programming.spec.ts` | done |
+| AC109 | Zork I on the DOS Prompt's PC: ZORK1 starts west of the white house; open mailbox and read leaflet print the leaflet; north, east, through the window, the rug moved and the trap door opened, down without a light warns of a grue; Zork II and III start too | `tests/dos-adventures.spec.ts` | done |
+| AC110 | Beyond the Titanic on the PC: TITANIC, Y for colour, 1 for one drive and two keys reach the deck; L, I and EX answer; within a few moves the ship strikes the iceberg; DIAGNOSE reports your condition | `tests/dos-adventures.spec.ts` | done |
+| AC111 | Supernova on the PC: NOVA, C for colour, two keys and a code name reach the game; I lists a rusty key; CLUE answers that a clue costs points | `tests/dos-adventures.spec.ts` | done |
+| AC112 | The Mistral Report on the PC: MISTRAL, 4 for no sound, the main menu; Agent log in shows the turn's cities; Investigate opens the 3D view of a hideout, and the arrow keys walk and turn in it | `tests/dos-adventures.spec.ts` | done |
+| AC113 | IVAN on the PC: IVAN's menu, 1 starts a game, a hero's name and the story's pages lead to New Attnam, drawn in graphics; the arrow keys walk the hero | `tests/dos-adventures.spec.ts` | done |
+| AC114 | On a phone, Zork by its own keyboard: zork1 typed after a tap on the PC's screen, open mailbox and read leaflet answered with the leaflet | `tests/dos-adventures.spec.ts` | done |
 
 ### Dialog Gallery
 
