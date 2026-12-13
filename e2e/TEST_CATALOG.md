@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **309 spec files** under `e2e/tests/`.
-- **872 Playwright `test()` cases**.
-- **813 documented flows**, 812 done, 1 not done.
+- **310 spec files** under `e2e/tests/`.
+- **880 Playwright `test()` cases**.
+- **821 documented flows**, 820 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1080,6 +1080,14 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC86 | MBEDIT on the PC: from its folder, MBEDIT NOTE.TXT opens in command mode; I inserts typed text, Esc returns; Q then A asks to abort and Y leaves | `tests/dos-editors.spec.ts` | done |
 | AC87 | On a phone, Vim by its own keyboard: VIM typed after a tap on the PC's screen opens it, i starts Insert mode and typed words go in | `tests/dos-editors.spec.ts` | done |
 | AC88 | A real keyboard types into Vim one letter per key: the browser's key events, not scancodes, reach the PC a byte at a time, so a program reading the keyboard port itself takes no key twice | `tests/dos-editors.spec.ts` | done |
+| AC89 | GW-BASIC on the DOS Prompt's PC: GWBASIC shows Ok; 10 PRINT and RUN print the line; SCREEN 1 and CIRCLE draw in a graphics mode; SYSTEM leaves for the prompt | `tests/dos-programming.spec.ts` | done |
+| AC90 | Bywater BASIC on the PC: three numbered lines make a FOR loop, RUN prints 1 to 5, SYSTEM leaves | `tests/dos-programming.spec.ts` | done |
+| AC91 | FreeBASIC on the PC: a one-line HELLO.BAS written with ECHO, FBC HELLO.BAS compiles it, HELLO runs it and prints its line | `tests/dos-programming.spec.ts` | done |
+| AC92 | Berkeley Logo on the PC: LOGO shows its ? prompt; REPEAT 36 [RT 10 REPEAT 4 [FD 90 RT 90]] draws in a graphics mode; BYE leaves | `tests/dos-programming.spec.ts` | done |
+| AC93 | Lua on the PC: LUA's prompt runs print(...) and shows 2 + 3 as 5; os.exit() leaves | `tests/dos-programming.spec.ts` | done |
+| AC94 | Euphoria on the PC: a one-line HELLO.EX written with ECHO runs with EX HELLO.EX and prints its line | `tests/dos-programming.spec.ts` | done |
+| AC95 | Regina REXX on the PC: a one-line HELLO.REX written with ECHO runs with REXX HELLO.REX and prints its line | `tests/dos-programming.spec.ts` | done |
+| AC96 | On a phone, Logo by its own keyboard: LOGO typed after a tap on the PC's screen, then repeat 36 [rt 10 repeat 4 [fd 90 rt 90]] draws the flower in a graphics mode | `tests/dos-programming.spec.ts` | done |
 
 ### Dialog Gallery
 
