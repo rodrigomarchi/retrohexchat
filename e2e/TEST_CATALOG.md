@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **312 spec files** under `e2e/tests/`.
-- **904 Playwright `test()` cases**.
-- **844 documented flows**, 843 done, 1 not done.
+- **313 spec files** under `e2e/tests/`.
+- **909 Playwright `test()` cases**.
+- **849 documented flows**, 848 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1111,6 +1111,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC117 | Super ZZT on the PC: K, C and P start Monster Zoo; Enter turns the story's pages; the arrow keys walk the board | `tests/dos-classics.spec.ts` | done |
 | AC118 | Lure of the Temptress on the PC: LURE plays Revolution's opening story in graphics; Esc skips it to Diermot's cell, and a click walks him across it | `tests/dos-classics.spec.ts` | done |
 | AC119 | On a phone, Eliza by its own keyboard: eliza typed after a tap on the PC's screen, then a sentence about how you feel, and Eliza answers it | `tests/dos-classics.spec.ts` | done |
+| AC120 | NetHack on the DOS Prompt's PC: NETHACK asks a name, y lets the game pick a character and y accepts it, Enter passes each --More-- of the story; the first level is drawn with @ for you and a status line; the arrow keys and the digits walk (the number pad is on) | `tests/dos-roguelikes.spec.ts` | done |
+| AC121 | Umoria on the PC: MORIA, Esc past the news, a for Human, m, a for Warrior, Esc to accept, a name; the town level with its numbered shops; h j k l and the arrow keys walk (the digits start a repeat count) | `tests/dos-roguelikes.spec.ts` | done |
+| AC122 | Linley's Dungeon Crawl on the PC: LINCRAWL, a name, a for Human, a for Fighter, a for a short sword; Welcome, the first level drawn with @; j walks down | `tests/dos-roguelikes.spec.ts` | done |
+| AC123 | Dungeons of Noudar 3D on the PC: NOUDAR, 4 for no sound, Enter past the title and the story; the citadel in a 3D view, and the arrow keys walk and turn | `tests/dos-roguelikes.spec.ts` | done |
+| AC124 | On a phone, NetHack by its own keyboard: nethack, a name, y and y typed after a tap on the PC's screen; the first level, walked with the digits | `tests/dos-roguelikes.spec.ts` | done |
 
 ### Dialog Gallery
 

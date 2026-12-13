@@ -541,7 +541,9 @@ defmodule RetroHexChat.Dos.Content.Adventures do
             )
         },
         keys: [
-          {"1-9", dgettext("dos", "Walk in eight directions with the number keys")},
+          {"h j k l y u b n",
+           dgettext("dos", "Walk in eight directions (the arrow keys walk too)")},
+          {"x", dgettext("dos", "Look at what is around you, one thing at a time")},
           {"> / <", dgettext("dos", "Go down or up the stairs")},
           {"i", dgettext("dos", "List what you carry")},
           {"w", dgettext("dos", "Wield a weapon or wear armor")},
@@ -561,7 +563,11 @@ defmodule RetroHexChat.Dos.Content.Adventures do
           dgettext("dos", "A warrior is the easiest hero to start with."),
           dgettext(
             "dos",
-            "Every letter on the map is a monster. Press l and point at one to learn its name."
+            "Every letter on the map is a monster. Press x to look at each thing around you and learn its name."
+          ),
+          dgettext(
+            "dos",
+            "The digits above the letters start a repeat count for the next command; they do not walk."
           ),
           dgettext("dos", "The save stays only until you close the tab.")
         ],
