@@ -46,6 +46,9 @@ defmodule RetroHexChat.Dos.Content.Action do
         keys: [
           {"← ↑ → ↓", dgettext("dos", "Move")},
           {"Home / PgUp / End / PgDn", dgettext("dos", "Move diagonally")},
+          {"I J K M",
+           dgettext("dos", "Move up, left, right or down with letters, as on a phone")},
+          {"U O N ,", dgettext("dos", "Move diagonally with letters")},
           {"W", dgettext("dos", "Crack your whip around you")},
           {"T", dgettext("dos", "Teleport to a random place")},
           {"P", dgettext("dos", "Pause the game")},

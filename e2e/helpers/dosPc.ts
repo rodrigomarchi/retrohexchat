@@ -468,3 +468,24 @@ export async function lureCell(page: Page) {
   }
   throw new Error("Esc never brought Lure to Diermot's cell");
 }
+
+/**
+ * A key held down for a moment, then let go: games that read the keyboard
+ * port themselves (Apogee's, id's) miss a press and release that come
+ * together. `key` is a name of KEYS (Enter, ArrowRight…) or one character.
+ */
+export async function holdOnPc(page: Page, key: string, ms = 300) {
+  let make: number[];
+  if (KEYS[key]) {
+    const codes = KEYS[key];
+    make = codes[0] === 0xe0 ? codes.slice(0, 2) : codes.slice(0, 1);
+  } else {
+    const [code] = SCAN[key.toLowerCase()] ?? [0];
+    if (!code) throw new Error(`no key ${key}`);
+    make = [code];
+  }
+  const release = make.length === 2 ? [0xe0, make[1] | 0x80] : [make[0] | 0x80];
+  await scancodes(page, make);
+  await page.waitForTimeout(ms);
+  await scancodes(page, release);
+}

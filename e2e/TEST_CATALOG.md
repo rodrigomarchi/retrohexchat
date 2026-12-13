@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **313 spec files** under `e2e/tests/`.
-- **909 Playwright `test()` cases**.
-- **849 documented flows**, 848 done, 1 not done.
+- **314 spec files** under `e2e/tests/`.
+- **912 Playwright `test()` cases**.
+- **859 documented flows**, 858 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1116,6 +1116,16 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC122 | Linley's Dungeon Crawl on the PC: LINCRAWL, a name, a for Human, a for Fighter, a for a short sword; Welcome, the first level drawn with @; j walks down | `tests/dos-roguelikes.spec.ts` | done |
 | AC123 | Dungeons of Noudar 3D on the PC: NOUDAR, 4 for no sound, Enter past the title and the story; the citadel in a 3D view, and the arrow keys walk and turn | `tests/dos-roguelikes.spec.ts` | done |
 | AC124 | On a phone, NetHack by its own keyboard: nethack, a name, y and y typed after a tap on the PC's screen; the first level, walked with the digits | `tests/dos-roguelikes.spec.ts` | done |
+| AC125 | Commander Keen 1 on the DOS Prompt's PC: KEEN1, Enter held past the title and the menu's New Game; the map of Mars, and a held arrow walks Keen | `tests/dos-shareware.spec.ts` | done |
+| AC126 | Commander Keen 4 on the PC: KEEN4, Enter and Space held past the title, New Game, Begin Normal Game; the Shadowlands map, and a held arrow walks Keen | `tests/dos-shareware.spec.ts` | done |
+| AC127 | Kingdom of Kroz on the PC: KINGDOM, C for colour, N twice, Space past the story; the first level drawn in text, and the arrow keys walk | `tests/dos-shareware.spec.ts` | done |
+| AC128 | Cosmo's Cosmic Adventure on the PC: COSMO, Enter, B for a new game, Enter past the story; the first level, and a held arrow walks Cosmo | `tests/dos-shareware.spec.ts` | done |
+| AC129 | Crystal Caves on the PC: CRYSTAL, Enter, B for a new game, Enter past the ship's log; the first cave, and a held arrow walks Mylo | `tests/dos-shareware.spec.ts` | done |
+| AC130 | Secret Agent on the PC: SECRETAG, Enter, B for a new game, Enter; the island map, and a held arrow walks the agent | `tests/dos-shareware.spec.ts` | done |
+| AC131 | Duke Nukem II on the PC: DUKE2, Enter held past the title, Start a New Game, the first episode and a skill; the first level, and a held arrow walks Duke | `tests/dos-shareware.spec.ts` | done |
+| AC132 | Hocus Pocus on the PC: HOCUS, the setup's Save and Exit, Enter held past the title, a new game, the first episode and a skill; the first level, and a held arrow walks Hocus | `tests/dos-shareware.spec.ts` | done |
+| AC133 | Major Stryker on the PC: STRYKER, Enter held past the title, Begin New Game, the Lava Planet and a skill; the first stage scrolls, and a held arrow flies the ship | `tests/dos-shareware.spec.ts` | done |
+| AC134 | On a phone, Kroz by its own keyboard: kingdom, c, n, n and spaces typed after a tap on the PC's screen reach the first level; I, J, K and M walk the smiley face up, left, right and down | `tests/dos-shareware.spec.ts` | done |
 
 ### Dialog Gallery
 
