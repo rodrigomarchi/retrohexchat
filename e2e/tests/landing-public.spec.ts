@@ -4,6 +4,7 @@
  * @flow PW2 [done] On a phone a page shows its one window on its first tab, and another tab brings another section to the screen, with no sideways scroll
  * @flow PW3 [done] The Start menu reaches every page as windows of the desktop, and closing a page's last window hands the address back to the chat
  * @flow PW19 [done] The public pages declare an installable web app: a linked manifest whose icons and service worker are actually served
+ * @flow PW45 [done] The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -147,6 +148,47 @@ test.describe("Landing public pages", () => {
     await expect(page.getByTestId("site-windows")).toHaveCount(0);
     await expect(page).toHaveURL(/\/c\/lobby$/);
     await shot(page, "page-closed-chat-in-front");
+
+    expect(failures).toEqual([]);
+  });
+
+  test("the privacy policy reads tab by tab on a computer and a phone (PW45)", async ({
+    page,
+  }) => {
+    const failures = watchBrowserFailures(page);
+    const tabs = [
+      "what-we-keep",
+      "cookies",
+      "third-parties",
+      "calls",
+      "your-choices",
+    ];
+
+    await page.goto("/privacy");
+    await expect(page.locator("#privacy-heading")).toBeVisible();
+    await shot(page, "privacy-desktop-intro");
+
+    for (const tab of tabs) {
+      await openSiteTab(page, tab);
+      await expect(page.getByTestId(`site-tab-panel-${tab}`)).toBeVisible();
+      await shot(page, `privacy-desktop-${tab}`);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/privacy");
+    await expect(page.getByTestId("site-window-page")).toBeInViewport();
+    await shot(page, "privacy-mobile-intro");
+
+    for (const tab of tabs) {
+      await openSiteTab(page, tab);
+      await expect(page.getByTestId(`site-tab-panel-${tab}`)).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
+      await shot(page, `privacy-mobile-${tab}`);
+    }
 
     expect(failures).toEqual([]);
   });

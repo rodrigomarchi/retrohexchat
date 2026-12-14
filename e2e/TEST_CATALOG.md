@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **316 spec files** under `e2e/tests/`.
-- **926 Playwright `test()` cases**.
-- **873 documented flows**, 872 done, 1 not done.
+- **927 Playwright `test()` cases**.
+- **874 documented flows**, 873 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -991,6 +991,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW42 | /dos, /reactos, /kolibrios, /riscos, /atarist, /dsl and /pdp11 fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 | PW43 | A PC's page (/dos, /reactos, /kolibrios, /riscos, /atarist, /dsl, /pdp11) is one window in front of the chat, the PC's own: its tabs and program sheets for anyone, a category's picture at the top of its tab, the PC's help topics in First steps; a visitor's Open the PC opens the sign-in window in the same tab, naming the PC; a member's opens the PC in a tab of its own | `tests/accessory-pages.spec.ts` | done |
 | PW44 | /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's page is one window whose last tab, More games, links the games beside it; on a phone too | `tests/games-catalog.spec.ts` | done |
+| PW45 | The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll | `tests/landing-public.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 

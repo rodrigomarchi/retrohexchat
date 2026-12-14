@@ -9,6 +9,7 @@ defmodule RetroHexChatWeb.Site.PagesTest do
   alias RetroHexChatWeb.Site.About
   alias RetroHexChatWeb.Site.Head
   alias RetroHexChatWeb.Site.Pages.Faq
+  alias RetroHexChatWeb.Site.Pages.Privacy
   alias RetroHexChatWeb.Site.Registry
 
   @landing_pages [
@@ -20,6 +21,7 @@ defmodule RetroHexChatWeb.Site.PagesTest do
     {"/install", "install-heading"},
     {"/community", "community-heading"},
     {"/faq", "faq-heading"},
+    {"/privacy", "privacy-heading"},
     {"/mirc-commands", "mirc-commands-heading"},
     {"/mirc-online", "mirc-online-heading"},
     {"/irc-chat", "irc-chat-heading"},
@@ -375,7 +377,7 @@ defmodule RetroHexChatWeb.Site.PagesTest do
 
           assert title != "", "#{path} has an empty title"
           assert String.length(escaped(title)) <= 70, "#{path} title is too long: #{title}"
-          assert description != nil, "#{path} is missing meta description"
+          assert description != "", "#{path} is missing meta description"
           assert String.length(description) <= 170, "#{path} description is too long"
 
           {path, title, description}
@@ -482,6 +484,7 @@ defmodule RetroHexChatWeb.Site.PagesTest do
       assert body =~ "# Retro Hex Chat"
       assert body =~ "https://retrohexchat.app/chat/help"
       assert body =~ "https://retrohexchat.app/faq"
+      assert body =~ "https://retrohexchat.app/privacy"
       assert body =~ "https://retrohexchat.app/mirc-commands"
       assert body =~ "https://retrohexchat.app/dos"
     end
@@ -622,7 +625,10 @@ defmodule RetroHexChatWeb.Site.PagesTest do
         &(&1.path == path)
       )
 
-    Registry.page(key)
+    case Registry.page(key) do
+      nil -> flunk("#{path} has no page module in Site.Registry")
+      page -> page
+    end
   end
 
   defp sitemap_chunk_body_containing(conn, snippet, opts \\ []) do
@@ -683,6 +689,47 @@ defmodule RetroHexChatWeb.Site.PagesTest do
       conn |> response(200) |> :zlib.gunzip()
     else
       response(conn, 200)
+    end
+  end
+
+  # The policy is read by people deciding whether to trust the site, and by
+  # Google before it lets the YouTube uploader leave testing: it must answer,
+  # be listed, and say the things the code does that a reader would not guess.
+  describe "the privacy policy" do
+    test "answers in every locale it is linked in", %{conn: conn} do
+      for path <- ["/privacy", "/pt-BR/privacy", "/ja/privacy"] do
+        assert html_response(get(conn, path), 200) =~ ~s(id="privacy-heading")
+      end
+    end
+
+    test "names the contact, the analytics, the retention and the age", %{conn: conn} do
+      html = conn |> get("/privacy") |> html_response(200)
+
+      assert html =~ Privacy.contact()
+      assert html =~ "Google Analytics"
+      assert html =~ "Google Fonts"
+      assert html =~ "with no time limit"
+      assert html =~ "under 13"
+      assert html =~ "the other person&#39;s browser can see your IP address"
+    end
+
+    test "is in the sitemap and in the Start menu", %{conn: conn} do
+      sitemaps =
+        for part <- 1..5 do
+          conn |> get("/sitemaps/public-#{part}.xml") |> response(200)
+        end
+
+      assert Enum.any?(sitemaps, &(&1 =~ "<loc>https://retrohexchat.app/privacy</loc>"))
+
+      hrefs =
+        conn
+        |> get("/")
+        |> html_response(200)
+        |> Floki.parse_document!()
+        |> Floki.find("#chat-start-menu a")
+        |> Floki.attribute("href")
+
+      assert "/privacy" in hrefs
     end
   end
 end

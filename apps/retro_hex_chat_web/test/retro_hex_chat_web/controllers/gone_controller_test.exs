@@ -6,7 +6,7 @@ defmodule RetroHexChatWeb.GoneControllerTest do
   describe "pages removed for good" do
     for path <-
           ~w(/archive/lobby /archive/lobby/2026-10-10 /pt-BR/archive/lobby/2026-10-10
-             /how-it-works /pt-BR/how-it-works /privacy /pt-BR/privacy) do
+             /how-it-works /pt-BR/how-it-works) do
       test "#{path} tells a search engine it is gone", %{conn: conn} do
         conn = get(conn, unquote(path))
 

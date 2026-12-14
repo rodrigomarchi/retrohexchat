@@ -76,6 +76,23 @@ class MissingTermsTest(unittest.TestCase):
         source = "An empty tank slows you to a crawl until you reach a fuel station"
         self.assertEqual(missing_terms(source, "燃料スタンドに着くまで遅くなる", "ja"), [])
 
+    def test_a_voice_message_may_be_vocal(self):
+        # The Claude engine's French and Italian for the privacy policy: a voice
+        # message is "message vocal" / "messaggio vocale", not "message de voix".
+        source = "Files, pictures and voice messages you send are stored with no time limit."
+        fr = "Les fichiers, images et messages vocaux que vous envoyez sont conservés sans limite de durée."
+        it = "I file, le immagini e i messaggi vocali che invii sono conservati senza limiti di tempo."
+        self.assertEqual(missing_terms(source, fr, "fr"), [])
+        self.assertEqual(missing_terms(source, it, "it"), [])
+        # A voiced user is still a voice, not a vocal one.
+        self.assertTrue(missing_terms(MODES, "+m ne laisse parler que les utilisateurs vocaux.", "fr"))
+
+    def test_signed_in_passes_as_a_participle(self):
+        # "keeps you signed in": German and Dutch put the participle there.
+        source = "keeps you signed in and remembers your language."
+        self.assertEqual(missing_terms(source, "hält dich angemeldet und merkt sich deine Sprache.", "de"), [])
+        self.assertEqual(missing_terms(source, "houdt je ingelogd en onthoudt je taal.", "nl"), [])
+
     def test_a_sung_user_is_not_a_voiced_one(self):
         # What the German model shipped for the guide's channel modes.
         translated = "+m lässt nur gesungene Benutzer sprechen, +i lässt nur Eingeladene herein."

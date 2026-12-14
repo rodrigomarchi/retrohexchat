@@ -59,6 +59,7 @@ defmodule RetroHexChatWeb.Router do
         live "/install", DesktopLive, :install
         live "/community", DesktopLive, :community
         live "/faq", DesktopLive, :faq
+        live "/privacy", DesktopLive, :privacy
         live "/games", DesktopLive, :games
         live "/games/:slug", DesktopLive, :game
         live "/spaces", DesktopLive, :spaces
@@ -92,7 +93,6 @@ defmodule RetroHexChatWeb.Router do
     scope prefix, RetroHexChatWeb do
       get "/archive/*path", GoneController, :show
       get "/how-it-works", GoneController, :show
-      get "/privacy", GoneController, :show
     end
   end
 

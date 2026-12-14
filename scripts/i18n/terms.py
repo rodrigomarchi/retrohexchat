@@ -281,7 +281,9 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "zh_hans": ("牌堆", "牌组"),
         "zh_hant": ("牌堆", "牌組"),
     },
-    r"\bvoic(?:e|ed)\b": {
+    # A voice message is "vocal" in French and Italian ("messages vocaux",
+    # "messaggi vocali"); a voiced user never is, so only the message takes it.
+    r"\bvoic(?:e|ed)\b(?!\s+messages?)": {
         "pt": ("voz",),
         "es": ("voz",),
         "fr": ("voix",),
@@ -442,8 +444,9 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     r"\bsign(?:s|ed|ing)? in\b": {
         # The separable verbs split around "zu" / "te" in an infinitive:
         # "sich zuerst anzumelden", "om je eerst aan te melden".
-        "de": ("anmeld", "anzumeld", "einlogg"),
-        "nl": ("aanmeld", "aan te meld", "inlog"),
+        # and the participle splits them again: "angemeldet", "ingelogd".
+        "de": ("anmeld", "anzumeld", "angemeld", "einlogg"),
+        "nl": ("aanmeld", "aan te meld", "aangemeld", "inlog", "ingelogd"),
         "pl": ("zaloguj", "logow"),
     },
     # The Construct's pieces, measured on their help and their panels: a

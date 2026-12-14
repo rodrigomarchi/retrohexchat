@@ -1,0 +1,45 @@
+<.section_heading>
+  {dgettext("landing", "Deleting your account")}
+</.section_heading>
+<.feature_list>
+  <:item icon={:icon_btn_trash}>
+    {dgettext(
+      "landing",
+      "Dropping your nickname with NickServ deletes the account, its settings, contacts, profile and saved messages."
+    )}
+  </:item>
+  <:item icon={:icon_database}>
+    {dgettext(
+      "landing",
+      "Messages, files, the records of your visits and devices, and moderation records stay after the account is deleted."
+    )}
+  </:item>
+</.feature_list>
+
+<.section_heading>
+  {dgettext("landing", "Asking us")}
+</.section_heading>
+<.feature_list>
+  <:item icon={:icon_btn_info}>
+    {dgettext(
+      "landing",
+      "Write to %{email} to ask what we keep about a nickname, or to ask for its messages and files to be deleted.",
+      email: @contact
+    )}
+  </:item>
+</.feature_list>
+
+<.section_heading>
+  {dgettext("landing", "Age and changes")}
+</.section_heading>
+<.feature_list>
+  <:item icon={:icon_status_user}>
+    {dgettext("landing", "Retro Hex Chat is not meant for anyone under 13.")}
+  </:item>
+  <:item icon={:icon_clock}>
+    {dgettext(
+      "landing",
+      "When what we keep changes, this page changes with it, and its date says when."
+    )}
+  </:item>
+</.feature_list>

@@ -37,7 +37,8 @@ defmodule RetroHexChatWeb.PublicPages do
     {:spaces, "/spaces", :icon_group_view, Pages.Spaces},
     {:install, "/install", :icon_terminal, Pages.Install},
     {:community, "/community", :icon_code, Pages.Community},
-    {:faq, "/faq", :icon_question, Pages.Faq}
+    {:faq, "/faq", :icon_question, Pages.Faq},
+    {:privacy, "/privacy", :icon_privacy, Pages.Privacy}
   ]
 
   @guides [
@@ -116,6 +117,7 @@ defmodule RetroHexChatWeb.PublicPages do
   defp label(:install), do: dgettext("landing", "Install")
   defp label(:community), do: dgettext("landing", "Community")
   defp label(:faq), do: dgettext("landing", "FAQ")
+  defp label(:privacy), do: dgettext("landing", "Privacy")
   defp label(:mirc_commands), do: dgettext("landing", "mIRC commands")
   defp label(:mirc_online), do: dgettext("landing", "mIRC online")
   defp label(:irc_chat), do: dgettext("landing", "IRC chat")
