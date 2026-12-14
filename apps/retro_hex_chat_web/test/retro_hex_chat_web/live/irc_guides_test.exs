@@ -74,7 +74,9 @@ defmodule RetroHexChatWeb.IrcGuidesTest do
       test "#{path} states as FAQPage exactly the questions it shows", %{conn: conn} do
         document = document(conn, unquote(path))
         faq = json_ld(document, "FAQPage")
-        shown = document |> Floki.find("#site-questions") |> Floki.text()
+
+        shown =
+          document |> Floki.find(~s([data-testid="site-tab-panel-questions"])) |> Floki.text()
 
         assert faq["url"] == "https://retrohexchat.app" <> unquote(path)
         assert faq["mainEntity"] != []

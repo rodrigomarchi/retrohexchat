@@ -9,7 +9,7 @@
 import { expect, test } from "@playwright/test";
 import { uniqueNickname } from "../pages/ConnectPage";
 import { shot } from "../helpers/screenshots";
-import { bringForward, openSiteTab } from "../helpers/siteWindows";
+import { openSiteTab } from "../helpers/siteWindows";
 
 const SIGN_IN_WINDOW = '[data-testid="document-window-connect"]';
 
@@ -136,8 +136,7 @@ test("both catalogues are listed on their category shelves on every page that li
   await shot(page, "games-catalogue-arcade-scrolled");
 
   await page.goto("/features");
-  await bringForward(page, "site-solo-arcade");
-  const summary = page.getByTestId("site-window-solo-arcade");
+  const summary = await openSiteTab(page, "solo-arcade");
   await expect(summary.getByTestId("arcade-link-freedoom1")).toBeVisible();
   await shot(summary, "features-arcade");
 

@@ -90,7 +90,7 @@ test.describe("The sign-in window", () => {
 
     try {
       await crawler.goto("/features");
-      await expect(crawler.getByTestId("site-window-intro")).toBeVisible();
+      await expect(crawler.getByTestId("site-window-page")).toBeVisible();
       // Long past the idle a reader's page boots at: nothing started.
       await crawler.waitForTimeout(3000);
       await expect(crawler.locator("html")).not.toHaveAttribute(
@@ -100,7 +100,7 @@ test.describe("The sign-in window", () => {
       await expect(crawler.getByTestId("chat-boot-loading")).toBeVisible();
 
       // Somebody acting on the page is a reader, whatever the agent says.
-      await crawler.getByTestId("site-window-intro").click();
+      await crawler.getByTestId("site-window-page").click();
       await expect(crawler.locator("html")).toHaveAttribute(
         "data-live-boot",
         "ready",

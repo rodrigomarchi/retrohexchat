@@ -190,29 +190,31 @@ defmodule RetroHexChatWeb.Site.Pages.Faq do
      %{
        active_page: :faq,
        windows: [
-         Window.intro(dgettext("landing", "Retro Hex Chat FAQ"), :icon_question,
-           taskbar_label: dgettext("landing", "FAQ"),
-           heading_id: "faq-heading",
-           description:
-             dgettext(
-               "landing",
-               "Answers to common questions about peer-to-peer calls, self-hosting, server requirements, security, mobile support, contributing, and project sponsorship."
-             ),
-           status: [dgettext("landing", "Frequently asked questions")]
-         ),
-         Window.new("getting-started", dgettext("landing", "Getting Started"), :icon_question,
-           width: 520,
-           body: &faq_window/1,
-           status: [dgettext("landing", "8 questions")]
-         ),
-         Window.new(
-           "technical-community",
-           dgettext("landing", "Technical & Community"),
-           :icon_code,
-           width: 480,
-           body: &faq_window/1,
-           status: [dgettext("landing", "6 questions")]
-         )
+         Window.tabbed([
+           Window.intro(dgettext("landing", "Retro Hex Chat FAQ"), :icon_question,
+             taskbar_label: dgettext("landing", "FAQ"),
+             heading_id: "faq-heading",
+             description:
+               dgettext(
+                 "landing",
+                 "Answers to common questions about peer-to-peer calls, self-hosting, server requirements, security, mobile support, contributing, and project sponsorship."
+               ),
+             status: [dgettext("landing", "Frequently asked questions")]
+           ),
+           Window.new("getting-started", dgettext("landing", "Getting Started"), :icon_question,
+             width: 520,
+             body: &faq_window/1,
+             status: [dgettext("landing", "8 questions")]
+           ),
+           Window.new(
+             "technical-community",
+             dgettext("landing", "Technical & Community"),
+             :icon_code,
+             width: 480,
+             body: &faq_window/1,
+             status: [dgettext("landing", "6 questions")]
+           )
+         ])
        ],
        canonical_path: "/faq",
        page_title: dgettext("landing", "FAQ — Retro Hex Chat"),

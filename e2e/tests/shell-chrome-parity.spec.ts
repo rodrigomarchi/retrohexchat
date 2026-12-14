@@ -127,13 +127,13 @@ test.describe("Shell chrome parity", () => {
     page,
   }) => {
     await page.goto("/features");
-    await expect(page.getByTestId("site-window-intro")).toBeVisible();
+    await expect(page.getByTestId("site-window-page")).toBeVisible();
 
     // A page is read; the desk's icons and the Start menu are its navigation,
-    // and signing in is the visitor's bar under the chat. The page's windows
-    // are there, and not one of them carries a menu.
+    // and signing in is the visitor's bar under the chat. The page's window
+    // is there, and carries no menu.
     const windows = page.locator('[data-window-group="site"]');
-    expect(await windows.count()).toBeGreaterThan(1);
+    await expect(windows).toHaveCount(1);
     await expect(windows.locator("[data-window-menu]")).toHaveCount(0);
 
     // This whole describe runs at a phone viewport, where the menu drills down

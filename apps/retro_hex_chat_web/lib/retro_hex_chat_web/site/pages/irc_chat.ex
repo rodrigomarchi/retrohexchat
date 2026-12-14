@@ -37,7 +37,7 @@ defmodule RetroHexChatWeb.Site.Pages.IrcChat do
        active_page: :irc_chat,
        questions: questions,
        links: Guides.links(:irc_chat),
-       windows: windows(),
+       windows: [Window.tabbed(windows())],
        canonical_path: path,
        json_ld: [Guides.breadcrumb(:irc_chat), SEO.faq_page_json_ld(questions, path)],
        page_title: dgettext("landing", "IRC chat rooms in your browser — Retro Hex Chat"),

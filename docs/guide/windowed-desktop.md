@@ -70,8 +70,11 @@ into it*).
 
 ### 7.0.1 The pages of the site: window groups
 
-A page of the site opens over the chat as a **group of windows**, one per
-section, the way the chat's features each have a window of their own. Help, an
+A page of the site opens over the chat as a **group of windows**. Every
+public page is a group of one: its sections are the tabs of one window
+(`Window.tabbed/2`), or the window is the program's own (§7.0.3) — a page
+that opened a window per section covered the desk, and one window reads
+better. Help, an
 invitation and sign-in are one window each (ids `doc-help`, `doc-join`,
 `connect`). Every page lives in a slot
 (`Site.Registry`): all pages of the site share `:site`, the way a browser shows

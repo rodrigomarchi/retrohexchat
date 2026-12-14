@@ -1,7 +1,7 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
  * @flow PW1 [done] The home loads the desktop's small first-paint bundle, README.txt on the desk opens in place, and a desktop icon moves to another page without a page load
- * @flow PW2 [done] On a phone a page shows its first window, and the taskbar's group for the page brings any other window of it to the screen
+ * @flow PW2 [done] On a phone a page shows its one window on its first tab, and another tab brings another section to the screen, with no sideways scroll
  * @flow PW3 [done] The Start menu reaches every page as windows of the desktop, and closing a page's last window hands the address back to the chat
  * @flow PW19 [done] The public pages declare an installable web app: a linked manifest whose icons and service worker are actually served
  *
@@ -10,7 +10,7 @@
  */
 import { expect, Page, test } from "@playwright/test";
 import { shot } from "../helpers/screenshots";
-import { bringForward, closePage } from "../helpers/siteWindows";
+import { closePage, openSiteTab } from "../helpers/siteWindows";
 
 function watchBrowserFailures(page: Page) {
   const failures: string[] = [];
@@ -82,9 +82,9 @@ test.describe("Landing public pages", () => {
     expect(failures).toEqual([]);
   });
 
-  // A phone shows one window at a time: a page opens on its first, and the
-  // taskbar's group for the page reaches the rest.
-  test("on a phone a page shows its first window, the taskbar the rest (PW2)", async ({
+  // A phone shows the page's one window, on its first tab; another tab shows
+  // another section.
+  test("on a phone a page shows its window on the first tab, a tab the rest (PW2)", async ({
     page,
   }) => {
     const failures = watchBrowserFailures(page);
@@ -92,21 +92,22 @@ test.describe("Landing public pages", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/features");
 
-    const intro = page.getByTestId("site-window-intro");
-    const channels = page.getByTestId("site-window-channels");
+    const intro = page.getByTestId("site-tab-panel-intro");
+    const channels = page.getByTestId("site-tab-panel-channels");
+    await expect(page.getByTestId("site-window-page")).toBeInViewport();
     await expect(intro).toBeVisible();
     await expect(channels).toBeHidden();
     await shot(page, "landing-mobile");
 
-    await page.getByTestId("taskbar-group-site").click();
-    await page
-      .locator(
-        '[data-taskbar-group-panel] [data-window-taskbar="site-channels"]',
-      )
-      .click();
+    await openSiteTab(page, "channels");
     await expect(channels).toBeVisible();
     await expect(intro).toBeHidden();
-    await shot(page, "landing-mobile-second-window");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await shot(page, "landing-mobile-second-tab");
 
     expect(failures).toEqual([]);
   });
@@ -178,10 +179,9 @@ test.describe("Landing public pages", () => {
     const worker = await page.request.get("/sw.js");
     expect(worker.status()).toBe(200);
 
-    // The page that offers the install says how: its own window, reached
-    // from the page's taskbar group like any other.
-    await bringForward(page, "site-install-app");
-    await expect(page.getByTestId("site-window-install-app")).toContainText(
+    // The help says how to install it, on every kind of device.
+    await page.goto("/chat/help/ui-install-app");
+    await expect(page.getByTestId("document-window-help")).toContainText(
       "Add to Home Screen",
     );
     await shot(page, "landing-installable");

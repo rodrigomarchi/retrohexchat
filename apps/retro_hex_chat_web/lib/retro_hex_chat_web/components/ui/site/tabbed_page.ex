@@ -20,14 +20,18 @@ defmodule RetroHexChatWeb.Components.UI.Site.TabbedPage do
   @spec tabbed_page(map()) :: Phoenix.LiveView.Rendered.t()
   def tabbed_page(assigns) do
     # Called as a window's body, with the page's assigns as a plain map.
+    page = Map.drop(assigns, [:sections, :window, :page, :tabs_id, :__changed__])
+
     assigns =
-      Map.put(assigns, :page, Map.drop(assigns, [:sections, :window, :page, :__changed__]))
+      assigns
+      |> Map.put(:page, page)
+      |> Map.put(:tabs_id, tabs_id(assigns.window, page))
 
     ~H"""
     <div class="flex min-h-0 flex-1 flex-col" data-testid="site-tabs">
       <.tabs
         :let={builder}
-        id={"#{@window.id}-tabs"}
+        id={@tabs_id}
         default={hd(@sections).id}
         class="flex min-h-0 flex-1 flex-col"
       >
@@ -57,4 +61,12 @@ defmodule RetroHexChatWeb.Components.UI.Site.TabbedPage do
     </div>
     """
   end
+
+  # The tabs are named after the page's address: going from one tabbed page to
+  # another draws new tabs, on the new page's first, instead of patching the
+  # old ones — whose tab, chosen in the browser, would otherwise stay chosen.
+  defp tabs_id(window, %{canonical_path: path}) when is_binary(path),
+    do: "#{window.id}-tabs" <> String.replace(path, ~r/[^A-Za-z0-9]+/, "-")
+
+  defp tabs_id(window, _page), do: "#{window.id}-tabs"
 end

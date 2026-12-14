@@ -30,7 +30,7 @@ defmodule RetroHexChatWeb.Site.AddressBridgeTest do
 
     assert has_element?(
              view,
-             ~s([data-testid="site-windows"][data-window-group-focus="true"] [data-testid="site-window-intro"])
+             ~s([data-testid="site-windows"][data-window-group-focus="true"] [data-testid="site-window-page"])
            )
   end
 

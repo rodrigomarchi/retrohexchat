@@ -955,7 +955,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | # | Flow | Spec file | Status |
 | --- | --- | --- | --- |
 | PW1 | The home loads the desktop's small first-paint bundle, README.txt on the desk opens in place, and a desktop icon moves to another page without a page load | `tests/landing-public.spec.ts` | done |
-| PW2 | On a phone a page shows its first window, and the taskbar's group for the page brings any other window of it to the screen | `tests/landing-public.spec.ts` | done |
+| PW2 | On a phone a page shows its one window on its first tab, and another tab brings another section to the screen, with no sideways scroll | `tests/landing-public.spec.ts` | done |
 | PW3 | The Start menu reaches every page as windows of the desktop, and closing a page's last window hands the address back to the chat | `tests/landing-public.spec.ts` | done |
 | PW4 | Help wears the phone chrome of a window with a menu bar; the sign-in window carries no menu bar | `tests/shell-chrome-parity.spec.ts` | done |
 | PW5 | A rail button opens the shared drawer on its own section | `tests/shell-chrome-parity.spec.ts` | done |
@@ -979,7 +979,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW25 | A visitor who registers from the chat's Connect window comes back to the channel they were watching, now as a member | `tests/chat-public-visitor.spec.ts` | done |
 | PW26 | No link leaves a visitor's chat: a message URL (plain, Ctrl or middle click) and a game in the desktop Games folder open the Connect window naming the feature, and no tab opens | `tests/chat-public-visitor.spec.ts` | done |
 | PW27 | A game, the arcade or a call opened by address without an account lands in the chat with the Connect window naming it, and registering there returns to that address | `tests/chat-public-visitor.spec.ts` | done |
-| PW28 | The desktop is the home: a visitor at / gets the live #lobby in front with an icon per page on the desk; a page opens as its group of windows over the chat, cascaded with its first window in front, and closing its last window goes back to the chat | `tests/desktop-home.spec.ts` | done |
+| PW28 | The desktop is the home: a visitor at / gets the live #lobby in front with an icon per page on the desk; a page opens as one window over the chat, a tab per section, and closing it goes back to the chat | `tests/desktop-home.spec.ts` | done |
 | PW29 | A visitor arriving at / is greeted in #lobby by the system, for their eyes only: their guest name, how to move between channels, what an account opens (Space, Group Call, P2P, Arcade) and where to create one — on a desktop and on a phone | `tests/chat-public-visitor.spec.ts` | done |
 | PW30 | A visitor reads on arrival what a member reads: the server's message of the day in the Status window and a channel's own welcome (/setwelcome) when they open it | `tests/chat-public-visitor.spec.ts` | done |
 | PW31 | Every step of the sign-in window — nickname, a wrong nickname, registration with Remember this terminal, password, remembered nicknames — fits a 1280x720 desktop and a phone without scrolling or spilling sideways, a visitor's reason included; How sessions work and each thing an account opens open their help topic in a new tab, leaving the window where it was | `tests/sign-in-window-fit.spec.ts` | done |

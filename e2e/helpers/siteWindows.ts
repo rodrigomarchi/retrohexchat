@@ -39,10 +39,18 @@ export async function closePage(page: Page) {
  * way a reader reaches a window covered by the others.
  */
 export async function bringForward(page: Page, windowId: string) {
-  await page.getByTestId("taskbar-group-site").click();
-  await page
-    .locator(`[data-taskbar-group-panel] [data-window-taskbar="${windowId}"]`)
-    .click();
+  // A page of one window has a button of its own; a page of several, a group.
+  const own = page.locator(
+    `.desktop-taskbar__window-button[data-window-taskbar="${windowId}"]`,
+  );
+  if (await own.isVisible()) {
+    await own.click();
+  } else {
+    await page.getByTestId("taskbar-group-site").click();
+    await page
+      .locator(`[data-taskbar-group-panel] [data-window-taskbar="${windowId}"]`)
+      .click();
+  }
   await expectInFront(page.locator(`[data-window-id="${windowId}"]`));
 }
 

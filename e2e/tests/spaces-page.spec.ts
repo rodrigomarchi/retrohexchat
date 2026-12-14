@@ -11,6 +11,7 @@ import { closeUsers, newSignedInUser } from "../helpers/chatUsers";
 import { ConnectPage, uniqueNickname } from "../pages/ConnectPage";
 import { shot } from "../helpers/screenshots";
 import { waitForView } from "../helpers/liveView";
+import { openSiteTab } from "../helpers/siteWindows";
 
 test.describe("Spaces page", () => {
   test("a visitor sees the world in pictures and is led into the #lobby Space (PW33)", async ({
@@ -114,7 +115,9 @@ test.describe("Spaces page", () => {
       // The features window and the home page lead here.
       await ana.page.goto("/features");
       await waitForView(ana.page);
-      const fromFeatures = ana.page.locator('a[href$="/spaces"]').first();
+      const fromFeatures = (
+        await openSiteTab(ana.page, "virtual-spaces")
+      ).locator('a[href$="/spaces"]');
       await fromFeatures.scrollIntoViewIfNeeded();
       await shot(ana.page, "features-link-to-spaces");
       await fromFeatures.click();
@@ -125,13 +128,9 @@ test.describe("Spaces page", () => {
       try {
         await visitor.goto("/");
         await waitForView(visitor);
-        // The home's windows wait on the desk, behind the Welcome icon.
+        // The home's window waits on the desk, behind the Welcome icon.
         await visitor.getByTestId("desktop-icon-page-home").dblclick();
-        const window = visitor.getByTestId(
-          "site-window-three-ways-to-be-together",
-        );
-        await expect(window).toBeVisible();
-        await window.dispatchEvent("pointerdown");
+        const window = await openSiteTab(visitor, "three-ways-to-be-together");
         const fromHome = window.locator('a[href$="/spaces"]');
         await fromHome.scrollIntoViewIfNeeded();
         await fromHome.click();

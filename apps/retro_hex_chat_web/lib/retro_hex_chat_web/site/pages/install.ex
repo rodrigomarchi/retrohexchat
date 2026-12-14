@@ -11,34 +11,36 @@ defmodule RetroHexChatWeb.Site.Pages.Install do
      %{
        active_page: :install,
        windows: [
-         Window.intro(dgettext("landing", "Install Retro Hex Chat"), :icon_terminal,
-           taskbar_label: dgettext("landing", "Install"),
-           heading_id: "install-heading",
-           description:
-             dgettext(
-               "landing",
-               "Set up your own Retro Hex Chat server from source. Clone the repository, run the setup task, start Phoenix, and keep control of your community data."
-             ),
-           status: [dgettext("landing", "Installation guide")]
-         ),
-         Window.new(
-           "c-setup-install-server-exe",
-           dgettext("landing", "C:\\SETUP\\install_server.exe"),
-           :icon_terminal,
-           width: 560,
-           taskbar_label: dgettext("landing", "Setup"),
-           body: &c_setup_install_server_exe/1,
-           status: [dgettext("landing", "Installation complete")]
-         ),
-         Window.new(
-           "system-requirements",
-           dgettext("landing", "System Requirements"),
-           :icon_server,
-           width: 560,
-           taskbar_label: dgettext("landing", "Requirements"),
-           body: &system_requirements/1,
-           status: [{:check, dgettext("landing", "Ready to install")}]
-         )
+         Window.tabbed([
+           Window.intro(dgettext("landing", "Install Retro Hex Chat"), :icon_terminal,
+             taskbar_label: dgettext("landing", "Install"),
+             heading_id: "install-heading",
+             description:
+               dgettext(
+                 "landing",
+                 "Set up your own Retro Hex Chat server from source. Clone the repository, run the setup task, start Phoenix, and keep control of your community data."
+               ),
+             status: [dgettext("landing", "Installation guide")]
+           ),
+           Window.new(
+             "c-setup-install-server-exe",
+             dgettext("landing", "C:\\SETUP\\install_server.exe"),
+             :icon_terminal,
+             width: 560,
+             taskbar_label: dgettext("landing", "Setup"),
+             body: &c_setup_install_server_exe/1,
+             status: [dgettext("landing", "Installation complete")]
+           ),
+           Window.new(
+             "system-requirements",
+             dgettext("landing", "System Requirements"),
+             :icon_server,
+             width: 560,
+             taskbar_label: dgettext("landing", "Requirements"),
+             body: &system_requirements/1,
+             status: [{:check, dgettext("landing", "Ready to install")}]
+           )
+         ])
        ],
        canonical_path: "/install",
        json_ld: [
