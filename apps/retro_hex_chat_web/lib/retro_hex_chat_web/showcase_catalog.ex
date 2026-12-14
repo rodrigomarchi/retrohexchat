@@ -963,6 +963,25 @@ defmodule RetroHexChatWeb.ShowcaseCatalog do
     end
   end
 
+  @doc """
+  The page's title in the browser and in search results: a component page's
+  own name says what it is, and where.
+  """
+  @spec page_title(String.t(), String.t() | nil) :: String.t()
+  def page_title("index", title), do: title || dgettext("showcase", "Component Showcase")
+
+  def page_title(id, title) do
+    case fetch(id) do
+      {:ok, entry} ->
+        dgettext("showcase", "%{component} — Win98 UI component · RetroHexChat",
+          component: title || label(entry)
+        )
+
+      :error ->
+        page_title("index", title)
+    end
+  end
+
   @doc "A search-result description for a component page."
   @spec description(String.t()) :: String.t()
   def description("index") do

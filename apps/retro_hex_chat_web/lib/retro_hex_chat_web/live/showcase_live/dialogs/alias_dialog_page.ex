@@ -38,7 +38,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Dialogs.AliasDialogPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Alias Dialog")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Alias Dialog")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Default State")}

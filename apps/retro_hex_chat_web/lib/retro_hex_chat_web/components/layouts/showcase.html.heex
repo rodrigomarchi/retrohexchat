@@ -13,7 +13,7 @@
     <% canonical_path = RetroHexChatWeb.ShowcaseCatalog.canonical_path(active_page) %>
     <% canonical_url = RetroHexChatWeb.SEO.site_url(canonical_path) %>
     <% page_description = RetroHexChatWeb.ShowcaseCatalog.description(active_page) %>
-    <% page_title = assigns[:page_title] || "RetroHexChat — Component Showcase" %>
+    <% page_title = RetroHexChatWeb.ShowcaseCatalog.page_title(active_page, assigns[:page_title]) %>
 
     <meta charset="utf-8" />
     <%!-- Inline and synchronous: the deferred bundles run after parse, which
@@ -26,7 +26,7 @@
     <.analytics_meta />
 
     <.live_title default="RetroHexChat — Component Showcase">
-      {assigns[:page_title]}
+      {page_title}
     </.live_title>
     <meta name="description" content={page_description} />
     <meta name="robots" content="index, follow" />

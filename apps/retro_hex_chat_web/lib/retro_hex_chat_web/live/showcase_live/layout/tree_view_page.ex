@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Layout.TreeViewPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Tree View")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Tree View")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Basic Tree")}

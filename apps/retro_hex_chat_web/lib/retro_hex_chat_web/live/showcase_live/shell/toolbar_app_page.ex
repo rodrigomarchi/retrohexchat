@@ -34,7 +34,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Shell.ToolbarAppPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Toolbar App")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Toolbar App")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Disconnected State")}

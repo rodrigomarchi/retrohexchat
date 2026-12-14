@@ -33,7 +33,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Dialogs.ShareLinkPage do
 
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Share Link")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Share Link")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "The control, in both of its states")}

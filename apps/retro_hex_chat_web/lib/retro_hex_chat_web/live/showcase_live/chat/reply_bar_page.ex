@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Chat.ReplyBarPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Reply Bar")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Reply Bar")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "With Message Preview")}

@@ -37,7 +37,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Layout.ActionListPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Action List")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Action List")}</h1>
 
       <p class="text-xs text-muted-foreground mb-4">
         {dgettext(

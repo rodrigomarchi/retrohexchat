@@ -12,7 +12,7 @@ from . import names
 import re
 from dataclasses import dataclass, field
 
-from .protection import BATCH_SEPARATOR, protect, restore, should_machine_translate
+from .protection import SUIT_RE, BATCH_SEPARATOR, protect, restore, should_machine_translate
 from .quality import (
     batch_is_contaminated,
     glued_words,
@@ -156,6 +156,24 @@ class Pipeline:
         repaired = invented_break(source, translated) or translated
         return keep_lowercase_start(source, repaired, self.locale_code)
 
+    def _protect(self, source: str) -> tuple[str, dict[str, str]]:
+        """The source masked for the engine. A card's suit travels masked so
+        that `names.localize` writes the language's own word; in a language
+        with no such form it goes to the engine as a word, to be translated
+        like the rest of the sentence and checked by `terms` — masked, it came
+        back as "suit" and every sentence with it kept the English source."""
+        masked, replacements = protect(source)
+
+        if not self.locale_code:
+            return masked, replacements
+
+        for token, value in list(replacements.items()):
+            if SUIT_RE.fullmatch(value) and names.form(value, self.locale_code) == value:
+                masked = masked.replace(token, value)
+                del replacements[token]
+
+        return masked, replacements
+
     def _split_answer(self, source: str) -> tuple[str, str]:
         """The glossary's answer word, and the rest of the sentence for the engine."""
         match = ANSWER_RE.match(source)
@@ -172,7 +190,7 @@ class Pipeline:
         replacements_by_index: list[dict[str, str]] = []
 
         for source in batch:
-            protected, replacements = protect(source)
+            protected, replacements = self._protect(source)
             masked.append(protected)
             replacements_by_index.append(replacements)
 
@@ -200,7 +218,7 @@ class Pipeline:
         return results
 
     def _retry_alone(self, source: str) -> str:
-        protected, replacements = protect(source)
+        protected, replacements = self._protect(source)
         translated = self._repair(
             source, self.postprocess(restore(self.translator.translate(protected).strip(), replacements))
         )

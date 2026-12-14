@@ -83,7 +83,7 @@ msgstr "0 个对象"
 msgid "6 questions"
 msgstr "6个问题"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:221
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:235
 #: lib/retro_hex_chat_web/site/about.ex:24
 #, elixir-autogen, elixir-format
 msgid "About"
@@ -1075,7 +1075,7 @@ msgid "34 multiplayer games via WebRTC."
 msgstr "通过 WebRTC 提供 34 款多人游戏。"
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:81
-#: lib/retro_hex_chat_web/site/pages/game.ex:279
+#: lib/retro_hex_chat_web/site/pages/game.ex:281
 #: lib/retro_hex_chat_web/site/pages/games.ex:30
 #: lib/retro_hex_chat_web/site/pages/index.ex:95
 #, elixir-autogen, elixir-format
@@ -1508,7 +1508,7 @@ msgstr "全部游戏"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "在浏览器中玩 DOOM、Quake、Wolfenstein 3D、Half-Life 和经典冒险游戏，还有可与朋友对战的多人街机游戏 — 免费，无需安装。"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:164
+#: lib/retro_hex_chat_web/site/pages/game.ex:166
 #: lib/retro_hex_chat_web/site/pages/program_page.ex:55
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
@@ -1516,31 +1516,33 @@ msgid "Free, in the browser"
 msgstr "免费，在浏览器中"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:272
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:257
 #, elixir-autogen, elixir-format
 msgid "How to play"
 msgstr "玩法"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:95
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:113
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:93
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:272
 #, elixir-autogen, elixir-format
 msgid "More games"
 msgstr "更多游戏"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:292
+#: lib/retro_hex_chat_web/site/pages/game.ex:294
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser"
 msgstr "在浏览器中玩 %{name}"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:291
+#: lib/retro_hex_chat_web/site/pages/game.ex:293
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "在浏览器中玩 %{name} — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:149
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:267
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:138
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:286
 #, elixir-autogen, elixir-format
 msgid "Play now — pick a nickname"
 msgstr "立即游玩 — 选个昵称"
@@ -1556,7 +1558,7 @@ msgid "Retro games you can play in your browser — Retro Hex Chat"
 msgstr "可在浏览器中玩的复古游戏 — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:52
-#: lib/retro_hex_chat_web/site/pages/game.ex:327
+#: lib/retro_hex_chat_web/site/pages/game.ex:329
 #, elixir-autogen, elixir-format
 msgid "Screenshot of %{name}"
 msgstr "%{name} 的截图"
@@ -1571,7 +1573,7 @@ msgstr "在目录中查看全部游戏"
 msgid "Shareware classics and freeware adventures running on their original engines, and arcade games to play against a friend or the AI. Free, and nothing to install: pick a nickname and play."
 msgstr "共享软件经典和免费冒险游戏，运行在原版引擎上；还有可与朋友或 AI 对战的街机游戏。免费、无需安装：选个昵称就能玩。"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:224
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:238
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr "控制"
@@ -1943,7 +1945,7 @@ msgid "Latest matches"
 msgstr "最近的比赛"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:125
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:287
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:302
 #, elixir-autogen, elixir-format
 msgid "No matches yet. Play the first one."
 msgstr "还没有比赛。来打第一场吧。"
@@ -1987,7 +1989,7 @@ msgid "Playing now: %{names}"
 msgstr "正在玩:%{names}"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:98
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:316
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:331
 #, elixir-autogen, elixir-format
 msgid "Rating"
 msgstr "等级分"
@@ -2004,7 +2006,7 @@ msgstr "立即游玩"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:250
 #: lib/retro_hex_chat_web/site/pages/game.ex:96
-#: lib/retro_hex_chat_web/site/pages/game.ex:165
+#: lib/retro_hex_chat_web/site/pages/game.ex:167
 #, elixir-autogen, elixir-format
 msgid "%{count} game played this week"
 msgid_plural "%{count} games played this week"
@@ -2285,32 +2287,32 @@ msgstr "最高分"
 msgid "Retro Games"
 msgstr "复古游戏"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:301
+#: lib/retro_hex_chat_web/site/pages/game.ex:303
 #, elixir-autogen, elixir-format
 msgid "Klondike solitaire"
 msgstr "纸牌接龙"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:303
+#: lib/retro_hex_chat_web/site/pages/game.ex:305
 #, elixir-autogen, elixir-format
 msgid "FreeCell solitaire"
 msgstr "空当接龙"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:306
+#: lib/retro_hex_chat_web/site/pages/game.ex:308
 #, elixir-autogen, elixir-format
 msgid "Spider solitaire"
 msgstr "蜘蛛纸牌"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:309
+#: lib/retro_hex_chat_web/site/pages/game.ex:311
 #, elixir-autogen, elixir-format
 msgid "Minesweeper"
 msgstr "扫雷"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:312
+#: lib/retro_hex_chat_web/site/pages/game.ex:314
 #, elixir-autogen, elixir-format
 msgid "Sudoku"
 msgstr "数独"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:315
+#: lib/retro_hex_chat_web/site/pages/game.ex:317
 #, elixir-autogen, elixir-format
 msgid "Falling blocks puzzle"
 msgstr "下落方块游戏"
@@ -2574,7 +2576,7 @@ msgstr "DOS 提示上的 OpenGEM 桌面, 右侧的磁盘"
 #: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
 #, elixir-autogen, elixir-format
 msgid "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
-msgstr "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
+msgstr "在 C:\\> 提示符下输入 DIR,玩 DOS 游戏,打开 OpenGEM 桌面,或用 Free Pascal、C 或 BASIC 编写程序。"
 
 #: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:94
 #, elixir-autogen, elixir-format

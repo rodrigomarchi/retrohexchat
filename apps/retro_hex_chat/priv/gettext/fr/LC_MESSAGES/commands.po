@@ -3423,7 +3423,7 @@ msgstr "Ça prend un type et une durée."
 #: lib/retro_hex_chat/commands/mirc_parity.ex:77
 #, elixir-autogen, elixir-format
 msgid "Works on the channel you are in."
-msgstr "Works on the channel you are in."
+msgstr "Fonctionne sur le canal dans lequel vous vous trouvez."
 
 #: lib/retro_hex_chat/commands/mirc_parity.ex:114
 #, elixir-autogen, elixir-format
@@ -3438,7 +3438,7 @@ msgstr "mIRC le maintient sous Options ; ici c'est une commande, ou la boîte de
 #: lib/retro_hex_chat/commands/mirc_parity.ex:79
 #, elixir-autogen, elixir-format
 msgid "Bans a nickname in the channel you are in. There are no host masks."
-msgstr "Bans a nickname in the channel you are in. There are no host masks."
+msgstr "Bannit un pseudo du canal dans lequel vous vous trouvez. Les masques d'hôte ne sont pas pris en charge."
 
 #: lib/retro_hex_chat/commands/mirc_parity.ex:110
 #, elixir-autogen, elixir-format
@@ -3456,8 +3456,8 @@ msgstr "/autorespond add on_part /me waves goodbye to $nick"
 #, elixir-autogen, elixir-format
 msgid "Describe what you are doing, shown as '* YourNick does something'. It works in channels and in private chats.\nAction text is required."
 msgstr ""
-"Describe what you are doing, shown as '* YourNick does something'. It works in channels and in private chats.\n"
-"Action text is required."
+"Décrivez ce que vous faites ; cela s'affiche sous la forme « * VotrePseudo fait quelque chose ». Fonctionne dans les canaux et dans les discussions privées.\n"
+"Le texte de l'action est obligatoire."
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:97
 #, elixir-autogen, elixir-format
@@ -3515,8 +3515,8 @@ msgstr "Un mode de jeu, comme Blitz"
 #, elixir-autogen, elixir-format
 msgid "Invite someone to play the channel's game over a P2P session.\nRequires: both users must be registered and identified (/ns identify)."
 msgstr ""
-"Invite someone to play the channel's game over a P2P session.\n"
-"Requires: both users must be registered and identified (/ns identify)."
+"Invitez quelqu'un à jouer au jeu du canal via une session P2P.\n"
+"Prérequis : les deux utilisateurs doivent être inscrits et identifiés (/ns identify)."
 
 #: lib/retro_hex_chat/commands/handlers/lfg.ex:22
 #, elixir-autogen, elixir-format

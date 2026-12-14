@@ -18,7 +18,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Index do
   def mount(_params, _session, socket) do
     {:ok,
      assign(socket,
-       page_title: dgettext("showcase", "Component Showcase"),
+       page_title: dgettext("showcase", "RetroHexChat Component Showcase"),
        active_page: "index",
        groups: ShowcaseCatalog.groups(),
        component_count: length(ShowcaseCatalog.entries())

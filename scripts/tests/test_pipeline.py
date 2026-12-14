@@ -65,6 +65,32 @@ class LocaleChecksTest(unittest.TestCase):
         self.assertEqual(pipeline.translate_one("How a room works"), "How a room works")
         self.assertEqual(pipeline.stats.fell_back, 1)
 
+    def test_a_suit_goes_to_the_engine_as_a_word_where_the_language_has_no_form_for_it(self):
+        source = "Cards move together only when they follow each other in the same suit."
+        seen: list[str] = []
+
+        def engine_text(text: str) -> str:
+            seen.append(text)
+            return "Karten bewegen sich nur zusammen, wenn sie in derselben Farbe aufeinander folgen."
+
+        pipeline = Pipeline(ScriptedTranslator(default=engine_text), locale_code="de")
+
+        self.assertIn("Farbe", pipeline.translate_one(source))
+        self.assertIn("same suit", seen[0])
+
+    def test_a_suit_travels_masked_where_the_language_writes_its_own_word(self):
+        source = "Cards move together only when they follow each other in the same suit."
+        seen: list[str] = []
+
+        def engine_text(text: str) -> str:
+            seen.append(text)
+            return "Las cartas se mueven juntas solo si se siguen en el mismo XPH0X."
+
+        pipeline = Pipeline(ScriptedTranslator(default=engine_text), locale_code="es")
+
+        self.assertIn("palo", pipeline.translate_one(source))
+        self.assertNotIn("suit", seen[0])
+
     def test_rejects_a_translation_that_reads_back_as_something_else(self):
         source = "Do I need an account to chat with my friends here?"
         engine = ScriptedTranslator({source: "Нужен ли мне счёт, чтобы общаться с друзьями?"})

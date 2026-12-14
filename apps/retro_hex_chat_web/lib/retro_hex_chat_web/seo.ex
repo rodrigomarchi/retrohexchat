@@ -15,6 +15,12 @@ defmodule RetroHexChatWeb.SEO do
   @social_image_height 630
   @social_image_type "image/png"
 
+  # A search result shows about this much of a description before it cuts it,
+  # and a shorter one leaves the snippet to whatever the engine picks.
+  @description_max 155
+  @description_min 70
+  @sentence_end ~r/(?<=[.!?])\s+|(?<=[。！？])/u
+
   @spec origin() :: String.t()
   def origin do
     :retro_hex_chat_web
@@ -372,28 +378,6 @@ defmodule RetroHexChatWeb.SEO do
   defp put_image(data, %{screenshot: %{path: path}}), do: Map.put(data, "image", site_url(path))
   defp put_image(data, _game), do: data
 
-  @doc """
-  `text` cut to what a search result shows — about 155 characters — at a word,
-  with an ellipsis when anything was cut. A description that ends mid-word
-  ("…started it al") reads as broken in the one place a page is judged.
-  """
-  @spec meta_description(String.t(), pos_integer()) :: String.t()
-  def meta_description(text, limit \\ 155) do
-    if String.length(text) <= limit do
-      text
-    else
-      cut = String.slice(text, 0, limit - 1)
-
-      head =
-        case Regex.run(~r/^(.*)\s\S*$/su, cut) do
-          [_, head] -> head
-          nil -> cut
-        end
-
-      String.trim_trailing(head, " ,;:—-") <> "…"
-    end
-  end
-
   @spec breadcrumb_json_ld([{String.t(), String.t()}]) :: String.t()
   def breadcrumb_json_ld(items) do
     %{
@@ -446,4 +430,98 @@ defmodule RetroHexChatWeb.SEO do
 
   defp prefix_path(segment, "/"), do: "/" <> segment
   defp prefix_path(segment, path), do: "/" <> segment <> path
+
+  @doc """
+  A page's description as a search result shows it: one that runs past what
+  a snippet holds keeps the whole sentences that fit, and one too short to
+  fill it gives way to `more` (the opening of the page's own text, when it
+  has one) — alone if that fills the snippet, or after the description; when
+  neither fills it, the longer says the most. The
+  words are the page's own, already in the reader's language: nothing is
+  written for the snippet alone.
+
+  A snippet holds about #{@description_max} characters, and half as many in
+  Chinese or Japanese, whose characters are twice as wide.
+  """
+  @spec meta_description(String.t(), String.t() | nil) :: String.t()
+  def meta_description(text, more \\ nil) do
+    text = squish(text)
+    {min, max} = limits(text)
+
+    cond do
+      String.length(text) > max ->
+        fit(sentences(text), max)
+
+      String.length(text) < min and is_binary(more) ->
+        more = squish(more)
+
+        candidates = [fit(sentences(more), max), extend(text, more, max)]
+
+        Enum.find(candidates, &(String.length(&1) in min..max)) ||
+          Enum.max_by(candidates, &String.length/1)
+
+      true ->
+        text
+    end
+  end
+
+  defp limits(text) do
+    if Regex.match?(~r/[\p{Han}\p{Hiragana}\p{Katakana}]/u, text),
+      do: {div(@description_min, 2), div(@description_max, 2)},
+      else: {@description_min, @description_max}
+  end
+
+  # The sentences of `more` the description does not already say, while they
+  # fit; when the next one does not, as much of it as fits, cut at a word.
+  defp extend(text, more, max) do
+    more
+    |> sentences()
+    |> Enum.reject(&String.contains?(text, &1))
+    |> Enum.reduce_while(text, fn sentence, acc ->
+      joined = join(acc, sentence)
+
+      if String.length(joined) <= max,
+        do: {:cont, joined},
+        else: {:halt, cut_at_word(joined, max)}
+    end)
+  end
+
+  # Whole sentences while they fit; a first sentence too long on its own is
+  # cut at a word, and says so: a description that ends mid-word ("…started it
+  # al") reads as broken in the one place a page is judged.
+  defp fit([], _max), do: ""
+
+  defp fit([first | _rest] = sentences, max) do
+    fitted =
+      Enum.reduce_while(sentences, "", fn sentence, acc ->
+        joined = if acc == "", do: sentence, else: join(acc, sentence)
+        if String.length(joined) <= max, do: {:cont, joined}, else: {:halt, acc}
+      end)
+
+    if fitted == "", do: cut_at_word(first, max), else: fitted
+  end
+
+  defp cut_at_word(text, max) do
+    head = String.slice(text, 0, max - 1)
+
+    words =
+      case Regex.run(~r/^(.*)\s\S*$/su, head) do
+        [_all, words] -> words
+        nil -> head
+      end
+
+    String.trim_trailing(words, " ,;:—-") <> "…"
+  end
+
+  # Chinese and Japanese sentences follow one another with no space between.
+  defp join(text, sentence) do
+    if String.ends_with?(text, ["。", "！", "？"]),
+      do: text <> sentence,
+      else: text <> " " <> sentence
+  end
+
+  defp sentences(text),
+    do: text |> String.split(@sentence_end, trim: true) |> Enum.map(&String.trim/1)
+
+  defp squish(text), do: text |> String.replace(~r/\s+/u, " ") |> String.trim()
 end

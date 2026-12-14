@@ -31,7 +31,7 @@ defmodule RetroHexChatWeb.Site.Head do
   @spec from_page(map()) :: t()
   def from_page(page) do
     canonical_path = page[:canonical_path] || "/"
-    description = page[:page_description] || @default_description
+    description = SEO.meta_description(page[:page_description] || @default_description)
 
     %{
       title: page[:page_title] || @default_title,

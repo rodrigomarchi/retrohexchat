@@ -990,7 +990,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW41 | A visitor's Open Hex Paint asks for an account; a member's opens Hex Paint on the desktop | `tests/accessory-pages.spec.ts` | done |
 | PW42 | /dos, /reactos, /kolibrios, /riscos, /atarist, /dsl and /pdp11 fit a phone: the heading, Open button and pictures in view, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 | PW43 | A PC's page (/dos, /reactos, /kolibrios, /riscos, /atarist, /dsl, /pdp11) is one window in front of the chat, the PC's own: its tabs and program sheets for anyone, a category's picture at the top of its tab, the PC's help topics in First steps; a visitor's Open the PC opens the sign-in window in the same tab, naming the PC; a member's opens the PC in a tab of its own | `tests/accessory-pages.spec.ts` | done |
-| PW44 | /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's page is one window whose last tab, More games, links the games beside it; on a phone too | `tests/games-catalog.spec.ts` | done |
+| PW44 | /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's or a Retro Game's page is one window whose last tab, More games, links the games beside it; on a phone too | `tests/games-catalog.spec.ts` | done |
 | PW45 | The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll | `tests/landing-public.spec.ts` | done |
 | PW46 | /paint, /ascii-art and /radio are one window in front of the chat, the program's sheet: what it is, what else it does and its help, a tab each, on a desktop and a phone, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 

@@ -676,6 +676,20 @@ defmodule RetroHexChatWeb.GamesCatalogTest do
       assert Floki.find(more, "h2#more-games-heading") != []
     end
 
+    test "a Retro Game's home has the games beside it as its last tab too", %{conn: conn} do
+      {:ok, game} = GameCatalog.get("hex-pong")
+      document = document(conn, GameCatalog.page_path(game))
+
+      assert [_tab] = Floki.find(document, ~s([data-testid="game-home-tab-more"]))
+      assert [more] = Floki.find(document, ~s([data-testid="game-home-more"]))
+      links = more |> Floki.find("a") |> Enum.flat_map(&Floki.attribute(&1, "href"))
+
+      related = game |> GameCatalog.related() |> Enum.map(&GameCatalog.page_path/1)
+      assert related != []
+      for path <- related, do: assert(path in links)
+      assert "/games" in links
+    end
+
     test "who played it and who plays it most are in the page a visitor is sent", %{conn: conn} do
       ana = arcade_player("ana#{System.unique_integer([:positive])}")
       beto = arcade_player("beto#{System.unique_integer([:positive])}")

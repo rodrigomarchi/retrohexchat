@@ -24,7 +24,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Chat.FormattingToolbarPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Formatting Toolbar")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Formatting Toolbar")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Default")}

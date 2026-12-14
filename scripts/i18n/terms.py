@@ -25,7 +25,7 @@ from .protection import FEED_RE, SUIT_RE, protect, restore
 # Portuguese locales; a locale with no entry is not checked for that term.
 # What a sentence about something heard or watched mentions: its player plays
 # it back, it is never a game's.
-_MEDIA = r"(?:sounds?|audio|videos?|voices?|radio|music|recordings?|spectrum)\b"
+_MEDIA = r"(?:sounds?|audio|videos?|voices?|radio|music|midi|recordings?|spectrum)\b"
 
 _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # A playing card, never a bank card or a business card: Spanish gave
@@ -301,9 +301,12 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # gave "caractere", the glyph, in a sentence otherwise right. Only the
     # figure's own phrasings are held to it; "5 characters", "special
     # characters" and the character counter are letters, and say so; so are
-    # text art's ("two pixels to a character", "the characters are posted").
-    r"\b(?<!pixels to )(?:(?:your|the|this|a|new|another|standing)\s+(?:[a-z]+\s+){0,2}?characters?"
-    r"(?!\s+(?:counter|count|set|limit|long|class|are\s+posted))"
+    # text art's ("two pixels to a character", "the characters are posted"),
+    # and so are a text editor's: "the character under the cursor", "the
+    # characters go into the text", "text characters" ("Delete the character
+    # under the cursor" became "personagem").
+    r"\b(?<!pixels to )(?:(?:your|the|this|a|new|another|standing)\s+(?:[a-z]+\s+){0,2}?(?<!text )(?<!text-)characters?"
+    r"(?!\s+(?:counter|count|set|limit|long|class|are\s+posted|go\b|(?:under|before|after|at)\s+the\s+cursor))"
     r"|characters?\s+(?:creator|portraits?|in\s+a\s+space)"
     r"|(?:make|change|making)\s+(?:a\s+|your\s+)?character)\b": {
         "pt": ("personage",),
@@ -452,8 +455,10 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # The Construct's pieces, measured on their help and their panels: a
     # sign came back as a signal ("sinal"), a piece as a scrap ("pedaço"), a
     # pinned message as a stuck one ("presas"), a browser tab as a page. A
-    # sign is never the verb of signing in, up or out.
-    r"\bsigns?\b(?![\s-]*(?:in|up|out|on|off)\b)": {
+    # sign is never the verb of signing in, up or out, nor a symbol: the @
+    # sign, a plus sign, the sign of a number.
+    r"(?<![@#$%&*+=<>|~^] )(?<!plus )(?<!minus )(?<!equals )(?<!dollar )(?<!pound )"
+    r"\bsigns?\b(?![\s-]*(?:in|up|out|on|off|of\s+the\s+number)\b)": {
         "pt": ("placa", "letreiro", "tabuleta"),
         "es": ("letrero", "cartel"),
         "fr": ("panneau", "pancarte"),
@@ -578,10 +583,12 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # "Right-click a player". Media, video and audio players, and a game's
     # single-player mode, are the other words; so is Hex Radio, "the internet
     # radio player" in "a retro player", which was kept English for want of a
-    # "jogador". So is any player in a sentence about a sound, a video or a
+    # "jogador". A game "for one player" is a solo game, and is said so
+    # ("1人用", "en solo") without the word. So is any player in a sentence about a sound, a video or a
     # voice: "Audio and video play in a small player" is not a game's.
     r"(?:^|(?<=[.!?])\s)(?![^.!?]*\b" + _MEDIA + r")[^.!?]*?"
-    r"(?<!media )(?<!video )(?<!audio )(?<!radio )(?<!retro )(?<!native )(?<!single-)(?<!multi-)\bplayers?\b": {
+    r"(?<!media )(?<!video )(?<!audio )(?<!radio )(?<!retro )(?<!native )(?<!single-)(?<!multi-)"
+    r"(?<!single )(?<!one )\bplayers?\b": {
         "pt": ("jogador",),
         "es": ("jugador",),
         "fr": ("joueur",),
@@ -598,8 +605,8 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # Playing a game, never playing back a recording: Japanese gave "再生"
     # ("ゲームを再生します") for "play games". Only a "play" whose sentence is
     # about a game, a match or the computer is held to it; a voice message is
-    # still played back.
-    r"\bplay(?:s|ed|ing)?\b(?=[^.]*\b(?:games?|match(?:es)?|computer)\b)": {
+    # still played back, and a role-playing game is a genre (角色扮演).
+    r"(?<!role-)\bplay(?:s|ed|ing)?\b(?=[^.]*\b(?:games?|match(?:es)?|computer)\b)": {
         "ja": ("遊", "プレイ", "対戦"),
         "zh_hans": ("玩", "对战"),
         "zh_hant": ("玩", "對戰"),

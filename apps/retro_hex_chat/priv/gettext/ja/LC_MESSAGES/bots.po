@@ -145,7 +145,7 @@ msgstr "アルジェリア"
 msgid "Alias for roll"
 msgstr "rollの別名"
 
-#: lib/retro_hex_chat/bots/server.ex:159
+#: lib/retro_hex_chat/bots/server.ex:168
 #, elixir-autogen, elixir-format
 msgid "Already in channel"
 msgstr "すでにチャンネルに参加しています"
@@ -235,7 +235,7 @@ msgstr "青いエイリアン"
 msgid "Bot destroyed"
 msgstr "ボットを破棄しました"
 
-#: lib/retro_hex_chat/bots/server.ex:1002
+#: lib/retro_hex_chat/bots/server.ex:1024
 #, elixir-autogen, elixir-format
 msgid "Bot leaving"
 msgstr "ボットが退出します"
@@ -421,7 +421,7 @@ msgstr "ドイツ哲学者"
 msgid "Greenland"
 msgstr "グリーンランド"
 
-#: lib/retro_hex_chat/bots/capabilities/greeter.ex:51
+#: lib/retro_hex_chat/bots/capabilities/greeter.ex:60
 #, elixir-autogen, elixir-format
 msgid "Greet users on join, say goodbye on part"
 msgstr "参加したユーザーに挨拶し、退出時にお別れを言う"
@@ -799,7 +799,7 @@ msgstr "シドニーではない"
 msgid "Not Toronto"
 msgstr "トロントではない"
 
-#: lib/retro_hex_chat/bots/server.ex:179
+#: lib/retro_hex_chat/bots/server.ex:188
 #, elixir-autogen, elixir-format
 msgid "Not in channel"
 msgstr "チャンネル内にいません"
@@ -1208,7 +1208,7 @@ msgstr "Web"
 msgid "Web pages"
 msgstr "Webページ"
 
-#: lib/retro_hex_chat/bots/capabilities/greeter.ex:227
+#: lib/retro_hex_chat/bots/capabilities/greeter.ex:321
 #, elixir-autogen, elixir-format
 msgid "Welcome, {nickname}!"
 msgstr "Welcome, {nickname}!"
@@ -1734,7 +1734,7 @@ msgstr "RSS"
 msgid "Refusing %{url}: %{reason}"
 msgstr "%{url} を拒否しました: %{reason}"
 
-#: lib/retro_hex_chat/bots/capabilities/greeter.ex:121
+#: lib/retro_hex_chat/bots/capabilities/greeter.ex:178
 #, elixir-autogen, elixir-format
 msgid "Repeat window must be a non-negative number of seconds"
 msgstr "繰り返し間隔は 0 以上の秒数である必要があります"
@@ -1784,7 +1784,7 @@ msgstr "%{count}分前"
 msgid "Read full story"
 msgstr "全文を読む"
 
-#: lib/retro_hex_chat/bots/capabilities/greeter.ex:258
+#: lib/retro_hex_chat/bots/capabilities/greeter.ex:352
 #, elixir-autogen, elixir-format
 msgid "%{field} must be public, channel_notice, private_notice, or silent"
 msgstr "%{field} は public、channel_notice、private_notice、silent のいずれかである必要があります"

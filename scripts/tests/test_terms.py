@@ -60,6 +60,79 @@ class MissingTermsTest(unittest.TestCase):
             [],
         )
 
+    def test_a_midi_player_plays_music_and_a_game_for_one_player_is_a_solo_game(self):
+        self.assertEqual(
+            missing_terms("A MIDI player in the style of WinAmp", "Un reproductor MIDI al estilo de WinAmp", "es"),
+            [],
+        )
+        self.assertEqual(
+            missing_terms(
+                "Hex Jungle is a game for one player.", "ヘックスジャングルは1人用のゲームです。", "ja"
+            ),
+            [],
+        )
+        # A player of a game is still held to the word.
+        self.assertNotEqual(
+            missing_terms("Right-click a player to see their games.", "Faites un clic droit sur un lecteur.", "fr"),
+            [],
+        )
+
+    def test_a_character_under_the_cursor_is_a_letter(self):
+        self.assertEqual(
+            missing_terms("Delete the character under the cursor", "Lösche das Zeichen unter dem Cursor", "de"),
+            [],
+        )
+        self.assertEqual(
+            missing_terms(
+                "As you type, the characters go straight into the text.",
+                "Terwijl je typt, komen de tekens direct in de tekst terecht.",
+                "nl",
+            ),
+            [],
+        )
+        self.assertEqual(
+            missing_terms(
+                "Adventures made of the text characters of the screen",
+                "Aventuras feitas com os caracteres de texto da tela",
+                "pt_BR",
+            ),
+            [],
+        )
+        # A figure in a space is still held to the word, typing or not.
+        self.assertNotEqual(
+            missing_terms(
+                "What you type shows up above your character and in the chat.",
+                "O que você digita aparece acima do seu caractere e no chat.",
+                "pt_BR",
+            ),
+            [],
+        )
+
+    def test_a_symbol_is_not_a_sign_of_the_construct(self):
+        self.assertEqual(
+            missing_terms("You are the @ sign.", "Tú eres el signo @.", "es"),
+            [],
+        )
+        self.assertEqual(
+            missing_terms("The \\ key changes the sign of the number.", "La tecla \\ cambia el signo del número.", "es"),
+            [],
+        )
+        self.assertNotEqual(
+            missing_terms("That line does not fit on a sign.", "Essa linha não cabe num sinal.", "pt_BR"),
+            [],
+        )
+
+    def test_a_role_playing_game_is_a_genre_not_playing_back(self):
+        self.assertEqual(
+            missing_terms(
+                "Text adventures, role-playing games and dungeons: explore, read and decide.",
+                "文字冒险、角色扮演游戏和地下城：探索、阅读、做出抉择。",
+                "zh_hans",
+            ),
+            [],
+        )
+        self.assertNotEqual(missing_terms("Play games with friends.", "和朋友一起再生游戏。", "zh_hans"), [])
+
     def test_a_control_on_screen_is_on_the_devices_screen(self):
         source = "%{action}: its button on screen"
         self.assertTrue(missing_terms(source, "%{action}: o botão dele no telão", "pt_BR"))
@@ -409,9 +482,9 @@ class MissingTermsTest(unittest.TestCase):
             self.assertEqual(missing_terms(source, translated, code), [], source)
 
     def test_a_constructs_sign_is_a_board_not_a_signal(self):
-        self.assertEqual(
+        self.assertNotEqual(
             missing_terms("That line does not fit on a sign.", "Essa linha não cabe num sinal.", "pt_BR"),
-            [r"\bsigns?\b(?![\s-]*(?:in|up|out|on|off)\b)"],
+            [],
         )
         self.assertEqual(
             missing_terms("That line does not fit on a sign.", "Essa linha não cabe na placa.", "pt_BR"), []

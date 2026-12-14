@@ -80,7 +80,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Chat.ChatLayoutPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Chat Layout")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Chat Layout")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Full MDI Layout")}

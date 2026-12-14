@@ -24,7 +24,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Chat.ConnectionStatusPage do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Connection Status")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Connection Status")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Connected")}

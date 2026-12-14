@@ -66,7 +66,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Assets.Diagrams do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Diagrams")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Diagrams")}</h1>
       <p class="text-xs text-muted-foreground mb-4">
         {dgettext("showcase", "Auto-discovered from submodules. Each diagram gets its own window.")}
       </p>

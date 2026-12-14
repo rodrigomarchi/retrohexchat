@@ -10,7 +10,9 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
   """
   use RetroHexChatWeb.Site.Page
 
+  alias Phoenix.HTML.Safe
   alias RetroHexChat.Chat.HelpTopics
+  alias RetroHexChatWeb.HelpLive.HelpHelpers
   alias RetroHexChatWeb.{I18n, SEO}
 
   @default_topic "welcome"
@@ -23,6 +25,7 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
     case resolve_topic(params) do
       {:ok, topic, canonical_path} ->
         title = page_title(topic)
+        description = description(topic)
 
         {:ok,
          %{
@@ -41,12 +44,12 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
              )
            ],
            page_title: title,
-           page_description: topic.description,
+           page_description: description,
            canonical_path: canonical_path,
            og_type: "article",
            json_ld: [
              SEO.breadcrumb_json_ld(breadcrumb_items(topic, canonical_path)),
-             SEO.tech_article_json_ld(title, topic.description, canonical_path)
+             SEO.tech_article_json_ld(title, description, canonical_path)
            ]
          }}
 
@@ -93,6 +96,40 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
   end
 
   defp localized(path), do: SEO.localized_path(path, I18n.current_locale())
+
+  # The topic's summary as a search result shows it, the topic's opening
+  # paragraph standing in for one too short to fill the snippet.
+  defp description(topic),
+    do: SEO.meta_description(topic.description, opening_paragraph(topic))
+
+  defp opening_paragraph(topic) do
+    html =
+      %{id: topic.id}
+      |> HelpHelpers.render_topic_content()
+      |> Safe.to_iodata()
+      |> IO.iodata_to_binary()
+
+    case Regex.run(~r|<p[^>]*>(.*?)</p>|s, html) do
+      [_all, inner] ->
+        inner
+        |> String.replace(~r/<[^>]+>/, "")
+        |> unescape()
+        |> String.replace(~r/\s+/u, " ")
+        |> String.trim()
+
+      nil ->
+        nil
+    end
+  end
+
+  defp unescape(text) do
+    text
+    |> String.replace("&quot;", "\"")
+    |> String.replace("&#39;", "'")
+    |> String.replace("&lt;", "<")
+    |> String.replace("&gt;", ">")
+    |> String.replace("&amp;", "&")
+  end
 
   defp page_title(topic), do: dgettext("help", "%{topic} — RetroHexChat Help", topic: topic.title)
 end

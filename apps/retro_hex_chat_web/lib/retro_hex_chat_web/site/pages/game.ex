@@ -74,9 +74,9 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
      }}
   end
 
-  # A Retro Game is one window, its home. An arcade game's home is the same
-  # window with less in it — nobody to play with and no result to rank, only
-  # who started it — and the games beside it as its last tab.
+  # A Retro Game is one window, its home, with the games beside it as its last
+  # tab. An arcade game's home is the same window with less in it — nobody to
+  # play with and no result to rank, only who started it.
   defp windows(%{kind: :multiplayer, id: game_id} = game, ctx) do
     channel = Catalog.channel_name(game_id)
     # A one-player game is ranked on runs played alone, and has no computer.
@@ -143,7 +143,9 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
                   )
               ),
             recent: Results.recent(game_id, 6),
-            week_count: week_count
+            week_count: week_count,
+            more: game |> GameCatalog.related() |> Enum.map(&card/1),
+            catalogue_path: PublicPages.localized_path("/games")
           })
       )
     ]

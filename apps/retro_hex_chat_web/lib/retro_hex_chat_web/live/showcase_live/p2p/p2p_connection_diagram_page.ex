@@ -55,9 +55,9 @@ defmodule RetroHexChatWeb.ShowcaseLive.P2P.P2PConnectionDiagramPage do
 
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">
+      <h1 class="text-lg font-bold mb-3">
         {dgettext("showcase", "P2P Connection Diagram")}
-      </h2>
+      </h1>
 
       <.showcase_card
         title={dgettext("showcase", "Expanded — Ready")}

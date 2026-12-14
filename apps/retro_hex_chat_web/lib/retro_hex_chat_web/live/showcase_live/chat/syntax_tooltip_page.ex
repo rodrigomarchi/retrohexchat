@@ -83,7 +83,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Chat.SyntaxTooltipPage do
 
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Syntax Tooltip")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Syntax Tooltip")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Beginner Mode — /join")}

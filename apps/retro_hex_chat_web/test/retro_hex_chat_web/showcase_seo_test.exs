@@ -25,6 +25,23 @@ defmodule RetroHexChatWeb.ShowcaseSEOTest do
       end
     end
 
+    test "every showcase page has one h1 and a title that says what it is", %{conn: conn} do
+      for path <- ShowcaseCatalog.paths() do
+        doc = document(conn, path)
+
+        assert [_h1] = Floki.find(doc, "h1"), "#{path} needs exactly one h1"
+
+        title = doc |> Floki.find("title") |> Floki.text() |> String.trim()
+        assert String.length(title) >= 20, "#{path} has the bare title #{inspect(title)}"
+      end
+    end
+
+    test "a component page is titled by its component, as a Win98 UI component", %{conn: conn} do
+      title = conn |> document("/showcase/button") |> Floki.find("title") |> Floki.text()
+
+      assert title =~ "Button — Win98 UI component"
+    end
+
     test "pages carry a description of their own", %{conn: conn} do
       button = attribute(document(conn, "/showcase/button"), "meta[name=description]", "content")
       index = attribute(document(conn, "/showcase"), "meta[name=description]", "content")

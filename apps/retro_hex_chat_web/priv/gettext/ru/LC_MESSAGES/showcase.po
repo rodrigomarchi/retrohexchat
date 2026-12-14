@@ -1076,7 +1076,7 @@ msgstr "Завершено"
 msgid "Component Attributes"
 msgstr "Атрибуты компонентов"
 
-#: lib/retro_hex_chat_web/live/showcase_live/index.ex:21
+#: lib/retro_hex_chat_web/showcase_catalog.ex:971
 #, elixir-autogen, elixir-format
 msgid "Component Showcase"
 msgstr "Витрина компонентов"
@@ -3171,6 +3171,7 @@ msgstr "Ретро Scrollbar"
 msgid "RetroHexChat"
 msgstr "RetroHexChat"
 
+#: lib/retro_hex_chat_web/live/showcase_live/index.ex:21
 #: lib/retro_hex_chat_web/live/showcase_live/index.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat Component Showcase"
@@ -5053,7 +5054,7 @@ msgstr "Обычная задержка"
 msgid "Online Buddies"
 msgstr "Контакты в сети"
 
-#: lib/retro_hex_chat_web/showcase_catalog.ex:978
+#: lib/retro_hex_chat_web/showcase_catalog.ex:997
 #, elixir-autogen, elixir-format
 msgid "%{component} — a %{category} component in the RetroHexChat UI kit, with a live example and its Win98 styling."
 msgstr ""
@@ -5072,7 +5073,7 @@ msgstr ""
 "Сложные диалоговые композиции — настройки канала, perform, адресная книга, "
 "настройки звука и семейство консоли администратора."
 
-#: lib/retro_hex_chat_web/showcase_catalog.ex:969
+#: lib/retro_hex_chat_web/showcase_catalog.ex:988
 #, elixir-autogen, elixir-format
 msgid "Every UI component behind RetroHexChat: Win98-style windows, dialogs, chat widgets and form controls, each with a live example."
 msgstr ""
@@ -5331,4 +5332,9 @@ msgstr "Непрерывная бумага"
 #: lib/retro_hex_chat_web/live/showcase_live/games/solo_lobby_page.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "The window a game opens from the Arcade folders: its sheet and Play now."
-msgstr "The window a game opens from the Arcade folders: its sheet and Play now."
+msgstr "Окно, из которого открывается игра в папках Аркады: её описание и кнопка «Играть сейчас»."
+
+#: lib/retro_hex_chat_web/showcase_catalog.ex:976
+#, elixir-autogen, elixir-format
+msgid "%{component} — Win98 UI component · RetroHexChat"
+msgstr "%{component} — компонент интерфейса Win98 · RetroHexChat"

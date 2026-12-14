@@ -1057,7 +1057,7 @@ msgstr "完成"
 msgid "Component Attributes"
 msgstr "組件屬性"
 
-#: lib/retro_hex_chat_web/live/showcase_live/index.ex:21
+#: lib/retro_hex_chat_web/showcase_catalog.ex:971
 #, elixir-autogen, elixir-format
 msgid "Component Showcase"
 msgstr "組件顯示大小寫"
@@ -2324,7 +2324,7 @@ msgstr "Linux 烏邦圖"
 #: lib/retro_hex_chat_web/live/showcase_live/dialogs/autojoin_dialog_page.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "List of %&#123;channel_name, channel_key&#125; maps"
-msgstr "List of %&#123;channel_name, channel_key&#125; maps"
+msgstr "%&#123;channel_name, channel_key&#125; 地圖列表"
 
 #: lib/retro_hex_chat_web/live/showcase_live/dialogs/perform_dialog_page.html.heex:83
 #, elixir-autogen, elixir-format
@@ -3145,6 +3145,7 @@ msgstr "回溯滾動欄"
 msgid "RetroHexChat"
 msgstr "反轉HexChat"
 
+#: lib/retro_hex_chat_web/live/showcase_live/index.ex:21
 #: lib/retro_hex_chat_web/live/showcase_live/index.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "RetroHexChat Component Showcase"
@@ -5003,7 +5004,7 @@ msgstr "正常延遲"
 msgid "Online Buddies"
 msgstr "線上好友"
 
-#: lib/retro_hex_chat_web/showcase_catalog.ex:978
+#: lib/retro_hex_chat_web/showcase_catalog.ex:997
 #, elixir-autogen, elixir-format
 msgid "%{component} — a %{category} component in the RetroHexChat UI kit, with a live example and its Win98 styling."
 msgstr "%{component} — RetroHexChat UI 套件中的 %{category} 元件，附即時範例與 Win98 樣式。"
@@ -5018,7 +5019,7 @@ msgstr "街機元件 — 遊戲卡片與單人大廳。"
 msgid "Complex dialog composites — channel settings, perform, address book, sound settings, and the admin console family."
 msgstr "複雜對話方塊組合 — 頻道設定、perform、通訊錄、音效設定，以及管理主控台系列。"
 
-#: lib/retro_hex_chat_web/showcase_catalog.ex:969
+#: lib/retro_hex_chat_web/showcase_catalog.ex:988
 #, elixir-autogen, elixir-format
 msgid "Every UI component behind RetroHexChat: Win98-style windows, dialogs, chat widgets and form controls, each with a live example."
 msgstr "RetroHexChat 背後的全部 UI 元件：Win98 風格的視窗、對話方塊、聊天元件與表單控制項，每個都附即時範例。"
@@ -5272,4 +5273,9 @@ msgstr "連續紙張"
 #: lib/retro_hex_chat_web/live/showcase_live/games/solo_lobby_page.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "The window a game opens from the Arcade folders: its sheet and Play now."
-msgstr "The window a game opens from the Arcade folders: its sheet and Play now."
+msgstr "遊戲從街機資料夾開啟的視窗:其資訊頁與立即遊玩。"
+
+#: lib/retro_hex_chat_web/showcase_catalog.ex:976
+#, elixir-autogen, elixir-format
+msgid "%{component} — Win98 UI component · RetroHexChat"
+msgstr "%{component} — Win98 UI 元件 · RetroHexChat"

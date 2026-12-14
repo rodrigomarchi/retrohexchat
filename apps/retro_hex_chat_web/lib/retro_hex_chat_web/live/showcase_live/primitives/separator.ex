@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Primitives.Separator do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Separator")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Separator")}</h1>
 
       <.showcase_card title={dgettext("showcase", "Usage")} description="Visually divides content.">
         <div class="space-y-4 max-w-sm">

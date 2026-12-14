@@ -2,9 +2,9 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
   @moduledoc """
   A Retro Game's home: the one window every way into the game leads to.
 
-  Five tabs, each a question somebody arriving here asks — how do I play it,
-  who is playing it now, who is winning, how am I doing, who talks about it —
-  over a header that says which game this is. Every tab is in the first HTML
+  Six tabs, each a question somebody arriving here asks — how do I play it,
+  who is playing it now, who is winning, how am I doing, who talks about it,
+  what else is there to play — over a header that says which game this is. Every tab is in the first HTML
   the server sends, so a search engine reads all of it; the tabs only choose
   which one a person sees.
 
@@ -18,7 +18,8 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
   `link_path`), `how_to_play_path`, `sign_in_path`, `you` (the reader's
   `Games.Results.player_record/3`, nil without a registered nickname),
   `register_path`, `identified` (whether this session proved its nickname: playing with
-  people is offered only then), and the community's own —
+  people is offered only then), `more` (the games beside it, `%{game, path}`
+  per card), `catalogue_path`, and the community's own —
   see `RetroHexChatWeb.Components.UI.Landing.GameCommunity`.
   """
   use RetroHexChatWeb.Component
@@ -26,7 +27,10 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
   import RetroHexChatWeb.Components.UI.Button
   import RetroHexChatWeb.Components.UI.Input
   import RetroHexChatWeb.Components.UI.ChatCard, only: [surface_link: 1]
-  import RetroHexChatWeb.Components.UI.Landing.GameCards, only: [game_screenshot: 1]
+
+  import RetroHexChatWeb.Components.UI.Landing.GameCards,
+    only: [game_card_list: 1, game_screenshot: 1]
+
   import RetroHexChatWeb.Components.UI.Landing.GameCommunity
   import RetroHexChatWeb.Components.UI.Tabs
 
@@ -48,7 +52,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
     </div>
 
     <.tabs :let={builder} id={"game-home-#{@game.id}"} default="play" data-testid="game-home">
-      <%!-- Five tabs are wider than a phone: they wrap onto a second row,
+      <%!-- Six tabs are wider than a phone: they wrap onto a second row,
             as a Win98 tab control does, rather than pushing the panel sideways. --%>
       <.tabs_list class="flex-wrap gap-y-retro-2">
         <.tabs_trigger
@@ -63,6 +67,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
             <Icons.icon_star :if={icon == :star} class="h-4 w-4" />
             <Icons.icon_status_user :if={icon == :user} class="h-4 w-4" />
             <Icons.icon_chat :if={icon == :chat} class="h-4 w-4" />
+            <Icons.icon_game_arcade :if={icon == :arcade} class="h-4 w-4" />
           </:icon>
           {label}
         </.tabs_trigger>
@@ -82,6 +87,15 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
       </.tabs_content>
       <.tabs_content builder={builder} value="channel" data-testid="game-home-channel">
         <.channel_corner {assigns} />
+      </.tabs_content>
+      <.tabs_content builder={builder} value="more" data-testid="game-home-more">
+        <.game_card_list
+          title={dgettext("landing", "More games")}
+          heading_id="more-games-heading"
+          cards={@more}
+          columns="grid-cols-2 md:grid-cols-4"
+          catalogue_path={@catalogue_path}
+        />
       </.tabs_content>
     </.tabs>
     """
@@ -254,7 +268,8 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameHome do
       if(not alone, do: {"live", live_label(live), :watching}),
       {"ranking", dgettext("games", "Ranking"), :star},
       {"you", dpgettext("games", "player", "You"), :user},
-      {"channel", channel, :chat}
+      {"channel", channel, :chat},
+      {"more", dgettext("landing", "More games"), :arcade}
     ]
     |> Enum.reject(&is_nil/1)
   end

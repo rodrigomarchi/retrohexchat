@@ -83,7 +83,7 @@ msgstr "0 objet(s)"
 msgid "6 questions"
 msgstr "6 questions"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:221
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:235
 #: lib/retro_hex_chat_web/site/about.ex:24
 #, elixir-autogen, elixir-format
 msgid "About"
@@ -1078,7 +1078,7 @@ msgid "34 multiplayer games via WebRTC."
 msgstr "34 jeux multijoueurs via WebRTC."
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:81
-#: lib/retro_hex_chat_web/site/pages/game.ex:279
+#: lib/retro_hex_chat_web/site/pages/game.ex:281
 #: lib/retro_hex_chat_web/site/pages/games.ex:30
 #: lib/retro_hex_chat_web/site/pages/index.ex:95
 #, elixir-autogen, elixir-format
@@ -1526,7 +1526,7 @@ msgstr "Tous les jeux"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life et des aventures classiques dans le navigateur, plus des jeux d'arcade multijoueur entre amis — gratuit, rien à installer."
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:164
+#: lib/retro_hex_chat_web/site/pages/game.ex:166
 #: lib/retro_hex_chat_web/site/pages/program_page.ex:55
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
@@ -1534,31 +1534,33 @@ msgid "Free, in the browser"
 msgstr "Gratuit, dans le navigateur"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:272
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:257
 #, elixir-autogen, elixir-format
 msgid "How to play"
 msgstr "Comment jouer"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:95
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:113
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:93
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:272
 #, elixir-autogen, elixir-format
 msgid "More games"
 msgstr "Plus de jeux"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:292
+#: lib/retro_hex_chat_web/site/pages/game.ex:294
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser"
 msgstr "Jouez à %{name} dans le navigateur"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:291
+#: lib/retro_hex_chat_web/site/pages/game.ex:293
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "Jouez à %{name} dans le navigateur — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:149
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:267
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:138
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:286
 #, elixir-autogen, elixir-format
 msgid "Play now — pick a nickname"
 msgstr "Jouer maintenant — choisissez un pseudo"
@@ -1574,7 +1576,7 @@ msgid "Retro games you can play in your browser — Retro Hex Chat"
 msgstr "Jeux rétro à jouer dans le navigateur — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:52
-#: lib/retro_hex_chat_web/site/pages/game.ex:327
+#: lib/retro_hex_chat_web/site/pages/game.ex:329
 #, elixir-autogen, elixir-format
 msgid "Screenshot of %{name}"
 msgstr "Capture d'écran de %{name}"
@@ -1589,7 +1591,7 @@ msgstr "Voir tous les jeux du catalogue"
 msgid "Shareware classics and freeware adventures running on their original engines, and arcade games to play against a friend or the AI. Free, and nothing to install: pick a nickname and play."
 msgstr "Des classiques shareware et des aventures freeware sur leurs moteurs d'origine, et des jeux d'arcade contre un ami ou l'IA. Gratuit, rien à installer : choisissez un pseudo et jouez."
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:224
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:238
 #, elixir-autogen, elixir-format
 msgid "Controls"
 msgstr "Commandes"
@@ -1963,7 +1965,7 @@ msgid "Latest matches"
 msgstr "Dernières parties"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:125
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:287
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:302
 #, elixir-autogen, elixir-format
 msgid "No matches yet. Play the first one."
 msgstr "Pas encore de parties. Jouez la première."
@@ -2007,7 +2009,7 @@ msgid "Playing now: %{names}"
 msgstr "En train de jouer : %{names}"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:98
-#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:316
+#: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:331
 #, elixir-autogen, elixir-format
 msgid "Rating"
 msgstr "Classement Elo"
@@ -2024,7 +2026,7 @@ msgstr "Jouer maintenant"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:250
 #: lib/retro_hex_chat_web/site/pages/game.ex:96
-#: lib/retro_hex_chat_web/site/pages/game.ex:165
+#: lib/retro_hex_chat_web/site/pages/game.ex:167
 #, elixir-autogen, elixir-format
 msgid "%{count} game played this week"
 msgid_plural "%{count} games played this week"
@@ -2309,32 +2311,32 @@ msgstr "Meilleurs scores"
 msgid "Retro Games"
 msgstr "Jeux rétro"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:301
+#: lib/retro_hex_chat_web/site/pages/game.ex:303
 #, elixir-autogen, elixir-format
 msgid "Klondike solitaire"
 msgstr "Solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:303
+#: lib/retro_hex_chat_web/site/pages/game.ex:305
 #, elixir-autogen, elixir-format
 msgid "FreeCell solitaire"
 msgstr "FreeCell solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:306
+#: lib/retro_hex_chat_web/site/pages/game.ex:308
 #, elixir-autogen, elixir-format
 msgid "Spider solitaire"
 msgstr "Spider Solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:309
+#: lib/retro_hex_chat_web/site/pages/game.ex:311
 #, elixir-autogen, elixir-format
 msgid "Minesweeper"
 msgstr "Démineur"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:312
+#: lib/retro_hex_chat_web/site/pages/game.ex:314
 #, elixir-autogen, elixir-format
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:315
+#: lib/retro_hex_chat_web/site/pages/game.ex:317
 #, elixir-autogen, elixir-format
 msgid "Falling blocks puzzle"
 msgstr "Puzzle de blocs qui tombent"

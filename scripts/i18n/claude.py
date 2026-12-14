@@ -57,7 +57,9 @@ KEEP = """Keep exactly: every placeholder such as %{count}, HTML tags and attrib
 key names, and the product and game names unless a form is given below. Keep the \
 source's line breaks, its leading and trailing spaces, and whether it ends in a full stop. \
 Every string in an item's keep_verbatim must appear in the result byte for byte. A chat "room" is a chat room and a "channel" is a chat channel; a "flood" is message or \
-join spam, never water."""
+join spam, never water. A "character" is a figure only in a space or a game; in a text \
+editor, a keyboard or a line of text it is a letter or symbol ("the character under the \
+cursor")."""
 
 
 def language(locale_code: str) -> str:

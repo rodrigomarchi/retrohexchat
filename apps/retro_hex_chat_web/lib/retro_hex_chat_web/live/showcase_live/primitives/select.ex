@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Primitives.Select do
   def render(assigns) do
     ~H"""
     <.showcase_layout active_page={@active_page}>
-      <h2 class="text-lg font-bold mb-3">{dgettext("showcase", "Select")}</h2>
+      <h1 class="text-lg font-bold mb-3">{dgettext("showcase", "Select")}</h1>
 
       <.showcase_card
         title={dgettext("showcase", "Usage")}

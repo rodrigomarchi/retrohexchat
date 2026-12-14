@@ -1,6 +1,6 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
- * @flow PW44 [done] /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's page is one window whose last tab, More games, links the games beside it; on a phone too
+ * @flow PW44 [done] /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's or a Retro Game's page is one window whose last tab, More games, links the games beside it; on a phone too
  * @flow PW22 [done] The public games catalogue leads from a game's page, through the sign-in window over the same desktop, into the game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -208,5 +208,19 @@ test("the catalogue and an Arcade game's page are one window each (PW44)", async
       ),
     ).toBe(true);
     await shot(page, `arcade game more games ${label}`);
+
+    // A Retro Game's page has the same last tab.
+    await page.goto("/games/hex-pong");
+    await expect(page.locator("[data-window-group]")).toHaveCount(1);
+    await page.getByTestId("game-home-tab-more").click();
+    const retroMore = page.getByTestId("game-home-more");
+    await expect(retroMore.locator('a[href^="/games/"]').first()).toBeVisible();
+    await expect(retroMore.locator('a[href="/games"]')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await shot(page, `retro game more games ${label}`);
   }
 });
