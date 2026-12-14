@@ -23,6 +23,7 @@ defmodule RetroHexChatWeb.Components.UI.AsciiArt do
   import RetroHexChatWeb.Components.UI.Textarea
 
   alias RetroHexChat.Chat.Content.IrcArt
+  alias RetroHexChatWeb.Components.UI.ProgramSheet
   alias RetroHexChatWeb.Icons
 
   @root "#ascii-art-root"
@@ -40,6 +41,7 @@ defmodule RetroHexChatWeb.Components.UI.AsciiArt do
       <.mobile_menu_drawer menu_id={@id} sections={sections()} active_section="file">
         <:section id="file"><.file_items /></:section>
         <:section id="edit"><.edit_items /></:section>
+        <:section id="help"><ProgramSheet.help_menu_items program="ascii-art" /></:section>
       </.mobile_menu_drawer>
       <.mobile_menu_rail sections={sections()} />
 
@@ -51,6 +53,10 @@ defmodule RetroHexChatWeb.Components.UI.AsciiArt do
         <:icon><Icons.icon_copy class="h-4 w-4" /></:icon>
         <.edit_items />
       </.menu>
+      <.menu class="app-menu-bar__desktop-menu" label={dgettext("ui", "Help")}>
+        <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+        <ProgramSheet.help_menu_items program="ascii-art" />
+      </.menu>
     </.menu_bar>
     """
   end
@@ -58,7 +64,8 @@ defmodule RetroHexChatWeb.Components.UI.AsciiArt do
   defp sections do
     [
       %{id: "file", label: dgettext("ui", "File"), icon_fn: :icon_folder},
-      %{id: "edit", label: dgettext("ui", "Edit"), icon_fn: :icon_copy}
+      %{id: "edit", label: dgettext("ui", "Edit"), icon_fn: :icon_copy},
+      %{id: "help", label: dgettext("ui", "Help"), icon_fn: :icon_question}
     ]
   end
 

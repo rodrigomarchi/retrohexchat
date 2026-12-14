@@ -1,20 +1,20 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Pc
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Riscos do
   @moduledoc """
   The public page of the RISC OS PC, the desktop's PC that runs RISC OS 5 —
   the Acorn desktop — on an emulated Risc PC in the browser: the page a search
   for "RISC OS online" or "RISC OS in the browser" should land on. Its window
   is the PC's own (`ChatLive.Components.RiscosWindow`), built by
-  `Site.Pages.Pc`; this says only what is RISC OS's.
+  `Site.Pages.ProgramPage`; this says only what is RISC OS's.
   """
   use RetroHexChatWeb.Site.Page
 
   alias RetroHexChatWeb.ChatLive.Components.RiscosWindow
-  alias RetroHexChatWeb.Site.Pages.Pc
+  alias RetroHexChatWeb.Site.Pages.ProgramPage
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Pc.load(
+    ProgramPage.load(
       %{
         key: "riscos",
         feature: :riscos,

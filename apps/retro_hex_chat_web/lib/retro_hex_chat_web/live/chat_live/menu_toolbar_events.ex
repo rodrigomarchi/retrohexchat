@@ -30,7 +30,9 @@ defmodule RetroHexChatWeb.ChatLive.MenuToolbarEvents do
   alias RetroHexChatWeb.ChatLive.CommandDispatch
   alias RetroHexChatWeb.ChatLive.Components.DisconnectConfirmDialog
   alias RetroHexChatWeb.ChatLive.Components.MessageViewport
+  alias RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow
   alias RetroHexChatWeb.ChatLive.Windows
+  alias RetroHexChatWeb.ProgramSheets
 
   use Phoenix.VerifiedRoutes, endpoint: RetroHexChatWeb.Endpoint, router: RetroHexChatWeb.Router
 
@@ -101,6 +103,13 @@ defmodule RetroHexChatWeb.ChatLive.MenuToolbarEvents do
   def handle_event("cancel_disconnect", _params, socket) do
     send_update(DisconnectConfirmDialog, id: DisconnectConfirmDialog.id(), action: :close)
     {:halt, socket}
+  end
+
+  # A program's About, from its Help menu or its "?": its sheet, in a window.
+  def handle_event("open_program_sheet", %{"program" => program}, socket) do
+    if program in ProgramSheets.windows(),
+      do: {:halt, Windows.open(socket, ProgramSheetWindow.window_id(program))},
+      else: {:halt, socket}
   end
 
   def handle_event("toggle_cheatsheet", _params, socket) do

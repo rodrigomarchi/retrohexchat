@@ -24,7 +24,8 @@ defmodule RetroHexChatWeb.Site.TabbedPagesTest do
     {"/mirc-online", ~w(intro the-window carries-over not-mirc questions read-next)},
     {"/community", ~w(intro open-source support-the-project tech-stack)},
     {"/install", ~w(intro c-setup-install-server-exe system-requirements)},
-    {"/faq", ~w(intro getting-started technical-community)}
+    {"/faq", ~w(intro getting-started technical-community)},
+    {"/spaces", ~w(intro places creator help)}
   ]
 
   defp document(conn, path),

@@ -123,7 +123,7 @@ msgstr "Paleta de cores"
 
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_message_formats.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:137
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Colors"
 msgstr "Cores"
@@ -296,8 +296,8 @@ msgid "Input & Autocomplete"
 msgstr "Entrada e preenchimento automático"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:51
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:84
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:130
 #: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:60
@@ -484,7 +484,7 @@ msgstr "Seções"
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:131
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
@@ -492,8 +492,8 @@ msgstr "Seções"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:88
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
@@ -1120,7 +1120,7 @@ msgstr "Identidade e presença"
 msgid "Layout Persistence"
 msgstr "Persistência do layout"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/ui_timers_dialog.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Limits"
@@ -3447,22 +3447,22 @@ msgstr "Mensagens"
 msgid "Shift+Tab — From the message box, go back to the conversation (repeat until a line is selected) Arrow Up / Arrow Down — Previous / next line Home / End — First / last line loaded Enter — React to the line Shift+F10 or Menu — The line's context menu Escape — From a link or button back to its line"
 msgstr "Shift+Tab — Da caixa de mensagem, volta para a conversa (repita até que uma linha seja selecionada) Seta para cima / Seta para baixo — Linha anterior / próxima Home / End — Primeira / última linha carregada Enter — Reagir à linha Shift+F10 ou Menu — Menu de contexto da linha Escape — De um link ou botão de volta à sua linha"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "/ascii Command"
 msgstr "/ascii Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "/paint Command"
 msgstr "/paint Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "Arte ASCII"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "ASCII Art needs an account: visitors are asked to register"
 msgstr "Arte ASCII precisa de uma conta: os visitantes são convidados a se registrar"
@@ -3472,7 +3472,7 @@ msgstr "Arte ASCII precisa de uma conta: os visitantes são convidados a se regi
 msgid "ASCII Art turns a word, a picture or your Hex Paint drawing into text art in mIRC colours, and posts it to a channel or a private conversation as one message. Open it from Start > Accessories > ASCII Art, the Accessories folder on the desktop, or by typing /ascii."
 msgstr "Arte ASCII transforma uma palavra, uma imagem ou o seu desenho Hex Paint em arte de texto em cores mIRC, e publica-o em um canal ou uma conversa privada como uma mensagem. Abrir a partir de Início > Acessórios > Arte ASCII, a pasta Acessórios no desktop, ou digitando /ascii."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "At most 30 lines of 100 characters in one block"
 msgstr "No máximo 30 linhas de 100 caracteres em um bloco"
@@ -3497,7 +3497,7 @@ msgstr "Ctrl+Z — Desfazer o último traço Ctrl+Y ou Ctrl+Shift+Z — Refazer 
 msgid "Drawing"
 msgstr "Desenhar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
 msgstr "Arquivo > Postar no canal… mostra a imagem, uma conversa em que você está para postá-la e uma linha de texto opcional. A imagem chega como imagem, ampliada para que cada pixel continue sendo um quadrado nítido."
@@ -3520,8 +3520,8 @@ msgstr "Preencher: pinta todos os pixels vizinhos da mesma cor"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:55
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
@@ -3535,7 +3535,7 @@ msgstr "Bom saber"
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
 msgstr "O Hex Paint desenha pixel art nas dezesseis cores do chat e posta a imagem em um canal ou em uma conversa privada. Abra-o em Iniciar > Acessórios > Hex Paint, na pasta Acessórios da área de trabalho ou digitando /paint."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "O Hex Paint exige uma conta: os visitantes são convidados a se registrar"
@@ -3555,12 +3555,12 @@ msgstr "Conta-gotas: pega a cor do pixel em que você clicar"
 msgid "Picture"
 msgstr "Imagem"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Posting"
 msgstr "Publicar"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Posting and Copying"
 msgstr "Publicar e Copiar"
@@ -3575,7 +3575,7 @@ msgstr "Texto"
 msgid "Type a word or two and choose a style — blocks, hashes or a shadow — and how it is coloured: one colour, a colour on a background, a rainbow or two tones. Click a colour for the letters and right-click one for the background."
 msgstr "Digite uma ou duas palavras e escolha um estilo — blocos, jogos da velha ou sombra — e como ele é colorido: uma cor, uma cor sobre um fundo, arco-íris ou dois tons. Clique em uma cor para as letras e clique com o botão direito em uma para o fundo."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Your drawing is kept in this browser while the window is closed"
 msgstr "Seu desenho fica guardado neste navegador enquanto a janela estiver fechada"
@@ -3600,7 +3600,7 @@ msgstr "— Retro Games e %{arcade}, cada um um grupo de categorias com seus jog
 msgid "A group can hold groups of its own, just as a desktop folder can hold folders: %{games} ▸ %{arcade} holds a group per kind of game. Each one flies out beside the last, or on a phone takes the list over one level further. Such a group starts with a row that opens its folder on the desktop."
 msgstr "Um grupo pode conter outros grupos, assim como uma pasta da área de trabalho pode conter pastas: %{games} ▸ %{arcade} contém um grupo para cada tipo de jogo. Cada um se abre ao lado do anterior, ou, no celular, a lista avança mais um nível. Um grupo assim começa com uma linha que abre a pasta dele na área de trabalho."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "/radio Command"
 msgstr "/radio Command"
@@ -3610,7 +3610,7 @@ msgstr "/radio Command"
 msgid "Finding a Station"
 msgstr "Encontrando uma Estação"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Hex Radio needs an account: visitors are asked to register"
 msgstr "A Hex Radio precisa de uma conta: os visitantes são convidados a se registrar"
@@ -3620,12 +3620,12 @@ msgstr "A Hex Radio precisa de uma conta: os visitantes são convidados a se reg
 msgid "Hex Radio plays internet radio stations from around the world, listed by Radio Browser, an open directory of stations. Open it from Start > Accessories > Hex Radio, the Accessories folder on the desktop, or by typing /radio."
 msgstr "O Hex Radio toca estações de rádio da internet do mundo todo, listadas pelo Radio Browser, um diretório aberto de estações. Abra-o em Iniciar > Acessórios > Hex Radio, na pasta Acessórios da área de trabalho, ou digitando /radio."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Minimize the window and the music keeps playing; close it and it stops"
 msgstr "Minimize a janela e a música continua tocando; feche-a e ela para"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Space plays or stops and M mutes, while the window has the focus"
 msgstr "A barra de espaço toca ou para e M silencia, enquanto a janela estiver com o foco"
@@ -3635,7 +3635,7 @@ msgstr "A barra de espaço toca ou para e M silencia, enquanto a janela estiver 
 msgid "Space — Play or stop M — Mute or unmute"
 msgstr "Espaço — Tocar ou parar M — Silenciar ou reativar o som"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Spectrum and Equalizer"
 msgstr "Espectro e Equalizador"
@@ -3650,7 +3650,7 @@ msgstr "O Jogador"
 msgid "The star adds the station to your favorites, or takes it out; favorites are kept in this browser"
 msgstr "A estrela adiciona a estação aos seus favoritos ou a remove; os favoritos ficam salvos neste navegador"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Click the spectrum on the display to switch between the bars and the oscilloscope. The equalizer has ten sliders that raise or lower each band of the sound and a preamp, PRE, that raises or lowers all of it. ON switches the equalizer off and on without losing your settings, and FLAT puts every slider back in the middle."
 msgstr "Clique no espectro na tela para alternar entre as barras e o osciloscópio. O equalizador possui dez barras deslizantes que elevam ou baixam cada banda do som e um pré-amplificador, PRE, que eleva ou baixa tudo. ON desliga o equalizador e liga sem perder suas configurações, e FLAT coloca cada barra deslizante de volta no meio."
@@ -3665,7 +3665,7 @@ msgstr "EQ e LIST mostram ou escondem o equalizador e a lista de estações"
 msgid "Play and Stop start and stop the station on the display; with nothing chosen, Play starts the first station of the list"
 msgstr "Tocar e Parar iniciam e interrompem a estação no visor; sem nada escolhido, Tocar inicia a primeira estação da lista"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Some stations do not share their sound with the page. They still play, but the SIM light comes on: the bars only dance along instead of following the music, and the equalizer cannot change them."
 msgstr "Algumas estações não compartilham o som delas com a página. Elas continuam tocando, mas a luz SIMUL acende: as barras apenas dançam, em vez de seguir a música, e o equalizador não consegue alterá-las."
@@ -3685,7 +3685,7 @@ msgstr "Os botões abaixo da lista escolhem o que ela mostra: TOP as estações 
 msgid "The slider sets the volume, which is kept for next time; the speaker beside it mutes the sound without stopping the station"
 msgstr "O controle deslizante define o volume, que é mantido para a próxima vez; o alto-falante ao lado dele silencia o som sem parar a estação"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is switched off when a sound or a video from a message starts"
 msgstr "O Hex Radio é desligado quando começa um som ou um vídeo de uma mensagem"
@@ -3785,7 +3785,7 @@ msgstr "A barra de tópico aparece acima das mensagens e mostra o nome do canal 
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "No celular, o botão da janela que está na tela mostra o nome dela, e todas as outras janelas aparecem só com o ícone. Quando os botões não cabem todos, deslize a faixa para o lado: uma seta na borda indica que há mais botões nessa direção."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
 msgstr "Arquivo > Publicar no canal… mostra a arte exatamente como o canal a verá. Ela chega como um único bloco, com cada caractere na sua coluna; em uma tela estreita, o bloco é cortado na borda da tela. Editar > Copiar coloca a arte na área de transferência com seus códigos de cor."
@@ -4225,3 +4225,14 @@ msgstr "Unix V5 e 2.11BSD são livres sob a licença de Caldera e a licença BSD
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
 msgstr "Quando alguém abre o PC, o canal #pdp11 fica sabendo, de vez em quando"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Help > About %{program} shows what it does, with its pictures and its help topics. Help > Help Topics opens this page."
+msgstr "Ajuda > Sobre %{program} mostra o que ele faz, com suas imagens e seus tópicos de ajuda. Ajuda > Tópicos de Ajuda abre esta página."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "The ? key beside them shows what %{program} does, with its pictures and its help topics"
+msgstr "A tecla ? ao lado delas mostra o que %{program} faz, com suas imagens e seus tópicos de ajuda"

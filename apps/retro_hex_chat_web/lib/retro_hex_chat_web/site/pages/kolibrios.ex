@@ -1,21 +1,21 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Pc
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Kolibrios do
   @moduledoc """
   The public page of the KolibriOS PC, the desktop's PC that boots KolibriOS —
   a whole graphical system with games, demos and accessories on one floppy —
   in the browser: the page a search for "KolibriOS online" or "KolibriOS in
   the browser" should land on. Its window is the PC's own
-  (`ChatLive.Components.KolibriosWindow`), built by `Site.Pages.Pc`; this says
+  (`ChatLive.Components.KolibriosWindow`), built by `Site.Pages.ProgramPage`; this says
   only what is KolibriOS's.
   """
   use RetroHexChatWeb.Site.Page
 
   alias RetroHexChatWeb.ChatLive.Components.KolibriosWindow
-  alias RetroHexChatWeb.Site.Pages.Pc
+  alias RetroHexChatWeb.Site.Pages.ProgramPage
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Pc.load(
+    ProgramPage.load(
       %{
         key: "kolibrios",
         feature: :kolibrios,

@@ -9,6 +9,7 @@
  * @flow AC13 [done] ASCII Art's banner: Solid blocks, Hash marks and With a shadow draw the letters differently; One colour, On a background, Rainbow and Two tones colour them, the letters in the colour clicked and the background in the one right-clicked; a long text wraps onto another banner; Edit > Copy puts the art on the clipboard with its colour codes
  * @flow AC14 [done] ASCII Art's picture tab: a picture chosen from the computer is drawn in colour blocks or in characters alone, as wide as the Width slider says, and posted as one block another member sees
  * @flow AC15 [done] ASCII Art on a phone: a word typed, Rainbow chosen by touch, File on the window's rail opens Post to channel, and the banner reaches the channel as one block, cut at the screen's edge with no scroll bars
+ * @flow AC148 [done] Hex Paint's and ASCII Art's Help > About and Hex Radio's ? key open the program's sheet in a window over the chat: what it is, a picture, what else it does and its help topics, the same sheet its public page shows
  * @flow AC12 [done] Hex Paint by touch on a phone: a finger dragged across the grid draws a stroke, Mirror paints it on both halves, and a tap with Fill floods a shape
  * @flow AC11 [done] Hex Paint's whole toolbox: a right-click on the palette picks the second colour and the right button paints it, Mirror paints both halves, Fill floods a shape, Pick colour takes a pixel's colour, Redo brings an undone stroke back, View zooms and hides the grid, File > New 64 starts a bigger drawing, File > Save as PNG downloads the picture, and the drawing is still there after the page is reloaded
  *
@@ -658,5 +659,39 @@ test("ASCII Art posts a banner from a phone (AC15)", async ({ browser }) => {
     await shot(page, "ascii banner from a phone");
   } finally {
     await ctx.close();
+  }
+});
+
+test("each program's About opens its sheet over the chat (AC148)", async ({
+  browser,
+}) => {
+  const ana = await newSignedInUser(browser, "abts");
+
+  try {
+    for (const program of ["paint", "ascii-art"]) {
+      await ana.page.goto(`/?open=${program}`);
+      const bar = program === "paint" ? "hex-paint" : "ascii-art";
+      await expect(ana.page.getByTestId(`${bar}-menu-bar`)).toBeVisible();
+      await menu(ana.page, bar, "Help", `${program}-menu-about`);
+      const sheet = ana.page.getByTestId(`${program}-about-window`);
+      await expect(sheet).toBeVisible();
+      // In the chat the sheet's title is an h2: the page's h1 is the page's.
+      await expect(sheet.locator("h2").first()).toBeVisible();
+      await sheet.getByTestId(`${program}-tab-help`).click();
+      await expect(
+        sheet.getByTestId("pc-help").locator("a").first(),
+      ).toBeVisible();
+      await shot(ana.page, `${program} about`);
+    }
+
+    await ana.page.goto("/?open=radio");
+    await ana.page.getByTestId("hex-radio-about").click();
+    const radio = ana.page.getByTestId("radio-about-window");
+    await expect(radio).toBeVisible();
+    await radio.getByTestId("radio-tab-sound").click();
+    await expect(radio.getByTestId("radio-pane")).toBeVisible();
+    await shot(ana.page, "radio about");
+  } finally {
+    await closeUsers([ana]);
   }
 });

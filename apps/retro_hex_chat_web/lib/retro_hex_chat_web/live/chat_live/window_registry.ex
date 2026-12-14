@@ -331,6 +331,22 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
         opener: "open_radio",
         geometry: geometry(200, 40, 440, 640, 340, 420)
       ),
+      # Each program's sheet, opened from its Help menu or its "?".
+      window("paint-about", dgettext("ui", "About %{program}", program: "Hex Paint"), :icon_paint,
+        island: Components.ProgramSheetWindow,
+        geometry: geometry(220, 50, 760, 600, 360, 420)
+      ),
+      window(
+        "ascii-art-about",
+        dgettext("ui", "About %{program}", program: dgettext("landing", "ASCII Art")),
+        :icon_ascii_art,
+        island: Components.ProgramSheetWindow,
+        geometry: geometry(240, 60, 760, 600, 360, 420)
+      ),
+      window("radio-about", dgettext("ui", "About %{program}", program: "Hex Radio"), :icon_radio,
+        island: Components.ProgramSheetWindow,
+        geometry: geometry(260, 50, 760, 600, 360, 420)
+      ),
       window("dos", dgettext("chat", "DOS Prompt"), :icon_dos,
         island: Components.DosWindow,
         opener: "open_dos",

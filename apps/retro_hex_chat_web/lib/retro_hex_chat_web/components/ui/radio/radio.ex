@@ -166,6 +166,17 @@ defmodule RetroHexChatWeb.Components.UI.Radio do
         >
           {dgettext("ui", "LIST")}
         </button>
+        <%!-- A plain key of the device: it opens a window, it does not switch anything. --%>
+        <button
+          type="button"
+          class="hex-device__key"
+          aria-label={dgettext("ui", "About %{program}", program: "Hex Radio")}
+          title={dgettext("ui", "About %{program}", program: "Hex Radio")}
+          phx-click={JS.push("open_program_sheet", value: %{program: "radio"})}
+          data-testid="hex-radio-about"
+        >
+          ?
+        </button>
       </div>
 
       <div class="hex-radio__transport">

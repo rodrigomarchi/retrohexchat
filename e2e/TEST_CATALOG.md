@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **316 spec files** under `e2e/tests/`.
-- **927 Playwright `test()` cases**.
-- **874 documented flows**, 873 done, 1 not done.
+- **929 Playwright `test()` cases**.
+- **876 documented flows**, 875 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -992,6 +992,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW43 | A PC's page (/dos, /reactos, /kolibrios, /riscos, /atarist, /dsl, /pdp11) is one window in front of the chat, the PC's own: its tabs and program sheets for anyone, a category's picture at the top of its tab, the PC's help topics in First steps; a visitor's Open the PC opens the sign-in window in the same tab, naming the PC; a member's opens the PC in a tab of its own | `tests/accessory-pages.spec.ts` | done |
 | PW44 | /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's page is one window whose last tab, More games, links the games beside it; on a phone too | `tests/games-catalog.spec.ts` | done |
 | PW45 | The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll | `tests/landing-public.spec.ts` | done |
+| PW46 | /paint, /ascii-art and /radio are one window in front of the chat, the program's sheet: what it is, what else it does and its help, a tab each, on a desktop and a phone, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 
@@ -1141,6 +1142,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC144 | Vitetris on the PC: VITETRIS, Enter through the menu into a game; a piece falls, the arrows move and turn it, Space drops it | `tests/dos-puzzles.spec.ts` | done |
 | AC146 | SaysWho on the PC: SAYSWHO, Space past the opening; the four blocks light a sequence and the arrow keys answer it | `tests/dos-puzzles.spec.ts` | done |
 | AC147 | On a phone, GNU Chess by its own keyboard: gnuchess, 1 and e2e4 typed after a tap on the PC's screen, and the computer answers | `tests/dos-puzzles.spec.ts` | done |
+| AC148 | Hex Paint's and ASCII Art's Help > About and Hex Radio's ? key open the program's sheet in a window over the chat: what it is, a picture, what else it does and its help topics, the same sheet its public page shows | `tests/accessories.spec.ts` | done |
 
 ### Dialog Gallery
 

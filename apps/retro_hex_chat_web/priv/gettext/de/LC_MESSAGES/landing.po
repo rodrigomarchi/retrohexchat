@@ -1093,7 +1093,7 @@ msgid "Games"
 msgstr "Spiele"
 
 #: lib/retro_hex_chat_web/public_pages.ex:113
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:147
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:84
 #: lib/retro_hex_chat_web/site/pages/community.ex:68
 #: lib/retro_hex_chat_web/site/pages/faq.ex:228
 #: lib/retro_hex_chat_web/site/pages/features.ex:116
@@ -1102,7 +1102,7 @@ msgstr "Spiele"
 #: lib/retro_hex_chat_web/site/pages/guides.ex:89
 #: lib/retro_hex_chat_web/site/pages/install.ex:48
 #: lib/retro_hex_chat_web/site/pages/privacy.ex:75
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:86
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:88
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr "Start"
@@ -1374,8 +1374,8 @@ msgstr "Leertaste"
 
 #: lib/retro_hex_chat_web/public_pages.ex:116
 #: lib/retro_hex_chat_web/site/pages/community.ex:53
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:58
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:87
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:59
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:89
 #, elixir-autogen, elixir-format
 msgid "Spaces"
 msgstr "Räume"
@@ -1518,10 +1518,9 @@ msgstr "Alle Spiele"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life und klassische Adventures im Browser, dazu Multiplayer-Arcadespiele mit Freunden — kostenlos, ohne Installation."
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:108
 #: lib/retro_hex_chat_web/site/pages/game.ex:164
-#: lib/retro_hex_chat_web/site/pages/pc.ex:51
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:61
+#: lib/retro_hex_chat_web/site/pages/program_page.ex:55
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
 msgid "Free, in the browser"
 msgstr "Kostenlos, im Browser"
@@ -2132,9 +2131,6 @@ msgid_plural "You have started this game %{count} times."
 msgstr[0] "Du hast dieses Spiel %{count} Mal gestartet."
 msgstr[1] "Du hast dieses Spiel %{count} Mal gestartet."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:33
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:28
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:50
@@ -2143,12 +2139,6 @@ msgstr[1] "Du hast dieses Spiel %{count} Mal gestartet."
 msgid "How it works"
 msgstr "So funktioniert es"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:115
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:71
-#, elixir-autogen, elixir-format
-msgid "How to get in"
-msgstr "So kommst du hinein"
-
 #: lib/retro_hex_chat_web/site/pages/features/virtual_spaces.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Open a channel's Space with the Space button next to its tab"
@@ -2156,7 +2146,7 @@ msgstr "Öffne den Raum eines Kanals mit der Raum-Schaltfläche neben seinem Tab
 
 #: lib/retro_hex_chat_web/site/pages/features/virtual_spaces.html.heex:40
 #: lib/retro_hex_chat_web/site/pages/index/three_ways_to_be_together.html.heex:47
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:63
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:64
 #, elixir-autogen, elixir-format
 msgid "Places to go"
 msgstr "Orte zum Besuchen"
@@ -2181,7 +2171,7 @@ msgstr "Das Büro"
 msgid "The character creator, with a wizard in a violet robe"
 msgstr "Der Charaktereditor, mit einem Zauberer in einer violetten Robe"
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:67
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:68
 #, elixir-autogen, elixir-format
 msgid "Your character"
 msgstr "Dein Charakter"
@@ -2195,11 +2185,6 @@ msgstr "Eine Pixel-Art-Welt für jeden Chatraum"
 #, elixir-autogen, elixir-format
 msgid "Choose a colour for each piece."
 msgstr "Wähle eine Farbe für jedes Teil."
-
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:21
-#, elixir-autogen, elixir-format
-msgid "Each channel has its own Space, and so does each private conversation."
-msgstr "Jeder Kanal hat seinen eigenen Raum, ebenso jede private Unterhaltung."
 
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:46
 #, elixir-autogen, elixir-format
@@ -2232,12 +2217,7 @@ msgstr "Im Inneren gibt es Schreibtische und einen Konferenztisch."
 msgid "It is a place to meet and to talk about work."
 msgstr "Es ist ein Ort, um sich zu treffen und über die Arbeit zu sprechen."
 
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "Open a channel and press the Space button next to its tab."
-msgstr "Öffne einen Kanal und klicke auf die Raum-Schaltfläche neben seinem Tab."
-
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:90
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:92
 #, elixir-autogen, elixir-format
 msgid "Spaces: a pixel-art world for every chat room"
 msgstr "Räume: eine Pixel-Art-Welt für jeden Chatraum"
@@ -2262,19 +2242,18 @@ msgstr "Deine Gebäude bleiben im Kanal und jeder kann sie sehen."
 msgid "Make a character, then go in and chat."
 msgstr "Erstelle einen Charakter, geh dann hinein und chatte."
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:82
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:84
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Three characters talking on an island, in pixel art"
 msgstr "Drei Figuren unterhalten sich auf einer Insel, in Pixel-Art"
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:92
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:94
 #, elixir-autogen, elixir-format
 msgid "Walk around a pixel-art world with the people of a chat room, in your browser. Make a character, talk and build together for free."
 msgstr "Lauf in deinem Browser mit den Leuten eines Chat-Raums durch eine Pixel-Art-Welt. Erstelle einen Charakter, unterhaltet euch und baut gemeinsam, kostenlos."
 
 #: lib/retro_hex_chat_web/site/pages/spaces/creator.html.heex:11
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Make your character"
 msgstr "Erstelle deinen Charakter"
@@ -2306,20 +2285,10 @@ msgstr "Der Konstrukt, ein leerer weißer Boden, mit seinem %{build} Menü geöf
 msgid "An office with computers and a meeting table"
 msgstr "Ein Büro mit Computern und einem Konferenztisch"
 
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:7
-#, elixir-autogen, elixir-format
-msgid "Press %{join} on the card to open the Space in a new tab."
-msgstr "Drücke auf der Karte auf %{join}, um den Raum in einem neuen Tab zu öffnen."
-
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Everyone in the channel can walk around in it together."
 msgstr "Alle im Kanal können gemeinsam darin herumlaufen."
-
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "Walk with the arrow keys, WASD or the pad on the screen. Press Enter to write a message."
-msgstr "Lauf mit den Pfeiltasten, WASD oder dem Pad auf dem Bildschirm. Drücke die Eingabetaste, um eine Nachricht zu schreiben."
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:88
 #, elixir-autogen, elixir-format
@@ -2362,44 +2331,46 @@ msgstr "Sudoku"
 msgid "Falling blocks puzzle"
 msgstr "Puzzle mit fallenden Blöcken"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:15
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:15
+#: lib/retro_hex_chat_web/program_sheets.ex:210
 #, elixir-autogen, elixir-format
 msgid "A channel with a pixel-art heart and a rainbow text banner posted in it"
 msgstr "Ein Kanal mit einem Pixel-Art-Herz und einem Regenbogen-Textbanner darin"
 
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:89
 #, elixir-autogen, elixir-format
 msgid "A drawing arrives in the conversation as a picture, every pixel a sharp square."
 msgstr "Eine Zeichnung kommt im Gespräch als Bild an, jedes Pixel ein scharfes Quadrat."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:142
 #, elixir-autogen, elixir-format
 msgid "A picture you turn into art stays on your computer: only the characters are posted."
 msgstr "Ein Bild, das du in Kunst verwandelst, bleibt auf deinem Computer: Nur die Zeichen werden gepostet."
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:32
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/program_sheets.ex:111
 #: lib/retro_hex_chat_web/public_pages.ex:125
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:32
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:23
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "ASCII-Art"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:114
 #, elixir-autogen, elixir-format
 msgid "ASCII Art turns a word into a big banner made of text characters."
 msgstr "ASCII-Art verwandelt ein Wort in ein großes Banner aus Textzeichen."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:115
 #, elixir-autogen, elixir-format
 msgid "Choose blocks, hashes or a shadow, and colour it in one colour, a rainbow or two tones."
 msgstr "Wähle Blöcke, Hashes oder einen Schatten und färbe sie in einer Farbe, als Regenbogen oder in zwei Tönen ein."
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:66
 #, elixir-autogen, elixir-format
 msgid "Draw on a grid of 32, 64 or 128 pixels in the sixteen colours of the chat."
 msgstr "Zeichne auf einem Raster von 32, 64 oder 128 Pixeln in den sechzehn Farben des Chats."
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:60
 #, elixir-autogen, elixir-format
 msgid "Draw pixel art and share it in the chat"
 msgstr "Zeichne Pixel-Art und teile sie im Chat"
@@ -2409,147 +2380,127 @@ msgstr "Zeichne Pixel-Art und teile sie im Chat"
 msgid "Draw pixel art to post with Hex Paint"
 msgstr "Zeichne Pixel-Art mit Hex Paint zum Senden"
 
-#: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Draw, then choose File, then Post to channel."
-msgstr "Zeichne, wähle dann Datei und anschließend In Kanal senden."
-
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:62
 #, elixir-autogen, elixir-format
 msgid "Hex Paint is a pixel drawing program that opens on the chat's desktop."
 msgstr "Hex Paint ist ein Pixel-Zeichenprogramm, das sich auf dem Desktop des Chats öffnet."
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:40
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:34
+#: lib/retro_hex_chat_web/program_sheets.ex:82
+#: lib/retro_hex_chat_web/site/pages/paint.ex:33
 #, elixir-autogen, elixir-format
 msgid "Hex Paint open on a pixel-art heart over a starry night"
 msgstr "Hex Paint geöffnet mit einem Pixel-Art-Herz über einer Sternennacht"
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:39
+#: lib/retro_hex_chat_web/site/pages/paint.ex:32
 #, elixir-autogen, elixir-format
 msgid "Hex Paint: draw pixel art online and share it in a chat"
 msgstr "Hex Paint: Zeichne Pixel-Art online und teile sie in einem Chat"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:43
-#: lib/retro_hex_chat_web/site/pages/paint.ex:43
+#: lib/retro_hex_chat_web/program_sheets.ex:86
+#: lib/retro_hex_chat_web/program_sheets.ex:135
 #, elixir-autogen, elixir-format
 msgid "In the chat"
 msgstr "Im Chat"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:119
 #, elixir-autogen, elixir-format
 msgid "It also turns a picture or a Hex Paint drawing into coloured characters."
 msgstr "Es verwandelt auch ein Bild oder eine Hex Paint Zeichnung in farbige Zeichen."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:112
 #: lib/retro_hex_chat_web/site/pages/features/real_time_chat.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Make ASCII art in mIRC colours"
 msgstr "Erstelle ASCII-Art in mIRC-Farben"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:20
+#: lib/retro_hex_chat_web/program_sheets.ex:150
 #, elixir-autogen, elixir-format
 msgid "Open ASCII Art"
 msgstr "ASCII-Art herunterladen"
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:23
+#: lib/retro_hex_chat_web/program_sheets.ex:101
 #, elixir-autogen, elixir-format
 msgid "Open Hex Paint"
 msgstr "Hex Paint öffnen"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then ASCII Art, or type /ascii in the chat."
-msgstr "Öffnen Sie Start, dann Zubehör, dann ASCII-Art oder geben Sie /ascii im Chat."
-
-#: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Hex Paint, or type /paint in the chat."
-msgstr "Öffne Start, dann Zubehör, dann Hex Paint, oder gib /paint im Chat ein."
-
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:11
+#: lib/retro_hex_chat_web/program_sheets.ex:123
 #, elixir-autogen, elixir-format
 msgid "Post the art to a chat room as one message, or copy it with its mIRC colour codes."
 msgstr "Sende die Kunst als eine Nachricht in einen Chatraum oder kopiere sie mit ihren mIRC-Farbcodes."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:138
 #, elixir-autogen, elixir-format
 msgid "Text art arrives as one message, every character in its column, so nobody's screen fills with a flood of lines."
 msgstr "Textkunst kommt als eine einzige Nachricht an, jedes Zeichen in seiner Spalte, sodass niemandem der Bildschirm mit einer Flut von Zeilen vollläuft."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:40
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:31
+#: lib/retro_hex_chat_web/program_sheets.ex:131
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:33
 #, elixir-autogen, elixir-format
 msgid "The word RETRO as a rainbow banner made of text characters"
 msgstr "Das Wort RETRO als Regenbogen-Banner aus Textzeichen"
 
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:93
 #, elixir-autogen, elixir-format
 msgid "Turn it into text art with ASCII Art and it arrives as coloured characters instead."
 msgstr "Verwandle es mit ASCII-Art in Textkunst, dann kommt es stattdessen als farbige Zeichen an."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Type a word, then choose File, then Post to channel."
-msgstr "Gib ein Wort ein, wähle dann Datei, dann In Kanal senden."
-
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:70
 #, elixir-autogen, elixir-format
 msgid "Use a pencil, lines, rectangles, ellipses and a fill, and undo any stroke."
 msgstr "Benutze Stift, Linien, Rechtecke, Ellipsen und Füllen, und mache jeden Strich rückgängig."
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:14
+#: lib/retro_hex_chat_web/program_sheets.ex:74
 #, elixir-autogen, elixir-format
 msgid "When it is ready, post it to a channel or a friend with a line of text, or save it as a PNG."
 msgstr "Wenn es fertig ist, sende es mit einer Textzeile an einen Kanal oder einen Freund, oder speichere es als PNG."
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:35
+#: lib/retro_hex_chat_web/site/pages/paint.ex:28
 #, elixir-autogen, elixir-format
 msgid "Draw pixel art in your browser for free, in sixteen retro colours, and post your drawings to a chat room."
 msgstr "Zeichne kostenlos Pixel-Art in deinem Browser, in sechzehn Retro-Farben, und sende deine Zeichnungen in einen Chatraum."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:39
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:32
 #, elixir-autogen, elixir-format
 msgid "Free ASCII art generator: text banners in mIRC colours"
 msgstr "Kostenloser ASCII-Art-Generator: Text-Banner in mIRC-Farben"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:35
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:28
 #, elixir-autogen, elixir-format
 msgid "Make ASCII art in mIRC colours for free: text banners, pictures and pixel drawings, posted to a chat room as one message."
 msgstr "Erstelle kostenlos ASCII-Art in mIRC-Farben: Text-Banner, Bilder und Pixelzeichnungen, als eine Nachricht in einen Chatraum gesendet."
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:167
 #, elixir-autogen, elixir-format
 msgid "Choose from thousands of stations around the world: the most played, a genre from chiptune to jazz, or a station by its name."
 msgstr "Wähle aus Tausenden von Sendern auf der ganzen Welt: die meistgehörten, ein Genre von Chiptune bis Jazz oder einen Sender nach seinem Namen."
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:163
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is an internet radio player that opens on the chat's desktop."
 msgstr "Hex Radio ist ein Internetradio-Player, der sich auf dem Desktop des Chats öffnet."
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:42
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:30
+#: lib/retro_hex_chat_web/program_sheets.ex:179
+#: lib/retro_hex_chat_web/site/pages/radio.ex:35
 #, elixir-autogen, elixir-format
 msgid "Hex Radio playing a chiptune station, its spectrum lit in green"
 msgstr "Hex Radio spielt einen Chiptune-Sender, das Spektrum leuchtet grün"
 
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:14
+#: lib/retro_hex_chat_web/program_sheets.ex:198
 #, elixir-autogen, elixir-format
 msgid "Hex Radio with its ten-band equalizer open under the spectrum"
 msgstr "Hex Radio mit geöffnetem zehnbandigen Equalizer unter dem Spektrum"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:40
+#: lib/retro_hex_chat_web/site/pages/radio.ex:33
 #, elixir-autogen, elixir-format
 msgid "Hex Radio: listen to internet radio online in a retro player"
 msgstr "Hex Radio: Internetradio online in einem Retro-Player hören"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:35
+#: lib/retro_hex_chat_web/site/pages/radio.ex:28
 #, elixir-autogen, elixir-format
 msgid "Listen to internet radio for free in a retro player: thousands of stations from around the world, a spectrum and an equalizer."
 msgstr "Höre kostenlos Internetradio in einem Retro-Player: Tausende von Sendern aus der ganzen Welt, ein Spektrum und ein Equalizer."
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:161
 #, elixir-autogen, elixir-format
 msgid "Listen to internet radio in a retro player"
 msgstr "Internetradio in einem Retro-Player hören"
@@ -2559,37 +2510,27 @@ msgstr "Internetradio in einem Retro-Player hören"
 msgid "Listen to internet radio with Hex Radio"
 msgstr "Internetradio mit Hex Radio hören"
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:19
+#: lib/retro_hex_chat_web/program_sheets.ex:202
 #, elixir-autogen, elixir-format
 msgid "Open Hex Radio"
 msgstr "Hex Radio öffnen"
 
-#: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Hex Radio, or type /radio in the chat."
-msgstr "Öffne Start, dann Zubehör, dann Hex Radio, oder gib /radio im Chat ein."
-
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:190
 #, elixir-autogen, elixir-format
 msgid "Open the ten-band equalizer to raise the bass or soften the treble, and put it back to flat with one click."
 msgstr "Öffne den zehnbandigen Equalizer, um die Bässe anzuheben oder die Höhen abzusenken, und setze ihn mit einem Klick wieder auf linear."
 
-#: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Pick a genre or search for a station, then click it to listen."
-msgstr "Wähle ein Genre oder suche nach einem Sender, und klicke ihn dann an, um zuzuhören."
-
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:171
 #, elixir-autogen, elixir-format
 msgid "Star the ones you like, and keep listening while you chat in another window."
 msgstr "Markiere die, die dir gefallen, mit einem Stern und hör weiter zu, während du in einem anderen Fenster chattest."
 
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:186
 #, elixir-autogen, elixir-format
 msgid "The display draws the music as a spectrum of bars or as an oscilloscope line."
 msgstr "Die Anzeige stellt die Musik als Spektrum aus Balken oder als Oszilloskop-Linie dar."
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:46
+#: lib/retro_hex_chat_web/program_sheets.ex:183
 #, elixir-autogen, elixir-format
 msgid "Spectrum and equalizer"
 msgstr "Spektrum und Equalizer"

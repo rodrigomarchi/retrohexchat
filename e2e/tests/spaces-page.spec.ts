@@ -29,22 +29,15 @@ test.describe("Spaces page", () => {
         await waitForView(page);
         await expect(page.locator("#spaces-heading")).toBeVisible();
 
-        // A phone shows the page's first window; the others wait in the
-        // taskbar's group. A desktop shows all four, each brought forward in
-        // turn and read from its top.
-        const windows =
-          label === "phone" ? ["intro"] : ["intro", "places", "creator", "how"];
-
-        for (const id of windows) {
-          const window = page.getByTestId(`site-window-${id}`);
-          await expect(window).toBeVisible();
-          await window.dispatchEvent("pointerdown");
-          const body = window.locator(".site-window__body");
-          await body.evaluate((el) => (el.scrollTop = 0));
+        // One window, a tab per section, on a desktop and a phone alike:
+        // each tab opened in turn and read from its top.
+        await expect(page.locator("[data-window-group]")).toHaveCount(1);
+        for (const id of ["intro", "places", "creator", "help"]) {
+          const tab = await openSiteTab(page, id);
 
           // Every picture loads: a broken image is a page a search result
           // should not send anybody to.
-          for (const picture of await window
+          for (const picture of await tab
             .locator('img[src*="/images/spaces/"]')
             .all()) {
             await picture.scrollIntoViewIfNeeded();
@@ -55,14 +48,13 @@ test.describe("Spaces page", () => {
               .toBeGreaterThan(0);
           }
 
-          await body.evaluate((el) => (el.scrollTop = 0));
-          await shot(window, `spaces-${id}-${label}`);
+          await page
+            .getByTestId("site-tabs-scroll")
+            .evaluate((el) => (el.scrollTop = 0));
+          await shot(page, `spaces-${id}-${label}`);
         }
 
-        const intro = page.getByTestId("site-window-intro");
-        // Brought forward the way the window manager hears a click on it: the
-        // windows read last cover its title bar.
-        await intro.dispatchEvent("pointerdown");
+        const intro = await openSiteTab(page, "intro");
         const enter = intro.getByTestId("spaces-enter");
         await enter.scrollIntoViewIfNeeded();
         await shot(page, `spaces-way-in-${label}`);

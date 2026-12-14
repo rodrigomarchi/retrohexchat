@@ -25,6 +25,13 @@
     "The Hex Paint tab draws the picture open in Hex Paint, two pixels to a character; a drawing of 64 or 128 pixels is shrunk to fit one message. File > Open in ASCII Art in Hex Paint comes here directly."
   )}
 </p>
+<p>
+  {dgettext(
+    "help_ui",
+    "Help > About %{program} shows what it does, with its pictures and its help topics. Help > Help Topics opens this page.",
+    program: dgettext("landing", "ASCII Art")
+  )}
+</p>
 <.help_h4 icon={:icon_file_send}>{dgettext("help_ui", "Posting and Copying")}</.help_h4>
 <p>
   {dgettext(

@@ -711,7 +711,7 @@ msgstr ""
 #: lib/retro_hex_chat_web/live/chat_live/components/hover_card.ex:117
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:160
 #: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:139
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:424
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:440
 #, elixir-autogen, elixir-format
 msgid "Away"
 msgstr "离开"
@@ -884,7 +884,7 @@ msgstr "频道所有权已转移给 %{target}。"
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:202
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:138
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:198
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:453
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:469
 #, elixir-autogen, elixir-format
 msgid "Channels"
 msgstr "频道"
@@ -1191,7 +1191,9 @@ msgstr "半操作员"
 
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:162
 #: lib/retro_hex_chat_web/components/ui/pc_catalog.ex:288
+#: lib/retro_hex_chat_web/components/ui/program_sheet.ex:140
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:239
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:72
 #, elixir-autogen, elixir-format
 msgid "Help"
 msgstr "帮助"
@@ -1357,7 +1359,7 @@ msgstr "离开频道"
 
 #: lib/retro_hex_chat_web/live/chat_live/command_dispatch.ex:495
 #: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:594
-#: lib/retro_hex_chat_web/live/chat_live/menu_toolbar_events.ex:91
+#: lib/retro_hex_chat_web/live/chat_live/menu_toolbar_events.ex:93
 #: lib/retro_hex_chat_web/live/desktop_live.ex:401
 #, elixir-autogen, elixir-format
 msgid "Leaving"
@@ -1839,7 +1841,7 @@ msgstr "符号"
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:98
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:134
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:159
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:520
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:536
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "系统"
@@ -2362,24 +2364,24 @@ msgid "* Missing invite target"
 msgstr "* 缺少邀请目标"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_taskbar.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:411
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
 #, elixir-autogen, elixir-format
 msgid "Account"
 msgstr "帐户"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:389
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:405
 #, elixir-autogen, elixir-format
 msgid "Alias Editor"
 msgstr "别名编辑器"
 
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:271
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:273
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:437
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:453
 #, elixir-autogen, elixir-format
 msgid "Arcade"
 msgstr "街机"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:386
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:402
 #, elixir-autogen, elixir-format
 msgid "Auto Respond"
 msgstr "自动回复"
@@ -2394,7 +2396,7 @@ msgstr "个人简介"
 msgid "Bio is limited to 200 characters; extra text was not kept."
 msgstr "个人简介限定为200个字符;多出的文本未保存。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:503
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:519
 #, elixir-autogen, elixir-format
 msgid "Bot Management"
 msgstr "机器人管理"
@@ -2410,7 +2412,7 @@ msgstr "取消通知"
 msgid "Channel Central"
 msgstr "频道中心"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:865
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:904
 #, elixir-autogen, elixir-format
 msgid "Channel Central: %{channel}"
 msgstr "频道中心：%{channel}"
@@ -2441,7 +2443,7 @@ msgstr "请选择访问级别。"
 msgid "Contact note"
 msgstr "联系备注"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:392
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:408
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "自定义菜单"
@@ -2506,7 +2508,7 @@ msgstr "错误"
 msgid "Failed to update bot status."
 msgstr "更新 bot 状态失败。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:403
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:419
 #, elixir-autogen, elixir-format
 msgid "Flood Protection"
 msgstr "防刷屏保护"
@@ -2575,7 +2577,7 @@ msgid "Loading %{channel}..."
 msgstr "正在加载 %{channel}..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:97
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:471
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:487
 #, elixir-autogen, elixir-format
 msgid "MOTD"
 msgstr "每日消息 (MOTD)"
@@ -2673,7 +2675,7 @@ msgstr "需要密码"
 msgid "Passwords do not match"
 msgstr "密码不匹配"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:374
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:390
 #, elixir-autogen, elixir-format
 msgid "Perform"
 msgstr "执行命令"
@@ -2732,7 +2734,7 @@ msgstr "发送通告..."
 msgid "Shared channels"
 msgstr "共享频道"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:400
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:416
 #, elixir-autogen, elixir-format
 msgid "Sound Settings"
 msgstr "声音设置"
@@ -3147,32 +3149,32 @@ msgstr "在当前焦点所在的 P2P 会话控制台中开始或停止屏幕分�
 msgid "Admin tools are restricted to server administrators."
 msgstr "管理工具仅限服务器管理员使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:465
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:481
 #, elixir-autogen, elixir-format
 msgid "Audit Log"
 msgstr "审计日志"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:483
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:499
 #, elixir-autogen, elixir-format
 msgid "Broadcast"
 msgstr "广播"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:495
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:511
 #, elixir-autogen, elixir-format
 msgid "Console"
 msgstr "控制台"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:489
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:505
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr "危险区"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:459
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:475
 #, elixir-autogen, elixir-format
 msgid "Server Settings"
 msgstr "服务器设置"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:477
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:493
 #, elixir-autogen, elixir-format
 msgid "TURN"
 msgstr "TURN"
@@ -3181,7 +3183,7 @@ msgstr "TURN"
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:80
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:216
 #: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:450
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:447
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:463
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "用户"
@@ -3191,7 +3193,7 @@ msgstr "用户"
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} 接受了 P2P 请求——连接中..."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:380
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:396
 #, elixir-autogen, elixir-format
 msgid "Auto-Join"
 msgstr "自动加入"
@@ -3211,12 +3213,12 @@ msgstr "%{from} 发来 P2P 请求 - 请从私信标题栏加入。"
 msgid "Use the P2P control in this private message."
 msgstr "请使用此私信中的 P2P 控件。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:420
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:436
 #, elixir-autogen, elixir-format
 msgid "Profile"
 msgstr "个人资料"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:428
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
 #, elixir-autogen, elixir-format
 msgid "User Modes"
 msgstr "用户模式"
@@ -3279,7 +3281,7 @@ msgstr "会话已结束。"
 msgid "This terminal is not remembered."
 msgstr "此终端未被记住。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:415
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:431
 #, elixir-autogen, elixir-format
 msgid "Trusted Terminals"
 msgstr "受信任终端"
@@ -3639,42 +3641,42 @@ msgstr "你"
 msgid "file"
 msgstr "文件"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:526
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:542
 #, elixir-autogen, elixir-format
 msgid "App Info"
 msgstr "应用信息"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:549
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:565
 #, elixir-autogen, elixir-format
 msgid "Applications"
 msgstr "应用程序"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:580
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:596
 #, elixir-autogen, elixir-format
 msgid "Database Stats"
 msgstr "数据库统计"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:554
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:570
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
 msgstr "ETS 表"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:586
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:602
 #, elixir-autogen, elixir-format
 msgid "Live Log"
 msgstr "实时日志"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:569
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:585
 #, elixir-autogen, elixir-format
 msgid "Memory Allocators"
 msgstr "内存分配器"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:532
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:548
 #, elixir-autogen, elixir-format
 msgid "Metrics"
 msgstr "指标"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:574
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:590
 #, elixir-autogen, elixir-format
 msgid "OS Data"
 msgstr "OS 数据"
@@ -3685,17 +3687,17 @@ msgstr "OS 数据"
 msgid "P2P action failed: %{reason}"
 msgstr "P2P 操作失败：%{reason}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:559
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:575
 #, elixir-autogen, elixir-format
 msgid "Ports"
 msgstr "端口"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:544
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:560
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "进程"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:564
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:580
 #, elixir-autogen, elixir-format
 msgid "Sockets"
 msgstr "套接字"
@@ -4062,7 +4064,7 @@ msgstr "在哪"
 msgid "Character Portraits"
 msgstr "角色头像"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:508
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:524
 #, elixir-autogen, elixir-format
 msgid "Server Emoji"
 msgstr "服务器表情"
@@ -5919,10 +5921,6 @@ msgstr "与一个人直接通话、传输文件或玩游戏。"
 
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:67
 #: lib/retro_hex_chat_web/components/ui/connect/connect_form_panel.ex:290
-#: lib/retro_hex_chat_web/site/pages/ascii_art/how.html.heex:2
-#: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:2
-#: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:2
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "An account only needs a nickname and a password."
 msgstr "账户只需要昵称和密码。"
@@ -6080,7 +6078,7 @@ msgstr "Hex Radio 仅限注册会员使用。"
 msgid "%{nick} invites you to a P2P session."
 msgstr "%{nick} 邀请你加入 P2P 会话。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:334
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:350
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "DOS 命令提示符"

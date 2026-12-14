@@ -123,7 +123,7 @@ msgstr "調色盤"
 
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_message_formats.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:137
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Colors"
 msgstr "顏色"
@@ -296,8 +296,8 @@ msgid "Input & Autocomplete"
 msgstr "輸入與自動完成"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:82
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:51
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:77
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:58
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:84
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:130
 #: lib/retro_hex_chat_web/controllers/help_content/ui_tab_bar.html.heex:60
@@ -483,7 +483,7 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/formatting_overview.html.heex:131
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:73
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
@@ -491,8 +491,8 @@ msgstr "區段"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:88
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:82
 #: lib/retro_hex_chat_web/controllers/help_content/ui_edit_menu.html.heex:77
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:53
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/ui_install_app.html.heex:38
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:101
 #: lib/retro_hex_chat_web/controllers/help_content/ui_listings.html.heex:78
@@ -1114,7 +1114,7 @@ msgstr "身分與在線狀態"
 msgid "Layout Persistence"
 msgstr "版面配置持久化"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:35
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:42
 #: lib/retro_hex_chat_web/controllers/help_content/ui_timers_dialog.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Limits"
@@ -3378,22 +3378,22 @@ msgstr "訊息"
 msgid "Shift+Tab — From the message box, go back to the conversation (repeat until a line is selected) Arrow Up / Arrow Down — Previous / next line Home / End — First / last line loaded Enter — React to the line Shift+F10 or Menu — The line's context menu Escape — From a link or button back to its line"
 msgstr "Shift+Tab — 從訊息框返回對話（重複按直到選取某一行） 向上鍵 / 向下鍵 — 上一行 / 下一行 Home / End — 已載入的第一行 / 最後一行 Enter — 對該行做出回應 Shift+F10 或 選單鍵 — 該行的右鍵選單 Escape — 從連結或按鈕返回其所在行"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "/ascii Command"
 msgstr "/ascii Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "/paint Command"
 msgstr "/paint Command"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:49
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "ASCII 藝術"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "ASCII Art needs an account: visitors are asked to register"
 msgstr "ASCII 藝術 需要一個賬戶: 訪問者需要註冊"
@@ -3403,7 +3403,7 @@ msgstr "ASCII 藝術 需要一個賬戶: 訪問者需要註冊"
 msgid "ASCII Art turns a word, a picture or your Hex Paint drawing into text art in mIRC colours, and posts it to a channel or a private conversation as one message. Open it from Start > Accessories > ASCII Art, the Accessories folder on the desktop, or by typing /ascii."
 msgstr "ASCII 藝術將一個字,一個圖片或你的Hex Paint在mIRC顏色中繪製成文本藝術,並張貼到一個頻道或私人對話中作爲一條消息. 從開始打開 > 附屬件 > ASCII 藝術,桌面上的附屬件文件夾,或者通過輸入/ascii."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "At most 30 lines of 100 characters in one block"
 msgstr "單一區塊最多 30 行,每行 100 個字元"
@@ -3428,7 +3428,7 @@ msgstr "Ctrl+Z — 復原上一筆 Ctrl+Y 或 Ctrl+Shift+Z — 取消復原 P �
 msgid "Drawing"
 msgstr "繪圖"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:34
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the picture, a conversation you are in to post it to, and an optional line of text. The picture arrives as an image, enlarged so every pixel stays a sharp square."
 msgstr "檔案 > 張貼到頻道… 會顯示圖片、你所在的可供張貼的對話,以及一行選填的文字。圖片會以影像形式送出,並經過放大,讓每個像素都維持清晰的方塊。"
@@ -3451,8 +3451,8 @@ msgstr "填滿：填滿所有相連且顏色相同的像素"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:55
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
@@ -3466,7 +3466,7 @@ msgstr "小提示"
 msgid "Hex Paint draws pixel art in the sixteen chat colours, and posts the picture to a channel or a private conversation. Open it from Start > Accessories > Hex Paint, the Accessories folder on the desktop, or by typing /paint."
 msgstr "Hex Paint 以十六種聊天色彩繪製像素畫,並把圖片張貼到頻道或私人對話。你可以從 開始 > 附屬應用程式 > Hex Paint、桌面上的「附屬應用程式」資料夾,或輸入 /paint 來開啟它。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Hex Paint needs an account: visitors are asked to register"
 msgstr "Hex Paint 需要帳號：訪客會被要求註冊"
@@ -3486,12 +3486,12 @@ msgstr "滴管：取得你點按的像素的顏色"
 msgid "Picture"
 msgstr "圖片"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:32
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "Posting"
 msgstr "張貼"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Posting and Copying"
 msgstr "張貼和複製"
@@ -3506,7 +3506,7 @@ msgstr "文字"
 msgid "Type a word or two and choose a style — blocks, hashes or a shadow — and how it is coloured: one colour, a colour on a background, a rainbow or two tones. Click a colour for the letters and right-click one for the background."
 msgstr "輸入一兩個字,選擇一種樣式——方塊、井字號或陰影——以及上色方式:單色、背景加顏色、彩虹或雙色調。點一下顏色設定文字顏色,按右鍵點一下顏色設定背景。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:42
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Your drawing is kept in this browser while the window is closed"
 msgstr "視窗關閉時,你的畫作會保存在這個瀏覽器中"
@@ -3531,7 +3531,7 @@ msgstr "——Retro Games 和 %{arcade},各是一組分類,裡面收錄各自的
 msgid "A group can hold groups of its own, just as a desktop folder can hold folders: %{games} ▸ %{arcade} holds a group per kind of game. Each one flies out beside the last, or on a phone takes the list over one level further. Such a group starts with a row that opens its folder on the desktop."
 msgstr "群組裡可以再放群組,就像桌面資料夾裡可以再放資料夾一樣:%{games} ▸ %{arcade} 為每種遊戲類型各設一個群組。每個群組會在上一層旁邊展開,在手機上則是把清單再往下推進一層。這類群組的第一列可以在桌面上開啟它的資料夾。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "/radio Command"
 msgstr "/radio Command"
@@ -3541,7 +3541,7 @@ msgstr "/radio Command"
 msgid "Finding a Station"
 msgstr "尋找電台"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Hex Radio needs an account: visitors are asked to register"
 msgstr "Hex Radio 需要帳號:訪客會被請求先註冊"
@@ -3551,12 +3551,12 @@ msgstr "Hex Radio 需要帳號:訪客會被請求先註冊"
 msgid "Hex Radio plays internet radio stations from around the world, listed by Radio Browser, an open directory of stations. Open it from Start > Accessories > Hex Radio, the Accessories folder on the desktop, or by typing /radio."
 msgstr "Hex Radio 可播放來自世界各地的網路廣播電台,電台清單來自開放的電台目錄 Radio Browser。可從「開始」> 附屬應用程式 > Hex Radio、桌面上的「附屬應用程式」資料夾,或輸入 /radio 開啟。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:60
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Minimize the window and the music keeps playing; close it and it stops"
 msgstr "將視窗最小化,音樂會繼續播放;關閉視窗,音樂就會停止"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Space plays or stops and M mutes, while the window has the focus"
 msgstr "視窗取得焦點時,空白鍵可播放或停止,M 鍵可靜音"
@@ -3566,7 +3566,7 @@ msgstr "視窗取得焦點時,空白鍵可播放或停止,M 鍵可靜音"
 msgid "Space — Play or stop M — Mute or unmute"
 msgstr "空白鍵 – 播放或停止 M – 靜音或取消靜音"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Spectrum and Equalizer"
 msgstr "頻譜和等化器"
@@ -3581,7 +3581,7 @@ msgstr "玩家"
 msgid "The star adds the station to your favorites, or takes it out; favorites are kept in this browser"
 msgstr "星號可將電台加入你的我的最愛,或將它移除;我的最愛會保存在這個瀏覽器中"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Click the spectrum on the display to switch between the bars and the oscilloscope. The equalizer has ten sliders that raise or lower each band of the sound and a preamp, PRE, that raises or lowers all of it. ON switches the equalizer off and on without losing your settings, and FLAT puts every slider back in the middle."
 msgstr "點一下顯示器上的頻譜,即可在長條圖和示波器之間切換。等化器有十個滑桿,可調高或調低各個頻段的聲音,另有一個前級(PRE),可整體調高或調低。ON 可在不遺失設定的情況下開啟或關閉等化器,FLAT 則會把所有滑桿歸回中間。"
@@ -3596,7 +3596,7 @@ msgstr "EQ 和 LIST 可顯示或隱藏等化器和電台列表"
 msgid "Play and Stop start and stop the station on the display; with nothing chosen, Play starts the first station of the list"
 msgstr "播放和停止可開始或停止顯示器上的電台;若未選擇任何電台,播放會從列表的第一個電台開始"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:52
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Some stations do not share their sound with the page. They still play, but the SIM light comes on: the bars only dance along instead of following the music, and the equalizer cannot change them."
 msgstr "有些電台不會將聲音分享給網頁。它們仍可播放,但 SIM 燈會亮起:長條只會隨意跳動,而不是跟著音樂,等化器也無法改變它們。"
@@ -3616,7 +3616,7 @@ msgstr "列表下方的按鈕可選擇列表顯示的內容:TOP 為最多人播�
 msgid "The slider sets the volume, which is kept for next time; the speaker beside it mutes the sound without stopping the station"
 msgstr "滑桿可設定音量,並會記住供下次使用;旁邊的揚聲器可在不停止電台的情況下靜音"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:67
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is switched off when a sound or a video from a message starts"
 msgstr "訊息中的音效或影片開始播放時,Hex Radio 會關閉"
@@ -3716,7 +3716,7 @@ msgstr "主題列會顯示在訊息上方，並顯示目前的頻道名稱、啟
 msgid "On a phone the button of the window on screen carries its name, and every other window is its icon. When the buttons do not all fit, swipe the strip sideways: an arrow at its edge shows that more buttons lie that way."
 msgstr "在手機上,螢幕上的視窗按鈕會顯示視窗名稱,其他視窗則只顯示圖示。當按鈕放不下時,可以左右滑動這一列:邊緣出現箭頭,表示那個方向還有更多按鈕。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:30
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "File > Post to channel… shows the art exactly as the channel will see it. It arrives as one block, every character in its column; on a narrow screen the block is cut at the screen's edge. Edit > Copy puts the art on the clipboard with its colour codes."
 msgstr "「檔案 > 發布到頻道…」會顯示頻道成員實際看到的藝術圖。它會以單一區塊送達,每個字元都固定在自己的欄位;在較窄的螢幕上,區塊會在螢幕邊緣被截斷。「編輯 > 複製」會將這幅藝術圖連同顏色代碼一起放到剪貼簿。"
@@ -4156,3 +4156,14 @@ msgstr "Unix V5 與 2.11BSD 依 Caldera 的授權條款及 BSD 授權條款免�
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
 msgstr "有人開啟這台 PC 時,#pdp11 頻道偶爾會收到通知"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:29
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Help > About %{program} shows what it does, with its pictures and its help topics. Help > Help Topics opens this page."
+msgstr "說明 > 關於 %{program} 會顯示它的功能、圖片與說明主題。說明 > 說明主題 會開啟這個頁面。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "The ? key beside them shows what %{program} does, with its pictures and its help topics"
+msgstr "它們旁邊的 ? 鍵會顯示 %{program} 的功能、圖片與說明主題"

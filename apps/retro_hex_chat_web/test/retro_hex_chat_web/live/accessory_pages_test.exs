@@ -17,6 +17,7 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
 
   alias RetroHexChat.DataCase
   alias RetroHexChatWeb.App.Paths
+  alias RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow
   alias RetroHexChatWeb.ChatLive.Windows
   alias RetroHexChatWeb.Components.UI.AtaristCatalog
   alias RetroHexChatWeb.Components.UI.DosCatalog
@@ -132,7 +133,7 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
     end
   end
 
-  # A PC's page is the PC's own window, in front of the chat (`Site.Pages.Pc`).
+  # A PC's page is the PC's own window, in front of the chat (`Site.Pages.ProgramPage`).
   @pcs [
     %{
       key: "dos",
@@ -354,6 +355,97 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
         assert html =~ ~s(target="_blank")
       end
     end
+  end
+
+  # Hex Paint's, ASCII Art's and Hex Radio's pages are the sheet their "?"
+  # opens in the chat (`Site.Pages.ProgramPage`).
+  @programs [
+    %{path: "/paint", window: "paint", key: "paint", help: 4},
+    %{path: "/ascii-art", window: "ascii-art", key: "ascii_art", help: 4},
+    %{path: "/radio", window: "radio", key: "radio", help: 3}
+  ]
+
+  for program <- @programs do
+    @program program
+
+    describe "#{@program.path}, the program's sheet" do
+      test "is one window, the sheet, its h1 on the first tab", %{conn: conn} do
+        document = document(conn, @program.path)
+        prefix = @program.window
+
+        assert ["site-window-#{@program.key}"] ==
+                 document
+                 |> Floki.find("[data-window-group]")
+                 |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
+
+        assert [_sheet] = Floki.find(document, ~s([data-testid="#{prefix}-sheet"]))
+        assert [h1] = Floki.find(document, "h1")
+        assert Floki.attribute(h1, "id") == ["#{prefix}-heading"]
+
+        assert [main] = Floki.find(document, ~s([data-testid="#{prefix}-about"] img))
+        assert Floki.attribute(main, "fetchpriority") == ["high"]
+      end
+
+      test "links its help topics, in the reader's language", %{conn: conn} do
+        for prefix <- ["", "/pt-BR"] do
+          links =
+            conn
+            |> document(prefix <> @program.path)
+            |> Floki.find(~s([data-testid="pc-help"] a))
+            |> Enum.flat_map(&Floki.attribute(&1, "href"))
+
+          assert length(links) == @program.help
+          assert Enum.all?(links, &String.starts_with?(&1, "#{prefix}/chat/help/"))
+        end
+      end
+
+      test "the chat's sheet heads its first tab with an h2, fetches nothing first" do
+        html =
+          render_component(ProgramSheetWindow,
+            id: "#{@program.window}-about-sheet",
+            program: @program.window
+          )
+
+        assert html =~ "<h2"
+        refute html =~ "<h1"
+        refute html =~ "fetchpriority"
+      end
+
+      test "asks a visitor for an account in the sign-in window, in this tab", %{conn: conn} do
+        {:ok, view, _html} = live(conn, @program.path)
+
+        feature = String.to_existing_atom(@program.key)
+        sign_in = Paths.visitor_sign_in_path(feature, Paths.chat_window_path(@program.window))
+        html = view |> element(~s([data-testid="#{@program.window}-open"])) |> render()
+
+        assert html =~ sign_in |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string()
+        refute html =~ ~s(target="_blank")
+      end
+
+      test "the program's About opens the sheet in the chat for a member", %{conn: conn} do
+        DataCase.keep_lobby_open()
+        {:ok, view, _html} = conn |> chat_conn("acc#{uid()}") |> live("/")
+
+        render_hook(view, "open_program_sheet", %{"program" => @program.window})
+
+        assert "#{@program.window}-about" in assigns(view).open_windows
+        assert has_element?(view, ~s([data-testid="#{@program.window}-about-window"]))
+
+        assert has_element?(
+                 view,
+                 ~s([data-testid="#{@program.window}-about-window"] [data-testid="#{@program.window}-sheet"])
+               )
+      end
+    end
+  end
+
+  test "no About opens for a program with no sheet", %{conn: conn} do
+    DataCase.keep_lobby_open()
+    {:ok, view, _html} = conn |> chat_conn("acc#{uid()}") |> live("/")
+
+    render_hook(view, "open_program_sheet", %{"program" => "admin-console"})
+    refute "admin-console-about" in assigns(view).open_windows
+    refute "admin-console" in assigns(view).open_windows
   end
 
   defp assigns(view), do: :sys.get_state(view.pid).socket.assigns

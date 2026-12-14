@@ -1091,7 +1091,7 @@ msgid "Games"
 msgstr "遊戲"
 
 #: lib/retro_hex_chat_web/public_pages.ex:113
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:147
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:84
 #: lib/retro_hex_chat_web/site/pages/community.ex:68
 #: lib/retro_hex_chat_web/site/pages/faq.ex:228
 #: lib/retro_hex_chat_web/site/pages/features.ex:116
@@ -1100,7 +1100,7 @@ msgstr "遊戲"
 #: lib/retro_hex_chat_web/site/pages/guides.ex:89
 #: lib/retro_hex_chat_web/site/pages/install.ex:48
 #: lib/retro_hex_chat_web/site/pages/privacy.ex:75
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:86
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:88
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr "首頁"
@@ -1365,8 +1365,8 @@ msgstr "空白鍵"
 
 #: lib/retro_hex_chat_web/public_pages.ex:116
 #: lib/retro_hex_chat_web/site/pages/community.ex:53
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:58
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:87
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:59
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:89
 #, elixir-autogen, elixir-format
 msgid "Spaces"
 msgstr "空間"
@@ -1508,10 +1508,9 @@ msgstr "全部遊戲"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "在瀏覽器中玩 DOOM、Quake、Wolfenstein 3D、Half-Life 和經典冒險遊戲，還有可與朋友對戰的多人街機遊戲 — 免費，無需安裝。"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:108
 #: lib/retro_hex_chat_web/site/pages/game.ex:164
-#: lib/retro_hex_chat_web/site/pages/pc.ex:51
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:61
+#: lib/retro_hex_chat_web/site/pages/program_page.ex:55
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
 msgid "Free, in the browser"
 msgstr "免費，在瀏覽器中"
@@ -2116,9 +2115,6 @@ msgid "You have started this game %{count} time."
 msgid_plural "You have started this game %{count} times."
 msgstr[0] "你已經開始這個遊戲 %{count} 次了。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:33
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:28
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:50
@@ -2127,12 +2123,6 @@ msgstr[0] "你已經開始這個遊戲 %{count} 次了。"
 msgid "How it works"
 msgstr "如何運作"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:115
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:71
-#, elixir-autogen, elixir-format
-msgid "How to get in"
-msgstr "如何進入"
-
 #: lib/retro_hex_chat_web/site/pages/features/virtual_spaces.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Open a channel's Space with the Space button next to its tab"
@@ -2140,7 +2130,7 @@ msgstr "用頻道分頁旁邊的空間按鈕開啟該頻道的空間"
 
 #: lib/retro_hex_chat_web/site/pages/features/virtual_spaces.html.heex:40
 #: lib/retro_hex_chat_web/site/pages/index/three_ways_to_be_together.html.heex:47
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:63
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:64
 #, elixir-autogen, elixir-format
 msgid "Places to go"
 msgstr "可去的地方"
@@ -2165,7 +2155,7 @@ msgstr "辦公室"
 msgid "The character creator, with a wizard in a violet robe"
 msgstr "角色建立器,畫面中是一位穿著紫羅蘭色長袍的巫師"
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:67
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:68
 #, elixir-autogen, elixir-format
 msgid "Your character"
 msgstr "你的角色"
@@ -2179,11 +2169,6 @@ msgstr "每個聊天室都有一個像素藝術世界"
 #, elixir-autogen, elixir-format
 msgid "Choose a colour for each piece."
 msgstr "為每個部位選擇顏色。"
-
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:21
-#, elixir-autogen, elixir-format
-msgid "Each channel has its own Space, and so does each private conversation."
-msgstr "每個頻道都有自己的空間,每個私人對話也一樣."
 
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:46
 #, elixir-autogen, elixir-format
@@ -2216,12 +2201,7 @@ msgstr "裡面有工作桌和一張會議桌。"
 msgid "It is a place to meet and to talk about work."
 msgstr "這是一個見面和談論工作的地方。"
 
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "Open a channel and press the Space button next to its tab."
-msgstr "開啟一個頻道,然後按分頁旁邊的空間按鈕。"
-
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:90
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:92
 #, elixir-autogen, elixir-format
 msgid "Spaces: a pixel-art world for every chat room"
 msgstr "空間:每個聊天室都有一個像素藝術世界"
@@ -2246,19 +2226,18 @@ msgstr "你們蓋的建築會留在頻道裡,每個人都看得到。"
 msgid "Make a character, then go in and chat."
 msgstr "建立一個角色,然後進去聊天。"
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:82
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:84
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Three characters talking on an island, in pixel art"
 msgstr "三個角色在島上聊天,像素藝術"
 
-#: lib/retro_hex_chat_web/site/pages/spaces.ex:92
+#: lib/retro_hex_chat_web/site/pages/spaces.ex:94
 #, elixir-autogen, elixir-format
 msgid "Walk around a pixel-art world with the people of a chat room, in your browser. Make a character, talk and build together for free."
 msgstr "在瀏覽器裡和聊天室的人一起漫步像素藝術世界。免費建立角色、聊天、一起建造。"
 
 #: lib/retro_hex_chat_web/site/pages/spaces/creator.html.heex:11
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Make your character"
 msgstr "建立你的角色"
@@ -2290,20 +2269,10 @@ msgstr "Construct是一個空的白色地板,它的%{build}菜單打開"
 msgid "An office with computers and a meeting table"
 msgstr "有電腦和會議桌的辦公室"
 
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:7
-#, elixir-autogen, elixir-format
-msgid "Press %{join} on the card to open the Space in a new tab."
-msgstr "按下卡片上的「%{join}」,即可在新分頁開啟空間。"
-
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Everyone in the channel can walk around in it together."
 msgstr "頻道裡的每個人都可以一起在其中走動。"
-
-#: lib/retro_hex_chat_web/site/pages/spaces/how.html.heex:13
-#, elixir-autogen, elixir-format
-msgid "Walk with the arrow keys, WASD or the pad on the screen. Press Enter to write a message."
-msgstr "用方向鍵、WASD 或螢幕上的方向鍵盤走動。按 Enter 鍵編寫訊息。"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:88
 #, elixir-autogen, elixir-format
@@ -2346,44 +2315,46 @@ msgstr "數獨"
 msgid "Falling blocks puzzle"
 msgstr "下落方塊遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:15
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:15
+#: lib/retro_hex_chat_web/program_sheets.ex:210
 #, elixir-autogen, elixir-format
 msgid "A channel with a pixel-art heart and a rainbow text banner posted in it"
 msgstr "一個頻道,裡面發布了像素藝術愛心和彩虹文字橫幅"
 
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:89
 #, elixir-autogen, elixir-format
 msgid "A drawing arrives in the conversation as a picture, every pixel a sharp square."
 msgstr "畫作會以圖片形式出現在對話中,每個像素都是清晰的方塊。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:142
 #, elixir-autogen, elixir-format
 msgid "A picture you turn into art stays on your computer: only the characters are posted."
 msgstr "你轉成藝術圖的圖片只會留在你的電腦上：只有文字字元會被貼出。"
 
+#: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:32
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/program_sheets.ex:111
 #: lib/retro_hex_chat_web/public_pages.ex:125
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:32
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:23
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "ASCII 藝術"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:114
 #, elixir-autogen, elixir-format
 msgid "ASCII Art turns a word into a big banner made of text characters."
 msgstr "ASCII 藝術將一個單詞變成由文字字符組成的大橫幅."
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:115
 #, elixir-autogen, elixir-format
 msgid "Choose blocks, hashes or a shadow, and colour it in one colour, a rainbow or two tones."
 msgstr "選擇方塊、井號或陰影,並以單色、彩虹或雙色調上色。"
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:66
 #, elixir-autogen, elixir-format
 msgid "Draw on a grid of 32, 64 or 128 pixels in the sixteen colours of the chat."
 msgstr "在 32、64 或 128 像素的格線上,用聊天的十六種顏色繪圖。"
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:60
 #, elixir-autogen, elixir-format
 msgid "Draw pixel art and share it in the chat"
 msgstr "繪製像素藝術並在聊天中分享"
@@ -2393,147 +2364,127 @@ msgstr "繪製像素藝術並在聊天中分享"
 msgid "Draw pixel art to post with Hex Paint"
 msgstr "用 Hex Paint 繪製像素藝術並發布"
 
-#: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Draw, then choose File, then Post to channel."
-msgstr "繪製完成後,依序選擇「檔案」、「發布到頻道」。"
-
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:62
 #, elixir-autogen, elixir-format
 msgid "Hex Paint is a pixel drawing program that opens on the chat's desktop."
 msgstr "Hex Paint 是一個像素繪圖程式,會在聊天的桌面上開啟。"
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:40
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:34
+#: lib/retro_hex_chat_web/program_sheets.ex:82
+#: lib/retro_hex_chat_web/site/pages/paint.ex:33
 #, elixir-autogen, elixir-format
 msgid "Hex Paint open on a pixel-art heart over a starry night"
 msgstr "Hex Paint 開啟,畫面是星空夜晚下的像素藝術愛心"
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:39
+#: lib/retro_hex_chat_web/site/pages/paint.ex:32
 #, elixir-autogen, elixir-format
 msgid "Hex Paint: draw pixel art online and share it in a chat"
 msgstr "Hex Paint:線上繪製像素藝術並在聊天中分享"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:43
-#: lib/retro_hex_chat_web/site/pages/paint.ex:43
+#: lib/retro_hex_chat_web/program_sheets.ex:86
+#: lib/retro_hex_chat_web/program_sheets.ex:135
 #, elixir-autogen, elixir-format
 msgid "In the chat"
 msgstr "在聊天中"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:119
 #, elixir-autogen, elixir-format
 msgid "It also turns a picture or a Hex Paint drawing into coloured characters."
 msgstr "它也能把圖片或 Hex Paint 畫作轉成彩色字元。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:112
 #: lib/retro_hex_chat_web/site/pages/features/real_time_chat.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Make ASCII art in mIRC colours"
 msgstr "用 mIRC 顏色製作 ASCII 藝術"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:20
+#: lib/retro_hex_chat_web/program_sheets.ex:150
 #, elixir-autogen, elixir-format
 msgid "Open ASCII Art"
 msgstr "打開 ASCII 藝術"
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:23
+#: lib/retro_hex_chat_web/program_sheets.ex:101
 #, elixir-autogen, elixir-format
 msgid "Open Hex Paint"
 msgstr "開啟 Hex Paint"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then ASCII Art, or type /ascii in the chat."
-msgstr "打開開始,然後是Accessories,然後是ASCII 藝術,或者在聊天中鍵入/ascii."
-
-#: lib/retro_hex_chat_web/site/pages/paint/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Hex Paint, or type /paint in the chat."
-msgstr "開啟「開始」,然後選擇「附屬應用程式」,再選擇「Hex Paint」,或在聊天中輸入 /paint。"
-
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:11
+#: lib/retro_hex_chat_web/program_sheets.ex:123
 #, elixir-autogen, elixir-format
 msgid "Post the art to a chat room as one message, or copy it with its mIRC colour codes."
 msgstr "將藝術作品以一則訊息發布到聊天室,或連同 mIRC 色彩代碼一起複製。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/chat.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:138
 #, elixir-autogen, elixir-format
 msgid "Text art arrives as one message, every character in its column, so nobody's screen fills with a flood of lines."
 msgstr "文字藝術會以一則訊息送達,每個字元都在自己的欄位,所以沒有人的螢幕會被大量洗版的文字行塞滿。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:40
-#: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:31
+#: lib/retro_hex_chat_web/program_sheets.ex:131
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:33
 #, elixir-autogen, elixir-format
 msgid "The word RETRO as a rainbow banner made of text characters"
 msgstr "以文字字元組成的彩虹橫幅,拼出 RETRO 這個字"
 
-#: lib/retro_hex_chat_web/site/pages/paint/chat.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:93
 #, elixir-autogen, elixir-format
 msgid "Turn it into text art with ASCII Art and it arrives as coloured characters instead."
 msgstr "用 ASCII 藝術 把它轉成文字藝術圖,送出去的就會是有顏色的字元,而不是圖片。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Type a word, then choose File, then Post to channel."
-msgstr "輸入一個字,然後選擇「檔案」,再選擇「發布到頻道」。"
-
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:70
 #, elixir-autogen, elixir-format
 msgid "Use a pencil, lines, rectangles, ellipses and a fill, and undo any stroke."
 msgstr "使用鉛筆、直線、矩形、橢圓和填滿工具,並可復原任何一筆。"
 
-#: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:14
+#: lib/retro_hex_chat_web/program_sheets.ex:74
 #, elixir-autogen, elixir-format
 msgid "When it is ready, post it to a channel or a friend with a line of text, or save it as a PNG."
 msgstr "完成後,可以搭配一行文字將它發布到頻道或傳給朋友,也可以儲存為 PNG。"
 
-#: lib/retro_hex_chat_web/site/pages/paint.ex:35
+#: lib/retro_hex_chat_web/site/pages/paint.ex:28
 #, elixir-autogen, elixir-format
 msgid "Draw pixel art in your browser for free, in sixteen retro colours, and post your drawings to a chat room."
 msgstr "在瀏覽器中免費繪製像素藝術,使用十六種復古色彩,並將作品發布到聊天室。"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:39
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:32
 #, elixir-autogen, elixir-format
 msgid "Free ASCII art generator: text banners in mIRC colours"
 msgstr "免費 ASCII 藝術產生器:mIRC 色彩的文字橫幅"
 
-#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:35
+#: lib/retro_hex_chat_web/site/pages/ascii_art.ex:28
 #, elixir-autogen, elixir-format
 msgid "Make ASCII art in mIRC colours for free: text banners, pictures and pixel drawings, posted to a chat room as one message."
 msgstr "免費製作 mIRC 色彩的 ASCII 藝術:文字橫幅、圖片和像素繪圖,並以一則訊息發布到聊天室。"
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:167
 #, elixir-autogen, elixir-format
 msgid "Choose from thousands of stations around the world: the most played, a genre from chiptune to jazz, or a station by its name."
 msgstr "從全球數千個電台中選擇:最多播放的、從晶片音樂到爵士的各種流派,或依名稱搜尋電台。"
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:5
+#: lib/retro_hex_chat_web/program_sheets.ex:163
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is an internet radio player that opens on the chat's desktop."
 msgstr "Hex Radio 是一款網路廣播播放器,會在聊天桌面上開啟。"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:42
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:30
+#: lib/retro_hex_chat_web/program_sheets.ex:179
+#: lib/retro_hex_chat_web/site/pages/radio.ex:35
 #, elixir-autogen, elixir-format
 msgid "Hex Radio playing a chiptune station, its spectrum lit in green"
 msgstr "Hex Radio 正在播放晶片音樂電台,頻譜亮起綠色"
 
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:14
+#: lib/retro_hex_chat_web/program_sheets.ex:198
 #, elixir-autogen, elixir-format
 msgid "Hex Radio with its ten-band equalizer open under the spectrum"
 msgstr "Hex Radio,在頻譜下方開啟十段等化器"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:40
+#: lib/retro_hex_chat_web/site/pages/radio.ex:33
 #, elixir-autogen, elixir-format
 msgid "Hex Radio: listen to internet radio online in a retro player"
 msgstr "Hex Radio:在復古播放器中線上收聽網路廣播"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:35
+#: lib/retro_hex_chat_web/site/pages/radio.ex:28
 #, elixir-autogen, elixir-format
 msgid "Listen to internet radio for free in a retro player: thousands of stations from around the world, a spectrum and an equalizer."
 msgstr "在復古播放器中免費收聽網路廣播:來自世界各地的數千個電台,附頻譜和等化器。"
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:161
 #, elixir-autogen, elixir-format
 msgid "Listen to internet radio in a retro player"
 msgstr "在復古播放器中收聽網路廣播"
@@ -2543,37 +2494,27 @@ msgstr "在復古播放器中收聽網路廣播"
 msgid "Listen to internet radio with Hex Radio"
 msgstr "用 Hex Radio 收聽網路廣播"
 
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:19
+#: lib/retro_hex_chat_web/program_sheets.ex:202
 #, elixir-autogen, elixir-format
 msgid "Open Hex Radio"
 msgstr "開啟 Hex Radio"
 
-#: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Hex Radio, or type /radio in the chat."
-msgstr "開啟「開始」,然後選擇「附屬應用程式」,再選擇「Hex Radio」,或在聊天中輸入 /radio。"
-
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:6
+#: lib/retro_hex_chat_web/program_sheets.ex:190
 #, elixir-autogen, elixir-format
 msgid "Open the ten-band equalizer to raise the bass or soften the treble, and put it back to flat with one click."
 msgstr "開啟十段等化器來加強低音或柔化高音,一鍵就能恢復為平直。"
 
-#: lib/retro_hex_chat_web/site/pages/radio/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Pick a genre or search for a station, then click it to listen."
-msgstr "選擇一種流派或搜尋電台,然後點擊電台即可收聽。"
-
-#: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:10
+#: lib/retro_hex_chat_web/program_sheets.ex:171
 #, elixir-autogen, elixir-format
 msgid "Star the ones you like, and keep listening while you chat in another window."
 msgstr "為你喜歡的電台加上星號,在其他視窗聊天時也能繼續收聽。"
 
-#: lib/retro_hex_chat_web/site/pages/radio/sound.html.heex:2
+#: lib/retro_hex_chat_web/program_sheets.ex:186
 #, elixir-autogen, elixir-format
 msgid "The display draws the music as a spectrum of bars or as an oscilloscope line."
 msgstr "顯示器會將音樂畫成長條頻譜或示波器線條。"
 
-#: lib/retro_hex_chat_web/site/pages/radio.ex:46
+#: lib/retro_hex_chat_web/program_sheets.ex:183
 #, elixir-autogen, elixir-format
 msgid "Spectrum and equalizer"
 msgstr "頻譜和等化器"

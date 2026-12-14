@@ -1,15 +1,18 @@
-defmodule RetroHexChatWeb.Site.Pages.Pc do
+defmodule RetroHexChatWeb.Site.Pages.ProgramPage do
   @moduledoc """
-  The public page of a desktop PC (`/dos`, `/reactos`, `/kolibrios`,
-  `/riscos`, `/atarist`, `/dsl`, `/pdp11`), built once: one window in front
-  of the chat, and what it holds is the PC's own window — the same island the
-  chat opens (`ChatLive.Components.PcWindow`), with its intro tabs, a tab per
-  category of programs and each program's sheet. The page says nothing the
+  The public page of a program of the desktop, built once: one window in front
+  of the chat, and what it holds is the program's own sheet — the same island
+  the chat opens. A desktop PC's (`/dos`, `/reactos`, `/kolibrios`,
+  `/riscos`, `/atarist`, `/dsl`, `/pdp11`) is its window
+  (`ChatLive.Components.PcWindow`): intro tabs, a tab per category of
+  programs, each program's sheet. Hex Paint's, ASCII Art's and Hex Radio's
+  (`/paint`, `/ascii-art`, `/radio`) is the sheet their "?" opens
+  (`ChatLive.Components.ProgramSheetWindow`). The page says nothing the
   window does not, so the two never drift apart.
 
   On the page the window's first heading is the page's `h1`. A member's Open
-  the PC opens the PC in its own tab, as in the chat; a visitor's opens the
-  sign-in window here, naming the PC, and comes back to it once signed in.
+  opens the program as in the chat; a visitor's opens the sign-in window
+  here, naming the program, and comes back to it once signed in.
 
   What the page says to a search engine — title, description, share card,
   structured data — is `Site.Pages.Accessory.head/1`'s, as for every program.
@@ -22,9 +25,9 @@ defmodule RetroHexChatWeb.Site.Pages.Pc do
   alias RetroHexChatWeb.Site.Window
 
   @typedoc """
-  A PC's page: what `Accessory.head/1` reads, the visitor `feature` and the
-  desktop `window` it signs in for, its `icon`, and the `island` that draws
-  the PC's window.
+  A program's page: what `Accessory.head/1` reads, the visitor `feature` and
+  the desktop `window` it signs in for, its `icon`, the `island` that draws
+  the program's window and what else that island takes (`island_assigns`).
   """
   @type page :: %{
           required(:key) => String.t(),
@@ -32,6 +35,7 @@ defmodule RetroHexChatWeb.Site.Pages.Pc do
           required(:window) => String.t(),
           required(:icon) => atom(),
           required(:island) => module(),
+          optional(:island_assigns) => map(),
           optional(atom()) => term()
         }
 
@@ -50,6 +54,7 @@ defmodule RetroHexChatWeb.Site.Pages.Pc do
          body: &sheet/1,
          status: [dgettext("landing", "Free, in the browser")],
          assigns: %{
+           island_assigns: Map.get(page, :island_assigns, %{}),
            island: page.island,
            island_id: "#{page.key}-page-sheet",
            session: session(ctx),
@@ -66,6 +71,7 @@ defmodule RetroHexChatWeb.Site.Pages.Pc do
     <.live_component
       module={@island}
       id={@island_id}
+      {@island_assigns}
       session={@session}
       heading="h1"
       sign_in_path={@sign_in_path}

@@ -1,29 +1,20 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Radio do
   @moduledoc """
-  The public page of Hex Radio, the internet radio player of the desktop:
-  the page a search for "online radio" or "internet radio player" should land
-  on. Built by `Site.Pages.Accessory`; this says only what is Hex Radio's.
+  The public page of Hex Radio, the internet radio player of the desktop: the
+  page a search for "online radio" or "internet radio player" should land on.
+  Its window is the program's sheet, the one its "?" opens
+  (`ChatLive.Components.ProgramSheetWindow`), built by
+  `Site.Pages.ProgramPage`; this says only what is Hex Radio's.
   """
   use RetroHexChatWeb.Site.Page
 
-  import RetroHexChatWeb.Components.UI.Button
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  import RetroHexChatWeb.Components.UI.Inset
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  import RetroHexChatWeb.Components.UI.Landing.Screenshot
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  alias RetroHexChatWeb.Icons
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  alias RetroHexChatWeb.Site.Pages.Accessory
+  alias RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow
+  alias RetroHexChatWeb.Site.Pages.ProgramPage
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Accessory.load(
+    ProgramPage.load(
       %{
         key: "radio",
         feature: :radio,
@@ -31,6 +22,8 @@ defmodule RetroHexChatWeb.Site.Pages.Radio do
         path: "/radio",
         name: "Hex Radio",
         icon: :icon_radio,
+        island: ProgramSheetWindow,
+        island_assigns: %{program: "radio"},
         description:
           dgettext(
             "landing",
@@ -39,17 +32,9 @@ defmodule RetroHexChatWeb.Site.Pages.Radio do
         title:
           dgettext("landing", "Hex Radio: listen to internet radio online in a retro player"),
         alt:
-          dgettext("landing", "Hex Radio playing a chiptune station, its spectrum lit in green"),
-        help: ~w(ui-hex-radio cmd-radio keyboard-shortcuts),
-        intro: &intro/1,
-        panes: [
-          {"sound", dgettext("landing", "Spectrum and equalizer"), :icon_equalizer, &sound/1}
-        ],
-        how: &how/1
+          dgettext("landing", "Hex Radio playing a chiptune station, its spectrum lit in green")
       },
       ctx
     )
   end
-
-  embed_templates "radio/*"
 end

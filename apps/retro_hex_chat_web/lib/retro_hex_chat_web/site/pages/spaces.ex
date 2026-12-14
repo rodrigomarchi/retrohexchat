@@ -55,23 +55,25 @@ defmodule RetroHexChatWeb.Site.Pages.Spaces do
        shots: shots(),
        help: help(),
        windows: [
-         Window.new("intro", dgettext("landing", "Spaces"), :icon_group_view,
-           width: 900,
-           body: &intro/1,
-           status: [dgettext("landing", "Free, in the browser")]
-         ),
-         Window.new("places", dgettext("landing", "Places to go"), :icon_group_view,
-           width: 900,
-           body: &places/1
-         ),
-         Window.new("creator", dgettext("landing", "Your character"), :icon_palette,
-           width: 760,
-           body: &creator/1
-         ),
-         Window.new("how", dgettext("landing", "How to get in"), :icon_question,
-           width: 520,
-           body: &how/1
-         )
+         Window.tabbed([
+           Window.new("intro", dgettext("landing", "Spaces"), :icon_group_view,
+             width: 900,
+             body: &intro/1,
+             status: [dgettext("landing", "Free, in the browser")]
+           ),
+           Window.new("places", dgettext("landing", "Places to go"), :icon_group_view,
+             width: 900,
+             body: &places/1
+           ),
+           Window.new("creator", dgettext("landing", "Your character"), :icon_palette,
+             width: 760,
+             body: &creator/1
+           ),
+           Window.new("help", dgettext("chat", "Help"), :icon_question,
+             width: 520,
+             body: &help_topics/1
+           )
+         ])
        ],
        canonical_path: "/spaces",
        og_image:
@@ -114,4 +116,14 @@ defmodule RetroHexChatWeb.Site.Pages.Spaces do
   end
 
   embed_templates "spaces/*"
+
+  @doc "The Help tab: the help topics about Spaces, each a link in the reader's language."
+  @spec help_topics(map()) :: Phoenix.LiveView.Rendered.t()
+  def help_topics(assigns) do
+    ~H"""
+    <RetroHexChatWeb.Components.UI.PcCatalog.help_section topics={
+      ~w(feature-virtual-spaces feature-space-talk feature-space-share)
+    } />
+    """
+  end
 end

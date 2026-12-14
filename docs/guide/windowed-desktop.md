@@ -171,10 +171,14 @@ window (`PcWindow` + `PcCatalog`), with its tabs and sheets — its public page
 is **that window, one, in front of the chat**: not a group of section windows
 saying the same things in other words. Two texts for one program drift apart
 the day after they are written, and a desk covered in seven windows reads
-worse than one with tabs. Every desktop PC's page is built this way
-(`Site.Pages.Pc`: `/dos`, `/reactos`, `/kolibrios`, `/riscos`, `/atarist`,
-`/dsl`, `/pdp11`); Hex Paint, ASCII Art and Hex Radio are still section
-groups (`Site.Pages.Accessory`), having no explaining window yet.
+worse than one with tabs. Every program's page is built this way
+(`Site.Pages.ProgramPage`): the desktop PCs' (`/dos`, `/reactos`,
+`/kolibrios`, `/riscos`, `/atarist`, `/dsl`, `/pdp11`) are their windows;
+Hex Paint's, ASCII Art's and Hex Radio's (`/paint`, `/ascii-art`, `/radio`)
+are their sheets (`Components.UI.ProgramSheet`, the words in
+`ProgramSheets`), which the chat opens from the program's Help > About — or,
+on Hex Radio, its `?` key — as `paint-about`, `ascii-art-about` and
+`radio-about`.
 
 A page with no program window behind it keeps declaring its sections as
 `Site.Window`s and hands them to **`Window.tabbed/2`**: one window, a tab per
@@ -194,7 +198,7 @@ To move a page onto its program's window:
    `PcCatalog.intro_head/1` (`heading="h1"` on the page, `h2` in the chat); a
    page picture becomes the top of its category's tab (`category_feature/1`). "How to get in" is not
    carried: the way in is the platform's own (below).
-3. **Declare the page with `Site.Pages.Pc.load/2`**: the head
+3. **Declare the page with `Site.Pages.ProgramPage.load/2`**: the head
    (`Accessory.head/1`: title, description, card, JSON-LD) and one window,
    `flush: true` at the chat window's size, whose body mounts the PC's island
    under an id of its own (`<key>-page-sheet`), so it never collides with the

@@ -94,20 +94,20 @@ msgstr "Rozłącz"
 msgid "Dismiss"
 msgstr "Odrzuć"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:50
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:61
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:50
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:65
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:52
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:67
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:52
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:71
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:69
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:170
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Edytuj"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:46
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:60
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:46
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:64
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:48
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:66
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:48
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:70
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:61
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:169
 #, elixir-autogen, elixir-format
@@ -129,7 +129,11 @@ msgstr "Znajdź"
 msgid "Flood Protection"
 msgstr "Ochrona przed flood"
 
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:56
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:68
 #: lib/retro_hex_chat_web/components/ui/layout/window.ex:186
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:60
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:73
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:444
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:102
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:191
@@ -139,6 +143,7 @@ msgid "Help"
 msgstr "Pomoc"
 
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:77
+#: lib/retro_hex_chat_web/components/ui/program_sheet.ex:49
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:693
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:702
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:477
@@ -238,7 +243,7 @@ msgstr "Przełącz rozmowy"
 msgid "Toggle Nicklist"
 msgstr "Przełącz listę nicków"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:146
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:153
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:429
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:86
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:179
@@ -254,8 +259,8 @@ msgstr "Narzędzia"
 msgid "URL Catcher"
 msgstr "Łapacz adresów URL"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:54
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:66
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:56
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:72
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:428
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:76
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:173
@@ -328,7 +333,7 @@ msgstr "Zmień pseudonim..."
 msgid "Clear Window"
 msgstr "Wyczyść okno"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:78
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:85
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:823
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:286
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:808
@@ -787,7 +792,7 @@ msgstr "ASCII Art"
 msgid "Accessories"
 msgstr "Akcesoria"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:182
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:189
 #, elixir-autogen, elixir-format
 msgid "Characters"
 msgstr "Znaki"
@@ -798,128 +803,128 @@ msgstr "Znaki"
 msgid "Choose where to post it."
 msgstr "Wybierz, gdzie to opublikować."
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:82
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:111
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:89
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:118
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr "Wyczyść"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:181
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:188
 #, elixir-autogen, elixir-format
 msgid "Colour blocks"
 msgstr "Kolorowe bloki"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:138
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:145
 #, elixir-autogen, elixir-format
 msgid "Colours:"
 msgstr "Kolory:"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:105
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:112
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:100
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:107
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:187
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:194
 #, elixir-autogen, elixir-format
 msgid "Drawing"
 msgstr "Rysowanie"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:179
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:186
 #, elixir-autogen, elixir-format
 msgid "Drawn in:"
 msgstr "Narysowano w:"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:245
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:252
 #, elixir-autogen, elixir-format
 msgid "Ellipse (E)"
 msgstr "Elipsa (E)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:252
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:259
 #, elixir-autogen, elixir-format
 msgid "Eraser (X)"
 msgstr "Gumka (X)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:251
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:258
 #, elixir-autogen, elixir-format
 msgid "Fill (B)"
 msgstr "Wypełnij (B)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:248
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:255
 #, elixir-autogen, elixir-format
 msgid "Filled ellipse (Shift+E)"
 msgstr "Wypełniona elipsa (Shift+E)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:242
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:249
 #, elixir-autogen, elixir-format
 msgid "Filled rectangle (Shift+R)"
 msgstr "Wypełniony prostokąt (Shift+R)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:120
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:127
 #, elixir-autogen, elixir-format
 msgid "Grid"
 msgstr "Siatka"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:132
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:139
 #, elixir-autogen, elixir-format
 msgid "Hash marks"
 msgstr "Krzyżyki"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:238
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:245
 #, elixir-autogen, elixir-format
 msgid "Line (L)"
 msgstr "Linia (L)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:163
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:170
 #, elixir-autogen, elixir-format
 msgid "Mirror"
 msgstr "Odbicie"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:78
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:85
 #, elixir-autogen, elixir-format
 msgid "New %{size}×%{size}"
 msgstr "Nowy %{size} × %{size}"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:141
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:148
 #, elixir-autogen, elixir-format
 msgid "On a background"
 msgstr "Na tle"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:140
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:147
 #, elixir-autogen, elixir-format
 msgid "One colour"
 msgstr "Jeden kolor"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:98
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
 msgstr "Otwórz w ASCII Art"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:235
 #, elixir-autogen, elixir-format
 msgid "Pencil"
 msgstr "Ołówek"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:237
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:244
 #, elixir-autogen, elixir-format
 msgid "Pencil (P)"
 msgstr "Ołówek (P)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:253
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:260
 #, elixir-autogen, elixir-format
 msgid "Pick colour (I)"
 msgstr "Pipeta (I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:286
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "Obraz"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:155
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:162
 #, elixir-autogen, elixir-format
 msgid "Picture:"
 msgstr "Obraz:"
@@ -934,8 +939,8 @@ msgstr "Opublikuj rysunek"
 msgid "Post text art"
 msgstr "Opublikuj ASCII Art"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:69
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:87
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:76
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:94
 #, elixir-autogen, elixir-format
 msgid "Post to channel…"
 msgstr "Opublikuj na kanale…"
@@ -945,38 +950,38 @@ msgstr "Opublikuj na kanale…"
 msgid "Preparing the picture…"
 msgstr "Przygotowywanie obrazu…"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:142
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:149
 #, elixir-autogen, elixir-format
 msgid "Rainbow"
 msgstr "Tęcza"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:239
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:246
 #, elixir-autogen, elixir-format
 msgid "Rectangle (R)"
 msgstr "Prostokąt (R)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:106
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:113
 #, elixir-autogen, elixir-format
 msgid "Redo"
 msgstr "Ponów"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:83
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:90
 #, elixir-autogen, elixir-format
 msgid "Save as PNG"
 msgstr "Zapisz jako PNG"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:131
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:138
 #, elixir-autogen, elixir-format
 msgid "Solid blocks"
 msgstr "Pełne bloki"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:129
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:136
 #, elixir-autogen, elixir-format
 msgid "Style:"
 msgstr "Styl:"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:129
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:285
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Tekst"
@@ -991,47 +996,47 @@ msgstr "Obraz jest wciąż przygotowywany."
 msgid "The picture is too large to post."
 msgstr "Obraz jest zbyt duży, aby go opublikować."
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:187
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:194
 #, elixir-autogen, elixir-format
 msgid "The picture stays on this computer: only the art made from it is posted."
 msgstr "Obraz pozostaje na tym komputerze: publikowana jest tylko wykonana z niego grafika."
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:143
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:150
 #, elixir-autogen, elixir-format
 msgid "Two tones"
 msgstr "Dwa odcienie"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:121
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:128
 #, elixir-autogen, elixir-format
 msgid "Type a word or two"
 msgstr "Wpisz słowo lub dwa"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:101
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:108
 #, elixir-autogen, elixir-format
 msgid "Undo"
 msgstr "Cofnij"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "Do %{lines} linii po %{columns} znaków"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:165
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:172
 #, elixir-autogen, elixir-format
 msgid "Width:"
 msgstr "Szerokość:"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:133
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:140
 #, elixir-autogen, elixir-format
 msgid "With a shadow"
 msgstr "Z cieniem"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:124
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:131
 #, elixir-autogen, elixir-format
 msgid "Zoom in"
 msgstr "Powiększ"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:128
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:135
 #, elixir-autogen, elixir-format
 msgid "Zoom out"
 msgstr "Pomniejsz"
@@ -1041,27 +1046,27 @@ msgstr "Pomniejsz"
 msgid "Open %{folder}"
 msgstr "Otwórz %{folder}"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:565
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:576
 #, elixir-autogen, elixir-format
 msgid "80s"
 msgstr "Lata 80"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:566
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:577
 #, elixir-autogen, elixir-format
 msgid "90s"
 msgstr "Lata 90"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:245
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:256
 #, elixir-autogen, elixir-format
 msgid "Add to favorites"
 msgstr "Dodaj do ulubionych"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:573
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:584
 #, elixir-autogen, elixir-format
 msgid "Ambient"
 msgstr "Ambient"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:563
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:574
 #, elixir-autogen, elixir-format
 msgid "Chiptune"
 msgstr "Chiptune"
@@ -1071,114 +1076,114 @@ msgstr "Chiptune"
 msgid "Choose a station"
 msgstr "Wybierz stację"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:572
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:583
 #, elixir-autogen, elixir-format
 msgid "Classical"
 msgstr "Klasyczna"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:571
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:582
 #, elixir-autogen, elixir-format
 msgid "Electronic"
 msgstr "Elektroniczna"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:264
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:275
 #, elixir-autogen, elixir-format
 msgid "Equalizer"
 msgstr "Korektor"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:480
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:539
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:491
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:550
 #, elixir-autogen, elixir-format
 msgid "Favorites"
 msgstr "Ulubione"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:283
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:294
 #, elixir-autogen, elixir-format
 msgid "Flat"
 msgstr "Płasko"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:568
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:579
 #, elixir-autogen, elixir-format
 msgid "Jazz"
 msgstr "Jazz"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:567
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:578
 #, elixir-autogen, elixir-format
 msgid "Lo-fi"
 msgstr "Lo-fi"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:574
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:585
 #, elixir-autogen, elixir-format
 msgid "Metal"
 msgstr "Metal"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:461
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:538
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:472
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:549
 #, elixir-autogen, elixir-format
 msgid "Most played"
 msgstr "Najczęściej słuchane"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:576
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:587
 #, elixir-autogen, elixir-format
 msgid "News"
 msgstr "Wiadomości"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:554
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:565
 #, elixir-autogen, elixir-format
 msgid "No station has that name."
 msgstr "Żadna stacja nie ma tej nazwy."
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:555
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:566
 #, elixir-autogen, elixir-format
 msgid "No station is on the air here right now."
 msgstr "Żadna stacja nie nadaje teraz."
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:570
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:581
 #, elixir-autogen, elixir-format
 msgid "Pop"
 msgstr "Pop"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:575
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:586
 #, elixir-autogen, elixir-format
 msgid "Reggae"
 msgstr "Reggae"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:244
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:255
 #, elixir-autogen, elixir-format
 msgid "Remove from favorites"
 msgstr "Usuń z ulubionych"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:569
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:580
 #, elixir-autogen, elixir-format
 msgid "Rock"
 msgstr "Rock"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:381
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:392
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr "Szukaj"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:375
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:376
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:489
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:386
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:387
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:500
 #, elixir-autogen, elixir-format
 msgid "Search stations by name"
 msgstr "Szukaj stacji według nazwy"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:547
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:558
 #, elixir-autogen, elixir-format
 msgid "Stations"
 msgstr "Stacje"
 
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:116
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:117
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:197
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:198
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:208
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:209
 #, elixir-autogen, elixir-format
 msgid "Stop"
 msgstr "Zatrzymaj"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:564
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:575
 #, elixir-autogen, elixir-format
 msgid "Synthwave"
 msgstr "Synthwave"
@@ -1188,7 +1193,7 @@ msgstr "Synthwave"
 msgid "The station directory is not answering. Try again in a moment."
 msgstr "Katalog stacji nie odpowiada. Spróbuj ponownie za chwilę."
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:387
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:398
 #, elixir-autogen, elixir-format
 msgid "Tuning in…"
 msgstr "Dostrajanie…"
@@ -1206,8 +1211,8 @@ msgstr "Głośność"
 
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:96
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:97
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:187
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:188
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:198
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:199
 #, elixir-autogen, elixir-format
 msgctxt "radio"
 msgid "Play"
@@ -1219,7 +1224,7 @@ msgctxt "radio"
 msgid "Stopped"
 msgstr "Zatrzymano"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:552
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:563
 #, elixir-autogen, elixir-format
 msgid "No favorites yet. Press the star beside a station to keep it here."
 msgstr "Brak ulubionych. Naciśnij gwiazdkę obok stacji, aby zachować ją tutaj."
@@ -1234,23 +1239,23 @@ msgstr "Kliknij, aby przełączyć między widmem a oscyloskopem"
 msgid "EQ"
 msgstr "EQ"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:479
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:490
 #, elixir-autogen, elixir-format
 msgid "FAV"
 msgstr "ULUB"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:488
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:499
 #, elixir-autogen, elixir-format
 msgid "FIND"
 msgstr "SZUKAJ"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:469
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:480
 #, elixir-autogen, elixir-format
 msgid "GENRE"
 msgstr "GATUNEK"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:439
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:470
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:450
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:481
 #, elixir-autogen, elixir-format
 msgid "Genres"
 msgstr "Gatunki"
@@ -1265,29 +1270,29 @@ msgstr "LISTA"
 msgid "LIVE"
 msgstr "NA ŻYWO"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:207
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:208
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:218
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:219
 #, elixir-autogen, elixir-format
 msgid "Next station"
 msgstr "Następna stacja"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:274
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:285
 #, elixir-autogen, elixir-format
 msgid "ON"
 msgstr "WŁ"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:289
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:300
 #, elixir-autogen, elixir-format
 msgid "PRE"
 msgstr "PRZED"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:288
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:299
 #, elixir-autogen, elixir-format
 msgid "Preamp"
 msgstr "Przedwzmacniacz"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:175
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:176
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:186
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:187
 #, elixir-autogen, elixir-format
 msgid "Previous station"
 msgstr "Poprzednia stacja"
@@ -1297,12 +1302,12 @@ msgstr "Poprzednia stacja"
 msgid "SIM"
 msgstr "SYMUL"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:542
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:553
 #, elixir-autogen, elixir-format
 msgid "Search: %{text}"
 msgstr "Szukaj: %{text}"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:460
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:471
 #, elixir-autogen, elixir-format
 msgid "TOP"
 msgstr "TOP"
@@ -1329,7 +1334,7 @@ msgstr "Wstrzymaj"
 msgid "Position"
 msgstr "Pozycja"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:204
 #, elixir-autogen, elixir-format
 msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
 msgstr "Rysunek otwarty w Hex Paint, dwa piksele na znak; większy zostanie zmniejszony, aby zmieścił się w jednej wiadomości."
@@ -1338,3 +1343,13 @@ msgstr "Rysunek otwarty w Hex Paint, dwa piksele na znak; większy zostanie zmni
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "Wiersz poleceń DOS"
+
+#: lib/retro_hex_chat_web/components/ui/program_sheet.ex:42
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:173
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:174
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:335
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:346
+#, elixir-autogen, elixir-format
+msgid "About %{program}"
+msgstr "O programie %{program}"

@@ -94,20 +94,20 @@ msgstr "斷線"
 msgid "Dismiss"
 msgstr "忽略"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:50
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:61
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:50
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:65
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:52
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:67
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:52
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:71
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:69
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:170
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "編輯"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:46
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:60
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:46
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:64
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:48
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:66
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:48
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:70
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:61
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:169
 #, elixir-autogen, elixir-format
@@ -129,7 +129,11 @@ msgstr "尋找"
 msgid "Flood Protection"
 msgstr "洪水防護"
 
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:56
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:68
 #: lib/retro_hex_chat_web/components/ui/layout/window.ex:186
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:60
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:73
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:444
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:102
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:191
@@ -139,6 +143,7 @@ msgid "Help"
 msgstr "說明"
 
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:77
+#: lib/retro_hex_chat_web/components/ui/program_sheet.ex:49
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:693
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:702
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:477
@@ -238,7 +243,7 @@ msgstr "切換對話"
 msgid "Toggle Nicklist"
 msgstr "切換暱稱列表"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:146
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:153
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:429
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:86
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:179
@@ -254,8 +259,8 @@ msgstr "工具"
 msgid "URL Catcher"
 msgstr "網址擷取器"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:54
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:66
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:56
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:72
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:428
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:76
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:173
@@ -326,7 +331,7 @@ msgstr "更改暱稱..."
 msgid "Clear Window"
 msgstr "清除視窗"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:78
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:85
 #: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:823
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:286
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:808
@@ -781,7 +786,7 @@ msgstr "ASCII 藝術"
 msgid "Accessories"
 msgstr "附屬應用程式"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:182
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:189
 #, elixir-autogen, elixir-format
 msgid "Characters"
 msgstr "字元"
@@ -792,128 +797,128 @@ msgstr "字元"
 msgid "Choose where to post it."
 msgstr "選擇要發布到哪裡。"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:82
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:111
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:89
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:118
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr "清除"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:181
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:188
 #, elixir-autogen, elixir-format
 msgid "Colour blocks"
 msgstr "彩色方塊"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:138
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:145
 #, elixir-autogen, elixir-format
 msgid "Colours:"
 msgstr "顏色:"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:105
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:112
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:100
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:107
 #, elixir-autogen, elixir-format
 msgid "Ctrl+Z"
 msgstr "Ctrl+Z"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:187
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:194
 #, elixir-autogen, elixir-format
 msgid "Drawing"
 msgstr "繪圖"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:179
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:186
 #, elixir-autogen, elixir-format
 msgid "Drawn in:"
 msgstr "繪製於:"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:245
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:252
 #, elixir-autogen, elixir-format
 msgid "Ellipse (E)"
 msgstr "橢圓 (E)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:252
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:259
 #, elixir-autogen, elixir-format
 msgid "Eraser (X)"
 msgstr "橡皮擦 (X)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:251
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:258
 #, elixir-autogen, elixir-format
 msgid "Fill (B)"
 msgstr "填滿 (B)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:248
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:255
 #, elixir-autogen, elixir-format
 msgid "Filled ellipse (Shift+E)"
 msgstr "實心橢圓 (Shift+E)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:242
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:249
 #, elixir-autogen, elixir-format
 msgid "Filled rectangle (Shift+R)"
 msgstr "實心矩形 (Shift+R)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:120
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:127
 #, elixir-autogen, elixir-format
 msgid "Grid"
 msgstr "格線"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:132
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:139
 #, elixir-autogen, elixir-format
 msgid "Hash marks"
 msgstr "井號"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:238
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:245
 #, elixir-autogen, elixir-format
 msgid "Line (L)"
 msgstr "直線(L)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:163
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:170
 #, elixir-autogen, elixir-format
 msgid "Mirror"
 msgstr "鏡像"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:78
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:85
 #, elixir-autogen, elixir-format
 msgid "New %{size}×%{size}"
 msgstr "新建 %{size}×%{size}"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:141
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:148
 #, elixir-autogen, elixir-format
 msgid "On a background"
 msgstr "加上背景"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:140
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:147
 #, elixir-autogen, elixir-format
 msgid "One colour"
 msgstr "單色"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:91
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:98
 #, elixir-autogen, elixir-format
 msgid "Open in ASCII Art"
 msgstr "在 ASCII 藝術中打開"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:228
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:235
 #, elixir-autogen, elixir-format
 msgid "Pencil"
 msgstr "鉛筆"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:237
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:244
 #, elixir-autogen, elixir-format
 msgid "Pencil (P)"
 msgstr "鉛筆(P)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:253
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:260
 #, elixir-autogen, elixir-format
 msgid "Pick colour (I)"
 msgstr "滴管(I)"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:279
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:286
 #, elixir-autogen, elixir-format
 msgid "Picture"
 msgstr "圖片"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:155
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:162
 #, elixir-autogen, elixir-format
 msgid "Picture:"
 msgstr "圖片:"
@@ -928,8 +933,8 @@ msgstr "發布繪圖"
 msgid "Post text art"
 msgstr "發布文字藝術"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:69
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:87
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:76
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:94
 #, elixir-autogen, elixir-format
 msgid "Post to channel…"
 msgstr "發布到頻道…"
@@ -939,38 +944,38 @@ msgstr "發布到頻道…"
 msgid "Preparing the picture…"
 msgstr "正在準備圖片..."
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:142
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:149
 #, elixir-autogen, elixir-format
 msgid "Rainbow"
 msgstr "彩虹"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:239
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:246
 #, elixir-autogen, elixir-format
 msgid "Rectangle (R)"
 msgstr "矩形(R)"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:106
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:113
 #, elixir-autogen, elixir-format
 msgid "Redo"
 msgstr "取消復原"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:83
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:90
 #, elixir-autogen, elixir-format
 msgid "Save as PNG"
 msgstr "另存為 PNG"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:131
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:138
 #, elixir-autogen, elixir-format
 msgid "Solid blocks"
 msgstr "實心方塊"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:129
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:136
 #, elixir-autogen, elixir-format
 msgid "Style:"
 msgstr "樣式:"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:122
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:278
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:129
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:285
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "文字"
@@ -985,47 +990,47 @@ msgstr "圖片仍在準備中。"
 msgid "The picture is too large to post."
 msgstr "圖片太大,無法發布。"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:187
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:194
 #, elixir-autogen, elixir-format
 msgid "The picture stays on this computer: only the art made from it is posted."
 msgstr "圖片只會留在這台電腦上:只會發布由它製作的藝術。"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:143
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:150
 #, elixir-autogen, elixir-format
 msgid "Two tones"
 msgstr "雙色調"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:121
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:128
 #, elixir-autogen, elixir-format
 msgid "Type a word or two"
 msgstr "輸入一兩個詞"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:101
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:108
 #, elixir-autogen, elixir-format
 msgid "Undo"
 msgstr "復原"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:268
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:275
 #, elixir-autogen, elixir-format
 msgid "Up to %{lines} lines of %{columns} characters"
 msgstr "最多 %{lines} 行,每行 %{columns} 個字元"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:165
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:172
 #, elixir-autogen, elixir-format
 msgid "Width:"
 msgstr "寬度:"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:133
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:140
 #, elixir-autogen, elixir-format
 msgid "With a shadow"
 msgstr "帶陰影"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:124
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:131
 #, elixir-autogen, elixir-format
 msgid "Zoom in"
 msgstr "放大"
 
-#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:128
+#: lib/retro_hex_chat_web/components/ui/paint/paint.ex:135
 #, elixir-autogen, elixir-format
 msgid "Zoom out"
 msgstr "縮小"
@@ -1035,27 +1040,27 @@ msgstr "縮小"
 msgid "Open %{folder}"
 msgstr "開啟%{folder}"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:565
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:576
 #, elixir-autogen, elixir-format
 msgid "80s"
 msgstr "80年代"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:566
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:577
 #, elixir-autogen, elixir-format
 msgid "90s"
 msgstr "90年代"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:245
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:256
 #, elixir-autogen, elixir-format
 msgid "Add to favorites"
 msgstr "加入收藏"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:573
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:584
 #, elixir-autogen, elixir-format
 msgid "Ambient"
 msgstr "氛圍音樂"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:563
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:574
 #, elixir-autogen, elixir-format
 msgid "Chiptune"
 msgstr "晶片音樂"
@@ -1065,114 +1070,114 @@ msgstr "晶片音樂"
 msgid "Choose a station"
 msgstr "選擇電台"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:572
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:583
 #, elixir-autogen, elixir-format
 msgid "Classical"
 msgstr "古典"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:571
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:582
 #, elixir-autogen, elixir-format
 msgid "Electronic"
 msgstr "電子"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:264
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:275
 #, elixir-autogen, elixir-format
 msgid "Equalizer"
 msgstr "等化器"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:480
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:539
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:491
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:550
 #, elixir-autogen, elixir-format
 msgid "Favorites"
 msgstr "收藏"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:283
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:294
 #, elixir-autogen, elixir-format
 msgid "Flat"
 msgstr "平直"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:568
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:579
 #, elixir-autogen, elixir-format
 msgid "Jazz"
 msgstr "爵士"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:567
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:578
 #, elixir-autogen, elixir-format
 msgid "Lo-fi"
 msgstr "低傳真"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:574
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:585
 #, elixir-autogen, elixir-format
 msgid "Metal"
 msgstr "金屬樂"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:461
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:538
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:472
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:549
 #, elixir-autogen, elixir-format
 msgid "Most played"
 msgstr "最多播放"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:576
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:587
 #, elixir-autogen, elixir-format
 msgid "News"
 msgstr "新聞"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:554
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:565
 #, elixir-autogen, elixir-format
 msgid "No station has that name."
 msgstr "沒有這個名稱的電台。"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:555
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:566
 #, elixir-autogen, elixir-format
 msgid "No station is on the air here right now."
 msgstr "目前這裡沒有電台正在播出。"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:570
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:581
 #, elixir-autogen, elixir-format
 msgid "Pop"
 msgstr "流行"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:575
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:586
 #, elixir-autogen, elixir-format
 msgid "Reggae"
 msgstr "雷鬼"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:244
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:255
 #, elixir-autogen, elixir-format
 msgid "Remove from favorites"
 msgstr "取消收藏"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:569
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:580
 #, elixir-autogen, elixir-format
 msgid "Rock"
 msgstr "搖滾"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:381
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:392
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr "搜尋"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:375
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:376
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:489
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:386
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:387
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:500
 #, elixir-autogen, elixir-format
 msgid "Search stations by name"
 msgstr "依名稱搜尋電台"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:547
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:558
 #, elixir-autogen, elixir-format
 msgid "Stations"
 msgstr "電台"
 
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:116
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:117
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:197
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:198
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:208
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:209
 #, elixir-autogen, elixir-format
 msgid "Stop"
 msgstr "停止"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:564
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:575
 #, elixir-autogen, elixir-format
 msgid "Synthwave"
 msgstr "合成器浪潮"
@@ -1182,7 +1187,7 @@ msgstr "合成器浪潮"
 msgid "The station directory is not answering. Try again in a moment."
 msgstr "電台目錄沒有回應,請稍後重試。"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:387
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:398
 #, elixir-autogen, elixir-format
 msgid "Tuning in…"
 msgstr "正在調頻…"
@@ -1200,8 +1205,8 @@ msgstr "音量"
 
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:96
 #: lib/retro_hex_chat_web/components/ui/media/hex_player.ex:97
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:187
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:188
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:198
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:199
 #, elixir-autogen, elixir-format
 msgctxt "radio"
 msgid "Play"
@@ -1213,7 +1218,7 @@ msgctxt "radio"
 msgid "Stopped"
 msgstr "已停止"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:552
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:563
 #, elixir-autogen, elixir-format
 msgid "No favorites yet. Press the star beside a station to keep it here."
 msgstr "還沒有收藏。按電台旁的星號即可收藏在這裡。"
@@ -1228,23 +1233,23 @@ msgstr "點擊可在頻譜和示波器之間切換"
 msgid "EQ"
 msgstr "EQ"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:479
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:490
 #, elixir-autogen, elixir-format
 msgid "FAV"
 msgstr "收藏"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:488
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:499
 #, elixir-autogen, elixir-format
 msgid "FIND"
 msgstr "搜尋"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:469
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:480
 #, elixir-autogen, elixir-format
 msgid "GENRE"
 msgstr "流派"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:439
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:470
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:450
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:481
 #, elixir-autogen, elixir-format
 msgid "Genres"
 msgstr "流派"
@@ -1259,29 +1264,29 @@ msgstr "列表"
 msgid "LIVE"
 msgstr "直播"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:207
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:208
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:218
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:219
 #, elixir-autogen, elixir-format
 msgid "Next station"
 msgstr "下一個電台"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:274
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:285
 #, elixir-autogen, elixir-format
 msgid "ON"
 msgstr "開"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:289
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:300
 #, elixir-autogen, elixir-format
 msgid "PRE"
 msgstr "前級"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:288
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:299
 #, elixir-autogen, elixir-format
 msgid "Preamp"
 msgstr "前置放大"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:175
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:176
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:186
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:187
 #, elixir-autogen, elixir-format
 msgid "Previous station"
 msgstr "上一個電台"
@@ -1291,12 +1296,12 @@ msgstr "上一個電台"
 msgid "SIM"
 msgstr "模擬"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:542
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:553
 #, elixir-autogen, elixir-format
 msgid "Search: %{text}"
 msgstr "搜尋: %{text}"
 
-#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:460
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:471
 #, elixir-autogen, elixir-format
 msgid "TOP"
 msgstr "熱門"
@@ -1323,7 +1328,7 @@ msgstr "暫停"
 msgid "Position"
 msgstr "位置"
 
-#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:197
+#: lib/retro_hex_chat_web/components/ui/ascii_art/ascii_art.ex:204
 #, elixir-autogen, elixir-format
 msgid "The drawing open in Hex Paint, two pixels to a character; a larger one is shrunk to fit one message."
 msgstr "在 Hex Paint 中開啟的繪圖,每個字元兩個像素;較大的繪圖會縮小以符合一則訊息。"
@@ -1332,3 +1337,13 @@ msgstr "在 Hex Paint 中開啟的繪圖,每個字元兩個像素;較大的繪�
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "DOS 命令提示字元"
+
+#: lib/retro_hex_chat_web/components/ui/program_sheet.ex:42
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:173
+#: lib/retro_hex_chat_web/components/ui/radio/radio.ex:174
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:335
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:346
+#, elixir-autogen, elixir-format
+msgid "About %{program}"
+msgstr "關於 %{program}"

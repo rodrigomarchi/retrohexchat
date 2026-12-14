@@ -17,6 +17,7 @@ defmodule RetroHexChatWeb.Components.UI.Paint do
   import RetroHexChatWeb.Components.UI.Inset
   import RetroHexChatWeb.Components.UI.Window, only: [window_status_bar_field: 1]
 
+  alias RetroHexChatWeb.Components.UI.ProgramSheet
   alias RetroHexChatWeb.Icons
 
   @root "#hex-paint"
@@ -40,6 +41,7 @@ defmodule RetroHexChatWeb.Components.UI.Paint do
         <:section id="file"><.file_items /></:section>
         <:section id="edit"><.edit_items /></:section>
         <:section id="view"><.view_items /></:section>
+        <:section id="help"><ProgramSheet.help_menu_items program="paint" /></:section>
       </.mobile_menu_drawer>
       <.mobile_menu_rail sections={sections()} />
 
@@ -55,6 +57,10 @@ defmodule RetroHexChatWeb.Components.UI.Paint do
         <:icon><Icons.icon_paint_zoom_in class="h-4 w-4" /></:icon>
         <.view_items />
       </.menu>
+      <.menu class="app-menu-bar__desktop-menu" label={dgettext("ui", "Help")}>
+        <:icon><Icons.icon_question class="h-4 w-4" /></:icon>
+        <ProgramSheet.help_menu_items program="paint" />
+      </.menu>
     </.menu_bar>
     """
   end
@@ -63,7 +69,8 @@ defmodule RetroHexChatWeb.Components.UI.Paint do
     [
       %{id: "file", label: dgettext("ui", "File"), icon_fn: :icon_folder},
       %{id: "edit", label: dgettext("ui", "Edit"), icon_fn: :icon_paint_undo},
-      %{id: "view", label: dgettext("ui", "View"), icon_fn: :icon_paint_zoom_in}
+      %{id: "view", label: dgettext("ui", "View"), icon_fn: :icon_paint_zoom_in},
+      %{id: "help", label: dgettext("ui", "Help"), icon_fn: :icon_question}
     ]
   end
 

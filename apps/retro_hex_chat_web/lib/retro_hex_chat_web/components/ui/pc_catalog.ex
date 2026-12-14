@@ -15,7 +15,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
 
   A content module may open a category's tab on a picture and a sentence
   (`category_feature/1`). The same window is a PC's public page
-  (`Site.Pages.Pc`): there, for a visitor, Open the PC leads to the sign-in
+  (`Site.Pages.ProgramPage`): there, for a visitor, Open the PC leads to the sign-in
   window in the same tab (`sign_in_path`) instead of the PC's own tab.
 
   The words every PC shares (Open the PC, Licenses, Back to…) live in the

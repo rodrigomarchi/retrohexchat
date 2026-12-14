@@ -702,6 +702,45 @@
         />
       </.desktop_window>
 
+      <%!-- The sheets of Hex Paint, ASCII Art and Hex Radio — server-managed:
+          what each program is, opened from its Help menu or its "?". --%>
+      <.desktop_window
+        :if={"paint-about" in @open_windows}
+        {WindowRegistry.attrs("paint-about")}
+        body_class="flex min-h-0 flex-col p-0"
+        data-testid="paint-about-window"
+      >
+        <.live_component
+          module={RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow}
+          id="paint-about-sheet"
+          program="paint"
+        />
+      </.desktop_window>
+      <.desktop_window
+        :if={"ascii-art-about" in @open_windows}
+        {WindowRegistry.attrs("ascii-art-about")}
+        body_class="flex min-h-0 flex-col p-0"
+        data-testid="ascii-art-about-window"
+      >
+        <.live_component
+          module={RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow}
+          id="ascii-art-about-sheet"
+          program="ascii-art"
+        />
+      </.desktop_window>
+      <.desktop_window
+        :if={"radio-about" in @open_windows}
+        {WindowRegistry.attrs("radio-about")}
+        body_class="flex min-h-0 flex-col p-0"
+        data-testid="radio-about-window"
+      >
+        <.live_component
+          module={RetroHexChatWeb.ChatLive.Components.ProgramSheetWindow}
+          id="radio-about-sheet"
+          program="radio"
+        />
+      </.desktop_window>
+
       <%!-- DOS Prompt — server-managed: what the PC is, and the link that
           opens it in a tab of its own. --%>
       <.desktop_window

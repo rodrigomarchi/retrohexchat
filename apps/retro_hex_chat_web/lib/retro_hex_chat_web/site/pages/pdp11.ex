@@ -1,20 +1,20 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Pc
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Pdp11 do
   @moduledoc """
   The public page of the PDP-11, the desktop's PC that runs Unix V5 and
   2.11BSD in the browser: the page a search for "PDP-11 emulator online" or
   "Unix V5 in the browser" should land on. Its window is the PC's own
-  (`ChatLive.Components.Pdp11Window`), built by `Site.Pages.Pc`; this says
+  (`ChatLive.Components.Pdp11Window`), built by `Site.Pages.ProgramPage`; this says
   only what is the PDP-11's.
   """
   use RetroHexChatWeb.Site.Page
 
   alias RetroHexChatWeb.ChatLive.Components.Pdp11Window
-  alias RetroHexChatWeb.Site.Pages.Pc
+  alias RetroHexChatWeb.Site.Pages.ProgramPage
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Pc.load(
+    ProgramPage.load(
       %{
         key: "pdp11",
         feature: :pdp11,

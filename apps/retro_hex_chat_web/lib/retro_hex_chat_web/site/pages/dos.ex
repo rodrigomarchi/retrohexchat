@@ -1,20 +1,20 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Pc
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Dos do
   @moduledoc """
   The public page of the DOS Prompt, the PC of the desktop that boots
   FreeDOS in the browser: the page a search for "DOS online" or "FreeDOS in
   the browser" should land on. Its window is the DOS Prompt's own
-  (`ChatLive.Components.DosWindow`), built by `Site.Pages.Pc`; this says only
+  (`ChatLive.Components.DosWindow`), built by `Site.Pages.ProgramPage`; this says only
   what is the DOS Prompt's.
   """
   use RetroHexChatWeb.Site.Page
 
   alias RetroHexChatWeb.ChatLive.Components.DosWindow
-  alias RetroHexChatWeb.Site.Pages.Pc
+  alias RetroHexChatWeb.Site.Pages.ProgramPage
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Pc.load(
+    ProgramPage.load(
       %{
         key: "dos",
         feature: :dos,

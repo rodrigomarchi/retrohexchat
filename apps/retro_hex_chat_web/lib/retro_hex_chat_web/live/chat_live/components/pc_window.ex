@@ -9,7 +9,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.PcWindow do
   and following it records a boot (`RetroHexChat.Pcs.boot/2`), which the
   PC's channel hears about.
 
-  The same island is the PC's public page (`Site.Pages.Pc`): there the
+  The same island is the PC's public page (`Site.Pages.ProgramPage`): there the
   parent sends `heading: "h1"`, and for a visitor a `sign_in_path` that Open
   the PC leads to instead of the PC's tab.
 
