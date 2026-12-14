@@ -1,7 +1,7 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
  * @flow PW1 [done] The home loads the desktop's small first-paint bundle, README.txt on the desk opens in place, and a desktop icon moves to another page without a page load
- * @flow PW2 [done] On a phone a page shows its one window on its first tab, and another tab brings another section to the screen, with no sideways scroll
+ * @flow PW2 [done] On a phone a page shows its one window on its first tab, and another tab, or its button in the first tab's contents, brings another section to the screen, with no sideways scroll
  * @flow PW3 [done] The Start menu reaches every page as windows of the desktop, and closing a page's last window hands the address back to the chat
  * @flow PW19 [done] The public pages declare an installable web app: a linked manifest whose icons and service worker are actually served
  * @flow PW45 [done] The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll
@@ -109,6 +109,17 @@ test.describe("Landing public pages", () => {
       ),
     ).toBe(true);
     await shot(page, "landing-mobile-second-tab");
+
+    // The first tab lists the others: a button there opens its tab.
+    await openSiteTab(page, "intro");
+    await expect(page.getByTestId("site-tabs-contents")).toBeInViewport();
+    await shot(
+      page.getByTestId("site-tab-panel-intro"),
+      "landing-mobile-contents",
+    );
+    await page.getByTestId("site-tabs-contents-bots").click();
+    await expect(page.getByTestId("site-tab-panel-bots")).toBeVisible();
+    await expect(intro).toBeHidden();
 
     expect(failures).toEqual([]);
   });

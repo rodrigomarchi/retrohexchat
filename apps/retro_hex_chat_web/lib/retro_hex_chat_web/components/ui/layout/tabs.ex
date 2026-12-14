@@ -135,14 +135,18 @@ defmodule RetroHexChatWeb.Components.UI.Tabs do
     """
   end
 
-  # Set selected tab to active
-  # show appropriate tab content (uses hidden class instead of inline style
-  # so initial server-rendered state survives LiveView re-renders). The
-  # default tab's state is also rendered by the server (`tabs_trigger`,
-  # `tabs_content`): a window opened after the page loaded is built off the
-  # document and put in place afterwards, and this mount command does not
-  # reach it.
-  defp show_tab(root, value) do
+  @doc """
+  Brings the tab `value` of the tabs `root` forward, as clicking it does: a
+  control elsewhere in the window can open a tab with it.
+
+  The panels are shown and hidden with the `hidden` class rather than an
+  inline style, so the state survives LiveView re-renders. The default tab's
+  state is also rendered by the server (`tabs_trigger`, `tabs_content`): a
+  window opened after the page loaded is built off the document and put in
+  place afterwards, and the mount command does not reach it.
+  """
+  @spec show_tab(String.t(), String.t()) :: JS.t()
+  def show_tab(root, value) do
     %JS{}
     |> JS.set_attribute({"data-state", ""}, to: "##{root} .tabs-trigger[data-state=active]")
     |> JS.set_attribute({"data-state", "active"},

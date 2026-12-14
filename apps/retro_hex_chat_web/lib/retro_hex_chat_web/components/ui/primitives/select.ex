@@ -223,14 +223,12 @@ defmodule RetroHexChatWeb.Components.UI.Select do
     """
   end
 
+  # The list hides at once: a delayed `hidden` would land after a quick reopen
+  # and leave the select open with its list out of sight.
   defp hide_select(id) do
     %JS{}
     |> JS.pop_focus()
-    |> JS.add_class("hidden",
-      transition: "ease-out",
-      to: "##{id}[data-state=open] .select-content",
-      time: 150
-    )
+    |> JS.add_class("hidden", to: "##{id}[data-state=open] .select-content")
     |> JS.set_attribute({"data-state", "closed"}, to: "##{id}")
   end
 
@@ -247,11 +245,7 @@ defmodule RetroHexChatWeb.Components.UI.Select do
   # show or hide select
   defp toggle_select(id) do
     %JS{}
-    |> JS.add_class("hidden",
-      transition: "ease-out",
-      to: "##{id}[data-state=open] .select-content",
-      time: 150
-    )
+    |> JS.add_class("hidden", to: "##{id}[data-state=open] .select-content")
     # show if closed
     |> JS.remove_class("hidden", to: "##{id}[data-state=closed] .select-content")
     |> JS.toggle_attribute({"data-state", "open", "closed"}, to: "##{id}")

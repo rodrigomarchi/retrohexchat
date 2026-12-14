@@ -3,7 +3,8 @@ defmodule RetroHexChatWeb.Site.TabbedPagesTest do
   The pages of the site with no program window behind them are one window
   with a tab per section (`Site.Window.tabbed/2`): the window a reader meets
   over the chat, the page's one `h1` on the tab it opens on, and every section
-  in the HTML a search engine reads.
+  in the HTML a search engine reads. The first tab lists the others, each a
+  button that opens its tab.
   """
   use RetroHexChatWeb.ConnCase, async: true
 
@@ -56,6 +57,18 @@ defmodule RetroHexChatWeb.Site.TabbedPagesTest do
       assert [_h1] = Floki.find(document, "h1")
       [first | _rest] = @sections
       assert [_h1] = Floki.find(document, ~s([data-testid="site-tab-panel-#{first}"] h1))
+    end
+
+    test "#{@path} lists its other tabs under the intro, a button each", %{conn: conn} do
+      [first | rest] = @sections
+
+      assert Enum.map(rest, &"site-tabs-contents-#{&1}") ==
+               conn
+               |> document(@path)
+               |> Floki.find(
+                 ~s([data-testid="site-tab-panel-#{first}"] [data-testid="site-tabs-contents"] button)
+               )
+               |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
     end
   end
 end

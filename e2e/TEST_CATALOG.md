@@ -955,7 +955,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | # | Flow | Spec file | Status |
 | --- | --- | --- | --- |
 | PW1 | The home loads the desktop's small first-paint bundle, README.txt on the desk opens in place, and a desktop icon moves to another page without a page load | `tests/landing-public.spec.ts` | done |
-| PW2 | On a phone a page shows its one window on its first tab, and another tab brings another section to the screen, with no sideways scroll | `tests/landing-public.spec.ts` | done |
+| PW2 | On a phone a page shows its one window on its first tab, and another tab, or its button in the first tab's contents, brings another section to the screen, with no sideways scroll | `tests/landing-public.spec.ts` | done |
 | PW3 | The Start menu reaches every page as windows of the desktop, and closing a page's last window hands the address back to the chat | `tests/landing-public.spec.ts` | done |
 | PW4 | Help wears the phone chrome of a window with a menu bar; the sign-in window carries no menu bar | `tests/shell-chrome-parity.spec.ts` | done |
 | PW5 | A rail button opens the shared drawer on its own section | `tests/shell-chrome-parity.spec.ts` | done |

@@ -184,7 +184,9 @@ A page with no program window behind it keeps declaring its sections as
 `Site.Window`s and hands them to **`Window.tabbed/2`**: one window, a tab per
 section, each drawn by its own body (`Components.UI.Site.TabbedPage`), the
 intro — with the page's `h1` — the tab it opens on. Its tabs switch in the
-browser; every section is in the first HTML. `/games` is built this way, and
+browser; every section is in the first HTML. Under the intro, a **Contents**
+list names the other tabs, a button each that opens its tab (`Tabs.show_tab/2`).
+`/games` is built this way, and
 an Arcade game's page keeps the games beside it as the last tab of its home.
 
 To move a page onto its program's window:

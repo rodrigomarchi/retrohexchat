@@ -12,6 +12,7 @@ defmodule RetroHexChatWeb.Components.UI.Site.TabbedPage do
   """
   use RetroHexChatWeb.Component
 
+  import RetroHexChatWeb.Components.UI.Button
   import RetroHexChatWeb.Components.UI.Tabs
 
   alias RetroHexChatWeb.Site.Window
@@ -55,10 +56,47 @@ defmodule RetroHexChatWeb.Components.UI.Site.TabbedPage do
             data-testid={"site-tab-panel-#{section.id}"}
           >
             {section.body.(Window.body_assigns(section, @page))}
+            <.contents
+              :if={section == hd(@sections)}
+              tabs_id={@tabs_id}
+              sections={tl(@sections)}
+            />
           </.tabs_content>
         </div>
       </.tabs>
     </div>
+    """
+  end
+
+  attr :tabs_id, :string, required: true
+  attr :sections, :list, required: true
+
+  # Under the intro, the page's other tabs as buttons, each opening its
+  # tab: what the window holds, seen from where it opens.
+  defp contents(assigns) do
+    ~H"""
+    <nav
+      :if={@sections != []}
+      class="mt-retro-12"
+      aria-label={dgettext("help", "Contents")}
+      data-testid="site-tabs-contents"
+    >
+      <p class="mb-retro-6 text-sm font-bold">{dgettext("help", "Contents")}</p>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-retro-4">
+        <li :for={section <- @sections}>
+          <.button
+            type="button"
+            variant="secondary"
+            class="h-full min-h-9 w-full justify-start whitespace-normal py-retro-4 text-left"
+            phx-click={show_tab(@tabs_id, section.id)}
+            data-testid={"site-tabs-contents-#{section.id}"}
+          >
+            <:icon>{Window.icon(section)}</:icon>
+            {Window.label(section)}
+          </.button>
+        </li>
+      </ul>
+    </nav>
     """
   end
 
