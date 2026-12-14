@@ -910,3 +910,138 @@ msgstr "Juegos de dos jugadores · Sincronización en tiempo real · Directo"
 #, elixir-autogen, elixir-format
 msgid "· never sees calls or files"
 msgstr "· nunca ve llamadas ni archivos"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:280
+#, elixir-autogen, elixir-format
+msgid "Everything stays on your server."
+msgstr "Todo se queda en tu servidor."
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:45
+#, elixir-autogen, elixir-format
+msgid "Four steps: point your domain at the server, get the code, write the settings with one command, start it — and your chat is live"
+msgstr "Cuatro pasos: apunta tu dominio al servidor, obtén el código, escribe los ajustes con un solo comando, inícialo, y tu chat estará en vivo"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:22
+#, elixir-autogen, elixir-format
+msgid "Get the code"
+msgstr "Obtén el código"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:177
+#, elixir-autogen, elixir-format
+msgid "HTTPS certificate, renewed by itself"
+msgstr "Certificado HTTPS, renovado automáticamente"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:44
+#, elixir-autogen, elixir-format
+msgid "How your own server works"
+msgstr "Cómo funciona tu propio servidor"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:23
+#, elixir-autogen, elixir-format
+msgid "How your own server works: people open your address over HTTPS; on the server, Caddy passes the chat and the files on, the chat keeps accounts and messages in its database, and calls go straight to the chat"
+msgstr "Cómo funciona tu propio servidor: las personas abren tu dirección por HTTPS; en el servidor, Caddy reenvía el chat y los archivos, el chat guarda las cuentas y los mensajes en su base de datos, y las llamadas van directamente al chat"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:283
+#, elixir-autogen, elixir-format
+msgid "One command starts all four parts."
+msgstr "Un solo comando inicia las cuatro partes."
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:18
+#, elixir-autogen, elixir-format
+msgid "Point your domain"
+msgstr "Apunta tu dominio"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:65
+#, elixir-autogen, elixir-format
+msgid "Setup: your own chat in four steps"
+msgstr "Configuración: tu propio chat en cuatro pasos"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:31
+#, elixir-autogen, elixir-format
+msgid "Start it"
+msgstr "Inícialo"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:25
+#, elixir-autogen, elixir-format
+msgid "Write the settings"
+msgstr "Escribe los ajustes"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:163
+#, elixir-autogen, elixir-format
+msgid "Your chat is live"
+msgstr "Tu chat está en vivo"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:57
+#, elixir-autogen, elixir-format
+msgid "Your community"
+msgstr "Tu comunidad"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:158
+#, elixir-autogen, elixir-format
+msgid "Your server (Docker)"
+msgstr "Tu servidor (Docker)"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:233
+#, elixir-autogen, elixir-format
+msgid "accounts, messages"
+msgstr "cuentas, mensajes"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:19
+#, elixir-autogen, elixir-format
+msgid "at the server"
+msgstr "en el servidor"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:141
+#, elixir-autogen, elixir-format
+msgid "calls and conferences (UDP)"
+msgstr "llamadas y conferencias (UDP)"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:203
+#, elixir-autogen, elixir-format
+msgid "calls, games"
+msgstr "llamadas, juegos"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:200
+#, elixir-autogen, elixir-format
+msgid "channels"
+msgstr "canales"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:74
+#, elixir-autogen, elixir-format
+msgid "computer"
+msgstr "computadora"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:32
+#, elixir-autogen, elixir-format
+msgid "docker compose up"
+msgstr "docker compose up"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:259
+#, elixir-autogen, elixir-format
+msgid "files and pictures"
+msgstr "archivos e imágenes"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:22
+#, elixir-autogen, elixir-format
+msgid "git clone"
+msgstr "git clone"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:26
+#, elixir-autogen, elixir-format
+msgid "one command"
+msgstr "un solo comando"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:91
+#, elixir-autogen, elixir-format
+msgid "phone"
+msgstr "móvil"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:206
+#, elixir-autogen, elixir-format
+msgid "spaces"
+msgstr "espacios"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:121
+#, elixir-autogen, elixir-format
+msgid "your address"
+msgstr "tu dirección"

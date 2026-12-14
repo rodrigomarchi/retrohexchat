@@ -1,0 +1,73 @@
+<.section_heading>{dgettext("landing", "The usual problems")}</.section_heading>
+
+<div class="space-y-3">
+  <.dialog_section
+    legend={dgettext("landing", "The site does not open, or HTTPS fails")}
+    description={
+      dgettext(
+        "landing",
+        "The certificate needs the domain's DNS pointing at the server and ports 80 and 443 open. Caddy's log says what failed."
+      )
+    }
+  >
+    <:icon><Icons.icon_lock class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={["docker compose -f docker-compose.prod.yml logs caddy"]}
+    />
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Calls or conferences do not connect")}
+    description={
+      dgettext(
+        "landing",
+        "Check that TURN_RELAY_IP and SFU_PUBLIC_IP are the server's public IP, and that the UDP ports of the Requirements tab are open in every firewall, the provider's included."
+      )
+    }
+  >
+    <:icon><Icons.icon_p2p class="w-4 h-4" /></:icon>
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Files do not upload")}
+    description={
+      dgettext(
+        "landing",
+        "Files go to the storage service through your domain. Check that it is running and read its log."
+      )
+    }
+  >
+    <:icon><Icons.icon_file_send class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={[
+        "docker compose -f docker-compose.prod.yml ps",
+        "docker compose -f docker-compose.prod.yml logs storage"
+      ]}
+    />
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Anything else")}
+    description={
+      dgettext(
+        "landing",
+        "The chat's own log names the error. Ask in the issues of the repository, with the log attached."
+      )
+    }
+  >
+    <:icon><Icons.icon_warning class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={["docker compose -f docker-compose.prod.yml logs --tail 200 app"]}
+    />
+  </.dialog_section>
+</div>
+
+<p class="text-sm mt-3">
+  <a href={@repository <> "/issues"} target="_blank" rel="noopener" class="underline">
+    {dgettext("landing", "Open an issue on GitHub")}
+  </a>
+  · <.page_link page={:faq}>{dgettext("landing", "Frequently asked questions")}</.page_link>
+</p>

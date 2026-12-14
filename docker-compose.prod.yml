@@ -1,22 +1,99 @@
+# RetroHexChat on a server of your own: the app, its database, the bucket for
+# files and pictures, and Caddy for HTTPS — the only service the internet sees
+# besides the UDP ports of calls.
+#
+#   cp deploy/selfhost/env.example .env    # then fill it in
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Full guide: docs/guide/self-hosting.md
+
+name: retrohexchat
+
 services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: retrohexchat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: retrohexchat
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retrohexchat"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Files sent in the chat and cached link pictures. The browser reaches the
+  # bucket through Caddy, at https://PHX_HOST/<bucket>/...
+  storage:
+    image: dxflrs/garage:v2.3.0
+    restart: unless-stopped
+    command: /garage server --single-node --default-bucket
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?set GARAGE_RPC_SECRET in .env}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?set GARAGE_ADMIN_TOKEN in .env}
+      GARAGE_DEFAULT_ACCESS_KEY: ${CHAT_UPLOAD_S3_ACCESS_KEY_ID:?set CHAT_UPLOAD_S3_ACCESS_KEY_ID in .env}
+      GARAGE_DEFAULT_SECRET_KEY: ${CHAT_UPLOAD_S3_SECRET_ACCESS_KEY:?set CHAT_UPLOAD_S3_SECRET_ACCESS_KEY in .env}
+      GARAGE_DEFAULT_BUCKET: ${CHAT_UPLOAD_S3_BUCKET:-retrohexchat-uploads}
+    volumes:
+      - ./deploy/selfhost/garage.toml:/etc/garage.toml:ro
+      - storage_meta:/var/lib/garage/meta
+      - storage_data:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
+    image: retrohexchat:latest
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: ecto://retrohexchat:${POSTGRES_PASSWORD}@db/retrohexchat
+      PORT: "4000"
+      CHAT_UPLOAD_S3_ENDPOINT: http://storage:3900
+      CHAT_UPLOAD_S3_PUBLIC_ENDPOINT: https://${PHX_HOST}
+      CHAT_UPLOAD_S3_REGION: garage
+      # Monitoring that only exists on retrohexchat.app's own servers.
+      SFU_ICE_PORT_RANGE: ${SFU_PORT_MIN:-50000}-${SFU_PORT_MAX:-50100}
+      OTEL_TRACES_EXPORTER: none
+      FARO_ENABLED: "false"
     ports:
       - "3478:3478/udp"
       - "49152-49651:49152-49651/udp"
+      - "${SFU_PORT_MIN:-50000}-${SFU_PORT_MAX:-50100}:${SFU_PORT_MIN:-50000}-${SFU_PORT_MAX:-50100}/udp"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
     environment:
-      - DATABASE_URL=${DATABASE_URL}
-      - SECRET_KEY_BASE=${SECRET_KEY_BASE}
-      - PHX_HOST=${PHX_HOST}
-      - PORT=${PORT:-4000}
-      - TURN_RELAY_PORT_MIN=49152
-      - TURN_RELAY_PORT_MAX=49651
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:${PORT:-4000}/api/healthz || exit 1"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
+      PHX_HOST: ${PHX_HOST:?set PHX_HOST in .env}
+      CHAT_UPLOAD_S3_BUCKET: ${CHAT_UPLOAD_S3_BUCKET:-retrohexchat-uploads}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/selfhost/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  storage_meta:
+  storage_data:
+  caddy_data:
+  caddy_config:

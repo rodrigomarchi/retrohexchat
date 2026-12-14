@@ -1,6 +1,11 @@
 defmodule RetroHexChat.Chat.Attachments.S3Storage do
   @moduledoc """
   S3-compatible implementation for chat attachment object storage.
+
+  The server reads and writes the bucket at the configured endpoint; the
+  addresses it signs for the browser use the public endpoint instead, when
+  one is set (`:chat_uploads, :public_endpoint`), so a bucket reached
+  privately by the server can still be reached by the reader.
   """
 
   @behaviour RetroHexChat.Chat.Attachments.Storage
@@ -38,7 +43,7 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
     content_type = Keyword.get(opts, :content_type, "application/octet-stream")
     headers = [{"content-type", content_type}]
 
-    ExAws.S3.presigned_url(ExAws.Config.new(:s3), :put, bucket, key,
+    ExAws.S3.presigned_url(browser_config(), :put, bucket, key,
       expires_in: expires_in,
       headers: headers
     )
@@ -52,7 +57,16 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
   def presigned_get_url(bucket, key, opts) do
     expires_in = Keyword.get(opts, :expires_in, 300)
 
-    ExAws.S3.presigned_url(ExAws.Config.new(:s3), :get, bucket, key, expires_in: expires_in)
+    ExAws.S3.presigned_url(browser_config(), :get, bucket, key, expires_in: expires_in)
+  end
+
+  @doc "The S3 configuration the addresses signed for a browser are built from."
+  @spec browser_config() :: map()
+  def browser_config do
+    case Application.get_env(:retro_hex_chat, :chat_uploads, [])[:public_endpoint] do
+      %{scheme: _, host: _, port: _} = endpoint -> ExAws.Config.new(:s3, Map.to_list(endpoint))
+      _none -> ExAws.Config.new(:s3)
+    end
   end
 
   defp encode_headers(headers) do

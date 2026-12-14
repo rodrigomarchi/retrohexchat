@@ -11,18 +11,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 
-#: lib/retro_hex_chat_web/components/ui/landing/landing_mockups.ex:140
-#, elixir-autogen, elixir-format
-msgid "$ make server\n[info] Running RetroHexChatWeb.Endpoint at http://localhost:4000"
-msgstr ""
-"$ make server\n"
-"[info] A executar o RetroHexChatWeb.Endpoint em http://localhost:4000"
-
-#: lib/retro_hex_chat_web/components/ui/landing/landing_mockups.ex:139
-#, elixir-autogen, elixir-format
-msgid "$ make setup"
-msgstr "$ make setup"
-
 #: lib/retro_hex_chat_web/site/pages/community/support_the_project.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "⭐ Star the repository"
@@ -52,21 +40,6 @@ msgstr "📢 Partilhar com amigos"
 #, elixir-autogen, elixir-format
 msgid "“Your data. Your rules. Nobody in between.”"
 msgstr "“Os teus dados. As tuas regras. Ninguém pelo meio.”"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "— Version 1.17+"
-msgstr "— Versão 1.17+"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "— Version 16+"
-msgstr "— Versão 16+"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "— Version 20+"
-msgstr "— Versão 20+"
 
 #: lib/retro_hex_chat_web/site/pages/features/built_in_help.html.heex:9
 #, elixir-autogen, elixir-format
@@ -139,11 +112,6 @@ msgstr "Construído com tecnologia de hoje."
 msgid "Built-in Help"
 msgstr "Ajuda incorporada"
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:27
-#, elixir-autogen, elixir-format
-msgid "C:\\SETUP\\install_server.exe"
-msgstr "C:\\SETUP\\install_server.exe"
-
 #: lib/retro_hex_chat_web/site/pages/index.ex:48
 #, elixir-autogen, elixir-format
 msgid "C:\\TRUTH\\"
@@ -178,11 +146,6 @@ msgstr "Os canais são salas de chat."
 #, elixir-autogen, elixir-format
 msgid "Check out our contributing guide on GitHub! We accept code, documentation, translation, design, testing, and bug reports. Issues marked “good first issue” are a great place to start."
 msgstr "Consulta o nosso guia de contribuição no GitHub! Aceitamos código, documentação, tradução, design, testes e relatórios de erros. As questões marcadas como “good first issue” são um ótimo ponto de partida."
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:54
-#, elixir-autogen, elixir-format
-msgid "Clone, setup, and run your own Retro Hex Chat server in three simple steps. System requirements and getting started guide."
-msgstr "Clona, configura e executa o teu próprio servidor Retro Hex Chat em três passos simples. Requisitos do sistema e guia de introdução."
 
 #: lib/retro_hex_chat_web/public_pages.ex:118
 #: lib/retro_hex_chat_web/site/about.html.heex:74
@@ -248,11 +211,6 @@ msgstr "Funciona no telemóvel?"
 #, elixir-autogen, elixir-format
 msgid "Each nickname can only have"
 msgstr "Cada alcunha só pode ter"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Elixir"
-msgstr "Elixir"
 
 #: lib/retro_hex_chat_web/site/pages/community.ex:46
 #, elixir-autogen, elixir-format
@@ -390,26 +348,16 @@ msgid "IRC Commands"
 msgstr "Comandos IRC"
 
 #: lib/retro_hex_chat_web/public_pages.ex:117
-#: lib/retro_hex_chat_web/site/pages/install.ex:16
-#: lib/retro_hex_chat_web/site/pages/install.ex:49
+#: lib/retro_hex_chat_web/site/pages/install.ex:43
+#: lib/retro_hex_chat_web/site/pages/install.ex:107
 #, elixir-autogen, elixir-format
 msgid "Install"
 msgstr "Instalar"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:52
-#, elixir-autogen, elixir-format
-msgid "Install Retro Hex Chat — Three steps to your own server"
-msgstr "Instalar o Retro Hex Chat — Três passos para o teu próprio servidor"
 
 #: lib/retro_hex_chat_web/site/pages/index/the_solution.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Install on your own hardware or a $5/month VPS."
 msgstr "Instale em seu próprio hardware ou em um VPS de $5/month."
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:32
-#, elixir-autogen, elixir-format
-msgid "Installation complete"
-msgstr "Instalação concluída"
 
 #: lib/retro_hex_chat_web/site/pages/features/multiplayer_games.html.heex:36
 #, elixir-autogen, elixir-format
@@ -521,11 +469,6 @@ msgstr "Não há lixo aqui."
 msgid "No warning. No appeal. No backup."
 msgstr "Sem aviso. Sem recurso. Sem cópia de segurança."
 
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:16
-#, elixir-autogen, elixir-format
-msgid "Node.js"
-msgstr "Node.js"
-
 #: lib/retro_hex_chat_web/site/pages/faq.ex:67
 #, elixir-autogen, elixir-format
 msgid "Not necessarily! You can create an account on any public server. Running your own server is for those who want total control."
@@ -592,7 +535,6 @@ msgid "Pong"
 msgstr "Pong"
 
 #: lib/retro_hex_chat_web/site/pages/community.ex:48
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "PostgreSQL"
 msgstr "PostgreSQL"
@@ -658,11 +600,6 @@ msgstr "Limitação de ritmo, proteção contra flood e filtros de palavras."
 msgid "Ready"
 msgstr "Pronto"
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:41
-#, elixir-autogen, elixir-format
-msgid "Ready to install"
-msgstr "Pronto para instalar"
-
 #: lib/retro_hex_chat_web/site/pages/community.ex:51
 #, elixir-autogen, elixir-format
 msgid "Real-time"
@@ -693,7 +630,7 @@ msgstr "Sincronização em tempo real através do WebRTC DataChannel"
 msgid "Repository:"
 msgstr "Repositório:"
 
-#: lib/retro_hex_chat_web/components/ui/site/section.ex:86
+#: lib/retro_hex_chat_web/components/ui/site/section.ex:104
 #, elixir-autogen, elixir-format
 msgid "Retro Hex Chat"
 msgstr "Conversa Retro Hex"
@@ -753,21 +690,6 @@ msgstr "O Slack cobra por mensagens que já enviaste."
 msgid "Star Duel"
 msgstr "Duelo de estrelas"
 
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:8
-#, elixir-autogen, elixir-format
-msgid "Step 1 — Clone"
-msgstr "Passo 1 — Clonar"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "Step 2 — Setup"
-msgstr "Passo 2 — Configuração"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:28
-#, elixir-autogen, elixir-format
-msgid "Step 3 — Run"
-msgstr "Passo 3 — Executar"
-
 #: lib/retro_hex_chat_web/site/about.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Support"
@@ -782,11 +704,6 @@ msgstr "Apoia diretamente no GitHub com patrocínio mensal ou único."
 #, elixir-autogen, elixir-format
 msgid "Support the Project"
 msgstr "Apoiar o Projeto"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:36
-#, elixir-autogen, elixir-format
-msgid "System Requirements"
-msgstr "Requisitos do sistema"
 
 #: lib/retro_hex_chat_web/site/pages/index/the_solution.html.heex:2
 #, elixir-autogen, elixir-format
@@ -868,11 +785,6 @@ msgstr "Chamadas de vídeo com alternância de câmara e PiP"
 #, elixir-autogen, elixir-format
 msgid "Voice call mockup"
 msgstr "Mockup de chamada de voz"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Want your own server? Three steps."
-msgstr "Queres o teu próprio servidor? Três passos."
 
 #: lib/retro_hex_chat_web/site/pages/features/real_time_chat.html.heex:9
 #, elixir-autogen, elixir-format
@@ -1018,19 +930,10 @@ msgid "Feature overview"
 msgstr "Visão geral das funcionalidades"
 
 #: lib/retro_hex_chat_web/site/pages/faq.ex:202
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Frequently asked questions"
 msgstr "Perguntas frequentes"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:15
-#, elixir-autogen, elixir-format
-msgid "Install Retro Hex Chat"
-msgstr "Instalar o Retro Hex Chat"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:23
-#, elixir-autogen, elixir-format
-msgid "Installation guide"
-msgstr "Guia de instalação"
 
 #: lib/retro_hex_chat_web/site/about.html.heex:126
 #, elixir-autogen, elixir-format
@@ -1056,11 +959,6 @@ msgstr "Funcionalidades do Retro Hex Chat"
 #, elixir-autogen, elixir-format
 msgid "Retro Hex Chat is MIT-licensed open source software. Follow the repository, contribute code or translations, report issues, or sponsor continued development."
 msgstr "O Retro Hex Chat é software de código aberto com licença MIT. Siga o repositório, contribua com código ou traduções, comunique problemas ou patrocine o desenvolvimento contínuo."
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:19
-#, elixir-autogen, elixir-format
-msgid "Set up your own Retro Hex Chat server from source. Clone the repository, run the setup task, start Phoenix, and keep control of your community data."
-msgstr "Configure o seu próprio servidor Retro Hex Chat a partir do código-fonte. Clone o repositório, execute a tarefa de configuração, inicie o Phoenix e mantenha o controlo dos dados da sua comunidade."
 
 #: lib/retro_hex_chat_web/site/pages/features/multiplayer_games.html.heex:46
 #, elixir-autogen, elixir-format
@@ -1101,7 +999,7 @@ msgstr "Jogos"
 #: lib/retro_hex_chat_web/site/pages/game.ex:66
 #: lib/retro_hex_chat_web/site/pages/games.ex:42
 #: lib/retro_hex_chat_web/site/pages/guides.ex:89
-#: lib/retro_hex_chat_web/site/pages/install.ex:48
+#: lib/retro_hex_chat_web/site/pages/install.ex:106
 #: lib/retro_hex_chat_web/site/pages/privacy.ex:75
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:88
 #, elixir-autogen, elixir-format
@@ -1122,13 +1020,6 @@ msgstr "50+ comandos"
 #, elixir-autogen, elixir-format
 msgid "8 questions"
 msgstr "8 perguntas"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:34
-#, elixir-autogen, elixir-format
-msgid "A $5/month VPS handles a small server; conferences need reachable UDP media ports."
-msgstr ""
-"A $5/month O VPS lida com um servidor pequeno; as conferências precisam de "
-"portas de mídia UDP acessíveis."
 
 #: lib/retro_hex_chat_web/site/pages/faq.ex:54
 #, elixir-autogen, elixir-format
@@ -1189,11 +1080,6 @@ msgstr "Escolha um avatar antes de entrar no mapa partilhado"
 #, elixir-autogen, elixir-format
 msgid "Conference"
 msgstr "Conferência"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Conference media"
-msgstr "Multimédia da conferência"
 
 #: lib/retro_hex_chat_web/site/pages/features/channel_conferences.html.heex:28
 #, elixir-autogen, elixir-format
@@ -1443,11 +1329,6 @@ msgstr "Os teus dados ficam na tua base de dados PostgreSQL. Com cópias de segu
 msgid "Your server. Your conversations. Your rooms, calls, and spaces."
 msgstr "O teu servidor. As tuas conversas. As tuas salas, chamadas e espaços."
 
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:27
-#, elixir-autogen, elixir-format
-msgid "— Open the SFU UDP port range 50000–50100 for channel conferences"
-msgstr "— Abre o intervalo de portas UDP do SFU 50000–50100 para conferências de canal"
-
 #: lib/retro_hex_chat_web/site/pages/features/channel_conferences.html.heex:7
 #: lib/retro_hex_chat_web/site/pages/index/three_ways_to_be_together.html.heex:65
 #, elixir-autogen, elixir-format
@@ -1480,15 +1361,10 @@ msgstr "Diagrama do espaço de conversa persistente"
 msgid "Space renders that same conversation as a live map: avatars move, messages bubble in-world, and the channel or DM stays the source of truth."
 msgstr "O Espaço apresenta essa mesma conversa como um mapa ao vivo: os avatares movem-se, as mensagens surgem em balões no mundo, e o canal ou a mensagem direta continua a ser a fonte de verdade."
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:39
+#: lib/retro_hex_chat_web/site/pages/install.ex:61
 #, elixir-autogen, elixir-format
 msgid "Requirements"
 msgstr "Requisitos"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:30
-#, elixir-autogen, elixir-format
-msgid "Setup"
-msgstr "Configuração"
 
 #: lib/retro_hex_chat_web/site/pages/index.ex:69
 #, elixir-autogen, elixir-format
@@ -3276,3 +3152,531 @@ msgstr "%{channel} é um canal público no RetroHexChat, uma conversa retro no n
 #, elixir-autogen, elixir-format
 msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
 msgstr "%{channel} é o canal de %{game} no RetroHexChat, uma conversa retro no navegador. Lê-o em direto, sem conta; escolhe uma alcunha para conversar e jogar."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "A PostgreSQL 16 database"
+msgstr "Uma base de dados PostgreSQL 16"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "A computer that is always on the internet, rented from a hosting company (a VPS) for a few dollars a month. Linux with 2 CPU cores, 2 GB of memory and 20 GB of disk handles a small community; building the program needs 4 GB of memory, or a swap file."
+msgstr "Um computador sempre ligado à internet, alugado a uma empresa de alojamento (um VPS) por alguns euros por mês. Linux com 2 núcleos de CPU, 2 GB de memória e 20 GB de disco chega para uma pequena comunidade; construir o programa requer 4 GB de memória, ou um ficheiro de swap."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "A proxy or load balancer that ends HTTPS, passes WebSockets through and says so in the X-Forwarded-Proto header."
+msgstr "Um proxy ou balanceador de carga que termina o HTTPS, deixa passar os WebSockets e o indica no cabeçalho X-Forwarded-Proto."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:64
+#, elixir-autogen, elixir-format
+msgid "A small server is enough"
+msgstr "Um servidor pequeno chega"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Anything else"
+msgstr "Qualquer outra coisa"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Audio and video conferences for a whole channel, on the server's own SFU."
+msgstr "Conferências de áudio e vídeo para um canal inteiro, no SFU do próprio servidor."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:99
+#, elixir-autogen, elixir-format
+msgid "Audio and video of channel conferences"
+msgstr "Áudio e vídeo das conferências do canal"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Backing up"
+msgstr "Cópias de segurança"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Calls and conferences need the UDP ports of the Requirements tab reaching the program. Where a platform has no UDP, the chat works and calls do not."
+msgstr "As chamadas e as conferências precisam que as portas UDP do separador Requisitos cheguem ao programa. Onde uma plataforma não tem UDP, a conversa funciona e as chamadas não."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Calls or conferences do not connect"
+msgstr "As chamadas ou conferências não ligam"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "Channels, private messages, modes, bans and the NickServ and ChanServ services, as an IRC user expects them."
+msgstr "Canais, mensagens privadas, modos, banimentos e os serviços NickServ e ChanServ, tal como um utilizador de IRC espera."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Check that TURN_RELAY_IP and SFU_PUBLIC_IP are the server's public IP, and that the UDP ports of the Requirements tab are open in every firewall, the provider's included."
+msgstr "Confirme que TURN_RELAY_IP e SFU_PUBLIC_IP são o IP público do servidor e que as portas UDP do separador Requisitos estão abertas em todas as firewalls, incluindo a do fornecedor."
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Clone the repository on the server."
+msgstr "Clone o repositório no servidor."
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:39
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:58
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:74
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:15
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:43
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:62
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:10
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:23
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Commands"
+msgstr "Comandos"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "Connecting P2P calls (TURN)"
+msgstr "A ligar chamadas P2P (TURN)"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "DNS record"
+msgstr "Registo DNS"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:92
+#, elixir-autogen, elixir-format
+msgid "Docker Compose is one way, not the only one"
+msgstr "O Docker Compose é uma forma, não a única"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Docker Compose is the easiest way and the one this page walks through, but Retro Hex Chat is an ordinary web application. Kubernetes, Fly.io, AWS ECS, Ansible, Terraform, DeployEx or a plain server with systemd all work, as long as these pieces are in place:"
+msgstr "O Docker Compose é a forma mais fácil e a que esta página percorre, mas o Retro Hex Chat é uma aplicação web normal. Kubernetes, Fly.io, AWS ECS, Ansible, Terraform, DeployEx ou um servidor simples com systemd funcionam todos, desde que estas peças estejam presentes:"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Docker builds the program and starts the chat, the database, the file storage and HTTPS. The first build takes several minutes."
+msgstr "O Docker constrói o programa e arranca a conversa, a base de dados, o armazenamento de ficheiros e o HTTPS. A primeira construção demora vários minutos."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Docker, a free program that installs and runs everything for you, and Git, which downloads the code. Most hosting companies offer servers with Docker ready."
+msgstr "O Docker, um programa gratuito que instala e executa tudo por si, e o Git, que transfere o código. A maioria das empresas de alojamento oferece servidores com o Docker já pronto."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "Domínio"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "Every setting, with what it does, is in the self-hosting guide on GitHub:"
+msgstr "Todas as definições, com o que fazem, estão no guia de alojamento próprio no GitHub:"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:79
+#, elixir-autogen, elixir-format
+msgid "Every variable and how the pieces connect are in the self-hosting guide on GitHub:"
+msgstr "Todas as variáveis e a forma como as peças se ligam estão no guia de alojamento próprio no GitHub:"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:78
+#, elixir-autogen, elixir-format
+msgid "Everything lives in .env"
+msgstr "Tudo está no .env"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Files do not upload"
+msgstr "Os ficheiros não são carregados"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Files go to the storage service through your domain. Check that it is running and read its log."
+msgstr "Os ficheiros vão para o serviço de armazenamento através do seu domínio. Confirme que está em execução e leia o respetivo registo."
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Files sent in the chat live in the storage_data volume; copy it too if you want to keep them."
+msgstr "Os ficheiros enviados na conversa ficam no volume storage_data; copie-o também se os quiser guardar."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "For files and pictures: AWS S3, Cloudflare R2, MinIO, Garage or any other. The browser must reach it over HTTPS."
+msgstr "Para ficheiros e imagens: AWS S3, Cloudflare R2, MinIO, Garage ou qualquer outro. O navegador tem de lhe aceder por HTTPS."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:71
+#, elixir-autogen, elixir-format
+msgid "Four steps"
+msgstr "Quatro passos"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "From an empty server to your own chat"
+msgstr "De um servidor vazio à sua própria conversa"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Get the new code and start again: Docker rebuilds the program and the database is updated on its own when it starts."
+msgstr "Obtenha o código novo e arranque de novo: o Docker reconstrói o programa e a base de dados é atualizada sozinha quando arranca."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "HTTPS in front"
+msgstr "HTTPS à frente"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "How it fits together"
+msgstr "Como tudo se liga"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "It is free under the MIT license: use it, change it and share it."
+msgstr "É gratuito sob a licença MIT: use-o, altere-o e partilhe-o."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:85
+#, elixir-autogen, elixir-format
+msgid "Keep it current and safe"
+msgstr "Mantenha-o atualizado e seguro"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Notifications with the tab closed. Off until the three keys are set."
+msgstr "Notificações com o separador fechado. Desligadas até as três chaves estarem definidas."
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "On the site of the company where you bought the domain, add a DNS record of type A: the name you want (chat.example.com) pointing at the server's address. Then open the ports of the Requirements tab in the server's firewall."
+msgstr "No site da empresa onde comprou o domínio, adicione um registo DNS do tipo A: o nome que quer (chat.example.com) a apontar para o endereço do servidor. Depois abra as portas do separador Requisitos na firewall do servidor."
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "One command writes the .env file with your domain, the server's IP, the nickname that will be administrator, and every password and key already generated."
+msgstr "Um comando escreve o ficheiro .env com o seu domínio, o IP do servidor, a alcunha que será administradora, e todas as palavras-passe e chaves já geradas."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Open an issue on GitHub"
+msgstr "Abra um issue no GitHub"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Open your domain in the browser and register the nickname you named as administrator: it has every server command from the start."
+msgstr "Abra o seu domínio no navegador e registe a alcunha que indicou como administradora: tem todos os comandos do servidor desde o início."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:89
+#, elixir-autogen, elixir-format
+msgid "Other ways to run it"
+msgstr "Outras formas de o executar"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "People open your address in the browser. On your server, four parts run side by side: Caddy keeps the connection secure, Retro Hex Chat is the chat itself, PostgreSQL keeps the accounts and messages, and Garage keeps the files. You do not install them one by one: Docker starts all four."
+msgstr "As pessoas abrem o seu endereço no navegador. No seu servidor, quatro partes funcionam lado a lado: o Caddy mantém a ligação segura, o Retro Hex Chat é a conversa propriamente dita, o PostgreSQL guarda as contas e as mensagens, e o Garage guarda os ficheiros. Não as instala uma a uma: o Docker arranca as quatro."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "Port"
+msgstr "Porta"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "Ports to open"
+msgstr "Portas a abrir"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Private calls and file transfers from browser to browser, with the TURN server built in."
+msgstr "Chamadas privadas e transferências de ficheiros de navegador para navegador, com o servidor TURN incorporado."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "Protocol"
+msgstr "Protocolo"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "Public IP"
+msgstr "IP público"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:93
+#, elixir-autogen, elixir-format
+msgid "Relaying P2P calls between networks that block each other"
+msgstr "Retransmitir chamadas P2P entre redes que se bloqueiam mutuamente"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:46
+#, elixir-autogen, elixir-format
+msgid "Retro Hex Chat is free and open source: run your own copy, on a server you control, under your own domain. The easiest way is the one on this page, Docker Compose, which starts the chat, its database, a bucket for files and automatic HTTPS with one command. It is not the only way: the Other ways tab shows what any setup needs."
+msgstr "Retro Hex Chat é gratuito e de código aberto: execute a sua própria cópia, num servidor que controla, sob o seu próprio domínio. A forma mais simples é a que está nesta página, o Docker Compose, que inicia a conversa, a sua base de dados, um balde para ficheiros e HTTPS automático com um único comando. Não é a única forma: o separador Outras formas mostra o que qualquer configuração exige."
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Retro Hex Chat running: a channel with a pixel-art drawing and text art, the channel list on the left and the user list on the right"
+msgstr "Retro Hex Chat em funcionamento: um canal com um desenho em pixel art e arte em texto, a lista de canais à esquerda e a lista de utilizadores à direita"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:41
+#, elixir-autogen, elixir-format
+msgid "Run Retro Hex Chat on your own server"
+msgstr "Execute o Retro Hex Chat no seu próprio servidor"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:113
+#, elixir-autogen, elixir-format
+msgid "Run Retro Hex Chat on your own server: requirements, install with Docker Compose in four steps, settings, updates, backups and troubleshooting."
+msgstr "Execute o Retro Hex Chat no seu próprio servidor: requisitos, instalação com Docker Compose em quatro passos, definições, atualizações, cópias de segurança e resolução de problemas."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Run exactly one copy of the program. Channels, calls and spaces live in its memory, so two replicas behind a load balancer would split the chat in two."
+msgstr "Execute exatamente uma cópia do programa. Os canais, as chamadas e os espaços vivem na sua memória, pelo que duas réplicas atrás de um balanceador de carga dividiriam a conversa em duas."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "S3-compatible storage"
+msgstr "Armazenamento compatível com S3"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:111
+#, elixir-autogen, elixir-format
+msgid "Self-host Retro Hex Chat — your own chat server with Docker"
+msgstr "Alojar o Retro Hex Chat por conta própria — o seu próprio servidor de conversa com Docker"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:50
+#, elixir-autogen, elixir-format
+msgid "Self-hosting guide"
+msgstr "Guia de alojamento próprio"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Server"
+msgstr "Servidor"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:75
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Definições"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Software"
+msgstr "Software"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Spaces, the pixel-art world every channel opens onto."
+msgstr "Espaços, o mundo em pixel art para onde cada canal se abre."
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Step 1 — Point the domain"
+msgstr "Passo 1 — Apontar o domínio"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Step 2 — Get the code"
+msgstr "Passo 2 — Obter o código"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Step 3 — Write the settings"
+msgstr "Passo 3 — Escrever as definições"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Step 4 — Start it"
+msgstr "Passo 4 — Iniciar"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:68
+#, elixir-autogen, elixir-format
+msgid "Step by step"
+msgstr "Passo a passo"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Steps 2 to 4 are commands typed in the server's terminal, which the hosting company opens for you in the browser or over SSH. Copy each one as it is, changing only the example domain, address and nickname."
+msgstr "Os passos 2 a 4 são comandos escritos no terminal do servidor, que a empresa de alojamento abre para si no navegador ou por SSH. Copie cada um tal como está, alterando apenas o domínio, o endereço e a alcunha de exemplo."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "The Docker image built by the repository's Dockerfile, or an Elixir release built from the source. It starts with bin/server, which updates the database first."
+msgstr "A imagem Docker construída pelo Dockerfile do repositório, ou uma versão do Elixir compilada a partir do código-fonte. Arranca com bin/server, que atualiza primeiro a base de dados."
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "The Retro Games, the Arcade and the retro PCs, all in the browser."
+msgstr "Os Jogos Retro, o Arcade e os PCs retro, tudo no navegador."
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "The accounts, channels and messages are in the database: save a copy of it regularly, and keep it away from the server."
+msgstr "As contas, os canais e as mensagens estão na base de dados: guarde uma cópia dela com regularidade e mantenha-a longe do servidor."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "The certificate needs the domain's DNS pointing at the server and ports 80 and 443 open. Caddy's log says what failed."
+msgstr "O certificado precisa que o DNS do domínio aponte para o servidor e que as portas 80 e 443 estejam abertas. O registo do Caddy diz o que falhou."
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "The channel everyone lands in."
+msgstr "O canal onde todos vão parar."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "The chat's own log names the error. Ask in the issues of the repository, with the log attached."
+msgstr "O próprio registo da conversa indica o erro. Pergunte nos issues do repositório, com o registo anexado."
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The domain people open."
+msgstr "O domínio que as pessoas abrem."
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The login of the server dashboard, at /dev/dashboard on your domain."
+msgstr "O início de sessão do painel do servidor, em /dev/dashboard no seu domínio."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "The name people type to reach the chat, such as chat.example.com, bought from any domain company. The security certificate (the padlock in the browser) is issued for it automatically."
+msgstr "O nome que as pessoas escrevem para chegar à conversa, como chat.example.com, comprado a qualquer empresa de domínios. O certificado de segurança (o cadeado no navegador) é emitido para ele automaticamente."
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "The nicknames that are server administrators, separated by commas."
+msgstr "As alcunhas que são administradores do servidor, separadas por vírgulas."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "The program"
+msgstr "O programa"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "The same environment variables as the Settings tab, in whatever your tool uses for secrets."
+msgstr "As mesmas variáveis de ambiente do separador Definições, na ferramenta que usar para segredos."
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "The server's address on the internet, the number the hosting company gives you. The ports below must be open in its firewall: calls and conferences send their audio and video through them."
+msgstr "O endereço do servidor na internet, o número que a empresa de alojamento lhe dá. As portas abaixo têm de estar abertas na sua firewall: as chamadas e as conferências enviam o seu áudio e vídeo por elas."
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "The server's public IP, which calls and conferences announce."
+msgstr "O IP público do servidor, que as chamadas e as conferências anunciam."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "The settings"
+msgstr "As definições"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The settings you are most likely to change"
+msgstr "As definições que mais provavelmente vai alterar"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "The site and the chat, over HTTPS"
+msgstr "O site e a conversa, por HTTPS"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The site does not open, or HTTPS fails"
+msgstr "O site não abre, ou o HTTPS falha"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "The source code is on GitHub."
+msgstr "O código-fonte está no GitHub."
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "The usual problems"
+msgstr "Os problemas habituais"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The whole chat, on a server you control"
+msgstr "A conversa inteira, num servidor que controla"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "They are in the .env file at the root of the repository. After a change, run the start command of step 4 again."
+msgstr "Estão no ficheiro .env na raiz do repositório. Depois de uma alteração, execute de novo o comando de arranque do passo 4."
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "To restore a copy into an empty database:"
+msgstr "Para restaurar uma cópia numa base de dados vazia:"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:96
+#, elixir-autogen, elixir-format
+msgid "Troubleshooting"
+msgstr "Resolução de problemas"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "UDP for calls"
+msgstr "UDP para chamadas"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:82
+#, elixir-autogen, elixir-format
+msgid "Updates and backups"
+msgstr "Atualizações e cópias de segurança"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "Updating to a new version"
+msgstr "Atualizar para uma nova versão"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "Use the tools you already know"
+msgstr "Use as ferramentas que já conhece"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "What it is for"
+msgstr "Para que serve"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "What you need"
+msgstr "O que precisa"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "What your community gets: the same desktop as retrohexchat.app, at your address."
+msgstr "O que a sua comunidade recebe: o mesmo ambiente de trabalho que retrohexchat.app, no seu endereço."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:99
+#, elixir-autogen, elixir-format
+msgid "When something does not work"
+msgstr "Quando algo não funciona"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Where the Arcade's games load from. By default they come from retrohexchat.app; you can publish your own copy."
+msgstr "De onde são carregados os jogos do Arcade. Por predefinição vêm de retrohexchat.app; pode publicar a sua própria cópia."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:54
+#, elixir-autogen, elixir-format
+msgid "Why your own"
+msgstr "Porquê ter a sua"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Your copy is the same program that runs retrohexchat.app, not a reduced edition. The conversations, accounts and files stay on your server, and you decide who runs it and how."
+msgstr "A sua cópia é o mesmo programa que executa retrohexchat.app, não uma edição reduzida. As conversas, as contas e os ficheiros ficam no seu servidor, e é você quem decide quem o executa e como."
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "Your data in your own PostgreSQL database, with backups you make yourself."
+msgstr "Os seus dados na sua própria base de dados PostgreSQL, com cópias de segurança feitas por si."
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Your own, or a managed one, given in DATABASE_URL."
+msgstr "Uma sua, ou uma gerida, indicada em DATABASE_URL."
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:57
+#, elixir-autogen, elixir-format
+msgid "Your server, your rules"
+msgstr "O seu servidor, as suas regras"

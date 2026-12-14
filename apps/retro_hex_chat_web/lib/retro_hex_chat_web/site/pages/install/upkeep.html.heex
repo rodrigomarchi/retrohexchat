@@ -1,0 +1,51 @@
+<.section_heading>{dgettext("landing", "Updating to a new version")}</.section_heading>
+
+<p class="text-sm mb-2">
+  {dgettext(
+    "landing",
+    "Get the new code and start again: Docker rebuilds the program and the database is updated on its own when it starts."
+  )}
+</p>
+<.command_block
+  label={dgettext("landing", "Commands")}
+  lines={["git pull", "docker compose -f docker-compose.prod.yml up -d --build"]}
+/>
+
+<.section_heading>{dgettext("landing", "Backing up")}</.section_heading>
+
+<p class="text-sm mb-2">
+  {dgettext(
+    "landing",
+    "The accounts, channels and messages are in the database: save a copy of it regularly, and keep it away from the server."
+  )}
+</p>
+<.command_block
+  label={dgettext("landing", "Commands")}
+  lines={[
+    "docker compose -f docker-compose.prod.yml exec -T db \\",
+    "  pg_dump -U retrohexchat retrohexchat | gzip > retrohexchat-$(date +%F).sql.gz"
+  ]}
+/>
+
+<p class="text-sm mt-3 mb-2">
+  {dgettext("landing", "To restore a copy into an empty database:")}
+</p>
+<.command_block
+  label={dgettext("landing", "Commands")}
+  lines={[
+    "gunzip -c retrohexchat-2026-01-31.sql.gz | \\",
+    "  docker compose -f docker-compose.prod.yml exec -T db psql -U retrohexchat retrohexchat"
+  ]}
+/>
+
+<.inset class="p-3 mt-3 text-sm">
+  <p class="flex items-start gap-2">
+    <Icons.icon_backup class="w-4 h-4 shrink-0 mt-0.5" />
+    <span>
+      {dgettext(
+        "landing",
+        "Files sent in the chat live in the storage_data volume; copy it too if you want to keep them."
+      )}
+    </span>
+  </p>
+</.inset>

@@ -33,6 +33,7 @@ means island decomposition wherever it lives.
 | [guide/mobile-touch.md](guide/mobile-touch.md) (§18) | Viewport contract, touch handling, mobile dialog patterns |
 | [guide/games.md](guide/games.md) (§15, §20) | Adding or changing a browser game: the definition, the core, registration, the lint rules, pins and tests |
 | [guide/surfaces.md](guide/surfaces.md) (§19) | A screen with an address of its own: how one is entered, the share-link resolver, which tabs a person has open |
+| [guide/self-hosting.md](guide/self-hosting.md) | Running RetroHexChat on a server of one's own with Docker: the Compose stack, every setting, updates, backups, troubleshooting |
 
 ## Reference
 

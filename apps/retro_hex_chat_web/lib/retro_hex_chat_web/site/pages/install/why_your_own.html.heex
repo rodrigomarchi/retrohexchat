@@ -1,0 +1,76 @@
+<.section_heading>
+  {dgettext("landing", "The whole chat, on a server you control")}
+</.section_heading>
+
+<figure class="mb-3">
+  <div class="shadow-retro-field">
+    <.screenshot
+      src={@result.src}
+      srcset={@result.srcset}
+      sizes="(min-width: 768px) 680px, 100vw"
+      width={@result.width}
+      height={@result.height}
+      alt={
+        dgettext(
+          "landing",
+          "Retro Hex Chat running: a channel with a pixel-art drawing and text art, the channel list on the left and the user list on the right"
+        )
+      }
+    />
+  </div>
+  <figcaption class="text-xs text-muted-foreground mt-1">
+    {dgettext(
+      "landing",
+      "What your community gets: the same desktop as retrohexchat.app, at your address."
+    )}
+  </figcaption>
+</figure>
+
+<p class="text-sm mb-3">
+  {dgettext(
+    "landing",
+    "Your copy is the same program that runs retrohexchat.app, not a reduced edition. The conversations, accounts and files stay on your server, and you decide who runs it and how."
+  )}
+</p>
+
+<.inset class="p-3 mb-3">
+  <.feature_list>
+    <:item icon={:icon_chat}>
+      {dgettext(
+        "landing",
+        "Channels, private messages, modes, bans and the NickServ and ChanServ services, as an IRC user expects them."
+      )}
+    </:item>
+    <:item icon={:icon_p2p}>
+      {dgettext(
+        "landing",
+        "Private calls and file transfers from browser to browser, with the TURN server built in."
+      )}
+    </:item>
+    <:item icon={:icon_conference}>
+      {dgettext(
+        "landing",
+        "Audio and video conferences for a whole channel, on the server's own SFU."
+      )}
+    </:item>
+    <:item icon={:icon_game_space}>
+      {dgettext("landing", "Spaces, the pixel-art world every channel opens onto.")}
+    </:item>
+    <:item icon={:icon_game_arcade}>
+      {dgettext("landing", "The Retro Games, the Arcade and the retro PCs, all in the browser.")}
+    </:item>
+    <:item icon={:icon_database}>
+      {dgettext(
+        "landing",
+        "Your data in your own PostgreSQL database, with backups you make yourself."
+      )}
+    </:item>
+  </.feature_list>
+</.inset>
+
+<p class="text-sm">
+  {dgettext("landing", "It is free under the MIT license: use it, change it and share it.")}
+  <a href={@repository} target="_blank" rel="noopener" class="underline">
+    {dgettext("landing", "The source code is on GitHub.")}
+  </a>
+</p>

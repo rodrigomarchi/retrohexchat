@@ -1,0 +1,103 @@
+<.section_heading>{dgettext("landing", "How it fits together")}</.section_heading>
+
+<div class="mb-3">
+  <.diagram_selfhost_stack class="w-full max-w-2xl mx-auto" />
+</div>
+
+<p class="text-sm mb-3">
+  {dgettext(
+    "landing",
+    "People open your address in the browser. On your server, four parts run side by side: Caddy keeps the connection secure, Retro Hex Chat is the chat itself, PostgreSQL keeps the accounts and messages, and Garage keeps the files. You do not install them one by one: Docker starts all four."
+  )}
+</p>
+
+<.section_heading>{dgettext("landing", "What you need")}</.section_heading>
+
+<.inset class="p-2 mb-3">
+  <.table class="text-xs">
+    <.table_body>
+      <.table_row>
+        <.table_cell class="font-bold whitespace-nowrap">
+          <Icons.icon_server class="w-4 h-4 inline" /> {dgettext("landing", "Server")}
+        </.table_cell>
+        <.table_cell>
+          {dgettext(
+            "landing",
+            "A computer that is always on the internet, rented from a hosting company (a VPS) for a few dollars a month. Linux with 2 CPU cores, 2 GB of memory and 20 GB of disk handles a small community; building the program needs 4 GB of memory, or a swap file."
+          )}
+        </.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-bold whitespace-nowrap">
+          <Icons.icon_terminal class="w-4 h-4 inline" /> {dgettext("landing", "Software")}
+        </.table_cell>
+        <.table_cell>
+          {dgettext(
+            "landing",
+            "Docker, a free program that installs and runs everything for you, and Git, which downloads the code. Most hosting companies offer servers with Docker ready."
+          )}
+        </.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-bold whitespace-nowrap">
+          <Icons.icon_globe class="w-4 h-4 inline" /> {dgettext("landing", "Domain")}
+        </.table_cell>
+        <.table_cell>
+          {dgettext(
+            "landing",
+            "The name people type to reach the chat, such as chat.example.com, bought from any domain company. The security certificate (the padlock in the browser) is issued for it automatically."
+          )}
+        </.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-bold whitespace-nowrap">
+          <Icons.icon_plug class="w-4 h-4 inline" /> {dgettext("landing", "Public IP")}
+        </.table_cell>
+        <.table_cell>
+          {dgettext(
+            "landing",
+            "The server's address on the internet, the number the hosting company gives you. The ports below must be open in its firewall: calls and conferences send their audio and video through them."
+          )}
+        </.table_cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+</.inset>
+
+<.section_heading>{dgettext("landing", "Ports to open")}</.section_heading>
+
+<.inset class="p-2">
+  <.table class="text-xs">
+    <.table_header>
+      <.table_row>
+        <.table_head>{dgettext("landing", "Port")}</.table_head>
+        <.table_head>{dgettext("landing", "Protocol")}</.table_head>
+        <.table_head>{dgettext("landing", "What it is for")}</.table_head>
+      </.table_row>
+    </.table_header>
+    <.table_body>
+      <.table_row>
+        <.table_cell class="font-mono">80, 443</.table_cell>
+        <.table_cell>TCP</.table_cell>
+        <.table_cell>{dgettext("landing", "The site and the chat, over HTTPS")}</.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-mono">3478</.table_cell>
+        <.table_cell>UDP</.table_cell>
+        <.table_cell>{dgettext("landing", "Connecting P2P calls (TURN)")}</.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-mono">49152–49651</.table_cell>
+        <.table_cell>UDP</.table_cell>
+        <.table_cell>
+          {dgettext("landing", "Relaying P2P calls between networks that block each other")}
+        </.table_cell>
+      </.table_row>
+      <.table_row>
+        <.table_cell class="font-mono">50000–50100</.table_cell>
+        <.table_cell>UDP</.table_cell>
+        <.table_cell>{dgettext("landing", "Audio and video of channel conferences")}</.table_cell>
+      </.table_row>
+    </.table_body>
+  </.table>
+</.inset>

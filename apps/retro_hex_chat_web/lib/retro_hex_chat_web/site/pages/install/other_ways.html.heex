@@ -1,0 +1,84 @@
+<.section_heading>{dgettext("landing", "Use the tools you already know")}</.section_heading>
+
+<p class="text-sm mb-3">
+  {dgettext(
+    "landing",
+    "Docker Compose is the easiest way and the one this page walks through, but Retro Hex Chat is an ordinary web application. Kubernetes, Fly.io, AWS ECS, Ansible, Terraform, DeployEx or a plain server with systemd all work, as long as these pieces are in place:"
+  )}
+</p>
+
+<.inset class="p-3 mb-3">
+  <.feature_list>
+    <:item icon={:icon_terminal}>
+      <strong>{dgettext("landing", "The program")}</strong>
+      <span class="block">
+        {dgettext(
+          "landing",
+          "The Docker image built by the repository's Dockerfile, or an Elixir release built from the source. It starts with bin/server, which updates the database first."
+        )}
+      </span>
+    </:item>
+    <:item icon={:icon_postgres}>
+      <strong>{dgettext("landing", "A PostgreSQL 16 database")}</strong>
+      <span class="block">
+        {dgettext("landing", "Your own, or a managed one, given in DATABASE_URL.")}
+      </span>
+    </:item>
+    <:item icon={:icon_backup}>
+      <strong>{dgettext("landing", "S3-compatible storage")}</strong>
+      <span class="block">
+        {dgettext(
+          "landing",
+          "For files and pictures: AWS S3, Cloudflare R2, MinIO, Garage or any other. The browser must reach it over HTTPS."
+        )}
+      </span>
+    </:item>
+    <:item icon={:icon_lock}>
+      <strong>{dgettext("landing", "HTTPS in front")}</strong>
+      <span class="block">
+        {dgettext(
+          "landing",
+          "A proxy or load balancer that ends HTTPS, passes WebSockets through and says so in the X-Forwarded-Proto header."
+        )}
+      </span>
+    </:item>
+    <:item icon={:icon_p2p}>
+      <strong>{dgettext("landing", "UDP for calls")}</strong>
+      <span class="block">
+        {dgettext(
+          "landing",
+          "Calls and conferences need the UDP ports of the Requirements tab reaching the program. Where a platform has no UDP, the chat works and calls do not."
+        )}
+      </span>
+    </:item>
+    <:item icon={:icon_btn_settings}>
+      <strong>{dgettext("landing", "The settings")}</strong>
+      <span class="block">
+        {dgettext(
+          "landing",
+          "The same environment variables as the Settings tab, in whatever your tool uses for secrets."
+        )}
+      </span>
+    </:item>
+  </.feature_list>
+</.inset>
+
+<.inset class="p-3 text-sm">
+  <p class="flex items-start gap-2">
+    <Icons.icon_warning class="w-4 h-4 shrink-0 mt-0.5" />
+    <span>
+      {dgettext(
+        "landing",
+        "Run exactly one copy of the program. Channels, calls and spaces live in its memory, so two replicas behind a load balancer would split the chat in two."
+      )}
+    </span>
+  </p>
+</.inset>
+
+<p class="text-sm mt-3">
+  {dgettext(
+    "landing",
+    "Every variable and how the pieces connect are in the self-hosting guide on GitHub:"
+  )}
+  <a href={@guide} target="_blank" rel="noopener" class="underline">docs/guide/self-hosting.md</a>
+</p>

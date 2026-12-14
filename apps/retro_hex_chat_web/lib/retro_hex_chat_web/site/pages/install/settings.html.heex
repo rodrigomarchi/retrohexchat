@@ -1,0 +1,66 @@
+<.section_heading>
+  {dgettext("landing", "The settings you are most likely to change")}
+</.section_heading>
+
+<p class="text-sm mb-3">
+  {dgettext(
+    "landing",
+    "They are in the .env file at the root of the repository. After a change, run the start command of step 4 again."
+  )}
+</p>
+
+<.inset class="p-3 mb-3">
+  <.feature_list>
+    <:item icon={:icon_globe}>
+      <code class="font-mono font-bold break-all">PHX_HOST</code>
+      <span class="block">{dgettext("landing", "The domain people open.")}</span>
+    </:item>
+    <:item icon={:icon_dialog_admin_console}>
+      <code class="font-mono font-bold break-all">ROOT_ADMINS</code>
+      <span class="block">{dgettext(
+        "landing",
+        "The nicknames that are server administrators, separated by commas."
+      )}</span>
+    </:item>
+    <:item icon={:icon_chat}>
+      <code class="font-mono font-bold break-all">DEFAULT_CHANNEL</code>
+      <span class="block">{dgettext("landing", "The channel everyone lands in.")}</span>
+    </:item>
+    <:item icon={:icon_p2p}>
+      <code class="font-mono font-bold break-all">TURN_RELAY_IP, SFU_PUBLIC_IP</code>
+      <span class="block">{dgettext(
+        "landing",
+        "The server's public IP, which calls and conferences announce."
+      )}</span>
+    </:item>
+    <:item icon={:icon_lock}>
+      <code class="font-mono font-bold break-all">DASHBOARD_USER, DASHBOARD_PASSWORD</code>
+      <span class="block">{dgettext(
+        "landing",
+        "The login of the server dashboard, at /dev/dashboard on your domain."
+      )}</span>
+    </:item>
+    <:item icon={:icon_game_arcade}>
+      <code class="font-mono font-bold break-all">ARCADE_BASE_URL</code>
+      <span class="block">{dgettext(
+        "landing",
+        "Where the Arcade's games load from. By default they come from retrohexchat.app; you can publish your own copy."
+      )}</span>
+    </:item>
+    <:item icon={:icon_btn_bell}>
+      <code class="font-mono font-bold break-all">RHC_VAPID_*</code>
+      <span class="block">{dgettext(
+        "landing",
+        "Notifications with the tab closed. Off until the three keys are set."
+      )}</span>
+    </:item>
+  </.feature_list>
+</.inset>
+
+<p class="text-sm">
+  {dgettext(
+    "landing",
+    "Every setting, with what it does, is in the self-hosting guide on GitHub:"
+  )}
+  <a href={@guide} target="_blank" rel="noopener" class="underline">docs/guide/self-hosting.md</a>
+</p>

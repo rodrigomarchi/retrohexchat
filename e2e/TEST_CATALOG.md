@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **316 spec files** under `e2e/tests/`.
-- **929 Playwright `test()` cases**.
-- **876 documented flows**, 875 done, 1 not done.
+- **317 spec files** under `e2e/tests/`.
+- **931 Playwright `test()` cases**.
+- **877 documented flows**, 876 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -993,6 +993,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | PW44 | /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's or a Retro Game's page is one window whose last tab, More games, links the games beside it; on a phone too | `tests/games-catalog.spec.ts` | done |
 | PW45 | The privacy policy is one window of the desktop, every tab readable on a computer and on a phone with no sideways scroll | `tests/landing-public.spec.ts` | done |
 | PW46 | /paint, /ascii-art and /radio are one window in front of the chat, the program's sheet: what it is, what else it does and its help, a tab each, on a desktop and a phone, with no sideways scroll | `tests/accessory-pages.spec.ts` | done |
+| PW47 | /install explains running your own server: one window with a tab per part (why, requirements with the stack diagram, the four steps with their diagram and commands, settings, updates and backups, other ways to run it, troubleshooting), every tab readable on a computer and on a phone with no sideways scroll | `tests/install-page.spec.ts` | done |
 
 ### AC - Accessories: Hex Paint, ASCII Art And Hex Radio
 

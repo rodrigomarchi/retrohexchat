@@ -1,0 +1,90 @@
+<.section_heading>
+  {dgettext("landing", "From an empty server to your own chat")}
+</.section_heading>
+
+<div class="mb-3">
+  <.diagram_selfhost_steps class="w-full max-w-2xl mx-auto" />
+</div>
+
+<p class="text-sm mb-3">
+  {dgettext(
+    "landing",
+    "Steps 2 to 4 are commands typed in the server's terminal, which the hosting company opens for you in the browser or over SSH. Copy each one as it is, changing only the example domain, address and nickname."
+  )}
+</p>
+
+<div class="space-y-3">
+  <.dialog_section
+    legend={dgettext("landing", "Step 1 — Point the domain")}
+    description={
+      dgettext(
+        "landing",
+        "On the site of the company where you bought the domain, add a DNS record of type A: the name you want (chat.example.com) pointing at the server's address. Then open the ports of the Requirements tab in the server's firewall."
+      )
+    }
+  >
+    <:icon><Icons.icon_globe class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "DNS record")}
+      lines={["chat.example.com.  A  203.0.113.10"]}
+    />
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Step 2 — Get the code")}
+    description={dgettext("landing", "Clone the repository on the server.")}
+  >
+    <:icon><Icons.icon_git class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={[
+        "git clone https://github.com/rodrigomarchi/retrohexchat.git",
+        "cd retrohexchat"
+      ]}
+    />
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Step 3 — Write the settings")}
+    description={
+      dgettext(
+        "landing",
+        "One command writes the .env file with your domain, the server's IP, the nickname that will be administrator, and every password and key already generated."
+      )
+    }
+  >
+    <:icon><Icons.icon_lock class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={["deploy/selfhost/generate-env.sh chat.example.com 203.0.113.10 yournick"]}
+    />
+  </.dialog_section>
+
+  <.dialog_section
+    legend={dgettext("landing", "Step 4 — Start it")}
+    description={
+      dgettext(
+        "landing",
+        "Docker builds the program and starts the chat, the database, the file storage and HTTPS. The first build takes several minutes."
+      )
+    }
+  >
+    <:icon><Icons.icon_terminal class="w-4 h-4" /></:icon>
+    <.command_block
+      label={dgettext("landing", "Commands")}
+      lines={["docker compose -f docker-compose.prod.yml up -d --build"]}
+    />
+  </.dialog_section>
+</div>
+
+<.inset class="p-3 mt-3 text-sm">
+  <p class="flex items-start gap-2">
+    <Icons.icon_checkmark class="w-4 h-4 shrink-0 mt-0.5" />
+    <span>
+      {dgettext(
+        "landing",
+        "Open your domain in the browser and register the nickname you named as administrator: it has every server command from the start."
+      )}
+    </span>
+  </p>
+</.inset>

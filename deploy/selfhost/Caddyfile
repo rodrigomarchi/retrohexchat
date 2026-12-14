@@ -1,0 +1,20 @@
+# HTTPS for RetroHexChat. Caddy gets and renews the certificate for PHX_HOST
+# by itself (its DNS must point at this server, ports 80 and 443 open).
+{$PHX_HOST} {
+	encode zstd gzip
+
+	# The bucket: files the browser uploads and downloads with addresses the
+	# app signed. The Host header goes through untouched, as the signature
+	# needs.
+	@bucket path /{$CHAT_UPLOAD_S3_BUCKET}/*
+	handle @bucket {
+		request_body {
+			max_size 600MB
+		}
+		reverse_proxy storage:3900
+	}
+
+	handle {
+		reverse_proxy app:4000
+	}
+}

@@ -11,18 +11,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lib/retro_hex_chat_web/components/ui/landing/landing_mockups.ex:140
-#, elixir-autogen, elixir-format
-msgid "$ make server\n[info] Running RetroHexChatWeb.Endpoint at http://localhost:4000"
-msgstr ""
-"$ make server\n"
-"[info] Running RetroHexChatWeb.Endpoint at http://localhost:4000"
-
-#: lib/retro_hex_chat_web/components/ui/landing/landing_mockups.ex:139
-#, elixir-autogen, elixir-format
-msgid "$ make setup"
-msgstr "$ make setup"
-
 #: lib/retro_hex_chat_web/site/pages/community/support_the_project.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "⭐ Star the repository"
@@ -52,21 +40,6 @@ msgstr "📢 分享给朋友"
 #, elixir-autogen, elixir-format
 msgid "“Your data. Your rules. Nobody in between.”"
 msgstr "“你的数据,你的规则,中间没有任何人。”"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:6
-#, elixir-autogen, elixir-format
-msgid "— Version 1.17+"
-msgstr "— 版本 1.17+"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:12
-#, elixir-autogen, elixir-format
-msgid "— Version 16+"
-msgstr "— 版本 16+"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "— Version 20+"
-msgstr "— 版本 20+"
 
 #: lib/retro_hex_chat_web/site/pages/features/built_in_help.html.heex:9
 #, elixir-autogen, elixir-format
@@ -139,11 +112,6 @@ msgstr "用当今的技术打造。"
 msgid "Built-in Help"
 msgstr "内置帮助"
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:27
-#, elixir-autogen, elixir-format
-msgid "C:\\SETUP\\install_server.exe"
-msgstr "C:\\SETUP\\install_server.exe"
-
 #: lib/retro_hex_chat_web/site/pages/index.ex:48
 #, elixir-autogen, elixir-format
 msgid "C:\\TRUTH\\"
@@ -178,11 +146,6 @@ msgstr "频道就是聊天室。"
 #, elixir-autogen, elixir-format
 msgid "Check out our contributing guide on GitHub! We accept code, documentation, translation, design, testing, and bug reports. Issues marked “good first issue” are a great place to start."
 msgstr "快来看看我们在GitHub上的贡献指南!我们欢迎代码、文档、翻译、设计、测试和错误报告。标有“good first issue”的问题是很好的入门选择。"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:54
-#, elixir-autogen, elixir-format
-msgid "Clone, setup, and run your own Retro Hex Chat server in three simple steps. System requirements and getting started guide."
-msgstr "只需三个简单步骤,即可克隆、安装并运行你自己的Retro Hex Chat服务器。包含系统要求和入门指南。"
 
 #: lib/retro_hex_chat_web/public_pages.ex:118
 #: lib/retro_hex_chat_web/site/about.html.heex:74
@@ -248,11 +211,6 @@ msgstr "能在手机上使用吗?"
 #, elixir-autogen, elixir-format
 msgid "Each nickname can only have"
 msgstr "每个昵称只能有"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Elixir"
-msgstr "埃利克斯尔"
 
 #: lib/retro_hex_chat_web/site/pages/community.ex:46
 #, elixir-autogen, elixir-format
@@ -390,26 +348,16 @@ msgid "IRC Commands"
 msgstr "IRC 命令"
 
 #: lib/retro_hex_chat_web/public_pages.ex:117
-#: lib/retro_hex_chat_web/site/pages/install.ex:16
-#: lib/retro_hex_chat_web/site/pages/install.ex:49
+#: lib/retro_hex_chat_web/site/pages/install.ex:43
+#: lib/retro_hex_chat_web/site/pages/install.ex:107
 #, elixir-autogen, elixir-format
 msgid "Install"
 msgstr "安装"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:52
-#, elixir-autogen, elixir-format
-msgid "Install Retro Hex Chat — Three steps to your own server"
-msgstr "安装 Retro Hex Chat — 三步搭建你自己的服务器"
 
 #: lib/retro_hex_chat_web/site/pages/index/the_solution.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Install on your own hardware or a $5/month VPS."
 msgstr "安装在自己的硬件或5/month VPS上."
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:32
-#, elixir-autogen, elixir-format
-msgid "Installation complete"
-msgstr "安装完成"
 
 #: lib/retro_hex_chat_web/site/pages/features/multiplayer_games.html.heex:36
 #, elixir-autogen, elixir-format
@@ -521,11 +469,6 @@ msgstr "这里没有垃圾。"
 msgid "No warning. No appeal. No backup."
 msgstr "没有警告。无法申诉。没有备份。"
 
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:16
-#, elixir-autogen, elixir-format
-msgid "Node.js"
-msgstr "Node.js"
-
 #: lib/retro_hex_chat_web/site/pages/faq.ex:67
 #, elixir-autogen, elixir-format
 msgid "Not necessarily! You can create an account on any public server. Running your own server is for those who want total control."
@@ -592,7 +535,6 @@ msgid "Pong"
 msgstr "乒乓"
 
 #: lib/retro_hex_chat_web/site/pages/community.ex:48
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "PostgreSQL"
 msgstr "邮递SQL"
@@ -658,11 +600,6 @@ msgstr "速率限制、防刷屏保护和词语过滤。"
 msgid "Ready"
 msgstr "就绪"
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:41
-#, elixir-autogen, elixir-format
-msgid "Ready to install"
-msgstr "可以安装"
-
 #: lib/retro_hex_chat_web/site/pages/community.ex:51
 #, elixir-autogen, elixir-format
 msgid "Real-time"
@@ -693,7 +630,7 @@ msgstr "通过 WebRTC 数据频道实时同步"
 msgid "Repository:"
 msgstr "仓库:"
 
-#: lib/retro_hex_chat_web/components/ui/site/section.ex:86
+#: lib/retro_hex_chat_web/components/ui/site/section.ex:104
 #, elixir-autogen, elixir-format
 msgid "Retro Hex Chat"
 msgstr "逆向十六进制聊天"
@@ -753,21 +690,6 @@ msgstr "Slack 对你已经发出的消息也要收费。"
 msgid "Star Duel"
 msgstr "星际决斗"
 
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:8
-#, elixir-autogen, elixir-format
-msgid "Step 1 — Clone"
-msgstr "步骤 1 — 克隆"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:18
-#, elixir-autogen, elixir-format
-msgid "Step 2 — Setup"
-msgstr "步骤 2 — 设置"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:28
-#, elixir-autogen, elixir-format
-msgid "Step 3 — Run"
-msgstr "步骤 3 — 运行"
-
 #: lib/retro_hex_chat_web/site/about.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Support"
@@ -782,11 +704,6 @@ msgstr "直接通过 GitHub 支持我们,可按月或一次性赞助。"
 #, elixir-autogen, elixir-format
 msgid "Support the Project"
 msgstr "支持项目"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:36
-#, elixir-autogen, elixir-format
-msgid "System Requirements"
-msgstr "系统要求"
 
 #: lib/retro_hex_chat_web/site/pages/index/the_solution.html.heex:2
 #, elixir-autogen, elixir-format
@@ -868,11 +785,6 @@ msgstr "带摄像头开关和画中画的视频通话"
 #, elixir-autogen, elixir-format
 msgid "Voice call mockup"
 msgstr "语音通话模拟图"
-
-#: lib/retro_hex_chat_web/site/pages/install/c_setup_install_server_exe.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Want your own server? Three steps."
-msgstr "想要自己的服务器吗?只需三步。"
 
 #: lib/retro_hex_chat_web/site/pages/features/real_time_chat.html.heex:9
 #, elixir-autogen, elixir-format
@@ -1015,19 +927,10 @@ msgid "Feature overview"
 msgstr "功能概览"
 
 #: lib/retro_hex_chat_web/site/pages/faq.ex:202
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Frequently asked questions"
 msgstr "常见问题"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:15
-#, elixir-autogen, elixir-format
-msgid "Install Retro Hex Chat"
-msgstr "安装 Retro Hex Chat"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:23
-#, elixir-autogen, elixir-format
-msgid "Installation guide"
-msgstr "安装指南"
 
 #: lib/retro_hex_chat_web/site/about.html.heex:126
 #, elixir-autogen, elixir-format
@@ -1053,11 +956,6 @@ msgstr "Retro Hex Chat 功能"
 #, elixir-autogen, elixir-format
 msgid "Retro Hex Chat is MIT-licensed open source software. Follow the repository, contribute code or translations, report issues, or sponsor continued development."
 msgstr "Retro Hex Chat 是采用 MIT 许可的开源软件。你可以关注代码仓库、贡献代码或翻译、报告问题,或赞助后续开发。"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:19
-#, elixir-autogen, elixir-format
-msgid "Set up your own Retro Hex Chat server from source. Clone the repository, run the setup task, start Phoenix, and keep control of your community data."
-msgstr "从源代码搭建你自己的 Retro Hex Chat 服务器。克隆代码仓库,运行安装任务,启动 Phoenix,并掌控你的社区数据。"
 
 #: lib/retro_hex_chat_web/site/pages/features/multiplayer_games.html.heex:46
 #, elixir-autogen, elixir-format
@@ -1098,7 +996,7 @@ msgstr "游戏"
 #: lib/retro_hex_chat_web/site/pages/game.ex:66
 #: lib/retro_hex_chat_web/site/pages/games.ex:42
 #: lib/retro_hex_chat_web/site/pages/guides.ex:89
-#: lib/retro_hex_chat_web/site/pages/install.ex:48
+#: lib/retro_hex_chat_web/site/pages/install.ex:106
 #: lib/retro_hex_chat_web/site/pages/privacy.ex:75
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:88
 #, elixir-autogen, elixir-format
@@ -1119,11 +1017,6 @@ msgstr "50+ 命令"
 #, elixir-autogen, elixir-format
 msgid "8 questions"
 msgstr "8 个问题"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:34
-#, elixir-autogen, elixir-format
-msgid "A $5/month VPS handles a small server; conferences need reachable UDP media ports."
-msgstr "A $5/month VPS处理一个小服务器;会议需要可到达的UDP媒体端口."
 
 #: lib/retro_hex_chat_web/site/pages/faq.ex:54
 #, elixir-autogen, elixir-format
@@ -1184,11 +1077,6 @@ msgstr "进入共享地图前请选择一个头像"
 #, elixir-autogen, elixir-format
 msgid "Conference"
 msgstr "会议"
-
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Conference media"
-msgstr "会议媒体"
 
 #: lib/retro_hex_chat_web/site/pages/features/channel_conferences.html.heex:28
 #, elixir-autogen, elixir-format
@@ -1432,11 +1320,6 @@ msgstr "你的数据保存在你的 PostgreSQL 数据库中。定期备份意味
 msgid "Your server. Your conversations. Your rooms, calls, and spaces."
 msgstr "你的服务器。你的对话。你的房间、通话和空间。"
 
-#: lib/retro_hex_chat_web/site/pages/install/system_requirements.html.heex:27
-#, elixir-autogen, elixir-format
-msgid "— Open the SFU UDP port range 50000–50100 for channel conferences"
-msgstr "— 为频道会议开放 SFU UDP 端口范围 50000–50100"
-
 #: lib/retro_hex_chat_web/site/pages/features/channel_conferences.html.heex:7
 #: lib/retro_hex_chat_web/site/pages/index/three_ways_to_be_together.html.heex:65
 #, elixir-autogen, elixir-format
@@ -1469,15 +1352,10 @@ msgstr "持续聊天工作空间图"
 msgid "Space renders that same conversation as a live map: avatars move, messages bubble in-world, and the channel or DM stays the source of truth."
 msgstr "空间把同一场对话呈现为实时地图:头像移动,消息在世界中以气泡显示,而频道或私信始终是事实的来源。"
 
-#: lib/retro_hex_chat_web/site/pages/install.ex:39
+#: lib/retro_hex_chat_web/site/pages/install.ex:61
 #, elixir-autogen, elixir-format
 msgid "Requirements"
 msgstr "要求"
-
-#: lib/retro_hex_chat_web/site/pages/install.ex:30
-#, elixir-autogen, elixir-format
-msgid "Setup"
-msgstr "安装"
 
 #: lib/retro_hex_chat_web/site/pages/index.ex:69
 #, elixir-autogen, elixir-format
@@ -3258,3 +3136,531 @@ msgstr "%{channel} 是 RetroHexChat 上的公开频道,RetroHexChat 是一款在
 #, elixir-autogen, elixir-format
 msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
 msgstr "%{channel} 是 RetroHexChat 上 %{game} 的频道,RetroHexChat 是一款在浏览器中运行的复古聊天室。无需账号即可实时阅读,选择一个昵称就能参与聊天和游戏。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "A PostgreSQL 16 database"
+msgstr "A PostgreSQL 16 数据库"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "A computer that is always on the internet, rented from a hosting company (a VPS) for a few dollars a month. Linux with 2 CPU cores, 2 GB of memory and 20 GB of disk handles a small community; building the program needs 4 GB of memory, or a swap file."
+msgstr "一台始终连接互联网的电脑,向托管公司租用(VPS),每月只需几美元。2 个 CPU 核心、2 GB 内存和 20 GB 磁盘的 Linux 就能支撑一个小型社区;构建程序需要 4 GB 内存,或者一个交换文件。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "A proxy or load balancer that ends HTTPS, passes WebSockets through and says so in the X-Forwarded-Proto header."
+msgstr "一个终止 HTTPS、透传 WebSocket,并通过 X-Forwarded-Proto 标头说明这一点的代理或负载均衡器。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:64
+#, elixir-autogen, elixir-format
+msgid "A small server is enough"
+msgstr "一台小服务器就够了"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Anything else"
+msgstr "其他任何方式"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Audio and video conferences for a whole channel, on the server's own SFU."
+msgstr "面向整个频道的音频和视频会议,使用服务器自带的 SFU。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:99
+#, elixir-autogen, elixir-format
+msgid "Audio and video of channel conferences"
+msgstr "频道会议的音频和视频"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Backing up"
+msgstr "备份"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Calls and conferences need the UDP ports of the Requirements tab reaching the program. Where a platform has no UDP, the chat works and calls do not."
+msgstr "通话和会议需要“要求”标签页中列出的 UDP 端口能够连通程序。如果某个平台不支持 UDP,聊天仍可使用,但无法通话。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Calls or conferences do not connect"
+msgstr "通话或会议无法连接"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:39
+#, elixir-autogen, elixir-format
+msgid "Channels, private messages, modes, bans and the NickServ and ChanServ services, as an IRC user expects them."
+msgstr "频道、私信、模式、封禁,以及 NickServ 和 ChanServ 服务,与 IRC 用户所熟悉的完全一致。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Check that TURN_RELAY_IP and SFU_PUBLIC_IP are the server's public IP, and that the UDP ports of the Requirements tab are open in every firewall, the provider's included."
+msgstr "请检查 TURN_RELAY_IP 和 SFU_PUBLIC_IP 是否为服务器的公网 IP,并确认“要求”标签页中的 UDP 端口已在所有防火墙中开放,包括服务商提供的防火墙。"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Clone the repository on the server."
+msgstr "在服务器上克隆代码仓库。"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:39
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:58
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:74
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:15
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:43
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:62
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:10
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:23
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Commands"
+msgstr "命令"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "Connecting P2P calls (TURN)"
+msgstr "连接 P2P 通话(TURN)"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "DNS record"
+msgstr "DNS 记录"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:92
+#, elixir-autogen, elixir-format
+msgid "Docker Compose is one way, not the only one"
+msgstr "Docker Compose 只是方式之一,并非唯一"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Docker Compose is the easiest way and the one this page walks through, but Retro Hex Chat is an ordinary web application. Kubernetes, Fly.io, AWS ECS, Ansible, Terraform, DeployEx or a plain server with systemd all work, as long as these pieces are in place:"
+msgstr "Docker Compose 是最简单的方式,也是本页所介绍的方式,但 Retro Hex Chat 只是一个普通的 Web 应用。Kubernetes、Fly.io、AWS ECS、Ansible、Terraform、DeployEx,或是使用 systemd 的普通服务器都可以,只要以下各部分齐备:"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Docker builds the program and starts the chat, the database, the file storage and HTTPS. The first build takes several minutes."
+msgstr "Docker 会构建程序,并启动聊天、数据库、文件存储和 HTTPS。首次构建需要几分钟。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Docker, a free program that installs and runs everything for you, and Git, which downloads the code. Most hosting companies offer servers with Docker ready."
+msgstr "Docker 是一个免费程序,可为你安装并运行一切;还有 Git,用来下载代码。大多数托管公司都提供已装好 Docker 的服务器。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:43
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "域名"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "Every setting, with what it does, is in the self-hosting guide on GitHub:"
+msgstr "每项设置及其作用,都在 GitHub 上的自托管指南中:"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:79
+#, elixir-autogen, elixir-format
+msgid "Every variable and how the pieces connect are in the self-hosting guide on GitHub:"
+msgstr "所有变量以及各部分如何连接,都在 GitHub 上的自托管指南中:"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:78
+#, elixir-autogen, elixir-format
+msgid "Everything lives in .env"
+msgstr "一切都在 .env 中"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Files do not upload"
+msgstr "文件无法上传"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Files go to the storage service through your domain. Check that it is running and read its log."
+msgstr "文件通过你的域名发送到存储服务。请检查它是否在运行,并查看它的日志。"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Files sent in the chat live in the storage_data volume; copy it too if you want to keep them."
+msgstr "在聊天中发送的文件保存在 storage_data 卷中;如果想保留它们,也请一并复制。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "For files and pictures: AWS S3, Cloudflare R2, MinIO, Garage or any other. The browser must reach it over HTTPS."
+msgstr "用于文件和图片:AWS S3、Cloudflare R2、MinIO、Garage 或任何其他存储。浏览器必须能通过 HTTPS 访问它。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:71
+#, elixir-autogen, elixir-format
+msgid "Four steps"
+msgstr "四个步骤"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "From an empty server to your own chat"
+msgstr "从一台空服务器到你自己的聊天"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Get the new code and start again: Docker rebuilds the program and the database is updated on its own when it starts."
+msgstr "获取新代码并重新启动:Docker 会重新构建程序,数据库在启动时自动更新。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "HTTPS in front"
+msgstr "前置 HTTPS"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "How it fits together"
+msgstr "整体如何协作"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "It is free under the MIT license: use it, change it and share it."
+msgstr "它在 MIT 许可证下免费:你可以使用、修改和分享。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:85
+#, elixir-autogen, elixir-format
+msgid "Keep it current and safe"
+msgstr "保持最新与安全"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Notifications with the tab closed. Off until the three keys are set."
+msgstr "标签页关闭时的通知。在设置好三个密钥之前处于关闭状态。"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "On the site of the company where you bought the domain, add a DNS record of type A: the name you want (chat.example.com) pointing at the server's address. Then open the ports of the Requirements tab in the server's firewall."
+msgstr "在你购买域名的公司网站上,添加一条 A 类型的 DNS 记录:将你想要的名称(chat.example.com)指向服务器的地址。然后在服务器的防火墙中开放“要求”标签页中的端口。"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "One command writes the .env file with your domain, the server's IP, the nickname that will be administrator, and every password and key already generated."
+msgstr "只需一条命令,就会写出 .env 文件,其中包含你的域名、服务器 IP、将担任管理员的昵称,以及所有已生成的密码和密钥。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Open an issue on GitHub"
+msgstr "在 GitHub 上提交 issue"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Open your domain in the browser and register the nickname you named as administrator: it has every server command from the start."
+msgstr "在浏览器中打开你的域名,注册你指定为管理员的昵称:它从一开始就拥有所有服务器命令。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:89
+#, elixir-autogen, elixir-format
+msgid "Other ways to run it"
+msgstr "其他运行方式"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "People open your address in the browser. On your server, four parts run side by side: Caddy keeps the connection secure, Retro Hex Chat is the chat itself, PostgreSQL keeps the accounts and messages, and Garage keeps the files. You do not install them one by one: Docker starts all four."
+msgstr "人们在浏览器中打开你的地址。在你的服务器上,四个部分并排运行:Caddy 负责保持连接安全,Retro Hex Chat 是聊天本身,PostgreSQL 保存账号和消息,Garage 保存文件。你不必逐个安装:Docker 会启动这四个部分。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "Port"
+msgstr "端口"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "Ports to open"
+msgstr "需要开放的端口"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Private calls and file transfers from browser to browser, with the TURN server built in."
+msgstr "浏览器之间的私人通话和文件传输,内置 TURN 服务器。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "Protocol"
+msgstr "协议"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "Public IP"
+msgstr "公网 IP"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:93
+#, elixir-autogen, elixir-format
+msgid "Relaying P2P calls between networks that block each other"
+msgstr "在互相屏蔽的网络之间中继 P2P 通话"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:46
+#, elixir-autogen, elixir-format
+msgid "Retro Hex Chat is free and open source: run your own copy, on a server you control, under your own domain. The easiest way is the one on this page, Docker Compose, which starts the chat, its database, a bucket for files and automatic HTTPS with one command. It is not the only way: the Other ways tab shows what any setup needs."
+msgstr "Retro Hex Chat 是免费的开源软件:你可以在自己掌控的服务器上、用自己的域名运行一份属于自己的副本。最简单的方式就是本页介绍的 Docker Compose,一条命令即可启动聊天、数据库、文件存储桶和自动 HTTPS。这不是唯一的方式:\"其他方式\"标签页列出了任何部署都需要满足的条件。"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Retro Hex Chat running: a channel with a pixel-art drawing and text art, the channel list on the left and the user list on the right"
+msgstr "Retro Hex Chat 运行中:一个频道里有像素画和文本艺术,左侧是频道列表,右侧是用户列表"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:41
+#, elixir-autogen, elixir-format
+msgid "Run Retro Hex Chat on your own server"
+msgstr "在你自己的服务器上运行 Retro Hex Chat"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:113
+#, elixir-autogen, elixir-format
+msgid "Run Retro Hex Chat on your own server: requirements, install with Docker Compose in four steps, settings, updates, backups and troubleshooting."
+msgstr "在你自己的服务器上运行 Retro Hex Chat:要求、用 Docker Compose 分四步安装、设置、更新、备份和故障排除。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Run exactly one copy of the program. Channels, calls and spaces live in its memory, so two replicas behind a load balancer would split the chat in two."
+msgstr "只运行一份程序副本。频道、通话和空间都存在它的内存里,因此在负载均衡器后面放两个副本,会把聊天一分为二。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "S3-compatible storage"
+msgstr "兼容 S3 的存储"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:111
+#, elixir-autogen, elixir-format
+msgid "Self-host Retro Hex Chat — your own chat server with Docker"
+msgstr "自托管 Retro Hex Chat——用 Docker 搭建你自己的聊天服务器"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:50
+#, elixir-autogen, elixir-format
+msgid "Self-hosting guide"
+msgstr "自托管指南"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Server"
+msgstr "服务器"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:75
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "设置"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Software"
+msgstr "软件"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Spaces, the pixel-art world every channel opens onto."
+msgstr "空间,每个频道都通向的像素画世界。"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Step 1 — Point the domain"
+msgstr "第 1 步 — 指向域名"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Step 2 — Get the code"
+msgstr "第 2 步 — 获取代码"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "Step 3 — Write the settings"
+msgstr "第 3 步 — 编写设置"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Step 4 — Start it"
+msgstr "第 4 步 — 启动"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:68
+#, elixir-autogen, elixir-format
+msgid "Step by step"
+msgstr "分步说明"
+
+#: lib/retro_hex_chat_web/site/pages/install/install_steps.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Steps 2 to 4 are commands typed in the server's terminal, which the hosting company opens for you in the browser or over SSH. Copy each one as it is, changing only the example domain, address and nickname."
+msgstr "第 2 到第 4 步是在服务器终端里输入的命令,托管公司会在浏览器中或通过 SSH 为你打开终端。请原样复制每条命令,只需修改示例中的域名、地址和昵称。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "The Docker image built by the repository's Dockerfile, or an Elixir release built from the source. It starts with bin/server, which updates the database first."
+msgstr "由仓库中的 Dockerfile 构建的 Docker 镜像,或者由源代码构建的 Elixir 发行版。它通过 bin/server 启动,并会先更新数据库。"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "The Retro Games, the Arcade and the retro PCs, all in the browser."
+msgstr "复古游戏、街机和复古电脑,全部在浏览器中运行。"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "The accounts, channels and messages are in the database: save a copy of it regularly, and keep it away from the server."
+msgstr "账号、频道和消息都保存在数据库里:请定期保存一份副本,并让它远离服务器。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "The certificate needs the domain's DNS pointing at the server and ports 80 and 443 open. Caddy's log says what failed."
+msgstr "证书要求域名的 DNS 指向服务器,并且 80 和 443 端口已开放。Caddy 的日志会说明失败的原因。"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "The channel everyone lands in."
+msgstr "所有人进入后默认所在的频道。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "The chat's own log names the error. Ask in the issues of the repository, with the log attached."
+msgstr "聊天自身的日志会指出错误。请到仓库的 issues 中提问,并附上该日志。"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "The domain people open."
+msgstr "人们访问时输入的域名。"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "The login of the server dashboard, at /dev/dashboard on your domain."
+msgstr "服务器仪表盘的登录页,位于你的域名下的 /dev/dashboard。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "The name people type to reach the chat, such as chat.example.com, bought from any domain company. The security certificate (the padlock in the browser) is issued for it automatically."
+msgstr "人们访问聊天时输入的名称,例如 chat.example.com,可以从任何域名公司购买。安全证书(浏览器中的小锁图标)会为它自动签发。"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "The nicknames that are server administrators, separated by commas."
+msgstr "担任服务器管理员的昵称,用逗号分隔。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "The program"
+msgstr "程序"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "The same environment variables as the Settings tab, in whatever your tool uses for secrets."
+msgstr "与\"设置\"标签页相同的环境变量,放在你的工具用来存放机密信息的位置。"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "The server's address on the internet, the number the hosting company gives you. The ports below must be open in its firewall: calls and conferences send their audio and video through them."
+msgstr "服务器在互联网上的地址,即托管公司给你的那串数字。下列端口必须在它的防火墙中开放:通话和会议的音频和视频要经由这些端口传送。"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "The server's public IP, which calls and conferences announce."
+msgstr "服务器的公网 IP,通话和会议会对外公布这个地址。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "The settings"
+msgstr "设置"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The settings you are most likely to change"
+msgstr "你最可能修改的设置"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "The site and the chat, over HTTPS"
+msgstr "网站和聊天,通过 HTTPS 提供"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "The site does not open, or HTTPS fails"
+msgstr "网站打不开,或 HTTPS 出错"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "The source code is on GitHub."
+msgstr "源代码在 GitHub 上。"
+
+#: lib/retro_hex_chat_web/site/pages/install/troubleshooting.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "The usual problems"
+msgstr "常见问题"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The whole chat, on a server you control"
+msgstr "整个聊天,运行在你掌控的服务器上"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "They are in the .env file at the root of the repository. After a change, run the start command of step 4 again."
+msgstr "它们在仓库根目录的 .env 文件中。修改之后,请再次运行第 4 步的启动命令。"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "To restore a copy into an empty database:"
+msgstr "要把副本恢复到一个空数据库中:"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:96
+#, elixir-autogen, elixir-format
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "UDP for calls"
+msgstr "用于通话的 UDP"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:82
+#, elixir-autogen, elixir-format
+msgid "Updates and backups"
+msgstr "更新和备份"
+
+#: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "Updating to a new version"
+msgstr "更新到新版本"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:1
+#, elixir-autogen, elixir-format
+msgid "Use the tools you already know"
+msgstr "使用你已经熟悉的工具"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "What it is for"
+msgstr "用途"
+
+#: lib/retro_hex_chat_web/site/pages/install/requirements.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "What you need"
+msgstr "你需要准备什么"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "What your community gets: the same desktop as retrohexchat.app, at your address."
+msgstr "你的社区将获得什么:与 retrohexchat.app 相同的桌面,运行在你自己的地址上。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:99
+#, elixir-autogen, elixir-format
+msgid "When something does not work"
+msgstr "When something does not work"
+
+#: lib/retro_hex_chat_web/site/pages/install/settings.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Where the Arcade's games load from. By default they come from retrohexchat.app; you can publish your own copy."
+msgstr "街机游戏从哪里加载。默认从 retrohexchat.app 加载;你也可以发布自己的副本。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:54
+#, elixir-autogen, elixir-format
+msgid "Why your own"
+msgstr "为什么要自建"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Your copy is the same program that runs retrohexchat.app, not a reduced edition. The conversations, accounts and files stay on your server, and you decide who runs it and how."
+msgstr "你的副本与运行 retrohexchat.app 的是同一个程序,而不是缩减版。聊天内容、账号和文件都保留在你的服务器上,由你决定谁来运行它、如何运行。"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "Your data in your own PostgreSQL database, with backups you make yourself."
+msgstr "你的数据存放在你自己的 PostgreSQL 数据库中,备份由你自己来做。"
+
+#: lib/retro_hex_chat_web/site/pages/install/other_ways.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Your own, or a managed one, given in DATABASE_URL."
+msgstr "自建数据库或托管数据库均可,在 DATABASE_URL 中指定。"
+
+#: lib/retro_hex_chat_web/site/pages/install.ex:57
+#, elixir-autogen, elixir-format
+msgid "Your server, your rules"
+msgstr "你的服务器,你的规则"

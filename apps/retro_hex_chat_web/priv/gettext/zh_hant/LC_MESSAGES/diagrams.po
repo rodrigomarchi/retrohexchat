@@ -857,3 +857,138 @@ msgstr "Two-player games · Real-time sync · Direct"
 #, elixir-autogen, elixir-format
 msgid "· never sees calls or files"
 msgstr "· 從未看過通話或檔案"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:280
+#, elixir-autogen, elixir-format
+msgid "Everything stays on your server."
+msgstr "所有內容都保留在你的伺服器上。"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:45
+#, elixir-autogen, elixir-format
+msgid "Four steps: point your domain at the server, get the code, write the settings with one command, start it — and your chat is live"
+msgstr "四個步驟:將你的網域指向伺服器、取得程式碼、用一個指令寫入設定、啟動——你的聊天就上線了"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:22
+#, elixir-autogen, elixir-format
+msgid "Get the code"
+msgstr "取得程式碼"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:177
+#, elixir-autogen, elixir-format
+msgid "HTTPS certificate, renewed by itself"
+msgstr "HTTPS 憑證,自動更新"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:44
+#, elixir-autogen, elixir-format
+msgid "How your own server works"
+msgstr "你自己的伺服器如何運作"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:23
+#, elixir-autogen, elixir-format
+msgid "How your own server works: people open your address over HTTPS; on the server, Caddy passes the chat and the files on, the chat keeps accounts and messages in its database, and calls go straight to the chat"
+msgstr "你自己的伺服器如何運作:使用者透過 HTTPS 開啟你的網址;在伺服器上,Caddy 負責轉送聊天和檔案,聊天將帳號和訊息存放在資料庫中,而通話則直接連到聊天"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:283
+#, elixir-autogen, elixir-format
+msgid "One command starts all four parts."
+msgstr "一個指令就能啟動全部四個部分。"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:18
+#, elixir-autogen, elixir-format
+msgid "Point your domain"
+msgstr "指向你的網域"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:65
+#, elixir-autogen, elixir-format
+msgid "Setup: your own chat in four steps"
+msgstr "安裝:四個步驟架設你自己的聊天"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:31
+#, elixir-autogen, elixir-format
+msgid "Start it"
+msgstr "啟動"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:25
+#, elixir-autogen, elixir-format
+msgid "Write the settings"
+msgstr "寫入設定"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:163
+#, elixir-autogen, elixir-format
+msgid "Your chat is live"
+msgstr "你的聊天已上線"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:57
+#, elixir-autogen, elixir-format
+msgid "Your community"
+msgstr "你的社群"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:158
+#, elixir-autogen, elixir-format
+msgid "Your server (Docker)"
+msgstr "你的伺服器(Docker)"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:233
+#, elixir-autogen, elixir-format
+msgid "accounts, messages"
+msgstr "帳號、訊息"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:19
+#, elixir-autogen, elixir-format
+msgid "at the server"
+msgstr "在伺服器端"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:141
+#, elixir-autogen, elixir-format
+msgid "calls and conferences (UDP)"
+msgstr "通話和會議(UDP)"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:203
+#, elixir-autogen, elixir-format
+msgid "calls, games"
+msgstr "通話、遊戲"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:200
+#, elixir-autogen, elixir-format
+msgid "channels"
+msgstr "頻道"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:74
+#, elixir-autogen, elixir-format
+msgid "computer"
+msgstr "電腦"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:32
+#, elixir-autogen, elixir-format
+msgid "docker compose up"
+msgstr "docker compose up"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:259
+#, elixir-autogen, elixir-format
+msgid "files and pictures"
+msgstr "檔案和圖片"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:22
+#, elixir-autogen, elixir-format
+msgid "git clone"
+msgstr "git clone"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_steps.ex:26
+#, elixir-autogen, elixir-format
+msgid "one command"
+msgstr "一個指令"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:91
+#, elixir-autogen, elixir-format
+msgid "phone"
+msgstr "手機"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:206
+#, elixir-autogen, elixir-format
+msgid "spaces"
+msgstr "空間"
+
+#: lib/retro_hex_chat_web/components/diagrams/selfhost_stack.ex:121
+#, elixir-autogen, elixir-format
+msgid "your address"
+msgstr "你的網址"

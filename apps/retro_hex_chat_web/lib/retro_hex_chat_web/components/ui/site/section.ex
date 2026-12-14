@@ -65,6 +65,24 @@ defmodule RetroHexChatWeb.Components.UI.Site.Section do
     """
   end
 
+  attr :lines, :list, required: true, doc: "the commands, one a line — never translated"
+  attr :label, :string, required: true, doc: "what the block is, for a screen reader"
+
+  @doc """
+  Commands to type in a terminal, as a console shows them. They are
+  identifiers, so they are never a msgid: what the reader types must be
+  exactly what the program expects, in every language.
+  """
+  @spec command_block(map()) :: Phoenix.LiveView.Rendered.t()
+  def command_block(assigns) do
+    ~H"""
+    <pre
+      class="bg-canvas-bg text-canvas-fg p-3 mb-3 last:mb-0 text-xs font-mono overflow-x-auto"
+      aria-label={@label}
+    ><code>{Enum.join(@lines, "\n")}</code></pre>
+    """
+  end
+
   attr :theirs, :string, required: true, doc: "whom the site is set against, the middle column"
 
   attr :rows, :list,

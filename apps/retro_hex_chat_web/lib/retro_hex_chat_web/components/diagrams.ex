@@ -16,6 +16,8 @@ defmodule RetroHexChatWeb.Components.Diagrams do
   | Module                 | Subject                                        |
   |------------------------|------------------------------------------------|
   | `Diagrams.P2pArchitecture` | P2P architecture diagram                   |
+  | `Diagrams.SelfhostStack`   | How a server of one's own fits together    |
+  | `Diagrams.SelfhostSteps`   | The four steps of the self-hosting install |
   | `Diagrams.Voice`           | Voice/video call mockup                    |
   | `Diagrams.ChatWorkspace`   | Persistent chat workspace diagram          |
   | `Diagrams.ConferenceTopology` | Channel conference topology diagram      |
@@ -34,6 +36,13 @@ defmodule RetroHexChatWeb.Components.Diagrams do
 
   defdelegate diagram_p2p_architecture(assigns),
     to: RetroHexChatWeb.Components.Diagrams.P2pArchitecture
+
+  # ── Self-hosting ──────────────────────────────────
+  defdelegate diagram_selfhost_stack(assigns),
+    to: RetroHexChatWeb.Components.Diagrams.SelfhostStack
+
+  defdelegate diagram_selfhost_steps(assigns),
+    to: RetroHexChatWeb.Components.Diagrams.SelfhostSteps
 
   # ── Voice ─────────────────────────────────────────
   defdelegate diagram_voice_call_mockup(assigns), to: RetroHexChatWeb.Components.Diagrams.Voice

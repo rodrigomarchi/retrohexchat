@@ -24,7 +24,7 @@ defmodule RetroHexChatWeb.Site.TabbedPagesTest do
     {"/irc-chat", ~w(intro rooms who-runs keep-your-nickname questions read-next)},
     {"/mirc-online", ~w(intro the-window carries-over not-mirc questions read-next)},
     {"/community", ~w(intro open-source support-the-project tech-stack)},
-    {"/install", ~w(intro c-setup-install-server-exe system-requirements)},
+    {"/install", ~w(intro why requirements steps settings upkeep other-ways troubleshooting)},
     {"/faq", ~w(intro getting-started technical-community)},
     {"/spaces", ~w(intro places creator help)}
   ]

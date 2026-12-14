@@ -1,6 +1,6 @@
 # RetroHexChat
 
-> A real IRC client for the web, wearing a faithful 2000s skin — with DOOM running inside.
+> An IRC-style chat for the web — its own server, channels and services — wearing a faithful 2000s skin, with DOOM running inside.
 
 [![Elixir](https://img.shields.io/badge/Elixir-1.17+-4B275F?logo=elixir)](https://elixir-lang.org)
 [![Phoenix](https://img.shields.io/badge/Phoenix-1.8-FF6F00?logo=phoenix)](https://phoenixframework.org)
@@ -18,10 +18,11 @@
 | [Spaces](https://retrohexchat.app/spaces) | The pixel-art world every channel opens onto |
 | [mIRC commands](https://retrohexchat.app/mirc-commands) | The classic `/` commands that work here |
 | [mIRC online](https://retrohexchat.app/mirc-online) · [IRC chat](https://retrohexchat.app/irc-chat) | What it is, for people coming from mIRC |
+| [Your own server](https://retrohexchat.app/install) | Run it on your server with Docker: [self-hosting guide](docs/guide/self-hosting.md) |
 
 ---
 
-RetroHexChat is a **fully-featured IRC client built with Elixir + Phoenix LiveView**, styled after classic mIRC and the Windows 98 desktop era. Not ironically. Just faithfully.
+RetroHexChat is a **fully-featured IRC-style chat built with Elixir + Phoenix LiveView**, styled after classic mIRC and the Windows 98 desktop era. Not ironically. Just faithfully. It is its own server, with the channels, modes and services an IRC user expects — not a client for IRC networks, and it does not speak the IRC protocol.
 
 It has mIRC-style slash commands, multi-user presence, NickServ/ChanServ services, virtual Spaces, private P2P calls and files, channel conferences via a self-hosted SFU, two-player games over P2P, and classic single-player games running via WASM — all inside a single chat interface with zero JavaScript frameworks.
 
@@ -39,7 +40,7 @@ Full channel modes, persistent bans, role hierarchy (Owner / Op / Half-op / Voic
 You can open a game window inside the chat and play DOOM: Knee-Deep in the Dead, Quake, Quake II, Wolfenstein 3D, Half-Life: Uplink, or ScummVM adventures via WebAssembly engines without leaving the app. Two users can also invite each other to one of 34 multiplayer game sessions via P2P WebRTC.
 
 **The architecture is production-grade.**
-Each IRC channel runs as an isolated OTP GenServer. If one crashes, others are unaffected. Message history uses cursor-based pagination with GIN trigram indexes for full-text search. A Vitest suite over the framework-free JavaScript. A partitioned local CI guard. Credo `--strict` and Dialyzer over every public function.
+Each channel runs as an isolated OTP GenServer. If one crashes, others are unaffected. Message history uses cursor-based pagination with GIN trigram indexes for full-text search. A Vitest suite over the framework-free JavaScript. A partitioned local CI guard. Credo `--strict` and Dialyzer over every public function.
 
 ---
 
@@ -358,27 +359,60 @@ single stable final check for branch protection.
 
 ---
 
-## Production Deployment
+## Self-hosting
 
-RetroHexChat deploys to one production server. The standard deploy pipeline
-runs CI first, then publishes the release for DeployEx on that server.
+Run your own RetroHexChat. The easiest way is Docker Compose: the app,
+PostgreSQL, a bucket for files (Garage) and Caddy for automatic HTTPS, in one
+file. It is not the only way — Kubernetes, Fly.io, ECS, Ansible, Terraform or a
+plain server with systemd work too; the guide lists what any setup needs.
+
+```bash
+git clone https://github.com/rodrigomarchi/retrohexchat.git
+cd retrohexchat
+deploy/selfhost/generate-env.sh chat.example.com   # writes .env with every secret
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+Point the domain's DNS at the server first and open TCP 80/443 and the UDP
+ports in the table below. The full guide — requirements, every setting,
+updates, backups, troubleshooting — is
+**[docs/guide/self-hosting.md](docs/guide/self-hosting.md)**, and the same
+walkthrough is on the site at [retrohexchat.app/install](https://retrohexchat.app/install).
+
+### Required Environment Variables
+
+`deploy/selfhost/generate-env.sh` writes all of them; `deploy/selfhost/env.example`
+explains each one.
+
+```bash
+PHX_HOST=            # the domain people open
+SECRET_KEY_BASE=     # signs cookies and sessions
+DATABASE_URL=        # set by docker-compose.prod.yml from POSTGRES_PASSWORD
+TURN_SECRET=         # TURN credentials for P2P calls
+TURN_NONCE_SECRET=   # TURN nonce signing
+TURN_RELAY_IP=       # this server's public IP (P2P relays)
+SFU_PUBLIC_IP=       # this server's public IP (channel conferences)
+DASHBOARD_USER=      # the server dashboard at /dev/dashboard
+DASHBOARD_PASSWORD=
+CHAT_UPLOAD_S3_ACCESS_KEY_ID=      # the bucket for files and pictures
+CHAT_UPLOAD_S3_SECRET_ACCESS_KEY=
+```
+
+`PUBLIC_ORIGIN` (the address public links are built on) defaults to
+`https://` + `PHX_HOST`; `ROOT_ADMINS` names the nicknames that are
+administrators from the start.
+
+### Deploying retrohexchat.app
+
+The public instance deploys differently: CI first, then a release published
+for DeployEx on its server.
 
 ```bash
 make deploy         # CI + deploy production
 make deploy.skip-ci # deploy without CI (use only if CI was just run)
 ```
 
-### Required Environment Variables
-
-```bash
-SECRET_KEY_BASE=     # mix phx.gen.secret
-DATABASE_URL=        # postgresql://user:pass@host/dbname
-TURN_SECRET=         # 64-byte random string for TURN auth
-TURN_NONCE_SECRET=   # 64-byte random string for nonce signing
-DEPLOY_USER=         # SSH user on the production server
-DEPLOY_HOST=         # production server address
-DEPLOY_PORT=         # production server SSH port
-```
+It needs `DEPLOY_USER`, `DEPLOY_HOST` and `DEPLOY_PORT` for the SSH step.
 
 ### Optional Environment Variables
 
@@ -409,9 +443,12 @@ RHC_CHANNEL_EXPIRY_DAYS=90   # optional; defaults to 90
 
 | Port | Protocol | Purpose |
 |------|----------|---------|
-| 4000 | TCP | HTTP + WebSocket |
+| 80, 443 | TCP | HTTPS (Caddy; 80 for the certificate and the redirect) |
 | 3478 | UDP | TURN/STUN signaling |
 | 49152–49651 | UDP | TURN relay (P2P sessions) |
+| 50000–50100 | UDP | Channel conference media (SFU) |
+
+Inside the Compose network the app listens on 4000; only Caddy reaches it.
 
 ---
 

@@ -133,41 +133,4 @@ defmodule RetroHexChatWeb.Components.UI.Landing.LandingMockups do
     <pre class="text-xs font-mono whitespace-pre">{@text}</pre>
     """
   end
-
-  # The repository address is an identifier: never a msgid.
-  @clone_text "$ git clone https://github.com/rodrigomarchi/retrohexchat.git\n$ cd retrohexchat"
-  @setup_text dgettext_noop("landing", "$ make setup")
-  @run_text dgettext_noop(
-              "landing",
-              "$ make server\n[info] Running RetroHexChatWeb.Endpoint at http://localhost:4000"
-            )
-
-  @spec step_clone(map()) :: Phoenix.LiveView.Rendered.t()
-  def step_clone(assigns) do
-    assigns = assign(assigns, :text, @clone_text)
-
-    ~H"""
-    <pre class="bg-canvas-bg text-canvas-fg p-3 text-xs font-mono overflow-x-auto">{@text}</pre>
-    """
-  end
-
-  @spec step_setup(map()) :: Phoenix.LiveView.Rendered.t()
-  def step_setup(assigns) do
-    assigns =
-      assign(assigns, :text, Gettext.dgettext(RetroHexChatWeb.Gettext, "landing", @setup_text))
-
-    ~H"""
-    <pre class="bg-canvas-bg text-canvas-fg p-3 text-xs font-mono overflow-x-auto">{@text}</pre>
-    """
-  end
-
-  @spec step_run(map()) :: Phoenix.LiveView.Rendered.t()
-  def step_run(assigns) do
-    assigns =
-      assign(assigns, :text, Gettext.dgettext(RetroHexChatWeb.Gettext, "landing", @run_text))
-
-    ~H"""
-    <pre class="bg-canvas-bg text-canvas-fg p-3 text-xs font-mono overflow-x-auto">{@text}</pre>
-    """
-  end
 end

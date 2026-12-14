@@ -13,8 +13,14 @@ config :retro_hex_chat_web,
   faro_enabled: config_env() == :prod and System.get_env("FARO_ENABLED", "true") == "true",
   faro_collector_url: System.get_env("FARO_COLLECTOR_URL", "/faro/collect")
 
+# The address public links are built on (canonical, sitemap, share cards). A
+# server of one's own names its own: PUBLIC_ORIGIN, or else https:// and
+# PHX_HOST.
 config :retro_hex_chat_web,
-  public_origin: System.get_env("PUBLIC_ORIGIN") || "https://retrohexchat.app"
+  public_origin:
+    System.get_env("PUBLIC_ORIGIN") ||
+      (System.get_env("PHX_HOST") && "https://" <> System.get_env("PHX_HOST")) ||
+      "https://retrohexchat.app"
 
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
@@ -183,7 +189,28 @@ chat_upload_s3_secret_key =
     "local-retrohexchat-garage-secret-key-0000000000000000000000000000"
   )
 
+# The browser uploads and downloads files straight from the bucket, through
+# signed addresses. Where the server reaches the bucket at an address the
+# browser cannot (a container name, a private network), the signed addresses
+# use CHAT_UPLOAD_S3_PUBLIC_ENDPOINT instead.
+chat_upload_s3_public_endpoint =
+  case System.get_env("CHAT_UPLOAD_S3_PUBLIC_ENDPOINT") do
+    value when value in [nil, ""] ->
+      nil
+
+    value ->
+      uri = URI.parse(value)
+      scheme = uri.scheme || "https"
+
+      %{
+        scheme: scheme <> "://",
+        host: uri.host,
+        port: uri.port || if(scheme == "https", do: 443, else: 80)
+      }
+  end
+
 config :retro_hex_chat, :chat_uploads,
+  public_endpoint: chat_upload_s3_public_endpoint,
   storage:
     if(config_env() == :test,
       do: RetroHexChat.Chat.Attachments.TestStorage,
