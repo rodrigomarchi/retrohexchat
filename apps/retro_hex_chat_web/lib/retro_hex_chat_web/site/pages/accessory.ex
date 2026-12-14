@@ -1,16 +1,19 @@
 defmodule RetroHexChatWeb.Site.Pages.Accessory do
   @moduledoc """
-  The public page of a program of the desktop — Hex Paint (`/paint`), ASCII
-  Art (`/ascii-art`), Hex Radio (`/radio`), the DOS Prompt (`/dos`), ReactOS
-  (`/reactos`), KolibriOS (`/kolibrios`), RISC OS (`/riscos`), the Atari ST (`/atarist`), DSL (`/dsl`), the PDP-11 (`/pdp11`) — built once: the program open on
+  The public page of an accessory of the desktop — Hex Paint (`/paint`), ASCII
+  Art (`/ascii-art`), Hex Radio (`/radio`) — built once: the program open on
   something made in it, what else it does (the things posted in a channel, the
   equalizer), and how to get in.
 
   The pictures are taken from the real desktop by `make tools.shots`; their
   sizes come from its `manifest.json`, read at compile time. Each page module
-  says only what is its own — its name, words, help topics and templates —
-  and the way in: straight to the program for a member, through an account for
-  a visitor, back to the program after.
+  says only what is its own — its name, words, help topics and templates — and
+  the way in: straight to the program for a member, through an account for a
+  visitor, back to the program after.
+
+  The desktop PCs' pages (`/dos`, `/reactos`, …) are not built here: each is
+  the PC's own window (`Site.Pages.Pc`), which takes `head/1` and `shot/1`
+  from here, and the PC windows take `picture/1`.
   """
 
   use Gettext, backend: RetroHexChatWeb.Gettext
@@ -79,12 +82,21 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
     }
   end
 
+  @doc """
+  One of the page pictures `make tools.shots` took, by name, with its copy
+  halved for narrow screens — as a PC's window shows one at the top of a
+  category (`DosCatalog.category_feature/1`).
+  """
+  @spec shot(String.t()) :: Shots.shot()
+  def shot(name) when name in @pictures, do: Shots.pictures(@manifest, @dir, [name])[name]
+
   @doc "The page's assigns, for its `Site.Page.load/2`."
   @spec load(page(), map()) :: {:ok, map()}
   def load(page, ctx) do
     {:ok,
-     %{
-       active_page: String.to_existing_atom(page.key),
+     page
+     |> head()
+     |> Map.merge(%{
        open_path: open_path(page, ctx),
        shots: Shots.pictures(@manifest, @dir, @pictures),
        help: help(page.help),
@@ -104,25 +116,48 @@ defmodule RetroHexChatWeb.Site.Pages.Accessory do
                width: 520,
                body: page.how
              )
-           ],
-       canonical_path: page.path,
-       og_image: Shots.card(@manifest, @dir, page.key, page.alt),
-       json_ld: [
-         SEO.breadcrumb_json_ld([
-           {dgettext("landing", "Home"), PublicPages.localized_path("/")},
-           {page.name, PublicPages.localized_path(page.path)}
-         ]),
-         SEO.web_application_json_ld(
-           page.name,
-           page.description,
-           page.path,
-           Shots.card_url(@dir, page.key)
-         )
-       ],
-       page_title: page.title,
-       # Translated, a description can outgrow what a search result shows.
-       page_description: SEO.meta_description(page.description)
-     }}
+           ]
+     })}
+  end
+
+  @typedoc "What `head/1` reads of a page: its key, path, name, words and card."
+  @type head_page :: %{
+          required(:key) => String.t(),
+          required(:path) => String.t(),
+          required(:name) => String.t(),
+          required(:description) => String.t(),
+          required(:title) => String.t(),
+          required(:alt) => String.t(),
+          optional(atom()) => term()
+        }
+
+  @doc """
+  What a program's page says about itself to a browser and a search engine,
+  whatever its windows are: its address, title, description, share card,
+  breadcrumb and structured data — and which page of the desktop it is.
+  """
+  @spec head(head_page()) :: map()
+  def head(page) do
+    %{
+      active_page: String.to_existing_atom(page.key),
+      canonical_path: page.path,
+      og_image: Shots.card(@manifest, @dir, page.key, page.alt),
+      json_ld: [
+        SEO.breadcrumb_json_ld([
+          {dgettext("landing", "Home"), PublicPages.localized_path("/")},
+          {page.name, PublicPages.localized_path(page.path)}
+        ]),
+        SEO.web_application_json_ld(
+          page.name,
+          page.description,
+          page.path,
+          Shots.card_url(@dir, page.key)
+        )
+      ],
+      page_title: page.title,
+      # Translated, a description can outgrow what a search result shows.
+      page_description: SEO.meta_description(page.description)
+    }
   end
 
   # A member goes straight to the program on the desktop; a visitor to an

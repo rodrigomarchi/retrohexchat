@@ -1093,20 +1093,15 @@ msgid "Arcade"
 msgstr "Arcade"
 
 #: lib/retro_hex_chat_web/public_pages.ex:114
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:48
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:48
 #: lib/retro_hex_chat_web/site/pages/game.ex:68
 #: lib/retro_hex_chat_web/site/pages/games.ex:21
 #: lib/retro_hex_chat_web/site/pages/games.ex:41
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:50
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:48
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:48
 #, elixir-autogen, elixir-format
 msgid "Games"
 msgstr "Game"
 
 #: lib/retro_hex_chat_web/public_pages.ex:112
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:112
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:147
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
 #: lib/retro_hex_chat_web/site/pages/features.ex:111
@@ -1533,8 +1528,9 @@ msgstr "Semua game"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life, dan petualangan klasik di browser, plus game arkade multipemain bersama teman — gratis, tanpa instalasi."
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:96
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:108
 #: lib/retro_hex_chat_web/site/pages/game.ex:165
+#: lib/retro_hex_chat_web/site/pages/pc.ex:51
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:61
 #, elixir-autogen, elixir-format
 msgid "Free, in the browser"
@@ -2145,22 +2141,8 @@ msgid_plural "You have started this game %{count} times."
 msgstr[0] "Anda sudah memulai permainan ini %{count} kali."
 
 #: lib/retro_hex_chat_web/site/pages/ascii_art/intro.html.heex:24
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:45
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:26
-#: lib/retro_hex_chat_web/site/pages/dos.ex:45
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:26
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:46
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:26
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:47
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/paint/intro.html.heex:27
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:45
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/radio/intro.html.heex:23
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:45
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:26
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:45
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:26
 #: lib/retro_hex_chat_web/site/pages/spaces/intro.html.heex:33
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:28
 #: lib/retro_hex_chat_web/site/pages/spaces/places.html.heex:50
@@ -2169,7 +2151,7 @@ msgstr[0] "Anda sudah memulai permainan ini %{count} kali."
 msgid "How it works"
 msgstr "Cara kerjanya"
 
-#: lib/retro_hex_chat_web/site/pages/accessory.ex:103
+#: lib/retro_hex_chat_web/site/pages/accessory.ex:115
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:71
 #, elixir-autogen, elixir-format
 msgid "How to get in"
@@ -2626,608 +2608,390 @@ msgid "Retro Hex Chat is 100% volunteer-driven. No investors, no ads. If you bel
 msgstr ""
 "Retro Hex Chat 100% digerakkan oleh relawan. Tanpa investor, tanpa iklan. Jika Anda percaya pada proyek ini, pertimbangkan untuk mendukungnya:"
 
-#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:11
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:107
 #, elixir-autogen, elixir-format
 msgid "A Pascal program open in Free Pascal's IDE on the DOS Prompt"
 msgstr "Sebuah program Pascal terbuka dalam IDE Free Pascal pada Prompt DOS"
 
-#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:11
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:95
 #, elixir-autogen, elixir-format
 msgid "A falling blocks game on the DOS Prompt, its menu in colour"
 msgstr "Sebuah permainan blok jatuh di DOS Prompt, menu dalam warna"
 
 #: lib/retro_hex_chat_web/public_pages.ex:125
-#: lib/retro_hex_chat_web/site/pages/dos.ex:33
+#: lib/retro_hex_chat_web/site/pages/dos.ex:23
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "Prompt DOS"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:40
+#: lib/retro_hex_chat_web/site/pages/dos.ex:31
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOS Prompt: FreeDOS daring, dalam peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:47
-#, elixir-autogen, elixir-format
-msgid "DOS games"
-msgstr "Permainan DOS"
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:208
 #, elixir-autogen, elixir-format
 msgid "DOS online: a FreeDOS PC in your browser"
 msgstr "DOS online: sebuah PC FreeDOS dalam peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:89
 #, elixir-autogen, elixir-format
 msgid "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
 msgstr "Free DOS game datang pada PC: blok jatuh, catur, tambang, sudoku, roguelikes dan lebih."
 
-#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then DOS Prompt, or type /dos in the chat."
-msgstr "Open Start, lalu Accessories, lalu DOS Prompt, atau tipe /dos dalam percakapan."
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open the DOS Prompt"
-msgstr "Buka Prompt DOS"
-
-#: lib/retro_hex_chat_web/site/pages/dos.ex:49
-#, elixir-autogen, elixir-format
-msgid "OpenGEM desktop"
-msgstr "Desktop OpenGEM"
-
-#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:102
 #, elixir-autogen, elixir-format
 msgid "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
 msgstr "Program seperti yang dilakukan orang-orang di DOS: Free Pascal dengan IDE birunya, C dengan DJGPP, BASIC dan perakitan."
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:48
-#, elixir-autogen, elixir-format
-msgid "Programming"
-msgstr "Pemrograman"
-
-#: lib/retro_hex_chat_web/site/pages/dos.ex:41
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/dos.ex:32
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt at C:\\> on the chat's desktop"
 msgstr "Prompt DOS di C:\\ > pada desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:11
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:118
 #, elixir-autogen, elixir-format
 msgid "The OpenGEM desktop on the DOS Prompt, its disks on the right"
 msgstr "Desktop OpenGEM pada Prompt DOS, cakram di sebelah kanan"
 
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
 #, elixir-autogen, elixir-format
 msgid "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
 msgstr "Ketik DIR di C:\\ > prompt, putar DOS, buka desktop OpenGEM atau tulis program dalam Free Pascal, C atau BASIC."
 
-#: lib/retro_hex_chat_web/site/pages/dos/games.html.heex:6
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:94
 #, elixir-autogen, elixir-format
 msgid "Type GAMES for the list, then the name of a game to start it."
 msgstr "Ketik Gamework untuk daftar, lalu nama permainan untuk memulainya."
 
-#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:114
 #, elixir-autogen, elixir-format
 msgid "Type GEM to start OpenGEM, a desktop with windows, icons and a mouse from the days before Windows took over."
 msgstr "Ketik GEM untuk memulai OpenGEM, desktop dengan jendela, ikon, dan mouse dari hari sebelum Windows mengambil alih."
 
-#: lib/retro_hex_chat_web/site/pages/dos/gem.html.heex:6
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:117
 #, elixir-autogen, elixir-format
 msgid "Type MENU for a menu of the programs on the PC."
 msgstr "Ketik MENU untuk menu program pada PC."
 
-#: lib/retro_hex_chat_web/site/pages/dos.ex:36
+#: lib/retro_hex_chat_web/site/pages/dos.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use DOS online for free: a PC that boots FreeDOS in your browser, with DOS games, OpenGEM and Free Pascal, C and BASIC to program in."
 msgstr "Gunakan DOS online secara gratis: sebuah PC yang memakai sepatu FreeDOS di peramban Anda, dengan permainan DOS, OpenGEM dan Free Pascal, C dan BASIC untuk memprogram masuk."
 
-#: lib/retro_hex_chat_web/site/pages/dos/code.html.heex:6
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:106
 #, elixir-autogen, elixir-format
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "Menulis program, mengompile dan menjalankannya, semua di dalam PC."
 
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:13
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:13
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:172
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:218
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:181
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:200
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:171
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:193
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:173
 #, elixir-autogen, elixir-format
 msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
 msgstr "Tidak ada yang terpasang dan tidak ada yang disimpan: setiap kali dibuka, PC dimulai lagi."
 
-#: lib/retro_hex_chat_web/site/pages/dos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC and wait a few seconds for the C:\\> prompt."
-msgstr "Tekan Buka PC dan tunggu beberapa detik untuk prompt C:\\ >."
-
-#: lib/retro_hex_chat_web/site/pages/dos/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:210
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "Program DOS adalah PC yang memakai sepatu FreeDOS, DOS gratis, dalam tab peramban Anda, dibuka dari desktop chat."
 
-#: lib/retro_hex_chat_web/site/pages/dos/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Every program here is on the PC, ready to start: open the PC, type the word shown and press Enter."
-msgstr "Setiap program di sini pada PC, siap untuk memulai: buka PC, ketik kata yang ditampilkan dan tekan Enter."
-
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:46
-#: lib/retro_hex_chat_web/site/pages/dos.ex:46
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:47
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:48
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:46
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:46
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:46
-#, elixir-autogen, elixir-format
-msgid "What is on the PC"
-msgstr "Apa yang ada di PC"
-
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:48
-#, elixir-autogen, elixir-format
-msgid "Card games and Minesweeper"
-msgstr "Permainan kartu dan Minesweeper"
-
-#: lib/retro_hex_chat_web/site/pages/reactos/accessories.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:64
 #, elixir-autogen, elixir-format
 msgid "Draw in Paint, write a letter in WordPad, take notes in Notepad or work out sums on the calculator."
 msgstr "Menggambar di Paint, menulis surat di WordPad, mencatat di Notepad, atau menghitung di kalkulator."
 
-#: lib/retro_hex_chat_web/site/pages/reactos/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Every program here comes with ReactOS: open the PC, then find it in the Start menu, or press Win+R and type the word shown."
-msgstr "Setiap program di sini sudah tersedia di ReactOS: buka PC, lalu temukan di menu Start, atau tekan Win+R dan ketik kata yang ditampilkan."
-
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:189
 #, elixir-autogen, elixir-format
 msgid "It opens at its desktop in a few seconds: play Solitaire, draw in Paint, write in WordPad, look around Explorer and the Control Panel."
 msgstr "Desktop-nya terbuka dalam beberapa detik: main Solitaire, menggambar di Paint, menulis di WordPad, menjelajahi Explorer dan Control Panel."
 
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open ReactOS"
-msgstr "Buka ReactOS"
-
-#: lib/retro_hex_chat_web/site/pages/reactos/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then ReactOS, or type /reactos in the chat."
-msgstr "Buka Start, lalu Aksesori, lalu ReactOS, atau ketik /reactos di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/reactos/accessories.html.heex:11
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:69
 #, elixir-autogen, elixir-format
 msgid "Paint open on the ReactOS PC, its tools and colours around the canvas"
 msgstr "Paint terbuka di PC ReactOS, dengan alat dan warnanya di sekeliling kanvas"
 
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:50
-#, elixir-autogen, elixir-format
-msgid "Paint, WordPad and Notepad"
-msgstr "Paint, WordPad, dan Notepad"
-
-#: lib/retro_hex_chat_web/site/pages/reactos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC: its desktop appears in a few seconds."
-msgstr "Tekan Buka PC: desktop-nya muncul dalam beberapa detik."
-
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:40
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:183
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:31
 #, elixir-autogen, elixir-format
 msgid "ReactOS online: a free Windows-like PC in your browser"
 msgstr "ReactOS daring: PC gratis mirip Windows di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:52
-#, elixir-autogen, elixir-format
-msgid "Screen savers"
-msgstr "Screensaver"
-
-#: lib/retro_hex_chat_web/site/pages/reactos/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:83
 #, elixir-autogen, elixir-format
 msgid "Solitaire on the ReactOS PC, the cards dealt on green"
 msgstr "Solitaire di PC ReactOS, kartu-kartu dibagikan di atas warna hijau"
 
-#: lib/retro_hex_chat_web/site/pages/reactos/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Solitaire, Spider Solitaire and Minesweeper, the games every PC of the era came with, played with the mouse."
 msgstr "Solitaire, Spider Solitaire, dan Minesweeper, permainan yang ada di setiap PC pada masanya, dimainkan dengan mouse."
 
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:185
 #, elixir-autogen, elixir-format
 msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, in a tab of your browser, opened from the chat's desktop."
 msgstr "PC ReactOS menjalankan ReactOS, sistem operasi gratis yang dibuat untuk menjalankan program Windows, di tab peramban Anda, dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:41
-#: lib/retro_hex_chat_web/site/pages/reactos/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:32
 #, elixir-autogen, elixir-format
 msgid "The ReactOS window on the chat's desktop"
 msgstr "Jendela ReactOS di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/reactos/screensavers.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:90
 #, elixir-autogen, elixir-format
 msgid "The animations a PC showed when nobody used it: the Matrix rain, a maze that solves itself, starfields and butterflies in 3D."
 msgstr "Animasi yang ditampilkan PC saat tidak digunakan: hujan Matrix, labirin yang menyelesaikan dirinya sendiri, medan bintang, dan kupu-kupu 3D."
 
-#: lib/retro_hex_chat_web/site/pages/reactos/screensavers.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:94
 #, elixir-autogen, elixir-format
 msgid "The maze screen saver on the ReactOS PC, finding its way through"
 msgstr "Screensaver labirin di PC ReactOS, mencari jalannya"
 
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:36
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use ReactOS online for free: a PC running ReactOS, a free system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
 msgstr "Gunakan ReactOS daring secara gratis: PC yang menjalankan ReactOS, sistem gratis untuk program Windows, di peramban Anda, dengan Solitaire, Paint, WordPad, dan screensaver."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:52
-#, elixir-autogen, elixir-format
-msgid "Accessories"
-msgstr "Aksesori"
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/accessories.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Accessories open on the KolibriOS PC"
 msgstr "Aksesori terbuka di PC KolibriOS"
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:51
-#, elixir-autogen, elixir-format
-msgid "Demos in 2D and 3D"
-msgstr "Demo 2D dan 3D"
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/demos.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:90
 #, elixir-autogen, elixir-format
 msgid "Demos running on the KolibriOS PC"
 msgstr "Demo yang berjalan di PC KolibriOS"
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/accessories.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:75
 #, elixir-autogen, elixir-format
 msgid "Draw in Animage, write in TinyPad, keep accounts in its spreadsheet, play an MP3 with sound, or work out sums on the calculator."
 msgstr "Menggambar di Animage, menulis di TinyPad, mencatat keuangan di lembar kerjanya, memutar MP3 dengan suara, atau menghitung di kalkulator."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Every program here comes on the KolibriOS floppy: open the PC, then find it in its menu, or press Win+R and type the path shown."
-msgstr "Setiap program di sini ada di disket KolibriOS: buka PC, lalu cari di menunya, atau tekan Win+R dan ketik jalur yang ditampilkan."
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:101
 #, elixir-autogen, elixir-format
 msgid "Games open on the KolibriOS PC's desktop"
 msgstr "Permainan terbuka di desktop PC KolibriOS"
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:196
 #, elixir-autogen, elixir-format
 msgid "Its desktop, its games, its demos and its programs all fit on one 1.44 MB floppy: play Tetris or Snake, watch the plasma and 3D demos, draw in Animage, write in TinyPad."
 msgstr "Desktop, permainan, demo, dan programnya semuanya muat di satu disket 1,44 MB: mainkan Tetris atau Snake, tonton demo plasma dan 3D, menggambar di Animage, menulis di TinyPad."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:42
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:190
+#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:33
 #, elixir-autogen, elixir-format
 msgid "KolibriOS online: a whole system on one floppy, in your browser"
 msgstr "KolibriOS daring: satu sistem utuh di satu disket, di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open KolibriOS"
-msgstr "Buka KolibriOS"
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then KolibriOS, or type /kolibrios in the chat."
-msgstr "Buka Start, lalu Aksesori, lalu KolibriOS, atau ketik /kolibrios di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/how.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC: it boots from its floppy in about fifteen seconds."
-msgstr "Tekan Buka PC: PC akan menyala dari disketnya dalam sekitar lima belas detik."
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:97
 #, elixir-autogen, elixir-format
 msgid "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tanks and puzzles, each a few kilobytes of assembly or C."
 msgstr "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tank, dan teka-teki, masing-masing hanya beberapa kilobyte assembly atau C."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:192
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
 msgstr "PC KolibriOS menjalankan KolibriOS, sebuah sistem operasi bebas mungil yang ditulis dalam bahasa assembly, di sebuah tab peramban Anda, dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:43
-#: lib/retro_hex_chat_web/site/pages/kolibrios/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:34
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS window on the chat's desktop"
 msgstr "Jendela KolibriOS di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:37
+#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:28
 #, elixir-autogen, elixir-format
 msgid "Use KolibriOS online for free: a PC booting KolibriOS, a whole desktop system on one floppy, in your browser, with Tetris, demos, a paint program and a text editor."
 msgstr "Gunakan KolibriOS daring secara gratis: PC yang menjalankan KolibriOS, sistem desktop utuh di satu disket, di peramban Anda, lengkap dengan Tetris, demo, program menggambar, dan editor teks."
 
-#: lib/retro_hex_chat_web/site/pages/kolibrios/demos.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:86
 #, elixir-autogen, elixir-format
 msgid "Plasma, fireworks, a ray tracer and spinning 3D gears: the small graphics programs the demoscene loved, running on the emulated PC."
 msgstr "Plasma, kembang api, ray tracer, dan roda gigi 3D yang berputar: program grafis kecil yang digemari demoscene, berjalan di PC emulasi."
 
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:169
 #, elixir-autogen, elixir-format
 msgid "Draw a map in Draw, paint in Paint, play Bach in Maestro, or shoot meteors: the programs come with RISC OS itself."
 msgstr "Gambar peta di Draw, melukis di Paint, memainkan Bach di Maestro, atau menembak meteor: program-programnya sudah ada bersama RISC OS itu sendiri."
 
-#: lib/retro_hex_chat_web/site/pages/riscos/accessories.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:63
 #, elixir-autogen, elixir-format
 msgid "Draw and Maestro open on the RISC OS PC"
 msgstr "Draw dan Maestro terbuka di PC RISC OS"
 
-#: lib/retro_hex_chat_web/site/pages/riscos/accessories.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:59
 #, elixir-autogen, elixir-format
 msgid "Draw shapes and maps in Draw, paint in Paint, write music in Maestro and notes in Edit."
 msgstr "Gambar bentuk dan peta di Draw, melukis di Paint, menulis musik di Maestro, dan catatan di Edit."
 
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:49
-#, elixir-autogen, elixir-format
-msgid "Draw, Paint and Maestro"
-msgstr "Draw, Paint, dan Maestro"
-
-#: lib/retro_hex_chat_web/site/pages/riscos/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Every program here comes with RISC OS: open the PC, then find it from the icon bar, or press F12 and type the command shown."
-msgstr "Setiap program di sini sudah tersedia bersama RISC OS: buka PC, lalu temukan lewat bilah ikon, atau tekan F12 dan ketik perintah yang ditampilkan."
-
-#: lib/retro_hex_chat_web/site/pages/riscos/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:74
 #, elixir-autogen, elixir-format
 msgid "Games open on the RISC OS PC"
 msgstr "Permainan terbuka di PC RISC OS"
 
-#: lib/retro_hex_chat_web/site/pages/riscos/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:70
 #, elixir-autogen, elixir-format
 msgid "Meteors, MineHunt, Patience, Blocks and the sliding puzzle: the games that came on the Acorn disc."
 msgstr "Meteors, MineHunt, Patience, Blocks, dan teka-teki geser: permainan yang disertakan pada cakram Acorn."
 
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open RISC OS"
-msgstr "Buka RISC OS"
-
-#: lib/retro_hex_chat_web/site/pages/riscos/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then RISC OS, or type /riscos in the chat."
-msgstr "Buka Start, lalu Accessories, lalu RISC OS, atau ketik /riscos di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/riscos/how.html.heex:9
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC: RISC OS starts from its ROM in its own tab."
-msgstr "Tekan Buka PC: RISC OS dimulai dari ROM-nya di tab tersendiri."
-
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:40
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:163
+#: lib/retro_hex_chat_web/site/pages/riscos.ex:31
 #, elixir-autogen, elixir-format
 msgid "RISC OS online: the Acorn desktop in your browser"
 msgstr "RISC OS daring: desktop Acorn di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:165
 #, elixir-autogen, elixir-format
 msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
 msgstr "PC RISC OS menjalankan RISC OS 5, sistem operasi komputer Acorn, pada Risc PC yang diemulasikan di tab peramban Anda, dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:41
-#: lib/retro_hex_chat_web/site/pages/riscos/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/riscos.ex:32
 #, elixir-autogen, elixir-format
 msgid "The RISC OS window on the chat's desktop"
 msgstr "Jendela RISC OS di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/riscos.ex:36
+#: lib/retro_hex_chat_web/site/pages/riscos.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use RISC OS online for free: an Acorn Risc PC running RISC OS 5 in your browser, with Draw, Paint, Maestro and its games."
 msgstr "Gunakan RISC OS daring secara gratis: Acorn Risc PC yang menjalankan RISC OS 5 di peramban Anda, lengkap dengan Draw, Paint, Maestro, dan permainannya."
 
-#: lib/retro_hex_chat_web/site/pages/atarist/demos.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:62
 #, elixir-autogen, elixir-format
 msgid "A demo by the MegaBuSTers on the Atari ST"
 msgstr "Demo oleh MegaBuSTers di Atari ST"
 
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:40
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:162
+#: lib/retro_hex_chat_web/site/pages/atarist.ex:31
 #, elixir-autogen, elixir-format
 msgid "Atari ST online: free games and demos in your browser"
 msgstr "Atari ST daring: permainan dan demo gratis di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:49
-#, elixir-autogen, elixir-format
-msgid "Demos"
-msgstr "Demo"
-
-#: lib/retro_hex_chat_web/site/pages/atarist/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Every program here is free from its author: open the PC, then pick it in the Disk list at the top of its tab."
-msgstr "Setiap program di sini gratis dari pembuatnya: buka PC, lalu pilih program itu di daftar Disk di bagian atas tab-nya."
-
-#: lib/retro_hex_chat_web/site/pages/atarist/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:73
 #, elixir-autogen, elixir-format
 msgid "Nova Defense on the Atari ST, the aliens marching down"
 msgstr "Nova Defense di Atari ST, para alien yang berbaris turun"
 
-#: lib/retro_hex_chat_web/site/pages/atarist/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Atari ST, or type /atarist in the chat."
-msgstr "Buka Start, lalu Aksesori, lalu Atari ST, atau ketik /atarist di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open the Atari ST"
-msgstr "Buka Atari ST"
-
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:168
 #, elixir-autogen, elixir-format
 msgid "Pick a floppy and it starts: land on Uranus, defend the earth, help a frog across the road, or watch a demo made this decade."
 msgstr "Pilih sebuah disket dan program langsung berjalan: mendarat di Uranus, membela bumi, membantu seekor katak menyeberang jalan, atau tonton demo yang dibuat dekade ini."
 
-#: lib/retro_hex_chat_web/site/pages/atarist/how.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC, then pick a game or a demo in its Disk list."
-msgstr "Tekan Buka PC, lalu pilih permainan atau demo di daftar Disk-nya."
-
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:164
 #, elixir-autogen, elixir-format
 msgid "The Atari ST runs EmuTOS, a free system for the computer of 1985, in a tab of your browser, opened from the chat's desktop."
 msgstr "Atari ST menjalankan EmuTOS, sistem gratis untuk komputer tahun 1985, di sebuah tab peramban Anda, yang dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:41
-#: lib/retro_hex_chat_web/site/pages/atarist/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/atarist.ex:32
 #, elixir-autogen, elixir-format
 msgid "The Atari ST window on the chat's desktop"
 msgstr "Jendela Atari ST di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/atarist/demos.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:58
 #, elixir-autogen, elixir-format
 msgid "The demoscene still makes graphics and music for the Atari ST: two demos by the MegaBuSTers, from 2024 and 2025."
 msgstr "Demoscene masih membuat grafik dan musik untuk Atari ST: dua demo oleh MegaBuSTers, dari tahun 2024 dan 2025."
 
-#: lib/retro_hex_chat_web/site/pages/atarist/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:69
 #, elixir-autogen, elixir-format
 msgid "Uranus Lander, Nova Defense, Frank the Frog, CORE and Rayoïd, and Andrew Oakley's puzzles from the early 1990s."
 msgstr "Uranus Lander, Nova Defense, Frank the Frog, CORE dan Rayoïd, serta teka-teki Andrew Oakley dari awal 1990-an."
 
-#: lib/retro_hex_chat_web/site/pages/atarist.ex:36
+#: lib/retro_hex_chat_web/site/pages/atarist.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use an Atari ST online for free: the free EmuTOS in your browser, with games and demos whose authors let anyone share them."
 msgstr "Gunakan Atari ST secara daring dan gratis: EmuTOS gratis di peramban Anda, dengan permainan dan demo yang pembuatnya mengizinkan siapa pun membagikannya."
 
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:173
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux fits a whole Linux desktop on a 50 MB CD; here it boots in a tab of your browser, opened from the chat's desktop."
 msgstr "Damn Small Linux muat dalam satu desktop Linux lengkap di CD berukuran 50 MB; di sini ia menyala di tab peramban Anda, dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:41
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:171
+#: lib/retro_hex_chat_web/site/pages/dsl.ex:32
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux online: a whole Linux desktop in your browser"
 msgstr "Damn Small Linux daring: desktop Linux lengkap di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/dsl/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Everything here is on DSL's own CD: open the PC, then the DSL button at the bottom left opens the menu."
-msgstr "Semuanya ada di CD DSL sendiri: buka PC, lalu tombol DSL di kiri bawah akan membuka menu."
-
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open Damn Small Linux"
-msgstr "Buka Damn Small Linux"
-
-#: lib/retro_hex_chat_web/site/pages/dsl/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then Damn Small Linux, or type /dsl in the chat."
-msgstr "Buka Mulai, lalu Aksesori, lalu Damn Small Linux, atau ketik /dsl di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:177
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Freecell and Minesweeper, paint in mtPaint, write in Ted, or type commands in a real Linux terminal."
 msgstr "Mainkan Solitaire, Freecell, dan Minesweeper, melukis di mtPaint, menulis di Ted, atau ketik perintah di terminal Linux sungguhan."
 
-#: lib/retro_hex_chat_web/site/pages/dsl/how.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC: DSL boots from its CD in its own tab."
-msgstr "Tekan Buka PC: DSL menyala dari CD-nya di tabnya sendiri."
-
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:49
-#, elixir-autogen, elixir-format
-msgid "Programs"
-msgstr "Program"
-
-#: lib/retro_hex_chat_web/site/pages/dsl/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:71
 #, elixir-autogen, elixir-format
 msgid "Solitaire from The Ace of Penguins on Damn Small Linux"
 msgstr "Solitaire dari The Ace of Penguins di Damn Small Linux"
 
-#: lib/retro_hex_chat_web/site/pages/dsl/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:67
 #, elixir-autogen, elixir-format
 msgid "Solitaire, Freecell, Golf, Canfield, Taipei, Minesweeper, Mastermind and Pegged, from The Ace of Penguins, with their penguins on the cards."
 msgstr "Solitaire, Freecell, Golf, Canfield, Taipei, Minesweeper, Mastermind, dan Pegged, dari The Ace of Penguins, dengan penguin mereka di kartu-kartunya."
 
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:42
-#: lib/retro_hex_chat_web/site/pages/dsl/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/dsl.ex:33
 #, elixir-autogen, elixir-format
 msgid "The DSL window on the chat's desktop"
 msgstr "Jendela DSL di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/dsl.ex:36
+#: lib/retro_hex_chat_web/site/pages/dsl.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use Damn Small Linux online for free: a whole Linux desktop from a 50 MB CD, in your browser, with its games and programs."
 msgstr "Gunakan Damn Small Linux daring secara gratis: desktop Linux lengkap dari CD berukuran 50 MB, di peramban Anda, beserta permainan dan programnya."
 
-#: lib/retro_hex_chat_web/site/pages/dsl/programs.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:78
 #, elixir-autogen, elixir-format
 msgid "mtPaint for pictures, Ted for documents, Siag for spreadsheets, Beaver and Vim for text, a calculator, a calendar and XMMS for music."
 msgstr "mtPaint untuk gambar, Ted untuk dokumen, Siag untuk lembar kerja, Beaver dan Vim untuk teks, kalkulator, kalender, dan XMMS untuk musik."
 
-#: lib/retro_hex_chat_web/site/pages/dsl/programs.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:82
 #, elixir-autogen, elixir-format
 msgid "mtPaint on Damn Small Linux"
 msgstr "mtPaint di Damn Small Linux"
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/games.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:57
 #, elixir-autogen, elixir-format
 msgid "Adventure and Zork, the first text adventures; Star Trek, Robots, Worm and Hunt the Wumpus; card games, quizzes and Fortune."
 msgstr "Adventure dan Zork, petualangan teks pertama; Star Trek, Robots, Worm, dan Hunt the Wumpus; permainan kartu, kuis, dan Fortune."
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/on_the_pc.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Everything here is on the PDP-11's own disks: open the PC, pick the system, then type the command at the # prompt."
-msgstr "Semua yang ada di sini tersimpan di disk milik PDP-11 sendiri: buka PC, pilih sistemnya, lalu ketik perintahnya di prompt #."
-
-#: lib/retro_hex_chat_web/site/pages/pdp11/how.html.heex:4
-#, elixir-autogen, elixir-format
-msgid "Open Start, then Accessories, then PDP-11, or type /pdp11 in the chat."
-msgstr "Buka Start, lalu Aksesori, lalu PDP-11, atau ketik /pdp11 di obrolan."
-
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:22
-#, elixir-autogen, elixir-format
-msgid "Open the PDP-11"
-msgstr "Buka PDP-11"
-
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:40
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:161
+#: lib/retro_hex_chat_web/site/pages/pdp11.ex:31
 #, elixir-autogen, elixir-format
 msgid "PDP-11 online: Unix V5 and 2.11BSD in your browser"
 msgstr "PDP-11 daring: Unix V5 dan 2.11BSD di peramban Anda"
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/how.html.heex:10
-#, elixir-autogen, elixir-format
-msgid "Press Open the PC: the PDP-11 boots 2.11BSD and logs you in as root."
-msgstr "Tekan Buka PC: PDP-11 akan mem-boot 2.11BSD dan memasukkan Anda sebagai root."
-
-#: lib/retro_hex_chat_web/site/pages/pdp11/games.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:61
 #, elixir-autogen, elixir-format
 msgid "Robots on 2.11BSD, on the PDP-11's console"
 msgstr "Robots di 2.11BSD, pada konsol PDP-11"
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/tools.html.heex:2
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:68
 #, elixir-autogen, elixir-format
 msgid "The C compiler, vi and ed, bc and cal, the manual, and the source code of Unix itself, as Ken Thompson and Dennis Ritchie wrote it."
 msgstr "Kompiler C, vi dan ed, bc dan cal, manual, serta kode sumber Unix itu sendiri, sebagaimana ditulis oleh Ken Thompson dan Dennis Ritchie."
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:5
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:163
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 is the minicomputer Unix grew up on; here a PDP-11/70 boots Unix V5 from 1974 or 2.11BSD in a tab of your browser, opened from the chat's desktop."
 msgstr "PDP-11 adalah komputer mini tempat Unix tumbuh; di sini sebuah PDP-11/70 mem-boot Unix V5 dari tahun 1974 atau 2.11BSD di sebuah tab peramban Anda, dibuka dari desktop obrolan."
 
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:41
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:33
+#: lib/retro_hex_chat_web/site/pages/pdp11.ex:32
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 window on the chat's desktop"
 msgstr "Jendela PDP-11 di desktop obrolan"
 
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:49
-#, elixir-autogen, elixir-format
-msgid "Unix tools"
-msgstr "Alat Unix"
-
-#: lib/retro_hex_chat_web/site/pages/pdp11.ex:36
+#: lib/retro_hex_chat_web/site/pages/pdp11.ex:27
 #, elixir-autogen, elixir-format
 msgid "Use a PDP-11 online for free: Unix V5 from 1974 and 2.11BSD in your browser, with Adventure, Zork, the C compiler and vi."
 msgstr "Gunakan PDP-11 daring secara gratis: Unix V5 dari tahun 1974 dan 2.11BSD di peramban Anda, dengan Adventure, Zork, kompiler C, dan vi."
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/intro.html.heex:9
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:167
 #, elixir-autogen, elixir-format
 msgid "Explore Colossal Cave in Adventure, the great underground empire in Zork, compile Hello world in C, or read Unix's own source code from 1974."
 msgstr "Jelajahi Colossal Cave di Adventure, kekaisaran bawah tanah yang agung di Zork, kompilasi Hello world dalam C, atau baca kode sumber Unix asli dari tahun 1974."
 
-#: lib/retro_hex_chat_web/site/pages/pdp11/tools.html.heex:10
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:72
 #, elixir-autogen, elixir-format
 msgid "Hello world compiled in C on 2.11BSD"
 msgstr "Hello world dikompilasi dalam C di 2.11BSD"

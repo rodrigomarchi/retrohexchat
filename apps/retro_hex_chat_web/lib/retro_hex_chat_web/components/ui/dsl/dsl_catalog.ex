@@ -15,6 +15,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -57,6 +58,33 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
     do: dgettext("dsl", "The desktop, a terminal, a file manager and the control panel.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("dsl_games"),
+      text:
+        dgettext(
+          "landing",
+          "Solitaire, Freecell, Golf, Canfield, Taipei, Minesweeper, Mastermind and Pegged, from The Ace of Penguins, with their penguins on the cards."
+        ),
+      alt: dgettext("landing", "Solitaire from The Ace of Penguins on Damn Small Linux")
+    }
+
+  def category_feature(:apps),
+    do: %{
+      shot: Accessory.shot("dsl_apps"),
+      text:
+        dgettext(
+          "landing",
+          "mtPaint for pictures, Ted for documents, Siag for spreadsheets, Beaver and Vim for text, a calculator, a calendar and XMMS for music."
+        ),
+      alt: dgettext("landing", "mtPaint on Damn Small Linux")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("dsl", "Open the PC, then in DSL:")
 
@@ -67,8 +95,13 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec dsl_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def dsl_catalog(assigns) do
@@ -84,11 +117,12 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="dsl" label="DSL" icon={:icon_dsl}>
-        <.dsl_page screen={@screen} />
+        <.dsl_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("dsl", "How it works")} icon={:icon_shield}>
         <.dsl_safety />
@@ -109,7 +143,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its RUN path. The public page and the help show this; the
+  its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec dsl_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -125,24 +159,30 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp dsl_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="dsl-page-dsl">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_dsl class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("dsl", "A whole Linux desktop in 50 MB, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "dsl",
-              "Damn Small Linux, with its card games, office programs, editors and terminal."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_dsl}
+        heading={@heading}
+        heading_id="dsl-heading"
+        title={dgettext("landing", "Damn Small Linux online: a whole Linux desktop in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "Damn Small Linux fits a whole Linux desktop on a 50 MB CD; here it boots in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Play Solitaire, Freecell and Minesweeper, paint in mtPaint, write in Ted, or type commands in a real Linux terminal."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -151,6 +191,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
           alt={dgettext("dsl", "The DSL desktop, with its icons, system monitor and taskbar")}
           class="dos-catalog__screen"
           data-testid="dsl-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("dsl", "What is Damn Small Linux?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -273,6 +314,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-dsl cmd-dsl keyboard-shortcuts)} />
     </div>
     """
   end

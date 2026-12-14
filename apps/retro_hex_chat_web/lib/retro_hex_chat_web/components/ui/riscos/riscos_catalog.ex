@@ -15,6 +15,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -49,6 +50,33 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
     do: dgettext("riscos", "The filer, the settings and how busy the processor is.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:accessories),
+    do: %{
+      shot: Accessory.shot("riscos_accessories"),
+      text:
+        dgettext(
+          "landing",
+          "Draw shapes and maps in Draw, paint in Paint, write music in Maestro and notes in Edit."
+        ),
+      alt: dgettext("landing", "Draw and Maestro open on the RISC OS PC")
+    }
+
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("riscos_games"),
+      text:
+        dgettext(
+          "landing",
+          "Meteors, MineHunt, Patience, Blocks and the sliding puzzle: the games that came on the Acorn disc."
+        ),
+      alt: dgettext("landing", "Games open on the RISC OS PC")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("riscos", "Open the PC, then in RISC OS:")
 
@@ -59,8 +87,13 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec riscos_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def riscos_catalog(assigns) do
@@ -76,11 +109,12 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="riscos" label="RISC OS" icon={:icon_riscos}>
-        <.riscos_page screen={@screen} />
+        <.riscos_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("riscos", "How it works")} icon={:icon_shield}>
         <.riscos_safety />
@@ -101,7 +135,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its command. The public page and the help show this; the
+  its line and its command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec riscos_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -117,24 +151,30 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp riscos_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="riscos-page-riscos">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_riscos class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("riscos", "The Acorn desktop, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "riscos",
-              "RISC OS 5.30 on an emulated Risc PC, with its drawing, painting, music and games."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_riscos}
+        heading={@heading}
+        heading_id="riscos-heading"
+        title={dgettext("landing", "RISC OS online: the Acorn desktop in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Draw a map in Draw, paint in Paint, play Bach in Maestro, or shoot meteors: the programs come with RISC OS itself."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -143,6 +183,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           alt={dgettext("riscos", "The RISC OS desktop, with its icon bar along the bottom")}
           class="dos-catalog__screen"
           data-testid="riscos-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("riscos", "What is RISC OS?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -282,6 +323,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-riscos cmd-riscos keyboard-shortcuts)} />
     </div>
     """
   end

@@ -15,6 +15,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -54,6 +55,48 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
     do: dgettext("reactos", "The animations a PC showed when nobody was using it.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:accessories),
+    do: %{
+      shot: Accessory.shot("reactos_accessories"),
+      text:
+        dgettext(
+          "landing",
+          "Draw in Paint, write a letter in WordPad, take notes in Notepad or work out sums on the calculator."
+        ),
+      alt:
+        dgettext(
+          "landing",
+          "Paint open on the ReactOS PC, its tools and colours around the canvas"
+        )
+    }
+
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("reactos_games"),
+      text:
+        dgettext(
+          "landing",
+          "Solitaire, Spider Solitaire and Minesweeper, the games every PC of the era came with, played with the mouse."
+        ),
+      alt: dgettext("landing", "Solitaire on the ReactOS PC, the cards dealt on green")
+    }
+
+  def category_feature(:screensavers),
+    do: %{
+      shot: Accessory.shot("reactos_screensavers"),
+      text:
+        dgettext(
+          "landing",
+          "The animations a PC showed when nobody used it: the Matrix rain, a maze that solves itself, starfields and butterflies in 3D."
+        ),
+      alt: dgettext("landing", "The maze screen saver on the ReactOS PC, finding its way through")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("reactos", "Open the PC, then in ReactOS:")
 
@@ -64,8 +107,13 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec reactos_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def reactos_catalog(assigns) do
@@ -81,11 +129,12 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="reactos" label="ReactOS" icon={:icon_reactos}>
-        <.reactos_page screen={@screen} />
+        <.reactos_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("reactos", "How it works")} icon={:icon_shield}>
         <.reactos_safety />
@@ -106,7 +155,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its Run command. The public page and the help show this; the
+  its line and its Run command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec reactos_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -122,24 +171,30 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp reactos_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="reactos-page-reactos">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_reactos class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("reactos", "A free system for Windows programs, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "reactos",
-              "ReactOS 0.4.16, with its games, accessories, settings and screen savers."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_reactos}
+        heading={@heading}
+        heading_id="reactos-heading"
+        title={dgettext("landing", "ReactOS online: a free Windows-like PC in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "It opens at its desktop in a few seconds: play Solitaire, draw in Paint, write in WordPad, look around Explorer and the Control Panel."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -148,6 +203,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           alt={dgettext("reactos", "The ReactOS desktop, with its Start menu and icons")}
           class="dos-catalog__screen"
           data-testid="reactos-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("reactos", "What is ReactOS?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -277,6 +333,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-reactos cmd-reactos keyboard-shortcuts)} />
     </div>
     """
   end

@@ -15,6 +15,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -65,6 +66,44 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
       )
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:accessories),
+    do: %{
+      shot: Accessory.shot("kolibrios_accessories"),
+      text:
+        dgettext(
+          "landing",
+          "Draw in Animage, write in TinyPad, keep accounts in its spreadsheet, play an MP3 with sound, or work out sums on the calculator."
+        ),
+      alt: dgettext("landing", "Accessories open on the KolibriOS PC")
+    }
+
+  def category_feature(:demos),
+    do: %{
+      shot: Accessory.shot("kolibrios_demos"),
+      text:
+        dgettext(
+          "landing",
+          "Plasma, fireworks, a ray tracer and spinning 3D gears: the small graphics programs the demoscene loved, running on the emulated PC."
+        ),
+      alt: dgettext("landing", "Demos running on the KolibriOS PC")
+    }
+
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("kolibrios_games"),
+      text:
+        dgettext(
+          "landing",
+          "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tanks and puzzles, each a few kilobytes of assembly or C."
+        ),
+      alt: dgettext("landing", "Games open on the KolibriOS PC's desktop")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("kolibrios", "Open the PC, then in KolibriOS:")
 
@@ -75,8 +114,13 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec kolibrios_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def kolibrios_catalog(assigns) do
@@ -92,11 +136,12 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="kolibrios" label="KolibriOS" icon={:icon_kolibrios}>
-        <.kolibrios_page screen={@screen} />
+        <.kolibrios_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("kolibrios", "How it works")} icon={:icon_shield}>
         <.kolibrios_safety />
@@ -117,7 +162,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its RUN path. The public page and the help show this; the
+  its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec kolibrios_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -133,24 +178,30 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp kolibrios_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="kolibrios-page-kolibrios">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_kolibrios class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("kolibrios", "A whole desktop system on one floppy, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "kolibrios",
-              "KolibriOS, with its games, demos, accessories and system tools."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_kolibrios}
+        heading={@heading}
+        heading_id="kolibrios-heading"
+        title={dgettext("landing", "KolibriOS online: a whole system on one floppy, in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Its desktop, its games, its demos and its programs all fit on one 1.44 MB floppy: play Tetris or Snake, watch the plasma and 3D demos, draw in Animage, write in TinyPad."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -159,6 +210,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           alt={dgettext("kolibrios", "The KolibriOS desktop, with its icons and taskbar")}
           class="dos-catalog__screen"
           data-testid="kolibrios-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("kolibrios", "What is KolibriOS?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -292,6 +344,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-kolibrios cmd-kolibrios keyboard-shortcuts)} />
     </div>
     """
   end

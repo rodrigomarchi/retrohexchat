@@ -17,6 +17,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -79,6 +80,47 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
     do: dgettext("dos", "Languages, compilers and assemblers: write a program and run it here.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the puzzles', programming and desktops' tabs."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:puzzles),
+    do: %{
+      shot: Accessory.shot("dos_games"),
+      text:
+        dgettext(
+          "landing",
+          "Free DOS games come on the PC: falling blocks, chess, mines, sudoku, roguelikes and more."
+        ) <>
+          " " <>
+          dgettext("landing", "Type GAMES for the list, then the name of a game to start it."),
+      alt: dgettext("landing", "A falling blocks game on the DOS Prompt, its menu in colour")
+    }
+
+  def category_feature(:programming),
+    do: %{
+      shot: Accessory.shot("dos_code"),
+      text:
+        dgettext(
+          "landing",
+          "Program the way people did on DOS: Free Pascal with its blue IDE, C with DJGPP, BASIC and assembly."
+        ) <>
+          " " <> dgettext("landing", "Write a program, compile it and run it, all inside the PC."),
+      alt: dgettext("landing", "A Pascal program open in Free Pascal's IDE on the DOS Prompt")
+    }
+
+  def category_feature(:desktops),
+    do: %{
+      shot: Accessory.shot("dos_gem"),
+      text:
+        dgettext(
+          "landing",
+          "Type GEM to start OpenGEM, a desktop with windows, icons and a mouse from the days before Windows took over."
+        ) <> " " <> dgettext("landing", "Type MENU for a menu of the programs on the PC."),
+      alt: dgettext("landing", "The OpenGEM desktop on the DOS Prompt, its disks on the right")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("dos", "Open the PC, then type at C:\\>:")
 
@@ -89,8 +131,13 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the FreeDOS tab's heading tag: `h1` where the window is the page (`/dos`)"
 
   @spec dos_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def dos_catalog(assigns) do
@@ -106,11 +153,12 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="freedos" label="FreeDOS" icon={:icon_dos}>
-        <.freedos_page screen={@screen} />
+        <.freedos_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("dos", "How it works")} icon={:icon_shield}>
         <.dos_safety />
@@ -131,8 +179,9 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and the command that starts it. The public page and the help show
-  this; the window shows the same programs as cards with full sheets.
+  its line and the command that starts it. The help shows this; the window —
+  in the chat and as the page `/dos` — shows the same programs as cards with
+  full sheets.
   """
   @spec dos_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
   def dos_catalog_list(assigns) do
@@ -147,24 +196,30 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp freedos_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="dos-page-freedos">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_dos class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("dos", "A real DOS PC, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "dos",
-              "FreeDOS 1.4, with games, desktops, editors, tools and programming languages."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_dos}
+        heading={@heading}
+        heading_id="dos-heading"
+        title={dgettext("landing", "DOS online: a FreeDOS PC in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -173,6 +228,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
           alt={dgettext("dos", "The PC at the C:\\> prompt, under its banner")}
           class="dos-catalog__screen"
           data-testid="dos-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_clock} title={dgettext("dos", "What was DOS?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -308,6 +364,7 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
           </.section>
         </div>
       </div>
+      <PcCatalog.help_section topics={~w(ui-dos-prompt cmd-dos keyboard-shortcuts)} />
     </div>
     """
   end

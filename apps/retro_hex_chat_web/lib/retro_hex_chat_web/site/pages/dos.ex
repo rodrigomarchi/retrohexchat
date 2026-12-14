@@ -1,30 +1,20 @@
-# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
+# ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Pc
 defmodule RetroHexChatWeb.Site.Pages.Dos do
   @moduledoc """
   The public page of the DOS Prompt, the PC of the desktop that boots
   FreeDOS in the browser: the page a search for "DOS online" or "FreeDOS in
-  the browser" should land on. Built by `Site.Pages.Accessory`; this says only
+  the browser" should land on. Its window is the DOS Prompt's own
+  (`ChatLive.Components.DosWindow`), built by `Site.Pages.Pc`; this says only
   what is the DOS Prompt's.
   """
   use RetroHexChatWeb.Site.Page
 
-  import RetroHexChatWeb.Components.UI.Button
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  import RetroHexChatWeb.Components.UI.Inset
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  import RetroHexChatWeb.Components.UI.Landing.Screenshot
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  alias RetroHexChatWeb.Icons
-
-  # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.Accessory
-  alias RetroHexChatWeb.Site.Pages.Accessory
+  alias RetroHexChatWeb.ChatLive.Components.DosWindow
+  alias RetroHexChatWeb.Site.Pages.Pc
 
   @impl RetroHexChatWeb.Site.Page
   def load(_params, ctx) do
-    Accessory.load(
+    Pc.load(
       %{
         key: "dos",
         feature: :dos,
@@ -32,27 +22,16 @@ defmodule RetroHexChatWeb.Site.Pages.Dos do
         path: "/dos",
         name: dgettext("landing", "DOS Prompt"),
         icon: :icon_dos,
+        island: DosWindow,
         description:
           dgettext(
             "landing",
             "Use DOS online for free: a PC that boots FreeDOS in your browser, with DOS games, OpenGEM and Free Pascal, C and BASIC to program in."
           ),
         title: dgettext("landing", "DOS Prompt: FreeDOS online, in your browser"),
-        alt: dgettext("landing", "The DOS Prompt at C:\\> on the chat's desktop"),
-        help: ~w(ui-dos-prompt cmd-dos keyboard-shortcuts),
-        intro: &intro/1,
-        panes: [
-          {"how-it-works", dgettext("landing", "How it works"), :icon_shield, &how_it_works/1},
-          {"on-the-pc", dgettext("landing", "What is on the PC"), :icon_dos_games, &on_the_pc/1},
-          {"games", dgettext("landing", "DOS games"), :icon_dos_games, &games/1},
-          {"code", dgettext("landing", "Programming"), :icon_dos_code, &code/1},
-          {"gem", dgettext("landing", "OpenGEM desktop"), :icon_dos_desktops, &gem/1}
-        ],
-        how: &how/1
+        alt: dgettext("landing", "The DOS Prompt at C:\\> on the chat's desktop")
       },
       ctx
     )
   end
-
-  embed_templates "dos/*"
 end

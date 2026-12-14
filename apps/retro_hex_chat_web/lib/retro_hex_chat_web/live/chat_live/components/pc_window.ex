@@ -9,6 +9,10 @@ defmodule RetroHexChatWeb.ChatLive.Components.PcWindow do
   and following it records a boot (`RetroHexChat.Pcs.boot/2`), which the
   PC's channel hears about.
 
+  The same island is the PC's public page (`Site.Pages.Pc`): there the
+  parent sends `heading: "h1"`, and for a visitor a `sign_in_path` that Open
+  the PC leads to instead of the PC's tab.
+
   Its events carry the PC's prefix (`dos_tab`, `reactos_show`), as the
   shared window (`Components.UI.PcCatalog`) sends them.
 
@@ -26,7 +30,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.PcWindow do
 
       use RetroHexChatWeb.ChatLive.Components.DialogIsland,
         id: Keyword.fetch!(opts, :id),
-        known: [:session]
+        known: [:session, :heading, :sign_in_path]
 
       alias RetroHexChat.Pcs
       alias RetroHexChatWeb.App.SessionHelpers
@@ -52,6 +56,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.PcWindow do
          assign(socket,
            id: @id,
            session: nil,
+           heading: "h2",
+           sign_in_path: nil,
            tab: hd(@intro),
            selected: nil,
            categories: @sheets.categories(),

@@ -28,6 +28,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.ReactosWindow do
         screen={@screen}
         target={@myself}
         open_path={@tab_path}
+        sign_in_path={@sign_in_path}
+        heading={@heading}
         licences_url={@licences_url}
         source_url={@source_url}
       />

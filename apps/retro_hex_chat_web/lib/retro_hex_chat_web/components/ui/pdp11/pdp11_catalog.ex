@@ -14,6 +14,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -47,6 +48,33 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
     do: dgettext("pdp11", "The C compiler, vi, ed, bc, the manual and Unix's own source code.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("pdp11_games"),
+      text:
+        dgettext(
+          "landing",
+          "Adventure and Zork, the first text adventures; Star Trek, Robots, Worm and Hunt the Wumpus; card games, quizzes and Fortune."
+        ),
+      alt: dgettext("landing", "Robots on 2.11BSD, on the PDP-11's console")
+    }
+
+  def category_feature(:tools),
+    do: %{
+      shot: Accessory.shot("pdp11_tools"),
+      text:
+        dgettext(
+          "landing",
+          "The C compiler, vi and ed, bc and cal, the manual, and the source code of Unix itself, as Ken Thompson and Dennis Ritchie wrote it."
+        ),
+      alt: dgettext("landing", "Hello world compiled in C on 2.11BSD")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("pdp11", "Open the PC, then:")
 
@@ -57,8 +85,13 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec pdp11_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def pdp11_catalog(assigns) do
@@ -74,11 +107,12 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="pdp11" label="PDP-11" icon={:icon_pdp11}>
-        <.pdp11_page screen={@screen} />
+        <.pdp11_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("pdp11", "How it works")} icon={:icon_shield}>
         <.pdp11_safety />
@@ -99,7 +133,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its RUN path. The public page and the help show this; the
+  its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec pdp11_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -115,24 +149,30 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp pdp11_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="pdp11-page-pdp11">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_pdp11 class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("pdp11", "The computer Unix grew up on, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "pdp11",
-              "A DEC PDP-11/70 running Unix V5 from 1974 or 2.11BSD, with their games and tools."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_pdp11}
+        heading={@heading}
+        heading_id="pdp11-heading"
+        title={dgettext("landing", "PDP-11 online: Unix V5 and 2.11BSD in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The PDP-11 is the minicomputer Unix grew up on; here a PDP-11/70 boots Unix V5 from 1974 or 2.11BSD in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Explore Colossal Cave in Adventure, the great underground empire in Zork, compile Hello world in C, or read Unix's own source code from 1974."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -141,6 +181,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           alt={dgettext("pdp11", "The PDP-11's console, logged in as root on 2.11BSD")}
           class="dos-catalog__screen"
           data-testid="pdp11-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("pdp11", "What is the PDP-11?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -271,6 +312,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-pdp11 cmd-pdp11 keyboard-shortcuts)} />
     </div>
     """
   end

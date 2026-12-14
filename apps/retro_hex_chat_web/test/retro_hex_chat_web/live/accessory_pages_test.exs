@@ -18,6 +18,14 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
   alias RetroHexChat.DataCase
   alias RetroHexChatWeb.App.Paths
   alias RetroHexChatWeb.ChatLive.Windows
+  alias RetroHexChatWeb.Components.UI.AtaristCatalog
+  alias RetroHexChatWeb.Components.UI.DosCatalog
+  alias RetroHexChatWeb.Components.UI.DslCatalog
+  alias RetroHexChatWeb.Components.UI.KolibriosCatalog
+  alias RetroHexChatWeb.Components.UI.Pdp11Catalog
+  alias RetroHexChatWeb.Components.UI.ReactosCatalog
+  alias RetroHexChatWeb.Components.UI.RiscosCatalog
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @pages [
     %{
@@ -43,64 +51,6 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       feature: :radio,
       name: "Hex Radio",
       pictures: ~w(radio.webp radio_equalizer.webp)
-    },
-    %{
-      path: "/dos",
-      key: "dos",
-      window: "dos",
-      feature: :dos,
-      name: "DOS Prompt",
-      pictures: ~w(dos.webp dos_games.webp dos_code.webp dos_gem.webp)
-    },
-    %{
-      path: "/reactos",
-      key: "reactos",
-      window: "reactos",
-      feature: :reactos,
-      name: "ReactOS",
-      pictures:
-        ~w(reactos.webp reactos_games.webp reactos_accessories.webp reactos_screensavers.webp)
-    },
-    %{
-      path: "/kolibrios",
-      key: "kolibrios",
-      window: "kolibrios",
-      feature: :kolibrios,
-      name: "KolibriOS",
-      pictures:
-        ~w(kolibrios.webp kolibrios_games.webp kolibrios_demos.webp kolibrios_accessories.webp)
-    },
-    %{
-      path: "/riscos",
-      key: "riscos",
-      window: "riscos",
-      feature: :riscos,
-      name: "RISC OS",
-      pictures: ~w(riscos.webp riscos_games.webp riscos_accessories.webp)
-    },
-    %{
-      path: "/atarist",
-      key: "atarist",
-      window: "atarist",
-      feature: :atarist,
-      name: "Atari ST",
-      pictures: ~w(atarist.webp atarist_games.webp atarist_demos.webp)
-    },
-    %{
-      path: "/dsl",
-      key: "dsl",
-      window: "dsl",
-      feature: :dsl,
-      name: "Damn Small Linux",
-      pictures: ~w(dsl.webp dsl_games.webp dsl_apps.webp)
-    },
-    %{
-      path: "/pdp11",
-      key: "pdp11",
-      window: "pdp11",
-      feature: :pdp11,
-      name: "PDP-11",
-      pictures: ~w(pdp11.webp pdp11_games.webp pdp11_tools.webp)
     }
   ]
 
@@ -179,6 +129,230 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
       window = @page.window
       assert_push_event(view, "window_command", %{action: "open", id: ^window})
       if Windows.managed?(window), do: assert(window in assigns(view).open_windows)
+    end
+  end
+
+  # A PC's page is the PC's own window, in front of the chat (`Site.Pages.Pc`).
+  @pcs [
+    %{
+      key: "dos",
+      name: "DOS Prompt",
+      heading: "DOS online: a FreeDOS PC in your browser",
+      catalog: &DosCatalog.dos_catalog/1,
+      sheets: RetroHexChatWeb.Dos.Sheets,
+      tab: "freedos",
+      features: [puzzles: "dos_games", programming: "dos_code", desktops: "dos_gem"]
+    },
+    %{
+      key: "reactos",
+      name: "ReactOS",
+      heading: "ReactOS online: a free Windows-like PC in your browser",
+      catalog: &ReactosCatalog.reactos_catalog/1,
+      sheets: RetroHexChatWeb.Reactos.Sheets,
+      tab: "reactos",
+      features: [
+        games: "reactos_games",
+        accessories: "reactos_accessories",
+        screensavers: "reactos_screensavers"
+      ]
+    },
+    %{
+      key: "kolibrios",
+      name: "KolibriOS",
+      heading: "KolibriOS online: a whole system on one floppy, in your browser",
+      catalog: &KolibriosCatalog.kolibrios_catalog/1,
+      sheets: RetroHexChatWeb.Kolibrios.Sheets,
+      tab: "kolibrios",
+      features: [
+        accessories: "kolibrios_accessories",
+        demos: "kolibrios_demos",
+        games: "kolibrios_games"
+      ]
+    },
+    %{
+      key: "riscos",
+      name: "RISC OS",
+      heading: "RISC OS online: the Acorn desktop in your browser",
+      catalog: &RiscosCatalog.riscos_catalog/1,
+      sheets: RetroHexChatWeb.Riscos.Sheets,
+      tab: "riscos",
+      features: [accessories: "riscos_accessories", games: "riscos_games"]
+    },
+    %{
+      key: "atarist",
+      name: "Atari ST",
+      heading: "Atari ST online: free games and demos in your browser",
+      catalog: &AtaristCatalog.atarist_catalog/1,
+      sheets: RetroHexChatWeb.Atarist.Sheets,
+      tab: "atarist",
+      features: [demos: "atarist_demos", games: "atarist_games"]
+    },
+    %{
+      key: "dsl",
+      name: "Damn Small Linux",
+      heading: "Damn Small Linux online: a whole Linux desktop in your browser",
+      catalog: &DslCatalog.dsl_catalog/1,
+      sheets: RetroHexChatWeb.Dsl.Sheets,
+      tab: "dsl",
+      features: [games: "dsl_games", apps: "dsl_apps"]
+    },
+    %{
+      key: "pdp11",
+      name: "PDP-11",
+      heading: "PDP-11 online: Unix V5 and 2.11BSD in your browser",
+      catalog: &Pdp11Catalog.pdp11_catalog/1,
+      sheets: RetroHexChatWeb.Pdp11.Sheets,
+      tab: "pdp11",
+      features: [games: "pdp11_games", tools: "pdp11_tools"]
+    }
+  ]
+
+  for pc <- @pcs do
+    @pc pc
+
+    describe "/#{@pc.key}, the PC's own window" do
+      test "is one window, the PC's window, in front of the chat", %{conn: conn} do
+        document = document(conn, "/#{@pc.key}")
+
+        assert [_group] = Floki.find(document, ~s([data-testid="site-windows"]))
+
+        assert ["site-window-#{@pc.key}"] ==
+                 document
+                 |> Floki.find(~s([data-window-group]))
+                 |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
+
+        assert [_catalog] =
+                 Floki.find(document, ~s(#site-#{@pc.key} [data-testid="#{@pc.key}-catalog"]))
+      end
+
+      test "its first heading is the page's h1, the window in the chat keeps an h2",
+           %{conn: conn} do
+        document = document(conn, "/#{@pc.key}")
+
+        assert [h1] = Floki.find(document, "h1")
+        assert Floki.attribute(h1, "id") == ["#{@pc.key}-heading"]
+        assert Floki.text(h1) =~ @pc.heading
+
+        html =
+          render_component(@pc.catalog, %{
+            id: "#{@pc.key}-sheet",
+            categories: @pc.sheets.categories(),
+            tab: @pc.tab,
+            screen: Accessory.picture("#{@pc.key}_screen"),
+            target: nil,
+            open_path: "/play/#{@pc.key}",
+            licences_url: "/licences",
+            source_url: "/source"
+          })
+
+        assert html =~ "<h2"
+        refute html =~ "<h1"
+        refute html =~ ~s(id="#{@pc.key}-heading")
+        refute html =~ "fetchpriority"
+      end
+
+      test "fetches the PC's screen first, the page's largest picture", %{conn: conn} do
+        assert [screen] =
+                 conn
+                 |> document("/#{@pc.key}")
+                 |> Floki.find(~s([data-testid="#{@pc.key}-sheet-screen"]))
+
+        assert Floki.attribute(screen, "fetchpriority") == ["high"]
+      end
+
+      test "links the PC's help topics, in the reader's language", %{conn: conn} do
+        for prefix <- ["", "/pt-BR"] do
+          links =
+            conn
+            |> document("#{prefix}/#{@pc.key}")
+            |> Floki.find(~s(#site-#{@pc.key} [data-testid="pc-help"] a))
+            |> Enum.flat_map(&Floki.attribute(&1, "href"))
+
+          assert length(links) == 3
+          assert Enum.all?(links, &String.starts_with?(&1, "#{prefix}/chat/help/"))
+          assert "#{prefix}/chat/help/keyboard-shortcuts" in links
+        end
+      end
+
+      test "opens each category's picture at the top of its tab", %{conn: conn} do
+        document = document(conn, "/#{@pc.key}")
+
+        for {category, picture} <- @pc.features do
+          assert [img] =
+                   Floki.find(document, ~s([data-testid="#{@pc.key}-feature-#{category}"] img))
+
+          assert [src] = Floki.attribute(img, "src")
+          assert src =~ "/images/tools/#{picture}"
+          assert [alt] = Floki.attribute(img, "alt")
+          assert alt != ""
+        end
+
+        featured = Keyword.keys(@pc.features)
+
+        for {category, _programs} <- @pc.sheets.categories(), category not in featured do
+          assert Floki.find(document, ~s([data-testid="#{@pc.key}-feature-#{category}"])) == []
+        end
+      end
+
+      test "is described as a web application and shared with its own card", %{conn: conn} do
+        document = document(conn, "/#{@pc.key}")
+
+        json_ld =
+          document
+          |> Floki.find(~s(script[type="application/ld+json"]))
+          |> Enum.map(&(&1 |> Floki.children() |> Enum.join() |> Jason.decode!()))
+
+        assert %{"name" => name, "url" => url} =
+                 Enum.find(json_ld, &(&1["@type"] == "WebApplication"))
+
+        assert name == @pc.name
+        assert url =~ "/#{@pc.key}"
+
+        assert document
+               |> Floki.find(~s(meta[property="og:image"]))
+               |> Floki.attribute("content")
+               |> List.first() =~ "/images/tools/og/#{@pc.key}"
+      end
+
+      test "asks a visitor for an account in the sign-in window, in this tab", %{conn: conn} do
+        {:ok, view, _html} = live(conn, "/#{@pc.key}")
+
+        feature = String.to_existing_atom(@pc.key)
+        sign_in = Paths.visitor_sign_in_path(feature, Paths.chat_window_path(@pc.key))
+        button = element(view, ~s(#site-#{@pc.key} [data-testid="#{@pc.key}-open-pc"]))
+        html = render(button)
+
+        assert html =~ sign_in |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string()
+        refute html =~ ~s(target="_blank")
+
+        render_click(button)
+        assert_patch(view, sign_in)
+      end
+
+      test "lets a visitor open a program's sheet", %{conn: conn} do
+        {:ok, view, _html} = live(conn, "/#{@pc.key}")
+        [{_category, [program | _rest]} | _more] = @pc.sheets.categories()
+
+        view
+        |> element(~s(#site-#{@pc.key} [data-testid="#{@pc.key}-card-#{program.id}"]))
+        |> render_click()
+
+        assert has_element?(
+                 view,
+                 ~s(#site-#{@pc.key} [data-testid="#{@pc.key}-sheet-#{program.id}"])
+               )
+      end
+
+      test "opens the PC in a tab of its own for a member", %{conn: conn} do
+        DataCase.keep_lobby_open()
+        {:ok, view, _html} = conn |> chat_conn("acc#{uid()}") |> live("/#{@pc.key}")
+
+        html =
+          view |> element(~s(#site-#{@pc.key} [data-testid="#{@pc.key}-open-pc"])) |> render()
+
+        assert html =~ ~s(href="/play/#{@pc.key}")
+        assert html =~ ~s(target="_blank")
+      end
     end
   end
 

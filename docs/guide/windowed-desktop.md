@@ -161,6 +161,57 @@ that outgrows one folder takes the same shape.
   row nobody finds. Nest what is naturally a catalogue — many entries of one
   kind, sorted into kinds — not unrelated features.
 
+### 7.0.3 A program's page is the program's window
+
+When the desktop already has a window that explains a program — a PC's
+window (`PcWindow` + `PcCatalog`), with its tabs and sheets — its public page
+is **that window, one, in front of the chat**: not a group of section windows
+saying the same things in other words. Two texts for one program drift apart
+the day after they are written, and a desk covered in seven windows reads
+worse than one with tabs. Every desktop PC's page is built this way
+(`Site.Pages.Pc`: `/dos`, `/reactos`, `/kolibrios`, `/riscos`, `/atarist`,
+`/dsl`, `/pdp11`); Hex Paint, ASCII Art and Hex Radio are still section
+groups (`Site.Pages.Accessory`), having no explaining window yet.
+
+To move a page onto its program's window:
+
+1. **Shoot it first** — desktop and phone, visitor and member
+   (`make e2e.shots FILE="tests/accessory-pages.spec.ts -g <path>"`), to
+   compare after.
+2. **Diff the words.** List what only the page says. Each piece moves *into
+   the window*, for everyone, keeping its msgid so the 13 translations come
+   with it: the page's heading and paragraph become the first tab's, drawn by
+   `PcCatalog.intro_head/1` (`heading="h1"` on the page, `h2` in the chat); a
+   page picture becomes the top of its category's tab (`category_feature/1`). "How to get in" is not
+   carried: the way in is the platform's own (below).
+3. **Declare the page with `Site.Pages.Pc.load/2`**: the head
+   (`Accessory.head/1`: title, description, card, JSON-LD) and one window,
+   `flush: true` at the chat window's size, whose body mounts the PC's island
+   under an id of its own (`<key>-page-sheet`), so it never collides with the
+   chat's copy of the window.
+4. **The way in is the sign-in window.** A visitor browses every tab and
+   sheet — component events never reach the visitor gate — and the window's
+   Open button patches to `Paths.visitor_sign_in_path/2` in the same tab
+   (`sign_in_path`), which names the program and returns to it. A member's
+   Open behaves as in the chat.
+5. **Delete the page's templates**, re-extract gettext and merge the domains
+   it used (`make i18n.gettext.extract`, `make i18n.gettext.merge
+   DOMAINS=landing,<pc> APP=web`): the diff must be removals and `#:` drift
+   only.
+6. **Tests:** one window in the group, one `h1`, the category pictures, the
+   visitor's Open patching to sign-in without `target="_blank"`, a sheet
+   opening for a visitor, the member's Open as before
+   (`accessory_pages_test.exs`, `accessory-pages.spec.ts` PW43); then shoot
+   the same states again and read them zoomed.
+7. **Keep what search engines read.** The page is indexed first, looked at
+   second: title, description, canonical, hreflang, card and JSON-LD come
+   from `Accessory.head/1` unchanged; the one `h1` is the first tab's; the
+   PC's screen is fetched first on the page (`fetchpriority="high"`, never in
+   the chat); the help topics stay linked (`PcCatalog.help_section/1`, at the
+   end of First steps). Compare the new HTML with production's, page by page
+   and in one other language, before shipping: inactive tabs are in the HTML,
+   hidden — indexed, but no longer what the reader sees first.
+
 ### 7.1 Chat: managed windows (server-owned lifecycle)
 
 An island whose hooks or data channels must outlive a close is kept **always mounted** (rule

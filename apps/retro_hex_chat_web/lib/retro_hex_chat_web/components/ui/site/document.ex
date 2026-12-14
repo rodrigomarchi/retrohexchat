@@ -122,7 +122,11 @@ defmodule RetroHexChatWeb.Components.UI.Site.Document do
       min_width={280}
       persist_geometry={false}
       class="desktop-window--site"
-      body_class="site-window__body p-retro-8"
+      body_class={
+        if @window.flush,
+          do: "site-window__body flex min-h-0 flex-col p-0",
+          else: "site-window__body p-retro-8"
+      }
       data-window-group={@group}
       data-document-slot={@group}
       data-testid={"site-window-" <> @window.id}

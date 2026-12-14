@@ -14,6 +14,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
 
   alias RetroHexChatWeb.Components.UI.PcCatalog
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.Site.Pages.Accessory
 
   @behaviour PcCatalog
 
@@ -48,6 +49,33 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
     do: dgettext("atarist", "EmuTOS's desktop, with its windows and menus.")
 
   @impl PcCatalog
+  @doc "The pictures of `make tools.shots` that open the tabs of the categories they show."
+  @spec category_feature(atom()) :: PcCatalog.feature() | nil
+  def category_feature(:demos),
+    do: %{
+      shot: Accessory.shot("atarist_demos"),
+      text:
+        dgettext(
+          "landing",
+          "The demoscene still makes graphics and music for the Atari ST: two demos by the MegaBuSTers, from 2024 and 2025."
+        ),
+      alt: dgettext("landing", "A demo by the MegaBuSTers on the Atari ST")
+    }
+
+  def category_feature(:games),
+    do: %{
+      shot: Accessory.shot("atarist_games"),
+      text:
+        dgettext(
+          "landing",
+          "Uranus Lander, Nova Defense, Frank the Frog, CORE and Rayoïd, and Andrew Oakley's puzzles from the early 1990s."
+        ),
+      alt: dgettext("landing", "Nova Defense on the Atari ST, the aliens marching down")
+    }
+
+  def category_feature(_category), do: nil
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("atarist", "Open the PC, then:")
 
@@ -58,8 +86,13 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
+
+  attr :heading, :string,
+    default: "h2",
+    doc: "the first tab's heading tag: `h1` where the window is the page"
 
   @spec atarist_catalog(map()) :: Phoenix.LiveView.Rendered.t()
   def atarist_catalog(assigns) do
@@ -75,11 +108,12 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
       tab={@tab}
       target={@target}
       open_path={@open_path}
+      sign_in_path={@sign_in_path}
       licences_url={@licences_url}
       source_url={@source_url}
     >
       <:intro value="atarist" label="Atari ST" icon={:icon_atarist}>
-        <.atarist_page screen={@screen} />
+        <.atarist_page screen={@screen} heading={@heading} />
       </:intro>
       <:intro value="safety" label={dgettext("atarist", "How it works")} icon={:icon_shield}>
         <.atarist_safety />
@@ -100,7 +134,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
 
   @doc """
   Everything on the PC as a list, category by category: each program's name,
-  its line and its command. The public page and the help show this; the
+  its line and its command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
   @spec atarist_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
@@ -116,24 +150,30 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   end
 
   attr :screen, :map, required: true
+  attr :heading, :string, required: true
 
   defp atarist_page(assigns) do
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid="atarist-page-atarist">
-      <div class="flex flex-wrap items-center gap-retro-12">
-        <Icons.icon_atarist class="h-12 w-12 flex-shrink-0" />
-        <div class="min-w-[12rem] flex-1">
-          <h2 class="text-lg font-bold leading-tight">
-            {dgettext("atarist", "The Atari ST, in your browser")}
-          </h2>
-          <p class="text-sm">
-            {dgettext(
-              "atarist",
-              "An Atari ST running the free EmuTOS, with games and demos whose authors let anyone share them."
-            )}
-          </p>
-        </div>
-      </div>
+      <PcCatalog.intro_head
+        icon={:icon_atarist}
+        heading={@heading}
+        heading_id="atarist-heading"
+        title={dgettext("landing", "Atari ST online: free games and demos in your browser")}
+      >
+        {dgettext(
+          "landing",
+          "The Atari ST runs EmuTOS, a free system for the computer of 1985, in a tab of your browser, opened from the chat's desktop."
+        )}
+        {dgettext(
+          "landing",
+          "Pick a floppy and it starts: land on Uranus, defend the earth, help a frog across the road, or watch a demo made this decade."
+        )}
+        {dgettext(
+          "landing",
+          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+        )}
+      </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
         <img
           src={@screen.src}
@@ -142,6 +182,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
           alt={dgettext("atarist", "The Atari ST's green desktop, with its disk icons")}
           class="dos-catalog__screen"
           data-testid="atarist-sheet-screen"
+          fetchpriority={@heading == "h1" && "high"}
         />
         <.section icon={:icon_hex_stone} title={dgettext("atarist", "What is the Atari ST?")}>
           <p class="mb-retro-6 text-sm leading-relaxed">
@@ -274,6 +315,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
           </p>
         </.section>
       </div>
+      <PcCatalog.help_section topics={~w(ui-atarist cmd-atarist keyboard-shortcuts)} />
     </div>
     """
   end

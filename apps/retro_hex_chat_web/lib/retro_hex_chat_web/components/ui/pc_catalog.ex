@@ -13,6 +13,11 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   ids carry the PC's `prefix` (`dos_show`, `reactos-card-…`), which is also
   how the visitor gate knows which PC an event belongs to.
 
+  A content module may open a category's tab on a picture and a sentence
+  (`category_feature/1`). The same window is a PC's public page
+  (`Site.Pages.Pc`): there, for a visitor, Open the PC leads to the sign-in
+  window in the same tab (`sign_in_path`) instead of the PC's own tab.
+
   The words every PC shares (Open the PC, Licenses, Back to…) live in the
   `dos` gettext domain, where the first PC put them.
   """
@@ -22,15 +27,25 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   import RetroHexChatWeb.Components.UI.Keycap
   import RetroHexChatWeb.Components.UI.Tabs
 
+  alias RetroHexChat.Chat.HelpTopics
   alias RetroHexChatWeb.Components.UI.GameSheet
   alias RetroHexChatWeb.Components.UI.Landing.GameCards
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.PublicPages
 
   @doc "What a PC's content module tells the shared window."
   @callback category_icon(atom()) :: atom()
   @callback category_name(atom()) :: String.t()
   @callback category_blurb(atom()) :: String.t()
   @callback how_to_open() :: String.t()
+
+  @typedoc "A picture at the top of a category's tab, with the sentence it illustrates."
+  @type feature :: %{shot: map(), text: String.t(), alt: String.t()}
+
+  @doc "The picture a category's tab opens on, when the PC has one for it."
+  @callback category_feature(atom()) :: feature() | nil
+
+  @optional_callbacks category_feature: 1
 
   attr :id, :string, required: true
   attr :prefix, :string, required: true, doc: "the PC's name in events and test ids"
@@ -42,6 +57,11 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   attr :tab, :string, required: true, doc: "the tab shown first"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
+
+  attr :sign_in_path, :string,
+    default: nil,
+    doc: "for a visitor: where Open the PC leads instead — the sign-in window, in this tab"
+
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -86,6 +106,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
               program={@selected}
               target={@target}
               open_path={@open_path}
+              sign_in_path={@sign_in_path}
               prefix={@prefix}
               content={@content}
               icon={@icon}
@@ -103,7 +124,13 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       </.tabs>
 
       <div class="dos-catalog__footer flex flex-wrap items-center gap-retro-8 p-retro-6">
-        <.open_pc_button open_path={@open_path} target={@target} prefix={@prefix} icon={@icon} />
+        <.open_pc_button
+          open_path={@open_path}
+          sign_in_path={@sign_in_path}
+          target={@target}
+          prefix={@prefix}
+          icon={@icon}
+        />
         <span class="grow"></span>
         <p
           class="dos-catalog__credits flex flex-wrap items-center gap-retro-8 text-xs"
@@ -141,8 +168,8 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
 
   @doc """
   Everything on a PC as a list, category by category: each program's name,
-  its line and the command that starts it. The public page and the help show
-  this; the window shows the same programs as cards with full sheets.
+  its line and the command that starts it. The help shows this;
+  the window shows the same programs as cards with full sheets.
   """
   @spec pc_catalog_list(map()) :: Phoenix.LiveView.Rendered.t()
   def pc_catalog_list(assigns) do
@@ -178,10 +205,22 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   end
 
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil
   attr :target, :any, required: true
   attr :prefix, :string, required: true
   attr :icon, :atom, required: true
   attr :label, :string, default: nil
+
+  # A visitor is asked for an account in the sign-in window, here, rather
+  # than sent to the PC's tab to be asked there.
+  defp open_pc_button(%{sign_in_path: path} = assigns) when is_binary(path) do
+    ~H"""
+    <.button patch={@sign_in_path} class="font-bold" data-testid={"#{@prefix}-open-pc"}>
+      <:icon>{apply(Icons, @icon, [%{class: "h-4 w-4"}])}</:icon>
+      {@label || dgettext("dos", "Open the PC")}
+    </.button>
+    """
+  end
 
   defp open_pc_button(assigns) do
     ~H"""
@@ -197,6 +236,62 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       <:icon>{apply(Icons, @icon, [%{class: "h-4 w-4"}])}</:icon>
       {@label || dgettext("dos", "Open the PC")}
     </.button>
+    """
+  end
+
+  attr :icon, :atom, required: true, doc: "the PC's icon"
+  attr :title, :string, required: true, doc: "what the PC is, in one line"
+
+  attr :heading, :string,
+    required: true,
+    doc: "the title's tag: `h1` where the window is the PC's page, `h2` in the chat"
+
+  attr :heading_id, :string, required: true, doc: "the `h1`'s id, on the page only"
+  slot :inner_block, required: true, doc: "what the PC is and what it does, in a paragraph"
+
+  @doc """
+  The head of a PC's first tab: its icon, what it is and a paragraph on what
+  it does — the page's own words (`/dos`, `/reactos`), so the window and the
+  page never say two things.
+  """
+  @spec intro_head(map()) :: Phoenix.LiveView.Rendered.t()
+  def intro_head(assigns) do
+    ~H"""
+    <div class="flex flex-wrap items-start gap-retro-12">
+      {apply(Icons, @icon, [%{class: "h-12 w-12 flex-shrink-0"}])}
+      <div class="min-w-[12rem] flex-1">
+        <.dynamic
+          tag={@heading}
+          id={@heading == "h1" && @heading_id}
+          class="text-lg font-bold leading-tight"
+        >
+          {@title}
+        </.dynamic>
+        <p class="text-sm">{render_slot(@inner_block)}</p>
+      </div>
+    </div>
+    """
+  end
+
+  attr :topics, :list, required: true, doc: "help topic ids, in the order they are listed"
+
+  @doc """
+  The help topics about a PC, as links in the reader's language: the window's
+  own way to the help, and the page's links into it.
+  """
+  @spec help_section(map()) :: Phoenix.LiveView.Rendered.t()
+  def help_section(assigns) do
+    assigns =
+      assign(assigns, :links, for(id <- assigns.topics, do: {id, HelpTopics.get_topic(id)}))
+
+    ~H"""
+    <.section icon={:icon_question} title={dgettext("chat", "Help")}>
+      <ul class="space-y-retro-2 text-sm" data-testid="pc-help">
+        <li :for={{id, topic} <- @links}>
+          <.link patch={PublicPages.help_topic_path(id)} class="underline">{topic.title}</.link>
+        </li>
+      </ul>
+    </.section>
     """
   end
 
@@ -272,6 +367,8 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   attr :content, :atom, required: true
 
   defp category_page(assigns) do
+    assigns = assign(assigns, :feature, category_feature(assigns.content, assigns.category))
+
     ~H"""
     <div class="flex flex-col gap-retro-10" data-testid={"#{@prefix}-category-#{@category}"}>
       <div class="flex items-center gap-retro-10">
@@ -280,6 +377,24 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
           <h2 class="text-base font-bold leading-tight">{@content.category_name(@category)}</h2>
           <p class="text-xs">{@content.category_blurb(@category)}</p>
         </div>
+      </div>
+      <div
+        :if={@feature}
+        class="grid grid-cols-1 items-center gap-retro-10 md:grid-cols-2"
+        data-testid={"#{@prefix}-feature-#{@category}"}
+      >
+        <img
+          src={@feature.shot.src}
+          srcset={@feature.shot.srcset}
+          sizes="(min-width: 900px) 420px, 100vw"
+          width={@feature.shot.width}
+          height={@feature.shot.height}
+          alt={@feature.alt}
+          loading="lazy"
+          decoding="async"
+          class="dos-catalog__screen"
+        />
+        <p class="text-sm leading-relaxed">{@feature.text}</p>
       </div>
       <div class="desktop-launcher-cards">
         <GameCards.game_card
@@ -298,6 +413,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   attr :program, :map, required: true
   attr :target, :any, required: true
   attr :open_path, :string, required: true
+  attr :sign_in_path, :string, default: nil
   attr :prefix, :string, required: true
   attr :content, :atom, required: true
   attr :icon, :atom, required: true
@@ -310,6 +426,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
           variant="outline"
           phx-click={"#{@prefix}_back"}
           phx-target={@target}
+          phx-mounted={JS.focus()}
           data-testid={"#{@prefix}-back"}
         >
           <:icon><Icons.icon_chevron_left class="h-4 w-4" /></:icon>
@@ -318,7 +435,13 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       </div>
       <GameSheet.game_sheet game={@program}>
         <:actions>
-          <.open_pc_button open_path={@open_path} target={@target} prefix={@prefix} icon={@icon} />
+          <.open_pc_button
+            open_path={@open_path}
+            sign_in_path={@sign_in_path}
+            target={@target}
+            prefix={@prefix}
+            icon={@icon}
+          />
         </:actions>
         <:how>
           <p class="mb-retro-6 text-sm">{@content.how_to_open()}</p>
@@ -355,5 +478,10 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       </GameSheet.game_sheet>
     </div>
     """
+  end
+
+  defp category_feature(content, category) do
+    if function_exported?(content, :category_feature, 1),
+      do: content.category_feature(category)
   end
 end

@@ -31,7 +31,8 @@ defmodule RetroHexChatWeb.Site.Window do
     status: [],
     width: 560,
     height: nil,
-    fill: 0.0
+    fill: 0.0,
+    flush: false
   ]
 
   @typedoc "A field of the status bar: its words, with a check mark before them when tagged."
@@ -50,7 +51,8 @@ defmodule RetroHexChatWeb.Site.Window do
           meta: String.t() | nil,
           width: pos_integer(),
           height: pos_integer() | nil,
-          fill: float()
+          fill: float(),
+          flush: boolean()
         }
 
   @doc """
@@ -67,6 +69,8 @@ defmodule RetroHexChatWeb.Site.Window do
     * `:width` (the width the window reads best at), `:height` (nil follows
       the content, up to the desk) and `:fill` (the share of the desk a window
       of its own opens at);
+    * `:flush` — the body fills the window edge to edge, with no margin, for
+      a body that lays itself out (tabs that scroll, a footer): a PC's window;
     * `:taskbar_label` — a shorter name for the taskbar when the title is a
       sentence;
     * `:icon_attrs` — what an icon that draws more than one picture needs (a
