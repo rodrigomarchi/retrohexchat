@@ -1354,6 +1354,7 @@ msgstr "Retro CSS, Vanilla JS, Canvas"
 msgid "Retro Hex Chat — Self-hosted chat, spaces, calls and games"
 msgstr "Retro Hex Chat — Chat, espaços, chamadas e jogos auto-hospedados"
 
+#: lib/retro_hex_chat_web/site/head.ex:73
 #: lib/retro_hex_chat_web/site/pages/index.ex:25
 #, elixir-autogen, elixir-format
 msgid "Run your own chat server with channels, virtual spaces, private P2P calls, channel conferences, bots, and retro games. Open source, self-hosted, and MIT licensed."
@@ -3270,3 +3271,13 @@ msgstr "definido somente quando você escolhe lembrar um dispositivo, por 90 dia
 #, elixir-autogen, elixir-format
 msgid "the site's font is loaded from Google, so Google sees your IP address when a page loads."
 msgstr "a fonte do site é carregada do Google, então o Google vê o seu endereço IP quando uma página é carregada."
+
+#: lib/retro_hex_chat_web/site/documents.ex:381
+#, elixir-autogen, elixir-format
+msgid "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk."
+msgstr "%{channel} é um canal público no RetroHexChat, um chat retrô no navegador. Leia ao vivo sem precisar de conta; escolha um apelido para conversar."
+
+#: lib/retro_hex_chat_web/site/documents.ex:373
+#, elixir-autogen, elixir-format
+msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
+msgstr "%{channel} é o canal de %{game} no RetroHexChat, um chat retrô no navegador. Leia ao vivo sem precisar de conta; escolha um apelido para conversar e jogar."

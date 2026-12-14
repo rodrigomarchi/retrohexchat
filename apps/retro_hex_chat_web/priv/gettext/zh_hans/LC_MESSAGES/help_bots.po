@@ -1845,7 +1845,7 @@ msgstr "频道可以拥有一幅文本艺术图片,用 %{command} 设置。"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "A colour escape with a background, such as \\c04,04, paints the spaces after it, so a picture can be drawn in solid cells."
-msgstr "A colour escape with a background, such as \\c04,04, paints the spaces after it, so a picture can be drawn in solid cells."
+msgstr "带背景色的颜色转义序列(例如 \\c04,04)会为其后的空格上色,因此可以用实心色块来绘制图片。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:81
 #, elixir-autogen, elixir-format
@@ -1875,12 +1875,12 @@ msgstr "机器人会把它绘制在欢迎语的上方,供独自到来的人观�
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Write one numbered line at a time, from 1 to 30: everything after the | is drawn as written, spaces included."
-msgstr "Write one numbered line at a time, from 1 to 30: everything after the | is drawn as written, spaces included."
+msgstr "一次编写一行带编号的内容,编号从 1 到 30:| 之后的所有内容都会按原样绘制,包括空格。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "— Give a channel pictures in text art, which the bot draws above its welcome there, each as a message of its own. Send one numbered line at a time: 5 is line 5 of the first picture, 2.5 of the second, up to three. Everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes them. The bot must be in the channel first."
-msgstr "— Give a channel pictures in text art, which the bot draws above its welcome there, each as a message of its own. Send one numbered line at a time: 5 is line 5 of the first picture, 2.5 of the second, up to three. Everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes them. The bot must be in the channel first."
+msgstr "— 为频道添加文本艺术图片,机器人会在该频道的欢迎语上方将其绘制出来,每幅图片作为单独的一条消息。每次发送一行带编号的内容:5 表示第一幅图片的第 5 行,2.5 表示第二幅图片的第 5 行,最多可添加三幅。| 之后的所有内容就是绘制出的那一行,包括空格,并且支持相同的颜色转义序列。clear 会将它们清除。机器人必须先加入该频道。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:99
 #, elixir-autogen, elixir-format

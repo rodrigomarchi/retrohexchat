@@ -1845,7 +1845,7 @@ msgstr "頻道可以有一幅文字藝術圖畫,使用 %{command} 設定。"
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "A colour escape with a background, such as \\c04,04, paints the spaces after it, so a picture can be drawn in solid cells."
-msgstr "A colour escape with a background, such as \\c04,04, paints the spaces after it, so a picture can be drawn in solid cells."
+msgstr "含背景色的顏色跳脫碼(例如 \\c04,04)會為其後的空白上色,因此圖片可以用實心色塊繪製。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:81
 #, elixir-autogen, elixir-format
@@ -1875,12 +1875,12 @@ msgstr "機器人會把圖畫畫在歡迎訊息的上方,給獨自抵達的人�
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "Write one numbered line at a time, from 1 to 30: everything after the | is drawn as written, spaces included."
-msgstr "Write one numbered line at a time, from 1 to 30: everything after the | is drawn as written, spaces included."
+msgstr "一次編寫一行編號文字,從 1 到 30:| 之後的所有內容都會依原樣繪製,包括空白。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_command.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "— Give a channel pictures in text art, which the bot draws above its welcome there, each as a message of its own. Send one numbered line at a time: 5 is line 5 of the first picture, 2.5 of the second, up to three. Everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes them. The bot must be in the channel first."
-msgstr "— Give a channel pictures in text art, which the bot draws above its welcome there, each as a message of its own. Send one numbered line at a time: 5 is line 5 of the first picture, 2.5 of the second, up to three. Everything after the | is the line as drawn, spaces included, with the same colour escapes. clear removes them. The bot must be in the channel first."
+msgstr "— 為頻道加入文字藝術圖片,機器人會在該頻道的歡迎訊息上方繪製這些圖片,每張圖片各為一則獨立訊息。一次傳送一行編號文字:5 代表第一張圖片的第 5 行,2.5 代表第二張圖片的第 5 行,最多可有三張。| 之後的所有內容就是繪製的該行內容,包括空白,並可使用相同的顏色跳脫碼。clear 會將這些圖片移除。機器人必須先在該頻道中。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/bot_greeter.html.heex:99
 #, elixir-autogen, elixir-format

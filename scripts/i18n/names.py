@@ -91,6 +91,7 @@ NAMES: dict[str, dict[str, str]] = {
     # the word stays English, the vocabulary check refuses the sentence, and
     # it keeps the English source.
     "suit": {
+        "nl": "kleur",
         "pt": "naipe",
         "es": "palo",
         "it": "seme",
@@ -99,6 +100,7 @@ NAMES: dict[str, dict[str, str]] = {
         "zh_hant": "花色",
     },
     "suits": {
+        "nl": "kleuren",
         "pt": "naipes",
         "es": "palos",
         "it": "semi",

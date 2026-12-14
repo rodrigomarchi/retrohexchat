@@ -34,6 +34,8 @@ defmodule RetroHexChatWeb.Site.Documents do
       `PublicPages`.
   """
 
+  use Gettext, backend: RetroHexChatWeb.Gettext
+
   import Phoenix.Component, only: [assign: 2]
   import Phoenix.LiveView
 
@@ -327,7 +329,12 @@ defmodule RetroHexChatWeb.Site.Documents do
   # ── The chat ──────────────────────────────────────────────────
 
   defp show_chat(socket, canonical_path, stays_behind? \\ false) do
-    head = Head.for_chat(chat_title(socket.assigns, canonical_path), canonical_path)
+    head =
+      Head.for_chat(
+        chat_title(socket.assigns, canonical_path),
+        canonical_path,
+        chat_description(canonical_path)
+      )
 
     socket
     |> assign(focused_doc: nil, head: head)
@@ -351,6 +358,35 @@ defmodule RetroHexChatWeb.Site.Documents do
   end
 
   defp chat_title(assigns, _path), do: ChatTitle.document_title(assigns.session, false)
+
+  # What a shared link to a channel says under its title, in the link's
+  # language: what the channel is and that anyone may read it, never what is
+  # said in it. A channel that may not be named says nothing of its own.
+  defp chat_description("/c/" <> _ = path) do
+    channel = path |> String.replace_prefix("/c/", "") |> URI.decode() |> Name.ensure_prefix()
+
+    cond do
+      not Visibility.nameable?(channel) ->
+        nil
+
+      game = game_named(channel) ->
+        dgettext(
+          "landing",
+          "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play.",
+          channel: channel,
+          game: game
+        )
+
+      true ->
+        dgettext(
+          "landing",
+          "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk.",
+          channel: channel
+        )
+    end
+  end
+
+  defp chat_description(_path), do: nil
 
   # A game's channel says which game it is about in a shared link's preview.
   defp game_named(channel) do

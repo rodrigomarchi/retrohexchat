@@ -108,6 +108,38 @@ class MissingTermsTest(unittest.TestCase):
             [],
         )
 
+    def test_words_in_their_other_everyday_sense_are_not_the_chats_terms(self):
+        cases = [
+            ("ru", "A colour escape with a background, such as \\c04,04, paints the spaces after it.",
+             "Цветовой код с фоном, например \\c04,04, закрашивает пробелы после него."),
+            ("ru", "Everything after the | is drawn as written, spaces included.",
+             "Всё после | рисуется как написано, включая пробелы."),
+            ("de", "Rules: 1-16 characters, no spaces.", "Regeln: 1–16 Zeichen, keine Leerzeichen."),
+            ("es", "You stand on the deck of the Titanic on her first voyage.",
+             "Estás en la cubierta del Titanic en su primer viaje."),
+            ("zh_hans", "Teach the turtle to draw: the language of school computer rooms",
+             "教小海龟画画：学校机房里的那门语言"),
+            ("es", "Failed to decode CHANNEL-NUMBER", "No se pudo decodificar CHANNEL-NUMBER"),
+            ("pt_PT", "Compile, link and run the program", "Compilar, ligar e executar o programa"),
+            ("pt_PT", "Find the next match", "Localizar a próxima correspondência"),
+            ("ja", "Complete a nickname. Press it again to cycle through the matches.",
+             "ニックネームを補完します。もう一度押すと、一致する候補が順に切り替わります。"),
+            ("zh_hans", "Two-player Pong on one keyboard", "单键盘双人 Pong"),
+            ("zh_hans", "The music played from the game's CD, which the shareware files do not include.",
+             "游戏音乐是从游戏光盘上播放的，而共享版文件里并不包含光盘。"),
+            ("de", "A remembered terminal signs you in with a single click.",
+             "Ein gemerktes Terminal meldet dich mit einem Klick an."),
+            ("pl", "The children's card game", "Dziecięca gra karciana"),
+            ("de", "Build the piles up from the ace, one suit symbol each.",
+             "Baue die Stapel vom Ass aus auf, jeweils ein Farbsymbol."),
+        ]
+        for locale, source, translated in cases:
+            self.assertEqual(missing_terms(source, translated, locale), [], source)
+
+        # The chat's own senses are still held to.
+        self.assertNotEqual(missing_terms("Open the space of the channel.", "Abra o espaço em branco.", "pt_BR"), [])
+        self.assertNotEqual(missing_terms("Watch a live match.", "Assista a uma correspondência ao vivo.", "pt_BR"), [])
+
     def test_a_symbol_is_not_a_sign_of_the_construct(self):
         self.assertEqual(
             missing_terms("You are the @ sign.", "Tú eres el signo @.", "es"),

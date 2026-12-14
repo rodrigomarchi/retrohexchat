@@ -20,6 +20,10 @@ defmodule RetroHexChatWeb.SEO do
   @description_max 155
   @description_min 70
   @sentence_end ~r/(?<=[.!?])\s+|(?<=[。！？])/u
+  # A search result's title holds about this many Latin letters; a Chinese or
+  # Japanese character takes the room of two.
+  @title_width 65
+  @wide ~r/[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}\x{3000}-\x{303F}\x{FF00}-\x{FFEF}]/u
 
   @spec origin() :: String.t()
   def origin do
@@ -524,4 +528,28 @@ defmodule RetroHexChatWeb.SEO do
     do: text |> String.split(@sentence_end, trim: true) |> Enum.map(&String.trim/1)
 
   defp squish(text), do: text |> String.replace(~r/\s+/u, " ") |> String.trim()
+
+  @doc """
+  A page's title as a search result shows it. One too wide for the result
+  drops its closing " — RetroHexChat" part (the site's name, which the result
+  shows on its own line anyway); a title still too wide after that is the
+  page's own words, and is left whole rather than cut.
+  """
+  @spec page_title(String.t()) :: String.t()
+  def page_title(title) do
+    with true <- display_width(title) > @title_width,
+         [_all, head] <- Regex.run(~r/^(.*\S)\s+—\s+[^—]*Retro\s?Hex\s?Chat[^—]*$/u, title) do
+      head
+    else
+      _fits_or_no_suffix -> title
+    end
+  end
+
+  @doc "How wide `text` reads, in Latin letters: a Chinese or Japanese character is two."
+  @spec display_width(String.t()) :: non_neg_integer()
+  def display_width(text) do
+    text
+    |> String.graphemes()
+    |> Enum.reduce(0, fn char, width -> width + if(Regex.match?(@wide, char), do: 2, else: 1) end)
+  end
 end

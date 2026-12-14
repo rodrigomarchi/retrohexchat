@@ -43,7 +43,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "de": ("karte",),
         "it": ("cart",),
         "nl": ("kaart",),
-        "pl": ("kart",),
+        "pl": ("kart", "karcian"),
         "ru": ("карт",),
         "id": ("kartu",),
         "ja": ("カード", "札"),
@@ -174,9 +174,9 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "pt": ("naipe", "suit"),
         "es": ("palo", "suit"),
         "fr": ("couleur",),
-        "de": ("farbe",),
+        "de": ("farb",),
         "it": ("seme", "semi", "suit"),
-        "nl": ("kleur",),
+        "nl": ("kleur", "suit"),
         "pl": ("kolor",),
         "ru": ("маст",),
         "ja": ("スート", "マーク", "組", "suit"),
@@ -267,7 +267,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     },
     # The cards' pile one draws from, never a ship's deck: Spanish gave
     # "cubierta" and drew from it with a pencil ("dibuja").
-    r"\b(?:the|a)\s+deck\b": {
+    r"\b(?:the|a)\s+deck\b(?!\s+of\s+(?:the\s+|a\s+)?(?:Titanic|ship|boat|liner)\b)": {
         "pt": ("baralho", "monte"),
         "es": ("mazo", "baraja"),
         "fr": ("paquet", "pioche", "talon"),
@@ -326,7 +326,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # A room of the chat; the Game Room is its own term below, and a word for
     # it ("Spielzimmer", "游戏室") need not also be the chat's room. Room as
     # space ("how much room is left", "more room") is not a room of the chat.
-    r"(?<!\bgame )(?<!\bmuch )(?<!\bmore )(?<!\benough )(?<!\bno )\brooms?\b": {
+    r"(?<!\bgame )(?<!\bmuch )(?<!\bmore )(?<!\benough )(?<!\bno )(?<!\bcomputer )\brooms?\b": {
         "pt": ("sala",),
         "es": ("sala",),
         "fr": ("salon", "salle"),
@@ -342,7 +342,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     },
     # A channel of the chat, not the name of the window that runs one: Channel
     # Central is a window's name, which each language writes its own way.
-    r"\bchannels?\b(?! Central)": {
+    r"\bchannels?\b(?! Central)(?!-number)": {
         "pt": ("canal", "canais"),
         "es": ("canal",),
         "fr": ("canal", "canaux"),
@@ -458,7 +458,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # sign is never the verb of signing in, up or out, nor a symbol: the @
     # sign, a plus sign, the sign of a number.
     r"(?<![@#$%&*+=<>|~^] )(?<!plus )(?<!minus )(?<!equals )(?<!dollar )(?<!pound )"
-    r"\bsigns?\b(?![\s-]*(?:in|up|out|on|off|of\s+the\s+number)\b)": {
+    r"\bsigns?\b(?![\s-]*(?:(?:you|them|people|somebody|someone)\s+)?(?:in|up|out|on|off|of\s+the\s+number)\b)": {
         "pt": ("placa", "letreiro", "tabuleta"),
         "es": ("letrero", "cartel"),
         "fr": ("panneau", "pancarte"),
@@ -490,7 +490,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # call ("ligação"), Polish a file ("Plik"), Dutch a connection
     # ("verbinding"). In Portugal "ligação" is the link itself, and the
     # catalogs say it twice as often as "link".
-    r"\blinks?\b": {
+    r"(?<!compile, )\blinks?\b": {
         "pt": ("link",),
         "pt_PT": ("link", "ligaç"),
         "nl": ("link",),
@@ -564,7 +564,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # after a determiner is held to it; "passwords do not match", "the
     # matching line", a search's "the active match" and its "each match" are
     # the other word.
-    r"\b(?:a|the|this|that|their|your|every|another|no|private|live|whole|full|short|fast)"
+    r"(?<!\bfind )(?<!\bthrough )\b(?:a|the|this|that|their|your|every|another|no|private|live|whole|full|short|fast)"
     r"\s+(?:(?:new|next|first|last|single|open)\s+)?match(?:es)?\b|\bmatch(?:es)?\s+(?:link|room|over|finished|format)\b": {
         "pt": ("partida", "jogo"),
         "es": ("partida", "partido", "juego"),
@@ -588,7 +588,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # voice: "Audio and video play in a small player" is not a game's.
     r"(?:^|(?<=[.!?])\s)(?![^.!?]*\b" + _MEDIA + r")[^.!?]*?"
     r"(?<!media )(?<!video )(?<!audio )(?<!radio )(?<!retro )(?<!native )(?<!single-)(?<!multi-)"
-    r"(?<!single )(?<!one )\bplayers?\b": {
+    r"(?<!single )(?<!one )(?<!one-)(?<!two-)(?<!four-)\bplayers?\b": {
         "pt": ("jogador",),
         "es": ("jugador",),
         "fr": ("joueur",),
@@ -606,6 +606,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # ("ゲームを再生します") for "play games". Only a "play" whose sentence is
     # about a game, a match or the computer is held to it; a voice message is
     # still played back, and a role-playing game is a genre (角色扮演).
+    r"(?:^|(?<=[.!?])\s)(?![^.!?]*\b" + _MEDIA + r")[^.!?]*?"
     r"(?<!role-)\bplay(?:s|ed|ing)?\b(?=[^.]*\b(?:games?|match(?:es)?|computer)\b)": {
         "ja": ("遊", "プレイ", "対戦"),
         "zh_hans": ("玩", "对战"),
@@ -656,7 +657,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # The Space a channel opens onto: the product's word, never outer space.
     # Japanese gave "宇宙の場所を見る" and Russian "на острове Космоса" for
     # "the places of a Space". The space bar is a key, and keeps its own word.
-    r"\b(?:a|the|its|each|every|this|of|own)\s+spaces?\b(?!\s*(?:bar|key))|\bspaces\b(?!\s*(?:bar|key))": {
+    r"\b(?:a|the|its|each|every|this|of|own)\s+spaces?\b(?!\s*(?:bar|key|after|before|between|included|trader|ships?|stations?))|(?<!no )\bspaces\b(?!\s*(?:bar|key|after|before|between|included|trader|ships?|stations?))": {
         "ru": ("пространств",),
         "ja": ("スペース",),
         "zh_hans": ("空间",),

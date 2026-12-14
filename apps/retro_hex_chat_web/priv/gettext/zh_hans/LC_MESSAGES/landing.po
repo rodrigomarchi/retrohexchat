@@ -1338,6 +1338,7 @@ msgstr "复古 CSS、Vanilla JS、Canvas"
 msgid "Retro Hex Chat — Self-hosted chat, spaces, calls and games"
 msgstr "Retro Hex Chat — 自托管的聊天、空间、通话和游戏"
 
+#: lib/retro_hex_chat_web/site/head.ex:73
 #: lib/retro_hex_chat_web/site/pages/index.ex:25
 #, elixir-autogen, elixir-format
 msgid "Run your own chat server with channels, virtual spaces, private P2P calls, channel conferences, bots, and retro games. Open source, self-hosted, and MIT licensed."
@@ -3247,3 +3248,13 @@ msgstr "仅在你选择记住某台设备时设置,有效期 90 天。"
 #, elixir-autogen, elixir-format
 msgid "the site's font is loaded from Google, so Google sees your IP address when a page loads."
 msgstr "本站的字体从 Google 加载,因此页面加载时 Google 会看到你的 IP 地址。"
+
+#: lib/retro_hex_chat_web/site/documents.ex:381
+#, elixir-autogen, elixir-format
+msgid "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk."
+msgstr "%{channel} 是 RetroHexChat 上的公开频道,RetroHexChat 是一款在浏览器中运行的复古聊天室。无需账号即可实时阅读,选择一个昵称就能参与聊天。"
+
+#: lib/retro_hex_chat_web/site/documents.ex:373
+#, elixir-autogen, elixir-format
+msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
+msgstr "%{channel} 是 RetroHexChat 上 %{game} 的频道,RetroHexChat 是一款在浏览器中运行的复古聊天室。无需账号即可实时阅读,选择一个昵称就能参与聊天和游戏。"

@@ -1343,6 +1343,7 @@ msgstr "レトロCSS、素のJS、Canvas"
 msgid "Retro Hex Chat — Self-hosted chat, spaces, calls and games"
 msgstr "Retro Hex Chat — セルフホストのチャット、スペース、通話、ゲーム"
 
+#: lib/retro_hex_chat_web/site/head.ex:73
 #: lib/retro_hex_chat_web/site/pages/index.ex:25
 #, elixir-autogen, elixir-format
 msgid "Run your own chat server with channels, virtual spaces, private P2P calls, channel conferences, bots, and retro games. Open source, self-hosted, and MIT licensed."
@@ -2872,7 +2873,7 @@ msgstr "画像は mtPaint、文書は Ted、表計算は Siag、テキストは 
 #: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:82
 #, elixir-autogen, elixir-format
 msgid "mtPaint on Damn Small Linux"
-msgstr "mtPaint on Damn Small Linux"
+msgstr "mtPaint Damn Small Linux"
 
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:57
 #, elixir-autogen, elixir-format
@@ -3252,3 +3253,13 @@ msgstr "お客様が端末を記憶する設定を選んだ場合にのみ設定
 #, elixir-autogen, elixir-format
 msgid "the site's font is loaded from Google, so Google sees your IP address when a page loads."
 msgstr "サイトのフォントはGoogleから読み込まれるため、ページの読み込み時にGoogleにお客様のIPアドレスが見えます。"
+
+#: lib/retro_hex_chat_web/site/documents.ex:381
+#, elixir-autogen, elixir-format
+msgid "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk."
+msgstr "%{channel} は、ブラウザーで動くレトロなチャット RetroHexChat の公開チャンネルです。アカウントなしでライブで読むことができ、ニックネームを決めれば会話に参加できます。"
+
+#: lib/retro_hex_chat_web/site/documents.ex:373
+#, elixir-autogen, elixir-format
+msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
+msgstr "%{channel} は、ブラウザーで動くレトロなチャット RetroHexChat にある %{game} のチャンネルです。アカウントなしでライブで読むことができ、ニックネームを決めれば会話や遊びに参加できます。"

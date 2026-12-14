@@ -1138,10 +1138,10 @@ msgstr "變更你在聊天中的顯示名稱。變更生效前會出現確認對
 #, elixir-autogen, elixir-format
 msgid "Change your display name. A confirmation dialog appears before the change takes effect.\nRules: 1-16 characters, no spaces. Must start with a letter or [ ] \\ ^ _ { | }.\nAllowed characters: letters, numbers, [ ] \\ ^ _ ` { | } and hyphens.\nCannot change to your current nickname or one already in use."
 msgstr ""
-"Change your display name. A confirmation dialog appears before the change takes effect.\n"
-"Rules: 1-16 characters, no spaces. Must start with a letter or [ ] \\ ^ _ { | }.\n"
-"Allowed characters: letters, numbers, [ ] \\ ^ _ ` { | } and hyphens.\n"
-"Cannot change to your current nickname or one already in use."
+"變更你的顯示名稱。變更生效前會出現確認對話框。\n"
+"規則:1-16 個字元,不可包含空格。必須以字母或 [ ] \\ ^ _ { | } 開頭。\n"
+"允許的字元:字母、數字、[ ] \\ ^ _ ` { | } 與連字號。\n"
+"不可變更為你目前的暱稱或已被使用的暱稱。"
 
 #: lib/retro_hex_chat/commands/registry.ex:84
 #, elixir-autogen, elixir-format
@@ -3661,9 +3661,9 @@ msgstr "開啟 Hex Radio 網路廣播播放器，收聽來自世界各地的電�
 #, elixir-autogen, elixir-format
 msgid "Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\nChannel name must start with #, max 50 characters, no spaces.\nMax 10 channels at once. Password required if channel has +k mode set."
 msgstr ""
-"Enter a chat channel to read and send messages. Creates the channel if it doesn't exist yet, and switches to it if you are already in it.\n"
-"Channel name must start with #, max 50 characters, no spaces.\n"
-"Max 10 channels at once. Password required if channel has +k mode set."
+"進入聊天頻道以閱讀並傳送訊息。若頻道尚不存在則會建立,若你已在該頻道中則會切換至該頻道。\n"
+"頻道名稱必須以 # 開頭,最多 50 個字元,不可包含空格。\n"
+"最多同時加入 10 個頻道。若頻道設有 +k 模式,則需要密碼。"
 
 #: lib/retro_hex_chat/commands/handlers/bot.ex:229
 #, elixir-autogen, elixir-format
