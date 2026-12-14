@@ -454,12 +454,12 @@ defmodule RetroHexChatWeb.SEO do
 
     cond do
       String.length(text) > max ->
-        fit(sentences(text), max)
+        fit(sentences(text), {min, max})
 
       String.length(text) < min and is_binary(more) ->
         more = squish(more)
 
-        candidates = [fit(sentences(more), max), extend(text, more, max)]
+        candidates = [fit(sentences(more), {min, max}), extend(text, more, max)]
 
         Enum.find(candidates, &(String.length(&1) in min..max)) ||
           Enum.max_by(candidates, &String.length/1)
@@ -490,31 +490,54 @@ defmodule RetroHexChatWeb.SEO do
     end)
   end
 
-  # Whole sentences while they fit; a first sentence too long on its own is
-  # cut at a word, and says so: a description that ends mid-word ("…started it
-  # al") reads as broken in the one place a page is judged.
-  defp fit([], _max), do: ""
+  # Whole sentences while they fit; when they come short of a snippet, as
+  # much of the next one as fits, cut at a word, and a first sentence too long
+  # on its own is cut the same way. Cut, it says so: a description that ends
+  # mid-word ("…started it al") reads as broken in the one place a page is
+  # judged.
+  defp fit([], _limits), do: ""
 
-  defp fit([first | _rest] = sentences, max) do
-    fitted =
-      Enum.reduce_while(sentences, "", fn sentence, acc ->
-        joined = if acc == "", do: sentence, else: join(acc, sentence)
-        if String.length(joined) <= max, do: {:cont, joined}, else: {:halt, acc}
-      end)
+  defp fit(sentences, {min, max}) do
+    {fitted, rest} = take_whole(sentences, max)
 
-    if fitted == "", do: cut_at_word(first, max), else: fitted
+    cond do
+      fitted == "" -> cut_at_word(hd(sentences), max)
+      String.length(fitted) < min and rest != [] -> cut_at_word(join(fitted, hd(rest)), max)
+      true -> fitted
+    end
+  end
+
+  defp take_whole(sentences, max) do
+    Enum.reduce_while(sentences, {"", sentences}, fn sentence, {acc, [_ | rest]} ->
+      joined = if acc == "", do: sentence, else: join(acc, sentence)
+
+      if String.length(joined) <= max,
+        do: {:cont, {joined, rest}},
+        else: {:halt, {acc, [sentence | rest]}}
+    end)
   end
 
   defp cut_at_word(text, max) do
     head = String.slice(text, 0, max - 1)
 
     words =
-      case Regex.run(~r/^(.*)\s\S*$/su, head) do
-        [_all, words] -> words
-        nil -> head
+      cond do
+        # Chinese and Japanese put no space between words: a clause ends at a
+        # comma, and failing that any character is a word's edge.
+        Regex.match?(@wide, head) ->
+          case Regex.run(~r/^(.*[，、,])/u, head) do
+            [_all, clause] when byte_size(clause) * 2 > byte_size(head) -> clause
+            _no_clause -> head
+          end
+
+        match = Regex.run(~r/^(.*)\s\S*$/su, head) ->
+          Enum.at(match, 1)
+
+        true ->
+          head
       end
 
-    String.trim_trailing(words, " ,;:—-") <> "…"
+    String.trim_trailing(words, " ,;:—-，、") <> "…"
   end
 
   # Chinese and Japanese sentences follow one another with no space between.

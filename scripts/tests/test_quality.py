@@ -392,6 +392,7 @@ class LostNegationTest(unittest.TestCase):
 
         self.assertFalse(lost_negation(source, "может хотеть одних лишь слов.", "ru"))
         self.assertFalse(lost_negation(source, "może chcieć wyłącznie słów.", "pl"))
+        self.assertFalse(lost_negation("Nothing to do but watch.", "Остаётся только смотреть.", "ru"))
         # "Nothing" on its own still is one.
         self.assertTrue(lost_negation("Nothing was saved.", "Все сохранено.", "ru"))
 

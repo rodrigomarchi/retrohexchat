@@ -20,6 +20,18 @@ defmodule RetroHexChatWeb.SEO.MetaDescriptionTest do
     assert meta_description(long) == @sentence <> " " <> @sentence
   end
 
+  test "a short first sentence before one too long goes on into it, cut at a word" do
+    long =
+      "Join a conference of the channel. " <>
+        String.duplicate("Everyone in it hears and sees everyone else ", 5) <> "."
+
+    cut = meta_description(long)
+
+    assert String.starts_with?(cut, "Join a conference of the channel. Everyone in it hears")
+    assert String.length(cut) in 70..155
+    assert String.ends_with?(cut, "…")
+  end
+
   test "a first sentence too long on its own is cut at a word, and says so" do
     long = String.duplicate("word ", 40) <> "ending"
     cut = meta_description(long)
@@ -55,5 +67,14 @@ defmodule RetroHexChatWeb.SEO.MetaDescriptionTest do
 
     assert meta_description(long) == String.duplicate(sentence, 2)
     assert String.length(meta_description(long)) <= 77
+  end
+
+  test "a Chinese or Japanese sentence too long is cut at a clause, not at a stray space" do
+    long = "長い一覧 は" <> String.duplicate("最後まで来ると、次の項目がすぐに表示されます", 4) <> "。"
+    cut = meta_description(long)
+
+    assert String.length(cut) <= 77
+    assert String.length(cut) > 38
+    assert String.ends_with?(cut, "…")
   end
 end

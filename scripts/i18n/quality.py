@@ -352,7 +352,7 @@ def invented_break(source: str, translated: str) -> str | None:
 # "Nothing but" is not a negation: "may want nothing but the words" means
 # "only the words", and a translation saying "only" said it right.
 NEGATED_SOURCE = re.compile(
-    r"\b(cannot|never|nothing(?!\s+but\b)|nobody|neither|nor"
+    r"\b(cannot|never|nothing(?!\s+(?:\w+\s+){0,3}?but\b)|nobody|neither|nor"
     r"|do not|does not|did not|will not|is not|are not|was not|were not"
     r"|has not|have not|had not|would not|should not|could not|must not"
     r"|(?:can|won|shan|ain|isn|aren|wasn|weren|don|doesn|didn"
