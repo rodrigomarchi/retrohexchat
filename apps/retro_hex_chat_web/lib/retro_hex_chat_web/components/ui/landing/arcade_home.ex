@@ -3,9 +3,9 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
   An arcade game's home: the one window its public page, its channel and the
   cards in `#arcade` lead to — the arcade's counterpart of `Landing.GameHome`.
 
-  Five tabs, each a question somebody arriving here asks — how do I play it,
+  Six tabs, each a question somebody arriving here asks — how do I play it,
   who played it lately, who plays it most, how often have I, who talks about
-  it. Every tab is in the first HTML the server sends, so a search engine
+  it, what else is there to play. Every tab is in the first HTML the server sends, so a search engine
   reads all of it; the tabs only choose which one a person sees.
 
   An arcade game reports nothing back: it runs in a tab of its own, on another
@@ -16,13 +16,16 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
   `visitor`, `play_path`, `how_to_play_path`, `register_path`, `identified`,
   `recent` (plays, newest first), `week` and `all_time` (who plays it most),
   `you` (the reader's `Arcade.player_plays/2`, nil without a proved
-  nickname), `channel`, `channel_path`, `week_count`, and
+  nickname), `channel`, `channel_path`, `week_count`, `more` (the games
+  beside it, `%{game, path}` per card), `catalogue_path`, and
   `nick_locales` for the flag before each name.
   """
   use RetroHexChatWeb.Component
 
   import RetroHexChatWeb.Components.UI.Button
-  import RetroHexChatWeb.Components.UI.Landing.GameCards, only: [game_detail: 1]
+
+  import RetroHexChatWeb.Components.UI.Landing.GameCards,
+    only: [game_detail: 1, game_card_list: 1]
 
   import RetroHexChatWeb.Components.UI.Landing.GameCommunity,
     only: [channel_corner: 1, standings: 1]
@@ -38,7 +41,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
   def arcade_home(assigns) do
     ~H"""
     <.tabs :let={builder} id={"game-home-#{@game.id}"} default="play" data-testid="game-home">
-      <%!-- Five tabs are wider than a phone: they wrap onto a second row,
+      <%!-- Six tabs are wider than a phone: they wrap onto a second row,
             as a Win98 tab control does, rather than pushing the panel sideways. --%>
       <.tabs_list class="flex-wrap gap-y-retro-2">
         <.tabs_trigger
@@ -53,6 +56,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
             <Icons.icon_star :if={icon == :star} class="h-4 w-4" />
             <Icons.icon_status_user :if={icon == :user} class="h-4 w-4" />
             <Icons.icon_chat :if={icon == :chat} class="h-4 w-4" />
+            <Icons.icon_game_arcade :if={icon == :arcade} class="h-4 w-4" />
           </:icon>
           {label}
         </.tabs_trigger>
@@ -86,6 +90,15 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
       <.tabs_content builder={builder} value="channel" data-testid="game-home-channel">
         <.channel_corner {assigns} />
       </.tabs_content>
+      <.tabs_content builder={builder} value="more" data-testid="game-home-more">
+        <.game_card_list
+          title={dgettext("landing", "More games")}
+          heading_id="more-games-heading"
+          cards={@more}
+          columns="grid-cols-2 md:grid-cols-4"
+          catalogue_path={@catalogue_path}
+        />
+      </.tabs_content>
     </.tabs>
     """
   end
@@ -96,7 +109,8 @@ defmodule RetroHexChatWeb.Components.UI.Landing.ArcadeHome do
       {"players", dgettext("landing", "Who played"), :clock},
       {"ranking", dgettext("landing", "Top players"), :star},
       {"you", dpgettext("games", "player", "You"), :user},
-      {"channel", channel, :chat}
+      {"channel", channel, :chat},
+      {"more", dgettext("landing", "More games"), :arcade}
     ]
   end
 

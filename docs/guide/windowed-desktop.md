@@ -173,6 +173,13 @@ worse than one with tabs. Every desktop PC's page is built this way
 `/dsl`, `/pdp11`); Hex Paint, ASCII Art and Hex Radio are still section
 groups (`Site.Pages.Accessory`), having no explaining window yet.
 
+A page with no program window behind it keeps declaring its sections as
+`Site.Window`s and hands them to **`Window.tabbed/2`**: one window, a tab per
+section, each drawn by its own body (`Components.UI.Site.TabbedPage`), the
+intro — with the page's `h1` — the tab it opens on. Its tabs switch in the
+browser; every section is in the first HTML. `/games` is built this way, and
+an Arcade game's page keeps the games beside it as the last tab of its home.
+
 To move a page onto its program's window:
 
 1. **Shoot it first** — desktop and phone, visitor and member

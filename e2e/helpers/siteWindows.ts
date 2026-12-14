@@ -45,3 +45,24 @@ export async function bringForward(page: Page, windowId: string) {
     .click();
   await expectInFront(page.locator(`[data-window-id="${windowId}"]`));
 }
+
+/**
+ * A page of the site that is one window with a tab per section
+ * (`Window.tabbed`): opens the section's tab the way a reader does, and gives
+ * back its panel.
+ */
+export async function openSiteTab(page: Page, section: string) {
+  // A tab chosen before the socket joins is drawn again by the join, on the
+  // page's first tab: a reader does not click that fast, so wait as they do.
+  await page.waitForFunction(
+    () =>
+      !!document
+        .querySelector("[data-phx-main]")
+        ?.classList.contains("phx-connected"),
+  );
+  const window = page.getByTestId("site-window-page");
+  await window.getByTestId(`site-tab-${section}`).click();
+  const panel = window.getByTestId(`site-tab-panel-${section}`);
+  await expect(panel).toBeVisible();
+  return panel;
+}

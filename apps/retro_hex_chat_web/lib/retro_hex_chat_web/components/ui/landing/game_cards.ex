@@ -208,7 +208,11 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
     """
   end
 
-  attr :window, Window, required: true
+  attr :window, Window,
+    default: nil,
+    doc: "the window the list is the body of: its title heads it"
+
+  attr :title, :string, default: nil, doc: "the heading, where the list is not a window's body"
   attr :heading_id, :string, required: true
   attr :cards, :list, default: [], doc: "%{game, path} per card"
   attr :groups, :list, default: nil, doc: "the cards under their categories, instead of `cards`"
@@ -225,7 +229,7 @@ defmodule RetroHexChatWeb.Components.UI.Landing.GameCards do
   @spec game_card_list(map()) :: Phoenix.LiveView.Rendered.t()
   def game_card_list(assigns) do
     ~H"""
-    <h2 id={@heading_id} class="text-sm font-bold mb-2">{@window.title}</h2>
+    <h2 id={@heading_id} class="text-sm font-bold mb-2">{@title || @window.title}</h2>
     <.game_card_groups :if={@groups} groups={@groups} columns={@columns} />
     <div :if={!@groups} class={["grid gap-3", @columns]}>
       <.game_card :for={card <- @cards} game={card.game} path={card.path} />

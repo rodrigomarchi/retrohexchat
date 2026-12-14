@@ -1,5 +1,6 @@
 /**
  * @section PW - Public Pages, Landing, And Showcase
+ * @flow PW44 [done] /games is one window with a tab per list (intro, Arcade, Retro Games); an Arcade game's page is one window whose last tab, More games, links the games beside it; on a phone too
  * @flow PW22 [done] The public games catalogue leads from a game's page, through the sign-in window over the same desktop, into the game
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -8,7 +9,7 @@
 import { expect, test } from "@playwright/test";
 import { uniqueNickname } from "../pages/ConnectPage";
 import { shot } from "../helpers/screenshots";
-import { bringForward } from "../helpers/siteWindows";
+import { bringForward, openSiteTab } from "../helpers/siteWindows";
 
 const SIGN_IN_WINDOW = '[data-testid="document-window-connect"]';
 
@@ -19,9 +20,9 @@ test("a game's public page signs a reader in and lands them on the game (PW22)",
   await expect(page.locator("#games-heading")).toBeVisible();
   await shot(page, "games-catalogue");
 
-  // The catalogue is a window per list: the page's taskbar group brings the
-  // multiplayer one forward, and a card opens the game's page in its place.
-  await bringForward(page, "site-multiplayer");
+  // The catalogue is one window with a tab per list: the Retro Games tab,
+  // and a card opens the game's page in its place.
+  await openSiteTab(page, "multiplayer");
   await page.getByTestId("game-card-hex-tennis").scrollIntoViewIfNeeded();
   await page.getByTestId("game-card-hex-tennis").click();
   await expect(page).toHaveURL(/\/games\/hex-tennis$/);
@@ -106,18 +107,18 @@ test("both catalogues are listed on their category shelves on every page that li
   page,
 }) => {
   await page.goto("/games");
-  await bringForward(page, "site-arcade");
-  const arcade = page.getByTestId("site-window-arcade");
+  const arcade = await openSiteTab(page, "arcade");
   await expect(arcade.getByTestId("game-group-adventure")).toBeVisible();
   await expect(arcade.getByTestId("game-group-fps")).toBeVisible();
   await expect(arcade.getByTestId("game-card-scummvm-bass")).toBeVisible();
   await shot(page, "games-catalogue-arcade");
 
-  // Taller than the desk, the window stops at its bottom and its body
+  // Taller than the desk, the window stops at its bottom and its tab
   // scrolls to the last card, rather than the frame growing past the cap
   // and the last rows being cut off with nothing to scroll.
-  const body = arcade.locator(".site-window__body");
-  const [windowBottom, deskBottom] = await arcade.evaluate((el) => [
+  const games = page.getByTestId("site-window-page");
+  const body = games.getByTestId("site-tabs-scroll");
+  const [windowBottom, deskBottom] = await games.evaluate((el) => [
     el.getBoundingClientRect().bottom,
     el.closest(".desktop__workspace")!.getBoundingClientRect().bottom,
   ]);
@@ -166,13 +167,47 @@ test("both catalogues are listed on their category shelves on every page that li
 
   // The Retro Games on the same shelves as the app's folders.
   await page.goto("/games");
-  await bringForward(page, "site-multiplayer");
-  const retro = page.getByTestId("site-window-multiplayer");
+  const retro = await openSiteTab(page, "multiplayer");
   await expect(retro.getByTestId("game-group-cards")).toBeVisible();
   await shot(page, "games-catalogue-retro");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/games");
-  await bringForward(page, "site-arcade");
+  await openSiteTab(page, "arcade");
   await shot(page, "games-catalogue-arcade-phone");
+});
+
+test("the catalogue and an Arcade game's page are one window each (PW44)", async ({
+  page,
+}) => {
+  for (const size of [
+    { width: 1280, height: 720 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size);
+    const label = size.width < 600 ? "phone" : "desktop";
+
+    await page.goto("/games");
+    await expect(page.locator("[data-window-group]")).toHaveCount(1);
+    await expect(
+      page.getByTestId("site-window-page").locator("#games-heading"),
+    ).toBeVisible();
+    await shot(page, `games ${label}`);
+    const arcade = await openSiteTab(page, "arcade");
+    await expect(arcade.getByTestId("game-card-doom-shareware")).toBeVisible();
+    await shot(page, `games arcade tab ${label}`);
+
+    await page.goto("/games/doom-shareware");
+    await expect(page.locator("[data-window-group]")).toHaveCount(1);
+    await page.getByTestId("game-home-tab-more").click();
+    const more = page.getByTestId("game-home-more");
+    await expect(more.locator('a[href^="/games/"]').first()).toBeVisible();
+    await expect(more.locator('a[href="/games"]')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await shot(page, `arcade game more games ${label}`);
+  }
 });

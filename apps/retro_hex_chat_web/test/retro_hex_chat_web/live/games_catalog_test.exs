@@ -74,6 +74,25 @@ defmodule RetroHexChatWeb.GamesCatalogTest do
   end
 
   describe "/games" do
+    test "is one window, a tab per list, opening on the page's intro", %{conn: conn} do
+      document = document(conn, "/games")
+
+      assert ["site-window-page"] ==
+               document
+               |> Floki.find("[data-window-group]")
+               |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
+
+      assert ~w(site-tab-intro site-tab-arcade site-tab-multiplayer) ==
+               document
+               |> Floki.find(~s(button[data-testid^="site-tab-"]))
+               |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
+               |> Enum.uniq()
+
+      assert [h1] = Floki.find(document, "h1")
+      assert Floki.attribute(h1, "id") == ["games-heading"]
+      assert [_panel] = Floki.find(document, ~s([data-testid="site-tab-panel-intro"] h1))
+    end
+
     test "links every game in the catalogue to its page", %{conn: conn} do
       hrefs = conn |> document("/games") |> Floki.find("a") |> Floki.attribute("href")
 
@@ -634,6 +653,27 @@ defmodule RetroHexChatWeb.GamesCatalogTest do
           game_id: game_id,
           game_started_at: DateTime.add(DateTime.utc_now(), -minutes_ago, :minute)
         })
+    end
+
+    test "is one window, the games beside it its last tab, each linked to its page",
+         %{conn: conn} do
+      {:ok, game} = GameCatalog.get_arcade("doom_shareware")
+      document = document(conn, GameCatalog.page_path(game))
+
+      assert ["site-window-game"] ==
+               document
+               |> Floki.find("[data-window-group]")
+               |> Enum.flat_map(&Floki.attribute(&1, "data-testid"))
+
+      assert [_tab] = Floki.find(document, ~s([data-testid="game-home-tab-more"]))
+      assert [more] = Floki.find(document, ~s([data-testid="game-home-more"]))
+      links = more |> Floki.find("a") |> Enum.flat_map(&Floki.attribute(&1, "href"))
+
+      related = game |> GameCatalog.related() |> Enum.map(&GameCatalog.page_path/1)
+      assert related != []
+      for path <- related, do: assert(path in links)
+      assert "/games" in links
+      assert Floki.find(more, "h2#more-games-heading") != []
     end
 
     test "who played it and who plays it most are in the page a visitor is sent", %{conn: conn} do

@@ -17,22 +17,24 @@ defmodule RetroHexChatWeb.Site.Pages.Games do
      %{
        active_page: :games,
        windows: [
-         Window.intro(dgettext("landing", "Retro games in your browser"), :icon_joystick,
-           taskbar_label: dgettext("landing", "Games"),
-           heading_id: "games-heading",
-           description:
-             dgettext(
-               "landing",
-               "Shareware classics and freeware adventures running on their original engines, and arcade games to play against a friend or the AI. Free, and nothing to install: pick a nickname and play."
-             )
-         ),
-         cards_window("arcade", dgettext("landing", "Arcade"), :icon_game_arcade, :arcade),
-         cards_window(
-           "multiplayer",
-           dgettext("landing", "Retro Games"),
-           :icon_joystick,
-           :multiplayer
-         )
+         Window.tabbed([
+           Window.intro(dgettext("landing", "Retro games in your browser"), :icon_joystick,
+             taskbar_label: dgettext("landing", "Games"),
+             heading_id: "games-heading",
+             description:
+               dgettext(
+                 "landing",
+                 "Shareware classics and freeware adventures running on their original engines, and arcade games to play against a friend or the AI. Free, and nothing to install: pick a nickname and play."
+               )
+           ),
+           cards_window("arcade", dgettext("landing", "Arcade"), :icon_game_arcade, :arcade),
+           cards_window(
+             "multiplayer",
+             dgettext("landing", "Retro Games"),
+             :icon_joystick,
+             :multiplayer
+           )
+         ])
        ],
        canonical_path: "/games",
        json_ld: [

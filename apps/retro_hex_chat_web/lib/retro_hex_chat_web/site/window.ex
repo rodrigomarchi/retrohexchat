@@ -16,6 +16,7 @@ defmodule RetroHexChatWeb.Site.Window do
   """
 
   alias RetroHexChatWeb.Components.UI.Site.Section
+  alias RetroHexChatWeb.Components.UI.Site.TabbedPage
 
   @enforce_keys [:id, :title, :icon, :body]
   defstruct [
@@ -103,6 +104,33 @@ defmodule RetroHexChatWeb.Site.Window do
         body: &Section.page_intro/1,
         assigns: %{heading_id: heading_id, description: description}
       ] ++ opts
+    )
+  end
+
+  @doc """
+  A page's sections as one window with a tab per section
+  (`Components.UI.Site.TabbedPage`), opening on the first — the page's intro,
+  with its `h1`. Each section keeps its own title (its tab's name, or its
+  `:taskbar_label` when the title is a sentence), icon, body and assigns.
+
+  Options: `:title` and `:icon` of the window (the first section's by
+  default), `:id` (`"page"`), `:width` (the widest section's), `:height`
+  (`640`), `:status` (the first section's) and `:taskbar_label`.
+  """
+  @spec tabbed([t(), ...], keyword()) :: t()
+  def tabbed([first | _rest] = sections, opts \\ []) do
+    new(
+      Keyword.get(opts, :id, "page"),
+      Keyword.get(opts, :title, label(first)),
+      Keyword.get(opts, :icon, first.icon),
+      icon_attrs: first.icon_attrs,
+      width: Keyword.get(opts, :width, sections |> Enum.map(& &1.width) |> Enum.max()),
+      height: Keyword.get(opts, :height, 640),
+      flush: true,
+      status: Keyword.get(opts, :status, first.status),
+      taskbar_label: Keyword.get(opts, :taskbar_label),
+      body: &TabbedPage.tabbed_page/1,
+      assigns: %{sections: sections}
     )
   end
 

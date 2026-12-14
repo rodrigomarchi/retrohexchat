@@ -1075,17 +1075,17 @@ msgid "34 multiplayer games via WebRTC."
 msgstr "透過 WebRTC 提供 34 款多人遊戲。"
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:77
-#: lib/retro_hex_chat_web/site/pages/game.ex:288
-#: lib/retro_hex_chat_web/site/pages/games.ex:29
+#: lib/retro_hex_chat_web/site/pages/game.ex:279
+#: lib/retro_hex_chat_web/site/pages/games.ex:30
 #: lib/retro_hex_chat_web/site/pages/index.ex:94
 #, elixir-autogen, elixir-format
 msgid "Arcade"
 msgstr "街機"
 
 #: lib/retro_hex_chat_web/public_pages.ex:114
-#: lib/retro_hex_chat_web/site/pages/game.ex:68
-#: lib/retro_hex_chat_web/site/pages/games.ex:21
-#: lib/retro_hex_chat_web/site/pages/games.ex:41
+#: lib/retro_hex_chat_web/site/pages/game.ex:67
+#: lib/retro_hex_chat_web/site/pages/games.ex:22
+#: lib/retro_hex_chat_web/site/pages/games.ex:43
 #, elixir-autogen, elixir-format
 msgid "Games"
 msgstr "遊戲"
@@ -1095,8 +1095,8 @@ msgstr "遊戲"
 #: lib/retro_hex_chat_web/site/pages/community.ex:66
 #: lib/retro_hex_chat_web/site/pages/faq.ex:226
 #: lib/retro_hex_chat_web/site/pages/features.ex:111
-#: lib/retro_hex_chat_web/site/pages/game.ex:67
-#: lib/retro_hex_chat_web/site/pages/games.ex:40
+#: lib/retro_hex_chat_web/site/pages/game.ex:66
+#: lib/retro_hex_chat_web/site/pages/games.ex:42
 #: lib/retro_hex_chat_web/site/pages/guides.ex:89
 #: lib/retro_hex_chat_web/site/pages/install.ex:46
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:86
@@ -1489,7 +1489,7 @@ msgid "Welcome"
 msgstr "歡迎"
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:82
-#: lib/retro_hex_chat_web/site/pages/games.ex:69
+#: lib/retro_hex_chat_web/site/pages/games.ex:71
 #: lib/retro_hex_chat_web/site/pages/index.ex:85
 #: lib/retro_hex_chat_web/site/pages/index.ex:103
 #, elixir-autogen, elixir-format
@@ -1497,75 +1497,76 @@ msgid "%{count} game"
 msgid_plural "%{count} games"
 msgstr[0] "%{count} 款遊戲"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:234
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:238
 #, elixir-autogen, elixir-format
 msgid "All games"
 msgstr "全部遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/games.ex:47
+#: lib/retro_hex_chat_web/site/pages/games.ex:49
 #, elixir-autogen, elixir-format
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "在瀏覽器中玩 DOOM、Quake、Wolfenstein 3D、Half-Life 和經典冒險遊戲，還有可與朋友對戰的多人街機遊戲 — 免費，無需安裝。"
 
 #: lib/retro_hex_chat_web/site/pages/accessory.ex:108
-#: lib/retro_hex_chat_web/site/pages/game.ex:165
+#: lib/retro_hex_chat_web/site/pages/game.ex:164
 #: lib/retro_hex_chat_web/site/pages/pc.ex:51
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:61
 #, elixir-autogen, elixir-format
 msgid "Free, in the browser"
 msgstr "免費，在瀏覽器中"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:268
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:272
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:243
 #, elixir-autogen, elixir-format
 msgid "How to play"
 msgstr "玩法"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:187
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:95
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:113
 #, elixir-autogen, elixir-format
 msgid "More games"
 msgstr "更多遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:301
+#: lib/retro_hex_chat_web/site/pages/game.ex:292
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser"
 msgstr "在瀏覽器中玩 %{name}"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:300
+#: lib/retro_hex_chat_web/site/pages/game.ex:291
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "在瀏覽器中玩 %{name} — Retro Hex Chat"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:135
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:263
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:149
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:267
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:124
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:271
 #, elixir-autogen, elixir-format
 msgid "Play now — pick a nickname"
 msgstr "立即開玩 — 選個暱稱"
 
-#: lib/retro_hex_chat_web/site/pages/games.ex:20
+#: lib/retro_hex_chat_web/site/pages/games.ex:21
 #, elixir-autogen, elixir-format
 msgid "Retro games in your browser"
 msgstr "瀏覽器裡的復古遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/games.ex:45
+#: lib/retro_hex_chat_web/site/pages/games.ex:47
 #, elixir-autogen, elixir-format
 msgid "Retro games you can play in your browser — Retro Hex Chat"
 msgstr "可在瀏覽器中玩的復古遊戲 — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:52
-#: lib/retro_hex_chat_web/site/pages/game.ex:336
+#: lib/retro_hex_chat_web/site/pages/game.ex:327
 #, elixir-autogen, elixir-format
 msgid "Screenshot of %{name}"
 msgstr "%{name} 的截圖"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:293
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:297
 #, elixir-autogen, elixir-format
 msgid "See every game in the catalogue"
 msgstr "在目錄中查看全部遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/games.ex:24
+#: lib/retro_hex_chat_web/site/pages/games.ex:25
 #, elixir-autogen, elixir-format
 msgid "Shareware classics and freeware adventures running on their original engines, and arcade games to play against a friend or the AI. Free, and nothing to install: pick a nickname and play."
 msgstr "共享軟體經典和免費冒險遊戲，執行在原版引擎上；還有可與朋友或 AI 對戰的街機遊戲。免費、無需安裝：選個暱稱就能玩。"
@@ -1952,7 +1953,7 @@ msgstr "最近的比賽"
 msgid "No matches yet. Play the first one."
 msgstr "還沒有比賽。來打第一場吧。"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:109
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:123
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:40
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:100
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:194
@@ -2001,20 +2002,20 @@ msgstr "等級分"
 msgid "Live now"
 msgstr "直播中"
 
-#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:264
+#: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:268
 #, elixir-autogen, elixir-format
 msgid "Play now"
 msgstr "立即遊玩"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:250
-#: lib/retro_hex_chat_web/site/pages/game.ex:97
-#: lib/retro_hex_chat_web/site/pages/game.ex:166
+#: lib/retro_hex_chat_web/site/pages/game.ex:96
+#: lib/retro_hex_chat_web/site/pages/game.ex:165
 #, elixir-autogen, elixir-format
 msgid "%{count} game played this week"
 msgid_plural "%{count} games played this week"
 msgstr[0] "本週玩了 %{count} 場"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:104
+#: lib/retro_hex_chat_web/site/pages/game.ex:103
 #, elixir-autogen, elixir-format
 msgid "%{count} playing now"
 msgid_plural "%{count} playing now"
@@ -2076,28 +2077,28 @@ msgstr "瀏覽器中的經典遊戲。"
 msgid "Open %{arcade} on the desktop, or pick a game in the catalogue"
 msgstr "在桌面上開啟 %{arcade},或在目錄中選一個遊戲"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:75
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:79
 #, elixir-autogen, elixir-format
 msgid "All time"
 msgstr "歷來"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:68
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:72
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:79
 #, elixir-autogen, elixir-format
 msgid "This week"
 msgstr "本週"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:96
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:109
 #, elixir-autogen, elixir-format
 msgid "Who played"
 msgstr "誰玩過"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:97
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:110
 #, elixir-autogen, elixir-format
 msgid "Top players"
 msgstr "玩得最多的人"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:151
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:165
 #, elixir-autogen, elixir-format
 msgid "You have not started this game yet."
 msgstr "你還沒有開始過這個遊戲。"
@@ -2108,12 +2109,12 @@ msgid "started %{count} time"
 msgid_plural "started %{count} times"
 msgstr[0] "已開始 %{count} 次"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:168
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:182
 #, elixir-autogen, elixir-format
 msgid "Most recent start: %{when}"
 msgstr "最近一次開始:%{when}"
 
-#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:159
+#: lib/retro_hex_chat_web/components/ui/landing/arcade_home.ex:173
 #, elixir-autogen, elixir-format
 msgid "You have started this game %{count} time."
 msgid_plural "You have started this game %{count} times."
@@ -2313,38 +2314,38 @@ msgstr "用方向鍵、WASD 或螢幕上的方向鍵盤走動。按 Enter 鍵編
 msgid "Best scores"
 msgstr "最高分"
 
-#: lib/retro_hex_chat_web/site/pages/games.ex:32
+#: lib/retro_hex_chat_web/site/pages/games.ex:33
 #: lib/retro_hex_chat_web/site/pages/index.ex:72
 #, elixir-autogen, elixir-format
 msgid "Retro Games"
 msgstr "復古遊戲"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:310
+#: lib/retro_hex_chat_web/site/pages/game.ex:301
 #, elixir-autogen, elixir-format
 msgid "Klondike solitaire"
 msgstr "紙牌接龍"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:312
+#: lib/retro_hex_chat_web/site/pages/game.ex:303
 #, elixir-autogen, elixir-format
 msgid "FreeCell solitaire"
 msgstr "空當接龍"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:315
+#: lib/retro_hex_chat_web/site/pages/game.ex:306
 #, elixir-autogen, elixir-format
 msgid "Spider solitaire"
 msgstr "蜘蛛紙牌"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:318
+#: lib/retro_hex_chat_web/site/pages/game.ex:309
 #, elixir-autogen, elixir-format
 msgid "Minesweeper"
 msgstr "踩地雷"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:321
+#: lib/retro_hex_chat_web/site/pages/game.ex:312
 #, elixir-autogen, elixir-format
 msgid "Sudoku"
 msgstr "數獨"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:324
+#: lib/retro_hex_chat_web/site/pages/game.ex:315
 #, elixir-autogen, elixir-format
 msgid "Falling blocks puzzle"
 msgstr "下落方塊遊戲"

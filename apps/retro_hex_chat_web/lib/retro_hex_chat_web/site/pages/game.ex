@@ -18,7 +18,6 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
   use RetroHexChatWeb.Site.Page
 
   import RetroHexChatWeb.Components.UI.Landing.ArcadeHome
-  import RetroHexChatWeb.Components.UI.Landing.GameCards
   import RetroHexChatWeb.Components.UI.Landing.GameHome
 
   alias RetroHexChat.Accounts.NickLocales
@@ -77,7 +76,7 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
 
   # A Retro Game is one window, its home. An arcade game's home is the same
   # window with less in it — nobody to play with and no result to rank, only
-  # who started it — and the games beside it.
+  # who started it — and the games beside it as its last tab.
   defp windows(%{kind: :multiplayer, id: game_id} = game, ctx) do
     channel = Catalog.channel_name(game_id)
     # A one-player game is ranked on runs played alone, and has no computer.
@@ -181,18 +180,10 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
             recent: Arcade.recent_plays(game_id, @recent_plays),
             week: Arcade.most_played(game_id, week_ago, 5),
             all_time: Arcade.most_played(game_id, ~U[2000-01-01 00:00:00Z], 5),
-            week_count: week_count
+            week_count: week_count,
+            more: game |> GameCatalog.related() |> Enum.map(&card/1),
+            catalogue_path: PublicPages.localized_path("/games")
           })
-      ),
-      Window.new("more-games", dgettext("landing", "More games"), :icon_joystick,
-        width: 360,
-        body: &game_card_list/1,
-        assigns: %{
-          heading_id: "more-games-heading",
-          cards: game |> GameCatalog.related() |> Enum.map(&card/1),
-          columns: "grid-cols-2",
-          catalogue_path: PublicPages.localized_path("/games")
-        }
       )
     ]
   end
