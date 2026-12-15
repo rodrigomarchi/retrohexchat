@@ -4,7 +4,7 @@
     python3 apps/retro_hex_chat_web/assets/art/mines/build_tiles.py --preview X.png # also the atlas, 4x, to look at
 
 Everything is drawn here, pixel by pixel, in the look of the platform's deck
-("Win98 de luxo"): raised squares with a soft gloss, numbers in the classic
+("retrô de luxo"): raised squares with a soft gloss, numbers in the classic
 colours in a lettering of our own, a flag, a mine, the counter's and the
 clock's lit digits, the four faces and the dig/flag switch. A square is 16x16
 and is drawn at whole or half multiples, never smoothed.

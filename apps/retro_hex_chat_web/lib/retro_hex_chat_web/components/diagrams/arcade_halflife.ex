@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeHalflife do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeHalflife do
         dgettext("diagrams", "Half-Life arcade logo: orange lambda symbol on dark background")
       }
     >
-      {win98_chrome("Half-Life - Arcade")}
+      {retro_chrome("Half-Life - Arcade")}
       <%!-- Background --%>
       <rect x="7" y="23" width="498" height="324" fill="#0a0808" />
       <%!-- Orange circle (Black Mesa logo background) --%>

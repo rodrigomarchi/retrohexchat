@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameHockey do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameHockey do
         )
       }
     >
-      {win98_chrome("Hex Hockey")}
+      {retro_chrome("Hex Hockey")}
       <%!-- Rink outline --%>
       <rect
         x="20"

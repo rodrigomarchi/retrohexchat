@@ -1,5 +1,5 @@
 /**
- * Win98-style desktop window manager — the engine, free of any framework.
+ * Retro-style desktop window manager — the engine, free of any framework.
  *
  * Owns all window chrome state on the client — position, size, z-order,
  * minimize/maximize, open/closed — and remembers it in tab memory keyed by
@@ -49,7 +49,7 @@
  * Right-clicking a taskbar button opens the window menu (restore/minimize/
  * maximize/close); right-clicking elsewhere on the taskbar opens the desktop
  * menu (cascade/tile/minimize all). Minimize, restore-from-taskbar and
- * maximize play a Win98 zoom-wireframe animation (skipped when the user
+ * maximize play a classic zoom-wireframe animation (skipped when the user
  * prefers reduced motion).
  *
  * The server can drive it via `push_event("window_command", {action, id})` where
@@ -739,7 +739,7 @@ const WindowManagerCore = {
   },
 
   // Gray out the menu entries that don't apply to the target window's state,
-  // mirroring the Win98 system menu.
+  // mirroring the classic system menu.
   syncWindowMenu(menu, id) {
     const win = this.windows[id];
     if (!win) return;
@@ -1327,7 +1327,7 @@ const WindowManagerCore = {
   },
 
   // Arrange every visible window: staggered stacks (cascade) or an even
-  // one-direction split of the workspace (tile), like the Win98 taskbar menu.
+  // one-direction split of the workspace (tile), like the classic taskbar menu.
   cascadeWindows() {
     const { w: wsW, h: wsH } = this.workspaceSize();
     const ids = this.visibleWindows();
@@ -1349,7 +1349,7 @@ const WindowManagerCore = {
 
   // The opening layout of a desktop that shows every window at once.
   //
-  // Deliberately *not* cascadeWindows(): that is the Win98 menu action, and it
+  // Deliberately *not* cascadeWindows(): that is the classic menu action, and it
   // makes every window the same size, which is right when the user asks to
   // tidy a desk they built and wrong for a page. Here each window keeps the
   // size it declared — including auto height, so a window is exactly as tall as
@@ -1386,7 +1386,7 @@ const WindowManagerCore = {
     // A fixed 26px step is right for a handful of windows and wrong for a
     // dozen: they bunch into one corner and leave most of the desk empty. Grow
     // the step with the room available and the number of windows sharing it,
-    // never below the Win98 step and never so far apart that the stack stops
+    // never below the classic step and never so far apart that the stack stops
     // reading as one.
     const { w: wsW, h: wsH } = this.workspaceSize();
     const gaps = Math.max(1, ids.length - 1);
@@ -1609,7 +1609,7 @@ const WindowManagerCore = {
 
   // ── Zoom animation ─────────────────────────────────────────
 
-  // Win98 minimize/maximize zoom: a transient dotted wireframe flies from one
+  // Classic minimize/maximize zoom: a transient dotted wireframe flies from one
   // rect to the other. Purely decorative — the real window switches state
   // instantly, so a lost transitionend (or reduced-motion) costs nothing.
   animateZoom(fromRect, toRect) {

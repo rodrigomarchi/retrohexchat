@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.UI.ChatTaskbar do
   The LiveView owns window state and session state. This component turns that
   read model into the classic horizontal strip of window buttons — the same one
   on every screen size. A phone squeezes the buttons and scrolls the strip, as
-  Win98 did; it does not swap in a launcher of its own.
+  classic desktops did; it does not swap in a launcher of its own.
   """
   use RetroHexChatWeb.Component
 
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.UI.ChatTaskbar do
 
   attr :chat_label, :string,
     required: true,
-    doc: "Title of the pinned chat window — the button mirrors it, as Win98 does"
+    doc: "Title of the pinned chat window — the button mirrors it, as classic desktops do"
 
   attr :open_windows, :any, default: MapSet.new()
   attr :is_admin, :boolean, default: false
@@ -171,11 +171,11 @@ defmodule RetroHexChatWeb.Components.UI.ChatTaskbar do
         <:icon>{Window.icon(@about_window)}</:icon>
       </.taskbar_button>
 
-      <%!-- The tray reads left to right the way Win98's did: the machine's own
+      <%!-- The tray reads left to right the way classic desktops did: the machine's own
             status first, then the volume, then the clock at the far edge. --%>
       <:tray>
         <.desktop_tray data-testid="chat-tray">
-          <%!-- Only while there is someone to report. Win98's tray worked the
+          <%!-- Only while there is someone to report. The classic tray worked the
                 same way: an icon appeared when it had something to say. --%>
           <.desktop_tray_item
             :if={@online_buddy_count > 0}

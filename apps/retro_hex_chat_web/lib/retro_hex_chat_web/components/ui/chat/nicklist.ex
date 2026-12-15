@@ -176,7 +176,7 @@ defmodule RetroHexChatWeb.Components.UI.Nicklist do
     """
   end
 
-  @doc "Renders a Win98-style user list container."
+  @doc "Renders a retro-style user list container."
   attr :class, :any, default: nil
   attr :rest, :global
   slot :inner_block, required: true

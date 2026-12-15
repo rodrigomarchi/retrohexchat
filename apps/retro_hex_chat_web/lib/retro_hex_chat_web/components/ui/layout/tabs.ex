@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.Tabs do
   @moduledoc """
-  Win98-style tabs component for the showcase design system.
+  Retro-style tabs component for the showcase design system.
   Visually matches the platform's retro dialog tabs.
   """
   use RetroHexChatWeb.Component
@@ -49,7 +49,7 @@ defmodule RetroHexChatWeb.Components.UI.Tabs do
   end
 
   @doc """
-  Individual tab trigger — Win98-style with mandatory icon and real borders.
+  Individual tab trigger — retro-style with mandatory icon and real borders.
   Active tab: border-bottom matches surface color, visually merging with panel.
   Inactive tab: slightly shorter, gray background.
   """
@@ -98,7 +98,7 @@ defmodule RetroHexChatWeb.Components.UI.Tabs do
   end
 
   @doc """
-  Tab content panel — Win98-style with 3D window border, connects to active tab above.
+  Tab content panel — retro-style with 3D window border, connects to active tab above.
   """
   attr :value, :string, required: true, doc: "unique for tab content"
 

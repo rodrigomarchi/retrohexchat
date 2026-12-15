@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.ChatDesktopShellTest do
   @moduledoc """
-  The chat page renders as a Win98 desktop: the whole chat layout lives in one
+  The chat page renders as a classic desktop: the whole chat layout lives in one
   pinned window over a taskbar with a tray clock.
   """
   use RetroHexChatWeb.LiveViewCase, async: false

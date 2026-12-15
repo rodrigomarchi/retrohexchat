@@ -15,7 +15,7 @@ import { shot } from "../helpers/screenshots";
 // hamburger while the chat had already moved to an icon rail, and help shipped
 // a status bar whose breadcrumb ate the width the rail needed.
 //
-// It hangs under a window's own title bar on every shell now, the way Win98 had
+// It hangs under a window's own title bar on every shell now, the way classic desktops had
 // it — never in a strip across the desk. Each shell names the window it belongs
 // to, and the desk itself must carry no header at all.
 //

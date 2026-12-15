@@ -284,7 +284,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 window minimize control — 6×2 horizontal line at bottom."
+  @doc "Classic window minimize control — 6×2 horizontal line at bottom."
   attr :class, :string, default: nil
 
   @spec icon_win_minimize(map()) :: Phoenix.LiveView.Rendered.t()
@@ -296,7 +296,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 window maximize control — 9×9 square outline."
+  @doc "Classic window maximize control — 9×9 square outline."
   attr :class, :string, default: nil
 
   @spec icon_win_maximize(map()) :: Phoenix.LiveView.Rendered.t()
@@ -313,7 +313,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 window restore control — overlapping windows."
+  @doc "Classic window restore control — overlapping windows."
   attr :class, :string, default: nil
 
   @spec icon_win_restore(map()) :: Phoenix.LiveView.Rendered.t()
@@ -360,7 +360,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 window help control — question mark."
+  @doc "Classic window help control — question mark."
   attr :class, :string, default: nil
 
   @spec icon_win_help(map()) :: Phoenix.LiveView.Rendered.t()
@@ -372,7 +372,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 cascade windows — two staggered window frames."
+  @doc "Classic cascade windows — two staggered window frames."
   attr :class, :string, default: nil
 
   @spec icon_win_cascade(map()) :: Phoenix.LiveView.Rendered.t()
@@ -387,7 +387,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 tile windows horizontally — two stacked window frames."
+  @doc "Classic tile windows horizontally — two stacked window frames."
   attr :class, :string, default: nil
 
   @spec icon_win_tile_h(map()) :: Phoenix.LiveView.Rendered.t()
@@ -402,7 +402,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 tile windows vertically — two side-by-side window frames."
+  @doc "Classic tile windows vertically — two side-by-side window frames."
   attr :class, :string, default: nil
 
   @spec icon_win_tile_v(map()) :: Phoenix.LiveView.Rendered.t()
@@ -417,7 +417,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
     """
   end
 
-  @doc "Win98 minimize all windows — down arrow onto a taskbar bar."
+  @doc "Classic minimize all windows — down arrow onto a taskbar bar."
   attr :class, :string, default: nil
 
   @spec icon_win_minimize_all(map()) :: Phoenix.LiveView.Rendered.t()
@@ -445,7 +445,7 @@ defmodule RetroHexChatWeb.Icons.Marks do
   def icon_list_start(assigns) do
     ~H"""
     <svg class={@class} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-      <!-- Ceiling: raised win98 bar, highlight above, shadow below -->
+      <!-- Ceiling: raised classic bar, highlight above, shadow below -->
       <rect x="2" y="2" width="12" height="1" fill="#fff" />
       <rect x="2" y="3" width="12" height="2" fill="#dfdfdf" />
       <rect x="2" y="5" width="12" height="1" fill="#808080" />

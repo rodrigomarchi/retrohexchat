@@ -65,7 +65,7 @@ defmodule RetroHexChatWeb.Components.UI.Input do
   end
 
   @doc """
-  Win98 up-down control: two small arrow buttons attached to the right edge of
+  Classic up-down control: two small arrow buttons attached to the right edge of
   the number field it wraps. A press steps the field and fires `input` and
   `change`, so a `phx-change` form hears it as if the value had been typed;
   holding it repeats. The buttons are not tab stops — the arrow keys already

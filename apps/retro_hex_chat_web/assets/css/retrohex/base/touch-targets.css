@@ -1,5 +1,5 @@
 /* ── Controls sized for a finger ──
-   The Win98 desktop is drawn for a mouse: a 16×14 close box, a 13px check
+   The classic desktop is drawn for a mouse: a 16×14 close box, a 13px check
    box, a link one line of text tall. A fingertip covers about a centimetre,
    so on a screen driven by touch (`pointer: coarse`) every control grows to a
    square a finger can hit. With a mouse nothing here applies, and the desktop
@@ -92,7 +92,7 @@
   }
 
   /* The title bar's minimise, maximise and close boxes, and a tab's close
-     box: wider than tall, as Win98 drew them, and spaced so two neighbours
+     box: wider than tall, as classic desktops drew them, and spaced so two neighbours
      never share a fingertip. */
   .tool-button.tool-button--title {
     min-width: 40px;

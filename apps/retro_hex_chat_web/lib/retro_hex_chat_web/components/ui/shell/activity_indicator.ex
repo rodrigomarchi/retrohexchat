@@ -50,7 +50,7 @@ defmodule RetroHexChatWeb.Components.UI.ActivityIndicator do
     """
   end
 
-  @doc "Win98-style boot panel for app startup overlays."
+  @doc "Retro-style boot panel for app startup overlays."
   attr :title, :string, required: true
   attr :text, :string, required: true
   attr :icon, :atom, default: :hex

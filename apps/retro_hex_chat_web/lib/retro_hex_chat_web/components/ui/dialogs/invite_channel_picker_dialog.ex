@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.InviteChannelPickerDialog do
   @moduledoc """
-  Small Win98-style dialog for sending a channel invite to a selected nickname.
+  Small retro-style dialog for sending a channel invite to a selected nickname.
   """
 
   use RetroHexChatWeb.Component

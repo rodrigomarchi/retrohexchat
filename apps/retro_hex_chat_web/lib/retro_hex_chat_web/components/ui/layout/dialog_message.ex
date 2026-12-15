@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.DialogMessage do
   @moduledoc """
-  The Win98 message box: a 32×32 glyph in a sunken well, the question beside
+  The classic message box: a 32×32 glyph in a sunken well, the question beside
   it, and under that what will happen if the reader says yes.
 
   This is the other half of the dialog grammar. A window that explains itself

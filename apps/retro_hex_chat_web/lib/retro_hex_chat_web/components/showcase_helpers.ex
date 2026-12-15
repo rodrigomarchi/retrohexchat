@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.ShowcaseHelpers do
     statics: RetroHexChatWeb.static_paths()
 
   @doc """
-  Full-page showcase shell: a Win98 desktop whose focused window is the page.
+  Full-page showcase shell: a classic desktop whose focused window is the page.
 
   One component per URL. The page renders its window body inline, so the
   document stands complete before any JavaScript runs — the window manager only

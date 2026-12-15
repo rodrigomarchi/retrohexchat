@@ -69,7 +69,7 @@ Same pattern: `attr :class` + `@spec` + `~H""" <svg> """`.
 
 ## The Virtual Space's pixel kit
 
-The space page (`.space-ui` root) is drawn in pixel art, not Win98: wood and gold
+The space page (`.space-ui` root) is drawn in pixel art, not the classic desktop look: wood and gold
 frames sliced from PixelLab art by `virtual.space/tools/author_ui.py`, and the
 RH Pixel font. Use the primitives' `pixel` variants (`Button variant="pixel"`,
 `ToolButton variant="pixel"`, `desktop_window skin="pixel"`) and the kit's

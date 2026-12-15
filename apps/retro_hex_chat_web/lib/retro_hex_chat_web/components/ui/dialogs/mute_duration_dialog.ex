@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.MuteDurationDialog do
   @moduledoc """
-  Small Win98-style prompt for collecting an optional channel mute duration.
+  Small retro-style prompt for collecting an optional channel mute duration.
   """
 
   use RetroHexChatWeb.Component

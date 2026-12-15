@@ -1,10 +1,10 @@
 defmodule RetroHexChatWeb.Components.UI.Inset do
   @moduledoc """
-  A sunken panel, the way Win98 framed a field or a picture: the frame a page
+  A sunken panel, the way classic desktops framed a field or a picture: the frame a page
   of the site sets its illustrations and notes in. A card in the conversation
   has no frame — that is `ChatCard`.
 
-  Win98 has two of these, and so does this: the `field` bevel a text box
+  Classic desktops have two of these, and so does this: the `field` bevel a text box
   wears (the default), and the deeper `sunken` one a status box or a group of
   controls sits in.
 

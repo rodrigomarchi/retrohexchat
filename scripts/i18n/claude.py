@@ -48,7 +48,7 @@ LANGUAGES = {
     "zh_hant": "Traditional Chinese, Taiwan usage (你)",
 }
 
-PRODUCT = """RetroHexChat is a free, Windows-98-looking web chat in the spirit of mIRC: \
+PRODUCT = """RetroHexChat is a free, retro-looking web chat in the spirit of mIRC: \
 channels, operators, modes, NickServ and ChanServ, bots, private messages, P2P calls, \
 retro browser games and virtual spaces, on one desktop of windows."""
 

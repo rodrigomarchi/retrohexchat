@@ -6,7 +6,7 @@ defmodule RetroHexChatWeb.Components.UI.Chrome do
   `ToolButton` — is drawn in one of two looks, and both read their classes
   from here so the two can never drift apart:
 
-    * `raised/0` — the classic Win98 button, bevelled at rest and sunken while
+    * `raised/0` — the classic button, bevelled at rest and sunken while
       held down.
     * `flat/0` — the IE-style toolbar button: no chrome at rest, the bevel rises
       under the pointer and sinks while held down.

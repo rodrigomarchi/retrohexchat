@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameOutlaw do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameOutlaw do
         dgettext("diagrams", "Hex Outlaw game screen: two gunslingers facing off across a cactus")
       }
     >
-      {win98_chrome("Hex Outlaw")}
+      {retro_chrome("Hex Outlaw")}
       <%!-- Desert ground line --%>
       <rect x="8" y="310" width="496" height="2" fill="#8B6914" opacity="0.4" />
       <%!-- Cactus obstacle (center) --%>

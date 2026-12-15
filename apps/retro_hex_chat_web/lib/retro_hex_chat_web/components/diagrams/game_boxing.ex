@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameBoxing do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameBoxing do
         dgettext("diagrams", "Hex Boxing game screen: two boxers in a ring, close quarters punching")
       }
     >
-      {win98_chrome("Hex Boxing")}
+      {retro_chrome("Hex Boxing")}
       <%!-- Ring ropes --%>
       <rect x="30" y="50" width="452" height="2" fill="#ff0" opacity="0.5" />
       <rect x="30" y="320" width="452" height="2" fill="#ff0" opacity="0.5" />

@@ -8,7 +8,7 @@ defmodule RetroHexChatWeb.Components.Diagrams do
   ## Convention
 
   **One diagram per file.** Each submodule contains exactly one public
-  diagram function. The shared `win98_chrome/1` helper lives in
+  diagram function. The shared `retro_chrome/1` helper lives in
   `Diagrams.GameScreens` and is imported by modules that need it.
 
   ## Submodule Index
@@ -23,8 +23,8 @@ defmodule RetroHexChatWeb.Components.Diagrams do
   | `Diagrams.ConferenceTopology` | Channel conference topology diagram      |
   | `Diagrams.GameP2pFlow`     | P2P multiplayer game flow                  |
   | `Diagrams.GameArcadeFlow`  | Solo arcade game flow                      |
-  | `Diagrams.GameScreens`     | Shared `win98_chrome/1` helper only        |
-  | `Diagrams.Game*`           | Win98-style game screen (1 per game)       |
+  | `Diagrams.GameScreens`     | Shared `retro_chrome/1` helper only        |
+  | `Diagrams.Game*`           | retro-style game screen (1 per game)       |
   | `Diagrams.Arcade*`         | Arcade game logos/cover art (1 per game) |
   | `Diagrams.DialogPreview`   | The shared dialog banner miniature         |
   | `Diagrams.Dialog*`         | A dialog banner needing art of its own     |

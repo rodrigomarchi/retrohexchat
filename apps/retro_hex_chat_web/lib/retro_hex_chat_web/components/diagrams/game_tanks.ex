@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameTanks do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -18,7 +18,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameTanks do
       role="img"
       aria-label={dgettext("diagrams", "Pixel Tanks game screen: two tanks in a maze arena")}
     >
-      {win98_chrome("Pixel Tanks")}
+      {retro_chrome("Pixel Tanks")}
       <%!-- Maze walls --%>
       <rect x="120" y="100" width="16" height="80" fill="#555" />
       <rect x="200" y="180" width="112" height="16" fill="#555" />

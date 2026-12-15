@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.PerformDialog do
   @moduledoc """
-  Win98-style Perform dialog component for the showcase design system.
+  Retro-style Perform dialog component for the showcase design system.
 
   Manages the commands executed automatically on connect: add, edit, remove,
   reorder, and the master enable toggle.
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.UI.PerformDialog do
   alias RetroHexChatWeb.Icons
 
   @doc """
-  Renders a framed Win98-style Perform dialog. Used by the showcase; the desktop
+  Renders a framed retro-style Perform dialog. Used by the showcase; the desktop
   window mounts `perform_panel/1` instead.
 
   ## Examples

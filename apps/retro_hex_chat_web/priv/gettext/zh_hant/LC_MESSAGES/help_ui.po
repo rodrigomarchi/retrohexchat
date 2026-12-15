@@ -1257,11 +1257,6 @@ msgstr "「編輯」選單將作用於目前聊天檢視的訊息視窗動作歸
 msgid "The Timers window manages session-only scheduled commands. Open it from Tools > Timers, the Start menu, toolbar Options > Timers, or by typing /timer with no arguments. It is a desktop window: drag, resize, minimize to its taskbar button, or press Escape to close it. Closing discards any unsaved draft."
 msgstr "計時器視窗用於管理僅限本次工作階段的排程指令。你可以從「工具 > 計時器」、開始選單、工具列「選項 > 計時器」開啟,或直接輸入不帶參數的 /timer。它是桌面視窗:可拖曳、調整大小、最小化到工作列按鈕,或按 Escape 關閉。關閉時會捨棄尚未儲存的草稿。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
-#, elixir-autogen, elixir-format
-msgid "The chat lives in one pinned window on a Windows-style desktop with a taskbar, Start menu, and tray clock."
-msgstr "聊天位於 Windows 風格桌面上的單一固定視窗中,桌面包含工作列、開始選單和系統匣時鐘。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "The menu item runs"
@@ -1739,11 +1734,6 @@ msgstr "圖表一開始是空的,隨著事件發生才逐漸填入。這不是�
 msgid "Database Stats runs one diagnostic report at a time against PostgreSQL: cache hit rates, unused indexes, bloat, long-running queries, what is blocking what. Nothing runs until you pick a report, because these are real queries against the live database."
 msgstr "Database Stats 一次針對 PostgreSQL 執行一份診斷報告:快取命中率、未使用的索引、膨脹、長時間執行的查詢,以及誰阻擋了誰。在你選擇報告之前不會執行任何查詢,因為這些都是對線上資料庫發出的真實查詢。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
-#, elixir-autogen, elixir-format
-msgid "Disconnect sits alone under a rule at the bottom, where Windows 98 put Shut Down."
-msgstr "「斷線」獨自放在底部的分隔線下方,就像 Windows 98 把「關機」放在那裡一樣。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_system_windows.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
@@ -1878,11 +1868,6 @@ msgstr "視窗"
 #, elixir-autogen, elixir-format
 msgid "— Perform, Auto-Join, Auto Respond, Alias Editor, Custom Menus and Timers: the things that act on your behalf."
 msgstr "— Perform、Auto-Join、Auto Respond、Alias Editor、Custom Menus 與計時器:代替你執行動作的功能。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
-#, elixir-autogen, elixir-format
-msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, the way Windows 98 did; this is how it comes back."
-msgstr "— 你目前所在畫面的視窗。關閉視窗時,它的工作列按鈕也會一併消失,就像 Windows 98 一樣;要把它找回來就是從這裡。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:69
 #, elixir-autogen, elixir-format
@@ -2140,14 +2125,6 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Opens windowed"
 msgstr "以視窗開啟"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The chat runs on a Windows-style desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a Windows 98 program carried its own; the desktop itself has no chrome."
-msgstr ""
-"聊天執行在一個 Windows "
-"風格的桌面上。整個聊天介面——對話、分頁、訊息、使用者清單和輸入框——都裝在工作列之上的一個視窗裡。功能表掛在這個視窗自己的標題列下方，狀態列沿著它的下緣展開，就像"
-" Windows 98 的程式各自帶著自己的一樣；桌面本身沒有任何外框。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
@@ -3516,11 +3493,6 @@ msgstr "視窗關閉時,你的畫作會保存在這個瀏覽器中"
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "資料夾裡可以再放資料夾:Retro Games 和 %{arcade} 各依遊戲類別分別存放。每個資料夾都會開啟自己的視窗,每款遊戲都附有螢幕截圖,並且和其他視窗一樣在工作列上有一個按鈕。"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
-#, elixir-autogen, elixir-format
-msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
-msgstr "在桌面版畫面上,桌布會顯示資料夾圖示:關於本站(包含網站的每個頁面),接著是主要的應用程式群組——檢視、工具、自動化、P2P、遊戲、帳號、語言和說明。管理和系統只有管理員才看得到。視窗和導覽則保留在「開始」選單中。按兩下資料夾圖示會開啟 Windows 風格的資料夾視窗,內有該群組的圖示。只點一下則只會選取桌面圖示。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "— Retro Games and %{arcade}, each a group of categories with their games. %{arcade} saves scores under your nickname, so your nickname must be identified first."
@@ -4167,3 +4139,28 @@ msgstr "說明 > 關於 %{program} 會顯示它的功能、圖片與說明主題
 #, elixir-autogen, elixir-format
 msgid "The ? key beside them shows what %{program} does, with its pictures and its help topics"
 msgstr "它們旁邊的 ? 鍵會顯示 %{program} 的功能、圖片與說明主題"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Disconnect sits alone under a rule at the bottom, where a classic Start menu put Shut Down."
+msgstr "「斷線」單獨放在底部的分隔線下方，就是傳統「開始」功能表放「關機」的位置。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a folder window with icons for that group. A single click only selects the desktop icon."
+msgstr "在桌面版檢視中，桌布上會顯示資料夾圖示：「關於本站」（含本站所有頁面），以及主要的應用程式群組——檢視、工具、自動化、P2P、遊戲、帳號、語言與說明。「管理」和「系統」只會顯示給管理員。「視窗」和「導覽」則保留在「開始」功能表中。按兩下資料夾圖示即可開啟資料夾視窗，裡面有該群組的各個圖示。單擊只會選取桌面圖示。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "The chat lives in one pinned window on a retro desktop with a taskbar, Start menu, and tray clock."
+msgstr "聊天室位於復古桌面上一個固定的視窗中，桌面配有工作列、「開始」功能表和系統匣時鐘。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The chat runs on a retro desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a classic desktop program carried its own; the desktop itself has no chrome."
+msgstr "聊天室運行在復古桌面上。整個聊天介面——對話、分頁、訊息、使用者清單和輸入欄——都在工作列上方的同一個視窗內。選單掛在該視窗自己的標題列下方，狀態列則位於視窗底部邊緣，就像傳統桌面程式自帶的那樣；桌面本身沒有任何外框元件。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, as on a classic desktop; this is how it comes back."
+msgstr "— 你目前所在畫面的各個視窗。關閉視窗時，其工作列按鈕也會一併消失，就像傳統桌面一樣；從這裡可以將視窗重新開啟。"

@@ -12,7 +12,7 @@ stable — `§19` still means this file.
 ## 19.1 What a surface is
 
 The desktop (`/`, `/c/:channel` and every page of the site) mounts one LiveView,
-`DesktopLive`: a Win98 desktop and its windows. The screens below
+`DesktopLive`: a classic desktop and its windows. The screens below
 have an address of their own instead, and **none of them has a mount inside the
 chat**:
 

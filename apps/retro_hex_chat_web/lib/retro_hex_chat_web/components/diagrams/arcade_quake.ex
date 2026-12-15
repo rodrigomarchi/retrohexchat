@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeQuake do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeQuake do
         dgettext("diagrams", "Quake arcade logo: stylized Q symbol in bronze on dark background")
       }
     >
-      {win98_chrome("Quake - Arcade")}
+      {retro_chrome("Quake - Arcade")}
       <%!-- Background --%>
       <rect x="7" y="23" width="498" height="324" fill="#0a0a08" />
       <%!-- Quake nail/axe symbol - simplified --%>

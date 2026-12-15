@@ -1,8 +1,8 @@
 /**
- * Win98 tooltips for every `title` attribute on the page.
+ * Classic tooltips for every `title` attribute on the page.
  *
  * The browser's own tooltip is the operating system's: a rounded, shadowed
- * macOS or Windows 11 bubble. This draws the Windows 98 one instead — pale
+ * macOS or Windows 11 bubble. This draws the classic one instead — pale
  * yellow, a one-pixel black border, under the pointer — and keeps the
  * markup's `title` as the single source of the text.
  *

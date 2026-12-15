@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.Desktop do
   @moduledoc """
-  Win98-style desktop: a workspace that hosts draggable, resizable windows plus a
+  Retro-style desktop: a workspace that hosts draggable, resizable windows plus a
   taskbar with a Start menu, system tray and one button per open window.
 
   Generic and reusable — pairs with the `WindowManagerHook`, which owns every bit
@@ -33,7 +33,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
   The desk carries no chrome of its own: a workspace and a taskbar, nothing
   above them. An application's menus hang under its own title bar
   (`desktop_window/1`'s `:menu` slot) and what it has to say about itself runs
-  along its own bottom edge (`:status`), the way Windows 98 had it. The tray
+  along its own bottom edge (`:status`), the way classic desktops had it. The tray
   speaks for the machine; a window speaks for itself.
   """
   attr :id, :string, required: true
@@ -122,7 +122,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
   end
 
   @doc """
-  Renders a Win98-style desktop icon: an icon above a label, pinned to the
+  Renders a retro-style desktop icon: an icon above a label, pinned to the
   workspace. Double-click opens (and focuses) the target window or, when
   `action` is set, pushes that LiveView event so server-owned launchers can do
   their setup first. A single click just selects it (classic desktop behaviour).
@@ -259,7 +259,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
     which title-bar controls the window offers; defaults to the full set for the
     window's pinned state. Pass `[]` on a screen with no taskbar: a window that
     can be minimised where nothing can restore it is a dead end, which is also
-    why a Win98 dialog never had the button.
+    why a classic dialog never had the button.
     """
 
   attr :persist_geometry, :boolean,
@@ -297,10 +297,10 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
 
   slot :menu,
     doc: """
-    A `menu_bar/1` strip directly under the title bar, where Windows 98 put an
+    A `menu_bar/1` strip directly under the title bar, where classic desktops put an
     application's menus. Its dropdowns escape the window frame on purpose — the
     window is not a clipping context, so a menu opens over the desktop the way
-    it did in Win98, and only the workspace edge cuts it off.
+    it did on classic desktops, and only the workspace edge cuts it off.
     """
 
   slot :inner_block, required: true, doc: "window body content"
@@ -388,7 +388,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
   Slots: `start` (a Start button + menu), `inner_block` (one `taskbar_button/1`
   per window) and `tray` (a `desktop_tray/1`).
 
-  Ships the two Win98 right-click menus: one for a window's taskbar button
+  Ships the two classic right-click menus: one for a window's taskbar button
   (restore/minimize/maximize/close) and one for the empty taskbar area
   (cascade/tile/minimize all). The `WindowManagerHook` opens and positions them
   and applies the actions — they render hidden and carry no server events.
@@ -823,7 +823,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
   @doc """
   Renders one widget inside the system tray.
 
-  Win98 kept the volume control and the connection indicators down here beside
+  Classic desktops kept the volume control and the connection indicators down here beside
   the clock rather than up in a menu bar, and so does this: the tray is where
   the machine reports on itself.
 
@@ -833,7 +833,7 @@ defmodule RetroHexChatWeb.Components.UI.Desktop do
   could.
 
   The tray panel already draws the sunken frame, so items inside carry no border
-  of their own; spacing separates them, as in Win98.
+  of their own; spacing separates them, as on classic desktops.
   """
   attr :label, :string, default: nil, doc: "text beside the icon; omit for an icon-only item"
   attr :title, :string, default: nil, doc: "tooltip and accessible name"

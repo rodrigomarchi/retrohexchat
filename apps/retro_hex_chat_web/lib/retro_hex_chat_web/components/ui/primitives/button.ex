@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.UI.Button do
   @doc """
   Renders a retro button with a mandatory 16×16 icon.
 
-  Every button must provide a `:icon` slot for Win98 visual consistency.
+  Every button must provide a `:icon` slot for retro visual consistency.
 
   ## Examples
 

@@ -1,12 +1,12 @@
 /* ── Text selection ──
-   Selected text is the Win98 highlight: navy with white letters. */
+   Selected text is the classic highlight: navy with white letters. */
 ::selection {
   background: #000080;
   color: #ffffff;
 }
 
-/* ── Win98 Scrollbar ──
-   Every scrollable box gets the Windows 98 scrollbar: a 16px gutter with a
+/* ── Classic scrollbar ──
+   Every scrollable box gets the classic scrollbar: a 16px gutter with a
    one-pixel silver/white checkerboard for a track, a raised thumb, and a raised
    arrow button at each end that sinks while it is held.
 
@@ -65,7 +65,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www%2Ew3%2Eorg/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E");
 }
 /* A held arrow button goes flat with a single dark edge, and its glyph moves
-   one pixel down and right — the Win98 pressed look. */
+   one pixel down and right — the classic pressed look. */
 ::-webkit-scrollbar-button:active {
   background-position: calc(50% + 1px) calc(50% + 1px);
   box-shadow: inset 0 0 0 1px #808080;
@@ -119,7 +119,7 @@
 }
 
 /* ── Check boxes and option buttons ──
-   Every check box and radio button is the Win98 one: a 13px sunken white box
+   Every check box and radio button is the classic one: a 13px sunken white box
    with a seven-pixel tick, a 12px two-tone ring with a four-pixel dot. Both
    are bitmaps, drawn pixel for pixel, because a vector tick or a CSS circle
    antialiases into something no 1998 screen ever showed.
@@ -177,7 +177,7 @@
 }
 
 /* ── Drop-down list (select) ──
-   A closed select is the Win98 combo box: a sunken white field with a raised
+   A closed select is the classic combo box: a sunken white field with a raised
    arrow button inside its right edge. The button is painted as background
    layers — face, then each bevel line, then the arrow on top — so it stretches
    to whatever height the field is given. The list that opens is the browser's
@@ -232,7 +232,7 @@
   --rhc-combo-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www%2Ew3%2Eorg/2000/svg' width='8' height='5' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M1 1h7v1H1zM2 2h5v1H2zM3 3h3v1H3zM4 4h1v1H4z'/%3E%3Cpath fill='%23808080' d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E");
 }
 
-/* Where the browser lets the open list be styled, it is the Win98 one too: a
+/* Where the browser lets the open list be styled, it is the classic one too: a
    white box with a black border, rows that turn navy under the pointer, and
    no checkmark or rounded popover of the operating system. */
 @supports (appearance: base-select) {
@@ -274,7 +274,7 @@
 }
 
 /* ── Up-down (number field) ──
-   The browser's spinner is replaced by the Win98 up-down control the `updown`
+   The browser's spinner is replaced by the classic up-down control the `updown`
    component renders: two raised half-height buttons attached to the field's
    right edge. */
 input[type="number"] {
@@ -327,7 +327,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 /* ── Trackbar (range) ──
-   A thin sunken channel and the Win98 thumb: an 11×21 raised tab with a
+   A thin sunken channel and the classic thumb: an 11×21 raised tab with a
    pointed foot, drawn as a bitmap. */
 input[type="range"] {
   appearance: none;
@@ -363,7 +363,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ── Tooltip ──
-   What `lib/ui/tooltip.js` shows for a `title`: Win98's pale yellow note with
+   What `lib/ui/tooltip.js` shows for a `title`: the classic pale yellow note with
    a one-pixel black border, no rounding and no shadow. */
 .rhc-tooltip {
   position: fixed;
@@ -405,8 +405,8 @@ input[type="range"]::-moz-range-thumb {
   color: #808080;
 }
 
-/* ── Focus: the Win98 dotted rectangle ──
-   Windows 98 marks the keyboard focus with a one-pixel dotted rectangle, never
+/* ── Focus: the classic dotted rectangle ──
+   The classic desktop marks the keyboard focus with a one-pixel dotted rectangle, never
    a solid ring. Its position depends on the control: inside the bevel of a
    raised button or tab, hugging a list row or a link, around the caption of a
    check box rather than the box. A text field has none — the caret is the
@@ -473,7 +473,7 @@ details:not([open]) .tree-view-marker-closed {
   display: inline;
 }
 
-/* ── Fieldset: groove border (Win98 etched frame) ── */
+/* ── Fieldset: groove border (classic etched frame) ── */
 .retro-fieldset {
   border: 2px groove #d4d0c8;
 }
@@ -553,7 +553,7 @@ details:not([open]) .tree-view-marker-closed {
   white-space: nowrap;
 }
 
-/* The Win98 icons are drawn for grey chrome: black outlines and navy bodies
+/* The classic icons are drawn for grey chrome: black outlines and navy bodies
    that vanish on a dark surface — a video, a dock, a navy selected tab. A
    one-pixel light rim (four hard drop shadows, no blur) cuts them out like a
    sticker and keeps the pixels crisp. Put the class on the icon or on the

@@ -4,7 +4,7 @@ defmodule RetroHexChatWeb.Components.UI.Menu do
 
   import RetroHexChatWeb.Components.UI.Inset
 
-  @doc "Renders a Win98-style context menu container."
+  @doc "Renders a retro-style context menu container."
   attr :class, :any, default: nil
   attr :rest, :global
   slot :inner_block, required: true

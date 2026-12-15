@@ -71,7 +71,7 @@ included, is joined explicitly.
 # The only script that sets these. A language script that set them again would
 # rename the server for everyone in whichever language was pasted last.
 /admin server set server_name RetroHexChat
-/admin server set server_description The retro chat experience you never knew you missed. Windows 98 called — it wants you back.
+/admin server set server_description The retro chat experience you never knew you missed. The 90s called — they want you back.
 /admin server set welcome_message Welcome to RetroHexChat. Rooms in a dozen languages, none of them empty. Type /help to get started.
 /admin server set registration open
 
@@ -726,7 +726,7 @@ included, is joined explicitly.
 /bot addcmd Patches languages \c03\b[Patches]\o This server speaks fourteen languages, {nickname}, and \c10each one has its own rooms\o. Change yours from the toolbar and the room list follows.
 /bot addcmd Patches why \c03\b[Patches]\o The median live IRC channel holds fourteen people, {nickname}, so we keep one place to talk rather than four. \c10Wire rooms\o are different: a feed gives a room something to show before it has a crowd.
 /bot addcmd Patches guides \c03\b[Patches]\o Three guides live in #lobby, {nickname}: \c07Coach\o knows the games, \c06Nova\o the virtual spaces, \c12Echo\o calls, conferences and files. Say a name and that guide tells you what it can show you.
-/bot addcmd Patches about \c03\b[Patches]\o RetroHexChat: a retro-styled chat built with \c10Elixir and Phoenix LiveView\o. Windows 98 met a chat room and they fell in love.
+/bot addcmd Patches about \c03\b[Patches]\o RetroHexChat: a retro-styled chat built with \c10Elixir and Phoenix LiveView\o. A retro desktop met a chat room and they fell in love.
 
 /bot join Patches #lobby
 

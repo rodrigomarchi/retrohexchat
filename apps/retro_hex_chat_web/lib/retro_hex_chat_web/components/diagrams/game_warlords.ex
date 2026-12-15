@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameWarlords do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameWarlords do
         )
       }
     >
-      {win98_chrome("Hex Warlords")}
+      {retro_chrome("Hex Warlords")}
       <%!-- P1 castle bricks (left, 4 cols x 6 rows) --%>
       <%= for row <- 0..5, col <- 0..3 do %>
         <rect

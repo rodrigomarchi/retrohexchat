@@ -78,7 +78,7 @@ defmodule RetroHexChatWeb.ShowcaseCatalog do
       description:
         dgettext_noop(
           "showcase",
-          "Win98 app shell composites — toolbar app, status bar app, app header, config form, and empty states."
+          "Retro app shell composites — toolbar app, status bar app, app header, config form, and empty states."
         )
     },
     %{
@@ -973,7 +973,7 @@ defmodule RetroHexChatWeb.ShowcaseCatalog do
   def page_title(id, title) do
     case fetch(id) do
       {:ok, entry} ->
-        dgettext("showcase", "%{component} — Win98 UI component · RetroHexChat",
+        dgettext("showcase", "%{component} — retro UI component · RetroHexChat",
           component: title || label(entry)
         )
 
@@ -987,7 +987,7 @@ defmodule RetroHexChatWeb.ShowcaseCatalog do
   def description("index") do
     dgettext(
       "showcase",
-      "Every UI component behind RetroHexChat: Win98-style windows, dialogs, chat widgets and form controls, each with a live example."
+      "Every UI component behind RetroHexChat: retro desktop windows, dialogs, chat widgets and form controls, each with a live example."
     )
   end
 
@@ -996,7 +996,7 @@ defmodule RetroHexChatWeb.ShowcaseCatalog do
       {:ok, entry} ->
         dgettext(
           "showcase",
-          "%{component} — a %{category} component in the RetroHexChat UI kit, with a live example and its Win98 styling.",
+          "%{component} — a %{category} component in the RetroHexChat UI kit, with a live example and its retro styling.",
           component: label(entry),
           category: group_label(entry.group)
         )

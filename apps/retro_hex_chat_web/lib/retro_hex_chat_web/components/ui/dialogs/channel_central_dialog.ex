@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.ChannelCentralDialog do
   @moduledoc """
-  Win98-style Channel Central dialog component for the showcase design system.
+  Retro-style Channel Central dialog component for the showcase design system.
 
   Provides a 4-tab dialog for viewing and managing channel properties:
   General (topic, info), Modes (moderated, invite-only, etc.), Access Lists
@@ -36,7 +36,7 @@ defmodule RetroHexChatWeb.Components.UI.ChannelCentralDialog do
   alias RetroHexChatWeb.Icons
 
   @doc """
-  Renders a Win98-style Channel Central dialog with 4 tabs.
+  Renders a retro-style Channel Central dialog with 4 tabs.
 
   ## Examples
 

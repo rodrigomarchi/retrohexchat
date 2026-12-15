@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameFrost do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameFrost do
         )
       }
     >
-      {win98_chrome("Hex Frost")}
+      {retro_chrome("Hex Frost")}
       <%!-- Shore (top) --%>
       <rect x="8" y="24" width="496" height="50" fill="#1a3a5a" />
       <%!-- P1 igloo (left) --%>

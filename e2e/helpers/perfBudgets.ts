@@ -44,7 +44,7 @@ export const PERF_BUDGETS = {
   // the right one is a decision about what the index shows.
   //
   // Measured, so the decision can be made with a number: the tree is 175_341 B
-  // of the page and the Win98 chrome is the other 151_582 B. Showing only the
+  // of the page and the classic chrome is the other 151_582 B. Showing only the
   // open section and its siblings would put a topic page near 186_000 B — a
   // third off again, and the node count with it. The cost is a behaviour: the
   // tree is native `<details>` with no JS, so a collapsed section emptied of its

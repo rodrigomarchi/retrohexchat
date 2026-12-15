@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.UI.Slider do
   use RetroHexChatWeb.Component
 
   @doc """
-  Renders a range input, drawn as the Win98 trackbar by the global
+  Renders a range input, drawn as the classic trackbar by the global
   `input[type="range"]` rules.
 
   ## Example

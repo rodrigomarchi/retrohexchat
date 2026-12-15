@@ -2,7 +2,7 @@ defmodule RetroHexChatWeb.ErrorHTML do
   @moduledoc """
   Renders HTML errors as retro blue screens.
 
-  Every status code gets the Win98 fatal-exception treatment; 404 and 500
+  Every status code gets the classic fatal-exception treatment; 404 and 500
   carry dedicated copy, anything else falls back to a generic screen built
   from the status message. Pages render without a layout (see
   config/config.exs), so each one is a complete document that links the

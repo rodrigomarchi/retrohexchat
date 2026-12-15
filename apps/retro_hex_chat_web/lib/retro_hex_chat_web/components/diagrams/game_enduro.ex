@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameEnduro do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameEnduro do
         )
       }
     >
-      {win98_chrome("Hex Enduro")}
+      {retro_chrome("Hex Enduro")}
       <%!-- Road (perspective trapezoid) --%>
       <polygon points="220,60 292,60 480,340 32,340" fill="#333" />
       <%!-- Road center line --%>

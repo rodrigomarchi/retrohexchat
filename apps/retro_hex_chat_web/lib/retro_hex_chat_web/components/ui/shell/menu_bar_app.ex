@@ -2,7 +2,7 @@ defmodule RetroHexChatWeb.Components.UI.MenuBarApp do
   @moduledoc """
   App menu bar for the chat interface.
 
-  Desktop renders the classic Win98-style textual menu strip. Stacked/mobile
+  Desktop renders the classic textual menu strip. Stacked/mobile
   shells render the same menus as a rail of icon-only buttons spanning the
   header, each opening the shared vertical menu already on its own section, so
   narrow screens do not need horizontal scrolling and the header is not a strip

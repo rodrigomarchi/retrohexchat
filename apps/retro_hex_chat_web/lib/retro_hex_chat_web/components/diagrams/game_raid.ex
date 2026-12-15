@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameRaid do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameRaid do
         )
       }
     >
-      {win98_chrome("Hex Raid")}
+      {retro_chrome("Hex Raid")}
       <%!-- River banks (brown/dark) --%>
       <rect x="8" y="24" width="80" height="322" fill="#2a1a0a" />
       <rect x="420" y="24" width="86" height="322" fill="#2a1a0a" />

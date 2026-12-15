@@ -1,6 +1,6 @@
-# Windowed desktop UI (Win98 desktop)
+# Windowed desktop UI (retro desktop)
 
-Read when adding or changing a window, dialog, taskbar entry, or Start menu item in the Win98 desktop shell.
+Read when adding or changing a window, dialog, taskbar entry, or Start menu item in the classic desktop shell.
 
 Part of the [Agent Guide](../AGENT-GUIDE.md) (§7). Section numbers there are stable — `§7` still means this file.
 
@@ -244,7 +244,7 @@ unique per LiveView).
   | The island (`use DialogIsland`) and its panel | `live/chat_live/components/`, `components/ui/dialogs/` | — |
   | Draw it. Island needs only `session` → `island:` on the entry and one `<.registered_window id=…/>` line; otherwise a `<.desktop_window {WindowRegistry.attrs(id)}>` block (title, icon and geometry come from the entry) | `desktop_live.html.heex` | `window_registry_test.exs`: every window drawn exactly once, admin blocks gated |
   | Open it. An event that only opens → `opener:` on the entry (`WindowOpenEvents`, or `AdminEvents` for `admin:`); opening with server work → that window's own `*Events` hook in `event_hooks/0` | registry or `live/chat_live/*_events.ex` | `window_registry_test.exs` (openers unique, admin and plain disjoint) |
-  | List it. Admin/System → automatic from the registry; Tools, Automation, Account → one line in `AppGroups` (Start menu and desktop folders both read it); the menu bar's Win98 menus are written by hand | `components/ui/shell/app_groups.ex`, `menu_bar_app.ex` | `window_registry_test.exs` (every group window registered), `start_menu_superset_test` |
+  | List it. Admin/System → automatic from the registry; Tools, Automation, Account → one line in `AppGroups` (Start menu and desktop folders both read it); the menu bar's classic menus are written by hand | `components/ui/shell/app_groups.ex`, `menu_bar_app.ex` | `window_registry_test.exs` (every group window registered), `start_menu_superset_test` |
   | Help topic, User Interface category | `HelpTopics` + `controllers/help_content/` | `help_content_coverage_test.exs` |
   | Strings in every locale | `make i18n.gettext.merge` | `make i18n.gettext.check` |
 

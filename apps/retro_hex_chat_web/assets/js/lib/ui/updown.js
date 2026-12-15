@@ -1,5 +1,5 @@
 /**
- * Win98 up-down control: the pair of arrow buttons the `updown` component
+ * Classic up-down control: the pair of arrow buttons the `updown` component
  * attaches to a number field.
  *
  * One delegated listener serves every control on the page, so a control that

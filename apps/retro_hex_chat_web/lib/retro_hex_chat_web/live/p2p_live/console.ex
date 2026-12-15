@@ -53,7 +53,7 @@ defmodule RetroHexChatWeb.P2PLive.Console do
   defp maybe_expand_p2p_console(socket, _section, false), do: socket
 
   # The mini call is a size, and a size is the window manager's. This page has
-  # one of its own — the session is a Win98 desktop with the call window on it —
+  # one of its own — the session is a classic desktop with the call window on it —
   # so the command goes straight to it. Handing it to the chat instead is what
   # makes mini mode a checkbox that changes nothing: the chat's window manager
   # does not hold this call.

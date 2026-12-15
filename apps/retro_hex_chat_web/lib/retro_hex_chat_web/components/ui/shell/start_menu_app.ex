@@ -336,7 +336,7 @@ defmodule RetroHexChatWeb.Components.UI.StartMenuApp do
 
         <%!-- The one group whose contents are meant to differ: these are the
             windows of the desktop you are standing on. Closing a window takes
-            its taskbar button with it, the way Win98 does, and this is how it
+            its taskbar button with it, the way classic desktops do, and this is how it
             comes back. --%>
         <.start_menu_submenu
           label={dgettext("ui", "Windows")}
@@ -510,7 +510,7 @@ defmodule RetroHexChatWeb.Components.UI.StartMenuApp do
 
         <.start_menu_separator />
 
-        <%!-- Win98 put Shut Down last, alone, under a rule. This is that row. --%>
+        <%!-- Classic desktops put Shut Down last, alone, under a rule. This is that row. --%>
         <.app_item
           action="disconnect"
           on_action={@on_action}

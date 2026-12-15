@@ -51,7 +51,7 @@ beat needs.
 - `cast.ts` — the people already in the room, each in a browser context of its
   own, never filmed. Their cameras are characters too: on a call, people are
   people, never a test card.
-- `cursor.ts` — a drawn Windows-98 pointer: headless Chrome has no system
+- `cursor.ts` — a drawn retro pointer: headless Chrome has no system
   cursor, so without it clicks and pointing are invisible on film.
 - `media.ts` — cameras for people on film, devices named like a laptop's.
   `installTestCard`: a broadcast test card captioned with the nickname.

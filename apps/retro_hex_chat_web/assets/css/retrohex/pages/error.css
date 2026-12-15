@@ -2,7 +2,7 @@
    Blue screen of death — ErrorHTML (404/500/fallback)
    ══════════════════════════════════════════════════════ */
 /* Error pages render without a layout and may load while the app is degraded,
-   so the whole treatment lives in these classes: full-viewport Win98 blue,
+   so the whole treatment lives in these classes: full-viewport classic blue,
    monospace copy, inverted product chip and a blinking prompt cursor. The
    entire screen is a link back to "/" (works without JS); a keydown listener
    in the template adds the "press any key" behaviour. */

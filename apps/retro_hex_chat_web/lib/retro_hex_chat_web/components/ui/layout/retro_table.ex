@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.RetroTable do
   @moduledoc """
-  The listing surface: a `RetroHexChat.Table` drawn as a Win98 list view.
+  The listing surface: a `RetroHexChat.Table` drawn as a classic list view.
 
   Every window that shows rows shows them here, so ordering, resizing, choosing
   columns and reading a selection work the same everywhere. The alternative —

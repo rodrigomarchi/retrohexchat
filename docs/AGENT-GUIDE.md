@@ -46,7 +46,7 @@ until the principle itself is amended.
 7. **Lean LiveViews & component architecture.** LiveViews are thin and delegate all logic
    to contexts — zero business logic in the web layer. Reusable function components
    encapsulate visual elements. JS hooks are minimal wiring only. Streams for long lists.
-8. **Retro design fidelity.** Faithful Windows-98 / mIRC aesthetic: 3D beveled borders,
+8. **Retro design fidelity.** Faithful retro-desktop / mIRC aesthetic: 3D beveled borders,
    pixelated fonts, 16×16 icons, monospace chat fonts (Fixedsys/Consolas/Courier New),
    semantic HTML for accessibility. Emit telemetry at critical interaction points.
 9. **Hot/cold data separation.** Runtime state (active channels, online users, rate-limit
@@ -289,9 +289,9 @@ get fresh timers with the *remaining* duration.
 
 ---
 
-## 7. Windowed desktop UI (Win98 desktop)
+## 7. Windowed desktop UI (retro desktop)
 
-**→ [`guide/windowed-desktop.md`](guide/windowed-desktop.md)** — Read when adding or changing a window, dialog, taskbar entry, or Start menu item in the Win98 desktop shell.
+**→ [`guide/windowed-desktop.md`](guide/windowed-desktop.md)** — Read when adding or changing a window, dialog, taskbar entry, or Start menu item in the classic desktop shell.
 
 
 ---
@@ -326,7 +326,7 @@ get fresh timers with the *remaining* duration.
 - **A primitive may draw structure; it may never redraw a control.** `components/ui/layout/**`
   writes real markup — `table.ex` writes `<table>`, `action_list.ex` writes `<ul>/<li>` — and that
   is the one place it belongs. What it must not do is hand-roll the *face* of something that
-  already exists: a span with the Win98 bevel written out in CSS instead of `shadow-retro-raised`
+  already exists: a span with the classic bevel written out in CSS instead of `shadow-retro-raised`
   is a second button, free to drift from the first. Reach for the existing primitive even when a
   constraint (a button cannot nest) makes it awkward; the constraint has an answer, and the
   hand-drawn copy is not it.
@@ -346,7 +346,7 @@ get fresh timers with the *remaining* duration.
   | Holds | Use |
   |---|---|
   | A card in the conversation (event, shared room, help, greeting) | `ChatCard` — **no frame**: spacing, the line's band on the paper and upright text set it apart |
-  | A field of text, a list, a picture (Win98 sunken panel) | `Inset` |
+  | A field of text, a list, a picture (classic sunken panel) | `Inset` |
   | A raised card on a page of the site (a game, a trusted device) | `Card` |
   | One measured figure | `MediaSession.SummaryCard` — no frame; the grid's gap separates them |
   | A reading in a diagnostics list | `MediaSession.StatRows` |
@@ -412,7 +412,7 @@ get fresh timers with the *remaining* duration.
   `classList.*` strings. Emit boolean-ish `data-*` attributes as explicit `"true"`/`"false"`
   strings — hooks/CSS compare against the string.
 - **Disabled is etched grey, and only controls get it.** A refused control is drawn the
-  Win98 way by one global rule in `base/retro-controls.css` — `#808080` text with a white
+  classic way by one global rule in `base/retro-controls.css` — `#808080` text with a white
   copy one pixel down-right, its icon a grey silhouette — keyed on `:disabled`,
   `aria-disabled="true"` or `data-disabled="true"`. Never fade a control with
   `opacity-*`, and never fade content either: dimming a *card* to say "this ended" or
@@ -420,7 +420,7 @@ get fresh timers with the *remaining* duration.
   something to read, and the card most likely to be read weeks later is exactly the
   finished one. Say the state in the badge's word and its colour, and draw the card's
   surface identically in both states.
-- **The Virtual Space is the one place that is not Win98.** Its page carries `.space-ui`, and
+- **The Virtual Space is the one place that is not the classic desktop.** Its page carries `.space-ui`, and
   its controls wear a pixel-art kit (`features/space-ui.css`, playbook `virtual.space/UI.md`):
   the shared primitives take a `pixel` variant (`Button`, `ToolButton`) or skin
   (`desktop_window`), and its icons are raster pixel art drawn only through
@@ -432,7 +432,7 @@ get fresh timers with the *remaining* duration.
 
 ## 11. Retro / mIRC-parity design rules
 
-- Preserve the Windows-98 / mIRC mental model: administration happens INSIDE the chat via
+- Preserve the retro-desktop / mIRC mental model: administration happens INSIDE the chat via
   commands, with dialogs as a discoverable front-end — not a separate dashboard. Every UI control
   maps to an equivalent slash command (document the control→command mapping).
 - Follow mIRC dialog conventions: tree/tabbed Options with Apply/OK/Cancel; two-panel list +

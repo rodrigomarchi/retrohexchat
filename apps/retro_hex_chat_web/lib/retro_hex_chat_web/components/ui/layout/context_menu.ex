@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.ContextMenu do
   @moduledoc """
-  Win98-style right-click context menu for the showcase design system.
+  Retro-style right-click context menu for the showcase design system.
 
   Provides a fixed-position menu that appears at cursor coordinates,
   with items, separators, disabled states, icons, and shortcut hints.
@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.Components.UI.ContextMenu do
 
   @doc """
   Renders a context menu at the given x/y coordinates.
-  Uses shadow-retro-window for the Win98 3D frame.
+  Uses shadow-retro-window for the classic 3D frame.
 
   Set `position="absolute"` and wrap in a `relative` container
   for inline/showcase usage.

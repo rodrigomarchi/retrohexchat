@@ -1,11 +1,11 @@
 defmodule RetroHexChatWeb.Components.UI.Toolbar do
   @moduledoc """
-  The Win98 toolbar strip. Its buttons and separators are
+  The classic toolbar strip. Its buttons and separators are
   `RetroHexChatWeb.Components.UI.ToolButton`.
   """
   use RetroHexChatWeb.Component
 
-  @doc "Renders a Win98-style toolbar container."
+  @doc "Renders a retro-style toolbar container."
   attr :variant, :string, values: ~w(default compact), default: "default"
   attr :class, :any, default: nil
   attr :rest, :global

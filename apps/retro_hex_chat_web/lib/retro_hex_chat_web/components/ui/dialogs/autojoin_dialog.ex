@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.AutojoinDialog do
   @moduledoc """
-  Win98-style Auto-Join dialog component for the showcase design system.
+  Retro-style Auto-Join dialog component for the showcase design system.
 
   Manages the list of channels joined automatically on connect, each with an
   optional channel key. Supports add, edit (key only — the channel name is the
@@ -21,7 +21,7 @@ defmodule RetroHexChatWeb.Components.UI.AutojoinDialog do
   alias RetroHexChatWeb.Icons
 
   @doc """
-  Renders a framed Win98-style Auto-Join dialog. Used by the showcase; the
+  Renders a framed retro-style Auto-Join dialog. Used by the showcase; the
   desktop window mounts `autojoin_panel/1` instead.
 
   ## Examples

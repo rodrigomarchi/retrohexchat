@@ -4,7 +4,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.ChatShellTest do
 
   This used to cover an application header — a strip across the top of the
   screen holding the menus and a status bar. That header is gone: the menus
-  hang under the chat window's title bar where Win98 put them, and what the
+  hang under the chat window's title bar where classic desktops put them, and what the
   status bar reported is now either in the tray (lag, mute, buddies) or was
   already a taskbar button of its own (an active call, a P2P session).
   """

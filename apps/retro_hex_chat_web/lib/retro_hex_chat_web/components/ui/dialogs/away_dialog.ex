@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.AwayDialog do
   @moduledoc """
-  Win98-style Away panel: mark yourself away and set the message others see in
+  Retro-style Away panel: mark yourself away and set the message others see in
   `/whois`.
 
   The banner draws the conversation on the other side — the person who

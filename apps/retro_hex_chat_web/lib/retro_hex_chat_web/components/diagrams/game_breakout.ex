@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameBreakout do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameBreakout do
         )
       }
     >
-      {win98_chrome("Block Breakers")}
+      {retro_chrome("Block Breakers")}
       <%!-- Block rows --%>
       <%= for col <- 0..9 do %>
         <rect x={20 + col * 48} y="120" width="44" height="12" fill="#ff0066" />

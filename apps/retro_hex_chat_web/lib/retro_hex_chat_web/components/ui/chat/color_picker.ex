@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.ColorPicker do
   @moduledoc """
-  Win98-style IRC color picker for the showcase design system.
+  Retro-style IRC color picker for the showcase design system.
 
   Renders a 4x4 grid of the 16 standard IRC colors with selection
   indicator and retro sunken border.

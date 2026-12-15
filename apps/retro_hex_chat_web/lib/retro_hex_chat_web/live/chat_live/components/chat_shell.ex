@@ -10,7 +10,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.ChatShell do
   menu's job, which is why none of them are reached from here and why this no
   longer reads the session at all.
 
-  The menu bar hangs under the chat window's title bar, where Windows 98 put an
+  The menu bar hangs under the chat window's title bar, where classic desktops put an
   application's menus, rather than in a strip across the top of the screen. The
   desk has no chrome of its own: what the app has to say about itself is in the
   window's title bar, the taskbar and the tray.
@@ -81,7 +81,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.ChatShell do
   @doc """
   The chat window's own status bar: what this session is doing right now.
 
-  A Win98 application reported on itself along the bottom edge of its window,
+  A classic desktop application reported on itself along the bottom edge of its window,
   and that is where an active call or file transfer belongs — not in a strip
   across the whole screen, and not in the tray, which speaks for the machine
   (the clock, the volume, the connection) rather than for one window.

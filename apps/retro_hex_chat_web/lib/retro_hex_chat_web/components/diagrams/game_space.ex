@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameSpace do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -20,7 +20,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameSpace do
         dgettext("diagrams", "Star Duel game screen: two ships in open space with missiles")
       }
     >
-      {win98_chrome("Star Duel")}
+      {retro_chrome("Star Duel")}
       <%!-- Stars background --%>
       <rect x="50" y="60" width="2" height="2" fill="#fff" opacity="0.5" />
       <rect x="150" y="120" width="2" height="2" fill="#fff" opacity="0.4" />

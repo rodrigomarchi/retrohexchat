@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.LoadingSpinner do
   @moduledoc """
-  Win98-style loading spinner for the showcase design system.
+  Retro-style loading spinner for the showcase design system.
 
   Provides an animated progress bar with retro styling, text label,
   and optional retry button.

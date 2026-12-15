@@ -1,7 +1,7 @@
 defmodule RetroHexChatWeb.Components.UI.SpacePixelKitTest do
   @moduledoc """
   The space's screens wear its pixel-art kit (features/space-ui.css), not the
-  platform's Win98 chrome, and keep every hook and test id they had.
+  platform's classic chrome, and keep every hook and test id they had.
   """
   use RetroHexChatWeb.ConnCase, async: true
 

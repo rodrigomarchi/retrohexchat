@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.Toast do
   @moduledoc """
-  Win98-style toast notification component for the showcase design system.
+  Retro-style toast notification component for the showcase design system.
 
   Provides a floating notification container and individual toast items
   with variant styling (default, success, error, warning, info).
@@ -57,7 +57,7 @@ defmodule RetroHexChatWeb.Components.UI.Toast do
   # ── Toast ──────────────────────────────────────────────
 
   @doc """
-  Renders a single toast notification with Win98 retro styling.
+  Renders a single toast notification with retro styling.
 
   Uses shadow-retro-window for the 3D frame, with a colored accent
   border on the left side to indicate variant.

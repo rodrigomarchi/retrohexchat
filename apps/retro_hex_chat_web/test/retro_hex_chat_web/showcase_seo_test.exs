@@ -36,10 +36,10 @@ defmodule RetroHexChatWeb.ShowcaseSEOTest do
       end
     end
 
-    test "a component page is titled by its component, as a Win98 UI component", %{conn: conn} do
+    test "a component page is titled by its component, as a retro UI component", %{conn: conn} do
       title = conn |> document("/showcase/button") |> Floki.find("title") |> Floki.text()
 
-      assert title =~ "Button — Win98 UI component"
+      assert title =~ "Button — retro UI component"
     end
 
     test "pages carry a description of their own", %{conn: conn} do

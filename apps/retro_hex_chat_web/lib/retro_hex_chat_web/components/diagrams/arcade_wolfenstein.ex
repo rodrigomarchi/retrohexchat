@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeWolfenstein do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -25,7 +25,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeWolfenstein do
         )
       }
     >
-      {win98_chrome("Wolfenstein 3D - Arcade")}
+      {retro_chrome("Wolfenstein 3D - Arcade")}
       <%!-- Background --%>
       <rect x="7" y="23" width="498" height="324" fill="#0a0a14" />
       <%!-- Shield shape --%>

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.DropdownMenu do
   @moduledoc """
-  A Win98 menu that drops from a trigger: a `Popover` whose panel is a list of
+  A classic menu that drops from a trigger: a `Popover` whose panel is a list of
   menu rows.
 
   The rows are buttons (`dropdown_menu_item/1`) — so they must not contain

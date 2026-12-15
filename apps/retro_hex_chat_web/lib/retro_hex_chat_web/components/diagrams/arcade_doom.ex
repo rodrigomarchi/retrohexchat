@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeDoom do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeDoom do
         dgettext("diagrams", "DOOM arcade logo: bold red angular letters on dark background")
       }
     >
-      {win98_chrome("DOOM - Arcade")}
+      {retro_chrome("DOOM - Arcade")}
       <%!-- Background gradient effect --%>
       <rect x="7" y="23" width="498" height="324" fill="#1a0000" />
       <%!-- Flame effect at bottom --%>

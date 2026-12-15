@@ -1266,13 +1266,6 @@ msgstr ""
 msgid "The Timers window manages session-only scheduled commands. Open it from Tools > Timers, the Start menu, toolbar Options > Timers, or by typing /timer with no arguments. It is a desktop window: drag, resize, minimize to its taskbar button, or press Escape to close it. Closing discards any unsaved draft."
 msgstr "La ventana Temporizadores gestiona comandos programados que solo duran la sesión. Ábrela desde Herramientas > Temporizadores, el menú Inicio, Opciones > Temporizadores de la barra de herramientas, o escribiendo /timer sin argumentos. Es una ventana de escritorio: puedes arrastrarla, cambiar su tamaño, minimizarla a su botón de la barra de tareas o pulsar Escape para cerrarla. Al cerrarla se descarta cualquier borrador sin guardar."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
-#, elixir-autogen, elixir-format
-msgid "The chat lives in one pinned window on a Windows-style desktop with a taskbar, Start menu, and tray clock."
-msgstr ""
-"El chat vive en una ventana pintada en un escritorio de estilo Windows con "
-"una barra de tareas, menú Inicio y reloj de bandeja."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "The menu item runs"
@@ -1792,11 +1785,6 @@ msgstr "Los gráficos empiezan vacíos y se rellenan a medida que ocurren evento
 msgid "Database Stats runs one diagnostic report at a time against PostgreSQL: cache hit rates, unused indexes, bloat, long-running queries, what is blocking what. Nothing runs until you pick a report, because these are real queries against the live database."
 msgstr "Database Stats ejecuta un informe de diagnóstico a la vez sobre PostgreSQL: tasas de acierto de caché, índices sin usar, bloat, consultas de larga duración, qué bloquea a qué. No se ejecuta nada hasta que elijas un informe, porque son consultas reales sobre la base de datos en vivo."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
-#, elixir-autogen, elixir-format
-msgid "Disconnect sits alone under a rule at the bottom, where Windows 98 put Shut Down."
-msgstr "Disconnect está solo bajo una línea al final, donde Windows 98 puso Shut Down."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_system_windows.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
@@ -1931,11 +1919,6 @@ msgstr "Ventanas"
 #, elixir-autogen, elixir-format
 msgid "— Perform, Auto-Join, Auto Respond, Alias Editor, Custom Menus and Timers: the things that act on your behalf."
 msgstr "— Perform, Auto-Join, Auto Respond, Alias Editor, Custom Menus y Temporizadores: las funciones que actúan en tu nombre."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
-#, elixir-autogen, elixir-format
-msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, the way Windows 98 did; this is how it comes back."
-msgstr "— Las ventanas de la pantalla en la que estás. Al cerrar una ventana también desaparece su botón de la barra de tareas, como hacía Windows 98; así es como vuelve."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:69
 #, elixir-autogen, elixir-format
@@ -2204,11 +2187,6 @@ msgstr "— Lo que muestra la ventana que tienes delante: mostrar u ocultar la l
 #, elixir-autogen, elixir-format
 msgid "Opens windowed"
 msgstr "Se abre en una ventana"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The chat runs on a Windows-style desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a Windows 98 program carried its own; the desktop itself has no chrome."
-msgstr "El chat funciona sobre un escritorio al estilo Windows. Toda la superficie del chat (conversaciones, pestañas, mensajes, lista de usuarios y campo de entrada) vive en una sola ventana sobre una barra de tareas. Los menús cuelgan bajo la barra de título de esa ventana y su barra de estado recorre el borde inferior, como lo hacía cada programa de Windows 98; el escritorio en sí no tiene ningún marco."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
@@ -3653,11 +3631,6 @@ msgstr "Tu dibujo se guarda en este navegador mientras la ventana está cerrada"
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "Una carpeta puede contener sus propias carpetas: Juegos retro y %{arcade} contienen una por categoría de juego. Cada una abre su propia ventana, donde cada juego se muestra con una captura de pantalla, y tiene un botón en la barra de tareas como cualquier otra ventana."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
-#, elixir-autogen, elixir-format
-msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
-msgstr "En un escritorio, el fondo muestra iconos de carpeta: Sobre este sitio, con todas las páginas del sitio, y luego los grupos principales de la aplicación: Ver, Herramientas, Automatización, P2P, Juegos, Cuenta, Idioma y Ayuda. Admin y Sistema aparecen ahí solo para los administradores. Ventanas y Navegar quedan en el menú Inicio. Haz doble clic en un icono de carpeta para abrir una ventana de carpeta al estilo Windows con los iconos de ese grupo. Un solo clic solo selecciona el icono del escritorio."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "— Retro Games and %{arcade}, each a group of categories with their games. %{arcade} saves scores under your nickname, so your nickname must be identified first."
@@ -4304,3 +4277,28 @@ msgstr "Ayuda > Acerca de %{program} muestra qué hace, con sus imágenes y sus 
 #, elixir-autogen, elixir-format
 msgid "The ? key beside them shows what %{program} does, with its pictures and its help topics"
 msgstr "La tecla ? junto a ellos muestra qué hace %{program}, con sus imágenes y sus temas de ayuda"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Disconnect sits alone under a rule at the bottom, where a classic Start menu put Shut Down."
+msgstr "Desconectar aparece solo bajo una línea separadora al final, donde un menú Inicio clásico ponía Apagar."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a folder window with icons for that group. A single click only selects the desktop icon."
+msgstr "En una pantalla de escritorio, el fondo muestra iconos de carpeta: Sobre este sitio, con todas las páginas del sitio, y después los grupos principales de la aplicación: Ver, Herramientas, Automatización, P2P, Juegos, Cuenta, Idioma y Ayuda. Admin y Sistema aparecen ahí solo para los administradores. Ventanas y Navegar se quedan en el menú Inicio. Haz doble clic en el icono de una carpeta para abrir una ventana de carpeta con los iconos de ese grupo. Un solo clic únicamente selecciona el icono del escritorio."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "The chat lives in one pinned window on a retro desktop with a taskbar, Start menu, and tray clock."
+msgstr "El chat vive en una única ventana fijada/anclada en un escritorio retro con barra de tareas, menú Inicio y reloj en la bandeja."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The chat runs on a retro desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a classic desktop program carried its own; the desktop itself has no chrome."
+msgstr "El chat se ejecuta en un escritorio retro. Toda la superficie del chat —conversaciones, pestañas, mensajes, lista de usuarios y campo de entrada— vive en una sola ventana sobre una barra de tareas. Los menús cuelgan bajo la barra de título de esa misma ventana y su barra de estado recorre su borde inferior, como la llevaba un programa de escritorio clásico; el escritorio en sí no tiene ningún elemento propio."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, as on a classic desktop; this is how it comes back."
+msgstr "— Las ventanas de la pantalla en la que estás. Al cerrar una ventana, su botón de la barra de tareas desaparece con ella, como en un escritorio clásico; así es como vuelve."

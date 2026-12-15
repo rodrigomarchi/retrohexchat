@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.Dialog do
   @moduledoc """
-  Win98-style dialog component for the showcase design system.
+  Retro-style dialog component for the showcase design system.
   Visually matches the platform's retro dialog windows.
   """
   use RetroHexChatWeb.Component
@@ -10,7 +10,7 @@ defmodule RetroHexChatWeb.Components.UI.Dialog do
   alias RetroHexChatWeb.Icons
 
   @doc """
-  Dialog component — renders a Win98-style modal window.
+  Dialog component — renders a retro-style modal window.
 
   ## Examples:
 
@@ -42,7 +42,7 @@ defmodule RetroHexChatWeb.Components.UI.Dialog do
     default: "retro",
     values: ~w(retro arcade),
     doc:
-      "retro is the Win98 window; arcade the Retro Games' neon panel, a card on every " <>
+      "retro is the classic window; arcade the Retro Games' neon panel, a card on every " <>
         "screen (it never takes a phone's whole screen), inside an `.arcade-ui` stage"
 
   attr :class, :string, default: nil
@@ -91,7 +91,7 @@ defmodule RetroHexChatWeb.Components.UI.Dialog do
             ])
           }
         >
-          <%!-- Window frame (Win98 3D border) --%>
+          <%!-- Window frame (classic 3D border) --%>
           <div
             id={"#{@id}-surface"}
             class={frame_classes(@scope, @skin)}
@@ -146,7 +146,7 @@ defmodule RetroHexChatWeb.Components.UI.Dialog do
   end
 
   @doc """
-  Dialog header — renders the Win98 blue gradient title bar with mandatory icon,
+  Dialog header — renders the classic blue gradient title bar with mandatory icon,
   title, and close button. Guarantees visual consistency across all dialogs.
 
   ## Examples
@@ -217,7 +217,7 @@ defmodule RetroHexChatWeb.Components.UI.Dialog do
   end
 
   @doc """
-  Dialog close button — Win98-style X button for the title bar.
+  Dialog close button — retro-style X button for the title bar.
   Must be placed inside dialog_header.
   """
   attr :id, :string, required: true

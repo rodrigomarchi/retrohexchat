@@ -1262,11 +1262,6 @@ msgstr "Menu Sunting mengelompokkan aksi jendela pesan yang berlaku pada tampila
 msgid "The Timers window manages session-only scheduled commands. Open it from Tools > Timers, the Start menu, toolbar Options > Timers, or by typing /timer with no arguments. It is a desktop window: drag, resize, minimize to its taskbar button, or press Escape to close it. Closing discards any unsaved draft."
 msgstr "Jendela Pengatur waktu mengelola perintah terjadwal yang hanya berlaku selama sesi. Buka dari Alat > Pengatur waktu, menu Start, Opsi bilah alat > Pengatur waktu, atau dengan mengetik /timer tanpa argumen. Ini adalah jendela desktop: seret, ubah ukuran, minimalkan ke tombol bilah tugasnya, atau tekan Escape untuk menutupnya. Menutupnya akan membuang draf yang belum disimpan."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
-#, elixir-autogen, elixir-format
-msgid "The chat lives in one pinned window on a Windows-style desktop with a taskbar, Start menu, and tray clock."
-msgstr "Obrolan berada di satu jendela yang disematkan pada desktop bergaya Windows dengan bilah tugas, menu Start, dan jam di baki sistem."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "The menu item runs"
@@ -1765,11 +1760,6 @@ msgstr "Grafik dimulai kosong dan terisi seiring kejadian berlangsung. Itu bukan
 msgid "Database Stats runs one diagnostic report at a time against PostgreSQL: cache hit rates, unused indexes, bloat, long-running queries, what is blocking what. Nothing runs until you pick a report, because these are real queries against the live database."
 msgstr "Database Stats menjalankan satu laporan diagnostik pada satu waktu terhadap PostgreSQL: rasio cache hit, indeks yang tidak terpakai, bloat, kueri yang berjalan lama, dan apa yang memblokir apa. Tidak ada yang berjalan sampai Anda memilih laporan, karena ini adalah kueri sungguhan terhadap basis data yang sedang aktif."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
-#, elixir-autogen, elixir-format
-msgid "Disconnect sits alone under a rule at the bottom, where Windows 98 put Shut Down."
-msgstr "Putuskan berdiri sendiri di bawah garis pemisah di bagian bawah, tempat Windows 98 menaruh Shut Down."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_system_windows.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
@@ -1904,11 +1894,6 @@ msgstr "Jendela"
 #, elixir-autogen, elixir-format
 msgid "— Perform, Auto-Join, Auto Respond, Alias Editor, Custom Menus and Timers: the things that act on your behalf."
 msgstr "— Perform, Auto-Join, Auto Respond, Alias Editor, Custom Menus, dan Pengatur waktu: hal-hal yang bertindak atas nama Anda."
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
-#, elixir-autogen, elixir-format
-msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, the way Windows 98 did; this is how it comes back."
-msgstr "— Jendela-jendela dari layar tempat Anda berada. Menutup sebuah jendela juga menghapus tombolnya di taskbar, seperti pada Windows 98; dari sinilah jendela itu dikembalikan."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:69
 #, elixir-autogen, elixir-format
@@ -2170,11 +2155,6 @@ msgstr "— Apa yang sedang ditampilkan jendela di hadapan Anda: menampilkan ata
 #, elixir-autogen, elixir-format
 msgid "Opens windowed"
 msgstr "Dibuka sebagai jendela"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "The chat runs on a Windows-style desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a Windows 98 program carried its own; the desktop itself has no chrome."
-msgstr "Obrolan berjalan di desktop bergaya Windows. Seluruh area obrolan — percakapan, tab, pesan, daftar pengguna, dan kolom input — berada dalam satu jendela di atas bilah tugas. Menunya menggantung di bawah bilah judul jendela itu dan bilah statusnya membentang di tepi bawahnya, seperti program Windows 98 yang membawa miliknya sendiri; desktopnya sendiri tanpa hiasan apa pun."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:100
 #, elixir-autogen, elixir-format
@@ -3574,11 +3554,6 @@ msgstr "Gambar Anda disimpan dalam peramban ini saat jendela ditutup"
 msgid "A folder can hold folders of its own: Retro Games and %{arcade} hold one per category of game. Each opens a window of its own, where every game shows with a screenshot, and gets a taskbar button like any other window."
 msgstr "Sebuah folder dapat memuat folder sendiri: Game Retro dan %{arcade} memuat satu folder per kategori game. Masing-masing membuka jendelanya sendiri, tempat setiap game ditampilkan dengan tangkapan layar, dan mendapat tombol bilah tugas seperti jendela lainnya."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
-#, elixir-autogen, elixir-format
-msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a Windows-style folder window with icons for that group. A single click only selects the desktop icon."
-msgstr "Pada tampilan desktop, wallpaper menampilkan ikon folder: Tentang situs ini, berisi setiap halaman situs, lalu grup aplikasi utama — Tampilan, Alat, Otomatisasi, P2P, Game, Akun, Bahasa dan Bantuan. Admin dan Sistem hanya muncul di sana untuk admin. Jendela dan Navigasi tetap di menu Mulai. Klik ganda ikon folder untuk membuka jendela folder bergaya Windows dengan ikon untuk grup tersebut. Satu klik hanya memilih ikon desktop."
-
 #: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "— Retro Games and %{arcade}, each a group of categories with their games. %{arcade} saves scores under your nickname, so your nickname must be identified first."
@@ -4225,3 +4200,28 @@ msgstr "Bantuan > Tentang %{program} menampilkan fungsinya, lengkap dengan gamba
 #, elixir-autogen, elixir-format
 msgid "The ? key beside them shows what %{program} does, with its pictures and its help topics"
 msgstr "Tombol ? di sebelahnya menampilkan fungsi %{program}, lengkap dengan gambar dan topik bantuannya"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Disconnect sits alone under a rule at the bottom, where a classic Start menu put Shut Down."
+msgstr "Disconnect berdiri sendiri di bawah sebuah garis pemisah di bagian bawah, tempat menu Start klasik menaruh Shut Down."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "On a desktop viewport, the wallpaper shows folder icons: About this site, with every page of the site, then the main app groups — View, Tools, Automation, P2P, Games, Account, Language and Help. Admin and System appear there only for admins. Windows and Navigate stay in the Start menu. Double-click a folder icon to open a folder window with icons for that group. A single click only selects the desktop icon."
+msgstr "Pada tampilan desktop, wallpaper menampilkan ikon folder: About this site, berisi semua halaman situs, lalu grup aplikasi utama — View, Tools, Automation, P2P, Games, Account, Language, dan Help. Admin dan System hanya muncul di sana untuk admin. Windows dan Navigate tetap berada di menu Start. Klik dua kali ikon folder untuk membuka jendela folder berisi ikon untuk grup tersebut. Sekali klik hanya memilih ikon desktop."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "The chat lives in one pinned window on a retro desktop with a taskbar, Start menu, and tray clock."
+msgstr "Obrolan berjalan di satu jendela yang disematkan pada desktop retro dengan taskbar, menu Start, dan jam di tray."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "The chat runs on a retro desktop. The whole chat surface — conversations, tabs, messages, user list and input — lives in one window over a taskbar. The menus hang under that window's own title bar and its status bar runs along its bottom edge, the way a classic desktop program carried its own; the desktop itself has no chrome."
+msgstr "Obrolan berjalan di desktop retro. Seluruh permukaan obrolan — percakapan, tab, pesan, daftar pengguna, dan kolom input — berada di satu jendela di atas taskbar. Menu menggantung di bawah title bar jendela itu sendiri dan status bar-nya membentang di tepi bawahnya, seperti yang dimiliki program desktop klasik; desktop itu sendiri tidak memiliki chrome."
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_start_menu.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "— The windows of the screen you are on. Closing a window takes its taskbar button with it, as on a classic desktop; this is how it comes back."
+msgstr "— Jendela-jendela pada layar yang sedang kamu buka. Menutup sebuah jendela juga menghapus tombol taskbar-nya, seperti di desktop klasik; lewat sinilah jendela itu kembali."

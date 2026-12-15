@@ -50,7 +50,7 @@ test.describe("Menu focus behavior", () => {
       chat.disconnectMenuItem,
       chat,
     );
-    // Find lives under Edit, where Windows 98 keeps it; View carries the
+    // Find lives under Edit, where classic desktops keep it; View carries the
     // panel toggles.
     await expectMenuKeepsInputFocus(
       page,

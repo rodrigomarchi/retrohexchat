@@ -742,7 +742,7 @@ test.describe("dialog gallery, administrator", () => {
  * The confirmation tier: windows that interrupt to ask one thing.
  *
  * These carry no banner. A wizard band between the question and the buttons
- * delays an answer the reader already has in mind, so they get the Win98
+ * delays an answer the reader already has in mind, so they get the classic
  * message box instead — a 32×32 glyph of the subject, the question, and what
  * follows from saying yes.
  *

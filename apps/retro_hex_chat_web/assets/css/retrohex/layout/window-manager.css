@@ -140,10 +140,10 @@
   @apply bg-title-bar-inactive;
 }
 /* Live status shown next to a window title.
-   The 16×16 icons are drawn with the fixed Win98 palette — the navy used for
+   The 16×16 icons are drawn with the fixed classic palette — the navy used for
    glyph bodies is the title bar's own colour, so they vanish against it. Flatten
    every glyph to a white silhouette instead of maintaining a second icon set:
-   a Win98 title bar is monochrome anyway, and the adjacent label already names
+   a classic title bar is monochrome anyway, and the adjacent label already names
    the state that the colour used to encode. */
 .window-title-meta svg {
   filter: brightness(0) invert(1);
@@ -182,7 +182,7 @@
   height: 22px;
 }
 
-/* Win98 diagonal resize grip in the bottom-right corner. */
+/* Classic diagonal resize grip in the bottom-right corner. */
 .desktop-window__resize--grip {
   background-image: linear-gradient(
     135deg,
@@ -256,7 +256,7 @@
 [data-taskbar-menu] [data-taskbar-menu-action][aria-disabled="true"] {
   pointer-events: none;
 }
-/* Transient Win98 zoom wireframe that flies between a window and its taskbar
+/* Transient classic zoom wireframe that flies between a window and its taskbar
    button on minimize/restore, or between the two geometries on maximize.
    Geometry is driven by custom properties set by the WindowManagerHook. */
 .desktop-zoom {
@@ -308,7 +308,7 @@
   max-width: none;
 }
 
-/* Win98 desktop shortcuts: icon over a label, click to select, double-click opens. */
+/* Classic desktop shortcuts: icon over a label, click to select, double-click opens. */
 .desktop__shortcuts {
   max-height: 100%;
 }
@@ -742,7 +742,7 @@
    it: a disabled entry must not light up under the pointer.
 
    The menu carries the same entries on every screen, so most of them are out of
-   reach at any given moment. Grayed and inert is the Win98 answer, and it keeps
+   reach at any given moment. Grayed and inert is the classic answer, and it keeps
    the app's surface legible from the landing page as much as from the chat. */
 /* The layout of a Start menu entry, moved off the markup: it was written as a
    line of utilities repeated on every item of every menu, forty-four times on a

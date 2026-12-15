@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.AccountDialog do
   @moduledoc """
-  Win98-style Account panel: nickname registration, identification, dropping a
+  Retro-style Account panel: nickname registration, identification, dropping a
   registration and ghosting a stale session.
 
   Register and Identify are one form with a mode switch, not two — the nickname

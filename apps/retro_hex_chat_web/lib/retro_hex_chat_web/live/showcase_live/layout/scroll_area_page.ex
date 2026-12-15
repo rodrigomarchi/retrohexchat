@@ -25,7 +25,7 @@ defmodule RetroHexChatWeb.ShowcaseLive.Layout.ScrollAreaPage do
 
       <.showcase_card
         title={dgettext("showcase", "Retro Scrollbar")}
-        description="Win98-style scrollbar with arrow buttons and dithered track. Every scrollable container gets it; there is no class to apply."
+        description="Retro-style scrollbar with arrow buttons and dithered track. Every scrollable container gets it; there is no class to apply."
       >
         <.inset class="h-[200px] overflow-y-auto p-2">
           <div class="text-xs space-y-1">

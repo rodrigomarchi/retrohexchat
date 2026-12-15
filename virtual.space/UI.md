@@ -6,7 +6,7 @@ pixel font. This covers the space page's window and status bar, the say bar, the
 character creator, the loading card, the gate's question, a Construct piece's
 panel, the build palette, the pad and the fullscreen key — and, on the canvas,
 the nameplates, speech bubbles, the focus prompt and the HP bar. The rest of the
-platform stays Win98.
+platform stays the classic desktop.
 
 | Piece | Where |
 |---|---|
@@ -97,7 +97,7 @@ the 12px font slightly; integer scaling cannot be forced from CSS. It is
 accepted, and it is the same for the world's own sprites.
 
 **What stays the platform's.** A dialog or toast raised over the space — sharing
-the address, "Copied!" — is the platform's own window and keeps its Win98 chrome
+the address, "Copied!" — is the platform's own window and keeps its classic chrome
 and type (`space-ui.css` resets them under `[role=dialog]` and `.toast-container`).
 On the map the window has no status bar: `← Chat`, "Change character" and the
 count sit on the say bar as parchment chips (`space-ui-chip`), one line under

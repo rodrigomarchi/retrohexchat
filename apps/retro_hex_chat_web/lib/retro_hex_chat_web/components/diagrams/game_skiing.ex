@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameSkiing do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameSkiing do
         )
       }
     >
-      {win98_chrome("Hex Skiing")}
+      {retro_chrome("Hex Skiing")}
       <%!-- Snow ground --%>
       <rect x="8" y="24" width="496" height="322" fill="#0a1428" />
       <%!-- Avalanche (top, red/orange gradient line) --%>

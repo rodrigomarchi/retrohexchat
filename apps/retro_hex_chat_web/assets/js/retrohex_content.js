@@ -1,6 +1,6 @@
 // Showcase LiveView — its own LiveSocket for the /showcase route, with the
 // showcase's hooks only, so it stays apart from app.js and its registry. The
-// handshake time and the Win98 chrome are the app's; the locale catalog is
+// handshake time and the classic chrome are the app's; the locale catalog is
 // not loaded, because the showcase is written in English on purpose.
 
 import "phoenix_html";
@@ -25,7 +25,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
 
 liveSocket.connect();
 window.liveSocket = liveSocket;
-// Win98 tooltips over every `title`, the arrows of every up-down field, and
+// Classic tooltips over every `title`, the arrows of every up-down field, and
 // how popovers close and place themselves — the same as the app's pages.
 installRetroChrome(document);
 

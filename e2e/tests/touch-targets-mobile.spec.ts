@@ -19,7 +19,7 @@ const PHONE_CONTEXT = {
 /**
  * The smallest square a finger can be trusted with. Below WCAG's 44px (AAA)
  * and above its 24px (AA): the size every other phone spec of the suite holds
- * the chat's own controls to, and the one a Win98 desktop drawn at its own
+ * the chat's own controls to, and the one a classic desktop drawn at its own
  * scale can reach without turning every row of every list into a slab.
  */
 const FINGER = 32;

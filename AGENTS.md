@@ -1,6 +1,6 @@
 # AGENTS.md — retro_hex_chat
 
-A Windows-98 / mIRC-flavoured chat: Elixir umbrella, Phoenix LiveView, PostgreSQL,
+A retro, mIRC-flavoured chat: Elixir umbrella, Phoenix LiveView, PostgreSQL,
 Tailwind, WebRTC. `apps/retro_hex_chat` is the domain and carries **no web layer** —
 no LiveView, controller, route, component or endpoint lives there. It does reach
 for Phoenix as a library (`Phoenix.PubSub`, `Phoenix.Token`, `Phoenix.Presence`,

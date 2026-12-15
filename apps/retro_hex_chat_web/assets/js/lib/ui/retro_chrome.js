@@ -1,5 +1,5 @@
 /**
- * The Win98 behaviour the chrome needs beyond CSS: tooltips over every
+ * The classic behaviour the chrome needs beyond CSS: tooltips over every
  * `title`, the arrows of every up-down field, and how popovers close and
  * place themselves.
  */

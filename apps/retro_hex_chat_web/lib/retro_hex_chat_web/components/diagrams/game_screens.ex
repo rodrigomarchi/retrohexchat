@@ -2,15 +2,15 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameScreens do
   @moduledoc """
   Shared SVG helpers for game screen diagrams.
 
-  This module provides the `win98_chrome/1` helper that renders
-  a Win98-style window frame. Individual game diagrams live in
+  This module provides the `retro_chrome/1` helper that renders
+  a retro-style window frame. Individual game diagrams live in
   their own modules under `Diagrams.Game*`.
   """
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
   @doc false
-  def win98_chrome(title, step \\ nil) do
+  def retro_chrome(title, step \\ nil) do
     assigns = %{title: title, step: step}
 
     ~H"""

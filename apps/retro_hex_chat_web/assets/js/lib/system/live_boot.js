@@ -63,7 +63,7 @@ export async function bootLiveSocket() {
 
   liveSocket.connect();
 
-  // Win98 tooltips over every `title`, the arrows of every up-down field, and how
+  // Classic tooltips over every `title`, the arrows of every up-down field, and how
   // popovers close and place themselves.
   loadRetroChrome(document);
 

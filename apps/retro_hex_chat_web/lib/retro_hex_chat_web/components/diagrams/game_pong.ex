@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GamePong do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GamePong do
         )
       }
     >
-      {win98_chrome("Hex Pong")}
+      {retro_chrome("Hex Pong")}
       <%!-- Center dashed line --%>
       <%= for y <- 0..15 do %>
         <rect x="254" y={26 + y * 20} width="4" height="10" fill="#00ff00" opacity="0.3" />

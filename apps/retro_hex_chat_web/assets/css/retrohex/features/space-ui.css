@@ -1,7 +1,7 @@
 /* ── The Virtual Space's pixel-art interface ─────────────────────────────────
    A space is a pixel-art world, so its controls are drawn the way the world is:
    dark wood, gold corners, parchment faces and a pixel font, instead of the
-   Win98 bevels the rest of the platform wears. Everything here is scoped to
+   classic bevels the rest of the platform wears. Everything here is scoped to
    `.space-ui`, the root of the space page, and leaks nowhere else.
 
    The frames are PixelLab art sliced by `virtual.space/tools/author_ui.py`
@@ -53,7 +53,7 @@
 }
 
 /* A platform dialog or toast raised over the space (sharing the address) is
-   the platform's own, Win98 chrome and all: it keeps the platform's type. */
+   the platform's own, classic chrome and all: it keeps the platform's type. */
 .space-ui :is([role="dialog"], [role="alertdialog"], .toast-container) {
   font-family: "Source Code Pro", monospace;
   font-size: revert;

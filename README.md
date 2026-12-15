@@ -9,7 +9,7 @@
 
 **[▶ Open it in your browser — retrohexchat.app](https://retrohexchat.app)** · no install, no email — pick a nick and join.
 
-[![RetroHexChat in production: a channel conversation in the chat window, with the Arcade and the Retro Games folder open on the Windows 98 desktop](docs/images/readme-hero.webp)](https://retrohexchat.app)
+[![RetroHexChat in production: a channel conversation in the chat window, with the Arcade and the Retro Games folder open on the retro desktop](docs/images/readme-hero.webp)](https://retrohexchat.app)
 
 | Try it | |
 |---|---|
@@ -22,7 +22,7 @@
 
 ---
 
-RetroHexChat is a **fully-featured IRC-style chat built with Elixir + Phoenix LiveView**, styled after classic mIRC and the Windows 98 desktop era. Not ironically. Just faithfully. It is its own server, with the channels, modes and services an IRC user expects — not a client for IRC networks, and it does not speak the IRC protocol.
+RetroHexChat is a **fully-featured IRC-style chat built with Elixir + Phoenix LiveView**, styled after classic mIRC and the retro desktops of that era. Not ironically. Just faithfully. It is its own server, with the channels, modes and services an IRC user expects — not a client for IRC networks, and it does not speak the IRC protocol.
 
 It has mIRC-style slash commands, multi-user presence, NickServ/ChanServ services, virtual Spaces, private P2P calls and files, channel conferences via a self-hosted SFU, two-player games over P2P, and classic single-player games running via WASM — all inside a single chat interface with zero JavaScript frameworks.
 

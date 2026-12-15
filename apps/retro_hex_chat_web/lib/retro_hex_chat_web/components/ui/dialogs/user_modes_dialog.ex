@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.UserModesDialog do
   @moduledoc """
-  Win98-style User Modes panel: the IRC user modes that apply to your own
+  Retro-style User Modes panel: the IRC user modes that apply to your own
   connection. Currently `+w` (wallops); this is where further umodes land.
 
   The banner draws the Status window, because a user mode is invisible until

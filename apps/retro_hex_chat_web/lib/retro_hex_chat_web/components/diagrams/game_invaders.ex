@@ -3,7 +3,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameInvaders do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -23,7 +23,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.GameInvaders do
         )
       }
     >
-      {win98_chrome("Hex Invaders")}
+      {retro_chrome("Hex Invaders")}
       <%!-- Divider --%>
       <line x1="256" y1="24" x2="256" y2="346" stroke="#fff" stroke-width="1" opacity="0.3" />
       <%!-- P1 aliens (left side, 6x5 grid) --%>

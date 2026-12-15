@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.KnockRequestDialog do
   @moduledoc """
-  Small Win98-style dialog for requesting access to an invite-only channel.
+  Small retro-style dialog for requesting access to an invite-only channel.
   """
 
   use RetroHexChatWeb.Component

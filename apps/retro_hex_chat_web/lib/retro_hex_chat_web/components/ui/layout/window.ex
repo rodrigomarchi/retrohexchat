@@ -8,15 +8,15 @@ defmodule RetroHexChatWeb.Components.UI.Window do
 
   alias RetroHexChatWeb.Icons
 
-  # `retro` is the Win98 chrome every window wears. `pixel` is the Virtual
+  # `retro` is the classic chrome every window wears. `pixel` is the Virtual
   # Space's wood-and-gold frame, drawn by `features/space-ui.css` inside a
   # `.space-ui` page only. `device` is a program that is its own appliance —
-  # Hex Radio — with no Win98 frame, only a thin dark title strip
+  # Hex Radio — with no classic frame, only a thin dark title strip
   # (`features/hex-radio.css`).
   @skins ~w(retro pixel device)
 
   @doc """
-  Renders a window frame: Win98's, the space's pixel-art one (`skin="pixel"`)
+  Renders a window frame: the classic one, the space's pixel-art one (`skin="pixel"`)
   or an appliance's (`skin="device"`).
   """
   attr :skin, :string, values: @skins, default: "retro"
@@ -63,7 +63,7 @@ defmodule RetroHexChatWeb.Components.UI.Window do
   attr :class, :any, default: nil
   attr :rest, :global
 
-  slot :icon, required: true, doc: "16×16 title bar icon — mandatory for Win98 consistency"
+  slot :icon, required: true, doc: "16×16 title bar icon — mandatory for retro consistency"
 
   slot :meta,
     doc:
@@ -136,7 +136,7 @@ defmodule RetroHexChatWeb.Components.UI.Window do
     """
   end
 
-  @doc "Renders a Win98-style status bar."
+  @doc "Renders a retro-style status bar."
   attr :class, :any, default: nil
   attr :rest, :global
   slot :inner_block, required: true

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.DialogBanner do
   @moduledoc """
-  The Win98 wizard band at the head of a dialog: an illustration column beside
+  The classic wizard band at the head of a dialog: an illustration column beside
   a heading and one paragraph saying what this window is for.
 
   The illustration is not decoration. It pictures the subject in the state it

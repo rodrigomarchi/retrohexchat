@@ -5,7 +5,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeScummvm do
   use Phoenix.Component
   use Gettext, backend: RetroHexChatWeb.Gettext
 
-  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [win98_chrome: 1]
+  import RetroHexChatWeb.Components.Diagrams.GameScreens, only: [retro_chrome: 1]
 
   attr :class, :string, default: nil
 
@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Components.Diagrams.ArcadeScummvm do
         dgettext("diagrams", "ScummVM arcade logo: point and click adventure scene with cursor")
       }
     >
-      {win98_chrome("ScummVM - Arcade")}
+      {retro_chrome("ScummVM - Arcade")}
       <%!-- Background - adventure game scene --%>
       <rect x="7" y="23" width="498" height="324" fill="#1a1a2e" />
       <%!-- Starry sky --%>

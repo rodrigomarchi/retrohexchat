@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.ProfileDialog do
   @moduledoc """
-  Win98-style Profile panel: change your nickname and edit the bio shown in
+  Retro-style Profile panel: change your nickname and edit the bio shown in
   `/whois`.
 
   The banner draws the `/whois` card itself, because that is the only place

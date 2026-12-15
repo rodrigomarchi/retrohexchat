@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.EmptyState do
   @moduledoc """
-  Win98-style empty state placeholder for the showcase design system.
+  Retro-style empty state placeholder for the showcase design system.
 
   Displayed when a content area has no items (empty channel list,
   no search results, no contacts, etc.).

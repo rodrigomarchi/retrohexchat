@@ -2,7 +2,7 @@
  * A drawn pointer for the camera.
  *
  * A headless browser has no system cursor, so the screencast shows clicks and
- * pointing with nothing on screen to follow. This draws a Windows-98 arrow that
+ * pointing with nothing on screen to follow. This draws a retro arrow that
  * tracks the mouse, above everything and transparent to it: it never takes a
  * click, a hover or a layout slot from the page it is drawn on.
  *

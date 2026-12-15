@@ -2,7 +2,7 @@ defmodule RetroHexChatWeb.Components.UI.Fieldset do
   @moduledoc false
   use RetroHexChatWeb.Component
 
-  @doc "Renders a Win98-style fieldset (groupbox) with etched groove border."
+  @doc "Renders a retro-style fieldset (groupbox) with etched groove border."
   attr :legend, :string, default: nil
   attr :class, :any, default: nil
   attr :rest, :global

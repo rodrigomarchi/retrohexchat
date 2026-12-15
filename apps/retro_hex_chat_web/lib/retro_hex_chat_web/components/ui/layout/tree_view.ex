@@ -2,7 +2,7 @@ defmodule RetroHexChatWeb.Components.UI.TreeView do
   @moduledoc false
   use RetroHexChatWeb.Component
 
-  @doc "Renders a Win98-style tree view container."
+  @doc "Renders a retro-style tree view container."
   attr :class, :any, default: nil
   attr :rest, :global
   slot :inner_block, required: true

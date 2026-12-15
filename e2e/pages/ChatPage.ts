@@ -299,7 +299,7 @@ export class ChatPage {
     this.statusBarApp = page.getByTestId("status-bar-app");
     this.desktopTray = page.getByTestId("chat-tray");
     this.trayMuteToggle = page.getByTestId("tray-mute-toggle");
-    // The buddy count is a desktop tray item, the way Win98 reported
+    // The buddy count is a desktop tray item, the way classic desktops reported
     // anything with something to say; the chat has no app status bar.
     this.trayNotifyBadge = page.getByTestId("tray-notify-badge");
     this.connectionStatusHook = page.getByTestId("connection-status-hook");
