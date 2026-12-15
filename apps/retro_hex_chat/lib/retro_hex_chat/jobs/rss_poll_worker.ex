@@ -202,19 +202,25 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
     Scheduler.schedule_follow_up_poll(
       bot_id,
       feed_id,
-      RSS.jitter(drain_or_interval(poll, delay_ms))
+      RSS.jitter(next_delay(poll, delay_ms))
     )
   end
 
+  # A poll that could not read the feed has nothing to drain, so it waits its
+  # interval — longer, the more often it has failed in a row.
+  #
   # A poll that left items behind is not finished, so it does not wait out the
   # feed's interval — the ceiling exists to pace delivery, not to postpone it.
   # Without this a hundred-item page would trickle out over days.
-  @spec drain_or_interval(map(), non_neg_integer()) :: non_neg_integer()
-  defp drain_or_interval(%{summary: %{pending_count: pending}}, delay_ms) when pending > 0 do
+  @spec next_delay(map(), non_neg_integer()) :: non_neg_integer()
+  defp next_delay(%{summary: %{poll_status: "feed_error", failures: failures}}, delay_ms),
+    do: RSS.retry_delay_ms(delay_ms, failures)
+
+  defp next_delay(%{summary: %{pending_count: pending}}, delay_ms) when pending > 0 do
     min(RSS.drain_interval_ms(), delay_ms)
   end
 
-  defp drain_or_interval(_poll, delay_ms), do: delay_ms
+  defp next_delay(_poll, delay_ms), do: delay_ms
 
   @spec schedule_or_retry_after_fetch(map(), RSS.Fetcher.result(), Oban.Job.t()) ::
           :ok | {:error, term()}
@@ -284,6 +290,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
       published_count: published_count,
       seen_count: SeenItems.count(bot_id, feed["id"]),
       pending_count: updated_feed["pending"] || 0,
+      failures: updated_feed["failures"] || 0,
       next_poll_ms: new_state.poll_interval_ms,
       last_error: updated_feed["last_error"]
     }
@@ -339,6 +346,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
       "published=#{Map.get(summary, :published_count)}",
       "seen=#{Map.get(summary, :seen_count)}",
       "pending=#{Map.get(summary, :pending_count)}",
+      "failures=#{Map.get(summary, :failures)}",
       "next_poll_ms=#{Map.get(summary, :next_poll_ms)}",
       "last_error=#{log_value(Map.get(summary, :last_error))}"
     ]

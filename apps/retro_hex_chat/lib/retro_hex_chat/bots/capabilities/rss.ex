@@ -51,6 +51,10 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   @default_max_items_per_poll 10
   # How soon a feed with a backlog comes back for the rest.
   @drain_interval_ms :timer.seconds(45)
+  # A feed that keeps failing is asked less often: twice, four times, then at
+  # most eight times its interval, and never less than once a day.
+  @max_failure_backoff 8
+  @max_retry_delay_ms :timer.hours(24)
 
   @type decoded_feed_result ::
           {:ok, FeedParser.feed_info(), Fetcher.headers()}
@@ -313,9 +317,16 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
     end
   end
 
+  # Items left behind by the per-poll ceiling are on the page the feed last
+  # sent, and that page is not kept. Asking only for changes would get a 304
+  # and nothing to drain from, so a feed with a backlog asks for the page.
   @spec fetch_feed(map()) :: Fetcher.result()
   def fetch_feed(feed) do
-    Fetcher.impl().fetch(feed["url"], feed["etag"], feed["last_modified"])
+    if (feed["pending"] || 0) > 0 do
+      Fetcher.impl().fetch(feed["url"], nil, nil)
+    else
+      Fetcher.impl().fetch(feed["url"], feed["etag"], feed["last_modified"])
+    end
   end
 
   @spec decode_fetch_result(Fetcher.result(), map()) :: decoded_feed_result()
@@ -399,6 +410,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
       |> Map.put("pending", pending)
       |> Map.put("last_polled_at", DateTime.utc_now() |> DateTime.to_iso8601())
       |> Map.put("last_error", nil)
+      |> Map.put("failures", 0)
 
     new_state = update_feed(state, feed["id"], updated)
 
@@ -463,6 +475,19 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   def drain_interval_ms, do: @drain_interval_ms
 
   @doc """
+  How long a feed waits after its `failures`-th failure in a row: its interval
+  the first time, then twice, four and at most eight times as long, capped at a
+  day. A host that refuses or never answers is not asked every few minutes.
+  """
+  @spec retry_delay_ms(non_neg_integer(), non_neg_integer()) :: non_neg_integer()
+  def retry_delay_ms(interval_ms, failures) when failures <= 1, do: interval_ms
+
+  def retry_delay_ms(interval_ms, failures) do
+    factor = min(Integer.pow(2, failures - 1), @max_failure_backoff)
+    min(interval_ms * factor, max(@max_retry_delay_ms, interval_ms))
+  end
+
+  @doc """
   Spreads a delay by up to a tenth, so feeds sharing an interval drift apart.
 
   The interval is configured per bot, so a bot's feeds share a number and come
@@ -504,12 +529,16 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   defp describe_error(reason) when is_binary(reason), do: reason
   defp describe_error(reason), do: inspect(reason)
 
+  # A 304 is the feed answering; only an error counts towards backing off.
   @spec note_poll(map(), map(), String.t() | nil) :: map()
   defp note_poll(state, feed, error) do
+    failures = if error, do: (feed["failures"] || 0) + 1, else: 0
+
     updated =
       feed
       |> Map.put("last_polled_at", DateTime.utc_now() |> DateTime.to_iso8601())
       |> Map.put("last_error", error)
+      |> Map.put("failures", failures)
 
     update_feed(state, feed["id"], updated)
   end

@@ -3,6 +3,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
 
   @moduletag :integration
 
+  alias RetroHexChat.Bots.Capabilities.RSS
   alias RetroHexChat.Bots.Capabilities.RSS.SeenItem
   alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.Queries, as: BotQueries
@@ -20,7 +21,10 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
     @behaviour RetroHexChat.Bots.Capabilities.RSS.Fetcher
 
     @impl true
-    def fetch(_url, _etag, _last_modified) do
+    def fetch(_url, etag, last_modified) do
+      # The worker runs in the test process, so the test can see what was asked.
+      send(self(), {:fetched, etag, last_modified})
+
       Agent.get_and_update(__MODULE__, fn [head | rest] ->
         {head, rest_or_repeat(rest, head)}
       end)
@@ -322,6 +326,89 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
       queue: :rss,
       args: %{bot_id: bot.id, feed_id: "f1"}
     )
+  end
+
+  describe "when the next poll comes" do
+    # A feed with a backlog comes back in seconds to drain it. A feed that
+    # could not be read has nothing to drain: coming back in seconds only
+    # hammers a host that is refusing or not answering, all day long.
+    test "a feed that fails with items pending waits its interval, not the drain" do
+      feed = %{"id" => "f1", "url" => @url, "channel" => @channel, "pending" => 5}
+      ScriptedFetcher.script([{:error, {:http_status, 403}}])
+
+      bot = create_and_start_bot(feed)
+      Repo.delete_all(Oban.Job)
+
+      assert :ok = perform("f1", attempt: 1, max_attempts: 3)
+      assert next_poll_in_minutes(bot) >= 27
+    end
+
+    test "a feed that keeps failing waits longer each time, up to a ceiling" do
+      feed = %{"id" => "f1", "url" => @url, "channel" => @channel, "failures" => 2}
+      ScriptedFetcher.script([{:error, {:http_status, 403}}])
+
+      bot = create_and_start_bot(feed)
+      Repo.delete_all(Oban.Job)
+
+      assert :ok = perform("f1", attempt: 1, max_attempts: 3)
+      assert [%{"failures" => 3}] = stored_feeds(bot)
+      # Third failure in a row: four times the 30-minute interval.
+      assert next_poll_in_minutes(bot) >= 108
+
+      assert RSS.retry_delay_ms(:timer.minutes(30), 1) == :timer.minutes(30)
+      assert RSS.retry_delay_ms(:timer.minutes(30), 9) == :timer.minutes(240)
+      assert RSS.retry_delay_ms(:timer.hours(6), 9) == :timer.hours(24)
+    end
+
+    test "a feed read again forgets its failures" do
+      feed = %{"id" => "f1", "url" => @url, "channel" => @channel, "failures" => 3}
+
+      ScriptedFetcher.script([
+        {:ok, feed_page([{1, "First"}]), %{etag: nil, last_modified: nil}}
+      ])
+
+      bot = create_and_start_bot(feed)
+      assert :ok = perform("f1")
+      assert [%{"failures" => 0}] = stored_feeds(bot)
+    end
+
+    # The items left behind are on the page the feed last sent, which is not
+    # kept. A conditional request answers "unchanged" and sends nothing, so a
+    # backlog could never drain — and the drain kept asking every 45 seconds.
+    test "a feed with items pending asks for the whole page, not just for changes" do
+      feed = %{
+        "id" => "f1",
+        "url" => @url,
+        "channel" => @channel,
+        "etag" => "\"same\"",
+        "pending" => 3
+      }
+
+      ScriptedFetcher.script([{:not_modified}])
+      create_and_start_bot(feed)
+
+      assert :ok = perform("f1")
+      assert_received {:fetched, nil, nil}
+    end
+
+    test "a feed with nothing pending still asks only for changes" do
+      feed = %{"id" => "f1", "url" => @url, "channel" => @channel, "etag" => "\"same\""}
+      ScriptedFetcher.script([{:not_modified}])
+      create_and_start_bot(feed)
+
+      assert :ok = perform("f1")
+      assert_received {:fetched, "\"same\"", nil}
+    end
+  end
+
+  defp stored_feeds(bot),
+    do: get_in(BotQueries.get_bot(bot.id).capabilities, ["rss", "feeds"])
+
+  defp next_poll_in_minutes(bot) do
+    [%Oban.Job{scheduled_at: at}] =
+      all_enqueued(worker: RSSPollWorker, queue: :rss, args: %{bot_id: bot.id, feed_id: "f1"})
+
+    DateTime.diff(at, DateTime.utc_now(), :second) / 60
   end
 
   defp attach_telemetry do
