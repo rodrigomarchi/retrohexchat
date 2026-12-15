@@ -200,12 +200,10 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Colette onboarding_2 \c14\b[{botname}]\o \c10/part\o quitte un salon · \c10/help\o liste toutes les commandes.
 /bot set Colette farewell none
 /bot set Colette mention_response \c02\b[Colette]\o Je publie ce que le flux envoie. \c14!sources\o pour la liste, !premiere pour le reste.
-/bot addcmd Colette sources \c02\b[Colette]\o Le Figaro, Libération et L'Obs, relevés \c14toutes les vingt minutes\o.
+/bot addcmd Colette sources \c02\b[Colette]\o Libération, relevé \c14toutes les vingt minutes\o.
 /bot addcmd Colette premiere \c02\b[Colette]\o Le premier relevé d'un flux publie la page actuelle et l'enregistre. Ensuite, \c14seuls les nouveaux articles sortent\o.
 /bot join Colette #actualites
-/bot rss add Colette https://www.lefigaro.fr/rss/figaro_actualites.xml #actualites
 /bot rss add Colette https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml #actualites
-/bot rss add Colette https://www.nouvelobs.com/rss.xml #actualites
 
 # ── Renaud — #monde ──────────────────────────────────────
 /bot create Renaud Correspondant a l etranger
@@ -331,7 +329,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Jacques prefix !
 /bot set Jacques cooldown 1000
 /bot set Jacques rss_interval 60
-/bot set Jacques greeting \c05\b[Jacques]\o Bienvenue, {nickname}. \c13AlloCiné, Télérama et Les Inrocks\o arrivent chaque heure. !sources pour la liste.
+/bot set Jacques greeting \c05\b[Jacques]\o Bienvenue, {nickname}. \c13AlloCiné et Télérama\o arrivent chaque heure. !sources pour la liste.
 /bot set Jacques greeting_delivery private_notice
 /bot set Jacques greeter_repeat_window 43200
 /bot set Jacques public_greeting \c05\b[Jacques]\o \b{nickname}\o entre en salle.
@@ -339,11 +337,10 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Jacques onboarding_2 \c14\b[{botname}]\o \c10/part\o quitte un salon · \c10/help\o liste toutes les commandes.
 /bot set Jacques farewell none
 /bot set Jacques mention_response \c05\b[Jacques]\o Cinéma, séries, musique, expositions. \c13!sources\o liste le fil.
-/bot addcmd Jacques sources \c05\b[Jacques]\o AlloCiné, Télérama et Les Inrocks, relevés \c13toutes les heures\o.
+/bot addcmd Jacques sources \c05\b[Jacques]\o AlloCiné et Télérama, relevés \c13toutes les heures\o.
 /bot join Jacques #culture
 /bot rss add Jacques https://www.allocine.fr/rss/news.xml #culture
 /bot rss add Jacques https://www.telerama.fr/rss/une.xml #culture
-/bot rss add Jacques https://www.lesinrocks.com/feed/ #culture
 
 # ── Camille — #sciences ──────────────────────────────────
 /bot create Camille Gardienne des observations
@@ -370,19 +367,18 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Odile prefix !
 /bot set Odile cooldown 1000
 /bot set Odile rss_interval 30
-/bot set Odile greeting \c07\b[Odile]\o Bonjour {nickname}. \c14La Tribune et L'Usine Digitale\o sur le fil — !sources pour la liste, !avertissement avant d'y croire.
+/bot set Odile greeting \c07\b[Odile]\o Bonjour {nickname}. \c14La Tribune\o sur le fil — !sources pour la liste, !avertissement avant d'y croire.
 /bot set Odile greeting_delivery private_notice
 /bot set Odile greeter_repeat_window 43200
 /bot set Odile public_greeting \c07\b[Odile]\o \b{nickname}\o arrive sur les marchés.
 /bot set Odile onboarding_1 \c14\b[{botname}]\o \c10/join #france\o entre dans un salon · \c10/msg pseudo\o parle en privé · \c10/nick nom\o change le vôtre.
 /bot set Odile onboarding_2 \c14\b[{botname}]\o \c10/part\o quitte un salon · \c10/help\o liste toutes les commandes.
 /bot set Odile farewell none
-/bot set Odile mention_response \c07\b[Odile]\o Je lis La Tribune et L'Usine Digitale. \c14!sources\o pour la liste.
-/bot addcmd Odile sources \c07\b[Odile]\o La Tribune et L'Usine Digitale, relevés \c14toutes les demi-heures\o.
+/bot set Odile mention_response \c07\b[Odile]\o Je lis La Tribune. \c14!sources\o pour la liste.
+/bot addcmd Odile sources \c07\b[Odile]\o La Tribune, relevée \c14toutes les demi-heures\o.
 /bot addcmd Odile avertissement \c07\b[Odile]\o Un titre n'est pas un conseil, {nickname}. \c14Je lis des flux\o, pas l'avenir.
 /bot join Odile #economie
 /bot rss add Odile https://www.latribune.fr/feed.xml #economie
-/bot rss add Odile https://www.usine-digitale.fr/rss #economie
 
 # ══════════════════════════════════════════════════════════
 #  5. Room pictures

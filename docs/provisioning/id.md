@@ -276,13 +276,12 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Yusuf onboarding_2 \c14\b[{botname}]\o \c10/part\o keluar dari ruangan · \c10/help\o menampilkan semua perintah.
 /bot set Yusuf farewell none
 /bot set Yusuf mention_response \c09\b[Yusuf]\o Bola bergulir. \c03!sumber\o menyebut yang saya baca.
-/bot addcmd Yusuf sumber \c09\b[Yusuf]\o detikSport, Antara Olahraga, CNN Indonesia Olahraga dan Tempo Bola, diperiksa \c03tiap dua puluh menit\o.
+/bot addcmd Yusuf sumber \c09\b[Yusuf]\o detikSport, Antara Olahraga dan CNN Indonesia Olahraga, diperiksa \c03tiap dua puluh menit\o.
 /bot addcmd Yusuf klub \c09\b[Yusuf]\o Klub saya rahasia, {nickname}. \c03Bot yang punya klub\o kehilangan separuh kanal di derbi pertama.
 /bot join Yusuf #olahraga
 /bot rss add Yusuf https://sport.detik.com/rss #olahraga
 /bot rss add Yusuf https://www.antaranews.com/rss/olahraga.xml #olahraga
 /bot rss add Yusuf https://www.cnnindonesia.com/olahraga/rss #olahraga
-/bot rss add Yusuf https://rss.tempo.co/bola #olahraga
 
 # ── Sari — #ekonomi ──────────────────────────────────────
 # Lima feed adalah batas per bot; yang ini pas di batasnya.
@@ -315,7 +314,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Wayan prefix !
 /bot set Wayan cooldown 1000
 /bot set Wayan rss_interval 45
-/bot set Wayan greeting \c13\b[Wayan]\o Masuk, {nickname}. \c05Antara, CNN Indonesia dan Tempo Seleb\o di saluran. !sumber untuk daftarnya.
+/bot set Wayan greeting \c13\b[Wayan]\o Masuk, {nickname}. \c05Antara dan CNN Indonesia\o di saluran. !sumber untuk daftarnya.
 /bot set Wayan greeting_delivery private_notice
 /bot set Wayan greeter_repeat_window 43200
 /bot set Wayan public_greeting \c13\b[Wayan]\o \b{nickname}\o bergabung. Selamat datang.
@@ -323,11 +322,10 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Wayan onboarding_2 \c14\b[{botname}]\o \c10/part\o keluar dari ruangan · \c10/help\o menampilkan semua perintah.
 /bot set Wayan farewell none
 /bot set Wayan mention_response \c13\b[Wayan]\o Film, musik dan kabar selebritas. \c05!sumber\o menyebut salurannya.
-/bot addcmd Wayan sumber \c13\b[Wayan]\o Antara Hiburan, CNN Indonesia Hiburan dan Tempo Seleb, diperiksa \c05tiap 45 menit\o.
+/bot addcmd Wayan sumber \c13\b[Wayan]\o Antara Hiburan dan CNN Indonesia Hiburan, diperiksa \c05tiap 45 menit\o.
 /bot join Wayan #hiburan
 /bot rss add Wayan https://www.antaranews.com/rss/hiburan.xml #hiburan
 /bot rss add Wayan https://www.cnnindonesia.com/hiburan/rss #hiburan
-/bot rss add Wayan https://rss.tempo.co/seleb #hiburan
 
 # ── Intan — #gayahidup ───────────────────────────────────
 /bot create Intan Penjaga rubrik gaya hidup
@@ -335,7 +333,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Intan prefix !
 /bot set Intan cooldown 1000
 /bot set Intan rss_interval 60
-/bot set Intan greeting \c06\b[Intan]\o Halo {nickname}. \c11CNN Indonesia Gaya Hidup dan Tempo Gaya\o datang tiap jam. !sumber untuk daftarnya.
+/bot set Intan greeting \c06\b[Intan]\o Halo {nickname}. \c11CNN Indonesia Gaya Hidup\o datang tiap jam. !sumber untuk daftarnya.
 /bot set Intan greeting_delivery private_notice
 /bot set Intan greeter_repeat_window 43200
 /bot set Intan public_greeting \c06\b[Intan]\o \b{nickname}\o sudah di sini.
@@ -343,10 +341,9 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Intan onboarding_2 \c14\b[{botname}]\o \c10/part\o keluar dari ruangan · \c10/help\o menampilkan semua perintah.
 /bot set Intan farewell none
 /bot set Intan mention_response \c06\b[Intan]\o Makan, jalan, kesehatan. \c11!sumber\o menyebut salurannya.
-/bot addcmd Intan sumber \c06\b[Intan]\o CNN Indonesia Gaya Hidup dan Tempo Gaya, diperiksa \c11tiap jam\o.
+/bot addcmd Intan sumber \c06\b[Intan]\o CNN Indonesia Gaya Hidup, diperiksa \c11tiap jam\o.
 /bot join Intan #gayahidup
 /bot rss add Intan https://www.cnnindonesia.com/gaya-hidup/rss #gayahidup
-/bot rss add Intan https://rss.tempo.co/gaya #gayahidup
 
 # ── Rizky — #gim ─────────────────────────────────────────
 /bot create Rizky Penjaga ruang gim

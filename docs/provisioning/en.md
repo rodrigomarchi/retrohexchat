@@ -1158,13 +1158,12 @@ included, is joined explicitly.
 /bot set Quasar rss_interval 60
 /bot set Quasar greeting none
 /bot set Quasar farewell none
-/bot set Quasar mention_response \c12\b[Quasar]\o ScienceDaily, Space.com, Quanta and Smithsonian. \c02!sources\o lists them.
-/bot addcmd Quasar sources \c12\b[Quasar]\o ScienceDaily, Space.com, Quanta and Smithsonian Science, checked hourly.
+/bot set Quasar mention_response \c12\b[Quasar]\o ScienceDaily, Space.com and Quanta. \c02!sources\o lists them.
+/bot addcmd Quasar sources \c12\b[Quasar]\o ScienceDaily, Space.com and Quanta, checked hourly.
 /bot join Quasar #science
 /bot rss add Quasar https://www.sciencedaily.com/rss/top/science.xml #science
 /bot rss add Quasar https://www.space.com/feeds/all #science
 /bot rss add Quasar https://www.quantamagazine.org/feed/ #science
-/bot rss add Quasar https://www.smithsonianmag.com/rss/science-nature/ #science
 
 # ── Sakura — #anime news wire ────────────────────────────
 /bot create Sakura Anime Wire Host

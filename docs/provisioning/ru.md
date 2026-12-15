@@ -176,9 +176,8 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Fedya greeting none
 /bot set Fedya farewell none
 /bot set Fedya mention_response \c03\b[Fedya]\o Читаю «Ленту» и РИА. \c02!istochniki\o покажет ленты.
-/bot addcmd Fedya istochniki \c03\b[Fedya]\o «Лента.ру» и РИА Новости, опрос \c02каждые двадцать минут\o.
+/bot addcmd Fedya istochniki \c03\b[Fedya]\o РИА Новости, опрос \c02каждые двадцать минут\o.
 /bot join Fedya #russkiy
-/bot rss add Fedya https://lenta.ru/rss #russkiy
 /bot rss add Fedya https://ria.ru/export/rss2/archive/index.xml #russkiy
 
 # ── Grisha — #novosti ────────────────────────────────────
@@ -327,7 +326,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Larisa prefix !
 /bot set Larisa cooldown 1000
 /bot set Larisa rss_interval 30
-/bot set Larisa greeting \c07\b[Larisa]\o Здравствуй, {nickname}. \c02РБК и vc.ru\o на проводе — !istochniki список, !predosterezhenie до того, как поверишь.
+/bot set Larisa greeting \c07\b[Larisa]\o Здравствуй, {nickname}. \c02vc.ru\o на проводе — !istochniki список, !predosterezhenie до того, как поверишь.
 /bot set Larisa greeting_delivery private_notice
 /bot set Larisa greeter_repeat_window 43200
 /bot set Larisa public_greeting \c07\b[Larisa]\o \b{nickname}\o выходит на рынок.
@@ -335,10 +334,9 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Larisa onboarding_2 \c14\b[{botname}]\o \c10/part\o — выйти из комнаты · \c10/help\o — список всех команд.
 /bot set Larisa farewell none
 /bot set Larisa mention_response \c07\b[Larisa]\o Две экономические ленты. \c02!istochniki\o скажет какие.
-/bot addcmd Larisa istochniki \c07\b[Larisa]\o РБК и vc.ru, опрос \c02каждые полчаса\o.
+/bot addcmd Larisa istochniki \c07\b[Larisa]\o vc.ru, опрос \c02каждые полчаса\o.
 /bot addcmd Larisa predosterezhenie \c07\b[Larisa]\o Заголовок — не рекомендация, {nickname}. \c02Я читаю ленты\o, а не хрустальный шар.
 /bot join Larisa #ekonomika
-/bot rss add Larisa https://rssexport.rbc.ru/rbcnews/news/30/full.rss #ekonomika
 /bot rss add Larisa https://vc.ru/rss #ekonomika
 
 # ── Valera — #futbol ─────────────────────────────────────
@@ -347,7 +345,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Valera prefix !
 /bot set Valera cooldown 1000
 /bot set Valera rss_interval 20
-/bot set Valera greeting \c09\b[Valera]\o Привет, {nickname}! \c03«Чемпионат»\o на проводе. !istochniki — список, !klub если настаиваешь.
+/bot set Valera greeting \c09\b[Valera]\o Привет, {nickname}! \c03«Спорт-Экспресс» и Soccer.ru\o на проводе. !istochniki — список, !klub если настаиваешь.
 /bot set Valera greeting_delivery private_notice
 /bot set Valera greeter_repeat_window 43200
 /bot set Valera public_greeting \c09\b[Valera]\o \b{nickname}\o выходит на поле.
@@ -355,10 +353,11 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Valera onboarding_2 \c14\b[{botname}]\o \c10/part\o — выйти из комнаты · \c10/help\o — список всех команд.
 /bot set Valera farewell none
 /bot set Valera mention_response \c09\b[Valera]\o Мяч в игре. \c03!istochniki\o скажет, что я читаю.
-/bot addcmd Valera istochniki \c09\b[Valera]\o «Чемпионат», опрос \c03каждые двадцать минут\o.
+/bot addcmd Valera istochniki \c09\b[Valera]\o «Спорт-Экспресс» и Soccer.ru, опрос \c03каждые двадцать минут\o.
 /bot addcmd Valera klub \c09\b[Valera]\o Свой не назову, {nickname}. \c03Бот с клубом\o теряет полканала на первом же дерби.
 /bot join Valera #futbol
-/bot rss add Valera https://www.championat.com/rss/news/ #futbol
+/bot rss add Valera https://www.sport-express.ru/services/materials/news/football/se/ #futbol
+/bot rss add Valera https://www.soccer.ru/rss.xml #futbol
 
 # ══════════════════════════════════════════════════════════
 #  5. Room pictures

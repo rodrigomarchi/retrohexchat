@@ -324,18 +324,19 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Daan prefix !
 /bot set Daan cooldown 1000
 /bot set Daan rss_interval 45
-/bot set Daan greeting \c07\b[Daan]\o Hallo {nickname}. \c14Emerce\o aan de lijn — !bronnen voor de lijst, !waarschuwing voor je iets gelooft.
+/bot set Daan greeting \c07\b[Daan]\o Hallo {nickname}. \c14NOS en NU.nl Economie\o aan de lijn — !bronnen voor de lijst, !waarschuwing voor je iets gelooft.
 /bot set Daan greeting_delivery private_notice
 /bot set Daan greeter_repeat_window 43200
 /bot set Daan public_greeting \c07\b[Daan]\o \b{nickname}\o is er. Welkom.
 /bot set Daan onboarding_1 \c14\b[{botname}]\o \c10/join #nederland\o gaat een kamer binnen · \c10/msg nick\o praat privé · \c10/nick naam\o verandert de jouwe.
 /bot set Daan onboarding_2 \c14\b[{botname}]\o \c10/part\o verlaat een kamer · \c10/help\o toont alle opdrachten.
 /bot set Daan farewell none
-/bot set Daan mention_response \c07\b[Daan]\o Ik lees Emerce. \c14!bronnen\o voor de lijst.
-/bot addcmd Daan bronnen \c07\b[Daan]\o Emerce, \c14elke 45 minuten\o opgehaald.
+/bot set Daan mention_response \c07\b[Daan]\o Ik lees NOS Economie en NU.nl Economie. \c14!bronnen\o voor de lijst.
+/bot addcmd Daan bronnen \c07\b[Daan]\o NOS Economie en NU.nl Economie, \c14elke 45 minuten\o opgehaald.
 /bot addcmd Daan waarschuwing \c07\b[Daan]\o Een kop is geen advies, {nickname}. \c14Ik lees feeds\o, geen glazen bol.
 /bot join Daan #ondernemen
-/bot rss add Daan https://www.emerce.nl/rss #ondernemen
+/bot rss add Daan https://feeds.nos.nl/nosnieuwseconomie #ondernemen
+/bot rss add Daan https://www.nu.nl/rss/Economie #ondernemen
 
 # ── Kees — #auto ─────────────────────────────────────────
 /bot create Kees Sleutelaar van dienst

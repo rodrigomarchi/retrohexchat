@@ -245,7 +245,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Laowang prefix !
 /bot set Laowang cooldown 1000
 /bot set Laowang rss_interval 120
-/bot set Laowang greeting \c11\b[Laowang]\o 欢迎，{nickname}。\c14月光博客、阮一峰、酷壳\o 在线上 —— 更新不快，所以两小时抓一次。!sources。
+/bot set Laowang greeting \c11\b[Laowang]\o 欢迎，{nickname}。\c14月光博客、阮一峰\o 在线上 —— 更新不快，所以两小时抓一次。!sources。
 /bot set Laowang greeting_delivery private_notice
 /bot set Laowang greeter_repeat_window 43200
 /bot set Laowang public_greeting \c11\b[Laowang]\o \b{nickname}\o 来了，坐。
@@ -253,11 +253,10 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Laowang onboarding_2 \c14\b[{botname}]\o \c10/part\o 离开房间 · \c10/help\o 列出所有命令。
 /bot set Laowang farewell none
 /bot set Laowang mention_response \c11\b[Laowang]\o 独立博客，写了十几年的那种。\c14!sources\o 列出来源。
-/bot addcmd Laowang sources \c11\b[Laowang]\o 月光博客、阮一峰的网络日志和酷壳，\c14每两小时\o 抓一次 —— 一周几篇的节奏，敲门再勤也没用。
+/bot addcmd Laowang sources \c11\b[Laowang]\o 月光博客和阮一峰的网络日志，\c14每两小时\o 抓一次 —— 一周几篇的节奏，敲门再勤也没用。
 /bot join Laowang #cn-blog
 /bot rss add Laowang https://www.williamlong.info/rss.xml #cn-blog
 /bot rss add Laowang https://www.ruanyifeng.com/blog/atom.xml #cn-blog
-/bot rss add Laowang https://coolshell.cn/feed #cn-blog
 
 # ── Dabing — #cn-dev ─────────────────────────────────────
 /bot create Dabing Kan bieren daima de ren

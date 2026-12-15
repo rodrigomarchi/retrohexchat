@@ -332,7 +332,7 @@ the Admin Console in one shot, logged in as an admin who has `/identify`-ed.
 /bot set Tuca prefix !
 /bot set Tuca cooldown 1000
 /bot set Tuca rss_interval 60
-/bot set Tuca greeting \c13\b[Tuca]\o Chegou, {nickname}! \c05POPline e TMDQA\o caem aqui. !fontes para a lista.
+/bot set Tuca greeting \c13\b[Tuca]\o Chegou, {nickname}! \c05Rolling Stone Brasil e Tracklist\o caem aqui. !fontes para a lista.
 /bot set Tuca greeting_delivery private_notice
 /bot set Tuca greeter_repeat_window 43200
 /bot set Tuca public_greeting \c13\b[Tuca]\o \b{nickname}\o chegou no som.
@@ -340,10 +340,10 @@ the Admin Console in one shot, logged in as an admin who has `/identify`-ed.
 /bot set Tuca onboarding_2 \c14\b[{botname}]\o \c10/part\o sai de uma sala · \c10/help\o lista todos os comandos.
 /bot set Tuca farewell none
 /bot set Tuca mention_response \c13\b[Tuca]\o Lançamento, show e briga de fandom. \c05!fontes\o lista o fio.
-/bot addcmd Tuca fontes \c13\b[Tuca]\o POPline e Tenho Mais Discos Que Amigos, checados \c05de hora em hora\o.
+/bot addcmd Tuca fontes \c13\b[Tuca]\o Rolling Stone Brasil e Tracklist, checados \c05de hora em hora\o.
 /bot join Tuca #musica
-/bot rss add Tuca https://portalpopline.com.br/feed/ #musica
-/bot rss add Tuca https://www.tenhomaisdiscosqueamigos.com/feed/ #musica
+/bot rss add Tuca https://rollingstone.com.br/feed/ #musica
+/bot rss add Tuca https://www.tracklist.com.br/feed/ #musica
 
 # ── Vito — #jogos ────────────────────────────────────────
 /bot create Vito Operador do fliperama tupiniquim

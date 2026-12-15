@@ -187,12 +187,11 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Chunhua onboarding_2 \c14\b[{botname}]\o \c10/part\o 離開房間 · \c10/help\o 列出所有指令。
 /bot set Chunhua farewell none
 /bot set Chunhua mention_response \c02\b[Chunhua]\o 訂閱來源送什麼我貼什麼。\c14!sources\o 看清單，!diyici 看其餘。
-/bot addcmd Chunhua sources \c02\b[Chunhua]\o 聯合新聞網、Yahoo 奇摩新聞和中央廣播電臺，\c14每二十分鐘\o 抓一次。
+/bot addcmd Chunhua sources \c02\b[Chunhua]\o 聯合新聞網和 Yahoo 奇摩新聞，\c14每二十分鐘\o 抓一次。
 /bot addcmd Chunhua diyici \c02\b[Chunhua]\o 一個來源第一次抓取時，會把當下那一頁貼出來並記下。之後 \c14只貼新的\o。
 /bot join Chunhua #tw-news
 /bot rss add Chunhua https://udn.com/rssfeed/news/2/6638?ch=news #tw-news
 /bot rss add Chunhua https://tw.news.yahoo.com/rss/ #tw-news
-/bot rss add Chunhua https://www.rti.org.tw/rss #tw-news
 
 # ── Ahfai — #hongkong ────────────────────────────────────
 /bot create Ahfai Xianggang zhuanlan de kanshouren

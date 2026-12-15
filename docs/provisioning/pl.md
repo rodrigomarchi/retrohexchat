@@ -191,12 +191,11 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Zofia onboarding_2 \c14\b[{botname}]\o \c10/part\o wychodzi z pokoju · \c10/help\o wypisuje wszystkie komendy.
 /bot set Zofia farewell none
 /bot set Zofia mention_response \c02\b[Zofia]\o Publikuję to, co przyśle kanał RSS. \c14!zrodla\o po listę, !pierwsze po resztę.
-/bot addcmd Zofia zrodla \c02\b[Zofia]\o Interia, Polsat News i Wprost, sprawdzane \c14co dwadzieścia minut\o.
+/bot addcmd Zofia zrodla \c02\b[Zofia]\o Interia i Polsat News, sprawdzane \c14co dwadzieścia minut\o.
 /bot addcmd Zofia pierwsze \c02\b[Zofia]\o Pierwsze pobranie publikuje bieżącą stronę i ją zapamiętuje. Potem \c14wychodzi tylko nowe\o.
 /bot join Zofia #wiadomosci
 /bot rss add Zofia https://fakty.interia.pl/feed #wiadomosci
 /bot rss add Zofia https://www.polsatnews.pl/rss/wszystkie.xml #wiadomosci
-/bot rss add Zofia https://www.wprost.pl/rss #wiadomosci
 
 # ── Jacek — #technologie ─────────────────────────────────
 /bot create Jacek Obserwator branzy
@@ -224,7 +223,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Bogdan prefix !
 /bot set Bogdan cooldown 1000
 /bot set Bogdan rss_interval 45
-/bot set Bogdan greeting \c11\b[Bogdan]\o Witaj, {nickname}. \c14Benchmark, PurePC i Komputer Świat\o na łączach. !zrodla po listę, !upgrade przed zakupem.
+/bot set Bogdan greeting \c11\b[Bogdan]\o Witaj, {nickname}. \c14Benchmark i Komputer Świat\o na łączach. !zrodla po listę, !upgrade przed zakupem.
 /bot set Bogdan greeting_delivery private_notice
 /bot set Bogdan greeter_repeat_window 43200
 /bot set Bogdan public_greeting \c11\b[Bogdan]\o \b{nickname}\o dołącza. Witaj.
@@ -232,11 +231,10 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Bogdan onboarding_2 \c14\b[{botname}]\o \c10/part\o wychodzi z pokoju · \c10/help\o wypisuje wszystkie komendy.
 /bot set Bogdan farewell none
 /bot set Bogdan mention_response \c11\b[Bogdan]\o Podzespoły i składanie. \c14!zrodla\o pokazuje łącza.
-/bot addcmd Bogdan zrodla \c11\b[Bogdan]\o Benchmark, PurePC i Komputer Świat, sprawdzane \c14co 45 minut\o.
+/bot addcmd Bogdan zrodla \c11\b[Bogdan]\o Benchmark i Komputer Świat, sprawdzane \c14co 45 minut\o.
 /bot addcmd Bogdan upgrade \c11\b[Bogdan]\o Przed wymianą \c14zmierz wąskie gardło\o, {nickname}. Nowa karta z powodu źle zoptymalizowanej gry to wyrzucone pieniądze.
 /bot join Bogdan #komputery
 /bot rss add Bogdan https://www.benchmark.pl/rss/aktualnosci-pliki.xml #komputery
-/bot rss add Bogdan https://www.purepc.pl/rss #komputery
 /bot rss add Bogdan https://www.komputerswiat.pl/.feed #komputery
 
 # ── Iwona — #bezpieczenstwo ──────────────────────────────
@@ -285,7 +283,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Lech prefix !
 /bot set Lech cooldown 1000
 /bot set Lech rss_interval 20
-/bot set Lech greeting \c09\b[Lech]\o Cześć {nickname}! \c03Przegląd Sportowy, Sportowe Fakty i TVP Sport\o na łączach. !zrodla po listę, !klub jeśli nalegasz.
+/bot set Lech greeting \c09\b[Lech]\o Cześć {nickname}! \c03Przegląd Sportowy i Sportowe Fakty\o na łączach. !zrodla po listę, !klub jeśli nalegasz.
 /bot set Lech greeting_delivery private_notice
 /bot set Lech greeter_repeat_window 43200
 /bot set Lech public_greeting \c09\b[Lech]\o \b{nickname}\o wchodzi na boisko.
@@ -293,12 +291,11 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Lech onboarding_2 \c14\b[{botname}]\o \c10/part\o wychodzi z pokoju · \c10/help\o wypisuje wszystkie komendy.
 /bot set Lech farewell none
 /bot set Lech mention_response \c09\b[Lech]\o Piłka w grze. \c03!zrodla\o mówi, co czytam.
-/bot addcmd Lech zrodla \c09\b[Lech]\o Przegląd Sportowy, Sportowe Fakty i TVP Sport, sprawdzane \c03co dwadzieścia minut\o.
+/bot addcmd Lech zrodla \c09\b[Lech]\o Przegląd Sportowy i Sportowe Fakty, sprawdzane \c03co dwadzieścia minut\o.
 /bot addcmd Lech klub \c09\b[Lech]\o Swojego nie zdradzę, {nickname}. \c03Bot z klubem\o traci pół kanału przy pierwszych derbach.
 /bot join Lech #kibic
 /bot rss add Lech https://przegladsportowy.onet.pl/.feed #kibic
 /bot rss add Lech https://sportowefakty.wp.pl/rss.xml #kibic
-/bot rss add Lech https://sport.tvp.pl/rss #kibic
 
 # ── Kopernik — #nauka ────────────────────────────────────
 /bot create Kopernik Straznik obserwacji
@@ -306,7 +303,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Kopernik prefix !
 /bot set Kopernik cooldown 1000
 /bot set Kopernik rss_interval 60
-/bot set Kopernik greeting \c06\b[Kopernik]\o Witaj, {nickname}. \c13Crazy Nauka i National Geographic Polska\o przychodzą co godzinę. !zrodla po listę.
+/bot set Kopernik greeting \c06\b[Kopernik]\o Witaj, {nickname}. \c13National Geographic Polska\o przychodzi co godzinę. !zrodla po listę.
 /bot set Kopernik greeting_delivery private_notice
 /bot set Kopernik greeter_repeat_window 43200
 /bot set Kopernik public_greeting \c06\b[Kopernik]\o \b{nickname}\o dołącza. Witaj.
@@ -314,9 +311,8 @@ shot, logged in as an admin who has `/identify`-ed.
 /bot set Kopernik onboarding_2 \c14\b[{botname}]\o \c10/part\o wychodzi z pokoju · \c10/help\o wypisuje wszystkie komendy.
 /bot set Kopernik farewell none
 /bot set Kopernik mention_response \c06\b[Kopernik]\o Nauka bez płatnej bramki. \c13!zrodla\o pokazuje łącza.
-/bot addcmd Kopernik zrodla \c06\b[Kopernik]\o Crazy Nauka i National Geographic Polska, sprawdzane \c13co godzinę\o.
+/bot addcmd Kopernik zrodla \c06\b[Kopernik]\o National Geographic Polska, sprawdzane \c13co godzinę\o.
 /bot join Kopernik #nauka
-/bot rss add Kopernik https://www.crazynauka.pl/feed/ #nauka
 /bot rss add Kopernik https://www.national-geographic.pl/rss #nauka
 
 # ── Halina — #gospodarka ─────────────────────────────────
