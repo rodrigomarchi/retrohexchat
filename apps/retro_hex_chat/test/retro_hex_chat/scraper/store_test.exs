@@ -8,6 +8,7 @@ defmodule RetroHexChat.Scraper.StoreTest do
   """
   use RetroHexChat.DataCase, async: false
 
+  alias RetroHexChat.Repo
   alias RetroHexChat.Scraper.{ScrapedPage, Store}
 
   @moduletag :integration
@@ -88,6 +89,35 @@ defmodule RetroHexChat.Scraper.StoreTest do
       assert page.section == "Science"
       assert page.tags == ["space", "research"]
       assert page.content_word_count == 742
+    end
+
+    # The scrape records everything the page said, for debugging in place; the
+    # archive keeps only what something reads back.
+    test "stores only the provenance and quality of a scrape, and where it came from" do
+      raw = %{
+        "sources" => %{"title" => "og"},
+        "quality" => %{"score" => 80},
+        "feed_item" => %{"title" => "From the feed"},
+        "og" => %{"og:title" => "x"},
+        "json_ld" => [%{"@type" => "NewsArticle"}],
+        "image_selection" => %{"candidates" => []}
+      }
+
+      {:ok, page} = Store.record_success(@url, %{title: "t", raw_metadata: raw})
+
+      assert page.raw_metadata == %{
+               "sources" => %{"title" => "og"},
+               "quality" => %{"score" => 80},
+               "origin" => "feed"
+             }
+
+      {:ok, pasted} =
+        Store.record_success("https://example.com/pasted", %{
+          title: "t",
+          raw_metadata: %{"sources" => %{"title" => "html"}, "og" => %{}}
+        })
+
+      assert pasted.raw_metadata == %{"sources" => %{"title" => "html"}}
     end
 
     test "preserves a ready thumbnail when a refresh keeps the same source image" do
@@ -380,6 +410,45 @@ defmodule RetroHexChat.Scraper.StoreTest do
 
       assert summary.candidates == 3
       assert summary.deleted == 2
+    end
+
+    # Nearly every row is a feed item's preview, and almost none is opened again
+    # after its first day; a link someone pasted keeps the long window.
+    test "forgets a feed item's preview after a week idle, a pasted link after a month" do
+      now = DateTime.utc_now()
+      ten_days_ago = DateTime.add(now, -10 * 24 * 60 * 60, :second)
+
+      {:ok, feed} =
+        Store.record_success(
+          "https://example.com/feed-item",
+          %{title: "feed", raw_metadata: %{"feed_item" => %{"title" => "feed"}}},
+          now: now
+        )
+
+      {:ok, pasted} =
+        Store.record_success("https://example.com/pasted", %{title: "pasted"}, now: now)
+
+      Store.touch_access(feed, now: ten_days_ago)
+      Store.touch_access(pasted, now: ten_days_ago)
+
+      assert Store.prunable_count(now: now) == 1
+      assert %{deleted: 1} = Store.prune(now: now)
+      refute Store.get_by_url("https://example.com/feed-item")
+      assert Store.get_by_url("https://example.com/pasted")
+    end
+
+    test "a row stored before only the marker was kept is still known as a feed item" do
+      now = DateTime.utc_now()
+      ten_days_ago = DateTime.add(now, -10 * 24 * 60 * 60, :second)
+
+      {:ok, page} = Store.record_success("https://example.com/old-feed", %{title: "f"}, now: now)
+
+      page
+      |> Ecto.Changeset.change(raw_metadata: %{"feed_item" => %{"title" => "f"}})
+      |> Repo.update!()
+
+      Store.touch_access(page, now: ten_days_ago)
+      assert %{deleted: 1} = Store.prune(now: now)
     end
 
     test "returns thumbnail objects that must be removed from Garage" do

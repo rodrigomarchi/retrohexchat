@@ -306,10 +306,26 @@ defmodule RetroHexChat.Scraper.Store do
         revalidating_since: nil,
         expires_at: DateTime.add(now, @success_ttl_seconds, :second)
       })
-      |> Map.put_new(:raw_metadata, %{})
+      |> Map.update(:raw_metadata, %{}, &stored_metadata/1)
 
     upsert(url, attrs, now: now)
   end
+
+  # A scrape records everything the page said — the Open Graph and Twitter tags,
+  # the JSON-LD graph, every image it weighed — so a wrong field can be traced
+  # while it is in hand. The archive keeps what something reads back: which
+  # standard supplied each field, the quality verdict, and whether the page was
+  # a feed item, which decides how long it is kept. The rest was most of every
+  # row and nothing ever read it.
+  @stored_metadata_keys ["sources", "quality"]
+
+  @spec stored_metadata(map() | nil) :: map()
+  defp stored_metadata(raw) when is_map(raw) do
+    kept = Map.take(raw, @stored_metadata_keys)
+    if Map.has_key?(raw, "feed_item"), do: Map.put(kept, "origin", "feed"), else: kept
+  end
+
+  defp stored_metadata(_raw), do: %{}
 
   @spec preserve_image_thumbnail(map(), String.t()) :: map()
   defp preserve_image_thumbnail(attrs, url) do
@@ -624,14 +640,18 @@ defmodule RetroHexChat.Scraper.Store do
     |> Enum.sort_by(&(-&1.count))
   end
 
-  # Hourly, this clears 48k rows a day against the ~17k the feeds bring in —
+  # Hourly, this clears 120k rows a day against the ~21k the feeds bring in —
   # enough to eat into a backlog rather than only keep pace with the intake.
-  @default_prune_limit 2_000
+  @default_prune_limit 5_000
 
   # Every read writes `last_accessed_at` now, so idle finally means idle rather
   # than "not written since". Thirty days without anybody opening a link is a
   # long time in a chat, and a window the prune cannot outrun is not a window.
   @ready_idle_days 30
+  # A feed item's preview is built to publish its card, and almost nobody opens
+  # one again after its first day (0.12% measured in production). A week idle
+  # is the end of it, and of its thumbnail in Garage.
+  @feed_idle_days 7
   @failure_grace_days 7
 
   @doc "How many rows one prune run removes when the caller names no limit."
@@ -649,7 +669,7 @@ defmodule RetroHexChat.Scraper.Store do
     repo = Keyword.get(opts, :repo, Repo)
     now = Keyword.get_lazy(opts, :now, &DateTime.utc_now/0)
 
-    query = prunable(idle_before(now), failure_before(now))
+    query = prunable(now)
 
     repo.one(from page in subquery(query), select: count(page.id)) || 0
   end
@@ -671,7 +691,7 @@ defmodule RetroHexChat.Scraper.Store do
     now = Keyword.get_lazy(opts, :now, &DateTime.utc_now/0)
     limit = Keyword.get(opts, :limit, @default_prune_limit)
 
-    query = prunable(idle_before(now), failure_before(now))
+    query = prunable(now)
     candidates = repo.one(from page in subquery(query), select: count(page.id))
     oldest = repo.one(from page in subquery(query), select: min(page.last_accessed_at))
 
@@ -716,17 +736,24 @@ defmodule RetroHexChat.Scraper.Store do
     end
   end
 
-  @spec idle_before(DateTime.t()) :: DateTime.t()
-  defp idle_before(now), do: DateTime.add(now, -@ready_idle_days * 24 * 60 * 60, :second)
+  @spec days_before(DateTime.t(), pos_integer()) :: DateTime.t()
+  defp days_before(now, days), do: DateTime.add(now, -days * 24 * 60 * 60, :second)
 
-  @spec failure_before(DateTime.t()) :: DateTime.t()
-  defp failure_before(now), do: DateTime.add(now, -@failure_grace_days * 24 * 60 * 60, :second)
+  # The feed window is the shorter one, so every idle row is inside the range
+  # the `last_accessed_at` index answers; the longer window is a filter on it.
+  # A row from before only the marker was kept still carries `feed_item`.
+  @spec prunable(DateTime.t()) :: Ecto.Query.t()
+  defp prunable(now) do
+    idle_before = days_before(now, @ready_idle_days)
+    feed_idle_before = days_before(now, @feed_idle_days)
+    failure_before = days_before(now, @failure_grace_days)
 
-  @spec prunable(DateTime.t(), DateTime.t()) :: Ecto.Query.t()
-  defp prunable(idle_before, failure_before) do
     from page in ScrapedPage,
       where:
-        (page.status == "ready" and page.last_accessed_at < ^idle_before) or
+        (page.status == "ready" and page.last_accessed_at < ^feed_idle_before and
+           (page.last_accessed_at < ^idle_before or
+              fragment("(?->>'origin') = 'feed'", page.raw_metadata) or
+              fragment("jsonb_exists(?, 'feed_item')", page.raw_metadata))) or
           (page.status != "ready" and page.expires_at < ^failure_before)
   end
 

@@ -55,7 +55,9 @@ defmodule RetroHexChat.Scraper.ImageCache do
 
     case Store.get_by_hash(url_hash) do
       %ScrapedPage{} = page -> thumbnail_response_for(page, expires_in)
-      _other -> {:error, :not_found}
+      # The prune forgot the page, and with it the thumbnail; a card in the
+      # channel's history still shows an image rather than a broken one.
+      _other -> {:ok, {:placeholder, "gone"}}
     end
   end
 

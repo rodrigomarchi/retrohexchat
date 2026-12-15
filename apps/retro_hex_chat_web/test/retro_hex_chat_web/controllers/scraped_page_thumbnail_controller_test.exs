@@ -45,6 +45,26 @@ defmodule RetroHexChatWeb.ScrapedPageThumbnailControllerTest do
     assert response(conn, 404) == ""
   end
 
+  # A card in a channel's history outlives its preview: the prune forgets idle
+  # pages and their thumbnails. The card keeps an image, not a broken icon.
+  test "serves the placeholder for a preview that is no longer kept", %{conn: conn} do
+    {:ok, page} =
+      Store.record_success("https://example.com/story", %{
+        title: "Story",
+        image_url: "https://cdn.example.com/story.jpg"
+      })
+
+    url_hash = page.url_hash
+    RetroHexChat.Repo.delete!(page)
+
+    conn = get(conn, ~p"/chat/scraped-pages/#{url_hash}/thumbnail")
+    body = response(conn, 200)
+
+    assert [content_type] = get_resp_header(conn, "content-type")
+    assert content_type =~ "image/svg+xml"
+    assert body =~ "Image unavailable"
+  end
+
   test "serves a lightweight placeholder while the thumbnail is pending", %{conn: conn} do
     {:ok, page} =
       Store.record_success("https://example.com/story", %{
