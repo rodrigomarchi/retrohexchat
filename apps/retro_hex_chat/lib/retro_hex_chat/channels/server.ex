@@ -1185,8 +1185,7 @@ defmodule RetroHexChat.Channels.Server do
              content,
              requested_format,
              type,
-             Keyword.get(opts, :reply_to_id),
-             attachment_ids,
+             opts,
              state
            ) do
       {final_content, content_format} =
@@ -1722,10 +1721,12 @@ defmodule RetroHexChat.Channels.Server do
          content,
          content_format,
          type,
-         reply_to_id,
-         attachment_ids,
+         opts,
          state
        ) do
+    reply_to_id = Keyword.get(opts, :reply_to_id)
+    attachment_ids = SendOptions.attachment_ids(opts)
+
     {final_content, persisted_content_format} =
       apply_content_mode_policy(content, content_format, state)
 
@@ -1735,6 +1736,7 @@ defmodule RetroHexChat.Channels.Server do
       content: final_content,
       content_format: persisted_content_format,
       type: to_string(type),
+      origin: SendOptions.origin(opts),
       allow_blank_content: attachment_ids != []
     }
 

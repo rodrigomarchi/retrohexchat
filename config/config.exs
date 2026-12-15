@@ -62,6 +62,7 @@ config :retro_hex_chat, Oban,
       {"@reboot", RetroHexChat.Jobs.ScrapedPagePruneWorker},
       {"@reboot", RetroHexChat.Jobs.BotGreetingPruneWorker},
       {"@reboot", RetroHexChat.Jobs.BotFeedSeenPruneWorker},
+      {"@reboot", RetroHexChat.Jobs.RSSMessagePruneWorker},
       # Every boot is a deploy or a restart: announce what the release changed.
       {"@reboot", RetroHexChat.Jobs.IndexNowWorker, args: %{"scope" => "deploy"}},
       {"@hourly", RetroHexChat.Jobs.ServerBanExpiryWorker},
@@ -79,6 +80,7 @@ config :retro_hex_chat, Oban,
       {"55 * * * *", RetroHexChat.Jobs.IgnoreExpiredCleanupWorker},
       {"5 4 * * *", RetroHexChat.Jobs.BotGreetingPruneWorker},
       {"20 4 * * *", RetroHexChat.Jobs.BotFeedSeenPruneWorker},
+      {"35 4 * * *", RetroHexChat.Jobs.RSSMessagePruneWorker},
       # Yesterday in each game's channel, once its day is complete.
       {"10 0 * * *", RetroHexChat.Jobs.GameDigestWorker},
       # Monday, after the digest: last week's challenge closes, this week's opens.

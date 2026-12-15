@@ -25,16 +25,26 @@ defmodule RetroHexChat.Chat.Message do
     content_format_constraint: :messages_content_format_check
   }
 
+  # Which producer wrote the line, when that decides how long it is kept. Only
+  # a feed bot's card carries one (`"rss"`); see `Chat.RSSMessages`.
+  @origins ~w(rss)
+
   schema "messages" do
     field :channel_name, :string
     field :author_nickname, :string
+    field :origin, :string
 
     MessageRules.written_fields()
   end
 
   # ex_dna:disable-for-lines:11 each schema hands its own @rules to MessageRules
   @spec changeset(t() | Ecto.Changeset.t(), map()) :: Ecto.Changeset.t()
-  def changeset(message, attrs), do: MessageRules.changeset(message, attrs, @rules)
+  def changeset(message, attrs) do
+    message
+    |> MessageRules.changeset(attrs, @rules)
+    |> Ecto.Changeset.cast(attrs, [:origin])
+    |> Ecto.Changeset.validate_inclusion(:origin, @origins)
+  end
 
   @spec reply_changeset(t() | Ecto.Changeset.t(), map()) :: Ecto.Changeset.t()
   def reply_changeset(message, attrs), do: MessageRules.reply_changeset(message, attrs, @rules)

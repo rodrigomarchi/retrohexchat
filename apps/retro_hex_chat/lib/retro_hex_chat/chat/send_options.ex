@@ -25,6 +25,10 @@ defmodule RetroHexChat.Chat.SendOptions do
     end
   end
 
+  @doc "What produced the message, when that decides how long it is kept; nil for most."
+  @spec origin(keyword()) :: String.t() | nil
+  def origin(opts), do: Keyword.get(opts, :origin)
+
   @doc "The attachments the message carries, without blanks."
   @spec attachment_ids(keyword()) :: [integer()]
   def attachment_ids(opts) do

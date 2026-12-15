@@ -555,7 +555,8 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
       %{
         delivery: "public",
         content: format_item(item, feed_title, metadata),
-        content_format: "markdown"
+        content_format: "markdown",
+        origin: "rss"
       }
     end)
   end

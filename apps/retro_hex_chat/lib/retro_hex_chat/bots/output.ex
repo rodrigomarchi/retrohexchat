@@ -114,9 +114,16 @@ defmodule RetroHexChat.Bots.Output do
 
   @spec output_message_opts(map()) :: keyword()
   defp output_message_opts(output) do
-    case Map.get(output, :content_format) || Map.get(output, "content_format") do
-      format when format in ~w(irc irc_art markdown plain) -> [content_format: format]
-      _ -> []
+    format_opts =
+      case Map.get(output, :content_format) || Map.get(output, "content_format") do
+        format when format in ~w(irc irc_art markdown plain) -> [content_format: format]
+        _ -> []
+      end
+
+    # A feed's card says so, and is kept only as long as `Chat.RSSMessages` allows.
+    case Map.get(output, :origin) || Map.get(output, "origin") do
+      "rss" -> [{:origin, "rss"} | format_opts]
+      _ -> format_opts
     end
   end
 

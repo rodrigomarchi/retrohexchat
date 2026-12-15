@@ -163,7 +163,9 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
 
     assert payload.content =~ "> Worker extracted this from standards metadata\\."
     assert payload.content =~ "[Read full story](<https://example.com/3>)"
-    assert %{type: "message", content_format: "markdown"} = ChatQueries.get_message(payload.id)
+
+    assert %{type: "message", content_format: "markdown", origin: "rss"} =
+             ChatQueries.get_message(payload.id)
 
     assert_enqueued(
       worker: RSSPollWorker,
