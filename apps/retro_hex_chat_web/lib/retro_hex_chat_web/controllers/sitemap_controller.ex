@@ -191,6 +191,19 @@ defmodule RetroHexChatWeb.SitemapController do
     ]
   end
 
+  @doc """
+  Builds the sitemaps now, if they are not built yet.
+
+  Building them takes seconds, and the first request after a deploy used to
+  pay for it — and every request that arrived while it ran built them again.
+  Called once at boot so no crawler waits.
+  """
+  @spec warm() :: :ok
+  def warm do
+    _ = sitemaps()
+    :ok
+  end
+
   defp sitemaps do
     case :persistent_term.get(@cache_key, nil) do
       nil ->

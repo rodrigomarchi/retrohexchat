@@ -17,6 +17,9 @@ config :retro_hex_chat_web, RetroHexChatWeb.Endpoint,
 
 config :retro_hex_chat, :index_now, enabled: true
 
+# Build what crawlers ask for (the sitemaps) at boot, not on their first request.
+config :retro_hex_chat_web, :warm_caches_on_boot, true
+
 # Do not print debug messages in production
 config :logger, level: :info
 
