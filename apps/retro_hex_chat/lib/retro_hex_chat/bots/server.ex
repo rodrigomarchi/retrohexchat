@@ -20,6 +20,12 @@ defmodule RetroHexChat.Bots.Server do
 
   @pubsub RetroHexChat.PubSub
 
+  # Most bots sit idle between a room's messages and a feed's polls, and an idle
+  # process keeps whatever heap its last burst grew. Hibernating after a quiet
+  # spell gives that memory back; a bot in a busy room never goes quiet long
+  # enough to pay the wake-up. `:bot_hibernate_after_ms` overrides it.
+  @hibernate_after_ms 15_000
+
   # Dispatch halts at the first capability that answers, so the order decides who
   # wins — and a map has no order worth relying on. Two bots with the same
   # capabilities but different key sets iterated differently, which is why a bot
@@ -68,7 +74,11 @@ defmodule RetroHexChat.Bots.Server do
 
   @spec start_link(map()) :: GenServer.on_start()
   def start_link(bot_data) do
-    GenServer.start_link(__MODULE__, bot_data, name: Registry.via_tuple(bot_data.nickname))
+    GenServer.start_link(__MODULE__, bot_data,
+      name: Registry.via_tuple(bot_data.nickname),
+      hibernate_after:
+        Application.get_env(:retro_hex_chat, :bot_hibernate_after_ms, @hibernate_after_ms)
+    )
   end
 
   @spec get_state(String.t()) :: {:ok, map()} | {:error, :not_found}
@@ -844,7 +854,8 @@ defmodule RetroHexChat.Bots.Server do
 
   @spec build_initial_state(map()) :: state()
   defp build_initial_state(bot_data) do
-    # Always reload from DB to recover from crashes (supervisor restarts with original data)
+    # Always read from the database: the start data names the bot and nothing
+    # more, and a restart must come back with what was changed since.
     {capabilities, channels, custom_commands} = reload_from_db(bot_data)
     capability_states = init_capability_states(capabilities)
 
@@ -872,7 +883,7 @@ defmodule RetroHexChat.Bots.Server do
       nil ->
         # Bot not in DB (e.g., test scenarios) — use provided data
         {
-          build_capabilities(bot_data.capabilities || %{}),
+          build_capabilities(bot_data[:capabilities] || %{}),
           build_channels(bot_data[:channel_configs] || []),
           build_custom_commands(bot_data[:custom_commands] || [])
         }

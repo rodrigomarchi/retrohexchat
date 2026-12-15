@@ -15,6 +15,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   alias RetroHexChat.Bots.Capabilities.RSS.FeedParser
   alias RetroHexChat.Bots.Capabilities.RSS.Fetcher
   alias RetroHexChat.Bots.Capabilities.RSS.Scheduler
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.Capability
   alias RetroHexChat.Bots.Feeds
   alias RetroHexChat.Bots.Policy
@@ -33,17 +34,12 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   @spec description() :: String.t()
   def description, do: dgettext("bots", "RSS feed reader that posts updates to channels")
 
-  # The feed list and, inside it, the record of what has already been seen.
-  # Both have to outlive a deploy: without the first the bot forgets its feeds,
-  # without the second it greets the restart by republishing the feed page.
+  # The feed list has to outlive a deploy, or the bot forgets its feeds. What
+  # each feed has already shown outlives it too, in `RSS.SeenItems`.
   @impl true
   @spec durable_keys() :: [atom()]
   def durable_keys, do: [:feeds]
 
-  # How many item identities to remember per feed. Comfortably more than the
-  # feeds' windows, so an item cannot rotate out of memory while still on the
-  # page and come back as news.
-  @seen_limit 10_000
   @parse_timeout_ms 20_000
 
   # How many items one poll announces. A feed page is not a burst budget: a
@@ -74,17 +70,10 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
     }
   end
 
-  # Feeds stored before the seen-set existed carry a single `last_seen_link`.
-  # Seeding from it keeps that one item from being announced twice.
+  # A list of seen items a previous release kept inside the feed is never held
+  # here: it belongs to `RSS.SeenItems`, which takes it on the feed's next poll.
   @spec normalize_feed(map()) :: map()
   defp normalize_feed(feed) do
-    seen =
-      case {Map.get(feed, "seen"), Map.get(feed, "last_seen_link")} do
-        {seen, _} when is_list(seen) -> seen
-        {_, link} when is_binary(link) -> [link]
-        _ -> []
-      end
-
     Map.merge(
       %{
         "etag" => nil,
@@ -93,7 +82,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
         "last_error" => nil,
         "last_polled_at" => nil
       },
-      Map.put(feed, "seen", seen)
+      Map.drop(feed, ["seen", "last_seen_link"])
     )
   end
 
@@ -140,7 +129,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
         if_admin(ctx, fn -> handle_remove(String.trim(id), state, ctx) end)
 
       {:rss, "check " <> id} ->
-        if_admin(ctx, fn -> handle_check(String.trim(id), state, config, ctx.channel) end)
+        if_admin(ctx, fn -> handle_check(String.trim(id), state, config, ctx) end)
 
       # A subcommand this capability does not have, or none at all.
       _other ->
@@ -167,7 +156,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   @spec handle_timer(term(), map(), RetroHexChat.Bots.Capability.bot_context()) ::
           {RetroHexChat.Bots.Capability.capability_result(), map()}
   def handle_timer(%{type: :poll, feed_id: feed_id}, state, ctx) do
-    poll_feed(feed_id, state, ctx.config)
+    poll_feed(feed_id, state, ctx.config, ctx.bot_id)
   end
 
   def handle_timer(_payload, state, _ctx), do: {:ignore, state}
@@ -269,19 +258,20 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
     if find_feed(state.feeds, id) do
       new_feeds = Enum.reject(state.feeds, &(&1["id"] == id))
       Scheduler.cancel_poll(Map.get(ctx, :bot_id), id)
+      SeenItems.forget(Map.get(ctx, :bot_id), id)
       {:reply, dgettext("bots", "Feed '%{id}' removed.", id: id), %{state | feeds: new_feeds}}
     else
       {:reply, dgettext("bots", "Feed '%{id}' not found.", id: id)}
     end
   end
 
-  @spec handle_check(String.t(), map(), map(), String.t()) ::
+  @spec handle_check(String.t(), map(), map(), map()) ::
           RetroHexChat.Bots.Capability.capability_result()
   # A forced check is a poll that happens now, so it must publish what it finds.
   # Reporting "new items found" and dropping the headlines marked them as seen
   # without anyone having seen them — the news was consumed and could never
   # arrive, not even on the next scheduled poll.
-  defp handle_check(id, state, config, channel) do
+  defp handle_check(id, state, config, %{channel: channel} = ctx) do
     case find_feed(state.feeds, id) do
       nil ->
         {:reply, dgettext("bots", "Feed '%{id}' not found.", id: id)}
@@ -296,7 +286,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
          )}
 
       _feed ->
-        case poll_feed(id, state, config) do
+        case poll_feed(id, state, config, ctx.bot_id) do
           {{:multi_output, outputs}, new_state} ->
             {:multi_output, outputs, new_state}
 
@@ -309,16 +299,16 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
 
   # ── Polling ──
 
-  @spec poll_feed(String.t(), map(), map()) ::
+  @spec poll_feed(String.t(), map(), map(), integer()) ::
           {RetroHexChat.Bots.Capability.capability_result(), map()}
-  def poll_feed(feed_id, state, config) do
+  def poll_feed(feed_id, state, config, bot_id) do
     case find_feed(state.feeds, feed_id) do
       nil ->
         {:ignore, state}
 
       feed ->
         decoded = feed |> fetch_feed() |> decode_fetch_result(feed)
-        {planned, new_state} = apply_decoded_result(feed, decoded, state, config)
+        {planned, new_state} = apply_decoded_result(feed, decoded, state, config, bot_id)
         {format_planned_result(planned), new_state}
     end
   end
@@ -346,18 +336,26 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
     {:error, describe_error(reason)}
   end
 
-  @spec apply_decoded_result(map(), decoded_feed_result(), map(), map()) ::
+  @doc """
+  What a poll's result means for the feed: the items to announce, and the
+  feed's state after it. Records in `RSS.SeenItems` what the page showed.
+  """
+  @spec apply_decoded_result(map(), decoded_feed_result(), map(), map(), integer()) ::
           {planned_result(), map()}
-  def apply_decoded_result(feed, {:ok, feed_info, headers}, state, config) do
+  def apply_decoded_result(feed, {:ok, feed_info, headers}, state, config, bot_id) do
     max_items = Map.get(config, "max_items_per_poll", @default_max_items_per_poll)
-    publish(feed, feed_info, headers, state, max_items)
+    publish(feed, feed_info, headers, state, max_items, bot_id)
   end
 
-  def apply_decoded_result(feed, {:not_modified}, state, _config) do
+  # No page to look at, so nothing on it can be said to have gone: the feed
+  # keeps everything it remembers, however long it stays quiet or down.
+  def apply_decoded_result(feed, {:not_modified}, state, _config, bot_id) do
+    SeenItems.renew_feed(bot_id, feed["id"])
     {:ignore, note_poll(state, feed, nil)}
   end
 
-  def apply_decoded_result(feed, {:error, reason}, state, _config) do
+  def apply_decoded_result(feed, {:error, reason}, state, _config, bot_id) do
+    SeenItems.renew_feed(bot_id, feed["id"])
     {:ignore, note_poll(state, feed, reason)}
   end
 
@@ -379,21 +377,25 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
     end
   end
 
-  @spec publish(map(), FeedParser.feed_info(), map(), map(), integer()) ::
+  @spec publish(map(), FeedParser.feed_info(), map(), map(), integer(), integer()) ::
           {planned_result(), map()}
-  defp publish(feed, feed_info, headers, state, max_items) do
-    seen = feed["seen"] || []
-    {to_post, identities_to_remember} = plan_publication(seen, feed_info.items, max_items)
+  defp publish(feed, feed_info, headers, state, max_items, bot_id) do
+    page = Enum.map(feed_info.items, &identity/1)
+    seen = SeenItems.known(bot_id, feed["id"], page)
+    {to_post, posted} = plan_publication(seen, feed_info.items, max_items)
     pending = pending_count(seen, feed_info.items, length(to_post))
+
+    # What is still on the page is renewed, and the batch joins it. What the
+    # ceiling left out stays unseen, so the next poll takes it.
+    still_on_page = page |> Enum.filter(&MapSet.member?(seen, &1)) |> Enum.reverse()
+    SeenItems.remember(bot_id, feed["id"], still_on_page ++ posted)
 
     updated =
       feed
       |> Map.put("title", feed_info.title || feed["title"])
       |> Map.put("etag", headers[:etag])
       |> Map.put("last_modified", headers[:last_modified])
-      # Only the batch, never the page: what is left stays unseen so the next
-      # poll takes it. `pending` is what tells the worker to come back soon.
-      |> Map.put("seen", Enum.take(identities_to_remember ++ seen, @seen_limit))
+      # `pending` is what tells the worker to come back soon.
       |> Map.put("pending", pending)
       |> Map.put("last_polled_at", DateTime.utc_now() |> DateTime.to_iso8601())
       |> Map.put("last_error", nil)
@@ -430,7 +432,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
 
   Returns `{items_to_post, identities_to_remember}`, oldest first.
   """
-  @spec plan_publication([String.t()], [FeedParser.feed_item()], pos_integer()) ::
+  @spec plan_publication(Enumerable.t(String.t()), [FeedParser.feed_item()], pos_integer()) ::
           {[FeedParser.feed_item()], [String.t()]}
   def plan_publication(seen, items, max_items) do
     batch =
@@ -449,7 +451,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS do
   waiting out its whole interval, so "publish everything" stays true without
   publishing everything at once.
   """
-  @spec pending_count([String.t()], [FeedParser.feed_item()], non_neg_integer()) ::
+  @spec pending_count(Enumerable.t(String.t()), [FeedParser.feed_item()], non_neg_integer()) ::
           non_neg_integer()
   def pending_count(seen, items, published_count) do
     unseen = Enum.count(items, &(identity(&1) not in seen))

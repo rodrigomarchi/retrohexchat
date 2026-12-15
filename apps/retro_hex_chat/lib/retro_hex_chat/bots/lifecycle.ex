@@ -184,9 +184,11 @@ defmodule RetroHexChat.Bots.Lifecycle do
   end
 
   @spec runtime_data(Bot.t()) :: map()
+  # Only what names the bot. The supervisor keeps this for the life of the
+  # process, to restart it with, and the process reads its capabilities,
+  # channels and commands from the database on every start — so a copy of them
+  # here would be memory held only to go stale.
   defp runtime_data(%Bot{} = bot) do
-    bot = Queries.preload_associations(bot)
-
     %{
       id: bot.id,
       name: bot.name,
@@ -194,10 +196,7 @@ defmodule RetroHexChat.Bots.Lifecycle do
       command_prefix: bot.command_prefix,
       created_by: bot.created_by,
       enabled: bot.enabled,
-      cooldown_ms: bot.cooldown_ms,
-      capabilities: bot.capabilities,
-      channel_configs: bot.channel_configs,
-      custom_commands: bot.custom_commands
+      cooldown_ms: bot.cooldown_ms
     }
   end
 

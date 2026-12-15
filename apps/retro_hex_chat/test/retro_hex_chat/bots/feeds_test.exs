@@ -3,6 +3,7 @@ defmodule RetroHexChat.Bots.FeedsTest do
 
   @moduletag :integration
 
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.{Feeds, Queries, Registry, Supervisor}
   alias RetroHexChat.Jobs.RSSPollWorker
 
@@ -34,7 +35,9 @@ defmodule RetroHexChat.Bots.FeedsTest do
     test "a new feed starts with no memory, so its first poll can publish the current page" do
       {:ok, updated} = Feeds.add(bot(), @public, "#news")
 
-      assert [%{"seen" => [], "last_polled_at" => nil}] = Feeds.list(updated)
+      assert [%{"id" => id, "last_polled_at" => nil} = feed] = Feeds.list(updated)
+      refute Map.has_key?(feed, "seen"), "what a feed showed lives in its own table"
+      refute SeenItems.any?(updated.id, id)
     end
 
     test "names the channel even when the hash is left off" do
@@ -90,6 +93,15 @@ defmodule RetroHexChat.Bots.FeedsTest do
       assert {:ok, updated} = Feeds.remove(with_feed, id)
       assert Feeds.list(updated) == []
       assert Feeds.list(Queries.get_bot(updated.id)) == []
+    end
+
+    test "forgets what the feed showed" do
+      {:ok, with_feed} = Feeds.add(bot(), @public, "#news")
+      [%{"id" => id}] = Feeds.list(with_feed)
+      :ok = SeenItems.remember(with_feed.id, id, ["urn:1"])
+
+      {:ok, _} = Feeds.remove(with_feed, id)
+      refute SeenItems.any?(with_feed.id, id)
     end
 
     test "says so when there is nothing to remove" do

@@ -37,6 +37,20 @@ defmodule RetroHexChat.Bots.BotLifecycleTest do
     :ok
   end
 
+  defp hibernating?(pid),
+    do:
+      Process.info(pid, :current_function) ==
+        {:current_function, {:gen_server, :loop_hibernate, 4}}
+
+  # Bounded: hibernation is a timer inside the process, with nothing to await.
+  defp eventually(check, tries \\ 40) do
+    cond do
+      check.() -> true
+      tries == 0 -> false
+      true -> Process.sleep(25) == :ok and eventually(check, tries - 1)
+    end
+  end
+
   defp start_bot(bot, overrides \\ %{}) do
     bot_data =
       Map.merge(
@@ -94,6 +108,53 @@ defmodule RetroHexChat.Bots.BotLifecycleTest do
 
       assert :ok = Lifecycle.restart_if_running(bot)
       assert {:ok, _pid} = Registry.lookup(bot.nickname)
+    end
+
+    # The supervisor keeps a child's start data for as long as the bot lives.
+    # Anything more than the bot's name there is memory held only to go stale:
+    # the process reads the rest from the database on every start.
+    test "the supervisor keeps only what names the bot, which still loads everything" do
+      {:ok, bot} =
+        Lifecycle.create(%{
+          name: "LcLean",
+          nickname: "LcLean",
+          created_by: "admin",
+          capabilities: @base_caps
+        })
+
+      {:ok, _} = Queries.add_channel_config(bot.id, "#lean")
+
+      {:ok, _} =
+        Queries.add_custom_command(bot.id, %{trigger: "hi", response: "hey", added_by: "admin"})
+
+      assert :ok = Lifecycle.restart_if_running(bot)
+      {:ok, pid} = Registry.lookup(bot.nickname)
+
+      %{children: children} = :sys.get_state(Supervisor)
+      {{Server, :start_link, [start_data]}, _, _, _, _} = Map.fetch!(children, pid)
+
+      assert Map.keys(start_data) |> Enum.sort() ==
+               ~w(command_prefix cooldown_ms created_by enabled id name nickname)a
+
+      state = :sys.get_state(pid)
+      assert Map.has_key?(state.channels, "#lean")
+      assert Map.has_key?(state.custom_commands, "hi")
+      assert Enum.any?(state.capabilities, &match?({:dice, _, _}, &1))
+    end
+
+    test "an idle bot hibernates, giving its heap back" do
+      Application.put_env(:retro_hex_chat, :bot_hibernate_after_ms, 50)
+      on_exit(fn -> Application.delete_env(:retro_hex_chat, :bot_hibernate_after_ms) end)
+
+      {:ok, bot} =
+        Lifecycle.create(%{name: "LcSleepy", nickname: "LcSleepy", created_by: "admin"})
+
+      {:ok, pid} = Registry.lookup(bot.nickname)
+      assert eventually(fn -> hibernating?(pid) end), "an idle bot should hibernate"
+
+      # A call wakes it, answers, and it goes back to sleep.
+      assert %{nickname: "LcSleepy"} = :sys.get_state(pid)
+      assert eventually(fn -> hibernating?(pid) end)
     end
 
     test "if_running/2 only calls through for a running bot" do

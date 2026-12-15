@@ -3,6 +3,8 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
 
   @moduletag :integration
 
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItem
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.Queries, as: BotQueries
   alias RetroHexChat.Bots.Supervisor, as: BotSupervisor
   alias RetroHexChat.Channels
@@ -136,10 +138,13 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
 
     stored = BotQueries.get_bot(bot.id)
 
-    [%{"seen" => seen, "etag" => "\"one\"", "last_error" => nil}] =
+    [%{"etag" => "\"one\"", "last_error" => nil} = stored_feed] =
       get_in(stored.capabilities, ["rss", "feeds"])
 
-    assert Enum.sort(seen) == ["urn:worker:1", "urn:worker:2"]
+    refute Map.has_key?(stored_feed, "seen"), "what was seen lives in its own table"
+
+    assert SeenItems.known(bot.id, "f1", ["urn:worker:1", "urn:worker:2"]) ==
+             MapSet.new(["urn:worker:1", "urn:worker:2"])
 
     assert :ok = perform("f1")
     assert [payload] = bot_messages()
@@ -374,6 +379,64 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
       )
 
     assert sibling_after == sibling_before
+  end
+
+  # A release before the table kept each feed's list inside the config. The
+  # first poll of the new code moves it, under the bot's lock, and announces
+  # nothing that list already held.
+  test "a list kept in the config by a previous release is moved, not replayed" do
+    feed = %{
+      "id" => "f1",
+      "url" => @url,
+      "channel" => @channel,
+      "seen" => ["urn:worker:2", "urn:worker:1"]
+    }
+
+    ScriptedFetcher.script([
+      {:ok, feed_page([{3, "Third"}, {2, "Second"}, {1, "First"}]),
+       %{etag: nil, last_modified: nil}}
+    ])
+
+    bot = create_and_start_bot(feed)
+
+    assert :ok = perform("f1")
+    assert [payload] = bot_messages()
+    assert payload.content =~ "example.com/3"
+
+    [stored_feed] = get_in(BotQueries.get_bot(bot.id).capabilities, ["rss", "feeds"])
+    refute Map.has_key?(stored_feed, "seen")
+    assert SeenItems.count(bot.id, "f1") == 3
+  end
+
+  # What keeps the daily sweep safe: an item still on the page is renewed by
+  # every poll, and a feed that sends no page keeps everything it knows.
+  test "a poll renews what is still on the page, a 304 renews the whole feed" do
+    feed = %{"id" => "f1", "url" => @url, "channel" => @channel}
+    page = feed_page([{2, "Second"}, {1, "First"}])
+
+    ScriptedFetcher.script([
+      {:ok, page, %{etag: nil, last_modified: nil}},
+      {:ok, page, %{etag: nil, last_modified: nil}},
+      {:not_modified}
+    ])
+
+    bot = create_and_start_bot(feed)
+    assert :ok = perform("f1")
+    _ = bot_messages()
+
+    age_seen(bot.id, 31)
+    assert :ok = perform("f1")
+    assert bot_messages() == []
+    assert %{expired: 0} = SeenItems.prune()
+
+    age_seen(bot.id, 31)
+    assert :ok = perform("f1")
+    assert %{expired: 0, remaining: 2} = SeenItems.prune()
+  end
+
+  defp age_seen(bot_id, days) do
+    then = DateTime.add(DateTime.utc_now(), -days * 86_400, :second)
+    Repo.update_all(from(s in SeenItem, where: s.bot_id == ^bot_id), set: [seen_at: then])
   end
 
   @spec create_and_start_bot(map() | [map()]) :: RetroHexChat.Bots.Bot.t()

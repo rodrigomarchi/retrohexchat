@@ -12,6 +12,7 @@ defmodule RetroHexChat.Bots.Feeds do
 
   alias RetroHexChat.Bots.Capabilities.RSS
   alias RetroHexChat.Bots.Capabilities.RSS.Scheduler
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.{Lifecycle, Queries}
   alias RetroHexChat.Channels.Name
   alias RetroHexChat.Net.URLGuard
@@ -31,7 +32,7 @@ defmodule RetroHexChat.Bots.Feeds do
   @doc """
   Adds a feed, refusing an address the server should not be fetching.
 
-  A newly added feed carries no memory of what it has seen, so its first poll
+  A newly added feed has no record in `RSS.SeenItems`, so its first poll
   publishes the current page, records it, and then announces only what appears
   afterwards.
   """
@@ -80,7 +81,6 @@ defmodule RetroHexChat.Bots.Feeds do
          "url" => url,
          "channel" => channel,
          "title" => nil,
-         "seen" => [],
          "etag" => nil,
          "last_modified" => nil,
          "last_polled_at" => nil,
@@ -93,7 +93,7 @@ defmodule RetroHexChat.Bots.Feeds do
   @spec max_feeds(map()) :: pos_integer()
   def max_feeds(config), do: Map.get(config, "max_feeds") || RSS.default_config()["max_feeds"]
 
-  @doc "Removes a feed by id. Its poll stops with it."
+  @doc "Removes a feed by id. Its poll and its record of what it showed go with it."
   @spec remove(map(), String.t()) :: {:ok, map()} | {:error, String.t()}
   def remove(bot, feed_id) do
     feeds = list(bot)
@@ -101,6 +101,7 @@ defmodule RetroHexChat.Bots.Feeds do
     if Enum.any?(feeds, &(&1["id"] == feed_id)) do
       with {:ok, updated} <- write(bot, Enum.reject(feeds, &(&1["id"] == feed_id))) do
         Scheduler.cancel_poll(updated.id, feed_id)
+        SeenItems.forget(updated.id, feed_id)
         {:ok, updated}
       end
     else

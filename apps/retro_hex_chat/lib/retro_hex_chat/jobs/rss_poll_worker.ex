@@ -21,6 +21,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
   alias RetroHexChat.Bots.Bot
   alias RetroHexChat.Bots.Capabilities.RSS
   alias RetroHexChat.Bots.Capabilities.RSS.Scheduler
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.Output
   alias RetroHexChat.Bots.Queries
   alias RetroHexChat.Bots.Server
@@ -112,10 +113,14 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
           {:ok, map()} | {:cancel, String.t()} | {:error, term()}
   defp apply_under_lock(bot, feed_id, decoded) do
     with {:ok, rss_config} <- BotCapability.enabled_config(bot, @rss_capability),
+         # Under the bot's lock, before anything reads what was seen: a list a
+         # previous release kept in the config moves to its table first.
+         rss_config = SeenItems.absorb_legacy_config(bot.id, rss_config),
          {:ok, feed} <- find_feed(rss_config, feed_id) do
+      first_sight? = not SeenItems.any?(bot.id, feed_id)
       state = RSS.init_state(rss_config)
-      {planned, new_state} = RSS.apply_decoded_result(feed, decoded, state, rss_config)
-      summary = poll_summary(feed, decoded, planned, new_state)
+      {planned, new_state} = RSS.apply_decoded_result(feed, decoded, state, rss_config, bot.id)
+      summary = poll_summary(bot.id, feed, decoded, planned, new_state, first_sight?)
 
       case persist_rss_state(bot, rss_config, new_state) do
         {:ok, updated_bot} ->
@@ -257,11 +262,18 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
 
   defp job_max_attempts(_job), do: @max_http_attempts
 
-  @spec poll_summary(map(), RSS.decoded_feed_result(), RSS.planned_result(), map()) :: map()
-  defp poll_summary(feed, decoded, planned, new_state) do
+  @spec poll_summary(
+          integer(),
+          map(),
+          RSS.decoded_feed_result(),
+          RSS.planned_result(),
+          map(),
+          boolean()
+        ) :: map()
+  defp poll_summary(bot_id, feed, decoded, planned, new_state, first_sight?) do
     published_count = published_count(planned)
     source_item_count = decoded_item_count(decoded)
-    status = poll_status(feed, decoded, published_count, source_item_count)
+    status = poll_status(first_sight?, decoded, published_count, source_item_count)
     updated_feed = Enum.find(new_state.feeds, &(&1["id"] == feed["id"])) || feed
 
     %{
@@ -270,26 +282,27 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
       poll_status: status,
       source_item_count: source_item_count,
       published_count: published_count,
-      seen_count: length(updated_feed["seen"] || []),
+      seen_count: SeenItems.count(bot_id, feed["id"]),
       pending_count: updated_feed["pending"] || 0,
       next_poll_ms: new_state.poll_interval_ms,
       last_error: updated_feed["last_error"]
     }
   end
 
-  @spec poll_status(map(), RSS.decoded_feed_result(), non_neg_integer(), non_neg_integer()) ::
+  @spec poll_status(boolean(), RSS.decoded_feed_result(), non_neg_integer(), non_neg_integer()) ::
           String.t()
-  defp poll_status(_feed, {:error, _reason}, _published_count, _source_item_count),
+  defp poll_status(_first_sight?, {:error, _reason}, _published_count, _source_item_count),
     do: "feed_error"
 
-  defp poll_status(_feed, {:not_modified}, _published_count, _source_item_count),
+  defp poll_status(_first_sight?, {:not_modified}, _published_count, _source_item_count),
     do: "not_modified"
 
-  defp poll_status(_feed, _decoded, published_count, _source_item_count) when published_count > 0,
-    do: "published"
+  defp poll_status(_first_sight?, _decoded, published_count, _source_item_count)
+       when published_count > 0,
+       do: "published"
 
-  defp poll_status(feed, _decoded, _published_count, source_item_count) do
-    if (feed["seen"] || []) == [] and source_item_count > 0 do
+  defp poll_status(first_sight?, _decoded, _published_count, source_item_count) do
+    if first_sight? and source_item_count > 0 do
       "seeded_baseline"
     else
       "no_new_items"

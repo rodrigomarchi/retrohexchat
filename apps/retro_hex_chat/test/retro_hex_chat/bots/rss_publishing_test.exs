@@ -13,6 +13,7 @@ defmodule RetroHexChat.Bots.RSSPublishingTest do
 
   @moduletag :integration
 
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.{Queries, Supervisor}
   alias RetroHexChat.Channels
   alias RetroHexChat.Scraper.Store
@@ -127,6 +128,8 @@ defmodule RetroHexChat.Bots.RSSPublishingTest do
     """
   end
 
+  # A feed's "seen" here is what it has already shown, newest first; it is
+  # recorded where the bot reads it, not stored in the config.
   defp start_bot(feeds) do
     {:ok, bot} =
       Queries.create_bot(%{
@@ -134,9 +137,17 @@ defmodule RetroHexChat.Bots.RSSPublishingTest do
         nickname: "WireBot",
         created_by: "admin",
         capabilities: %{
-          "rss" => %{"enabled" => true, "feeds" => feeds, "max_items_per_poll" => 1000}
+          "rss" => %{
+            "enabled" => true,
+            "feeds" => Enum.map(feeds, &Map.delete(&1, "seen")),
+            "max_items_per_poll" => 1000
+          }
         }
       })
+
+    Enum.each(feeds, fn feed ->
+      :ok = SeenItems.remember(bot.id, feed["id"], Enum.reverse(feed["seen"] || []))
+    end)
 
     {:ok, _} = Queries.add_channel_config(bot.id, @channel)
 
@@ -222,7 +233,7 @@ defmodule RetroHexChat.Bots.RSSPublishingTest do
   test "the first poll publishes the current page and learns it" do
     # Listed newest first, so item 3 is the newest.
     ScriptedFetcher.script([feed_page([{3, "Newest story"}, {2, "Middle"}, {1, "Oldest"}])])
-    {_bot, pid} = start_bot(@unseen)
+    {bot, pid} = start_bot(@unseen)
 
     poll(pid)
     lines = headlines()
@@ -233,7 +244,11 @@ defmodule RetroHexChat.Bots.RSSPublishingTest do
     assert Enum.at(lines, 2) =~ "Newest story"
 
     %{feeds: [feed]} = :sys.get_state(pid).capability_states[:rss]
-    assert Enum.sort(feed["seen"]) == ["urn:wire:1", "urn:wire:2", "urn:wire:3"]
+
+    assert SeenItems.known(bot.id, "f1", ["urn:wire:1", "urn:wire:2", "urn:wire:3"]) ==
+             MapSet.new(["urn:wire:1", "urn:wire:2", "urn:wire:3"])
+
+    refute Map.has_key?(feed, "seen")
     assert feed["title"] == "The Wire"
     assert feed["last_polled_at"]
     refute feed["last_error"]

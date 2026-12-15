@@ -16,6 +16,7 @@ defmodule RetroHexChat.Bots.RSSHTTPTest do
   @moduletag :integration
 
   alias RetroHexChat.Bots.Capabilities.RSS.Fetcher
+  alias RetroHexChat.Bots.Capabilities.RSS.SeenItems
   alias RetroHexChat.Bots.{Queries, Supervisor}
   alias RetroHexChat.Channels
 
@@ -118,7 +119,7 @@ defmodule RetroHexChat.Bots.RSSHTTPTest do
   end
 
   defp start_bot(url, seen) do
-    feeds = [%{"id" => "f1", "url" => url, "channel" => @channel, "seen" => seen}]
+    feeds = [%{"id" => "f1", "url" => url, "channel" => @channel}]
 
     {:ok, bot} =
       Queries.create_bot(%{
@@ -127,6 +128,8 @@ defmodule RetroHexChat.Bots.RSSHTTPTest do
         created_by: "admin",
         capabilities: %{"rss" => %{"enabled" => true, "feeds" => feeds}}
       })
+
+    :ok = SeenItems.remember(bot.id, "f1", seen)
 
     {:ok, _} = Queries.add_channel_config(bot.id, @channel)
 
@@ -200,7 +203,11 @@ defmodule RetroHexChat.Bots.RSSHTTPTest do
       assert length(headlines()) == 2
 
       %{feeds: [feed]} = :sys.get_state(pid).capability_states[:rss]
-      assert length(feed["seen"]) == 2, "it should have learned the page it just read"
+
+      assert SeenItems.count(:sys.get_state(pid).bot_id, "f1") == 2,
+             "it should have learned the page it just read"
+
+      refute Map.has_key?(feed, "seen")
       assert feed["title"] == "Notícias — the wire"
       assert feed["etag"] == "\"wire-1\"", "the etag is what makes the next poll cheap"
       refute feed["last_error"]

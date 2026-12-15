@@ -317,35 +317,25 @@ defmodule RetroHexChat.Bots.Capabilities.RSSTest do
       assert to_post == []
     end
 
-    test "the memory survives being rebuilt from stored config" do
+    test "takes the set of what a feed has shown" do
       {_, seen} = RSS.plan_publication([], page([2, 1]), 5)
+      {to_post, _} = RSS.plan_publication(MapSet.new(seen), page([3, 2, 1]), 5)
 
-      stored = %{
-        "feeds" => [%{"id" => "f1", "url" => "https://e/f", "channel" => "#n", "seen" => seen}]
-      }
-
-      [restored] = RSS.init_state(stored).feeds
-
-      {to_post, _} = RSS.plan_publication(restored["seen"], page([2, 1]), 5)
-
-      assert to_post == [], "a restart must not replay the feed into the channel"
+      assert Enum.map(to_post, & &1.title) == ["Item 3"]
+      assert RSS.pending_count(MapSet.new(seen), page([3, 2, 1]), 1) == 0
     end
 
-    test "a feed stored before the seen-set existed keeps its last item quiet" do
-      [feed] =
+    test "a list a previous release kept in the config is not held in memory" do
+      [feed, older] =
         RSS.init_state(%{
           "feeds" => [
-            %{
-              "id" => "f1",
-              "url" => "https://e/f",
-              "channel" => "#n",
-              "last_seen_link" => "https://example.com/2"
-            }
+            %{"id" => "f1", "url" => "https://e/f", "channel" => "#n", "seen" => ["u1"]},
+            %{"id" => "f2", "url" => "https://e/g", "channel" => "#n", "last_seen_link" => "u2"}
           ]
         }).feeds
 
-      {to_post, _} = RSS.plan_publication(feed["seen"], page([2]), 5)
-      assert to_post == []
+      refute Map.has_key?(feed, "seen")
+      refute Map.has_key?(older, "last_seen_link")
     end
   end
 
