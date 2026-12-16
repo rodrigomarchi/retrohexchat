@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **317 spec files** under `e2e/tests/`.
-- **931 Playwright `test()` cases**.
-- **877 documented flows**, 876 done, 1 not done.
+- **318 spec files** under `e2e/tests/`.
+- **937 Playwright `test()` cases**.
+- **883 documented flows**, 882 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1144,6 +1144,12 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC146 | SaysWho on the PC: SAYSWHO, Space past the opening; the four blocks light a sequence and the arrow keys answer it | `tests/dos-puzzles.spec.ts` | done |
 | AC147 | On a phone, GNU Chess by its own keyboard: gnuchess, 1 and e2e4 typed after a tap on the PC's screen, and the computer answers | `tests/dos-puzzles.spec.ts` | done |
 | AC148 | Hex Paint's and ASCII Art's Help > About and Hex Radio's ? key open the program's sheet in a window over the chat: what it is, a picture, what else it does and its help topics, the same sheet its public page shows | `tests/accessories.spec.ts` | done |
+| AC149 | The ReactOS PC opens at its desktop; a click on Start opens its menu, Programs then a click on Games opens the games, and Solitaire opens dealt; Alt+F4 closes it and its button leaves the taskbar | `tests/reactos-pc.spec.ts` | done |
+| AC150 | The ReactOS PC's games: a click on Solitaire's deck turns a card, and a click on WineMine's field uncovers squares | `tests/reactos-pc.spec.ts` | done |
+| AC151 | The ReactOS PC's accessories from the Run box (Win+R): a drag in Paint draws a line, text typed in WordPad appears on its page, and 12*12= typed in the Calculator shows its answer | `tests/reactos-pc.spec.ts` | done |
+| AC152 | The ReactOS PC's system: VER typed in the Command Prompt prints ReactOS's version, a double-click on My Computer opens its window, and the page's Ctrl+Alt+Del button opens the Task Manager | `tests/reactos-pc.spec.ts` | done |
+| AC153 | The ReactOS PC's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back | `tests/reactos-pc.spec.ts` | done |
+| AC154 | Restart on the ReactOS PC's page asks once, and a second click brings back the desktop as it was saved, with no program open | `tests/reactos-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
