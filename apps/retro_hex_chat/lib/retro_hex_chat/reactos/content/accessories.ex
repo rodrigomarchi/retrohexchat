@@ -18,7 +18,7 @@ defmodule RetroHexChat.Reactos.Content.Accessories do
         about: [
           dgettext(
             "reactos",
-            "The drawing program of the era: pick a tool on the left and a colour at the bottom, then draw with the mouse. Lines, rectangles, ellipses, text, the spray can and the bucket fill are all there."
+            "The drawing program of the era: pick a tool on the left and a colour at the top, then draw with the mouse. Lines, rectangles, ellipses, text, the spray can and the bucket fill are all there."
           ),
           dgettext("reactos", "ReactOS's Paint is its own, written by its volunteers.")
         ],
