@@ -51,6 +51,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.Fetcher.HTTP do
     # today, and the poll would follow it.
     url
     |> GuardedRequest.get(
+      client: :rss,
       headers: conditional_headers(etag, last_modified),
       max_body_size: @max_body_size,
       timeout_ms: @timeout_ms,

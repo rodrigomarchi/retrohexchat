@@ -11,6 +11,9 @@ defmodule RetroHexChat.Net.GuardedRequest do
 
   Options:
 
+    * `:client` — which of the server's clients is asking, reported with the
+      request's duration and outcome by `RetroHexChat.Net.ClientTelemetry`
+      (required)
     * `:headers` — request headers (`user-agent`, `accept`, conditional ones)
     * `:max_body_size` — bytes read before the body stops (required)
     * `:timeout_ms` — connect and receive timeout (default 15 000)
@@ -19,6 +22,7 @@ defmodule RetroHexChat.Net.GuardedRequest do
       the Req options, so a test can install `plug: {Req.Test, ...}`
   """
 
+  alias RetroHexChat.Net.ClientTelemetry
   alias RetroHexChat.Net.URLGuard
 
   @default_timeout_ms 15_000
@@ -33,11 +37,14 @@ defmodule RetroHexChat.Net.GuardedRequest do
 
   @doc """
   Fetches `url`, following up to `:max_redirects` redirects. Returns the final
-  response with the address it came from.
+  response with the address it came from. The whole fetch, redirects included,
+  is reported once under `:client`.
   """
   @spec get(String.t(), keyword()) :: {:ok, Req.Response.t(), String.t()} | {:error, error()}
   def get(url, opts) do
-    get(url, opts, Keyword.get(opts, :max_redirects, @default_max_redirects))
+    ClientTelemetry.measure(Keyword.fetch!(opts, :client), fn ->
+      get(url, opts, Keyword.get(opts, :max_redirects, @default_max_redirects))
+    end)
   end
 
   defp get(url, opts, redirects_left) do

@@ -17,6 +17,8 @@ defmodule RetroHexChat.Radio.RadioBrowser do
 
   require Logger
 
+  alias RetroHexChat.Net.ClientTelemetry
+
   @base_url "https://all.api.radio-browser.info"
   @user_agent "RetroHexChat/1.0 (+https://retrohexchat.app)"
   @timeout_ms 8_000
@@ -25,7 +27,7 @@ defmodule RetroHexChat.Radio.RadioBrowser do
   def records(query, limit) do
     {path, params} = request(query, limit)
 
-    case Req.get(options(path, params)) do
+    case get(options(path, params)) do
       {:ok, %Req.Response{status: 200, body: body}} when is_list(body) ->
         {:ok, body}
 
@@ -41,7 +43,7 @@ defmodule RetroHexChat.Radio.RadioBrowser do
   def played(id) do
     {:ok, _pid} =
       Task.start(fn ->
-        case Req.get(options("/json/url/" <> URI.encode(id), [])) do
+        case get(options("/json/url/" <> URI.encode(id), [])) do
           {:ok, %Req.Response{status: 200}} ->
             :ok
 
@@ -85,4 +87,6 @@ defmodule RetroHexChat.Radio.RadioBrowser do
       Application.get_env(:retro_hex_chat, :radio_req_options, [])
     )
   end
+
+  defp get(options), do: ClientTelemetry.measure(:radio, fn -> Req.get(options) end)
 end

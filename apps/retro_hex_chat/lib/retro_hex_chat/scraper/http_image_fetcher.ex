@@ -27,6 +27,7 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcher do
 
     url
     |> GuardedRequest.get(
+      client: :scraper_image,
       headers: [{"user-agent", @user_agent}, {"accept", @accept}],
       # One byte past the cap, so a body that is exactly too large is seen.
       max_body_size: max_body_size + 1,

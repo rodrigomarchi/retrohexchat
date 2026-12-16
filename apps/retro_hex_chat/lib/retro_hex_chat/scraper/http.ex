@@ -819,6 +819,7 @@ defmodule RetroHexChat.Scraper.HTTP do
   defp fetch_resource(url, kind, opts) do
     url
     |> GuardedRequest.get(
+      client: :scraper_page,
       headers: request_headers(kind) ++ conditional_headers(opts),
       max_body_size: max_body_size(kind),
       timeout_ms: @timeout_ms,

@@ -10,6 +10,8 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
 
   @behaviour RetroHexChat.Chat.Attachments.Storage
 
+  alias RetroHexChat.Net.ClientTelemetry
+
   @impl true
   def put_file(path, key, opts) do
     bucket = Keyword.fetch!(opts, :bucket)
@@ -17,9 +19,7 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
 
     with {:ok, body} <- File.read(path),
          {:ok, _result} <-
-           bucket
-           |> ExAws.S3.put_object(key, body, content_type: content_type)
-           |> ExAws.request() do
+           request(ExAws.S3.put_object(bucket, key, body, content_type: content_type)) do
       {:ok, %{bucket: bucket, key: key}}
     end
   end
@@ -28,7 +28,7 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
   def delete_file(bucket, key, _opts) do
     bucket
     |> ExAws.S3.delete_object(key)
-    |> ExAws.request()
+    |> request()
     |> case do
       {:ok, _result} -> :ok
       {:error, {:http_error, 404, _body}} -> :ok
@@ -72,4 +72,6 @@ defmodule RetroHexChat.Chat.Attachments.S3Storage do
   defp encode_headers(headers) do
     Enum.map(headers, fn {key, value} -> [key, value] end)
   end
+
+  defp request(operation), do: ClientTelemetry.measure(:s3, fn -> ExAws.request(operation) end)
 end

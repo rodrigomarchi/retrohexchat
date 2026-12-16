@@ -22,6 +22,7 @@ defmodule RetroHexChat.Notifications.Service do
   block of ciphertext.
   """
 
+  alias RetroHexChat.Net.ClientTelemetry
   alias RetroHexChat.Notifications.Queries
   alias RetroHexChat.Notifications.Schema.PushSubscription
   alias RetroHexChat.Observability
@@ -72,7 +73,7 @@ defmodule RetroHexChat.Notifications.Service do
           retry: false
         ]
         |> Keyword.merge(request_overrides())
-        |> Req.post()
+        |> then(&ClientTelemetry.measure(:push, fn -> Req.post(&1) end))
         |> classify(subscription)
 
       :error ->

@@ -155,4 +155,24 @@ defmodule RetroHexChat.Accounts.GuestNamesTest do
       assert :sys.get_state(server).holders == %{}
     end
   end
+
+  describe "count/1" do
+    test "counts browsers, not tabs, and lets a browser go with its last tab", %{server: server} do
+      assert GuestNames.count(server) == 0
+
+      first = browser()
+      {tab_a, _name} = open_tab(server, first)
+      {tab_b, _name} = open_tab(server, first)
+      {other_tab, _name} = open_tab(server, browser())
+
+      assert GuestNames.count(server) == 2
+
+      close_tab(server, tab_a)
+      assert GuestNames.count(server) == 2
+
+      close_tab(server, tab_b)
+      close_tab(server, other_tab)
+      assert GuestNames.count(server) == 0
+    end
+  end
 end

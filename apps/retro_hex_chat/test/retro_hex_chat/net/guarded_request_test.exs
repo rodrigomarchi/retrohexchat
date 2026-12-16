@@ -17,7 +17,10 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
   end
 
   defp get(url, opts \\ []) do
-    GuardedRequest.get(url, Keyword.merge([max_body_size: 1_000, overrides: @overrides], opts))
+    GuardedRequest.get(
+      url,
+      Keyword.merge([client: :rss, max_body_size: 1_000, overrides: @overrides], opts)
+    )
   end
 
   defp redirect(conn, location) do
@@ -35,6 +38,26 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
     Req.Test.expect(__MODULE__, &Plug.Conn.resp(&1, 200, "ok"))
 
     assert {:ok, %{status: 200, body: "ok"}, "#{@public}/b"} = get("#{@public}/a")
+  end
+
+  test "reports the whole fetch once, redirects included, under its client" do
+    event = [:retro_hex_chat, :http_client, :request, :stop]
+    ref = :telemetry_test.attach_event_handlers(self(), [event])
+    on_exit(fn -> :telemetry.detach(ref) end)
+
+    Req.Test.expect(__MODULE__, &redirect(&1, "/b"))
+    Req.Test.expect(__MODULE__, &Plug.Conn.resp(&1, 200, "ok"))
+
+    assert {:ok, _response, _url} = get("#{@public}/a", client: :scraper_page)
+
+    assert_receive {^event, ^ref, _measurements, %{client: :scraper_page, outcome: "2xx"}}
+    refute_receive {^event, ^ref, _measurements, _metadata}
+  end
+
+  test "refuses a fetch that does not say which client is asking" do
+    assert_raise KeyError, fn ->
+      GuardedRequest.get("#{@public}/a", max_body_size: 1_000, overrides: @overrides)
+    end
   end
 
   test "checks every redirect target again" do

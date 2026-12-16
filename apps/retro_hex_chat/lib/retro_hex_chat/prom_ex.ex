@@ -16,6 +16,7 @@ defmodule RetroHexChat.PromEx do
   def plugins do
     [
       RetroHexChat.PromEx.Plugins.Domain,
+      {RetroHexChat.PromEx.Plugins.Instance, poll_rate: 15_000},
       {PromEx.Plugins.Ecto, repos: [RetroHexChat.Repo], metric_prefix: @ecto_metric_prefix},
       {RetroHexChat.PromEx.Plugins.Oban,
        oban_supervisors: [Oban], poll_rate: 5_000, metric_prefix: @oban_metric_prefix}

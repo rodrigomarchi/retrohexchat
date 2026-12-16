@@ -12,6 +12,8 @@ defmodule RetroHexChat.SEO.IndexNow do
   URLs themselves, so what is announced is always what the sitemap names.
   """
 
+  alias RetroHexChat.Net.ClientTelemetry
+
   @endpoint "https://api.indexnow.org/indexnow"
   @key_path "/indexnow.txt"
   @batch_size 10_000
@@ -109,7 +111,7 @@ defmodule RetroHexChat.SEO.IndexNow do
   defp post(payload) do
     [url: @endpoint, json: payload, receive_timeout: 10_000, retry: false]
     |> Keyword.merge(Application.get_env(:retro_hex_chat, :index_now_req_options, []))
-    |> Req.post()
+    |> then(&ClientTelemetry.measure(:index_now, fn -> Req.post(&1) end))
     |> case do
       {:ok, %Req.Response{status: status}} when status in [200, 202] -> :ok
       {:ok, %Req.Response{status: 403} = response} -> forbidden(response.body)

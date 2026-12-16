@@ -20,6 +20,7 @@ defmodule RetroHexChat.PromEx.Plugins.Domain do
   @chat_auto_ignore [:retro_hex_chat, :chat, :auto_ignore]
   @bot_output_sent [:retro_hex_chat, :bots, :output, :sent]
   @bot_output_throttled [:retro_hex_chat, :bots, :output, :throttled]
+  @http_client_stop RetroHexChat.Net.ClientTelemetry.event()
 
   @impl true
   def event_metrics(opts) do
@@ -67,6 +68,23 @@ defmodule RetroHexChat.PromEx.Plugins.Domain do
           description: "Total number of exceptions in instrumented domain operations.",
           tag_values: &exception_tags/1,
           tags: [:context, :operation, :kind]
+        ),
+        # Requests to other people's services. Labelled by which client asked
+        # and how it ended — never by address, which the scraper does not choose.
+        counter(
+          metric_prefix ++ [:http_client, :requests, :total],
+          event_name: @http_client_stop,
+          description: "Outbound HTTP requests by client and outcome.",
+          tags: [:client, :outcome]
+        ),
+        distribution(
+          metric_prefix ++ [:http_client, :request, :duration, :seconds],
+          event_name: @http_client_stop,
+          measurement: :duration,
+          description: "Outbound HTTP request duration, redirects included.",
+          reporter_options: [buckets: [0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30]],
+          tags: [:client],
+          unit: {:native, :second}
         ),
         distribution(
           metric_prefix ++ [:chat, :message, :send, :duration, :milliseconds],

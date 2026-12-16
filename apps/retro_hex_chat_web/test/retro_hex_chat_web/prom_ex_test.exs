@@ -2,6 +2,8 @@ defmodule RetroHexChatWeb.PromExTest do
   use RetroHexChatWeb.ConnCase, async: false
 
   alias PromEx.MetricTypes.Event
+  alias PromEx.MetricTypes.Polling
+  alias RetroHexChat.Net.ClientTelemetry
   alias RetroHexChat.PromEx.Plugins.Domain
   alias RetroHexChat.PromEx.Plugins.Oban, as: ObanPlugin
 
@@ -9,6 +11,7 @@ defmodule RetroHexChatWeb.PromExTest do
     test "includes domain metrics and Ecto before the Repo starts" do
       assert [
                Domain,
+               {RetroHexChat.PromEx.Plugins.Instance, poll_rate: 15_000},
                {PromEx.Plugins.Ecto,
                 repos: [RetroHexChat.Repo], metric_prefix: [:retro_hex_chat_web, :prom_ex, :ecto]},
                {RetroHexChat.PromEx.Plugins.Oban,
@@ -54,6 +57,59 @@ defmodule RetroHexChatWeb.PromExTest do
                game_id: "hex_pong",
                role: "guest"
              }
+    end
+  end
+
+  describe "Domain outbound HTTP metrics" do
+    test "label requests by client and outcome only, never by address" do
+      %Event{metrics: metrics} = Domain.event_metrics([])
+      event = ClientTelemetry.event()
+
+      counter =
+        Enum.find(
+          metrics,
+          &(&1.name == [:retro_hex_chat, :domain, :http_client, :requests, :total])
+        )
+
+      duration =
+        Enum.find(
+          metrics,
+          &(&1.name == [:retro_hex_chat, :domain, :http_client, :request, :duration, :seconds])
+        )
+
+      assert counter.event_name == event
+      assert counter.tags == [:client, :outcome]
+      assert duration.event_name == event
+      assert duration.tags == [:client]
+      assert duration.unit == :second
+    end
+  end
+
+  describe "RetroHexChat.PromEx.Plugins.Instance" do
+    alias RetroHexChat.PromEx.Plugins.Instance, as: InstancePlugin
+    alias RetroHexChat.SystemInfo.Instance
+
+    test "declares one unlabelled gauge per count, each fed by the poll" do
+      %Polling{metrics: metrics} = InstancePlugin.polling_metrics([])
+      measured = Map.keys(InstancePlugin.measurements(%Instance{}))
+
+      assert Enum.map(metrics, &List.last(&1.name)) |> Enum.sort() == Enum.sort(measured)
+
+      for metric <- metrics do
+        assert %Telemetry.Metrics.LastValue{tags: []} = metric
+        assert metric.event_name == [:retro_hex_chat, :instance, :poll]
+        assert [:retro_hex_chat, :instance | _rest] = metric.name
+      end
+    end
+
+    test "emits the current reading under the poll event" do
+      ref = :telemetry_test.attach_event_handlers(self(), [[:retro_hex_chat, :instance, :poll]])
+      on_exit(fn -> :telemetry.detach(ref) end)
+
+      assert :ok = InstancePlugin.execute_instance_metrics()
+
+      assert_receive {[:retro_hex_chat, :instance, :poll], ^ref, measurements, %{}}
+      assert Enum.all?(Map.values(measurements), &(is_integer(&1) and &1 >= 0))
     end
   end
 

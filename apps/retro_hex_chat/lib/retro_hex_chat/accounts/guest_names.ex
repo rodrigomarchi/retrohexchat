@@ -74,6 +74,10 @@ defmodule RetroHexChat.Accounts.GuestNames do
 
   # ── Server ────────────────────────────────────────────────────
 
+  @doc "How many visitors are watching right now: browsers, however many tabs each."
+  @spec count(GenServer.server()) :: non_neg_integer()
+  def count(server \\ __MODULE__), do: GenServer.call(server, :count)
+
   @impl true
   def init(uniform) do
     # holders: holder => %{name, tabs: %{pid => ref}, locale}; names: key(name) => holder;
@@ -109,6 +113,8 @@ defmodule RetroHexChat.Accounts.GuestNames do
       _unclaimed -> {:reply, :ok, state}
     end
   end
+
+  def handle_call(:count, _from, state), do: {:reply, map_size(state.holders), state}
 
   def handle_call({:locales, names}, _from, state) do
     found =
