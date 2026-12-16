@@ -5,6 +5,7 @@
  * @flow AC151 [done] The ReactOS PC's accessories from the Run box (Win+R): a drag in Paint draws a line, text typed in WordPad appears on its page, and 12*12= typed in the Calculator shows its answer
  * @flow AC152 [done] The ReactOS PC's system: VER typed in the Command Prompt prints ReactOS's version, a double-click on My Computer opens its window, and the page's Ctrl+Alt+Del button opens the Task Manager
  * @flow AC153 [done] The ReactOS PC's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back
+ * @flow AC155 [done] On a phone the ReactOS PC's page tells a finger how to drive it (drag to move the pointer, tap to click) instead of the mouse's hint; a finger dragged across the screen takes the pointer to Start, and a tap opens the Start menu; drags and taps go on through Programs and Games to Solitaire, which opens
  * @flow AC154 [done] Restart on the ReactOS PC's page asks once, and a second click brings back the desktop as it was saved, with no program open
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -21,6 +22,9 @@ import {
   DESKTOP,
   doubleClickOnReactos,
   dragOnReactos,
+  fingerFromToOnReactos,
+  fingerTapOnReactos,
+  fingerToStartOnReactos,
   maximizeOnReactos,
   openReactosPc,
   pixelsOnReactos,
@@ -238,4 +242,48 @@ test("Restart brings the desktop back as it was saved (AC154)", async ({
   await waitForReactos(page);
   expect(await programOnTaskbar(page)).toBe(false);
   await shot(screen(page), "reactos pc restarted");
+});
+
+test("on a phone a finger drives the pointer and a tap opens Start (AC155)", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 360, height: 640 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await ctx.newPage();
+  try {
+    await openReactosPc(page);
+    await expect(page.locator(".hint-touch")).toBeVisible();
+    await expect(page.locator(".hint-touch")).toContainText(
+      "Drag a finger to move the pointer; tap to click",
+    );
+    await expect(page.locator(".hint-mouse")).toBeHidden();
+
+    await fingerToStartOnReactos(page);
+    const before = await pixelsOnReactos(page, SCREEN);
+    await fingerTapOnReactos(page);
+    await expect
+      .poll(() => changedSince(page, before, { x: 0, y: 280, w: 200, h: 300 }))
+      .toBeGreaterThan(0.5);
+    await shot(page, "reactos pc start menu on a phone");
+
+    await fingerFromToOnReactos(page, DESKTOP.start, DESKTOP.programs);
+    await fingerTapOnReactos(page);
+    await page.waitForTimeout(1200);
+    await fingerFromToOnReactos(page, DESKTOP.programs, DESKTOP.games);
+    await fingerTapOnReactos(page);
+    await page.waitForTimeout(1500);
+    await fingerFromToOnReactos(page, DESKTOP.games, DESKTOP.solitaire);
+    await fingerTapOnReactos(page);
+    await expect
+      .poll(() => programOnTaskbar(page), { timeout: 30_000 })
+      .toBe(true);
+    await page.waitForTimeout(2000);
+    await shot(page, "reactos pc solitaire on a phone");
+  } finally {
+    await ctx.close();
+  }
 });

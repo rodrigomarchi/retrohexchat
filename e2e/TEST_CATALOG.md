@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **318 spec files** under `e2e/tests/`.
-- **937 Playwright `test()` cases**.
-- **883 documented flows**, 882 done, 1 not done.
+- **938 Playwright `test()` cases**.
+- **884 documented flows**, 883 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1150,6 +1150,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC152 | The ReactOS PC's system: VER typed in the Command Prompt prints ReactOS's version, a double-click on My Computer opens its window, and the page's Ctrl+Alt+Del button opens the Task Manager | `tests/reactos-pc.spec.ts` | done |
 | AC153 | The ReactOS PC's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back | `tests/reactos-pc.spec.ts` | done |
 | AC154 | Restart on the ReactOS PC's page asks once, and a second click brings back the desktop as it was saved, with no program open | `tests/reactos-pc.spec.ts` | done |
+| AC155 | On a phone the ReactOS PC's page tells a finger how to drive it (drag to move the pointer, tap to click) instead of the mouse's hint; a finger dragged across the screen takes the pointer to Start, and a tap opens the Start menu; drags and taps go on through Programs and Games to Solitaire, which opens | `tests/reactos-pc.spec.ts` | done |
 
 ### Dialog Gallery
 

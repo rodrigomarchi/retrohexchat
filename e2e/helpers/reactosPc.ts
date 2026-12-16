@@ -189,9 +189,9 @@ export async function runOnReactos(page: Page, command: string) {
 /** The program in front maximized (its window menu's Maximize), so its insides sit where they always do. */
 export async function maximizeOnReactos(page: Page) {
   await pressOnReactos(page, "Alt+Space");
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(600);
   await typeOnReactos(page, "x");
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(1300);
 }
 
 type Region = { x: number; y: number; w: number; h: number };
@@ -310,3 +310,92 @@ export async function runBoxOpen(page: Page): Promise<boolean> {
 
 /** The whole screen, for comparing before and after. */
 export const SCREEN: Region = { x: 0, y: 0, w: 800, h: 600 };
+
+/**
+ * A finger dragged across the PC's screen on a touch screen, by (dx, dy) of
+ * the page's pixels: v86 moves the pointer as a touchpad does, by as much as
+ * the finger moved, so small steps move it one of the PC's pixels each.
+ */
+export async function fingerStrokeOnReactos(
+  page: Page,
+  dx: number,
+  dy: number,
+  stepPx = 4,
+) {
+  const box = await page.locator("#screen_container canvas").boundingBox();
+  if (!box) throw new Error("the PC's screen is not on the page");
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    let x = box.x + box.width / 2 - dx / 2;
+    let y = box.y + box.height / 2 - dy / 2;
+    const send = (type: string) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }],
+      } as never);
+    await send("touchStart");
+    const steps = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / stepPx);
+    for (let i = 0; i < steps; i++) {
+      x += dx / steps;
+      y += dy / steps;
+      await send("touchMove");
+      await page.waitForTimeout(10);
+    }
+    await send("touchEnd");
+    await page.waitForTimeout(150);
+  } finally {
+    await cdp.detach().catch(() => {});
+  }
+}
+
+/** A tap on the PC's screen: a click where its pointer is. */
+export async function fingerTapOnReactos(page: Page) {
+  const box = await page.locator("#screen_container canvas").boundingBox();
+  if (!box) throw new Error("the PC's screen is not on the page");
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 };
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [at],
+    });
+    await page.waitForTimeout(70);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  } finally {
+    await cdp.detach().catch(() => {});
+  }
+}
+
+/**
+ * The pointer taken by finger to the Start button: quick strokes down to the
+ * corner (the edge stops it, so their speed does not matter), then a nudge
+ * in small steps.
+ */
+export async function fingerToStartOnReactos(page: Page) {
+  for (let i = 0; i < 4; i++) await fingerStrokeOnReactos(page, -220, 160, 12);
+  await fingerStrokeOnReactos(page, 20, -12);
+}
+
+/**
+ * The pointer taken by finger from one point of the PC's screen to another
+ * (the finger drags as far as the pointer goes), in strokes short enough to
+ * fit a phone's screen.
+ */
+export async function fingerFromToOnReactos(
+  page: Page,
+  from: Point,
+  to: Point,
+) {
+  let dx = to.x - from.x;
+  let dy = to.y - from.y;
+  while (dx || dy) {
+    const sx = Math.sign(dx) * Math.min(160, Math.abs(dx));
+    const sy = Math.sign(dy) * Math.min(160, Math.abs(dy));
+    await fingerStrokeOnReactos(page, sx, sy);
+    dx -= sx;
+    dy -= sy;
+  }
+}
