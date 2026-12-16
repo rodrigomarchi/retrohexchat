@@ -62,6 +62,44 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
     assert byte_size(body) == 100
   end
 
+  describe "an address written with characters a request line cannot carry" do
+    # A publisher's feed spelled this image's name with a combining accent
+    # (i + U+0301): the server stores that exact sequence, so it is encoded
+    # byte for byte and never normalised.
+    @accented "/foto-jornalística 1.jpg"
+
+    test "sends them percent-encoded, byte for byte" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        assert conn.request_path == "/foto-jornali%CC%81stica%201.jpg"
+        Plug.Conn.resp(conn, 200, "img")
+      end)
+
+      assert {:ok, %{status: 200}, url} = get(@public <> @accented)
+      assert url == "#{@public}/foto-jornali%CC%81stica%201.jpg"
+    end
+
+    test "leaves an address already encoded as it is" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        assert conn.request_path == "/a%20b/%C3%A9.jpg"
+        assert conn.query_string == "w=360&q=90"
+        Plug.Conn.resp(conn, 200, "img")
+      end)
+
+      assert {:ok, %{status: 200}, _url} = get("#{@public}/a%20b/%C3%A9.jpg?w=360&q=90")
+    end
+
+    test "encodes a redirect's location the same way" do
+      Req.Test.expect(__MODULE__, &redirect(&1, "/é.jpg"))
+
+      Req.Test.expect(__MODULE__, fn conn ->
+        assert conn.request_path == "/%C3%A9.jpg"
+        Plug.Conn.resp(conn, 200, "img")
+      end)
+
+      assert {:ok, %{status: 200}, _url} = get("#{@public}/a")
+    end
+  end
+
   test "refuses an address the guard rejects before any request" do
     assert {:error, {:blocked, _reason}} = get("http://localhost/")
   end

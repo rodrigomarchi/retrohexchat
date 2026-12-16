@@ -41,6 +41,8 @@ defmodule RetroHexChat.Net.GuardedRequest do
   end
 
   defp get(url, opts, redirects_left) do
+    url = request_target(url)
+
     with {:ok, target} <- guard(url),
          {:ok, response} <- request(target, opts) do
       if response.status in @redirect_statuses do
@@ -48,6 +50,19 @@ defmodule RetroHexChat.Net.GuardedRequest do
       else
         {:ok, response, url}
       end
+    end
+  end
+
+  # Publishers write addresses with spaces and accents in them, which a request
+  # line cannot carry. Everything after the host that is not printable ASCII is
+  # percent-encoded byte for byte, never normalised: the server stores the name
+  # in the very bytes the publisher wrote. A `%` already there is left alone, so
+  # an encoded address passes through unchanged.
+  @spec request_target(String.t()) :: String.t()
+  defp request_target(url) do
+    case Regex.run(~r{\A([a-z][a-z0-9+.-]*://[^/?#]*)(.*)\z}is, url, capture: :all_but_first) do
+      [authority, rest] -> authority <> URI.encode(rest, &(&1 in 0x21..0x7E))
+      nil -> url
     end
   end
 
