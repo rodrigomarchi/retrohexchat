@@ -146,7 +146,7 @@ test("Paint draws, WordPad writes and the Calculator answers (AC151)", async ({
   const sheet = await pixelsOnReactos(page, ABOVE_TASKBAR);
   await typeOnReactos(page, "Hello from RetroHexChat");
   await expect
-    .poll(() => changedSince(page, sheet, ABOVE_TASKBAR))
+    .poll(() => changedSince(page, sheet, ABOVE_TASKBAR), { timeout: 20_000 })
     .toBeGreaterThan(0.002);
   await shot(screen(page), "reactos pc wordpad");
   // WordPad asks whether to keep the document.

@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **318 spec files** under `e2e/tests/`.
-- **938 Playwright `test()` cases**.
-- **884 documented flows**, 883 done, 1 not done.
+- **319 spec files** under `e2e/tests/`.
+- **943 Playwright `test()` cases**.
+- **889 documented flows**, 888 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1151,6 +1151,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC153 | The ReactOS PC's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back | `tests/reactos-pc.spec.ts` | done |
 | AC154 | Restart on the ReactOS PC's page asks once, and a second click brings back the desktop as it was saved, with no program open | `tests/reactos-pc.spec.ts` | done |
 | AC155 | On a phone the ReactOS PC's page tells a finger how to drive it (drag to move the pointer, tap to click) instead of the mouse's hint; a finger dragged across the screen takes the pointer to Start, and a tap opens the Start menu; drags and taps go on through Programs and Games to Solitaire, which opens | `tests/reactos-pc.spec.ts` | done |
+| AC156 | The KolibriOS PC boots from its floppy to its desktop; a click on Menu opens it, a click on 3D Demos opens its programs, and Gears opens and turns | `tests/kolibrios-pc.spec.ts` | done |
+| AC157 | KolibriOS's games from the desktop: one click on Tetris's icon opens it and its arrows move the piece; Dino starts running on Space; Alt+F4 closes a game; the Menu's Game Center lists the games | `tests/kolibrios-pc.spec.ts` | done |
+| AC158 | KolibriOS's accessories and system from the desktop: Animage opens, text typed in Tinypad appears, the Eolite file manager lists the floppy's folders, and HELP typed in the Shell lists its commands | `tests/kolibrios-pc.spec.ts` | done |
+| AC159 | Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open | `tests/kolibrios-pc.spec.ts` | done |
+| AC160 | On a phone the KolibriOS PC's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it | `tests/kolibrios-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
