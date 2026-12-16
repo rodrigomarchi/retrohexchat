@@ -31,7 +31,9 @@ defmodule RetroHexChat.Jobs do
   Enqueues `worker` with `args` to run after `delay_ms` (at least a second),
   and logs the outcome as `event` with each argument as a `key=value` pair.
 
-  Pass `follow_up: true` when a running job asks for its own successor.
+  Pass `follow_up: true` when a running job asks for its own successor, and
+  `log_level: :debug` for a job scheduled so often that a line each time would
+  drown the log (the run's own summary line says when it comes back).
   """
   @spec schedule_in(module(), keyword(), non_neg_integer(), String.t(), keyword()) ::
           :ok | {:error, Ecto.Changeset.t()}
@@ -50,7 +52,8 @@ defmodule RetroHexChat.Jobs do
     |> insert()
     |> case do
       {:ok, job} ->
-        Logger.info(
+        Logger.log(
+          Keyword.get(opts, :log_level, :info),
           "#{event} #{fields} queue=#{job.queue} state=#{job.state} " <>
             "conflict=#{job.conflict?} delay_s=#{delay_s}"
         )

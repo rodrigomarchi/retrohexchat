@@ -330,6 +330,36 @@ defmodule RetroHexChat.Jobs.RSSPollWorkerTest do
     )
   end
 
+  describe "what a poll writes to the log" do
+    # Every feed is read many times an hour; a poll that writes a line for each
+    # of its steps buries everything else in the log. One line at the end says
+    # it all: which bot, which feed, what was published and when it comes back.
+    setup do
+      level = Logger.level()
+      Logger.configure(level: :info)
+      on_exit(fn -> Logger.configure(level: level) end)
+    end
+
+    test "a poll that publishes writes one line" do
+      feed = %{"id" => "f1", "url" => @url, "channel" => @channel}
+      ScriptedFetcher.script([{:ok, feed_page([{1, "First"}]), %{etag: nil, last_modified: nil}}])
+      create_and_start_bot(feed)
+      Repo.delete_all(Oban.Job)
+
+      lines =
+        ExUnit.CaptureLog.capture_log([level: :info], fn -> assert :ok = perform("f1") end)
+        |> String.split("\n")
+        |> Enum.filter(&String.contains?(&1, "rss_poll_"))
+
+      assert [line] = lines
+      assert line =~ "rss_poll_stop"
+      assert line =~ "bot=RSSWorkerBot"
+      assert line =~ "url=#{@url}"
+      assert line =~ "published=1"
+      assert line =~ "next_poll_ms="
+    end
+  end
+
   describe "when the next poll comes" do
     # A feed with a backlog comes back in seconds to drain it. A feed that
     # could not be read has nothing to drain: coming back in seconds only

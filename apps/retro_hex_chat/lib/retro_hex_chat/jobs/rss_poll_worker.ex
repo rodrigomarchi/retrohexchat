@@ -48,7 +48,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
   @spec do_perform(integer(), String.t(), Oban.Job.t()) ::
           :ok | {:cancel, String.t()} | {:error, term()}
   defp do_perform(bot_id, feed_id, job) do
-    Logger.info("rss_poll_start bot_id=#{bot_id} feed_id=#{feed_id}")
+    Logger.debug("rss_poll_start bot_id=#{bot_id} feed_id=#{feed_id}")
 
     with {:ok, bot, feed} <- load_poll_target(bot_id, feed_id),
          fetch_result <- RSS.fetch_feed(feed),
@@ -93,7 +93,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
             feed_url: feed["url"]
           })
 
-          Logger.info(
+          Logger.debug(
             "rss_poll_target bot_id=#{bot.id} bot=#{bot.nickname} feed_id=#{feed_id} " <>
               "channel=#{feed["channel"]} url=#{feed["url"]}"
           )
@@ -180,7 +180,7 @@ defmodule RetroHexChat.Jobs.RSSPollWorker do
       {:multi_output, outputs} ->
         result = Output.send_many(channel, bot.nickname, outputs)
 
-        Logger.info(
+        Logger.debug(
           "rss_poll_deliver bot=#{bot.nickname} channel=#{channel} count=#{length(outputs)}"
         )
 

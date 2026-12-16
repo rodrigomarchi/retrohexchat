@@ -71,7 +71,9 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.Scheduler.Oban do
   @impl true
   @spec schedule_poll(integer(), String.t(), non_neg_integer()) :: :ok | {:error, term()}
   def schedule_poll(bot_id, feed_id, delay_ms) do
-    Jobs.schedule_in(RSSPollWorker, args(bot_id, feed_id), delay_ms, "rss_poll_schedule")
+    Jobs.schedule_in(RSSPollWorker, args(bot_id, feed_id), delay_ms, "rss_poll_schedule",
+      log_level: :debug
+    )
   end
 
   @impl true
@@ -79,7 +81,8 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.Scheduler.Oban do
           :ok | {:error, term()}
   def schedule_follow_up_poll(bot_id, feed_id, delay_ms) do
     Jobs.schedule_in(RSSPollWorker, args(bot_id, feed_id), delay_ms, "rss_poll_schedule",
-      follow_up: true
+      follow_up: true,
+      log_level: :debug
     )
   end
 
