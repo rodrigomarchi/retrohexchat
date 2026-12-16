@@ -208,6 +208,23 @@ else
   echo "    Nothing to clean"
 fi
 
+# DeployEx writes a record of every deploy and restart and never removes one,
+# then reads them all every second: 683 records cost ~22% of a core. It only
+# needs the newest few (the running version, the manual-mode list of 10, the
+# version to fall back to), so the oldest go. The records are DeployEx's files.
+KEEP_HISTORY=10
+HISTORY_DIR="/var/lib/deployex/storage/${APP_NAME}/deployex/history"
+
+echo "==> Pruning DeployEx deploy history (keeping ${KEEP_HISTORY} newest)..."
+STALE_HISTORY=$(ls "${HISTORY_DIR}" 2>/dev/null | sort -r | tail -n +$((KEEP_HISTORY + 1)) || true)
+if [ -n "${STALE_HISTORY}" ]; then
+  (cd "${HISTORY_DIR}" && echo "${STALE_HISTORY}" | sudo -n -u deployex xargs rm -f) \
+    && echo "    Removed $(echo "${STALE_HISTORY}" | wc -l | tr -d ' ') old record(s)" \
+    || echo "    Could not prune (sudo as deployex refused), left as is"
+else
+  echo "    Nothing to prune"
+fi
+
 # The assembled release tree is only the input to the tarball, and DeployEx
 # runs from its own unpacked copy. `mix release --overwrite` replaces only the
 # version it builds, so every deploy used to leave its app directories and
