@@ -318,7 +318,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "riscos",
-              "RISC OS is made for a mouse with three buttons, its menus on the middle one: it is best on a computer with a mouse."
+              "On a phone the PC's whole screen fits: tap to click, tap twice to open, drag to move a window, and hold a finger still to open a menu, as the middle button does. It is easiest with a mouse."
             )}
           </p>
         </.section>
