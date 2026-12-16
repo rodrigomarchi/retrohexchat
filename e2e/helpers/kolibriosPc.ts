@@ -38,6 +38,9 @@ export const KOLIBRI = {
     system: { x: 96, y: 491 },
     gameCenter: { x: 96, y: 595 },
   },
+  // Menu ▸ 2D Demos ▸ FireWork, and 3D Demos ▸ Gears.
+  fireWork: { x: 300, y: 310 },
+  gears: { x: 300, y: 362 },
   // Desktop icons, top left.
   kfm2: { x: 35, y: 30 },
   eolite: { x: 102, y: 30 },
@@ -112,11 +115,15 @@ export async function programOnKolibriTaskbar(page: Page): Promise<boolean> {
  * First steps say (a double-click would open it and then hand the keyboard
  * back to the desktop with its second click).
  */
-export async function openProgram(page: Page, icon: { x: number; y: number }) {
+export async function openProgram(
+  page: Page,
+  icon: { x: number; y: number },
+  settleMs = 1500,
+) {
   await clickOn(page, icon);
   await expect
     .poll(() => programOnKolibriTaskbar(page), { timeout: 30_000 })
     .toBe(true);
   // The window draws its insides a moment after its button.
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(settleMs);
 }

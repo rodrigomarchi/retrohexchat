@@ -4,6 +4,7 @@
  * @flow AC157 [done] KolibriOS's games from the desktop: one click on Tetris's icon opens it and its arrows move the piece; Dino starts running on Space; Alt+F4 closes a game; the Menu's Game Center lists the games
  * @flow AC158 [done] KolibriOS's accessories and system from the desktop: Animage opens, text typed in Tinypad appears, the Eolite file manager lists the floppy's folders, and HELP typed in the Shell lists its commands
  * @flow AC159 [done] Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open
+ * @flow AC161 [done] KolibriOS's 2D demos: Menu, then 2D Demos, then FireWork opens and its fireworks burst across its window
  * @flow AC160 [done] On a phone the KolibriOS PC's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -187,4 +188,18 @@ test("on a phone a finger drives the pointer and a tap opens Menu (AC160)", asyn
   } finally {
     await ctx.close();
   }
+});
+
+test("the 2D demos: FireWork bursts (AC161)", async ({ page }) => {
+  await openKolibriosPc(page);
+  await clickOn(page, KOLIBRI.menu);
+  await page.waitForTimeout(1000);
+  await clickOn(page, KOLIBRI.menuRows.demos2d);
+  await page.waitForTimeout(1200);
+  await clickOn(page, KOLIBRI.fireWork);
+  await programOpens(page);
+  const first = await pixelsOn(page, ABOVE_TASKBAR);
+  await changes(page, first);
+  await page.waitForTimeout(1500);
+  await shot(screen(page), "kolibrios firework");
 });

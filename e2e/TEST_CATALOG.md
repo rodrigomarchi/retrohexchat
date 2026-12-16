@@ -135,8 +135,8 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **319 spec files** under `e2e/tests/`.
-- **943 Playwright `test()` cases**.
-- **889 documented flows**, 888 done, 1 not done.
+- **944 Playwright `test()` cases**.
+- **890 documented flows**, 889 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1156,6 +1156,7 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC158 | KolibriOS's accessories and system from the desktop: Animage opens, text typed in Tinypad appears, the Eolite file manager lists the floppy's folders, and HELP typed in the Shell lists its commands | `tests/kolibrios-pc.spec.ts` | done |
 | AC159 | Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open | `tests/kolibrios-pc.spec.ts` | done |
 | AC160 | On a phone the KolibriOS PC's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it | `tests/kolibrios-pc.spec.ts` | done |
+| AC161 | KolibriOS's 2D demos: Menu, then 2D Demos, then FireWork opens and its fireworks burst across its window | `tests/kolibrios-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
