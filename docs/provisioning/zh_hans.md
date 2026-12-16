@@ -61,7 +61,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language zh_hans
 /cs category tech
-/topic 博客 — 月光博客、阮一峰、酷壳。比任何平台都活得久的独立写作。
+/topic 博客 — 月光博客、阮一峰。比任何平台都活得久的独立写作。
 /mode +tn
 
 /join #cn-dev

@@ -34,7 +34,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language pl
 /cs category news
-/topic Wiadomości — Interia, Polsat News i Wprost, prosto z kanału RSS. !Zofia zrodla pokazuje listę.
+/topic Wiadomości — Interia i Polsat News, prosto z kanału RSS. !Zofia zrodla pokazuje listę.
 /mode +tn
 
 /join #technologie
@@ -48,7 +48,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language pl
 /cs category tech
-/topic Komputery — Benchmark, PurePC i Komputer Świat. Podzespoły, składanie i modyfikacje.
+/topic Komputery — Benchmark i Komputer Świat. Podzespoły, składanie i modyfikacje.
 /mode +tn
 
 /join #bezpieczenstwo
@@ -69,14 +69,14 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language pl
 /cs category sports
-/topic Kibic — Przegląd Sportowy, Sportowe Fakty i TVP Sport. Tabela, transfery i wiadomo co.
+/topic Kibic — Przegląd Sportowy i Sportowe Fakty. Tabela, transfery i wiadomo co.
 /mode +tn
 
 /join #nauka
 /cs register
 /cs language pl
 /cs category science
-/topic Nauka — Crazy Nauka i National Geographic Polska. Głupich pytań nie ma, są niezadane.
+/topic Nauka — National Geographic Polska. Głupich pytań nie ma, są niezadane.
 /mode +tn
 
 /join #gospodarka

@@ -84,7 +84,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language nl
 /cs category money
-/topic Ondernemen — Emerce aan de lijn. Een kop is geen advies.
+/topic Ondernemen — NOS Economie en NU.nl Economie aan de lijn. Een kop is geen advies.
 /mode +tn
 
 /join #auto

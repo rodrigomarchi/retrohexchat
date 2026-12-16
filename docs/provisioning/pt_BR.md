@@ -89,7 +89,7 @@ the Admin Console in one shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language pt_BR
 /cs category culture
-/topic Música — POPline e TMDQA no fio. Lançamento, show e briga de fandom.
+/topic Música — Rolling Stone Brasil e Tracklist no fio. Lançamento, show e briga de fandom.
 /mode +tn
 
 /join #jogos

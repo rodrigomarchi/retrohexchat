@@ -35,7 +35,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language fr
 /cs category news
-/topic Actualités — Le Figaro, Libération et L'Obs, directement du flux. !Colette sources pour la liste.
+/topic Actualités — Libération, directement du flux. !Colette sources pour la liste.
 /mode +tn
 
 /join #monde
@@ -84,7 +84,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language fr
 /cs category culture
-/topic Culture — AlloCiné, Télérama et Les Inrocks. Cinéma, séries, musique, expositions.
+/topic Culture — AlloCiné et Télérama. Cinéma, séries, musique, expositions.
 /mode +tn
 
 /join #sciences
@@ -98,7 +98,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language fr
 /cs category money
-/topic Économie — La Tribune et L'Usine Digitale. Un titre n'est pas un conseil.
+/topic Économie — La Tribune. Un titre n'est pas un conseil.
 /mode +tn
 
 # ══════════════════════════════════════════════════════════

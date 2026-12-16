@@ -87,14 +87,14 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language ru
 /cs category money
-/topic Экономика — РБК и vc.ru. Заголовок — это не рекомендация.
+/topic Экономика — vc.ru. Заголовок — это не рекомендация.
 /mode +tn
 
 /join #futbol
 /cs register
 /cs language ru
 /cs category sports
-/topic Футбол — «Чемпионат» на проводе. Таблица, трансферы и обычный спор.
+/topic Футбол — «Спорт-Экспресс» и Soccer.ru на проводе. Таблица, трансферы и обычный спор.
 /mode +tn
 
 # ══════════════════════════════════════════════════════════

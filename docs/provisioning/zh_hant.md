@@ -34,7 +34,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language zh_hant
 /cs category news
-/topic 新聞 — 聯合新聞網、Yahoo 奇摩、中央廣播電臺，直接來自訂閱來源。!Chunhua sources 顯示清單。
+/topic 新聞 — 聯合新聞網與 Yahoo 奇摩，直接來自訂閱來源。!Chunhua sources 顯示清單。
 /mode +tn
 
 /join #hongkong

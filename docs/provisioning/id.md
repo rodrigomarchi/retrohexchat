@@ -65,7 +65,7 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language id
 /cs category sports
-/topic Olahraga — detikSport, Antara, CNN Indonesia dan Tempo Bola. Klasemen, transfer, dan debat biasa.
+/topic Olahraga — detikSport, Antara dan CNN Indonesia. Klasemen, transfer, dan debat biasa.
 /mode +tn
 
 /join #ekonomi
@@ -79,14 +79,14 @@ shot, logged in as an admin who has `/identify`-ed.
 /cs register
 /cs language id
 /cs category culture
-/topic Hiburan — Antara, CNN Indonesia dan Tempo Seleb. Film, musik, dan gosip yang sudah terverifikasi.
+/topic Hiburan — Antara dan CNN Indonesia. Film, musik, dan gosip yang sudah terverifikasi.
 /mode +tn
 
 /join #gayahidup
 /cs register
 /cs language id
 /cs category life
-/topic Gaya hidup — CNN Indonesia dan Tempo Gaya. Makan, jalan, kesehatan, kebiasaan.
+/topic Gaya hidup — CNN Indonesia. Makan, jalan, kesehatan, kebiasaan.
 /mode +tn
 
 /join #gim
