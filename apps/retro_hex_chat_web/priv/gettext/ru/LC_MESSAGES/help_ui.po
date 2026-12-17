@@ -486,7 +486,7 @@ msgstr "Разделы"
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:47
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
@@ -3529,7 +3529,7 @@ msgstr "Файл, Изменить и Вид"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "Заливка: закрашивает все соприкасающиеся пиксели того же цвета"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
@@ -3808,7 +3808,7 @@ msgstr "В спешке"
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "Каждая программа загружается с первого раза, поэтому ее первый запуск занимает больше времени."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
@@ -3838,7 +3838,7 @@ msgstr "HELP открывает собственную помощь FreeDOS"
 msgid "MENU opens a menu of the programs on the PC"
 msgstr "MENU открывает меню программ на ПК"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
@@ -3935,7 +3935,7 @@ msgstr "Откройте ПК, запустите его на собственн
 msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and why it is safe, and the first steps at the prompt; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, the command that starts it, its keys and how to leave it"
 msgstr "Окно объясняет DOS и FreeDOS, как работает компьютер в вашем браузере и почему он безопасен, и первые шаги в подсказке; другие вкладки перечисляют программы по видам, а щелчок по одному показывает его лист: что это такое, команда, которая его запускает, его ключи и как его покинуть."
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
@@ -3962,7 +3962,7 @@ msgstr "Щёлкните по экрану, и ваша мышь начнёт д
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del — это кнопка на панели инструментов вкладки, поскольку браузер оставляет эти клавиши за собой"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
@@ -4098,7 +4098,7 @@ msgstr "В окне рассказано о RISC OS, о том, как PC раб
 msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
 msgstr "Когда кто-нибудь открывает PC, канал #riscos время от времени узнаёт об этом"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "EmuTOS and the emulator are free software, and every program's author lets anyone share it. The licences and sources are linked from the window and from the PC's tab"
 msgstr "EmuTOS и эмулятор — свободное программное обеспечение, и автор каждой программы разрешает всем делиться ею. Лицензии и исходники доступны по ссылкам в окне и на вкладке PC"
@@ -4108,12 +4108,12 @@ msgstr "EmuTOS и эмулятор — свободное программное
 msgid "In the PC's tab, the Disk list picks a program: the ST starts afresh with that floppy, and the program starts by itself"
 msgstr "На вкладке PC в списке Disk выберите программу: ST запустится заново с этой дискетой, и программа стартует сама"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the ST again; click it twice to confirm"
 msgstr "Перезагрузить запускает ST заново; нажмите дважды для подтверждения"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Sound off, at the top, switches the ST's sound on"
 msgstr "Кнопка Sound off вверху включает звук ST"
@@ -4133,7 +4133,7 @@ msgstr "Указатель ST следует за вашей мышью; в иг
 msgid "The window explains the Atari ST, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and demos, and a click on one shows its sheet: what it is, its keys and which disk starts it"
 msgstr "В окне рассказано о Atari ST, о том, как он работает в вашем браузере и почему это безопасно, а также о первых шагах; на других вкладках перечислены игры и демо, а щелчок по любой из них открывает её карточку: что это, её клавиши и какая дискета её запускает"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #atarist channel hears about it, once in a while"
 msgstr "Когда кто-нибудь открывает PC, канал #atarist время от времени узнаёт об этом"
@@ -4273,3 +4273,8 @@ msgstr "— Окна того экрана, на котором вы наход�
 #, elixir-autogen, elixir-format
 msgid "On a phone the PC's whole screen fits: tap to click, tap twice to open, and hold a finger still to open a menu"
 msgstr "На телефоне весь экран ПК помещается целиком: нажмите, чтобы щёлкнуть, нажмите дважды, чтобы открыть, а чтобы вызвать меню, удерживайте палец на месте"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "On a phone, buttons under the PC's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for the phone's keyboard; tap twice to open"
+msgstr "На телефоне в игры можно играть кнопками под экраном компьютера: стрелки, FIRE вместо Space, ESC, ENTER и KEYS для клавиатуры телефона; чтобы открыть, нажмите дважды"

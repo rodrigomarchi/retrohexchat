@@ -488,7 +488,7 @@ msgstr "Bagian"
 #: lib/retro_hex_chat_web/controllers/help_content/keyboard_shortcuts.html.heex:92
 #: lib/retro_hex_chat_web/controllers/help_content/ui_account_dialog.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:47
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:73
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:79
 #: lib/retro_hex_chat_web/controllers/help_content/ui_bot_management.html.heex:70
 #: lib/retro_hex_chat_web/controllers/help_content/ui_context_menu.html.heex:68
 #: lib/retro_hex_chat_web/controllers/help_content/ui_desktop.html.heex:106
@@ -3486,7 +3486,7 @@ msgstr "Berkas, Sunting dan Tampilan"
 msgid "Fill: paints every touching pixel of the same colour"
 msgstr "Isi: mewarnai setiap piksel bersebelahan yang berwarna sama"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:62
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:55
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
@@ -3765,7 +3765,7 @@ msgstr "Pada Prompt"
 msgid "Each program downloads the first time it is used, so its first start takes longer"
 msgstr "Setiap program mengunduh saat pertama kali dipakai, jadi awal pertamanya butuh waktu lebih lama"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:44
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:59
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:40
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:55
@@ -3795,7 +3795,7 @@ msgstr "Bantuan membuka bantuan FreeDOS sendiri tentang perintah tersebut"
 msgid "MENU opens a menu of the programs on the PC"
 msgstr "MenU membuka menu program pada PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:41
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:47
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:39
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:49
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:63
@@ -3892,7 +3892,7 @@ msgstr "Buka PC dimulai dalam tab browser sendiri, sehingga chatting tetap secep
 msgid "The window explains DOS and FreeDOS, how the PC runs in your browser and why it is safe, and the first steps at the prompt; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, the command that starts it, its keys and how to leave it"
 msgstr "Jendela ini menjelaskan DOS dan FreeDOS, bagaimana PC berjalan di peramban Anda dan mengapa aman, dan langkah pertama pada prompt; tab lainnya daftar program dengan baik, dan klik pada satu menunjukkan lembar: apa itu, perintah yang memulainya, kunci dan bagaimana meninggalkannya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:74
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
@@ -3919,7 +3919,7 @@ msgstr "Klik layar dan mouse-mu akan menggerakkan penunjuk PC; tekan Esc untuk m
 msgid "Ctrl+Alt+Del is a button in the tab's toolbar, since the browser keeps those keys"
 msgstr "Ctrl+Alt+Del adalah tombol di bilah alat tab, karena peramban menahan tombol-tombol tersebut"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
@@ -4055,7 +4055,7 @@ msgstr "Jendela ini menjelaskan RISC OS, cara PC berjalan di peramban Anda dan m
 msgid "When somebody opens the PC, the #riscos channel hears about it, once in a while"
 msgstr "Ketika seseorang membuka PC, kanal #riscos akan mendengar kabarnya, sesekali"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:62
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "EmuTOS and the emulator are free software, and every program's author lets anyone share it. The licences and sources are linked from the window and from the PC's tab"
 msgstr "EmuTOS dan emulatornya adalah perangkat lunak bebas, dan setiap pembuat program mengizinkan siapa pun membagikannya. Lisensi dan sumbernya ditautkan dari jendela dan dari tab PC"
@@ -4065,12 +4065,12 @@ msgstr "EmuTOS dan emulatornya adalah perangkat lunak bebas, dan setiap pembuat 
 msgid "In the PC's tab, the Disk list picks a program: the ST starts afresh with that floppy, and the program starts by itself"
 msgstr "Di tab PC, daftar Disk memilih sebuah program: ST dimulai dari awal dengan disket itu, dan programnya berjalan dengan sendirinya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Restart starts the ST again; click it twice to confirm"
 msgstr "Mulai ulang menjalankan ST lagi; klik dua kali untuk mengonfirmasi"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:37
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Sound off, at the top, switches the ST's sound on"
 msgstr "Sound off, di bagian atas, menyalakan suara ST"
@@ -4090,7 +4090,7 @@ msgstr "Penunjuk ST mengikuti mouse Anda; permainan memakai tombol panah dan Spa
 msgid "The window explains the Atari ST, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and demos, and a click on one shows its sheet: what it is, its keys and which disk starts it"
 msgstr "Jendela itu menjelaskan Atari ST, cara kerjanya di peramban Anda dan mengapa aman, serta langkah pertama; tab lainnya mendaftar permainan dan demo, dan satu klik pada salah satunya menampilkan lembar infonya: apa itu, tombol-tombolnya, dan disk mana yang memulainya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #atarist channel hears about it, once in a while"
 msgstr "Saat seseorang membuka PC, kanal #atarist akan diberi tahu, sesekali"
@@ -4230,3 +4230,8 @@ msgstr "— Jendela-jendela pada layar yang sedang kamu buka. Menutup sebuah jen
 #, elixir-autogen, elixir-format
 msgid "On a phone the PC's whole screen fits: tap to click, tap twice to open, and hold a finger still to open a menu"
 msgstr "Di ponsel, seluruh layar PC muat: ketuk untuk mengeklik, ketuk dua kali untuk membuka, dan tahan jari di satu tempat untuk membuka menu"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "On a phone, buttons under the PC's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for the phone's keyboard; tap twice to open"
+msgstr "Di ponsel, tombol-tombol di bawah layar PC dipakai untuk memainkan permainan: tanda panah, FIRE untuk Spasi, ESC, ENTER, dan KEYS untuk keyboard ponsel; ketuk dua kali untuk membuka"

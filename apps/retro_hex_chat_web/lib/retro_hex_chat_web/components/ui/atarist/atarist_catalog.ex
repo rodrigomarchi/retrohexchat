@@ -314,6 +314,14 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
             )}
           </p>
         </.section>
+        <.section icon={:icon_joystick} title={dgettext("atarist", "On a phone")}>
+          <p class="text-sm leading-relaxed">
+            {dgettext(
+              "atarist",
+              "On a phone, buttons under the ST's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for your phone's keyboard. A tap on the screen is a click; tap twice to open."
+            )}
+          </p>
+        </.section>
       </div>
       <PcCatalog.help_section topics={~w(ui-atarist cmd-atarist keyboard-shortcuts)} />
     </div>

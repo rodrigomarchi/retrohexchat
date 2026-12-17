@@ -1,0 +1,264 @@
+/**
+ * The Atari ST PC itself, as a person drives it in its tab: the page on the
+ * static host (or ../retro-wasm-builder's `make serve`, with ATARIST_PC_BASE),
+ * EstyJS (an Atari ST emulator written in JavaScript) booting EmuTOS.
+ *
+ * Every program is a floppy of its own, put in drive A as the ST boots
+ * (`?disk=<id>`, the page's Disk list): its AUTO folder starts it. With no
+ * disk the ST comes up at EmuTOS's green desktop.
+ *
+ * Positions are the ST's screen as the page's canvas holds it, 640x400,
+ * (0, 0) its top left, whatever the resolution the ST runs in. The pointer
+ * follows the page's mouse (EstyJS reads it against the canvas); its button
+ * and keys are held a moment, as the ST reads them a frame at a time. Its
+ * screen is read from the canvas, a 2D one EstyJS paints.
+ */
+import { CDPSession, expect, Page } from "@playwright/test";
+
+export type Point = { x: number; y: number };
+export type Region = { x: number; y: number; w: number; h: number };
+export type Rgb = [number, number, number];
+
+export const ATARIST_PC_BASE =
+  process.env.ATARIST_PC_BASE ||
+  "https://static.retrohexchat.app/arcade/atarist/";
+
+/** The programs' disks, as the page's Disk list names them. */
+export type Disk =
+  | "uranus"
+  | "nova"
+  | "frog"
+  | "core"
+  | "rayoid"
+  | "ballpark"
+  | "squareoff"
+  | "stepback"
+  | "tstd0hmg";
+
+/** Where things are on EmuTOS's desktop, in the canvas' 640x400. */
+export const ST = {
+  menu: {
+    desk: { x: 80, y: 8 },
+    file: { x: 176, y: 8 },
+    view: { x: 274, y: 8 },
+    options: { x: 393, y: 8 },
+  },
+  diskA: { x: 71, y: 61 },
+  diskB: { x: 231, y: 61 },
+  trash: { x: 71, y: 337 },
+  // The alert a double click on an empty drive A brings.
+  alertCancel: { x: 239, y: 249 },
+};
+
+/** The ST's whole screen. */
+export const ST_SCREEN: Region = { x: 0, y: 0, w: 640, h: 400 };
+/** The desktop under the menu bar. */
+export const DESKTOP: Region = { x: 0, y: 24, w: 640, h: 376 };
+
+/** The PC's page, started with a disk (or none: the desktop). */
+export async function openAtaristPc(page: Page, disk?: Disk): Promise<Page> {
+  await page.goto(
+    ATARIST_PC_BASE + "index.html" + (disk ? `?disk=${disk}` : ""),
+  );
+  await waitForAtarist(page);
+  return page;
+}
+
+/** A page on its way to the PC: resolves once EstyJS runs and has drawn. */
+export async function waitForAtarist(page: Page) {
+  await page.waitForFunction(() => (window as any).rhcAtarist, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcAtarist.ready);
+  // The screen is black until EmuTOS paints it.
+  await expect
+    .poll(async () => (await brightnessOn(page, ST_SCREEN)) > 8, {
+      timeout: 60_000,
+    })
+    .toBe(true);
+}
+
+/** The desktop is up: its green fills the middle of the screen. */
+export async function waitForDesktop(page: Page) {
+  await expect
+    .poll(async () => greenShare(await colorsOn(page, DESKTOP)), {
+      timeout: 60_000,
+    })
+    .toBeGreaterThan(0.4);
+  // Its icons are drawn a moment after the green.
+  await page.waitForTimeout(1000);
+}
+
+/** A point of the ST's screen, on the page. */
+export async function onPage(page: Page, at: Point): Promise<Point> {
+  const box = (await page.locator("#EstyJsOutput").boundingBox())!;
+  return {
+    x: box.x + (at.x * box.width) / 640,
+    y: box.y + (at.y * box.height) / 400,
+  };
+}
+
+/** The pointer moved to a point of the ST's screen, as a hand moves a mouse. */
+export async function pointOn(page: Page, at: Point, steps = 12) {
+  const p = await onPage(page, at);
+  await page.mouse.move(p.x, p.y, { steps });
+  // The ST follows the mouse a frame or two behind.
+  await page.waitForTimeout(250);
+}
+
+/** A click there, its button held a moment for the ST to see it. */
+export async function clickOn(page: Page, at: Point) {
+  await pointOn(page, at);
+  await page.mouse.down();
+  await page.waitForTimeout(100);
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+}
+
+/** A double click there: two held clicks, inside GEM's double-click time. */
+export async function doubleClickOn(page: Page, at: Point) {
+  await pointOn(page, at);
+  for (let i = 0; i < 2; i++) {
+    await page.mouse.down();
+    await page.waitForTimeout(60);
+    await page.mouse.up();
+    await page.waitForTimeout(80);
+  }
+  await page.waitForTimeout(400);
+}
+
+/** A key held a moment (Playwright's key name), for the ST to see it. */
+export async function holdOn(page: Page, key: string, ms = 150) {
+  await page.keyboard.down(key);
+  await page.waitForTimeout(ms);
+  await page.keyboard.up(key);
+  await page.waitForTimeout(80);
+}
+
+/** The region's colours, every fourth pixel in rows four apart. */
+export async function colorsOn(page: Page, r: Region): Promise<Rgb[]> {
+  return page.evaluate((region) => {
+    const canvas = document.getElementById("EstyJsOutput") as HTMLCanvasElement;
+    const data = canvas
+      .getContext("2d")!
+      .getImageData(region.x, region.y, region.w, region.h).data;
+    const out: [number, number, number][] = [];
+    for (let y = 0; y < region.h; y += 4)
+      for (let x = 0; x < region.w; x += 4) {
+        const i = (y * region.w + x) * 4;
+        out.push([data[i], data[i + 1], data[i + 2]]);
+      }
+    return out;
+  }, r);
+}
+
+/** The region's mean brightness, 0 (black) to 255 (white). */
+export async function brightnessOn(page: Page, r: Region): Promise<number> {
+  const px = await colorsOn(page, r);
+  if (!px.length) return 0;
+  return px.reduce((a, [r1, g, b]) => a + (r1 + g + b) / 3, 0) / px.length;
+}
+
+/** The share of pixels that are clearly green (EmuTOS's desktop). */
+export function greenShare(px: Rgb[]): number {
+  if (!px.length) return 0;
+  return (
+    px.filter(([r, g, b]) => g > 150 && r < 120 && b < 120).length / px.length
+  );
+}
+
+/** The share of pixels that differ between two readings of the same region. */
+export function changes(before: Rgb[], after: Rgb[]): number {
+  const n = Math.min(before.length, after.length);
+  if (!n) return 0;
+  let changed = 0;
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [before[i], after[i]];
+    if (
+      Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) >
+      48
+    )
+      changed++;
+  }
+  return changed / n;
+}
+
+/** How much of the region changes within `ms`: a game moving, a demo playing. */
+export async function changedWithin(page: Page, r: Region, ms: number) {
+  const before = await colorsOn(page, r);
+  await page.waitForTimeout(ms);
+  return changes(before, await colorsOn(page, r));
+}
+
+/**
+ * A finger on the ST's screen, held `ms` and lifted where it landed: the
+ * page's phone pad turns it into the ST's left button, held while the finger
+ * is down.
+ */
+export async function fingerOn(
+  page: Page,
+  cdp: CDPSession,
+  at: Point,
+  ms = 60,
+) {
+  const p = await onPage(page, at);
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: p.x, y: p.y }],
+  });
+  await page.waitForTimeout(ms);
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+}
+
+/**
+ * Two taps there, as a finger opens an icon: quick, inside GEM's double-click
+ * time (the pad moves the pointer first and presses 200 ms later, both taps
+ * alike).
+ */
+export async function fingerTwiceOn(page: Page, cdp: CDPSession, at: Point) {
+  await fingerOn(page, cdp, at);
+  await page.waitForTimeout(100);
+  await fingerOn(page, cdp, at);
+  await page.waitForTimeout(400);
+}
+
+/** One of the phone pad's buttons (FIRE, ESC, ENTER, KEYS). */
+export const padButton = (page: Page, label: string) =>
+  page.locator(".rhc-pad .rhc-btn", { hasText: new RegExp(`^${label}$`, "i") });
+
+/** The phone pad's direction disc. */
+export const padDisc = (page: Page) => page.locator(".rhc-pad .rhc-dpad");
+
+/** A finger held on a pad button, or on one side of the disc, for `ms`. */
+export async function fingerOnPad(
+  page: Page,
+  cdp: CDPSession,
+  target: "fire" | "esc" | "enter" | "up" | "down" | "left" | "right",
+  ms = 200,
+) {
+  let x: number, y: number;
+  if (["up", "down", "left", "right"].includes(target)) {
+    const b = (await padDisc(page).boundingBox())!;
+    const dx = { left: -1, right: 1, up: 0, down: 0 }[target as "up"];
+    const dy = { up: -1, down: 1, left: 0, right: 0 }[target as "up"];
+    x = b.x + b.width / 2 + (dx * b.width) / 3;
+    y = b.y + b.height / 2 + (dy * b.height) / 3;
+  } else {
+    const b = (await padButton(page, target).boundingBox())!;
+    x = b.x + b.width / 2;
+    y = b.y + b.height / 2;
+  }
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x, y }],
+  });
+  await page.waitForTimeout(ms);
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await page.waitForTimeout(100);
+}

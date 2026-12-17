@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **320 spec files** under `e2e/tests/`.
-- **950 Playwright `test()` cases**.
-- **896 documented flows**, 895 done, 1 not done.
+- **321 spec files** under `e2e/tests/`.
+- **956 Playwright `test()` cases**.
+- **901 documented flows**, 900 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1163,6 +1163,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC165 | RISC OS's documents: Documents, UserGuide and DrawTutor open from the Filer, and a double click on Map opens it in Draw | `tests/riscos-pc.spec.ts` | done |
 | AC166 | On a phone the RISC OS PC's page shows the whole screen and tells a finger how to drive it; a tap on HostFS opens its Filer window, two taps open a folder, and a finger held still opens a menu | `tests/riscos-pc.spec.ts` | done |
 | AC167 | Restart on the RISC OS PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open | `tests/riscos-pc.spec.ts` | done |
+| AC168 | The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk opens its menu; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on | `tests/atarist-pc.spec.ts` | done |
+| AC169 | Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy, and Frank the Frog starts on Space and hops on the arrows | `tests/atarist-pc.spec.ts` | done |
+| AC170 | The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves | `tests/atarist-pc.spec.ts` | done |
+| AC171 | On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; on the desktop two taps on Disk A open it | `tests/atarist-pc.spec.ts` | done |
+| AC172 | Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk | `tests/atarist-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
