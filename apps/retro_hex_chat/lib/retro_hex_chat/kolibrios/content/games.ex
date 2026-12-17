@@ -187,7 +187,8 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
         },
         keys: [
           {"← →", dgettext("kolibrios", "Move sideways")},
-          {"↑ ↓", dgettext("kolibrios", "Move up or down the court")},
+          {"↓", dgettext("kolibrios", "Move down the court")},
+          {"↑", dgettext("kolibrios", "Back to the top of the court")},
           {"Space", dgettext("kolibrios", "Shield")}
         ],
         quit: Shared.close_window(),
@@ -255,10 +256,9 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
         },
         keys: [
           {dpgettext("kolibrios", "key", "Click"), dgettext("kolibrios", "Open a square")},
-          {dpgettext("kolibrios", "key", "Right-click"), dgettext("kolibrios", "Mark a mine")},
-          {"Esc", dgettext("kolibrios", "Quit the game")}
+          {dpgettext("kolibrios", "key", "Right-click"), dgettext("kolibrios", "Mark a mine")}
         ],
-        quit: Shared.close_with_esc(),
+        quit: Shared.close_window(),
         tips: [
           dgettext(
             "kolibrios",
@@ -332,7 +332,12 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
           {"Esc", dgettext("kolibrios", "Quit the game")}
         ],
         quit: Shared.close_with_esc(),
-        tips: [dgettext("kolibrios", "S, M and L change the board's size.")],
+        tips: [
+          dgettext(
+            "kolibrios",
+            "The S/M/L button changes the board's size and starts a new game."
+          )
+        ],
         license: Shared.gpl()
       },
       %{
@@ -396,13 +401,16 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
           note: Shared.run_note("/sys/games/15")
         },
         keys: [
-          {"Space", dgettext("kolibrios", "Shuffle")},
-          {"← → ↑ ↓", dgettext("kolibrios", "Slide a tile into the gap")},
           {dpgettext("kolibrios", "key", "Click"),
            dgettext("kolibrios", "Slide the tile you click")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("kolibrios", "Enter chooses another puzzle.")],
+        tips: [
+          dgettext(
+            "kolibrios",
+            "Shuffle, at the bottom right, mixes the tiles; the > button at the bottom left picks another puzzle."
+          )
+        ],
         license: Shared.gpl()
       },
       %{
@@ -484,9 +492,9 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
         },
         keys: [
           {dpgettext("kolibrios", "key", "Click"),
-           dgettext("kolibrios", "Place a ship, or fire at the enemy grid")},
+           dgettext("kolibrios", "Place a ship upright, or fire at the enemy grid")},
           {dpgettext("kolibrios", "key", "Right-click"),
-           dgettext("kolibrios", "Place a ship upright")}
+           dgettext("kolibrios", "Place a ship lying flat")}
         ],
         quit: Shared.close_window(),
         tips: [dgettext("kolibrios", "Auto fill places all your ships at once.")],
@@ -537,7 +545,7 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
           {"H", dgettext("kolibrios", "Help")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("kolibrios", "Press Enter to close the start panel.")],
+        tips: [dgettext("kolibrios", "Enter or Esc closes the pause and help panels.")],
         license: Shared.gpl()
       },
       %{

@@ -139,7 +139,7 @@ PC_MENU_PATH_RE = re.compile(rf"{_PC_SEGMENT}(?: ▸ {_PC_SEGMENT})+")
 PC_UI_NAME_RE = re.compile(
     r"\b(?:Task Manager|Security|Character Map|On-Screen Keyboard|Command Prompt|Control Panel|"
     r"Registry Editor|Device Manager|System Configuration|My Computer|Recycle Bin|Characters to copy|"
-    r"Desktop info|Disk list)\b"
+    r"Desktop info|Disk list|Shuffle|APPLY|PrintScreen)\b"
 )
 PC_PATTERNS = (PC_MENU_PATH_RE, PC_UI_NAME_RE)
 
@@ -168,17 +168,45 @@ def protect(text: str, pc_ui: bool = False) -> tuple[str, dict[str, str]]:
     counter = 0
 
     for pattern in (PC_PATTERNS if pc_ui else ()) + PROTECTED_PATTERNS:
-
-        def replace(match: re.Match[str]) -> str:
-            nonlocal counter
+        pieces: list[str] = []
+        cursor = 0
+        for start, end in _spans(pattern, protected):
+            if start < cursor:
+                continue
             token = SENTINEL_TEMPLATE.format(index=counter)
-            replacements[token] = match.group(0)
+            # A later pattern can take in an earlier one's sentinel ("/sys/XPH0X"):
+            # what is kept is the original text, which the translation must carry.
+            replacements[token] = restore(protected[start:end], replacements)
             counter += 1
-            return token
-
-        protected = pattern.sub(replace, protected)
+            pieces.append(protected[cursor:start] + token)
+            cursor = end
+        protected = "".join(pieces) + protected[cursor:]
 
     return protected, replacements
+
+
+_SENTINEL_TOKEN_RE = re.compile(r"XPH\d+X")
+
+
+def _spans(pattern: re.Pattern[str], text: str) -> list[tuple[int, int]]:
+    """Where a pattern matches, each match widened to whole sentinels.
+
+    A match that starts or ends inside a sentinel would cut it ("Ctrl+X" out of
+    "Ctrl+XPH0X"), leaving a token no translation can give back.
+    """
+    tokens = [(m.start(), m.end()) for m in _SENTINEL_TOKEN_RE.finditer(text)]
+    spans = []
+    for match in pattern.finditer(text):
+        start, end = match.span()
+        if start == end:
+            continue
+        for t_start, t_end in tokens:
+            if t_start < start < t_end:
+                start = t_start
+            if t_start < end < t_end:
+                end = t_end
+        spans.append((start, end))
+    return spans
 
 
 def restore(text: str, replacements: dict[str, str]) -> str:

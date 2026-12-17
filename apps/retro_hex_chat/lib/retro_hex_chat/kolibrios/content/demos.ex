@@ -22,11 +22,8 @@ defmodule RetroHexChat.Kolibrios.Content.Demos do
           )
         ],
         open: %{lines: ["Menu ▸ 2D Demos ▸ Plasma"], note: Shared.run_note("/sys/demos/plasma")},
-        keys: [{dpgettext("kolibrios", "key", "Any key"), dgettext("kolibrios", "Close")}],
-        quit: %{
-          key: dpgettext("kolibrios", "key", "Any key"),
-          action: dgettext("kolibrios", "closes it, or Alt+F4")
-        },
+        keys: [],
+        quit: Shared.close_window(),
         tips: [],
         license: Shared.gpl()
       },
@@ -105,7 +102,7 @@ defmodule RetroHexChat.Kolibrios.Content.Demos do
         about: [dgettext("kolibrios", "A screen saver: lines spin into a moving web.")],
         open: %{lines: ["Menu ▸ 2D Demos ▸ Web"], note: Shared.run_note("/sys/demos/web")},
         keys: [{"Esc", dgettext("kolibrios", "Close")}],
-        quit: Shared.close_with_esc(),
+        quit: Shared.close_full_screen_with_esc(),
         tips: [],
         license: dgettext("kolibrios", "BSD licence (Alexander Meshcheryakov)")
       },
@@ -119,11 +116,8 @@ defmodule RetroHexChat.Kolibrios.Content.Demos do
           lines: ["Menu ▸ 2D Demos ▸ Moveback"],
           note: Shared.run_note("/sys/demos/movback")
         },
-        keys: [{dpgettext("kolibrios", "key", "Any key"), dgettext("kolibrios", "Close")}],
-        quit: %{
-          key: dpgettext("kolibrios", "key", "Any key"),
-          action: dgettext("kolibrios", "closes it, or Alt+F4")
-        },
+        keys: [],
+        quit: Shared.close_window(),
         tips: [],
         license: Shared.gpl()
       },

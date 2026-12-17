@@ -126,10 +126,15 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         keys: [
           {"Ctrl+N Ctrl+O Ctrl+S", dgettext("kolibrios", "New, open, save")},
           {"Ctrl+F", dgettext("kolibrios", "Find")},
-          {"F9", dgettext("kolibrios", "Build with the Flat Assembler")}
+          {"F9", dgettext("kolibrios", "Build and run an assembly file")}
         ],
         quit: Shared.close_window(),
-        tips: [],
+        tips: [
+          dgettext(
+            "kolibrios",
+            "F9 works on a saved .asm file: open /sys/example.asm and press F9 to build and run it."
+          )
+        ],
         license: Shared.gpl()
       },
       %{
@@ -314,7 +319,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         },
         keys: [
           {"Z S X D C", dgettext("kolibrios", "The lower octave")},
-          {"Q 2 W 3 E", dgettext("kolibrios", "The upper octave")},
+          {"Q 2 W E", dgettext("kolibrios", "The upper octave")},
           {dpgettext("kolibrios", "key", "Click"), dgettext("kolibrios", "Play a key")}
         ],
         quit: Shared.close_window(),
@@ -340,10 +345,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         tagline: dgettext("kolibrios", "A month on a page"),
         about: [dgettext("kolibrios", "Any month of any year; Today brings you back.")],
         open: %{lines: ["Menu ▸ System ▸ Calendar"], note: Shared.run_note("/sys/calendar")},
-        keys: [
-          {"F1–F12", dgettext("kolibrios", "Go to a month")},
-          {"← → ↑ ↓", dgettext("kolibrios", "Move the day")}
-        ],
+        keys: [{"← →", dgettext("kolibrios", "Change the year")}],
         quit: Shared.close_window(),
         tips: [dgettext("kolibrios", "Clicking the clock on the taskbar opens it too.")],
         license: Shared.gpl()
@@ -374,7 +376,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
           {"Esc", dgettext("kolibrios", "Close")}
         ],
         quit: Shared.close_with_esc(),
-        tips: [dgettext("kolibrios", "The PrintScreen key opens it too.")],
+        tips: [dgettext("kolibrios", "Ctrl+PrintScreen opens Easyshot too.")],
         license: Shared.gpl()
       },
       %{

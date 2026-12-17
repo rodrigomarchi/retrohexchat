@@ -27,7 +27,12 @@ defmodule RetroHexChat.Kolibrios.Content.System do
           {"Enter", dgettext("kolibrios", "Open it")}
         ],
         quit: Shared.close_window(),
-        tips: [],
+        tips: [
+          dgettext(
+            "kolibrios",
+            "It opens with no icon picked: press an arrow before Enter."
+          )
+        ],
         license: Shared.gpl()
       },
       %{
@@ -249,7 +254,7 @@ defmodule RetroHexChat.Kolibrios.Content.System do
         },
         keys: [{dpgettext("kolibrios", "key", "Click"), dgettext("kolibrios", "Change a colour")}],
         quit: Shared.close_window(),
-        tips: [dgettext("kolibrios", "Nothing changes until you press APPLY.")],
+        tips: [dgettext("kolibrios", "Colour changes wait for APPLY.")],
         license: Shared.gpl()
       },
       %{

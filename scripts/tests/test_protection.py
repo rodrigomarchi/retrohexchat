@@ -10,6 +10,7 @@ from i18n.protection import (
     restore,
     should_machine_translate,
 )
+from i18n.quality import is_usable_translation
 
 
 class ProtectTest(unittest.TestCase):
@@ -258,6 +259,40 @@ class PcInterfaceTest(unittest.TestCase):
 
         self.assertIn("Security", replacements.values())
         self.assertIn("Task Manager", replacements.values())
+
+    def test_a_pc_button_name_travels_whole(self):
+        # The KolibriOS fifteen puzzle's button reads Shuffle on the PC.
+        _, replacements = protect("Shuffle, at the bottom right, mixes the tiles.", pc_ui=True)
+
+        self.assertIn("Shuffle", replacements.values())
+
+    def test_a_pc_key_and_button_travel_whole(self):
+        # pt_BR wrote "APLICAR" for SkinConfig's APPLY and "Print" for PrintScreen.
+        _, replacements = protect("Colour changes wait for APPLY; Ctrl+PrintScreen too.", pc_ui=True)
+
+        self.assertIn("APPLY", replacements.values())
+        self.assertIn("PrintScreen", replacements.values())
+
+    def test_a_fragment_inside_another_is_kept_as_its_original_text(self):
+        # A file name masked first, then the path around it: the path's value was
+        # "/sys/XPH0X", which no translation carries, and every locale fell back.
+        source = "F9 works on a saved .asm file: open /sys/example.asm and press F9."
+        masked, replacements = protect(source, pc_ui=True)
+
+        self.assertIn("/sys/example.asm", replacements.values())
+        self.assertFalse(any(has_sentinel_residue(value) for value in replacements.values()))
+        self.assertEqual(restore(masked, replacements), source)
+        self.assertTrue(is_usable_translation(source, source, replacements))
+
+    def test_a_key_combination_never_cuts_a_sentinel(self):
+        # "Ctrl+" then the masked PrintScreen: the key pattern took "Ctrl+X" out of
+        # "Ctrl+XPH0X", and every locale fell back to English.
+        source = "Ctrl+PrintScreen opens Easyshot too."
+        masked, replacements = protect(source, pc_ui=True)
+
+        self.assertIn("Ctrl+PrintScreen", replacements.values())
+        self.assertEqual(restore(masked, replacements), source)
+        self.assertTrue(is_usable_translation(source, source, replacements))
 
     def test_a_path_ending_in_an_ellipsis_keeps_it(self):
         _, replacements = protect("Or open Start ▸ Run…, type sol and press Enter.", pc_ui=True)
