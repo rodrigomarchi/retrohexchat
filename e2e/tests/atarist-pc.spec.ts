@@ -1,7 +1,7 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC168 [done] The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk opens its menu; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
- * @flow AC169 [done] Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy, and Frank the Frog starts on Space and hops on the arrows
+ * @flow AC168 [done] The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
+ * @flow AC169 [done] Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander, Nova Defense, CORE and Ballpark start on Space and answer their keys; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder
  * @flow AC170 [done] The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves
  * @flow AC171 [done] On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; on the desktop two taps on Disk A open it
  * @flow AC172 [done] Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk
@@ -14,6 +14,8 @@
  */
 import { expect, Page, test } from "@playwright/test";
 import {
+  ballparkPlaying,
+  ballparkTitle,
   changedWithin,
   changes,
   clickOn,
@@ -26,14 +28,19 @@ import {
   greenShare,
   holdOn,
   openAtaristPc,
+  quitToDesktop,
   padButton,
   padDisc,
   pointOn,
   Region,
+  FROG_SCORE,
   ST,
+  startFrog,
+  startGame,
   ST_SCREEN,
   waitForAtarist,
   waitForDesktop,
+  waitForProgram,
 } from "../helpers/ataristPc";
 import { shot } from "../helpers/screenshots";
 
@@ -57,51 +64,6 @@ async function changedBy(
     .toBeGreaterThan(share);
 }
 
-/**
- * A program's disk has booted into it: not the desktop, not EmuTOS's white
- * start screen, and drawn in its own colours, four or more (a floppy loading
- * shows one or two on a plain ground).
- */
-async function programStarted(page: Page) {
-  await expect
-    .poll(
-      async () => {
-        const px = await colorsOn(page, ST_SCREEN);
-        const colours = new Set(
-          px.map(([r, g, b]) => `${r >> 5},${g >> 5},${b >> 5}`),
-        );
-        const white =
-          px.filter(([r, g, b]) => r + g + b > 600).length / px.length;
-        return colours.size >= 4 && greenShare(px) < 0.3 && white < 0.4;
-      },
-      { timeout: 90_000 },
-    )
-    .toBe(true);
-}
-
-/**
- * Frank the Frog's title takes FIRE a few seconds after it is drawn, while
- * the game still loads: the key is pressed again, as a person would, until
- * its river (blue, under the far bank) fills the top of the screen.
- */
-async function startFrog(page: Page, press: () => Promise<void>) {
-  const river: Region = { x: 0, y: 40, w: 640, h: 40 };
-  await expect
-    .poll(
-      async () => {
-        await press();
-        await page.waitForTimeout(1500);
-        const px = await colorsOn(page, river);
-        return px.filter(([r, , b]) => b > 150 && r < 80).length / px.length;
-      },
-      { timeout: 45_000, intervals: [1000] },
-    )
-    .toBeGreaterThan(0.5);
-}
-
-/** Frank the Frog's score, under the road. */
-const SCORE: Region = { x: 100, y: 324, w: 120, h: 24 };
-
 /** The menu bar's strip, where Desk's menu drops. */
 const MENU: Region = { x: 40, y: 16, w: 320, h: 40 };
 
@@ -115,6 +77,9 @@ test("no disk: the desktop, Desk's menu, Disk A's alert, the sound (AC168)", asy
   // The ST's pointer is where the mouse is: resting on Desk drops its menu.
   await changedBy(page, MENU, () => pointOn(page, ST.menu.desk));
   await shot(screen(page), "atarist desk menu");
+  // Moving on to File drops File's menu in its place.
+  await changedBy(page, MENU, () => pointOn(page, ST.menu.file));
+  await shot(screen(page), "atarist file menu");
   // GEM keeps a menu open until a click: one on the empty desktop closes it.
   await changedBy(page, MENU, () => clickOn(page, { x: 400, y: 250 }));
 
@@ -146,7 +111,7 @@ test("every game starts by itself from its disk (AC169)", async ({ page }) => {
   test.setTimeout(8 * 60_000);
   for (const disk of GAMES) {
     await openAtaristPc(page, disk);
-    await programStarted(page);
+    await waitForProgram(page);
     await page.waitForTimeout(2000);
     await shot(screen(page), `atarist ${disk}`);
   }
@@ -160,17 +125,84 @@ test("the Disk list starts Frank the Frog, which Space and the arrows play (AC16
   await page.locator("#disk").selectOption("frog");
   await expect(page).toHaveURL(/[?&]disk=frog/);
   await waitForAtarist(page);
-  await programStarted(page);
+  await waitForProgram(page);
   await startFrog(page, () => holdOn(page, "Space"));
   await shot(screen(page), "atarist frog playing");
   // Up hops the frog a lane, which the score under the road counts.
-  await changedBy(page, SCORE, () => holdOn(page, "ArrowUp", 200), 0.02);
+  await changedBy(page, FROG_SCORE, () => holdOn(page, "ArrowUp", 200), 0.02);
+});
+
+/** Each game's start key, then the keys it is played with. */
+const PLAYS: {
+  disk: Disk;
+  play: (page: Page) => Promise<void>;
+  /** The title, past any intro, when the default (any drawn program) is too early. */
+  ready?: (page: Page) => Promise<boolean>;
+  started?: (page: Page) => Promise<boolean>;
+}[] = [
+  {
+    disk: "uranus",
+    play: async (page) => {
+      await holdOn(page, "Space", 500);
+      await holdOn(page, "ArrowLeft", 200);
+    },
+  },
+  {
+    disk: "nova",
+    play: async (page) => {
+      await holdOn(page, "ArrowLeft", 300);
+      await holdOn(page, "Space", 100);
+    },
+  },
+  { disk: "core", play: (page) => holdOn(page, "ArrowLeft", 300) },
+  {
+    disk: "ballpark",
+    play: (page) => holdOn(page, "ArrowRight", 300),
+    // A 25-second intro comes before its title takes Space.
+    ready: ballparkTitle,
+    started: ballparkPlaying,
+  },
+];
+
+test("Uranus Lander, Nova Defense, CORE and Ballpark start on Space and play (AC169)", async ({
+  page,
+}) => {
+  test.setTimeout(6 * 60_000);
+  for (const { disk, play, ready, started } of PLAYS) {
+    await openAtaristPc(page, disk);
+    await waitForProgram(page);
+    if (ready)
+      await expect.poll(() => ready(page), { timeout: 60_000 }).toBe(true);
+    await startGame(
+      page,
+      () => holdOn(page, "Space"),
+      started && (() => started(page)),
+    );
+    await shot(screen(page), `atarist ${disk} started`);
+    await changedBy(page, ST_SCREEN, () => play(page), 0.002);
+    await shot(screen(page), `atarist ${disk} playing`);
+  }
+});
+
+test("Escape quits Frank the Frog to the desktop, where Disk A holds its AUTO folder (AC169)", async ({
+  page,
+}) => {
+  await openAtaristPc(page, "frog");
+  await waitForProgram(page);
+  await startFrog(page, () => holdOn(page, "Space"));
+  await quitToDesktop(page);
+  await shot(screen(page), "atarist frog quit to the desktop");
+  // The floppy is still in drive A: its window opens, with the AUTO folder.
+  await changedBy(page, DESKTOP, () => doubleClickOn(page, ST.diskA), 0.05);
+  // EmuTOS draws the window, then reads the floppy and draws its folder.
+  await page.waitForTimeout(2000);
+  await shot(screen(page), "atarist disk a window");
 });
 
 test("the demos play by themselves (AC170)", async ({ page }) => {
   for (const disk of ["stepback", "tstd0hmg"] as Disk[]) {
     await openAtaristPc(page, disk);
-    await programStarted(page);
+    await waitForProgram(page);
     await page.waitForTimeout(8000);
     await expect
       .poll(() => changedWithin(page, ST_SCREEN, 1000), { timeout: 20_000 })
@@ -192,7 +224,7 @@ test("on a phone a pad plays the games; two taps open Disk A (AC171)", async ({
   const cdp = await ctx.newCDPSession(page);
   try {
     await openAtaristPc(page, "frog");
-    await programStarted(page);
+    await waitForProgram(page);
     // The screen and the pad share the stage, clear of the page's bars.
     const stage = (await page.locator("#stage").boundingBox())!;
     const shown = (await screen(page).boundingBox())!;
@@ -208,7 +240,12 @@ test("on a phone a pad plays the games; two taps open Disk A (AC171)", async ({
       expect(b.y + b.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
     }
     await startFrog(page, () => fingerOnPad(page, cdp, "fire"));
-    await changedBy(page, SCORE, () => fingerOnPad(page, cdp, "up", 250), 0.02);
+    await changedBy(
+      page,
+      FROG_SCORE,
+      () => fingerOnPad(page, cdp, "up", 250),
+      0.02,
+    );
     await shot(page, "atarist frog on a phone");
 
     await page.goto(page.url().replace(/\?.*$/, ""));
@@ -231,7 +268,7 @@ test("Restart asks once, then starts the ST again with its disk (AC172)", async 
   page,
 }) => {
   await openAtaristPc(page, "nova");
-  await programStarted(page);
+  await waitForProgram(page);
   const restart = page.locator("#restart");
   await restart.click();
   await expect(restart).toHaveText(/Click again to restart/);
@@ -240,6 +277,6 @@ test("Restart asks once, then starts the ST again with its disk (AC172)", async 
   await reloaded;
   await expect(page).toHaveURL(/[?&]disk=nova/);
   await waitForAtarist(page);
-  await programStarted(page);
+  await waitForProgram(page);
   await expect(restart).toHaveText(/Restart/);
 });

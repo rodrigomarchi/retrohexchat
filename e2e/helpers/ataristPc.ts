@@ -262,3 +262,109 @@ export async function fingerOnPad(
   });
   await page.waitForTimeout(100);
 }
+
+/**
+ * A program's disk has booted into it: not the desktop, not EmuTOS's white
+ * start screen, and drawn in its own colours, four or more (a floppy loading
+ * shows one or two on a plain ground).
+ */
+export async function waitForProgram(page: Page) {
+  await expect
+    .poll(
+      async () => {
+        const px = await colorsOn(page, ST_SCREEN);
+        const colours = new Set(
+          px.map(([r, g, b]) => `${r >> 5},${g >> 5},${b >> 5}`),
+        );
+        const white =
+          px.filter(([r, g, b]) => r + g + b > 600).length / px.length;
+        return colours.size >= 4 && greenShare(px) < 0.3 && white < 0.4;
+      },
+      { timeout: 90_000 },
+    )
+    .toBe(true);
+}
+
+/**
+ * A game's title takes its start key a few seconds after it is drawn, while
+ * the game still loads: the key is pressed again, as a person would, until
+ * `started` holds (by default, a screen far from the title's).
+ */
+export async function startGame(
+  page: Page,
+  press: () => Promise<void>,
+  started?: () => Promise<boolean>,
+) {
+  const title = await colorsOn(page, ST_SCREEN);
+  const isStarted =
+    started ??
+    (async () => changes(title, await colorsOn(page, ST_SCREEN)) > 0.05);
+  await expect
+    .poll(
+      async () => {
+        await press();
+        await page.waitForTimeout(1500);
+        return isStarted();
+      },
+      { timeout: 45_000, intervals: [1000] },
+    )
+    .toBe(true);
+}
+
+/** Frank the Frog is playing: its river (blue) fills the top of the screen. */
+export async function frogPlaying(page: Page): Promise<boolean> {
+  const px = await colorsOn(page, { x: 0, y: 40, w: 640, h: 40 });
+  return px.filter(([r, , b]) => b > 150 && r < 80).length / px.length > 0.5;
+}
+
+/** Frank the Frog started with `press` (Space, or the phone pad's FIRE). */
+export const startFrog = (page: Page, press: () => Promise<void>) =>
+  startGame(page, press, () => frogPlaying(page));
+
+/** Frank the Frog's score, under the road: a hop counts. */
+export const FROG_SCORE: Region = { x: 100, y: 324, w: 120, h: 24 };
+
+/**
+ * Escape, pressed again until EmuTOS's desktop is back: a game may take the
+ * first to leave its play for its title (Frank the Frog), the next to quit.
+ */
+export async function quitToDesktop(page: Page) {
+  await expect
+    .poll(
+      async () => {
+        await holdOn(page, "Escape");
+        await page.waitForTimeout(2500);
+        return greenShare(await colorsOn(page, DESKTOP));
+      },
+      { timeout: 30_000, intervals: [500] },
+    )
+    .toBeGreaterThan(0.4);
+  await page.waitForTimeout(1000);
+}
+
+/** The share of a region's pixels that pass `test`. */
+export async function shareOn(
+  page: Page,
+  r: Region,
+  test: (px: Rgb) => boolean,
+): Promise<number> {
+  const px = await colorsOn(page, r);
+  return px.length ? px.filter(test).length / px.length : 0;
+}
+
+/** Ballpark's title, after its intro: the white scroller under the logo. */
+export const ballparkTitle = async (page: Page) =>
+  (await shareOn(
+    page,
+    { x: 40, y: 318, w: 560, h: 16 },
+    ([r, g, b]) => r + g + b > 600,
+  )) > 0.3;
+
+/** Ballpark is playing: its grey board fills the middle of the screen. */
+export const ballparkPlaying = async (page: Page) =>
+  (await shareOn(
+    page,
+    { x: 220, y: 100, w: 160, h: 180 },
+    ([r, g, b]) =>
+      Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && r > 120 && r < 230,
+  )) > 0.3;
