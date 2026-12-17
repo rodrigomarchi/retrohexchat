@@ -426,9 +426,11 @@ export async function playUntil(
 export async function startRayoid(
   page: Page,
   press = (key: string) => holdOn(page, key),
+  settleMs = 4000,
 ) {
-  // Its title waits a few seconds after it is drawn.
-  await page.waitForTimeout(4000);
+  // Its title waits a few seconds after it is drawn (`settleMs`, 0 when the
+  // caller has already waited).
+  await page.waitForTimeout(settleMs);
   const menu: Region = { x: 100, y: 120, w: 440, h: 30 };
   const before = await colorsOn(page, menu);
   await press("ArrowDown");

@@ -403,23 +403,21 @@ test.describe("EP71 The Atari ST in your browser", () => {
   test("12 rayoid", async () => {
     test.setTimeout(4 * 60_000);
     const tab = await freshPc("rayoid");
+    // Off camera: its title past the seconds it waits before taking keys.
+    await tab.waitForTimeout(4000);
     try {
       await film(tab, shotFor(12), async ({ cue, pace }) => {
-        await pace(1500);
+        await pace(800);
         await cue("Its menus walk on the arrows");
-        await startRayoid(tab);
+        await startRayoid(tab, (key) => holdOn(tab, key), 0);
         await cue("Z and X turn the ship");
         await playUntil(
           tab,
           RAYOID_SCORE,
           ["ShiftRight", "ShiftRight", "z"],
           90,
-          15_000,
+          8_000,
         );
-        for (let i = 0; i < 6; i++) {
-          await holdOn(tab, "ShiftRight", 90);
-          await holdOn(tab, i % 3 ? "x" : "z", 90);
-        }
       });
     } finally {
       await tab.close();
