@@ -279,6 +279,13 @@ get fresh timers with the *remaining* duration.
 - **Parallel send paths need duplicated contract tests.** `Chat.Service` and `Channels.Server` are
   two ways in; a format that works through one and vanishes through the other passes a suite that
   only covers the first. Test both for as long as both exist.
+- **A migration must finish in well under 30 seconds on production data.** DeployEx runs
+  `RetroHexChat.Release.migrate` as the new version's pre-command through erlexec, whose call
+  times out at 30 s with no setting to raise it; past that the deploy reports a failure and retries.
+  Schema changes (add a column with a default, create an index `concurrently`) are fast. A
+  backfill over a large table is not: ship the column in the migration and fill it from an Oban
+  job in batches, then make it `NOT NULL` in a later migration. Size a migration against the
+  production row count (the Grafana table dashboards show it), not the test database.
 
 ---
 

@@ -37,6 +37,14 @@ defmodule RetroHexChatWeb.Application do
       else: []
   end
 
+  # Runs before any application of the node stops, so the dashboard history
+  # handlers go while the registry they depend on still exists.
+  @impl true
+  def prep_stop(state) do
+    RetroHexChatWeb.DashboardHistory.detach_handlers()
+    state
+  end
+
   # Tell Phoenix to update the endpoint configuration
   # whenever the application is updated.
   @impl true
