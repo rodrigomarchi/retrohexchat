@@ -488,9 +488,27 @@ test.describe("EP68 ReactOS in your browser", () => {
         await button.click();
         await restCursor(tab);
         await drawnPointer(tab, false);
+        await cue("ReactOS answers");
+        // Its Task Manager button (its Alt+T does not reach it through v86),
+        // a sentence early: the Task Manager takes seconds to open. Then the
+        // Processes tab: what is running.
+        await clickOnReactos(tab, DESKTOP.securityTaskManager);
         await cue("Task Manager shows");
-        await pressOnReactos(tab, "Alt+T");
-        await programOpens(tab);
+        await expect
+          .poll(
+            async () => {
+              const { r, g, b, spread } = await regionOnReactos(
+                tab,
+                DESKTOP.taskManagerList,
+              );
+              return (r + g + b) / 3 > 245 && spread < 15;
+            },
+            { timeout: 20_000 },
+          )
+          .toBe(true);
+
+        await cue("Its Processes tab");
+        await clickOnReactos(tab, DESKTOP.taskManagerProcesses);
       });
     } finally {
       await tab.close();

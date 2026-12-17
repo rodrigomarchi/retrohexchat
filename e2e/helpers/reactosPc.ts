@@ -61,6 +61,12 @@ export const DESKTOP = {
   // Inside programs maximized (maximizeOnReactos), where they always sit.
   solitaireDeck: { x: 59, y: 120 },
   paintCanvas: { x: 60, y: 100, w: 380, h: 280 },
+  // The Security window (Ctrl+Alt+Del): its Task Manager button. Its Alt+T
+  // does not reach it through v86; a click does.
+  securityTaskManager: { x: 396, y: 408 },
+  // The Task Manager as it opens: its Processes tab, and its list, white.
+  taskManagerProcesses: { x: 312, y: 123 },
+  taskManagerList: { x: 260, y: 200, w: 280, h: 200 },
 };
 
 /** The PC's page, restored at its desktop (window.rhcReactos.ready). */

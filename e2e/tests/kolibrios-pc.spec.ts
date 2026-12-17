@@ -1,7 +1,7 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
  * @flow AC156 [done] The KolibriOS PC boots from its floppy to its desktop; a click on Menu opens it, a click on 3D Demos opens its programs, and Gears opens and turns
- * @flow AC157 [done] KolibriOS's games from the desktop: one click on Tetris's icon opens it and its arrows move the piece; Dino starts running on Space; Alt+F4 closes a game; the Menu's Game Center lists the games
+ * @flow AC157 [done] KolibriOS's games from the desktop: one click on Tetris's icon opens it and Left and Right move the falling piece sideways; Dino starts running on Space; Alt+F4 closes a game; the Menu's Game Center lists the games
  * @flow AC158 [done] KolibriOS's accessories and system from the desktop: Animage opens, text typed in Tinypad appears, the Eolite file manager lists the floppy's folders, and HELP typed in the Shell lists its commands
  * @flow AC159 [done] Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open
  * @flow AC161 [done] KolibriOS's 2D demos: Menu, then 2D Demos, then FireWork opens and its fireworks burst across its window
@@ -31,6 +31,7 @@ import {
   fingerTap,
   fingerToCornerThen,
   holdOn,
+  Region,
   pixelsOn,
   typeOn,
 } from "../helpers/v86Desktop";
@@ -86,9 +87,29 @@ test("the floppy boots to the desktop; Menu, 3D Demos and Gears (AC156)", async 
 test("games: Tetris, Dino and the Game Center (AC157)", async ({ page }) => {
   await openKolibriosPc(page);
   await openProgram(page, KOLIBRI.tetris);
-  const field = await pixelsOn(page, ABOVE_TASKBAR);
-  for (let i = 0; i < 3; i++) await holdOn(page, "ArrowLeft", 120);
-  await changes(page, field);
+  // The falling piece's columns, in the top of the field (pieces pile up
+  // below): Left moves it left, Right right; its fall only moves it down.
+  const top: Region = { x: 356, y: 80, w: 192, h: 180 };
+  const columns = async () => {
+    const px = await pixelsOn(page, top);
+    const xs: number[] = [];
+    for (let i = 0; i < px.length; i += 4)
+      if (px[i] + px[i + 1] + px[i + 2] > 150) xs.push((i / 4) % top.w);
+    return xs.length ? { left: Math.min(...xs), right: Math.max(...xs) } : null;
+  };
+  await expect.poll(columns, { timeout: 15_000 }).not.toBeNull();
+  const start = (await columns())!;
+  for (let i = 0; i < 2; i++) await holdOn(page, "ArrowLeft", 120);
+  await expect
+    .poll(async () => (await columns())?.left ?? start.left, { timeout: 5_000 })
+    .toBeLessThan(start.left);
+  const moved = (await columns())!;
+  for (let i = 0; i < 3; i++) await holdOn(page, "ArrowRight", 120);
+  await expect
+    .poll(async () => (await columns())?.right ?? moved.right, {
+      timeout: 5_000,
+    })
+    .toBeGreaterThan(moved.right);
   await shot(screen(page), "kolibrios tetris");
   await programCloses(page);
 
