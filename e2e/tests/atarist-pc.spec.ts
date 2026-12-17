@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC168 [done] The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
- * @flow AC169 [done] Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander, Nova Defense, CORE and Ballpark start on Space and answer their keys; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder
+ * @flow AC168 [done] The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; Desktop info names EmuTOS 1.4 and its sources; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
+ * @flow AC169 [done] Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander burns fuel on Space, Nova Defense scores with Space and the arrows, CORE enters its grid on Space, Rayoïd's menus walk on the arrows and its ship scores with the right Shift; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder
  * @flow AC170 [done] The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves
- * @flow AC171 [done] On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; on the desktop two taps on Disk A open it
+ * @flow AC171 [done] On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; Rayoïd's pad has its own buttons (Fire, Motor, Turn, Undo, Hyper) and its Fire scores; on the desktop two taps on Disk A open it
  * @flow AC172 [done] Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -14,12 +14,11 @@
  */
 import { expect, Page, test } from "@playwright/test";
 import {
-  ballparkPlaying,
-  ballparkTitle,
   changedWithin,
   changes,
   clickOn,
   colorsOn,
+  coreInGrid,
   DESKTOP,
   Disk,
   doubleClickOn,
@@ -28,7 +27,10 @@ import {
   greenShare,
   holdOn,
   openAtaristPc,
+  NOVA_SCORE,
   openIcon,
+  playUntil,
+  RAYOID_SCORE,
   quitToDesktop,
   padButton,
   padDisc,
@@ -36,9 +38,10 @@ import {
   Region,
   FROG_SCORE,
   ST,
-  startBallpark,
   startFrog,
   startGame,
+  startRayoid,
+  URANUS_FUEL,
   ST_SCREEN,
   waitForAtarist,
   waitForDesktop,
@@ -79,6 +82,12 @@ test("no disk: the desktop, Desk's menu, Disk A's alert, the sound (AC168)", asy
   // The ST's pointer is where the mouse is: resting on Desk drops its menu.
   await changedBy(page, MENU, () => pointOn(page, ST.menu.desk));
   await shot(screen(page), "atarist desk menu");
+  // Its one item, Desktop info, names EmuTOS and its sources; OK closes it.
+  const middle0: Region = { x: 60, y: 60, w: 520, h: 280 };
+  await changedBy(page, middle0, () => clickOn(page, ST.deskInfo), 0.2);
+  await shot(screen(page), "atarist desktop info");
+  await changedBy(page, middle0, () => clickOn(page, ST.deskInfoOk), 0.2);
+  await pointOn(page, ST.menu.desk);
   // Moving on to File drops File's menu in its place.
   await changedBy(page, MENU, () => pointOn(page, ST.menu.file));
   await shot(screen(page), "atarist file menu");
@@ -99,15 +108,7 @@ test("no disk: the desktop, Desk's menu, Disk A's alert, the sound (AC168)", asy
   await expect(sound).toHaveAttribute("aria-pressed", "true");
 });
 
-const GAMES: Disk[] = [
-  "uranus",
-  "nova",
-  "frog",
-  "core",
-  "rayoid",
-  "ballpark",
-  "squareoff",
-];
+const GAMES: Disk[] = ["uranus", "nova", "frog", "core", "rayoid"];
 
 test("every game starts by itself from its disk (AC169)", async ({ page }) => {
   test.setTimeout(8 * 60_000);
@@ -134,58 +135,59 @@ test("the Disk list starts Frank the Frog, which Space and the arrows play (AC16
   await changedBy(page, FROG_SCORE, () => holdOn(page, "ArrowUp", 200), 0.02);
 });
 
-/** Each game's start key, then the keys it is played with. */
-const PLAYS: {
-  disk: Disk;
-  play: (page: Page) => Promise<void>;
-  /** The title, past any intro, when the default (any drawn program) is too early. */
-  ready?: (page: Page) => Promise<boolean>;
-  started?: (page: Page) => Promise<boolean>;
-}[] = [
-  {
-    disk: "uranus",
-    play: async (page) => {
-      await holdOn(page, "Space", 500);
-      await holdOn(page, "ArrowLeft", 200);
-    },
-  },
-  {
-    disk: "nova",
-    play: async (page) => {
-      await holdOn(page, "ArrowLeft", 300);
-      await holdOn(page, "Space", 100);
-    },
-  },
-  { disk: "core", play: (page) => holdOn(page, "ArrowLeft", 300) },
-  {
-    disk: "ballpark",
-    play: (page) => holdOn(page, "ArrowRight", 300),
-    // A 25-second intro comes before its title takes Space.
-    ready: ballparkTitle,
-    started: ballparkPlaying,
-  },
-];
-
-test("Uranus Lander, Nova Defense, CORE and Ballpark start on Space and play (AC169)", async ({
+test("Uranus Lander burns fuel on Space; Nova Defense scores on Space and the arrows (AC169)", async ({
   page,
 }) => {
-  test.setTimeout(6 * 60_000);
-  for (const { disk, play, ready, started } of PLAYS) {
-    await openAtaristPc(page, disk);
-    await waitForProgram(page);
-    if (ready)
-      await expect.poll(() => ready(page), { timeout: 60_000 }).toBe(true);
-    if (disk === "ballpark") await startBallpark(page);
-    else
-      await startGame(
-        page,
-        () => holdOn(page, "Space"),
-        started && (() => started(page)),
-      );
-    await shot(screen(page), `atarist ${disk} started`);
-    await changedBy(page, ST_SCREEN, () => play(page), 0.002);
-    await shot(screen(page), `atarist ${disk} playing`);
-  }
+  test.setTimeout(5 * 60_000);
+  await openAtaristPc(page, "uranus");
+  await waitForProgram(page);
+  await startGame(page, () => holdOn(page, "Space"));
+  await shot(screen(page), "atarist uranus started");
+  // Thrust burns fuel: its bar, top middle, shortens.
+  await changedBy(page, URANUS_FUEL, () => holdOn(page, "Space", 1500), 0.02);
+  await holdOn(page, "ArrowLeft", 300);
+  await shot(screen(page), "atarist uranus thrust");
+
+  await openAtaristPc(page, "nova");
+  await waitForProgram(page);
+  await startGame(page, () => holdOn(page, "Space"));
+  // Shots that hit add to the points, bottom left.
+  await playUntil(
+    page,
+    NOVA_SCORE,
+    ["Space", "ArrowLeft", "Space", "ArrowRight"],
+    200,
+  );
+  await shot(screen(page), "atarist nova scored");
+});
+
+test("CORE enters its grid on Space (AC169)", async ({ page }) => {
+  await openAtaristPc(page, "core");
+  await waitForProgram(page);
+  await startGame(
+    page,
+    () => holdOn(page, "Space"),
+    () => coreInGrid(page),
+  );
+  await shot(screen(page), "atarist core grid");
+});
+
+test("Rayoïd's menus walk on the arrows, and its ship fires with the right Shift (AC169)", async ({
+  page,
+}) => {
+  await openAtaristPc(page, "rayoid");
+  await waitForProgram(page);
+  await startRayoid(page);
+  await shot(screen(page), "atarist rayoid playing");
+  // Z turns, the right Shift fires: rocks shot add to the score.
+  await playUntil(
+    page,
+    RAYOID_SCORE,
+    ["ShiftRight", "ShiftRight", "z"],
+    90,
+    60_000,
+  );
+  await shot(screen(page), "atarist rayoid scored");
 });
 
 test("Escape quits Frank the Frog to the desktop, where Disk A holds its AUTO folder (AC169)", async ({
@@ -263,6 +265,31 @@ test("on a phone a pad plays the games; two taps open Disk A (AC171)", async ({
       0.1,
     );
     await shot(page, "atarist disk a on a phone");
+
+    // Rayoïd's floppy: its own buttons, and its Fire scores.
+    await page.goto(page.url().replace(/\?.*$/, "") + "?disk=rayoid");
+    await waitForAtarist(page);
+    await waitForProgram(page);
+    for (const label of ["Fire", "Motor", "Undo", "Hyper"])
+      await expect(padButton(page, label)).toBeVisible();
+    const tap = (target: "up" | "down" | "enter") =>
+      fingerOnPad(page, cdp, target);
+    await startRayoid(page, (key) =>
+      tap(key === "ArrowDown" ? "down" : "enter"),
+    );
+    const fire = padButton(page, "Fire");
+    const before = await colorsOn(page, RAYOID_SCORE);
+    await expect
+      .poll(
+        async () => {
+          await fire.tap();
+          await fire.tap();
+          return changes(before, await colorsOn(page, RAYOID_SCORE));
+        },
+        { timeout: 60_000, intervals: [100] },
+      )
+      .toBeGreaterThan(0.02);
+    await shot(page, "atarist rayoid on a phone");
   } finally {
     await ctx.close();
   }

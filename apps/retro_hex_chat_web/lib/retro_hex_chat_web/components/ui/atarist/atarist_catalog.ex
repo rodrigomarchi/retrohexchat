@@ -40,7 +40,11 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   @doc "What a category holds, in a sentence."
   @spec category_blurb(atom()) :: String.t()
   def category_blurb(:games),
-    do: dgettext("atarist", "Landers, shooters, a frog and puzzles, free from their authors.")
+    do:
+      dgettext(
+        "atarist",
+        "Landers, shooters, a frog, a neon arcade game and an Asteroids from 1992, free from their authors."
+      )
 
   def category_blurb(:demos),
     do: dgettext("atarist", "Graphics and music from today's Atari ST demoscene.")
@@ -68,7 +72,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
       text:
         dgettext(
           "landing",
-          "Uranus Lander, Nova Defense, Frank the Frog, CORE and Rayoïd, and Andrew Oakley's puzzles from the early 1990s."
+          "Uranus Lander, Nova Defense, Frank the Frog and CORE, made this decade, and Rayoïd, an Asteroids-style shooter from 1992."
         ),
       alt: dgettext("landing", "Nova Defense on the Atari ST, the aliens marching down")
     }

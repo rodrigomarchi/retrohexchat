@@ -25,7 +25,6 @@ import {
   test,
 } from "@playwright/test";
 import {
-  ballparkTitle,
   clickOn,
   Disk,
   fingerOnPad,
@@ -34,7 +33,9 @@ import {
   openIcon,
   pointOn,
   quitToDesktop,
-  startBallpark,
+  RAYOID_SCORE,
+  playUntil,
+  startRayoid,
   ST,
   startFrog,
   startGame,
@@ -285,8 +286,11 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await pointOn(tab, { x: 300, y: 120 }, 20);
         await cue("A menu drops");
         await pointOn(tab, ST.menu.desk, 20);
-        await pace(1200);
+        await pace(600);
+        await cue("Desktop info");
+        await clickOn(tab, ST.deskInfo);
         await cue("File opens and closes windows");
+        await clickOn(tab, ST.deskInfoOk);
         await pointOn(tab, ST.menu.file, 12);
         await pace(1000);
         // A click on the empty desktop, right of File's list, closes it.
@@ -396,20 +400,26 @@ test.describe("EP71 The Atari ST in your browser", () => {
     }
   });
 
-  test("12 ballpark", async () => {
+  test("12 rayoid", async () => {
     test.setTimeout(4 * 60_000);
-    const tab = await freshPc("ballpark");
+    const tab = await freshPc("rayoid");
     try {
-      // Off camera: past its intro, to the title of 1991.
-      await expect
-        .poll(() => ballparkTitle(tab), { timeout: 60_000 })
-        .toBe(true);
       await film(tab, shotFor(12), async ({ cue, pace }) => {
-        await pace(500);
-        await cue("Andrew Oakley sold Ballpark");
-        await pace(3500);
-        await cue("Space starts it");
-        await startBallpark(tab);
+        await pace(1500);
+        await cue("Its menus walk on the arrows");
+        await startRayoid(tab);
+        await cue("Z and X turn the ship");
+        await playUntil(
+          tab,
+          RAYOID_SCORE,
+          ["ShiftRight", "ShiftRight", "z"],
+          90,
+          15_000,
+        );
+        for (let i = 0; i < 6; i++) {
+          await holdOn(tab, "ShiftRight", 90);
+          await holdOn(tab, i % 3 ? "x" : "z", 90);
+        }
       });
     } finally {
       await tab.close();

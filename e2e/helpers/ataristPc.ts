@@ -30,8 +30,6 @@ export type Disk =
   | "frog"
   | "core"
   | "rayoid"
-  | "ballpark"
-  | "squareoff"
   | "stepback"
   | "tstd0hmg";
 
@@ -46,6 +44,9 @@ export const ST = {
   diskA: { x: 71, y: 61 },
   diskB: { x: 231, y: 61 },
   trash: { x: 71, y: 337 },
+  // Desk's one item, Desktop info, and the OK of the box it opens.
+  deskInfo: { x: 120, y: 30 },
+  deskInfoOk: { x: 320, y: 336 },
   // The alert a double click on an empty drive A brings.
   alertCancel: { x: 239, y: 249 },
 };
@@ -353,25 +354,6 @@ export async function shareOn(
   return px.length ? px.filter(test).length / px.length : 0;
 }
 
-/** Ballpark's title, after its intro: the white scroller under the logo, on black (not EmuTOS's white start screen). */
-export const ballparkTitle = async (page: Page) =>
-  (await shareOn(page, ST_SCREEN, ([r, g, b]) => r + g + b > 600)) < 0.3 &&
-  (await shareOn(
-    page,
-    { x: 40, y: 318, w: 560, h: 16 },
-    ([r, g, b]) => r + g + b > 600,
-  )) > 0.3;
-
-/** Ballpark is playing: its title gone, its white and grey board in the middle. */
-export const ballparkPlaying = async (page: Page) =>
-  !(await ballparkTitle(page)) &&
-  (await shareOn(
-    page,
-    { x: 220, y: 100, w: 160, h: 180 },
-    ([r, g, b]) =>
-      Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && r + g + b > 360,
-  )) > 0.1;
-
 /**
  * An icon opened with a double click, as a person does it: the pointer is
  * brought there first and given time to arrive (the ST's pointer follows
@@ -394,13 +376,80 @@ export async function openIcon(
   throw new Error(`the icon at ${at.x},${at.y} did not open`);
 }
 
+/** Uranus Lander's fuel bar, top middle: thrust burns it. */
+export const URANUS_FUEL: Region = { x: 270, y: 4, w: 200, h: 14 };
+
+/** Nova Defense's points, bottom left: a hit adds to them. */
+export const NOVA_SCORE: Region = { x: 84, y: 380, w: 60, h: 18 };
+
+/** Rayoïd's score, bottom left: a rock shot adds to it. */
+export const RAYOID_SCORE: Region = { x: 0, y: 384, w: 110, h: 14 };
+
+/** CORE is in its grid: its score bar lit across the top, the title's text gone from the middle. */
+export const coreInGrid = async (page: Page) =>
+  (await shareOn(
+    page,
+    { x: 0, y: 0, w: 640, h: 16 },
+    ([r, g, b]) => r + g + b > 150,
+  )) > 0.05 &&
+  (await shareOn(
+    page,
+    { x: 120, y: 140, w: 400, h: 190 },
+    ([r, g, b]) => r + g + b > 150,
+  )) < 0.07;
+
 /**
- * Ballpark started from its title: one Space, then its board fades in. Not
- * pressed again: in play, Space quits back to the title.
+ * Keys pressed in turn until a region changes: a player's moves until they
+ * score. `keys` is played round and round, each key held `ms`.
  */
-export async function startBallpark(page: Page) {
-  await holdOn(page, "Space");
+export async function playUntil(
+  page: Page,
+  region: Region,
+  keys: string[],
+  ms = 120,
+  timeout = 40_000,
+) {
+  const before = await colorsOn(page, region);
+  const end = Date.now() + timeout;
+  for (let i = 0; Date.now() < end; i++) {
+    await holdOn(page, keys[i % keys.length], ms);
+    if (changes(before, await colorsOn(page, region)) > 0.02) return;
+  }
+  throw new Error(`playing ${keys.join(", ")} changed nothing in the region`);
+}
+
+/**
+ * Rayoïd from its title to a game: Down to Single player, Return, Return on
+ * "I want to play!". Its menus read the arrows as keys (the page turns
+ * EstyJS's arrow joystick off for its disk).
+ */
+export async function startRayoid(
+  page: Page,
+  press = (key: string) => holdOn(page, key),
+) {
+  // Its title waits a few seconds after it is drawn.
+  await page.waitForTimeout(4000);
+  const menu: Region = { x: 100, y: 120, w: 440, h: 30 };
+  const before = await colorsOn(page, menu);
+  await press("ArrowDown");
   await expect
-    .poll(() => ballparkPlaying(page), { timeout: 20_000 })
+    .poll(async () => changes(before, await colorsOn(page, menu)), {
+      timeout: 10_000,
+    })
+    .toBeGreaterThan(0.02);
+  await press("Enter");
+  await page.waitForTimeout(2000);
+  await press("Enter");
+  // The game: black space, the score at the bottom.
+  await expect
+    .poll(
+      async () =>
+        (await shareOn(
+          page,
+          { x: 0, y: 0, w: 640, h: 380 },
+          ([r, g, b]) => r + g + b < 60,
+        )) > 0.9,
+      { timeout: 15_000 },
+    )
     .toBe(true);
 }

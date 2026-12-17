@@ -135,7 +135,7 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 ## Coverage
 
 - **321 spec files** under `e2e/tests/`.
-- **958 Playwright `test()` cases**.
+- **960 Playwright `test()` cases**.
 - **901 documented flows**, 900 done, 1 not done.
 - **Every spec documents its own flows.**
 
@@ -1163,10 +1163,10 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC165 | RISC OS's documents: Documents, UserGuide and DrawTutor open from the Filer, and a double click on Map opens it in Draw | `tests/riscos-pc.spec.ts` | done |
 | AC166 | On a phone the RISC OS PC's page shows the whole screen and tells a finger how to drive it; a tap on HostFS opens its Filer window, two taps open a folder, and a finger held still opens a menu | `tests/riscos-pc.spec.ts` | done |
 | AC167 | Restart on the RISC OS PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open | `tests/riscos-pc.spec.ts` | done |
-| AC168 | The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on | `tests/atarist-pc.spec.ts` | done |
-| AC169 | Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander, Nova Defense, CORE and Ballpark start on Space and answer their keys; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder | `tests/atarist-pc.spec.ts` | done |
+| AC168 | The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; Desktop info names EmuTOS 1.4 and its sources; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on | `tests/atarist-pc.spec.ts` | done |
+| AC169 | Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander burns fuel on Space, Nova Defense scores with Space and the arrows, CORE enters its grid on Space, Rayoïd's menus walk on the arrows and its ship scores with the right Shift; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder | `tests/atarist-pc.spec.ts` | done |
 | AC170 | The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves | `tests/atarist-pc.spec.ts` | done |
-| AC171 | On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; on the desktop two taps on Disk A open it | `tests/atarist-pc.spec.ts` | done |
+| AC171 | On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; Rayoïd's pad has its own buttons (Fire, Motor, Turn, Undo, Hyper) and its Fire scores; on the desktop two taps on Disk A open it | `tests/atarist-pc.spec.ts` | done |
 | AC172 | Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk | `tests/atarist-pc.spec.ts` | done |
 
 ### Dialog Gallery
