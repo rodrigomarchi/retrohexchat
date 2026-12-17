@@ -1,7 +1,7 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
  * @flow AC162 [done] The RISC OS PC starts from its ROM to its desktop and icon bar; a click on HostFS opens the disc's Filer window, a double click on Diversions opens the folder of games, and the middle button on a Filer window opens the Filer's menu
- * @flow AC163 [done] RISC OS's games from the Filer: a double click on Meteors opens its game, which Return fires in; Blocks waits on the icon bar and a click there opens its board; Patience deals its cards
+ * @flow AC163 [done] RISC OS's games from the Filer: a double click on Meteors opens its game, where Return fires and Z turns until a meteor hit adds to the score; Blocks waits on the icon bar and a click there opens its board, where 1 moves the piece left and 3 right; Patience deals its cards
  * @flow AC164 [done] RISC OS's menus and tasks: the middle button on the RISC OS logo opens its menu, and a click on the logo opens the Tasks window with the memory each task holds
  * @flow AC165 [done] RISC OS's documents: Documents, UserGuide and DrawTutor open from the Filer, and a double click on Map opens it in Draw
  * @flow AC167 [done] Restart on the RISC OS PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open
@@ -87,22 +87,57 @@ test("the games: Meteors fires, Blocks opens from the icon bar, Patience deals (
   await run(async (page) => {
     await openFromFiler(page, RISC.diversions.meteors, true);
     await page.waitForTimeout(1500);
-    // Return fires: the shots fly across the field.
-    await changedBy(
-      page,
-      DESKTOP,
-      async () => {
-        for (let i = 0; i < 6; i++) await holdOn(page, "Enter", 90);
-      },
-      0.002,
-    );
+    // Return fires and Z turns: shots that hit a meteor add to the score,
+    // in the strip above the field (the meteors never cross it).
+    const scoreStrip: Region = { x: 0, y: 125, w: 640, h: 50 };
+    const before = await pixelsOn(page, scoreStrip);
+    await expect
+      .poll(
+        async () => {
+          for (let i = 0; i < 4; i++) await holdOn(page, "Enter", 90);
+          await holdOn(page, "z", 150);
+          const after = await pixelsOn(page, scoreStrip);
+          return (
+            after.filter((v, i) => Math.abs(v - before[i]) > 30).length /
+            after.length
+          );
+        },
+        { timeout: 60_000, intervals: [0] },
+      )
+      .toBeGreaterThan(0.002);
     await shot(screen(page), "riscos meteors");
   });
   await run(async (page) => {
     await changedBy(page, DESKTOP, () =>
       openFromFiler(page, RISC.diversions.blocks),
     );
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(1500);
+    // The falling piece's columns, under the score and above where pieces
+    // pile up: 1 moves it left, 3 right (its fall only moves it down).
+    const board: Region = { x: 198, y: 165, w: 132, h: 315 };
+    const columns = async () => {
+      const px = await pixelsOn(page, board);
+      const cols = Math.ceil(board.w / 4);
+      const xs = px.flatMap((v, i) => (v < 170 ? [i % cols] : []));
+      return xs.length
+        ? { left: Math.min(...xs), right: Math.max(...xs) }
+        : null;
+    };
+    await expect.poll(columns, { timeout: 15_000 }).not.toBeNull();
+    const start = (await columns())!;
+    for (let i = 0; i < 2; i++) await holdOn(page, "1", 110);
+    await expect
+      .poll(async () => (await columns())?.left ?? start.left, {
+        timeout: 5_000,
+      })
+      .toBeLessThan(start.left);
+    const moved = (await columns())!;
+    for (let i = 0; i < 4; i++) await holdOn(page, "3", 110);
+    await expect
+      .poll(async () => (await columns())?.right ?? moved.right, {
+        timeout: 5_000,
+      })
+      .toBeGreaterThan(moved.right);
     await shot(screen(page), "riscos blocks");
   });
   await run(async (page) => {
