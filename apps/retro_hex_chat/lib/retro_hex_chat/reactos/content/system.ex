@@ -34,7 +34,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         tips: [
           dgettext(
             "reactos",
-            "My Computer, on the desktop, opens the C drive. Changes stay only until the PC is switched off."
+            "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until the PC is switched off."
           )
         ],
         license: "GNU General Public License, Version 2"
@@ -80,7 +80,11 @@ defmodule RetroHexChat.Reactos.Content.System do
           note: Shared.run_note("taskmgr")
         },
         keys: [
-          {"Ctrl+Alt+Del", dgettext("reactos", "The page's button opens it too")}
+          {"Ctrl+Alt+Del",
+           dgettext(
+             "reactos",
+             "The page's button opens the Security window, whose Task Manager button opens it"
+           )}
         ],
         quit: Shared.close_window(),
         tips: [
@@ -109,7 +113,8 @@ defmodule RetroHexChat.Reactos.Content.System do
           dgettext(
             "reactos",
             "Display ▸ Screen Saver tries every screen saver of the PC."
-          )
+          ),
+          dgettext("reactos", "It takes about half a minute to draw its icons.")
         ],
         license: "GNU General Public License, Version 2 or later"
       },
@@ -133,7 +138,8 @@ defmodule RetroHexChat.Reactos.Content.System do
           note: Shared.run_note("regedit")
         },
         keys: [
-          {"F2", dgettext("reactos", "Rename a key or value")},
+          {"Ctrl+F", dgettext("reactos", "Find a key or value")},
+          {"F3", dgettext("reactos", "Find the next one")},
           {"F5", dgettext("reactos", "Refresh")}
         ],
         quit: Shared.close_window(),

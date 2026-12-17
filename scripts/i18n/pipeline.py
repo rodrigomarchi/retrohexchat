@@ -88,6 +88,8 @@ class Pipeline:
         self.full_stop = full_stop
         self.stats = TranslationStats()
         self._fell_back: set[str] = set()
+        # Set per catalogue: a retro PC's keeps its interface's names in English.
+        self.pc_ui = False
 
     # ── single strings ────────────────────────────────────────
 
@@ -162,7 +164,7 @@ class Pipeline:
         with no such form it goes to the engine as a word, to be translated
         like the rest of the sentence and checked by `terms` — masked, it came
         back as "suit" and every sentence with it kept the English source."""
-        masked, replacements = protect(source)
+        masked, replacements = protect(source, pc_ui=self.pc_ui)
 
         if not self.locale_code:
             return masked, replacements

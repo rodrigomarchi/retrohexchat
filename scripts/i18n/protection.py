@@ -128,6 +128,21 @@ PROTECTED_PATTERNS = (
     KEY_CHORD_RE,
 )
 
+# A retro PC's own interface is in English whatever the reader's language, so
+# its sheets name its menus and windows as the PC shows them: a menu path
+# ("Display ▸ Screen Saver", "Start ▸ Run…") and the windows and buttons they
+# send the reader to. pt_BR wrote "Exibir ▸ Científica" for the ReactOS
+# calculator's View ▸ Scientific. Masked only for the PCs' own catalogues
+# (`pc_ui`): the chat's menus are translated like the rest of it.
+_PC_SEGMENT = r"[A-Z0-9][\w&'’.…-]*(?: (?:[A-Z0-9&][\w&'’.…-]*|of|and|to|the))*"
+PC_MENU_PATH_RE = re.compile(rf"{_PC_SEGMENT}(?: ▸ {_PC_SEGMENT})+")
+PC_UI_NAME_RE = re.compile(
+    r"\b(?:Task Manager|Security|Character Map|On-Screen Keyboard|Command Prompt|Control Panel|"
+    r"Registry Editor|Device Manager|System Configuration|My Computer|Recycle Bin|Characters to copy|"
+    r"Desktop info|Disk list)\b"
+)
+PC_PATTERNS = (PC_MENU_PATH_RE, PC_UI_NAME_RE)
+
 SENTINEL_TEMPLATE = "XPH{index}X"
 # Matches the current sentinel, the retired markup-shaped one, and the shapes
 # models mangled the latter into (`<ph0`, `</ph2>>`, `<ph0}`). Cached values
@@ -141,16 +156,18 @@ BATCH_SEPARATOR = "XSEGX"
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’]+")
 
 
-def protect(text: str) -> tuple[str, dict[str, str]]:
+def protect(text: str, pc_ui: bool = False) -> tuple[str, dict[str, str]]:
     """Replace protected fragments with sentinels.
 
+    `pc_ui` is for a retro PC's catalogue: its menu paths and window names
+    travel whole, before anything inside them (a program's name) is masked.
     Returns the masked text and a sentinel -> original fragment mapping.
     """
     replacements: dict[str, str] = {}
     protected = text
     counter = 0
 
-    for pattern in PROTECTED_PATTERNS:
+    for pattern in (PC_PATTERNS if pc_ui else ()) + PROTECTED_PATTERNS:
 
         def replace(match: re.Match[str]) -> str:
             nonlocal counter

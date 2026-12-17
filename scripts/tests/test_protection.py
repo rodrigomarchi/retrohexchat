@@ -237,3 +237,35 @@ class ShouldMachineTranslateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PcInterfaceTest(unittest.TestCase):
+    """A retro PC's interface is in English whatever the reader's language:
+    its sheets name its menus and windows as the PC shows them. pt_BR wrote
+    "Exibir ▸ Científica" for the ReactOS calculator's View ▸ Scientific, and
+    "Vídeo O ▸ Screen Saver" for Display ▸ Screen Saver."""
+
+    def test_a_pc_menu_path_travels_whole(self):
+        _, replacements = protect("Display ▸ Screen Saver tries every screen saver.", pc_ui=True)
+
+        self.assertIn("Display ▸ Screen Saver", replacements.values())
+
+    def test_a_pc_window_name_travels_whole(self):
+        _, replacements = protect(
+            "The page's button opens the Security window, whose Task Manager button opens it",
+            pc_ui=True,
+        )
+
+        self.assertIn("Security", replacements.values())
+        self.assertIn("Task Manager", replacements.values())
+
+    def test_a_path_ending_in_an_ellipsis_keeps_it(self):
+        _, replacements = protect("Or open Start ▸ Run…, type sol and press Enter.", pc_ui=True)
+
+        self.assertIn("Start ▸ Run…", replacements.values())
+
+    def test_the_chat_s_own_paths_are_still_translated(self):
+        # The chat itself is translated: its menus read in the reader's language.
+        _, replacements = protect("Start ▸ Navigate opens the list")
+
+        self.assertNotIn("Start ▸ Navigate", replacements.values())

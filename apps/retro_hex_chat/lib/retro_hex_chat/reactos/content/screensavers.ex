@@ -78,6 +78,12 @@ defmodule RetroHexChat.Reactos.Content.Screensavers do
     ]
   end
 
+  # Measured on the PC: these OpenGL ones take 10 to 20 seconds to appear.
+  defp slow_start(id) when id in ~w(butterflies 3dtext ssstars),
+    do: [dgettext("reactos", "It takes ten to twenty seconds to appear.")]
+
+  defp slow_start(_id), do: []
+
   defp saver(id, name, tagline, about, license) do
     command = "#{id}.scr /s"
 
@@ -90,12 +96,14 @@ defmodule RetroHexChat.Reactos.Content.Screensavers do
       open: %{lines: [command], note: Shared.run_note(command)},
       keys: [],
       quit: Shared.stop_screensaver(),
-      tips: [
-        dgettext(
-          "reactos",
-          "To have it start by itself: Control Panel ▸ Display ▸ Screen Saver."
-        )
-      ],
+      tips:
+        slow_start(id) ++
+          [
+            dgettext(
+              "reactos",
+              "To have it start by itself: Control Panel ▸ Display ▸ Screen Saver."
+            )
+          ],
       license: license
     }
   end

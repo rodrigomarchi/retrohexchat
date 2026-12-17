@@ -94,11 +94,14 @@ def main() -> int:
         pipeline = build_pipeline(code, args)
 
         for path in resolve_paths(args.paths, code):
+            # A retro PC's catalogue keeps its interface's names in English, so its
+            # translations differ from the chat's for the same source: cached apart.
+            pipeline.pc_ui = is_pc_catalog(Path(path))
             entries = translate_file(
                 path,
                 locale,
                 pipeline,
-                cache,
+                ScopedCache(cache, "pc") if pipeline.pc_ui else cache,
                 args.overwrite,
                 args.repair_fallbacks,
                 frozenset(args.msgid),
@@ -334,6 +337,34 @@ def needs_translation(
 
 def cache_key(code: str, source: str) -> str:
     return f"{code}\0{source}"
+
+
+# The retro PCs' catalogues: their sheets describe a PC whose interface is English.
+PC_DOMAINS = frozenset({"reactos", "kolibrios", "riscos", "atarist", "dos", "dsl", "pdp11"})
+
+
+def is_pc_catalog(path: Path) -> bool:
+    return path.stem in PC_DOMAINS
+
+
+class ScopedCache:
+    """The translation cache seen through a scope: its keys live apart."""
+
+    def __init__(self, cache: dict, scope: str):
+        self.cache = cache
+        self.prefix = f"{scope}\1"
+
+    def get(self, key, default=None):
+        return self.cache.get(self.prefix + key, default)
+
+    def __getitem__(self, key):
+        return self.cache[self.prefix + key]
+
+    def __setitem__(self, key, value):
+        self.cache[self.prefix + key] = value
+
+    def __contains__(self, key):
+        return self.prefix + key in self.cache
 
 
 def cached_usable(cache: dict, code: str, source: str) -> bool:

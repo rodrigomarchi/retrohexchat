@@ -233,3 +233,23 @@ class SourceLocaleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PcCatalogTest(unittest.TestCase):
+    def test_the_pcs_catalogues_keep_their_interface_in_english(self):
+        for domain in ("reactos", "kolibrios", "riscos", "atarist", "dos", "dsl", "pdp11"):
+            self.assertTrue(machine_translate_po.is_pc_catalog(Path(f"x/pt_BR/LC_MESSAGES/{domain}.po")))
+
+        self.assertFalse(machine_translate_po.is_pc_catalog(Path("x/pt_BR/LC_MESSAGES/chat.po")))
+
+    def test_a_pc_catalogue_s_translations_are_cached_apart(self):
+        # The same English sentence translates differently in a PC's sheet
+        # (its menus kept in English) and in the chat: one must not reuse the other.
+        cache = {}
+        scoped = machine_translate_po.ScopedCache(cache, "pc")
+        scoped[machine_translate_po.cache_key("pt_BR", "View ▸ Scientific")] = "View ▸ Scientific mostra"
+
+        self.assertNotIn(machine_translate_po.cache_key("pt_BR", "View ▸ Scientific"), cache)
+        self.assertEqual(
+            scoped.get(machine_translate_po.cache_key("pt_BR", "View ▸ Scientific")), "View ▸ Scientific mostra"
+        )

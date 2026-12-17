@@ -52,7 +52,7 @@ msgstr "Um novo jogo pergunta qual a dificuldade: comece por Fácil, uma cor."
 msgid "A notice about what it is made for opens first: click OK."
 msgstr "Abre primeiro um aviso sobre a finalidade do programa: clique em OK."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:187
+#: lib/retro_hex_chat/reactos/content/system.ex:193
 #, elixir-autogen, elixir-format
 msgid "A report on the PC's display, sound and input"
 msgstr "Um relatório sobre o ecrã, o som e os periféricos de entrada do PC"
@@ -162,15 +162,15 @@ msgstr "Distribuir um novo jogo"
 msgid "Deal one more card on every column"
 msgstr "Distribuir mais uma carta por cada coluna"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:149
+#: lib/retro_hex_chat/reactos/content/system.ex:155
 #, elixir-autogen, elixir-format
 msgid "Device Manager lists the hardware ReactOS found: here, the parts the emulator imitates, such as its disk controller, its video card and its keyboard."
-msgstr "O Gestor de Dispositivos lista o hardware que o ReactOS encontrou: aqui, as peças que o emulador imita, como o controlador de disco, a placa de vídeo e o teclado."
+msgstr "Device Manager lista o hardware que ReactOS encontrou: aqui, as peças que o emulador imita, como o controlador de discos, a placa de vídeo e o teclado."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:109
+#: lib/retro_hex_chat/reactos/content/system.ex:113
 #, elixir-autogen, elixir-format
 msgid "Display ▸ Screen Saver tries every screen saver of the PC."
-msgstr "O Ecrã ▸ tenta todos os protetores de ecrã do PC."
+msgstr "Display ▸ Screen Saver experimenta todos os protetores de ecrã do PC."
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:17
 #, elixir-autogen, elixir-format
@@ -213,6 +213,7 @@ msgid "Find a word"
 msgstr "Localizar uma palavra"
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:99
+#: lib/retro_hex_chat/reactos/content/system.ex:142
 #, elixir-autogen, elixir-format
 msgid "Find the next one"
 msgstr "Localizar a seguinte"
@@ -230,17 +231,17 @@ msgstr "A voar por entre as estrelas"
 #: lib/retro_hex_chat/reactos/content/accessories.ex:73
 #, elixir-autogen, elixir-format
 msgid "Format ▸ Font changes the font of the selected text."
-msgstr "O Formatar ▸ Tipo de letra muda o tipo de letra do texto selecionado."
+msgstr "Format ▸ Font altera o tipo de letra do texto selecionado."
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:103
 #, elixir-autogen, elixir-format
 msgid "Format ▸ Word Wrap keeps long lines inside the window."
-msgstr "O Formatar ▸ Quebra automática de linha mantém as linhas compridas dentro da janela."
+msgstr "Format ▸ Word Wrap mantém as linhas compridas dentro da janela."
 
 #: lib/retro_hex_chat/reactos/content/games.ex:42
 #, elixir-autogen, elixir-format
 msgid "Game ▸ Options draws one card or three at a time and sets the scoring; Game ▸ Deck changes the cards' back."
-msgstr "O Jogo ▸ Opções tira uma carta ou três de cada vez e define a pontuação; o Jogo ▸ Baralho muda o verso das cartas."
+msgstr "Game ▸ Options tira uma carta ou três de cada vez e define a pontuação; Game ▸ Deck altera o verso das cartas."
 
 #: lib/retro_hex_chat/reactos/content/system.ex:31
 #, elixir-autogen, elixir-format
@@ -262,7 +263,7 @@ msgstr "Gregor Schneider escreveu-o para ReactOS, sobre a mesma biblioteca de ca
 msgid "HELP lists the commands; a command followed by /? explains it."
 msgstr "HELP lista os comandos; um comando seguido de /? explica-o."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:126
+#: lib/retro_hex_chat/reactos/content/system.ex:131
 #, elixir-autogen, elixir-format
 msgid "Here nothing you change can do harm: switching the PC off throws it all away."
 msgstr "Aqui nada do que alterar pode causar dano: ao desligar o PC, tudo se perde."
@@ -270,7 +271,7 @@ msgstr "Aqui nada do que alterar pode causar dano: ao desligar o PC, tudo se per
 #: lib/retro_hex_chat/reactos/content/accessories.ex:36
 #, elixir-autogen, elixir-format
 msgid "Image ▸ Attributes sets the size of the picture."
-msgstr "Imagem ▸ Atributos define o tamanho da imagem."
+msgstr "Image ▸ Attributes define o tamanho da imagem."
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:87
 #, elixir-autogen, elixir-format
@@ -303,15 +304,10 @@ msgstr "Campo Minado: limpe o campo sem pisar uma mina"
 msgid "Move a card or a run of cards"
 msgstr "Mover uma carta ou uma sequência de cartas"
 
-#: lib/retro_hex_chat/reactos/content/shared.ex:24
+#: lib/retro_hex_chat/reactos/content/shared.ex:39
 #, elixir-autogen, elixir-format
 msgid "Move the mouse or press any key"
 msgstr "Mova o rato ou prima qualquer tecla"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:35
-#, elixir-autogen, elixir-format
-msgid "My Computer, on the desktop, opens the C drive. Changes stay only until the PC is switched off."
-msgstr "O Meu Computador, no ambiente de trabalho, abre a unidade C. As alterações só ficam até o PC ser desligado."
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:83
 #, elixir-autogen, elixir-format
@@ -323,7 +319,7 @@ msgstr "O Notepad escreve texto simples, sem formatação: notas, listas e os fi
 msgid "Nothing is saved when the PC is switched off: keep a drawing by taking a screenshot of your own screen."
 msgstr "Nada é guardado quando o PC é desligado: guarde um desenho tirando uma captura do seu próprio ecrã."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:100
+#: lib/retro_hex_chat/reactos/content/system.ex:104
 #, elixir-autogen, elixir-format
 msgid "One icon per part of the PC. Display changes the wallpaper, the colours and the screen saver; Date and Time sets the clock; Mouse sets how the pointer moves."
 msgstr "Um ícone por cada parte do PC. Visualização altera o papel de parede, as cores e o protetor de ecrã; Data e Hora acerta o relógio; Rato define como o ponteiro se move."
@@ -337,11 +333,6 @@ msgstr "Abrir uma unidade, pasta ou ficheiro"
 #, elixir-autogen, elixir-format
 msgid "Open a square"
 msgstr "Abrir uma casa"
-
-#: lib/retro_hex_chat/reactos/content/shared.ex:12
-#, elixir-autogen, elixir-format
-msgid "Or press Ctrl+Esc, then R, type %{command} and press Enter."
-msgstr "Ou prima Ctrl+Esc, depois R, escreva %{command} e prima Enter."
 
 #: lib/retro_hex_chat/reactos/content/screensavers.ex:45
 #, elixir-autogen, elixir-format
@@ -378,20 +369,15 @@ msgstr "O Paint do ReactOS é próprio, escrito pelos seus voluntários."
 msgid "ReactOS's Solitaire was written by J Brown with his CardLib card library, and given to the ReactOS project in the public domain."
 msgstr "O Solitaire do ReactOS foi escrito por J Brown com a sua biblioteca de cartas CardLib, e entregue ao projeto ReactOS no domínio público."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:189
+#: lib/retro_hex_chat/reactos/content/system.ex:195
 #, elixir-autogen, elixir-format
 msgid "ReactX is ReactOS's version of DirectX, what Windows games used for graphics and sound. Its diagnostic tool reports what the PC has, tab by tab."
 msgstr "O ReactX é a versão do ReactOS do DirectX, o que os jogos do Windows usavam para gráficos e som. A sua ferramenta de diagnóstico indica o que o PC tem, separador a separador."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:137
+#: lib/retro_hex_chat/reactos/content/system.ex:143
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr "Atualizar"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:136
-#, elixir-autogen, elixir-format
-msgid "Rename a key or value"
-msgstr "Renomear uma chave ou valor"
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:98
 #, elixir-autogen, elixir-format
@@ -424,27 +410,27 @@ msgstr "As estrelas passam a correr como se o ecrã fosse a janela de uma nave."
 msgid "Start a new game"
 msgstr "Iniciar um novo jogo"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:169
+#: lib/retro_hex_chat/reactos/content/system.ex:175
 #, elixir-autogen, elixir-format
 msgid "System Configuration shows the boot menu's settings, the services and the programs that start with the system."
-msgstr "A Configuração do Sistema mostra as definições do menu de arranque, os serviços e os programas que iniciam com o sistema."
+msgstr "System Configuration mostra as definições do menu de arranque, os serviços e os programas que iniciam com o sistema."
 
 #: lib/retro_hex_chat/reactos/content/system.ex:73
 #, elixir-autogen, elixir-format
 msgid "Task Manager lists the open programs and every process, with how much of the processor and memory each one uses, and draws the PC's load as it changes."
-msgstr "O Gestor de Tarefas lista os programas abertos e todos os processos, com a quantidade de processador e de memória que cada um usa, e desenha a carga do PC à medida que muda."
+msgstr "Task Manager lista os programas abertos e todos os processos, com a percentagem de processador e de memória que cada um utiliza, e desenha a carga do PC à medida que muda."
 
 #: lib/retro_hex_chat/reactos/content/games.ex:110
 #, elixir-autogen, elixir-format
 msgid "The Options menu has the Beginner, Advanced and Expert fields."
 msgstr "O menu Opções tem os campos Principiante, Avançado e Perito."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:98
+#: lib/retro_hex_chat/reactos/content/system.ex:102
 #, elixir-autogen, elixir-format
 msgid "The PC's settings: display, mouse, date, sounds and more"
 msgstr "As definições do PC: ecrã, rato, data, sons e mais"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:87
+#: lib/retro_hex_chat/reactos/content/system.ex:91
 #, elixir-autogen, elixir-format
 msgid "The Performance tab draws the processor and memory as they change."
 msgstr "O separador Desempenho desenha o processador e a memória à medida que mudam."
@@ -454,27 +440,22 @@ msgstr "O separador Desempenho desenha o processador e a memória à medida que 
 msgid "The Wingdings fonts are pictures, not letters."
 msgstr "Os tipos de letra Wingdings são imagens, não letras."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:147
+#: lib/retro_hex_chat/reactos/content/system.ex:153
 #, elixir-autogen, elixir-format
 msgid "The emulated PC's hardware, part by part"
 msgstr "O hardware do PC emulado, parte a parte"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:83
-#, elixir-autogen, elixir-format
-msgid "The page's button opens it too"
-msgstr "O botão da página também o abre"
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:81
 #, elixir-autogen, elixir-format
 msgid "The plain text editor"
 msgstr "O editor de texto simples"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:122
+#: lib/retro_hex_chat/reactos/content/system.ex:127
 #, elixir-autogen, elixir-format
 msgid "The registry holds the settings of the system and of every program, as a tree of keys and values. The editor lets you look through it and change it."
 msgstr "O registo guarda as definições do sistema e de cada programa, como uma árvore de chaves e valores. O editor permite percorrê-lo e alterá-lo."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:120
+#: lib/retro_hex_chat/reactos/content/system.ex:125
 #, elixir-autogen, elixir-format
 msgid "The settings database every program reads"
 msgstr "A base de dados de definições que todos os programas leem"
@@ -484,10 +465,10 @@ msgstr "A base de dados de definições que todos os programas leem"
 msgid "The words \"ReactOS Rocks!\" spin and tumble in 3D, drawn with OpenGL."
 msgstr "As palavras \"ReactOS Rocks!\" rodam e giram em 3D, desenhadas com OpenGL."
 
-#: lib/retro_hex_chat/reactos/content/screensavers.ex:94
+#: lib/retro_hex_chat/reactos/content/screensavers.ex:102
 #, elixir-autogen, elixir-format
 msgid "To have it start by itself: Control Panel ▸ Display ▸ Screen Saver."
-msgstr "Para iniciar automaticamente: Painel de Controlo ▸ Ecrã ▸ Proteção de Ecrã."
+msgstr "Para que arranque sozinho: Control Panel ▸ Display ▸ Screen Saver."
 
 #: lib/retro_hex_chat/reactos/content/system.ex:46
 #, elixir-autogen, elixir-format
@@ -507,9 +488,9 @@ msgstr "Escreva os números e as operações"
 #: lib/retro_hex_chat/reactos/content/accessories.ex:132
 #, elixir-autogen, elixir-format
 msgid "View ▸ Scientific shows the scientific calculator."
-msgstr "Ver ▸ Científica mostra a calculadora científica."
+msgstr "View ▸ Scientific mostra a calculadora científica."
 
-#: lib/retro_hex_chat/reactos/content/system.ex:167
+#: lib/retro_hex_chat/reactos/content/system.ex:173
 #, elixir-autogen, elixir-format
 msgid "What starts with the PC, and how it boots"
 msgstr "O que arranca com o PC e como este inicia"
@@ -618,3 +599,38 @@ msgstr "Paciência, o clássico, jogado com o rato"
 #, elixir-autogen, elixir-format
 msgid "The drawing program of the era: pick a tool on the left and a colour at the top, then draw with the mouse. Lines, rectangles, ellipses, text, the spray can and the bucket fill are all there."
 msgstr "O programa de desenho da época: escolhe uma ferramenta à esquerda e uma cor em cima, e depois desenha com o rato. Linhas, retângulos, elipses, texto, o spray e o balde de preenchimento estão todos lá."
+
+#: lib/retro_hex_chat/reactos/content/shared.ex:30
+#, elixir-autogen, elixir-format
+msgid "Click the × at the window's top right: it never takes the keyboard, so Alt+F4 would close another window"
+msgstr "Clique no × no canto superior direito da janela: nunca toma o teclado, por isso Alt+F4 fecharia outra janela"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:141
+#, elixir-autogen, elixir-format
+msgid "Find a key or value"
+msgstr "Localizar uma chave ou um valor"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:117
+#, elixir-autogen, elixir-format
+msgid "It takes about half a minute to draw its icons."
+msgstr "Demora cerca de meio minuto a desenhar os seus ícones."
+
+#: lib/retro_hex_chat/reactos/content/screensavers.ex:83
+#, elixir-autogen, elixir-format
+msgid "It takes ten to twenty seconds to appear."
+msgstr "Demora entre dez a vinte segundos a aparecer."
+
+#: lib/retro_hex_chat/reactos/content/system.ex:35
+#, elixir-autogen, elixir-format
+msgid "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until the PC is switched off."
+msgstr "My Computer, no ambiente de trabalho, mostra as unidades: a disquete A, o disco C e a unidade de CD D. As alterações só duram até o PC ser desligado."
+
+#: lib/retro_hex_chat/reactos/content/shared.ex:12
+#, elixir-autogen, elixir-format
+msgid "Or open Start ▸ Run…, type %{command} and press Enter."
+msgstr "Ou abra Start ▸ Run…, escreva %{command} e prima Enter."
+
+#: lib/retro_hex_chat/reactos/content/system.ex:84
+#, elixir-autogen, elixir-format
+msgid "The page's button opens the Security window, whose Task Manager button opens it"
+msgstr "O botão da página abre a janela Security, cujo botão Task Manager a abre"

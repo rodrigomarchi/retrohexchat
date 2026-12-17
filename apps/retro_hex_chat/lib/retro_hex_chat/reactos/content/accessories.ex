@@ -174,7 +174,7 @@ defmodule RetroHexChat.Reactos.Content.Accessories do
           {dpgettext("reactos", "key", "Click a key"),
            dgettext("reactos", "Type it in the last window you used")}
         ],
-        quit: Shared.close_window(),
+        quit: Shared.close_by_its_cross(),
         tips: [dgettext("reactos", "A notice about what it is made for opens first: click OK.")],
         license: "GNU General Public License, Version 2 or later"
       },
