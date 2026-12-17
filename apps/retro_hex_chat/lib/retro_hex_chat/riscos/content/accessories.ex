@@ -33,7 +33,7 @@ defmodule RetroHexChat.Riscos.Content.Accessories do
            dgettext("riscos", "Opens its menus: style, colours, saving")}
         ],
         quit: Shared.quit_app(),
-        tips: [dgettext("riscos", "Double-click a shape's edge to change its points.")],
+        tips: [dgettext("riscos", "Ctrl+F1 shows or hides the toolbox.")],
         license: Shared.rool()
       },
       %{
