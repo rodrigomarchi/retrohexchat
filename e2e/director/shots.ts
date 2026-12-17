@@ -1,7 +1,7 @@
 import { Browser, BrowserContext, Locator, Page, test } from "@playwright/test";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Camera, CAMERA, ON_PHONE } from "./camera";
+import { Camera, CAMERA, ON_PHONE, PHONE_CAMERA } from "./camera";
 import { drawCursor, drawTouches } from "./cursor";
 import { installCharacterCamera, installTestCard } from "./media";
 import { Box, Frame, Mark, Recorder, Take } from "./recorder";
@@ -97,12 +97,25 @@ export async function cameraContext(
     timezoneId?: string;
     /** A phone for one scene of a desktop episode (its browser launched for `PHONE_CAMERA`). */
     phone?: boolean;
+    /**
+     * The phone as a phone's browser lays a page out: its meta viewport honoured (a page
+     * may ask for a wider layout and be shown zoomed out, as the RISC OS PC's does). It
+     * needs the viewport and scale set on the context; the frames come out the same size.
+     */
+    mobile?: boolean;
   } = {},
 ): Promise<BrowserContext> {
   // viewport: null — the page takes the window, so the launch flags' scale holds.
   const phone = options.phone ?? ON_PHONE;
+  const mobile = phone && !!options.mobile;
   const ctx = await browser.newContext({
-    viewport: null,
+    ...(mobile
+      ? {
+          viewport: PHONE_CAMERA.css,
+          deviceScaleFactor: PHONE_CAMERA.scale,
+          isMobile: true,
+        }
+      : { viewport: null }),
     hasTouch: phone,
     locale: "en-US",
     timezoneId: options.timezoneId ?? "Europe/London",

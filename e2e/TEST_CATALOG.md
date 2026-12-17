@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **319 spec files** under `e2e/tests/`.
-- **944 Playwright `test()` cases**.
-- **890 documented flows**, 889 done, 1 not done.
+- **320 spec files** under `e2e/tests/`.
+- **950 Playwright `test()` cases**.
+- **896 documented flows**, 895 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1157,6 +1157,12 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC159 | Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open | `tests/kolibrios-pc.spec.ts` | done |
 | AC160 | On a phone the KolibriOS PC's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it | `tests/kolibrios-pc.spec.ts` | done |
 | AC161 | KolibriOS's 2D demos: Menu, then 2D Demos, then FireWork opens and its fireworks burst across its window | `tests/kolibrios-pc.spec.ts` | done |
+| AC162 | The RISC OS PC starts from its ROM to its desktop and icon bar; a click on HostFS opens the disc's Filer window, a double click on Diversions opens the folder of games, and the middle button on a Filer window opens the Filer's menu | `tests/riscos-pc.spec.ts` | done |
+| AC163 | RISC OS's games from the Filer: a double click on Meteors opens its game, which Return fires in; Blocks waits on the icon bar and a click there opens its board; Patience deals its cards | `tests/riscos-pc.spec.ts` | done |
+| AC164 | RISC OS's menus and tasks: the middle button on the RISC OS logo opens its menu, and a click on the logo opens the Tasks window with the memory each task holds | `tests/riscos-pc.spec.ts` | done |
+| AC165 | RISC OS's documents: Documents, UserGuide and DrawTutor open from the Filer, and a double click on Map opens it in Draw | `tests/riscos-pc.spec.ts` | done |
+| AC166 | On a phone the RISC OS PC's page shows the whole screen and tells a finger how to drive it; a tap on HostFS opens its Filer window, two taps open a folder, and a finger held still opens a menu | `tests/riscos-pc.spec.ts` | done |
+| AC167 | Restart on the RISC OS PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open | `tests/riscos-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
