@@ -71,6 +71,7 @@ defmodule RetroHexChat.Scraper.ScrapedPage do
     field :last_modified, :string
     field :scraper_version, :integer, default: 1
     field :raw_metadata, :map, default: %{}
+    field :from_feed, :boolean, default: false
 
     field :error_reason, :string
     field :error_detail, :map, default: %{}
@@ -96,7 +97,7 @@ defmodule RetroHexChat.Scraper.ScrapedPage do
     site_name canonical_url author
     published_at modified_at lang section tags
     content_word_count
-    final_url http_status content_type etag last_modified scraper_version raw_metadata
+    final_url http_status content_type etag last_modified scraper_version raw_metadata from_feed
     error_reason error_detail attempts last_attempted_at
     fetched_at expires_at last_accessed_at revalidating_since
   )a

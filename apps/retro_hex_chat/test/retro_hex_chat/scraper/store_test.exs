@@ -107,9 +107,10 @@ defmodule RetroHexChat.Scraper.StoreTest do
 
       assert page.raw_metadata == %{
                "sources" => %{"title" => "og"},
-               "quality" => %{"score" => 80},
-               "origin" => "feed"
+               "quality" => %{"score" => 80}
              }
+
+      assert page.from_feed
 
       {:ok, pasted} =
         Store.record_success("https://example.com/pasted", %{
@@ -118,6 +119,7 @@ defmodule RetroHexChat.Scraper.StoreTest do
         })
 
       assert pasted.raw_metadata == %{"sources" => %{"title" => "html"}}
+      refute pasted.from_feed
     end
 
     test "preserves a ready thumbnail when a refresh keeps the same source image" do
@@ -437,7 +439,9 @@ defmodule RetroHexChat.Scraper.StoreTest do
       assert Store.get_by_url("https://example.com/pasted")
     end
 
-    test "a row stored before only the marker was kept is still known as a feed item" do
+    # The prune reads the flag, never the metadata: a test on the JSON made
+    # every run read (and decompress) the metadata of every row in the table.
+    test "goes by the feed flag alone, not by what the metadata says" do
       now = DateTime.utc_now()
       ten_days_ago = DateTime.add(now, -10 * 24 * 60 * 60, :second)
 
@@ -448,6 +452,9 @@ defmodule RetroHexChat.Scraper.StoreTest do
       |> Repo.update!()
 
       Store.touch_access(page, now: ten_days_ago)
+      assert Store.prunable_count(now: now) == 0
+
+      page |> Ecto.Changeset.change(from_feed: true) |> Repo.update!()
       assert %{deleted: 1} = Store.prune(now: now)
     end
 

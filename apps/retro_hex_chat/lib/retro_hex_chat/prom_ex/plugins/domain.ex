@@ -145,14 +145,14 @@ defmodule RetroHexChat.PromEx.Plugins.Domain do
           event_name: @bot_output_sent,
           description: "Total messages delivered by bots.",
           tag_values: &bot_output_tags/1,
-          tags: [:bot, :channel, :type]
+          tags: [:bot, :type]
         ),
         counter(
           metric_prefix ++ [:bots, :output, :throttled, :total],
           event_name: @bot_output_throttled,
           description: "Total bot messages held back to keep under the flood threshold.",
           tag_values: &bot_output_tags/1,
-          tags: [:bot, :channel]
+          tags: [:bot]
         ),
         sum(
           metric_prefix ++ [:bots, :output, :throttled, :delay, :milliseconds],
@@ -160,7 +160,7 @@ defmodule RetroHexChat.PromEx.Plugins.Domain do
           measurement: :delay_ms,
           description: "Total time bot messages spent waiting on the pacer.",
           tag_values: &bot_output_tags/1,
-          tags: [:bot, :channel]
+          tags: [:bot]
         ),
 
         # Auto-ignore is decided in one reader's session and never reaches the
@@ -322,7 +322,6 @@ defmodule RetroHexChat.PromEx.Plugins.Domain do
   defp bot_output_tags(metadata) do
     %{
       bot: tag(metadata, :bot),
-      channel: tag(metadata, :channel),
       type: tag(metadata, :type)
     }
   end

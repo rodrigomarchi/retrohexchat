@@ -306,6 +306,7 @@ defmodule RetroHexChat.Scraper.Store do
         revalidating_since: nil,
         expires_at: DateTime.add(now, @success_ttl_seconds, :second)
       })
+      |> Map.put(:from_feed, feed_item?(Map.get(page_attrs, :raw_metadata)))
       |> Map.update(:raw_metadata, %{}, &stored_metadata/1)
 
     upsert(url, attrs, now: now)
@@ -314,18 +315,18 @@ defmodule RetroHexChat.Scraper.Store do
   # A scrape records everything the page said — the Open Graph and Twitter tags,
   # the JSON-LD graph, every image it weighed — so a wrong field can be traced
   # while it is in hand. The archive keeps what something reads back: which
-  # standard supplied each field, the quality verdict, and whether the page was
-  # a feed item, which decides how long it is kept. The rest was most of every
-  # row and nothing ever read it.
+  # standard supplied each field and the quality verdict. Whether the page was a
+  # feed item decides how long it is kept, so it is a column of its own
+  # (`from_feed`) that the prune reads without opening the metadata.
   @stored_metadata_keys ["sources", "quality"]
 
   @spec stored_metadata(map() | nil) :: map()
-  defp stored_metadata(raw) when is_map(raw) do
-    kept = Map.take(raw, @stored_metadata_keys)
-    if Map.has_key?(raw, "feed_item"), do: Map.put(kept, "origin", "feed"), else: kept
-  end
-
+  defp stored_metadata(raw) when is_map(raw), do: Map.take(raw, @stored_metadata_keys)
   defp stored_metadata(_raw), do: %{}
+
+  @spec feed_item?(map() | nil) :: boolean()
+  defp feed_item?(raw) when is_map(raw), do: Map.has_key?(raw, "feed_item")
+  defp feed_item?(_raw), do: false
 
   @spec preserve_image_thumbnail(map(), String.t()) :: map()
   defp preserve_image_thumbnail(attrs, url) do
@@ -741,7 +742,8 @@ defmodule RetroHexChat.Scraper.Store do
 
   # The feed window is the shorter one, so every idle row is inside the range
   # the `last_accessed_at` index answers; the longer window is a filter on it.
-  # A row from before only the marker was kept still carries `feed_item`.
+  # Only plain columns are read: a test on `raw_metadata` decompressed the JSON
+  # of every row on every run.
   @spec prunable(DateTime.t()) :: Ecto.Query.t()
   defp prunable(now) do
     idle_before = days_before(now, @ready_idle_days)
@@ -751,9 +753,7 @@ defmodule RetroHexChat.Scraper.Store do
     from page in ScrapedPage,
       where:
         (page.status == "ready" and page.last_accessed_at < ^feed_idle_before and
-           (page.last_accessed_at < ^idle_before or
-              fragment("(?->>'origin') = 'feed'", page.raw_metadata) or
-              fragment("jsonb_exists(?, 'feed_item')", page.raw_metadata))) or
+           (page.last_accessed_at < ^idle_before or page.from_feed)) or
           (page.status != "ready" and page.expires_at < ^failure_before)
   end
 

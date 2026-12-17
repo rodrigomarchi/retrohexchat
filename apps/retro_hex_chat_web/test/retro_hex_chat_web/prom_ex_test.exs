@@ -85,6 +85,23 @@ defmodule RetroHexChatWeb.PromExTest do
     end
   end
 
+  describe "Domain bot output metrics" do
+    # Every room a bot speaks in would be a series of its own, and the rooms
+    # grow with the server; the dashboards read bots, never rooms.
+    test "label a bot's output by bot, never by channel" do
+      %Event{metrics: metrics} = Domain.event_metrics([])
+
+      bot_metrics =
+        Enum.filter(metrics, &match?([:retro_hex_chat, :domain, :bots, :output | _], &1.name))
+
+      assert length(bot_metrics) == 3
+      refute Enum.any?(bot_metrics, &(:channel in &1.tags))
+
+      sent = Enum.find(bot_metrics, &(&1.name |> List.last() == :total and :type in &1.tags))
+      assert sent.tags == [:bot, :type]
+    end
+  end
+
   describe "RetroHexChat.PromEx.Plugins.Instance" do
     alias RetroHexChat.PromEx.Plugins.Instance, as: InstancePlugin
     alias RetroHexChat.SystemInfo.Instance
