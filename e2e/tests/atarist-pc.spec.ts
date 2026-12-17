@@ -28,6 +28,7 @@ import {
   greenShare,
   holdOn,
   openAtaristPc,
+  openIcon,
   quitToDesktop,
   padButton,
   padDisc,
@@ -35,6 +36,7 @@ import {
   Region,
   FROG_SCORE,
   ST,
+  startBallpark,
   startFrog,
   startGame,
   ST_SCREEN,
@@ -173,11 +175,13 @@ test("Uranus Lander, Nova Defense, CORE and Ballpark start on Space and play (AC
     await waitForProgram(page);
     if (ready)
       await expect.poll(() => ready(page), { timeout: 60_000 }).toBe(true);
-    await startGame(
-      page,
-      () => holdOn(page, "Space"),
-      started && (() => started(page)),
-    );
+    if (disk === "ballpark") await startBallpark(page);
+    else
+      await startGame(
+        page,
+        () => holdOn(page, "Space"),
+        started && (() => started(page)),
+      );
     await shot(screen(page), `atarist ${disk} started`);
     await changedBy(page, ST_SCREEN, () => play(page), 0.002);
     await shot(screen(page), `atarist ${disk} playing`);
@@ -193,7 +197,7 @@ test("Escape quits Frank the Frog to the desktop, where Disk A holds its AUTO fo
   await quitToDesktop(page);
   await shot(screen(page), "atarist frog quit to the desktop");
   // The floppy is still in drive A: its window opens, with the AUTO folder.
-  await changedBy(page, DESKTOP, () => doubleClickOn(page, ST.diskA), 0.05);
+  await openIcon(page, ST.diskA);
   // EmuTOS draws the window, then reads the floppy and draws its folder.
   await page.waitForTimeout(2000);
   await shot(screen(page), "atarist disk a window");

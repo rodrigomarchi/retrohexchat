@@ -102,8 +102,9 @@ export async function onPage(page: Page, at: Point): Promise<Point> {
 export async function pointOn(page: Page, at: Point, steps = 12) {
   const p = await onPage(page, at);
   await page.mouse.move(p.x, p.y, { steps });
-  // The ST follows the mouse a frame or two behind.
-  await page.waitForTimeout(250);
+  // The ST's pointer follows the mouse frames behind, farther the longer
+  // the way: a click before it arrives lands where it still is.
+  await page.waitForTimeout(500);
 }
 
 /** A click there, its button held a moment for the ST to see it. */
@@ -352,19 +353,54 @@ export async function shareOn(
   return px.length ? px.filter(test).length / px.length : 0;
 }
 
-/** Ballpark's title, after its intro: the white scroller under the logo. */
+/** Ballpark's title, after its intro: the white scroller under the logo, on black (not EmuTOS's white start screen). */
 export const ballparkTitle = async (page: Page) =>
+  (await shareOn(page, ST_SCREEN, ([r, g, b]) => r + g + b > 600)) < 0.3 &&
   (await shareOn(
     page,
     { x: 40, y: 318, w: 560, h: 16 },
     ([r, g, b]) => r + g + b > 600,
   )) > 0.3;
 
-/** Ballpark is playing: its grey board fills the middle of the screen. */
+/** Ballpark is playing: its title gone, its white and grey board in the middle. */
 export const ballparkPlaying = async (page: Page) =>
+  !(await ballparkTitle(page)) &&
   (await shareOn(
     page,
     { x: 220, y: 100, w: 160, h: 180 },
     ([r, g, b]) =>
-      Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && r > 120 && r < 230,
-  )) > 0.3;
+      Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && r + g + b > 360,
+  )) > 0.1;
+
+/**
+ * An icon opened with a double click, as a person does it: the pointer is
+ * brought there first and given time to arrive (the ST's pointer follows
+ * the mouse frames behind), and the double click is tried again if the
+ * screen did not change.
+ */
+export async function openIcon(
+  page: Page,
+  at: Point,
+  region: Region = DESKTOP,
+) {
+  await pointOn(page, at);
+  await page.waitForTimeout(500);
+  const before = await colorsOn(page, region);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await doubleClickOn(page, at);
+    await page.waitForTimeout(1200);
+    if (changes(before, await colorsOn(page, region)) > 0.05) return;
+  }
+  throw new Error(`the icon at ${at.x},${at.y} did not open`);
+}
+
+/**
+ * Ballpark started from its title: one Space, then its board fades in. Not
+ * pressed again: in play, Space quits back to the title.
+ */
+export async function startBallpark(page: Page) {
+  await holdOn(page, "Space");
+  await expect
+    .poll(() => ballparkPlaying(page), { timeout: 20_000 })
+    .toBe(true);
+}

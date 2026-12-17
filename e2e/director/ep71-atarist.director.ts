@@ -28,12 +28,13 @@ import {
   ballparkTitle,
   clickOn,
   Disk,
-  doubleClickOn,
   fingerOnPad,
   holdOn,
   openAtaristPc,
+  openIcon,
   pointOn,
   quitToDesktop,
+  startBallpark,
   ST,
   startFrog,
   startGame,
@@ -156,10 +157,25 @@ test.describe("EP71 The Atari ST in your browser", () => {
     await openAtaristPc(tab, disk);
     await drawnPointer(tab, false);
     if (disk) await waitForProgram(tab);
-    else await waitForDesktop(tab);
-    // The pointer rests low on the screen, out of the way.
-    await pointOn(tab, { x: 600, y: 380 });
+    else {
+      await waitForDesktop(tab);
+      // The pointer rests low on the desktop, out of the way; a program's
+      // screen is left alone.
+      await pointOn(tab, { x: 600, y: 380 });
+    }
     return tab;
+  }
+
+  /**
+   * The mouse taken off the ST's screen by its right edge, then up to the
+   * toolbar's height: a way across the screen's top would rest on its menu
+   * bar, and GEM drops a menu wherever the pointer rests there.
+   */
+  async function leaveScreenUp(tab: Page) {
+    const box = (await tab.locator("#EstyJsOutput").boundingBox())!;
+    const x = box.x + box.width + 30;
+    await tab.mouse.move(x, box.y + box.height * 0.8, { steps: 10 });
+    await tab.mouse.move(x, box.y - 20, { steps: 10 });
   }
 
   /** The Disk list picks `disk`: the page starts the ST again with it. */
@@ -272,9 +288,11 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await pace(1200);
         await cue("File opens and closes windows");
         await pointOn(tab, ST.menu.file, 12);
-        await pace(2200);
-        // A click on the empty desktop closes the menu.
-        await clickOn(tab, { x: 420, y: 250 });
+        await pace(1000);
+        // A click on the empty desktop, right of File's list, closes it.
+        await clickOn(tab, { x: 560, y: 330 });
+        await pace(600);
+        await leaveScreenUp(tab);
         await cue("And at the top of the tab");
         await drawnPointer(tab, true);
         await pointAt(tab, tab.locator("#disk"));
@@ -301,7 +319,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await holdOn(tab, "Space", 500);
         await holdOn(tab, "ArrowLeft", 150);
         await cue("Set it down gently");
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 2; i++) {
           await holdOn(tab, "Space", 350);
           await holdOn(tab, i % 2 ? "ArrowLeft" : "ArrowRight", 150);
           await pace(400);
@@ -350,7 +368,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await cue("Escape quits the game");
         await quitToDesktop(tab);
         await cue("A double click opens it");
-        await doubleClickOn(tab, ST.diskA);
+        await openIcon(tab, ST.diskA);
         await cue("EmuTOS runs whatever is in that folder");
         await pointOn(tab, AUTO_FOLDER, 20);
       });
@@ -391,11 +409,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await cue("Andrew Oakley sold Ballpark");
         await pace(3500);
         await cue("Space starts it");
-        await startGame(tab, () => holdOn(tab, "Space"));
-        for (const key of ["ArrowRight", "ArrowUp", "ArrowLeft"]) {
-          await holdOn(tab, key, 300);
-          await pace(400);
-        }
+        await startBallpark(tab);
       });
     } finally {
       await tab.close();
