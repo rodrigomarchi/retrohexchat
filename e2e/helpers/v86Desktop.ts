@@ -82,6 +82,19 @@ export async function clickOn(page: Page, at: Point) {
   await button(page, false);
 }
 
+/** A click of the right button at a point of the PC's screen. */
+export async function rightClickOn(page: Page, at: Point) {
+  await pointOn(page, at);
+  const right = (down: boolean) =>
+    page.evaluate(
+      (d) => (window as any).__v86.bus.send("mouse-click", [false, false, d]),
+      down,
+    );
+  await right(true);
+  await page.waitForTimeout(80);
+  await right(false);
+}
+
 /** A double-click: both clicks inside the system's double-click time. */
 export async function doubleClickOn(page: Page, at: Point) {
   await pointOn(page, at);
@@ -133,6 +146,15 @@ export const CHORDS: Record<string, number[]> = {
   "Ctrl+E": [0x1d, 0x12, 0x92, 0x9d],
   "Ctrl+A": [0x1d, 0x1e, 0x9e, 0x9d],
   F2: [0x3c, 0xbc],
+  F1: [0x3b, 0xbb],
+  Backspace: [0x0e, 0x8e],
+  "Alt+F1": [0x38, 0x3b, 0xbb, 0xb8],
+  // DSL's window manager opens a terminal on Ctrl+Alt+Enter.
+  "Ctrl+Alt+Enter": [0x1d, 0x38, 0x1c, 0x9c, 0xb8, 0x9d],
+  "Ctrl+Z": [0x1d, 0x2c, 0xac, 0x9d],
+  "Ctrl+N": [0x1d, 0x31, 0xb1, 0x9d],
+  "Ctrl+I": [0x1d, 0x17, 0x97, 0x9d],
+  "Ctrl+F": [0x1d, 0x21, 0xa1, 0x9d],
 };
 
 /** A key or a chord, as a keyboard sends it. */

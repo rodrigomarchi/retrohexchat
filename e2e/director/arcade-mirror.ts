@@ -121,9 +121,30 @@ export function startArcadeMirror(): Promise<void> {
       const pathname = new URL(req.url ?? "/", `https://${HOST}`).pathname;
       keep(pathname).then(
         (kept) => {
+          const size = statSync(kept.path).size;
+          // v86 reads a CD (the DSL PC's) in byte ranges, as the real host serves them.
+          const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+          if (range) {
+            const start = range[1] ? Number(range[1]) : size - Number(range[2]);
+            const end =
+              range[1] && range[2]
+                ? Math.min(Number(range[2]), size - 1)
+                : size - 1;
+            res.writeHead(206, {
+              "content-type": kept.type,
+              "content-length": end - start + 1,
+              "content-range": `bytes ${start}-${end}/${size}`,
+              "accept-ranges": "bytes",
+              "cache-control": "no-store",
+            });
+            if (req.method === "HEAD") return res.end();
+            createReadStream(kept.path, { start, end }).pipe(res);
+            return;
+          }
           res.writeHead(200, {
             "content-type": kept.type,
-            "content-length": statSync(kept.path).size,
+            "content-length": size,
+            "accept-ranges": "bytes",
             "cache-control": "no-store",
           });
           if (req.method === "HEAD") return res.end();

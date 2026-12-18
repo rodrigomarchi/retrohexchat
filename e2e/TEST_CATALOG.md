@@ -134,9 +134,9 @@ make e2e.catalog.check    # verify it is current (also runs in make ci)
 
 ## Coverage
 
-- **321 spec files** under `e2e/tests/`.
-- **960 Playwright `test()` cases**.
-- **901 documented flows**, 900 done, 1 not done.
+- **322 spec files** under `e2e/tests/`.
+- **966 Playwright `test()` cases**.
+- **906 documented flows**, 905 done, 1 not done.
 - **Every spec documents its own flows.**
 
 ## Flow index
@@ -1168,6 +1168,11 @@ Grouped by section. Every row comes from an `@flow` line in the spec itself.
 | AC170 | The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves | `tests/atarist-pc.spec.ts` | done |
 | AC171 | On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; Rayoïd's pad has its own buttons (Fire, Motor, Turn, Undo, Hyper) and its Fire scores; on the desktop two taps on Disk A open it | `tests/atarist-pc.spec.ts` | done |
 | AC172 | Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk | `tests/atarist-pc.spec.ts` | done |
+| AC173 | The DSL PC boots Damn Small Linux's own CD: its boot prompt waits and Enter skips it; the session opens Dillo on Getting Started, which Alt+F4 closes, leaving the desktop's icons; the DSL button raises the menu, and Alt+F1 raises it at the top left | `tests/dsl-pc.spec.ts` | done |
+| AC174 | DSL's games open from Menu ▸ Games: Minesweeper's 1 picks the easy field (its mine counter changes), a left click uncovers a square and a right click flags one (the counter drops); Mastermind's O Y G B fill the guess with orange, yellow, green and blue, and Enter scores it | `tests/dsl-pc.spec.ts` | done |
+| AC175 | DSL's apps open from their menus: Ted's File ▸ New starts a document and Ctrl+B writes in bold; Siag works out =A1+A2; Control Panel's Backgrounds puts a new picture on the desktop | `tests/dsl-pc.spec.ts` | done |
+| AC176 | DSL's sound: XMMS cannot open the sound card until a terminal (Ctrl+Alt+Enter) loads its driver with the command its sheet gives; then X plays its test tone, C pauses it and V stops it, measured as sound reaching the PC's Sound Blaster | `tests/dsl-pc.spec.ts` | done |
+| AC177 | On a phone the DSL PC's screen is a touchpad: a tap on the desktop opens the menu where the pointer is, and a finger dragged across the screen moves the pointer (the next tap opens the menu further along); Restart on the page asks once, then boots the CD again | `tests/dsl-pc.spec.ts` | done |
 
 ### Dialog Gallery
 
