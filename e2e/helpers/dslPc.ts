@@ -102,7 +102,7 @@ export async function openDslPc(page: Page): Promise<Page> {
 }
 
 /** Where Dillo's grey toolbar lands, wherever the window manager puts its window. */
-const DILLO_AREA: Region = { x: 0, y: 0, w: 320, h: 90 };
+const DILLO_AREA: Region = { x: 0, y: 0, w: 1024, h: 200 };
 
 /** What covers the desktop's top left: Dillo's toolbar, the ATerminal icon, or something else. */
 async function corner(page: Page): Promise<"dillo" | "icon" | "other"> {
@@ -138,6 +138,11 @@ export async function waitForDsl(page: Page, settleMs = 8000) {
   await waitForDillo(page);
   // Dillo has the focus once it has drawn its page.
   await page.waitForTimeout(3000);
+  await closeDillo(page, settleMs);
+}
+
+/** Alt+F4 on Dillo's Getting Started; resolves once the desktop's icons stay uncovered. */
+export async function closeDillo(page: Page, settleMs = 8000) {
   await expect(async () => {
     if ((await corner(page)) === "dillo") await keyOn(page, "Alt+F4");
     // The icons must stay uncovered: a Dillo still starting draws itself again.

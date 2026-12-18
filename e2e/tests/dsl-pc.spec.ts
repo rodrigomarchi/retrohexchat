@@ -363,8 +363,8 @@ test("XMMS plays once a terminal loads the sound driver (AC176)", async ({
   await openDslPc(page);
   const xmms = await openProgram(page, "xmms");
   await shot(screen(page), "dsl pc xmms open");
-  // A click on its display (the middle of the player) gives it the keyboard.
-  const focusPlayer = () => clickOn(page, at(xmms, 120, 40));
+  // A click on its title bar gives it the keyboard (its display holds the volume slider).
+  const focusPlayer = () => clickOn(page, at(xmms, 120, 20));
 
   // No driver: X brings XMMS's "Couldn't open audio", and no sound.
   await countSound(page);
@@ -374,7 +374,18 @@ test("XMMS plays once a terminal loads the sound driver (AC176)", async ({
   expect(alert.x).toBeLessThan(400);
   expect(await soundSince(page)).toBe(0);
   await shot(screen(page), "dsl pc xmms no audio");
-  await clickOn(page, at(alert, 149, 154));
+  // Enter presses its ok button: the alert closes, its patch of the screen changes again.
+  const alertArea: Region = {
+    x: alert.x + 20,
+    y: alert.y + 30,
+    w: 240,
+    h: 120,
+  };
+  const alertUp = await pixelsOn(page, alertArea);
+  await keyOn(page, "Enter");
+  await expect
+    .poll(() => changedSince(page, alertUp, alertArea), { timeout: 10_000 })
+    .toBeGreaterThan(0.3);
   await page.waitForTimeout(1500);
 
   // The driver, loaded in a terminal as the sheet says.

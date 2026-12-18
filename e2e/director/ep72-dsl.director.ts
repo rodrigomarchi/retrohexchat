@@ -27,6 +27,7 @@ import {
   countSound,
   DSL,
   DSL_PC_BASE,
+  DSL_TASKBAR_BUTTONS,
   keyOn,
   MENU,
   openDslPc,
@@ -38,10 +39,12 @@ import {
   typeSlowly,
   waitForDillo,
   waitForDsl,
+  walkMenu,
   menuOnScreen,
   windowOpenedBy,
 } from "../helpers/dslPc";
 import {
+  changedSince,
   clickOn,
   fingerStroke,
   fingerTap,
@@ -84,6 +87,9 @@ const EARLIER: Line[] = [
     says: "the XMMS sheet has the command that switches the sound on",
   },
 ];
+
+/** The taskbar's first program button, where the first program opened stands. */
+const SIAG_BUTTON = { x: 500, y: 757 };
 
 /** A point inside a window, from its top-left corner. */
 const at = (corner: Point, dx: number, dy: number): Point => ({
@@ -210,10 +216,29 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
     const tab = await ctx.newPage();
     await openDslPc(tab);
     await drawnPointer(tab, false);
+    // X misses the first click after the pointer first arrives: it is spent here,
+    // on the taskbar's empty stretch, so every click on camera lands.
+    await clickOn(tab, DSL.rest);
+    await tab.waitForTimeout(800);
+    await clickOn(tab, DSL.rest);
+    await tab.waitForTimeout(800);
     return tab;
   }
 
+  /** A program opened from the menu on camera: the menu walked, then its button awaited. */
+  async function openOnCamera(tab: Page, path: Point[]) {
+    const taskbar = await pixelsOn(tab, DSL_TASKBAR_BUTTONS);
+    await walkMenu(tab, path);
+    await expect
+      .poll(() => changedSince(tab, taskbar, DSL_TASKBAR_BUTTONS), {
+        timeout: 30_000,
+      })
+      .toBeGreaterThan(0.05);
+  }
+
   test("00 cold open", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(0);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
@@ -223,7 +248,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
       await tab.waitForTimeout(1500);
       await uncover(tab, mines, 7, 7);
       await pointOn(tab, DSL.rest);
-      await film(tab, shotFor(0), async ({ cue, pace }) => {
+      await film(tab, shot, async ({ cue, pace }) => {
         await pace(800);
         await cue("It runs here");
         await rightClickOn(tab, await coveredSquare(tab, mines));
@@ -238,10 +263,12 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("05 in the chat", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(5);
     test.setTimeout(3 * 60_000);
     await windowClosed();
     await restCursor(viewer);
-    await film(viewer, shotFor(5), async ({ cue, pace, focus }) => {
+    await film(viewer, shot, async ({ cue, pace, focus }) => {
       await pace(500);
       await typeOnCamera(chat.chatInput, "/dsl");
       await chat.chatInput.press("Enter");
@@ -271,12 +298,14 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("06 the boot", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(6);
     test.setTimeout(5 * 60_000);
     await windowOpen();
     await restCursor(viewer);
     let tab: Page | undefined;
     try {
-      await film(viewer, shotFor(6), async ({ cue, follow }) => {
+      await film(viewer, shot, async ({ cue, follow }) => {
         const open = viewer.getByTestId("dsl-open-pc");
         await pointAt(viewer, open);
         const opened = ctx.waitForEvent("page");
@@ -298,6 +327,8 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("07 the desktop", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(7);
     test.setTimeout(5 * 60_000);
     // Off camera: booted as far as Dillo's Getting Started, which the scene closes.
     const tab = await ctx.newPage();
@@ -308,23 +339,26 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
       await pressOn(tab, "Enter");
       await waitForDillo(tab);
       await tab.waitForTimeout(3000);
-      await film(tab, shotFor(7), async ({ cue, pace }) => {
-        await pace(800);
+      // X misses the first click after the pointer first arrives: it is spent here, on the
+      // taskbar's empty stretch, so the menu opens at the first click on camera.
+      await clickOn(tab, DSL.rest);
+      await tab.waitForTimeout(800);
+      await clickOn(tab, DSL.rest);
+      await tab.waitForTimeout(1000);
+      await film(tab, shot, async ({ cue, pace }) => {
+        await pace(300);
         await keyOn(tab, "Alt+F4");
         await cue("Icons down the left");
-        await waitForDsl(tab, 0);
         await pointOn(tab, { x: 120, y: 200 });
-        await pace(700);
-        await pointOn(tab, { x: 950, y: 120 });
+        await pace(300);
         await cue("The DSL button at the bottom left");
         await raiseMenu(tab);
         await cue("Apps, Games, System");
         for (const row of [MENU.beaver[0], MENU.solitaire[0], MENU.cpanel[0]]) {
           await pointOn(tab, row);
-          await pace(1300);
+          await pace(650);
         }
         await keyOn(tab, "Escape");
-        await pointOn(tab, DSL.rest);
       });
     } finally {
       await tab.close();
@@ -332,25 +366,35 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("08 games", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(8);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
-      await film(tab, shotFor(8), async ({ cue, pace }) => {
-        await pace(400);
-        const mines = await openProgram(tab, "minesweeper", 1500);
+      // Off camera: Mastermind open, and Minesweeper over it, as the scene's first sentence names
+      // their games; Escape on Minesweeper uncovers Mastermind.
+      const board = await openProgram(tab, "mastermind", 1500);
+      await openProgram(tab, "minesweeper", 1500);
+      // Minesweeper takes the window manager's next cascade place, just below and right of
+      // Mastermind (the screen's change would merge the two).
+      const mines = at(board, 20, 21);
+      await film(tab, shot, async ({ cue, pace }) => {
+        await pace(600);
         await cue("In Minesweeper, the one key");
         await typeSlowly(tab, "1");
-        await pace(1200);
+        await pace(1000);
         await uncover(tab, mines, 7, 7);
         await cue("A right click plants a flag");
         await rightClickOn(tab, await coveredSquare(tab, mines));
-        await pace(1500);
+        await cue("Escape closes it");
         await keyOn(tab, "Escape");
+        await pace(800);
+        // Its title bar gives Mastermind the keyboard.
+        await clickOn(tab, at(board, 120, 6));
         await cue("Mastermind hides a row");
-        await openProgram(tab, "mastermind", 1500);
         await typeSlowly(tab, " ");
-        await typeSlowly(tab, "oygb", 500);
-        await pace(600);
+        await typeSlowly(tab, "oygb", 450);
+        await cue("A black peg");
         await keyOn(tab, "Enter");
         await pace(1500);
       });
@@ -360,34 +404,38 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("09 office", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(9);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
-      await film(tab, shotFor(9), async ({ cue, pace }) => {
-        await pace(400);
-        const ted = await openProgram(tab, "ted", 2500);
-        await cue("File New starts a document");
+      // Off camera: Siag open, and Ted over it on its picture, as the first sentence names Ted.
+      await openProgram(tab, "siag", 2500);
+      await openProgram(tab, "ted", 2500);
+      // Ted places its picture window at the screen's top left itself.
+      const ted = { x: 0, y: 0 };
+      await film(tab, shot, async ({ cue, pace }) => {
+        await pace(1200);
+        // File ▸ New: Ted's document window opens at the screen's top left.
         await clickOn(tab, at(ted, 29, 31));
-        await pace(1000);
-        const doc = await windowOpenedBy(
-          tab,
-          () => clickOn(tab, at(ted, 25, 53)),
-          2500,
-        );
-        await clickOn(tab, at(doc, 300, 180));
-        await typeSlowly(tab, "Damn ", 120);
+        await pace(600);
+        await clickOn(tab, at(ted, 25, 53));
+        await cue("File New starts a document");
+        await clickOn(tab, { x: 300, y: 180 });
+        await typeSlowly(tab, "Damn ", 100);
         await keyOn(tab, "Ctrl+B");
-        await typeSlowly(tab, "Small", 120);
-        await pointOn(tab, DSL.rest);
+        await typeSlowly(tab, "Small", 100);
         await cue("Siag is a spreadsheet");
-        await openProgram(tab, "siag", 2500);
+        // Siag's button, the taskbar's first, brings it to the front.
+        await clickOn(tab, SIAG_BUTTON);
         await cue("Type numbers");
+        await pace(800);
         for (const entry of ["5", "0", "=A1+A2"]) {
-          await typeSlowly(tab, entry, 150);
+          await typeSlowly(tab, entry, 120);
           await keyOn(tab, "Enter");
-          await pace(500);
-          await keyOn(tab, "ArrowDown");
           await pace(400);
+          await keyOn(tab, "ArrowDown");
+          await pace(300);
         }
         await pace(1500);
       });
@@ -397,30 +445,30 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("10 sound", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(10);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
-      await film(tab, shotFor(10), async ({ cue, pace }) => {
+      // Off camera: XMMS open, as the first sentence names it.
+      const xmms = await openProgram(tab, "xmms", 1500);
+      const focusPlayer = () => clickOn(tab, at(xmms, 120, 20));
+      await film(tab, shot, async ({ cue, pace }) => {
         await pace(400);
-        const xmms = await openProgram(tab, "xmms", 1500);
-        const focusPlayer = () => clickOn(tab, at(xmms, 120, 40));
         await cue("Press X");
         await focusPlayer();
-        const alert = await windowOpenedBy(
-          tab,
-          () => typeSlowly(tab, "x"),
-          1500,
-        );
+        await windowOpenedBy(tab, () => typeSlowly(tab, "x"), 1500);
         await cue("The emulator gives this PC");
-        await pace(1500);
-        await clickOn(tab, at(alert, 149, 154));
-        await cue("Control, Alt, Enter opens a terminal");
+        await pace(1000);
+        // Enter presses the alert's ok button.
+        await keyOn(tab, "Enter");
+        await pace(400);
         await keyOn(tab, "Ctrl+Alt+Enter");
-        await pace(2500);
-        await typeSlowly(tab, SOUND_DRIVER + "\n", 50);
-        await pace(4000);
-        await typeSlowly(tab, "exit\n");
-        await pace(1200);
+        await cue("Control, Alt, Enter opens a terminal");
+        await typeSlowly(tab, SOUND_DRIVER + "\n", 25);
+        await pace(2000);
+        await typeSlowly(tab, "exit\n", 25);
+        await pace(600);
         await cue("Now X plays the tone");
         await focusPlayer();
         await countSound(tab);
@@ -428,11 +476,11 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
         await expect
           .poll(() => soundSince(tab), { timeout: 10_000 })
           .toBeGreaterThan(50);
-        await pace(1800);
+        await pace(900);
         await typeSlowly(tab, "c");
-        await pace(1500);
+        await pace(900);
         await typeSlowly(tab, "c");
-        await pace(1200);
+        await pace(700);
         await typeSlowly(tab, "v");
       });
     } finally {
@@ -441,23 +489,24 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("11 the control panel", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(11);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
-      await film(tab, shotFor(11), async ({ cue, pace }) => {
-        await pace(400);
-        const panel = await openProgram(tab, "cpanel", 1500);
+      // Off camera: the Control Panel open, as the first sentence names it.
+      const panel = await openProgram(tab, "cpanel", 1500);
+      await film(tab, shot, async ({ cue, pace }) => {
+        await pace(600);
         await cue("Backgrounds lists the pictures");
         await clickOn(tab, at(panel, 356, 39));
         await pace(2500);
         // The selector takes the window manager's next cascade place.
         const selector = at(panel, 20, 21);
         await clickOn(tab, at(selector, 27, 57));
-        await pace(600);
-        await clickOn(tab, at(selector, 27, 57));
         await pace(800);
         await clickOn(tab, at(selector, 118, 242));
-        await cue("It lasts until the PC is closed");
+        await cue("Its other buttons set");
         await pointOn(tab, DSL.rest);
         await pace(1500);
       });
@@ -467,6 +516,8 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("12 on a phone", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(12);
     test.setTimeout(8 * 60_000);
     // A phone held upright: a browser of its own, launched for the phone's
     // frames, laid out as a phone's, with kestrel signed in and #dsl in view.
@@ -503,7 +554,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
       await waitForDsl(tab);
       await film(
         tab,
-        shotFor(12),
+        shot,
         async ({ cue, pace }) => {
           await pace(600);
           await cue("The screen works as a touchpad");
@@ -530,12 +581,14 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   });
 
   test("13 restart", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(13);
     test.setTimeout(6 * 60_000);
     const tab = await freshPc();
     try {
       // Off camera: a game open, for Restart to take away.
       await openProgram(tab, "solitaire");
-      await film(tab, shotFor(13), async ({ cue, focus, pace }) => {
+      await film(tab, shot, async ({ cue, focus, pace }) => {
         await pace(500);
         await focus(tab.locator(".statusbar"));
         await cue("Restart, and the CD boots again");

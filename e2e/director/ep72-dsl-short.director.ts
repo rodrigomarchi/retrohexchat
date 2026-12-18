@@ -12,17 +12,10 @@
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
  */
 import { BrowserContext, expect, Page, test } from "@playwright/test";
-import {
-  MENU,
-  openDslPc,
-  openFromMenu,
-  Point,
-  menuOnScreen,
-} from "../helpers/dslPc";
+import { openDslPc, menuOnScreen } from "../helpers/dslPc";
 import {
   fingerStroke,
   fingerTap,
-  pointOn,
   pressOn,
   waitForV86,
 } from "../helpers/v86Desktop";
@@ -101,8 +94,10 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
   }
 
   test("01 a linux in the chat", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(1);
     await windowClosed();
-    await film(page, shotFor(1), async ({ cue, pace, focus }) => {
+    await film(page, shot, async ({ cue, pace, focus }) => {
       await pace(600);
       await cue("Type slash DSL");
       await typeOnCamera(chat.chatInput, "/dsl");
@@ -114,6 +109,8 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
   });
 
   test("02 the boot", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(2);
     test.setTimeout(4 * 60_000);
     if (!(await dslWindow().count())) {
       await chat.sendMessage("/dsl");
@@ -121,15 +118,13 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
     }
     let tab: Page | undefined;
     try {
-      await film(page, shotFor(2), async ({ cue, follow }) => {
+      await film(page, shot, async ({ cue, follow }) => {
         const opened = ctx.waitForEvent("page");
         await page.getByTestId("dsl-open-pc").tap();
         tab = await opened;
         await follow(tab);
-        await waitForV86(tab, "rhcDsl");
+        // The page loads the PC and the CD begins; on a phone its prompt goes on by itself.
         await cue("It takes a minute or so");
-        // The prompt's wait skipped for the film; on a phone it goes on by itself.
-        await pressOn(tab, "Enter");
       });
     } finally {
       if (tab) await tab.close();
@@ -138,11 +133,13 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
   });
 
   test("03 a touchpad", async () => {
+    // Skipped before any setup when the shot list leaves it out.
+    const shot = shotFor(3);
     test.setTimeout(5 * 60_000);
     const tab = await ctx.newPage();
     await openDslPc(tab);
     try {
-      await film(tab, shotFor(3), async ({ cue, pace }) => {
+      await film(tab, shot, async ({ cue, pace }) => {
         await pace(500);
         // From the taskbar, where the pointer rests, up onto the desktop.
         for (let i = 0; i < 3; i++) await fingerStroke(tab, -40, -75);
@@ -157,12 +154,12 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
             .not.toBeNull();
         }).toPass({ timeout: 20_000 });
         await cue("Every program on the CD");
-        await pressOn(tab, "Escape");
-        const mines: Point = await openFromMenu(tab, MENU.minesweeper, 1500);
+        // The menu opens at the pointer: a short drag down rests it on Games, whose list opens.
+        await fingerStroke(tab, 8, 30, 2);
+        await pace(1500);
         await cue("Free, open source");
-        // The pointer onto a square, then a tap uncovers it.
-        await pointOn(tab, { x: mines.x + 200, y: mines.y + 200 });
-        await fingerTap(tab, 120);
+        // Right, into the games themselves.
+        await fingerStroke(tab, 60, 0, 2);
         await pace(1500);
       });
     } finally {
