@@ -141,7 +141,14 @@ PC_UI_NAME_RE = re.compile(
     r"Registry Editor|Device Manager|System Configuration|My Computer|Recycle Bin|Characters to copy|"
     r"Desktop info|Disk list|Shuffle|APPLY|PrintScreen)\b"
 )
-PC_PATTERNS = (PC_MENU_PATH_RE, PC_UI_NAME_RE)
+# A capitalised word right before "button" is the label the PC prints on it
+# ("its New button", "the DRG button", "the S/M/L button"); pt_BR wrote "o
+# botão Novo" for the DSL calendar's New. The determiners that may also start a
+# sentence there are not labels.
+PC_BUTTON_NAME_RE = re.compile(
+    r"(?<![\w/+-])(?!(?:The|Its|Many|A|An|This|That|Each|Every|One)\b)[A-Z][\w/+]*(?= button\b)"
+)
+PC_PATTERNS = (PC_MENU_PATH_RE, PC_UI_NAME_RE, PC_BUTTON_NAME_RE)
 
 SENTINEL_TEMPLATE = "XPH{index}X"
 # Matches the current sentinel, the retired markup-shaped one, and the shapes

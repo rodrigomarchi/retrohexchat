@@ -99,8 +99,8 @@ defmodule RetroHexChat.Dsl.Content.Games do
         open: %{lines: ["Menu ▸ Games ▸ Canfield"], note: Shared.menu_note()},
         keys: [
           {"Drag", dgettext("dsl", "Move a card")},
-          {"F2", dgettext("dsl", "Deal a new game")},
-          {"F1", dgettext("dsl", "The game's own help")}
+          {"Backspace", dgettext("dsl", "Undo a move")},
+          {"F2", dgettext("dsl", "Deal a new game")}
         ],
         quit: Shared.quit_ace(),
         tips: [dgettext("dsl", "Empty columns are refilled from the reserve.")],
@@ -197,7 +197,7 @@ defmodule RetroHexChat.Dsl.Content.Games do
         ],
         open: %{lines: ["Menu ▸ Games ▸ Mastermind"], note: Shared.menu_note()},
         keys: [
-          {"R O Y G B V", dgettext("dsl", "Fill the next cell with that colour")},
+          {"R O Y G B P", dgettext("dsl", "Fill the next cell with that colour")},
           {"Enter", dgettext("dsl", "Score the guess")},
           {"F2", dgettext("dsl", "Start again")},
           {"F1", dgettext("dsl", "The game's own help")}

@@ -75,7 +75,10 @@ defmodule RetroHexChat.Dsl.Content.System do
         ],
         quit: Shared.close_window(),
         tips: [
-          dgettext("dsl", "The buttons in the middle act on the files picked in the left panel.")
+          dgettext(
+            "dsl",
+            "The buttons in the middle copy or move the files picked in one panel to the folder shown in the other."
+          )
         ],
         license: Shared.gpl()
       },

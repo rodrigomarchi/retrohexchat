@@ -273,6 +273,32 @@ class PcInterfaceTest(unittest.TestCase):
         self.assertIn("APPLY", replacements.values())
         self.assertIn("PrintScreen", replacements.values())
 
+    def test_the_name_before_button_travels_whole(self):
+        # pt_BR wrote "o botão Novo" and ja 「新規」 for the DSL calendar's New
+        # button; the PC labels it New.
+        source = "Its New button adds an event; its View button draws the month."
+        _, replacements = protect(source, pc_ui=True)
+
+        self.assertIn("New", replacements.values())
+        self.assertIn("View", replacements.values())
+
+    def test_a_button_name_with_slashes_travels_whole(self):
+        _, replacements = protect("The S/M/L button changes the board's size.", pc_ui=True)
+
+        self.assertIn("S/M/L", replacements.values())
+
+    def test_a_determiner_before_button_is_not_a_name(self):
+        for source in ("The button opens it.", "Many buttons do the opposite.", "Its button is red."):
+            with self.subTest(source=source):
+                _, replacements = protect(source, pc_ui=True)
+
+                self.assertEqual({}, replacements)
+
+    def test_the_chat_translates_its_button_names(self):
+        _, replacements = protect("Its New button adds a channel.")
+
+        self.assertNotIn("New", replacements.values())
+
     def test_a_fragment_inside_another_is_kept_as_its_original_text(self):
         # A file name masked first, then the path around it: the path's value was
         # "/sys/XPH0X", which no translation carries, and every locale fell back.

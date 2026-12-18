@@ -29,7 +29,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         keys: [
           {"Ctrl+Z", dgettext("dsl", "Undo")},
           {"Ctrl+N", dgettext("dsl", "A new picture")},
-          {"+ −", dgettext("dsl", "Zoom in and out")}
+          {"= −", dgettext("dsl", "Zoom in and out")}
         ],
         quit: Shared.close_window(),
         tips: [
@@ -56,11 +56,14 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         keys: [
           {"Ctrl+B", dgettext("dsl", "Bold")},
           {"Ctrl+I", dgettext("dsl", "Italic")},
-          {"Ctrl+Z", dgettext("dsl", "Undo")}
+          {"Ctrl+F", dgettext("dsl", "Find")}
         ],
         quit: Shared.close_window(),
         tips: [
-          dgettext("dsl", "Its window opens with Ted's own picture: type to start a document.")
+          dgettext(
+            "dsl",
+            "Its window opens with Ted's own picture: File ▸ New starts a document."
+          )
         ],
         license: Shared.gpl()
       },
@@ -100,7 +103,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         open: %{lines: ["Menu ▸ Apps ▸ Editors ▸ Beaver"], note: Shared.menu_note()},
         keys: [
           {"Ctrl+N", dgettext("dsl", "A new file")},
-          {"Ctrl+F", dgettext("dsl", "Find")},
+          {"F6", dgettext("dsl", "Find")},
           {"Ctrl+Z", dgettext("dsl", "Undo")}
         ],
         quit: Shared.close_window(),
@@ -141,11 +144,11 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         keys: [
           {"i", dgettext("dsl", "Start typing")},
           {"Esc", dgettext("dsl", "Back to commands")},
-          {":wq", dgettext("dsl", "Save and quit")},
+          {":w note.txt", dgettext("dsl", "Save the text as note.txt")},
           {":q!", dgettext("dsl", "Quit without saving")}
         ],
         quit: Shared.quit_vim(),
-        tips: [dgettext("dsl", "Type :help and press Enter for its own guide.")],
+        tips: [dgettext("dsl", "Files saved on the PC are lost when it is closed.")],
         license: dgettext("dsl", "The Vim licence: free, and charityware")
       },
       %{
@@ -163,25 +166,32 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         open: %{lines: ["Menu ▸ Apps ▸ Office ▸ Calculator"], note: Shared.menu_note()},
         keys: [
           {"0 – 9 + − * /", dgettext("dsl", "Type the sum")},
-          {"Enter", dgettext("dsl", "Equals")}
+          {"=", dgettext("dsl", "Equals, as does Enter on the number pad")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "The DEG button switches between degrees and radians.")],
+        tips: [dgettext("dsl", "The DRG button switches between degrees, radians and grads.")],
         license: dgettext("dsl", "The X11 licence (the X Window System)")
       },
       %{
         id: "calendar",
         command: "/usr/local/bin/calendar.lua",
         name: "Calendar",
-        tagline: dgettext("dsl", "A month calendar with your own notes"),
+        tagline: dgettext("dsl", "A month calendar with your own events"),
         about: [
-          dgettext("dsl", "Shows the month; pick a day and add a note to it."),
+          dgettext(
+            "dsl",
+            "Its New button adds an event to a day of the month; its View button draws the whole month as a page, with its events."
+          ),
           dgettext("dsl", "One of the small programs DSL wrote for itself, in Lua.")
         ],
         open: %{lines: ["Menu ▸ Apps ▸ Office ▸ Calendar"], note: Shared.menu_note()},
-        keys: [{"Click", dgettext("dsl", "Pick a day")}],
+        keys: [
+          {"◀ ▶", dgettext("dsl", "The previous or next month")},
+          {"New", dgettext("dsl", "Add an event to a day")},
+          {"View", dgettext("dsl", "See the month as a page")}
+        ],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "Notes are lost when the PC is closed.")],
+        tips: [dgettext("dsl", "Events are lost when the PC is closed.")],
         license: Shared.gpl()
       },
       %{
@@ -194,7 +204,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
             "dsl",
             "Plays MP3, Ogg and CD music, with a playlist and an equaliser, in a small skin of its own."
           ),
-          dgettext("dsl", "The PC has no music of its own: XMMS is here to look at and to try.")
+          dgettext("dsl", "The PC has no music of its own, but its playlist holds a test tone.")
         ],
         open: %{lines: ["Menu ▸ Apps ▸ Sound ▸ Xmms Audio/MPEG"], note: Shared.menu_note()},
         keys: [
@@ -203,7 +213,14 @@ defmodule RetroHexChat.Dsl.Content.Apps do
           {"V", dgettext("dsl", "Stop")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "Its menu opens with a right click on the player.")],
+        tips: [
+          dgettext(
+            "dsl",
+            "For sound, first type %{command} in a terminal and press Enter: then X plays the test tone.",
+            command: "sudo modprobe sb io=0x220 irq=5 dma=1 dma16=5"
+          ),
+          dgettext("dsl", "Its menu opens with a right click on the player.")
+        ],
         license: Shared.gpl()
       },
       %{
