@@ -128,6 +128,23 @@ defmodule RetroHexChatWeb.PromExTest do
       assert_receive {[:retro_hex_chat, :instance, :poll], ^ref, measurements, %{}}
       assert Enum.all?(Map.values(measurements), &(is_integer(&1) and &1 >= 0))
     end
+
+    test "takes no reading, and says nothing, while what it reads is not running" do
+      ref = :telemetry_test.attach_event_handlers(self(), [[:retro_hex_chat, :instance, :poll]])
+      on_exit(fn -> :telemetry.detach(ref) end)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert :ok =
+                   InstancePlugin.execute_instance_metrics([
+                     RetroHexChat.Presence.Tracker,
+                     :"Elixir.RetroHexChat.NotStartedYet"
+                   ])
+        end)
+
+      refute_received {[:retro_hex_chat, :instance, :poll], ^ref, _measurements, _metadata}
+      assert log == ""
+    end
   end
 
   describe "plugins/0" do

@@ -19,6 +19,21 @@ defmodule RetroHexChat.PromEx.Plugins.Instance do
   @poll_event [:retro_hex_chat, :instance, :poll]
   @default_poll_rate 15_000
 
+  # What `Instance.current/0` reads. PromEx starts ahead of all of them and
+  # stops after them, so at each end of a node's life there are a few seconds
+  # with the poller running and these gone: no reading is taken then.
+  @sources [
+    RetroHexChat.Channels.ChannelRegistry,
+    RetroHexChat.Presence.Tracker,
+    RetroHexChat.Accounts.GuestNames,
+    RetroHexChat.Lobby.SessionRegistry,
+    RetroHexChat.Arcade.SessionRegistry,
+    RetroHexChat.P2P.Turn.AllocationRegistry,
+    RetroHexChat.GroupCall.RoomSupervisor,
+    RetroHexChat.GroupCall.PeerRegistry,
+    RetroHexChat.VirtualSpace.Supervisor
+  ]
+
   # field of `Instance` => what the gauge says
   @gauges [
     people_online: "People signed in to the chat.",
@@ -53,13 +68,17 @@ defmodule RetroHexChat.PromEx.Plugins.Instance do
   end
 
   # telemetry_poller drops a measurement that raises and never calls it again,
-  # so one bad reading — a presence shard restarting, the node still booting —
-  # would freeze every gauge here for the life of the node. A failed reading is
-  # logged and skipped; the next one runs.
+  # so one bad reading — a presence shard restarting — would freeze every gauge
+  # here for the life of the node. A failed reading is logged and skipped; the
+  # next one runs.
   @doc false
-  @spec execute_instance_metrics() :: :ok
-  def execute_instance_metrics do
-    :telemetry.execute(@poll_event, measurements(Instance.current()), %{})
+  @spec execute_instance_metrics([atom()]) :: :ok
+  def execute_instance_metrics(sources \\ @sources) do
+    if Enum.all?(sources, &Process.whereis/1) do
+      :telemetry.execute(@poll_event, measurements(Instance.current()), %{})
+    end
+
+    :ok
   rescue
     error ->
       Logger.warning("instance gauges skipped a reading: #{Exception.message(error)}")
