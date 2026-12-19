@@ -203,10 +203,26 @@ def is_usable_translation(source: str, translated: str, replacements: dict[str, 
     if introduced_markup(source, translated):
         return False
 
+    if introduced_placeholder(source, translated):
+        return False
+
     if stops_mid_sentence(source, translated):
         return False
 
     return all(value in translated for value in replacements.values())
+
+
+# Gettext interpolates whatever sits between `%{` and `}`, so one the source
+# does not have is a binding nobody passes: the page raises where it renders.
+GETTEXT_PLACEHOLDER_RE = re.compile(r"%\{[^}]*\}")
+
+
+def introduced_placeholder(source: str, translated: str) -> bool:
+    """True when the output asks for an interpolation the source never had."""
+    return bool(
+        set(GETTEXT_PLACEHOLDER_RE.findall(translated))
+        - set(GETTEXT_PLACEHOLDER_RE.findall(source))
+    )
 
 
 # Pauses a sentence cannot end on. The Japanese model gave "Design your

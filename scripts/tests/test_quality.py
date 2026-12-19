@@ -191,6 +191,18 @@ class UsableTranslationTest(unittest.TestCase):
     def test_rejects_lost_placeholder(self):
         self.assertFalse(is_usable_translation("Hello %{name}", "Ola", {"XPH0X": "%{name}"}))
 
+    def test_rejects_invented_placeholder(self):
+        # pt_PT read "%&#123;channel_name, channel_key&#125;" as markup to undo and
+        # wrote "%{canal name, canal chave}": Gettext asked for that binding and
+        # the page raised in production.
+        self.assertFalse(
+            is_usable_translation(
+                "List of %&#123;channel_name, channel_key&#125; maps",
+                "Lista de mapas de %{canal name, canal chave}",
+                {},
+            )
+        )
+
     def test_rejects_mangled_brand(self):
         # bn: "ChanServ" -> "Chad"
         self.assertFalse(is_usable_translation("[ChanServ] hi", "[Chad] oi", {"XPH0X": "ChanServ"}))

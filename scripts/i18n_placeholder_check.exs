@@ -6,7 +6,10 @@ defmodule I18nPlaceholderCheck do
   alias Expo.Message.{Plural, Singular}
   alias Expo.PO
 
-  @placeholder ~r/%\{[A-Za-z0-9_]+\}/
+  # Gettext interpolates whatever sits between `%{` and `}` — a translation
+  # that writes `%{canal name, canal chave}` asks for a binding of that name and
+  # fails at runtime — so a placeholder is anything there, not only a word.
+  @placeholder ~r/%\{[^}]*\}/
 
   def main(args) do
     {opts, paths, _invalid} =
