@@ -6,7 +6,8 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
 
   Every topic is an address, and every topic is indexed as an article with its
   breadcrumb. The welcome topic is the help's home and has no address of its
-  own: asking for it, or for a topic that does not exist, goes home.
+  own: asking for it goes home. A topic that does not exist is a 404, like an
+  unknown game: sending it home would be a soft 404 to a search engine.
   """
   use RetroHexChatWeb.Site.Page
 
@@ -55,6 +56,9 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
 
       {:redirect, path} ->
         {:redirect, path}
+
+      :not_found ->
+        :not_found
     end
   end
 
@@ -75,7 +79,7 @@ defmodule RetroHexChatWeb.Site.Pages.Help do
 
   defp resolve_topic(%{"topic" => topic_id}) do
     case HelpTopics.get_topic(topic_id) do
-      nil -> {:redirect, help_root_path()}
+      nil -> :not_found
       topic -> {:ok, topic, "/chat/help/#{topic.id}"}
     end
   end

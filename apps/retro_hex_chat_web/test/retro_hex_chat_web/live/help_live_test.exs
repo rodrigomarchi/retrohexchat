@@ -73,9 +73,9 @@ defmodule RetroHexChatWeb.HelpLiveTest do
       assert html =~ "Ctrl+Shift"
     end
 
-    test "redirects nonexistent topics to the canonical help root", %{conn: conn} do
-      assert {:error, {:redirect, %{to: "/chat/help"}}} =
-               live(conn, "/chat/help/nonexistent-topic-xyz")
+    test "a topic that does not exist answers 404", %{conn: conn} do
+      assert_error_sent 404, fn -> get(conn, "/chat/help/nonexistent-topic-xyz") end
+      assert_error_sent 404, fn -> get(conn, "/pt-BR/chat/help/m2565-phx-GPJXb5rq-KPHwFWB") end
     end
 
     test "redirects explicit welcome topic to the canonical help root", %{conn: conn} do
