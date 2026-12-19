@@ -7,10 +7,17 @@ defmodule RetroHexChat.Application do
 
   @impl true
   def start(_type, _args) do
-    children = [
+    Supervisor.start_link(children(), strategy: :one_for_one, name: RetroHexChat.Supervisor)
+  end
+
+  @doc """
+  The domain's processes, in the order they start; they stop in the reverse.
+  """
+  @spec children() :: [Supervisor.child_spec() | {module(), term()} | module()]
+  def children do
+    [
       RetroHexChat.PromEx,
       RetroHexChat.Repo,
-      {Oban, Application.fetch_env!(:retro_hex_chat, Oban)},
       {DNSCluster, query: Application.get_env(:retro_hex_chat, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: RetroHexChat.PubSub},
       {Registry, keys: :unique, name: RetroHexChat.Channels.ChannelRegistry},
@@ -49,9 +56,11 @@ defmodule RetroHexChat.Application do
       # would speak unpaced, which is the burst this prevents.
       RetroHexChat.Bots.Pace,
       RetroHexChat.Bots.Supervisor,
+      # After everything a job calls, so a job still running when the node
+      # stops finds it alive: Oban stops first and waits for its jobs. Ahead of
+      # the loader, whose bots schedule jobs as they start.
+      {Oban, Application.fetch_env!(:retro_hex_chat, Oban)},
       RetroHexChat.Bots.Loader
     ]
-
-    Supervisor.start_link(children, strategy: :one_for_one, name: RetroHexChat.Supervisor)
   end
 end
