@@ -94,17 +94,27 @@ export async function run(
 
 /**
  * Proves the shell has the keyboard again: an `echo` of a fresh marker must
- * come back printed (the line typed, then its output).
+ * come back printed (the line typed, then its output). A program still
+ * closing swallows the keys typed meanwhile (and Sail's ships still report
+ * after its prompt), so the line is typed again, at most four times.
  */
 export async function expectShell(page: Page) {
-  const mark = `BACK${Math.floor(Math.random() * 1e6)}`;
-  await clearConsole(page);
-  await typeLine(page, `echo ${mark}`);
-  await page.waitForFunction(
-    (m) => (window as any).rhcPdp11.screen().split(m).length > 2,
-    mark,
-    { timeout: 20_000, polling: 250 },
-  );
+  for (let attempt = 1; ; attempt++) {
+    const mark = `BACK${Math.floor(Math.random() * 1e6)}`;
+    await clearConsole(page);
+    await typeLine(page, `echo ${mark}`);
+    const back = await page
+      .waitForFunction(
+        (m) => (window as any).rhcPdp11.screen().split(m).length > 2,
+        mark,
+        { timeout: 8_000, polling: 250 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    if (back) return;
+    if (attempt === 4)
+      throw new Error("the shell never printed its marker back");
+  }
 }
 
 /** The console's lines, as the terminal shows them. */
