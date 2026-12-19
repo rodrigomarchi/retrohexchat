@@ -26,7 +26,7 @@ defmodule RetroHexChat.Pdp11.Content.Tools do
         open: %{lines: ["System ▸ 2.11BSD", "cc /hello.c && ./a.out"], note: Shared.typed_note()},
         keys: [],
         quit: Shared.ends_by_itself(),
-        tips: [dgettext("pdp11", "The program's text is printed above its greeting.")],
+        tips: [dgettext("pdp11", "%{command} shows the program's text.", command: "cat /hello.c")],
         license: Shared.bsd()
       },
       %{
@@ -139,7 +139,10 @@ defmodule RetroHexChat.Pdp11.Content.Tools do
             "pdp11",
             "Prints the system's name, version and the machine it runs on: 2.11 BSD UNIX on a pdp11."
           ),
-          dgettext("pdp11", "The name of the machine is the one the disk's author gave his own.")
+          dgettext(
+            "pdp11",
+            "Its machine name, vixen, came with the disk from the emulator's own site."
+          )
         ],
         open: %{lines: ["System ▸ 2.11BSD", "uname -a"], note: Shared.typed_note()},
         keys: [],
@@ -175,7 +178,7 @@ defmodule RetroHexChat.Pdp11.Content.Tools do
         about: [
           dgettext(
             "pdp11",
-            "ls -l /bin lists the whole of Unix's commands in 1974: a few dozen, each a small program."
+            "ls -l /bin lists the commands at the heart of Unix in 1974: a few dozen, each a small program."
           ),
           dgettext(
             "pdp11",
@@ -185,7 +188,12 @@ defmodule RetroHexChat.Pdp11.Content.Tools do
         open: %{lines: ["System ▸ Unix V5", "ls -l /bin"], note: Shared.typed_note()},
         keys: [],
         quit: Shared.ends_by_itself(),
-        tips: [dgettext("pdp11", "ls -l /usr/games lists its games.")],
+        tips: [
+          dgettext("pdp11", "%{command} lists the others, such as grep and diff.",
+            command: "ls /usr/bin"
+          ),
+          dgettext("pdp11", "ls -l /usr/games lists its games.")
+        ],
         license: Shared.caldera()
       },
       %{

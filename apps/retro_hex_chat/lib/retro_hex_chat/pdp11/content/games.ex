@@ -56,7 +56,7 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           {"score", dgettext("pdp11", "Your score so far")}
         ],
         quit: Shared.quit_then_y(),
-        tips: [dgettext("pdp11", "The game counts points out of 350.")],
+        tips: [dgettext("pdp11", "The best score is 560 points.")],
         license: Shared.bsd()
       },
       %{
@@ -72,35 +72,17 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           ),
           dgettext(
             "pdp11",
-            "Asked for the game's length and skill, answer s for short and n for novice."
+            "Press Enter at its title, then answer s for a short game, n for a novice and any word as the password."
           )
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/trek"], note: Shared.typed_note()},
-        keys: [{"s, n", dgettext("pdp11", "A short game for a novice")}],
+        keys: [
+          {"Enter, s, n", dgettext("pdp11", "A short game for a novice")},
+          {"?", dgettext("pdp11", "List the commands")},
+          {"srscan", dgettext("pdp11", "Scan the sector around the Enterprise")}
+        ],
         quit: Shared.ctrl_c(),
         tips: [dgettext("pdp11", "Its commands are typed in words, then Enter.")],
-        license: Shared.bsd()
-      },
-      %{
-        id: "battlestar",
-        command: "/usr/games/battlestar",
-        system: "bsd211",
-        name: "Battlestar",
-        tagline: dgettext("pdp11", "A text adventure aboard a battle star"),
-        about: [
-          dgettext(
-            "pdp11",
-            "Explore a spaceship and a planet below it, typing commands in plain words."
-          ),
-          dgettext("pdp11", "One of the Berkeley games written for BSD in the early 1980s.")
-        ],
-        open: %{lines: ["System ▸ 2.11BSD", "/usr/games/battlestar"], note: Shared.typed_note()},
-        keys: [
-          {"look", dgettext("pdp11", "Describe where you are")},
-          {"inventory", dgettext("pdp11", "What you carry")}
-        ],
-        quit: Shared.type_quit(),
-        tips: [dgettext("pdp11", "Type commands in plain words, then Enter.")],
         license: Shared.bsd()
       },
       %{
@@ -155,13 +137,17 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         name: "Worms",
         tagline: dgettext("pdp11", "Worms that crawl across the screen, to watch"),
         about: [
-          dgettext("pdp11", "Little worms wander the screen, each leaving a trail behind it."),
+          dgettext("pdp11", "Little worms wander the screen."),
           dgettext("pdp11", "A screen saver of the terminal days.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/worms"], note: Shared.typed_note()},
         keys: [],
         quit: Shared.ctrl_c(),
-        tips: [dgettext("pdp11", "Nothing to do but watch.")],
+        tips: [
+          dgettext("pdp11", "%{command} makes each leave a trail behind it.",
+            command: "/usr/games/worms -trail"
+          )
+        ],
         license: Shared.bsd()
       },
       %{
@@ -189,14 +175,19 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         about: [
           dgettext(
             "pdp11",
-            "Pick one of thirty-one scenarios, from Constitution against Guerriere to the Battle of Midway, and command a sailing warship."
+            "Pick one of thirty-two scenarios, from Constitution against Guerriere to the Battle of Midway, and command a sailing warship."
           ),
           dgettext("pdp11", "Its first screen lists the battles: type a scenario's number.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/sail"], note: Shared.typed_note()},
-        keys: [{"1 – 31", dgettext("pdp11", "Pick a scenario")}],
+        keys: [{"0 – 31", dgettext("pdp11", "Pick a scenario")}],
         quit: Shared.ctrl_c(),
-        tips: [dgettext("pdp11", "Type the number of a battle, then Enter.")],
+        tips: [
+          dgettext(
+            "pdp11",
+            "Then pick your ship, give your name and load the first broadsides: r for round shot."
+          )
+        ],
         license: Shared.bsd()
       },
       %{
@@ -234,11 +225,11 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/mille"], note: Shared.typed_note()},
         keys: [
           {"p", dgettext("pdp11", "Pick a card")},
-          {"u", dgettext("pdp11", "Use a card")},
-          {"d", dgettext("pdp11", "Discard a card")}
+          {"u", dgettext("pdp11", "Use a card: its number, then Enter")},
+          {"d", dgettext("pdp11", "Discard a card: its number, then Enter")}
         ],
         quit: Shared.q_then_y(),
-        tips: [dgettext("pdp11", "The commands are listed on the screen.")],
+        tips: [dgettext("pdp11", "Every turn starts with p, to pick a card.")],
         license: Shared.bsd()
       },
       %{
@@ -274,7 +265,12 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "Moves are typed as the point you move from and the dice.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/backgammon"], note: Shared.typed_note()},
-        keys: [{"n", dgettext("pdp11", "No rules")}],
+        keys: [
+          {"n, n", dgettext("pdp11", "No rules and no instructions")},
+          {"r", dgettext("pdp11", "Play red")},
+          {"Space", dgettext("pdp11", "Roll the dice")},
+          {"13-8", dgettext("pdp11", "Move a man from point 13 to point 8, then Enter")}
+        ],
         quit: Shared.ctrl_c(),
         tips: [dgettext("pdp11", "Answer y to read the rules first.")],
         license: Shared.bsd()
@@ -293,7 +289,10 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "Make books of four to win.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/fish"], note: Shared.typed_note()},
-        keys: [{"n", dgettext("pdp11", "No instructions")}],
+        keys: [
+          {"n", dgettext("pdp11", "No instructions")},
+          {"A 2–10 J Q K", dgettext("pdp11", "Ask for a rank, then Enter")}
+        ],
         quit: Shared.ctrl_c(),
         tips: [dgettext("pdp11", "Answer y at the start to read the rules.")],
         license: Shared.bsd()
@@ -311,7 +310,10 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/bj"], note: Shared.typed_note()},
         keys: [{"y n", dgettext("pdp11", "Hit or stand")}],
         quit: Shared.ctrl_c(),
-        tips: [dgettext("pdp11", "The dealer stands on seventeen.")],
+        tips: [
+          dgettext("pdp11", "The dealer stands on seventeen."),
+          dgettext("pdp11", "It also asks Insurance? and Split pair? when they apply: y or n.")
+        ],
         license: Shared.bsd()
       },
       %{
@@ -328,7 +330,7 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "It asks first whether to use its accumulated knowledge.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/ttt"], note: Shared.typed_note()},
-        keys: [],
+        keys: [{"1 – 9", dgettext("pdp11", "Pick a square, then Enter")}],
         quit: Shared.ctrl_c(),
         tips: [dgettext("pdp11", "Answer y to let it use what it has learnt.")],
         license: Shared.bsd()
@@ -386,7 +388,9 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "Run alone, it lists its subjects.")
         ],
         open: %{lines: ["System ▸ 2.11BSD", "/usr/games/quiz"], note: Shared.typed_note()},
-        keys: [{"quiz state capital", dgettext("pdp11", "States, answer with the capital")}],
+        keys: [
+          {"/usr/games/quiz state capital", dgettext("pdp11", "States, answer with the capital")}
+        ],
         quit: Shared.ctrl_c(),
         tips: [dgettext("pdp11", "An empty line shows the right answer.")],
         license: Shared.bsd()
@@ -409,21 +413,24 @@ defmodule RetroHexChat.Pdp11.Content.Games do
       },
       %{
         id: "banner",
-        command: "/usr/games/banner RETRO",
+        command: "/usr/games/banner -w RETRO",
         system: "bsd211",
         name: "Banner",
         tagline: dgettext("pdp11", "Big letters made of letters"),
         about: [
           dgettext(
             "pdp11",
-            "Prints a word in huge letters built from hash signs, as for a sign on a printer."
+            "Prints a word in huge letters built from hash signs, sideways down the screen, as for a strip of printer paper."
           ),
-          dgettext("pdp11", "banner RETRO prints RETRO.")
+          dgettext("pdp11", "%{flag} fits its letters to the screen's 80 columns.", flag: "-w")
         ],
-        open: %{lines: ["System ▸ 2.11BSD", "/usr/games/banner RETRO"], note: Shared.typed_note()},
+        open: %{
+          lines: ["System ▸ 2.11BSD", "/usr/games/banner -w RETRO"],
+          note: Shared.typed_note()
+        },
         keys: [],
         quit: Shared.ends_by_itself(),
-        tips: [dgettext("pdp11", "Try your own name after the command.")],
+        tips: [dgettext("pdp11", "Try your own name after %{flag}.", flag: "-w")],
         license: Shared.bsd()
       },
       %{
@@ -439,7 +446,10 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         open: %{lines: ["System ▸ Unix V5", "/usr/games/bj"], note: Shared.typed_note()},
         keys: [{"y n", dgettext("pdp11", "Hit or stand")}],
         quit: Shared.delete_key(),
-        tips: [dgettext("pdp11", "Answer at the Hit? prompt.")],
+        tips: [
+          dgettext("pdp11", "Answer at the Hit? prompt."),
+          dgettext("pdp11", "It also asks Insurance? and Split pair? when they apply: y or n.")
+        ],
         license: Shared.caldera()
       },
       %{
@@ -451,7 +461,7 @@ defmodule RetroHexChat.Pdp11.Content.Games do
         about: [
           dgettext(
             "pdp11",
-            "Hunt the wumpus through its cave, in the version Ken Thompson's colleagues played."
+            "Hunt the wumpus through its cave, as the Fifth Edition of Unix shipped it in 1974."
           ),
           dgettext("pdp11", "Smell, drafts and bats warn you of what is near.")
         ],
@@ -479,7 +489,7 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "It asks whether to use its accumulated knowledge.")
         ],
         open: %{lines: ["System ▸ Unix V5", "/usr/games/ttt"], note: Shared.typed_note()},
-        keys: [],
+        keys: [{"1 – 9", dgettext("pdp11", "Pick a square, then Enter")}],
         quit: Shared.delete_key(),
         tips: [dgettext("pdp11", "Answer y to let it play its best.")],
         license: Shared.caldera()
@@ -495,7 +505,7 @@ defmodule RetroHexChat.Pdp11.Content.Games do
             "pdp11",
             "Guess a four-digit number: a bull is a right digit in the right place, a cow a right digit in the wrong place."
           ),
-          dgettext("pdp11", "The game Mastermind came from.")
+          dgettext("pdp11", "The pencil-and-paper game Mastermind resembles.")
         ],
         open: %{lines: ["System ▸ Unix V5", "/usr/games/moo"], note: Shared.typed_note()},
         keys: [{"0 – 9", dgettext("pdp11", "Type four digits")}],
@@ -517,7 +527,10 @@ defmodule RetroHexChat.Pdp11.Content.Games do
           dgettext("pdp11", "Type y to move first.")
         ],
         open: %{lines: ["System ▸ Unix V5", "/usr/games/cubic"], note: Shared.typed_note()},
-        keys: [{"y", dgettext("pdp11", "Move first")}],
+        keys: [
+          {"y", dgettext("pdp11", "Move first")},
+          {"111 – 444", dgettext("pdp11", "A square: three digits, each from 1 to 4")}
+        ],
         quit: Shared.delete_key(),
         tips: [dgettext("pdp11", "The computer answers each move with its own.")],
         license: Shared.caldera()

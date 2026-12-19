@@ -153,6 +153,36 @@ class MissingTermsTest(unittest.TestCase):
             missing_terms("That line does not fit on a sign.", "Essa linha não cabe num sinal.", "pt_BR"),
             [],
         )
+        # banner(6) builds its letters from hash signs: a symbol, never a
+        # Construct sign ("sinais de jogo da velha", "dièses").
+        self.assertEqual(
+            missing_terms(
+                "Prints a word in huge letters built from hash signs.",
+                "Imprime uma palavra em letras enormes feitas de sinais de jogo da velha (#).",
+                "pt_BR",
+            ),
+            [],
+        )
+
+    def test_a_programs_sheet_is_its_card_in_portuguese(self):
+        # A PC's window gives every program a sheet, "ficha" in pt; the PDP-11's
+        # and the DOS Prompt's came back as "folha", a sheet of paper.
+        self.assertNotEqual(
+            missing_terms("Every sheet gives its program's own way out.",
+                          "Cada folha mostra a forma própria de sair do programa.", "pt_BR"),
+            [],
+        )
+        self.assertEqual(
+            missing_terms("Every sheet gives its program's own way out.",
+                          "Cada ficha mostra a forma própria de sair do programa.", "pt_BR"),
+            [],
+        )
+        # The design system's bottom sheet, and a cheat sheet, are not cards.
+        self.assertEqual(
+            missing_terms("This sheet slides in from the bottom.", "Esta folha desliza do fundo.", "pt_BR"),
+            [],
+        )
+        self.assertEqual(missing_terms("A cheat sheet.", "Um guia rápido.", "pt_BR"), [])
 
     def test_a_role_playing_game_is_a_genre_not_playing_back(self):
         self.assertEqual(

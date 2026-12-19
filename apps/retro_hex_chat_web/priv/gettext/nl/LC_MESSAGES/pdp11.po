@@ -51,17 +51,12 @@ msgstr "Hoe het werkt"
 msgid "In a tab of its own"
 msgstr "In een eigen tabblad"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:308
-#, elixir-autogen, elixir-format
-msgid "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Delete key. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
-msgstr "Op 2.11BSD stopt Ctrl+C de meeste programma's; op Unix V5 is dat de toets Delete. Elk blad geeft de eigen manier om het programma te verlaten. Als de pc vastloopt, start Opnieuw opstarten hem weer op."
-
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Open the PC, then:"
 msgstr "Open de pc en dan:"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:306
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:312
 #, elixir-autogen, elixir-format
 msgid "Stopping a program"
 msgstr "Een programma stoppen"
@@ -70,11 +65,6 @@ msgstr "Een programma stoppen"
 #, elixir-autogen, elixir-format
 msgid "The C compiler, vi, ed, bc, the manual and Unix's own source code."
 msgstr "De C-compiler, vi, ed, bc, de handleiding en de eigen broncode van Unix."
-
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:245
-#, elixir-autogen, elixir-format
-msgid "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about twenty seconds."
-msgstr "De pc opent in een nieuw tabblad, zodat de chat snel blijft terwijl hij draait. Hij start het systeem dat je kiest op, toont de opstartberichten en logt je in als root: ongeveer twintig seconden."
 
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:188
 #, elixir-autogen, elixir-format
@@ -96,7 +86,7 @@ msgstr "De PDP-11/70 wordt gesimuleerd door de emulator van Paul Nankervis: de p
 msgid "The System list"
 msgstr "De lijst Systeem"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:299
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:305
 #, elixir-autogen, elixir-format
 msgid "The buttons under the console send keys a phone has not got: ^C (Ctrl+C), ESC and the others."
 msgstr "De knoppen onder de console sturen toetsen die een telefoon niet heeft: ^C (Ctrl+C), ESC en de andere."
@@ -105,11 +95,6 @@ msgstr "De knoppen onder de console sturen toetsen die een telefoon niet heeft: 
 #, elixir-autogen, elixir-format
 msgid "The emulator is written in JavaScript, which every modern browser runs. Nothing is installed on your computer."
 msgstr "De emulator is geschreven in JavaScript, dat elke moderne browser uitvoert. Er wordt niets op je computer geïnstalleerd."
-
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:251
-#, elixir-autogen, elixir-format
-msgid "The first time, it downloads about half a megabyte; the disk is then read as it is needed."
-msgstr "De eerste keer wordt ongeveer een halve megabyte gedownload; daarna wordt de schijf gelezen naarmate het nodig is."
 
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:200
 #, elixir-autogen, elixir-format
@@ -163,3 +148,23 @@ msgstr "Hulpmiddelen"
 msgctxt "pdp11-tab"
 msgid "First steps"
 msgstr "Eerste stappen"
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:314
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Backspace key, which sends DEL. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
+msgstr "Op 2.11BSD stopt Ctrl+C de meeste programma's; op Unix V5 is het de Backspace-toets, die DEL verzendt. Elk blad geeft de eigen manier om het programma te verlaten. Als de pc vastloopt, start Restart hem opnieuw op."
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:245
+#, elixir-autogen, elixir-format
+msgid "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about half a minute for 2.11BSD, a few seconds for Unix V5."
+msgstr "De pc opent in een nieuwe tab, zodat de chat snel blijft terwijl hij draait. Hij start het systeem dat je kiest, toont de opstartberichten en logt je in als root: ongeveer een halve minuut voor 2.11BSD, een paar seconden voor Unix V5."
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:251
+#, elixir-autogen, elixir-format
+msgid "The emulator is about 100 KB; the disk is read as it is needed: about 6 MB until 2.11BSD's prompt, under 1 MB for Unix V5."
+msgstr "De emulator is ongeveer 100 KB; de schijf wordt gelezen zodra dat nodig is: ongeveer 6 MB tot de prompt van 2.11BSD, minder dan 1 MB voor Unix V5."
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:299
+#, elixir-autogen, elixir-format
+msgid "On Unix V5, # rubs out the last letter typed and @ the whole line: its Backspace stops programs."
+msgstr "Op Unix V5 wist # de laatst getypte letter en @ de hele regel: de Backspace-toets stopt programma's."

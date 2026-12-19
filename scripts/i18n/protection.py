@@ -139,7 +139,7 @@ PC_MENU_PATH_RE = re.compile(rf"{_PC_SEGMENT}(?: ▸ {_PC_SEGMENT})+")
 PC_UI_NAME_RE = re.compile(
     r"\b(?:Task Manager|Security|Character Map|On-Screen Keyboard|Command Prompt|Control Panel|"
     r"Registry Editor|Device Manager|System Configuration|My Computer|Recycle Bin|Characters to copy|"
-    r"Desktop info|Disk list|Shuffle|APPLY|PrintScreen)\b"
+    r"Desktop info|Disk list|Shuffle|APPLY|PrintScreen|Restart(?!\s+(?:the|a|an|it|your|this)\b))\b"
 )
 # A capitalised word right before "button" is the label the PC prints on it
 # ("its New button", "the DRG button", "the S/M/L button"); pt_BR wrote "o

@@ -20,10 +20,13 @@ defmodule RetroHexChat.Pdp11.Content.Shared do
   def ctrl_c,
     do: %{key: "Ctrl+C", action: dgettext("pdp11", "stops it and brings back the # prompt")}
 
-  @doc "Unix V5's interrupt is the Delete key."
+  @doc "Unix V5's interrupt is DEL, which the console's Backspace key sends."
   @spec delete_key() :: %{key: String.t(), action: String.t()}
   def delete_key,
-    do: %{key: "Delete", action: dgettext("pdp11", "Unix V5's interrupt: it stops the program")}
+    do: %{
+      key: "Backspace",
+      action: dgettext("pdp11", "sends DEL, Unix V5's interrupt: it stops the program")
+    }
 
   @spec key_q() :: %{key: String.t(), action: String.t()}
   def key_q, do: %{key: "Q", action: dgettext("pdp11", "brings back the # prompt")}

@@ -273,6 +273,22 @@ class PcInterfaceTest(unittest.TestCase):
         self.assertIn("APPLY", replacements.values())
         self.assertIn("PrintScreen", replacements.values())
 
+    def test_the_pc_tabs_restart_travels_whole(self):
+        # The PC's tab is English and its button reads Restart; pt_BR wrote
+        # "Reiniciar" for it in every PC's window.
+        _, replacements = protect("If the PC gets stuck, Restart boots it again.", pc_ui=True)
+
+        self.assertIn("Restart", replacements.values())
+
+    def test_a_lowercase_restart_is_a_verb(self):
+        _, replacements = protect("Closing the tab and opening it again restarts it.", pc_ui=True)
+
+        self.assertNotIn("restart", " ".join(replacements.values()).lower())
+        # KolibriOS's Pong key: "Restart the level" is the verb.
+        _, replacements = protect("Restart the level; on the title, quit", pc_ui=True)
+
+        self.assertNotIn("Restart", replacements.values())
+
     def test_the_name_before_button_travels_whole(self):
         # pt_BR wrote "o botão Novo" and ja 「新規」 for the DSL calendar's New
         # button; the PC labels it New.

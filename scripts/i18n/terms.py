@@ -456,8 +456,8 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     # sign came back as a signal ("sinal"), a piece as a scrap ("pedaço"), a
     # pinned message as a stuck one ("presas"), a browser tab as a page. A
     # sign is never the verb of signing in, up or out, nor a symbol: the @
-    # sign, a plus sign, the sign of a number.
-    r"(?<![@#$%&*+=<>|~^] )(?<!plus )(?<!minus )(?<!equals )(?<!dollar )(?<!pound )"
+    # sign, a plus sign, a hash sign, the sign of a number.
+    r"(?<![@#$%&*+=<>|~^] )(?<!plus )(?<!minus )(?<!equals )(?<!dollar )(?<!pound )(?<!hash )"
     r"\bsigns?\b(?![\s-]*(?:(?:you|them|people|somebody|someone)\s+)?(?:in|up|out|on|off|of\s+the\s+number)\b)": {
         "pt": ("placa", "letreiro", "tabuleta"),
         "es": ("letrero", "cartel"),
@@ -469,6 +469,12 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "ja": ("看板",),
         "zh_hans": ("标牌", "牌子"),
         "zh_hant": ("標牌", "牌子"),
+    },
+    # A program's sheet in a PC's or a game's window is its card ("ficha"):
+    # pt_BR wrote "folha", a sheet of paper. A sliding panel (the design
+    # system's sheets), a cheat sheet and a settings sheet are not cards.
+    r"(?<!cheat )(?<!settings )\bsheets?\b(?!\s+slides)": {
+        "pt": ("ficha",),
     },
     # A die is the game's cube: "rolled the die" came back in Spanish as "la
     # muerte", in French as "la matrice".

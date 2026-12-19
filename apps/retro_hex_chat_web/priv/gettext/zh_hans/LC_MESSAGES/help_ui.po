@@ -499,7 +499,7 @@ msgstr "分区"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:76
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:89
@@ -3432,7 +3432,7 @@ msgstr "填充:填充所有相连的同色像素"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:47
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:48
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:63
 #, elixir-autogen, elixir-format
@@ -3778,7 +3778,7 @@ msgstr "打开个人电脑"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3836,7 +3836,7 @@ msgstr "窗口解释 DOS 和 FreeDOS , 个人电脑如何在浏览器中运行, 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:71
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:84
 #, elixir-autogen, elixir-format
@@ -3862,7 +3862,7 @@ msgstr "Ctrl+Alt+Del 是该标签页工具栏中的一个按钮,因为浏览器�
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
 #, elixir-autogen, elixir-format
@@ -4085,15 +4085,10 @@ msgstr "有人打开这台电脑时,#dsl 频道偶尔会收到通知"
 msgid "Click the console and type a command, then Enter"
 msgstr "点击控制台并输入命令,然后按回车"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:44
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's console; Esc leaves it"
 msgstr "全屏模式只显示这台 PC 的控制台;按 Esc 退出"
-
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
-#, elixir-autogen, elixir-format
-msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Delete key does"
-msgstr "在 2.11BSD 上,Ctrl+C 可停止正在运行的程序;在 Unix V5 上,则按 Delete 键"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:16
 #, elixir-autogen, elixir-format
@@ -4110,7 +4105,7 @@ msgstr "PDP-11 可在你的浏览器中直接运行 1974 年的 Unix V5 或 2.11
 msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
 msgstr "顶部的\"系统\"列表可选择 Unix V5 或 2.11BSD;这台 PC 会重新启动所选系统"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
 msgstr "控制台下方的按钮可发送 ^C、ESC 等按键,方便在手机上使用"
@@ -4120,12 +4115,12 @@ msgstr "控制台下方的按钮可发送 ^C、ESC 等按键,方便在手机上�
 msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
 msgstr "该窗口介绍了 PDP-11、它如何在你的浏览器中运行、为什么是安全的,以及入门步骤;其他标签页列出了各种游戏和工具,点击其中任意一项即可查看它的说明页:它是什么、有哪些按键、运行在哪个系统上,以及启动它的命令"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:65
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
 msgstr "Unix V5 和 2.11BSD 依据 Caldera 的许可协议和 BSD 许可协议免费提供;这些许可协议的链接可在窗口中和这台 PC 的标签页中找到"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:59
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
 msgstr "有人打开这台 PC 时,#pdp11 频道偶尔会收到通知"
@@ -4175,3 +4170,13 @@ msgstr "在手机上,电脑的整个屏幕都能显示:点按即点击,连续点
 #, elixir-autogen, elixir-format
 msgid "On a phone, buttons under the PC's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for the phone's keyboard; tap twice to open"
 msgstr "在手机上,用电脑屏幕下方的按钮来玩游戏:方向键、代表空格的 FIRE、ESC、ENTER,以及调出手机键盘的 KEYS;轻点两下即可打开"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Backspace key does, sending DEL"
+msgstr "在 2.11BSD 上,Ctrl+C 可停止程序;在 Unix V5 上,则是 Backspace 键,它会发送 DEL"
+
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "On a phone, a tap on the console opens its keyboard"
+msgstr "在手机上,点按控制台即可打开其键盘"

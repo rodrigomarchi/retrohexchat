@@ -244,13 +244,13 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "pdp11",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about twenty seconds."
+            "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about half a minute for 2.11BSD, a few seconds for Unix V5."
           )}
         </p>
         <p class="text-sm leading-relaxed">
           {dgettext(
             "pdp11",
-            "The first time, it downloads about half a megabyte; the disk is then read as it is needed."
+            "The emulator is about 100 KB; the disk is read as it is needed: about 6 MB until 2.11BSD's prompt, under 1 MB for Unix V5."
           )}
         </p>
       </.section>
@@ -298,6 +298,12 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
             <li>
               {dgettext(
                 "pdp11",
+                "On Unix V5, # rubs out the last letter typed and @ the whole line: its Backspace stops programs."
+              )}
+            </li>
+            <li>
+              {dgettext(
+                "pdp11",
                 "The buttons under the console send keys a phone has not got: ^C (Ctrl+C), ESC and the others."
               )}
             </li>
@@ -307,7 +313,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "pdp11",
-              "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Delete key. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
+              "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Backspace key, which sends DEL. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
             )}
           </p>
         </.section>

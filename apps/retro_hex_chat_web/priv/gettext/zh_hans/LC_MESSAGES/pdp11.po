@@ -51,17 +51,12 @@ msgstr "如何运作"
 msgid "In a tab of its own"
 msgstr "在单独的标签页中"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:308
-#, elixir-autogen, elixir-format
-msgid "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Delete key. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
-msgstr "在 2.11BSD 上,Ctrl+C 会停止大多数程序;在 Unix V5 上则是 Delete 键。每张说明页都会给出该程序自己的退出方式。如果电脑卡住了,点击 Restart 即可重新启动。"
-
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Open the PC, then:"
 msgstr "打开电脑,然后:"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:306
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:312
 #, elixir-autogen, elixir-format
 msgid "Stopping a program"
 msgstr "停止程序"
@@ -70,11 +65,6 @@ msgstr "停止程序"
 #, elixir-autogen, elixir-format
 msgid "The C compiler, vi, ed, bc, the manual and Unix's own source code."
 msgstr "C 编译器、vi、ed、bc、手册,以及 Unix 自己的源代码。"
-
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:245
-#, elixir-autogen, elixir-format
-msgid "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about twenty seconds."
-msgstr "电脑会在新标签页中打开,因此它运行时聊天依然流畅。它会启动你所选的系统,显示启动信息,并以 root 身份登录:大约需要二十秒。"
 
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:188
 #, elixir-autogen, elixir-format
@@ -96,7 +86,7 @@ msgstr "PDP-11/70 由 Paul Nankervis 的模拟器模拟:它的处理器、内存
 msgid "The System list"
 msgstr "System 列表"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:299
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:305
 #, elixir-autogen, elixir-format
 msgid "The buttons under the console send keys a phone has not got: ^C (Ctrl+C), ESC and the others."
 msgstr "控制台下方的按钮会发送手机上没有的按键:^C(Ctrl+C)、ESC 等。"
@@ -105,11 +95,6 @@ msgstr "控制台下方的按钮会发送手机上没有的按键:^C(Ctrl+C)、E
 #, elixir-autogen, elixir-format
 msgid "The emulator is written in JavaScript, which every modern browser runs. Nothing is installed on your computer."
 msgstr "这个模拟器用 JavaScript 编写,所有现代浏览器都能运行。你的电脑上不会安装任何东西。"
-
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:251
-#, elixir-autogen, elixir-format
-msgid "The first time, it downloads about half a megabyte; the disk is then read as it is needed."
-msgstr "第一次使用时会下载约半兆字节的数据;之后磁盘内容按需读取。"
 
 #: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:200
 #, elixir-autogen, elixir-format
@@ -163,3 +148,23 @@ msgstr "工具"
 msgctxt "pdp11-tab"
 msgid "First steps"
 msgstr "入门"
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:314
+#, elixir-autogen, elixir-format
+msgid "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Backspace key, which sends DEL. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
+msgstr "在 2.11BSD 上,Ctrl+C 可停止大多数程序;在 Unix V5 上则是 Backspace 键,它会发送 DEL。每张速查表都会给出对应程序自己的退出方式。如果 PC 卡住了,Restart 会让它重新启动。"
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:245
+#, elixir-autogen, elixir-format
+msgid "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about half a minute for 2.11BSD, a few seconds for Unix V5."
+msgstr "PC 会在新标签页中打开,因此运行时聊天仍然保持流畅。它会启动你所选的系统,显示启动信息,并以 root 身份登录你:2.11BSD 大约需要半分钟,Unix V5 只需几秒钟。"
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:251
+#, elixir-autogen, elixir-format
+msgid "The emulator is about 100 KB; the disk is read as it is needed: about 6 MB until 2.11BSD's prompt, under 1 MB for Unix V5."
+msgstr "模拟器大约 100 KB;磁盘按需读取:到 2.11BSD 的提示符前大约需要 6 MB,Unix V5 则不到 1 MB。"
+
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:299
+#, elixir-autogen, elixir-format
+msgid "On Unix V5, # rubs out the last letter typed and @ the whole line: its Backspace stops programs."
+msgstr "在 Unix V5 上,# 删除最后输入的一个字母,@ 删除整行:它的 Backspace 键会停止程序。"
