@@ -1,5 +1,5 @@
 /**
- * Director — EP73 Short, "Unix from 1974 on your phone".
+ * Director — EP73 Short, "Unix on a PDP-11, on your phone".
  *
  * Films the Short's scenes for the YouTube channel on a phone held upright
  * (DIRECTOR_FRAME=phone), laid out as a phone's browser lays a page out. Not
@@ -70,6 +70,11 @@ test.describe("EP73 Short The PDP-11 on a phone", () => {
       "placeholder",
       new RegExp(ROOM),
     );
+    // Off camera: 2.11BSD booted once, so the mirror holds its 174 MB disk
+    // before the boot is filmed.
+    const warm = await ctx.newPage();
+    await openPdp11Pc(warm, "bsd211");
+    await warm.close();
   });
 
   test.afterAll(async () => {
@@ -117,9 +122,9 @@ test.describe("EP73 Short The PDP-11 on a phone", () => {
         await page.getByTestId("pdp11-open-pc").tap();
         tab = await opened;
         await follow(tab);
-        // The boot loader, then the kernel's messages, on the console.
+        // The boot loader, then the kernel's messages, on the console; the
+        // login itself comes after the scene (the next one opens logged in).
         await cue("It logs you in as root");
-        await tab.evaluate(() => (window as any).rhcPdp11?.ready, null);
       });
     } finally {
       if (tab) await tab.close();

@@ -133,19 +133,21 @@ export async function robotsScore(page: Page): Promise<number> {
 }
 
 /**
- * Robots played until two of them crash: the player stands still (".") while
- * they close in, and teleports ("t") when standing still is refused (the game
- * will not let the player be caught by a key). A crash leaves a junk heap and
- * scores 10. `pause` is the time between turns, for a camera to follow.
+ * Robots played until two of them crash: the player waits (">", nothing for
+ * as long as it is safe) while they close in, and teleports ("t") when waiting
+ * is refused (the game will not let the player be caught by a key). A crash
+ * leaves a junk heap and scores 10. `pause` is the time between keys, for a
+ * camera to follow.
  */
 export async function crashTwoRobots(page: Page, pause = 600) {
   const start = await robotsScore(page);
-  for (let turn = 0; turn < 40; turn++) {
+  for (let turn = 0; turn < 20; turn++) {
     if ((await robotsScore(page)) > start) return;
     const before = await screenText(page);
     await page.locator("#tty0_textarea").focus();
-    await page.keyboard.type(".");
+    await page.keyboard.type(">");
     await page.waitForTimeout(pause);
+    if ((await robotsScore(page)) > start) return;
     if ((await screenText(page)) === before) {
       await page.keyboard.type("t");
       await page.waitForTimeout(pause);
