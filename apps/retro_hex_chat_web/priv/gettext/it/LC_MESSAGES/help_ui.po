@@ -500,7 +500,7 @@ msgstr "Sezioni"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:85
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:89
@@ -3526,7 +3526,7 @@ msgstr "Riempi: colora tutti i pixel adiacenti dello stesso colore"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:63
 #, elixir-autogen, elixir-format
@@ -3872,7 +3872,7 @@ msgstr "Apertura del PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3930,7 +3930,7 @@ msgstr "La finestra spiega DOS e FreeDOS, come funziona il PC nel tuo browser e 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:84
 #, elixir-autogen, elixir-format
@@ -3956,7 +3956,7 @@ msgstr "Ctrl+Alt+Del è un pulsante nella barra degli strumenti della scheda, pe
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
 #, elixir-autogen, elixir-format
@@ -4179,7 +4179,7 @@ msgstr "Quando qualcuno apre il PC, il canale #dsl lo viene a sapere, ogni tanto
 msgid "Click the console and type a command, then Enter"
 msgstr "Clicca sulla console e digita un comando, poi premi Invio"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's console; Esc leaves it"
 msgstr "Schermo intero mostra solo la console del PC; Esc per uscire"
@@ -4199,7 +4199,7 @@ msgstr "PDP-11 esegue Unix V5 del 1974 o 2.11BSD su un DEC PDP-11/70 simulato, d
 msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
 msgstr "L'elenco Sistema in alto sceglie Unix V5 o 2.11BSD; il PC lo avvia di nuovo"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
 msgstr "I pulsanti sotto la console inviano tasti come ^C ed ESC, pensati per il telefono"
@@ -4209,12 +4209,12 @@ msgstr "I pulsanti sotto la console inviano tasti come ^C ed ESC, pensati per il
 msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
 msgstr "La finestra spiega PDP-11, come funziona nel tuo browser e perché è sicuro, e i primi passi; le altre schede elencano i giochi e gli strumenti, e un clic su uno di essi mostra la sua scheda: cos'è, i suoi tasti, su quale sistema si trova e il comando che lo avvia"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
 msgstr "Unix V5 e 2.11BSD sono liberi secondo la licenza di Caldera e la licenza BSD; le licenze sono collegate dalla finestra e dalla scheda del PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
 msgstr "Quando qualcuno apre il PC, il canal #pdp11 lo viene a sapere, di tanto in tanto"
@@ -4265,12 +4265,12 @@ msgstr "Sul telefono l'intero schermo del PC ci sta tutto: tocca per cliccare, t
 msgid "On a phone, buttons under the PC's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for the phone's keyboard; tap twice to open"
 msgstr "Sul telefono, i pulsanti sotto lo schermo del PC servono per giocare: le frecce, FIRE per Spazio, ESC, ENTER e KEYS per la tastiera del telefono; tocca due volte per aprire"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Backspace key does, sending DEL"
 msgstr "Su 2.11BSD Ctrl+C ferma un programma; su Unix V5 lo fa il tasto Backspace, che invia DEL"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
 #, elixir-autogen, elixir-format
-msgid "On a phone, a tap on the console opens its keyboard"
-msgstr "Sul telefono, un tocco sulla console ne apre la tastiera"
+msgid "On a phone, a tap on the console opens its keyboard; turn the phone sideways for full-screen games"
+msgstr "Sul telefono, un tocco sulla console ne apre la tastiera; ruota il telefono in orizzontale per i giochi a schermo intero"

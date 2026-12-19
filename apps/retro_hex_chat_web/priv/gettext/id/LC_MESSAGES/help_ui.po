@@ -503,7 +503,7 @@ msgstr "Bagian"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_message_of_the_day.html.heex:98
 #: lib/retro_hex_chat_web/controllers/help_content/ui_open_tab_confirm.html.heex:32
 #: lib/retro_hex_chat_web/controllers/help_content/ui_overview.html.heex:46
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:80
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:85
 #: lib/retro_hex_chat_web/controllers/help_content/ui_pinned_window.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:104
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:89
@@ -3492,7 +3492,7 @@ msgstr "Isi: mewarnai setiap piksel bersebelahan yang berwarna sama"
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_paint.html.heex:46
 #: lib/retro_hex_chat_web/controllers/help_content/ui_hex_radio.html.heex:64
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:69
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:48
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:53
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:75
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:63
 #, elixir-autogen, elixir-format
@@ -3838,7 +3838,7 @@ msgstr "Membuka PC"
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:60
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:41
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:46
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:51
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Restart starts the PC again; click it twice to confirm"
@@ -3896,7 +3896,7 @@ msgstr "Jendela ini menjelaskan DOS dan FreeDOS, bagaimana PC berjalan di peramb
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dos_prompt.html.heex:83
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:77
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:96
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:75
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:80
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:99
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:84
 #, elixir-autogen, elixir-format
@@ -3922,7 +3922,7 @@ msgstr "Ctrl+Alt+Del adalah tombol di bilah alat tab, karena peramban menahan to
 #: lib/retro_hex_chat_web/controllers/help_content/ui_atarist.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_dsl.html.heex:58
 #: lib/retro_hex_chat_web/controllers/help_content/ui_kolibrios.html.heex:72
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:51
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:56
 #: lib/retro_hex_chat_web/controllers/help_content/ui_reactos.html.heex:78
 #: lib/retro_hex_chat_web/controllers/help_content/ui_riscos.html.heex:66
 #, elixir-autogen, elixir-format
@@ -4145,7 +4145,7 @@ msgstr "Saat seseorang membuka PC, kanal #dsl akan mendengarnya, sesekali"
 msgid "Click the console and type a command, then Enter"
 msgstr "Klik konsol lalu ketik perintah, kemudian tekan Enter"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Full screen shows only the PC's console; Esc leaves it"
 msgstr "Layar penuh hanya menampilkan konsol PC; Esc untuk keluar darinya"
@@ -4165,7 +4165,7 @@ msgstr "PDP-11 menjalankan Unix V5 dari tahun 1974 atau 2.11BSD pada DEC PDP-11/
 msgid "The System list at the top picks Unix V5 or 2.11BSD; the PC boots it again"
 msgstr "Daftar Sistem di bagian atas memilih Unix V5 atau 2.11BSD; PC akan melakukan boot ulang"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:40
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "The buttons under the console send keys such as ^C and ESC, for a phone"
 msgstr "Tombol-tombol di bawah konsol mengirim tombol seperti ^C dan ESC, untuk ponsel"
@@ -4175,12 +4175,12 @@ msgstr "Tombol-tombol di bawah konsol mengirim tombol seperti ^C dan ESC, untuk 
 msgid "The window explains the PDP-11, how it runs in your browser and why it is safe, and the first steps; its other tabs list the games and tools, and a click on one shows its sheet: what it is, its keys, which system it is on and the command that starts it"
 msgstr "Jendela ini menjelaskan PDP-11, cara kerjanya di peramban Anda dan mengapa aman, serta langkah pertama; tab lainnya mencantumkan permainan dan alat, dan satu klik pada salah satunya menampilkan lembarnya: apa itu, tombolnya, berada di sistem mana, dan perintah untuk memulainya"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:69
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "Unix V5 and 2.11BSD are free under Caldera's licence and the BSD licence; the licences are linked from the window and from the PC's tab"
 msgstr "Unix V5 dan 2.11BSD gratis di bawah lisensi Caldera dan lisensi BSD; lisensinya ditautkan dari jendela dan dari tab PC"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:63
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "When somebody opens the PC, the #pdp11 channel hears about it, once in a while"
 msgstr "Saat seseorang membuka PC, kanal #pdp11 akan diberi tahu, sesekali"
@@ -4231,12 +4231,12 @@ msgstr "Di ponsel, seluruh layar PC muat: ketuk untuk mengeklik, ketuk dua kali 
 msgid "On a phone, buttons under the PC's screen play the games: the arrows, FIRE for Space, ESC, ENTER, and KEYS for the phone's keyboard; tap twice to open"
 msgstr "Di ponsel, tombol-tombol di bawah layar PC dipakai untuk memainkan permainan: tanda panah, FIRE untuk Spasi, ESC, ENTER, dan KEYS untuk keyboard ponsel; ketuk dua kali untuk membuka"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:57
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "On 2.11BSD Ctrl+C stops a program; on Unix V5 the Backspace key does, sending DEL"
 msgstr "Di 2.11BSD, Ctrl+C menghentikan program; di Unix V5, tombol Backspace yang melakukannya, dengan mengirim DEL"
 
-#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:38
+#: lib/retro_hex_chat_web/controllers/help_content/ui_pdp11.html.heex:39
 #, elixir-autogen, elixir-format
-msgid "On a phone, a tap on the console opens its keyboard"
-msgstr "Di ponsel, ketuk konsol untuk membuka papan ketiknya"
+msgid "On a phone, a tap on the console opens its keyboard; turn the phone sideways for full-screen games"
+msgstr "Di ponsel, ketuk Konsol untuk membuka papan ketiknya; putar ponsel ke samping untuk permainan layar penuh"

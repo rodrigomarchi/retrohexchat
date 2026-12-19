@@ -125,3 +125,31 @@ export async function screenLines(page: Page): Promise<string[]> {
 function escape(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+
+/** Robots' score, as its board prints it. */
+export async function robotsScore(page: Page): Promise<number> {
+  const found = (await screenText(page)).match(/Score:\s*(\d+)/g);
+  return found ? Number(found[found.length - 1].replace(/\D/g, "")) : -1;
+}
+
+/**
+ * Robots played until two of them crash: the player stands still (".") while
+ * they close in, and teleports ("t") when standing still is refused (the game
+ * will not let the player be caught by a key). A crash leaves a junk heap and
+ * scores 10. `pause` is the time between turns, for a camera to follow.
+ */
+export async function crashTwoRobots(page: Page, pause = 600) {
+  const start = await robotsScore(page);
+  for (let turn = 0; turn < 40; turn++) {
+    if ((await robotsScore(page)) > start) return;
+    const before = await screenText(page);
+    await page.locator("#tty0_textarea").focus();
+    await page.keyboard.type(".");
+    await page.waitForTimeout(pause);
+    if ((await screenText(page)) === before) {
+      await page.keyboard.type("t");
+      await page.waitForTimeout(pause);
+    }
+  }
+  throw new Error("Robots: no two robots crashed");
+}

@@ -1,11 +1,11 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC178 [done] The PDP-11 PC boots the system its System list names and logs in as root: 2.11BSD's uname names 2.11 BSD UNIX on a pdp11, and Unix V5's date is in 1975
+ * @flow AC178 [done] The PDP-11 PC boots the system its System list names and logs in as root: 2.11BSD's uname names 2.11 BSD UNIX on a pdp11, and Unix V5's date is in 1975; Restart asks once, then boots the system again
  * @flow AC179 [done] 2.11BSD's word games answer their sheets: Adventure's lamp is taken inside the building, Zork's score is out of 560, and Star Trek starts after Enter, s, n and a password, lists its commands on ? and scans the sector on srscan; Ctrl+C brings back the shell
- * @flow AC180 [done] 2.11BSD's screen and card games answer their sheets: Robots' l steps the player right; Sail lists 32 scenarios numbered 0 to 31 and takes a ship, a name and the first broadsides; Mille Bornes wants p before a card is used; Backgammon asks for rules, instructions and a colour, then rolls on Enter; banner -w fits 80 columns; quiz runs by its full path
+ * @flow AC180 [done] 2.11BSD's screen and card games answer their sheets: Robots' l steps the player right and two robots that collide leave a junk heap and score 10; Sail lists 32 scenarios numbered 0 to 31 and takes a ship, a name and the first broadsides; Mille Bornes wants p before a card is used; Backgammon asks for rules, instructions and a colour, then rolls on Enter; banner -w fits 80 columns; quiz runs by its full path
  * @flow AC181 [done] Unix V5's keys: the Backspace key sends DEL and stops Moo (Ctrl+C does not), # rubs out a letter and @ the whole line; Cubic answers a move of three digits; ed prints lines 1 to 3
  * @flow AC182 [done] 2.11BSD's tools answer their sheets: cc compiles and runs /hello.c, bc works out 2^64, vi saves a file, man pages and quits on q, cal prints 1975
- * @flow AC183 [done] On a phone the PDP-11's keyboard types into a field of the page's own: a word sent whole, a word composed letter by letter with one taken back, and Enter all reach Unix; on Unix V5 the phone's Backspace stops a program
+ * @flow AC183 [done] On a phone held upright the PDP-11's console keeps readable letters and says to turn the phone for full-screen games; its keyboard types into a field of the page's own: a word sent whole, a word composed letter by letter with one taken back, and Enter all reach Unix; on Unix V5 the phone's Backspace stops a program
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
@@ -16,9 +16,11 @@
 import { expect, Page, test } from "@playwright/test";
 import {
   clearConsole,
+  crashTwoRobots,
   expectShell,
   openPdp11Pc,
   pressKey,
+  robotsScore,
   run,
   screenLines,
   screenText,
@@ -51,6 +53,18 @@ test("the PC boots the system it is asked for and logs in as root (AC178)", asyn
   await expect(page.locator("#system")).toHaveValue("v5");
   await run(page, "date", /1975/);
   await shot(page, "pdp11-pc-v5-date");
+
+  const restart = page.locator("#restart");
+  await restart.click();
+  await expect(restart).toContainText("Click again to restart");
+  await expect(page.locator("#system")).toHaveValue("v5");
+  await Promise.all([page.waitForEvent("load"), restart.click()]);
+  await page.waitForFunction(() => (window as any).rhcPdp11, null, {
+    timeout: 60_000,
+  });
+  await page.evaluate(() => (window as any).rhcPdp11.ready, null);
+  await expect(page.locator("#system")).toHaveValue("v5");
+  await expectShell(page);
 });
 
 test("Adventure, Zork and Star Trek answer their sheets' words (AC179)", async ({
@@ -114,6 +128,15 @@ test("Robots, Sail, Mille Bornes, Backgammon, banner and quiz answer their sheet
   await typeKeys(page, "l");
   await expect.poll(() => robotsPlayer(page)).toBe(before + 1);
   await shot(page, "pdp11-pc-robots-step");
+  // Standing still, two robots run into each other: a junk heap and 10 points.
+  await crashTwoRobots(page, 300);
+  expect(await robotsScore(page)).toBeGreaterThanOrEqual(10);
+  expect(
+    (await screenLines(page)).some(
+      (l) => l.startsWith("|") && /\*(?!:)/.test(l),
+    ),
+  ).toBe(true);
+  await shot(page, "pdp11-pc-robots-crash");
   await typeKeys(page, "q");
   await waitForText(page, "Really quit?");
   await typeKeys(page, "y");
@@ -276,6 +299,14 @@ test("on a phone the keyboard types into the page's own field (AC183)", async ({
     await openPdp11Pc(page, "bsd211");
     await page.locator("#tty0_textarea").tap();
     await expect(page.locator("#phone_keys")).toBeFocused();
+    // Held upright, the console's letters stay readable (80 columns would be ~7 px).
+    const letters = await page
+      .locator("#tty0_textarea")
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(letters).toBeGreaterThanOrEqual(11);
+    await expect(page.locator(".hint-touch")).toContainText(
+      "turn the phone sideways for full-screen games",
+    );
     await expect(page.locator("#tty0_textarea")).toHaveJSProperty(
       "readOnly",
       true,
@@ -328,7 +359,7 @@ test("on a phone the keyboard types into the page's own field (AC183)", async ({
         code: "Backspace",
         windowsVirtualKeyCode: 8,
       });
-    await waitForText(page, /\?\s*\n#/);
+    await waitForText(page, /\n#\s*$/);
     await shot(page, "pdp11-pc-phone-v5-interrupt");
   } finally {
     await ctx.close();
