@@ -25,7 +25,11 @@ and this file is the defect.
    `BROWSER=1`, since the full run never opens a browser either. Python tooling
    — any `scripts/**.py` outside the CI's own, and `mk/tooling.mk` — runs only
    the Python tests, so a report target belongs in `mk/tooling.mk`, never in the
-   Makefile, whose every edit runs everything. When `EXPLAIN=1` still says
+   Makefile, whose every edit runs everything. Pixel-art source under
+   `virtual.space/` runs `lint.css`, which rebuilds and compares what it feeds;
+   the video director, the capture runs and the e2e scripts run nothing, since
+   no CI step executes them. Served images under `priv/static` still run
+   everything: modules read them. When `EXPLAIN=1` still says
    `Fallback: full` for a diff with no Elixir in it, give the file a rule here
    rather than paying for the full run.
 3. **The tests** (`scripts/ci_test_selection.exs`), after compile, from the xref

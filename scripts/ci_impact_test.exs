@@ -65,6 +65,34 @@ defmodule CIImpactTest do
     assert "py_tests" in tools.checks
   end
 
+  test "video director and capture tooling select no check; the catalog script its own" do
+    video =
+      CIImpact.plan([
+        "e2e/director/ep01-overview.director.ts",
+        "e2e/capture/dos.capture.ts",
+        "e2e/scripts/batches.mjs"
+      ])
+
+    assert video.fallback == nil
+    assert video.checks == []
+    assert "e2e_tooling" in video.surfaces
+
+    assert CIImpact.plan(["e2e/scripts/catalog.mjs"]).checks == ["e2e_catalog"]
+  end
+
+  test "pixel-art source selects lint.css" do
+    plan =
+      CIImpact.plan(["virtual.space/characters/creator/body/a.png", "virtual.space/ui/kit.json"])
+
+    assert plan.fallback == nil
+    assert plan.checks == ["lint_css"]
+  end
+
+  test "served images still fall back to the full guard: modules read them" do
+    assert CIImpact.plan(["apps/retro_hex_chat_web/priv/static/images/dos/x.webp"]).fallback.level ==
+             :full
+  end
+
   test "the Makefile and the CI's own Python still fall back to the full guard" do
     for file <- ["Makefile", "scripts/ci_cache.py"] do
       assert CIImpact.plan([file]).fallback.level == :full, file

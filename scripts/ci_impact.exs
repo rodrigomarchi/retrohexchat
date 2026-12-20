@@ -162,6 +162,19 @@ defmodule CIImpact do
         |> add_e2e_smoke("i18n", "#{file} can affect localized browser journeys")
         |> maybe_format_for_i18n(file)
 
+      file == "e2e/scripts/catalog.mjs" ->
+        plan
+        |> surface("e2e", "#{file} builds the E2E catalog")
+        |> add("e2e_catalog", "#{file} builds the E2E catalog")
+
+      e2e_tooling?(file) ->
+        surface(plan, "e2e_tooling", "#{file} is video or capture tooling no CI check runs")
+
+      art_source?(file) ->
+        plan
+        |> surface("art", "#{file} is pixel-art source")
+        |> add("lint_css", "#{file} feeds the kits and creator lint.css rebuilds and compares")
+
       e2e_spec?(file) ->
         plan
         |> surface("e2e", "#{file} changed an E2E spec")
@@ -696,6 +709,17 @@ defmodule CIImpact do
   end
 
   defp script_test?(file), do: String.starts_with?(file, "scripts/tests/")
+
+  # The video director, the capture runs and their scripts drive a browser
+  # against a local server; neither make ci nor make ci.full runs them.
+  defp e2e_tooling?(file) do
+    String.starts_with?(file, "e2e/director/") or String.starts_with?(file, "e2e/capture/") or
+      (String.starts_with?(file, "e2e/scripts/") and not String.ends_with?(file, ".py"))
+  end
+
+  # Python under virtual.space is a tool, handled with the rest of the Python.
+  defp art_source?(file),
+    do: String.starts_with?(file, "virtual.space/") and not String.ends_with?(file, ".py")
 
   # Python runs outside mix: reports, consoles, art generators, fixtures. Its
   # tests are the Python suite; the CI's own Python is a global file instead.
