@@ -130,10 +130,10 @@ msgstr "Le message ne peut pas être vide"
 msgid "Message has already been deleted."
 msgstr "Le message a déjà été supprimé."
 
-#: lib/retro_hex_chat/chat/service.ex:112
-#: lib/retro_hex_chat/chat/service.ex:160
-#: lib/retro_hex_chat/chat/service.ex:177
-#: lib/retro_hex_chat/chat/service.ex:218
+#: lib/retro_hex_chat/chat/service.ex:113
+#: lib/retro_hex_chat/chat/service.ex:161
+#: lib/retro_hex_chat/chat/service.ex:178
+#: lib/retro_hex_chat/chat/service.ex:219
 #, elixir-autogen, elixir-format
 msgid "Message not found."
 msgstr "Message introuvable."
@@ -233,7 +233,7 @@ msgstr "Ouvrir /close la liste ignorée"
 msgid "Open/close the keyboard shortcut cheatsheet"
 msgstr "Ouvrez/close la feuille de triche raccourci clavier"
 
-#: lib/retro_hex_chat/chat/service.ex:299
+#: lib/retro_hex_chat/chat/service.ex:300
 #, elixir-autogen, elixir-format
 msgid "Original message not found."
 msgstr "Message original introuvable."
@@ -322,7 +322,7 @@ msgid "Switch to window 9"
 msgstr "Passez à la fenêtre 9"
 
 #: lib/retro_hex_chat/chat/key_bindings.ex:281
-#: lib/retro_hex_chat/chat/service.ex:241
+#: lib/retro_hex_chat/chat/service.ex:242
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "Système"
@@ -486,8 +486,8 @@ msgstr "Basculer la caméra de conférence"
 msgid "Toggle Conference Microphone"
 msgstr "Toggle Microphone de Conférence"
 
-#: lib/retro_hex_chat/channels/server.ex:1747
-#: lib/retro_hex_chat/chat/service.ex:394
+#: lib/retro_hex_chat/channels/server.ex:1846
+#: lib/retro_hex_chat/chat/service.ex:395
 #, elixir-autogen, elixir-format
 msgid "Attachment could not be attached to the message"
 msgstr "Aucune pièce jointe n'a pu être jointe au message"
@@ -602,22 +602,22 @@ msgstr "dans %{span}"
 msgid "now"
 msgstr "maintenant"
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:193
+#: lib/retro_hex_chat/chat/custom_emojis.ex:225
 #, elixir-autogen, elixir-format
 msgid "An emoji name is 2 to 32 characters: lower-case letters, digits and underscores."
 msgstr "Un nom d'émoji fait 2 à 32 caractères : minuscules, chiffres et tirets bas."
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:199
+#: lib/retro_hex_chat/chat/custom_emojis.ex:231
 #, elixir-autogen, elixir-format
 msgid "That emoji could not be saved."
 msgstr "Cet émoji n'a pas pu être enregistré."
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:190
+#: lib/retro_hex_chat/chat/custom_emojis.ex:222
 #, elixir-autogen, elixir-format
 msgid "This server already answers to that name."
 msgstr "Ce serveur répond déjà à ce nom."
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:182
+#: lib/retro_hex_chat/chat/custom_emojis.ex:214
 #, elixir-autogen, elixir-format
 msgid "This server already has %{count} emoji."
 msgstr "Ce serveur a déjà %{count} émojis."
@@ -643,7 +643,7 @@ msgstr "Cet espace privé appartient à deux autres personnes."
 msgid "Type something to say first."
 msgstr "Tapez quelque chose à dire d'abord."
 
-#: lib/retro_hex_chat/chat/service.ex:182
+#: lib/retro_hex_chat/chat/service.ex:183
 #: lib/retro_hex_chat/virtual_space/speech.ex:50
 #, elixir-autogen, elixir-format
 msgid "You are muted by an administrator"

@@ -21,8 +21,6 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers do
 
   alias __MODULE__.{ChannelState, Membership, Messages, Presence, ServerMessages}
 
-  @games_playing RetroHexChat.Topics.games_playing()
-
   # ── Messages: channel messages, PMs, typing, notices ──────
 
   def handle_info(%{event: "new_message"} = msg, socket),
@@ -133,7 +131,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers do
   # chat has already given the membership up by the time it arrives.
   def handle_info({:channel_membership_lost, _payload}, socket), do: {:halt, socket}
 
-  def handle_info({:share_cards_changed, _} = msg, socket),
+  def handle_info({:share_cards_changed, _channel, _ref} = msg, socket),
     do: ChannelState.handle_info(msg, socket)
 
   # ── Membership: join/leave, nick change, disconnect ───────
@@ -162,13 +160,13 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers do
   def handle_info({:nickserv_dropped, _} = msg, socket),
     do: Membership.handle_info(msg, socket)
 
-  def handle_info({:watchers_changed, _} = msg, socket),
-    do: Membership.handle_info(msg, socket)
-
   def handle_info({:watch_closed, _} = msg, socket),
     do: Membership.handle_info(msg, socket)
 
   def handle_info({:visitor_arrived, _} = msg, socket),
+    do: Membership.handle_info(msg, socket)
+
+  def handle_info({:visitor_left, _} = msg, socket),
     do: Membership.handle_info(msg, socket)
 
   # ── Admin: rename, role change, mute/unmute ───────────────
@@ -212,7 +210,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers do
     do: Presence.handle_info(msg, socket)
 
   # Somebody started or ended a Retro Games match; also asked for once at mount.
-  def handle_info(%{event: "presence_diff", topic: @games_playing} = msg, socket),
+  def handle_info({:games_board, _board} = msg, socket),
     do: Presence.handle_info(msg, socket)
 
   def handle_info(:refresh_games_playing = msg, socket),

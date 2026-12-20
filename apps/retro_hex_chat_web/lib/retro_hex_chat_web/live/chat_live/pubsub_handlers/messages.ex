@@ -28,7 +28,6 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
     DuplicateTracker,
     FloodProtection,
     IgnoreList,
-    Queries,
     Service,
     UnreadTracker
   }
@@ -37,6 +36,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
   alias RetroHexChatWeb.ChatLive.Components.MessageViewport
   alias RetroHexChatWeb.ChatLive.ConversationsReadModel
   alias RetroHexChatWeb.ChatLive.Helpers.Messages, as: MessageHelpers
+  alias RetroHexChatWeb.ChatLive.Helpers.NickFlags
   alias RetroHexChatWeb.ChatLive.Helpers.PM
   alias RetroHexChatWeb.ChatLive.P2PSessionEvents
   alias RetroHexChatWeb.ChatLive.StreamItem
@@ -74,7 +74,12 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
 
       timer = Process.send_after(self(), :clear_typing_indicator, 5_000)
 
-      {:halt, assign(socket, pm_typing_from: nick, pm_typing_timer: timer)}
+      {:halt,
+       assign(socket,
+         pm_typing_from: nick,
+         pm_typing_locale: NickFlags.member_locale(socket.assigns.conversation_members, nick),
+         pm_typing_timer: timer
+       )}
     else
       {:halt, socket}
     end
@@ -109,12 +114,10 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
 
   # ── Reply quote updated ─────────────────────────────────
 
-  def handle_info(
-        %{event: "reply_quote_updated", payload: %{reply_ids: reply_ids}},
-        socket
-      ) do
-    Enum.reduce(reply_ids, socket, fn reply_id, acc ->
-      case stream_item_for_reply_quote(reply_id, acc.assigns.session) do
+  # The answers travel with the news, read once where it was broadcast.
+  def handle_info(%{event: "reply_quote_updated", payload: %{rows: rows}}, socket) do
+    Enum.reduce(rows, socket, fn row, acc ->
+      case item_if_active(row, acc.assigns.session) do
         nil -> acc
         item -> MessageViewport.insert(acc, item)
       end
@@ -526,40 +529,21 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Messages do
   # being looked at, which is a question about the message rather than about the
   # broadcast: a private payload names one participant, and a conversation is
   # the pair.
-  defp stream_item_for_message_event(%{channel: _channel, id: id}, session) do
-    id |> Queries.get_message() |> stream_item_if_active(session, &channel_item/1)
-  end
-
-  defp stream_item_for_message_event(%{sender: _sender, id: id}, session) do
-    id
-    |> Queries.get_private_message()
-    |> stream_item_if_active(session, &private_item/1)
-  end
-
+  defp stream_item_for_message_event(%{row: row}, session), do: item_if_active(row, session)
   defp stream_item_for_message_event(_payload, _session), do: nil
 
-  defp stream_item_for_reply_quote(reply_id, %{active_pm: nil} = session) do
-    reply_id
-    |> Queries.get_message()
-    |> stream_item_if_active(session, &channel_item/1)
-  end
+  # A row the broadcast already read (`RetroHexChat.Chat.MessageFacts`): built
+  # here without asking the database, and only for the conversation on screen.
+  defp item_if_active(nil, _session), do: nil
 
-  defp stream_item_for_reply_quote(reply_id, session) do
-    reply_id
-    |> Queries.get_private_message()
-    |> stream_item_if_active(session, &private_item/1)
-  end
-
-  # A row rebuilt on its own still has to carry its reactions, or an edit would
-  # quietly wipe the strip under the line it edited.
-  defp channel_item(message), do: [message] |> StreamItem.from_messages() |> List.first()
-
-  defp private_item(pm), do: [pm] |> StreamItem.from_private_messages() |> List.first()
-
-  defp stream_item_if_active(nil, _session, _build), do: nil
-
-  defp stream_item_if_active(message, session, build) do
-    if MessageHelpers.in_active_conversation?(message, session), do: build.(message)
+  defp item_if_active(%{message: message} = row, session) do
+    if MessageHelpers.in_active_conversation?(message, session) do
+      message
+      |> StreamItem.from_message_like()
+      |> StreamItem.put_reactions(row.reactions)
+      |> StreamItem.put_reply_count(row.reply_count)
+      |> Map.put(:facts, row.facts)
+    end
   end
 
   # Spam protection is about people, so the system is exempt from both halves:

@@ -13,6 +13,8 @@ defmodule RetroHexChat.Chat.HelpTopics do
 
   use Gettext, backend: RetroHexChat.Gettext
 
+  alias RetroHexChat.PerLocale
+
   alias RetroHexChat.Chat.HelpTopics.{
     Bots,
     ChannelModes,
@@ -165,7 +167,17 @@ defmodule RetroHexChat.Chat.HelpTopics do
     |> Enum.sort_by(&elem(&1, 0))
   end
 
-  defp topics do
+  # The topics are code and translations, read whole by every lookup — a page
+  # of help, a See-Also list, a search: built once per language.
+  defp topics,
+    do:
+      PerLocale.fetch(
+        {__MODULE__, :topics},
+        Gettext.get_locale(RetroHexChat.Gettext),
+        &build_topics/0
+      )
+
+  defp build_topics do
     GettingStarted.topics() ++
       Commands.topics() ++
       Services.topics() ++
@@ -178,7 +190,11 @@ defmodule RetroHexChat.Chat.HelpTopics do
       KeyboardShortcuts.topics()
   end
 
-  defp topic_map, do: Map.new(topics(), &{&1.id, &1})
+  defp topic_map do
+    PerLocale.fetch({__MODULE__, :by_id}, Gettext.get_locale(RetroHexChat.Gettext), fn ->
+      Map.new(topics(), &{&1.id, &1})
+    end)
+  end
 
   defp canonical_category(name) do
     Enum.find(@categories, fn category ->

@@ -103,6 +103,40 @@ defmodule RetroHexChat.Scraper do
   end
 
   @doc """
+  Records that the pages behind `urls` were read, once, for a line that is
+  about to reach its readers — what `last_accessed_at` keeps a page alive by.
+  """
+  @spec record_access([String.t()]) :: :ok
+  def record_access(urls) do
+    urls
+    |> Enum.map(&fingerprint/1)
+    |> Enum.reject(&is_nil/1)
+    |> case do
+      [] -> :ok
+      hashes -> Store.touch_access_many(hashes)
+    end
+
+    :ok
+  end
+
+  @doc """
+  The page the archive already holds for `url`, ready to show — or `:miss`.
+
+  A reader of a line asks this and nothing more: the line's links were already
+  asked for once where it was broadcast (`RetroHexChat.Chat.MessageFacts`), so
+  every screen in the room requesting the same fetch again would only repeat a
+  write each. Reads the node cache first, the archive on a miss, and never
+  writes.
+  """
+  @spec known(String.t()) :: {:ok, ScrapedPage.t()} | :miss
+  def known(url) do
+    case lookup(url) do
+      {:ok, page} -> if Store.servable?(page), do: {:ok, page}, else: :miss
+      :miss -> :miss
+    end
+  end
+
+  @doc """
   The stored page for `url`, without ever reaching the network.
 
   Used where a request must not depend on the internet being reachable — and by
@@ -150,15 +184,20 @@ defmodule RetroHexChat.Scraper do
   could reach the network is a render path that can hang. Fingerprints with no
   stored page, or whose page has nothing worth showing, are absent from the map
   rather than present with `nil`.
-  """
-  @spec cards([String.t()]) :: %{String.t() => String.t()}
-  def cards([]), do: %{}
 
-  def cards(url_hashes) when is_list(url_hashes) do
+  `touch: false` reads without recording the read: for a line whose access
+  was already recorded where it was broadcast (`record_access/1`), so the
+  readers of a busy room do not each write it again.
+  """
+  @spec cards([String.t()], keyword()) :: %{String.t() => String.t()}
+  def cards(url_hashes, opts \\ [])
+  def cards([], _opts), do: %{}
+
+  def cards(url_hashes, opts) when is_list(url_hashes) do
     pages = Store.get_by_hashes(url_hashes)
 
     # The archive answered for these, which is what `last_accessed_at` is for.
-    Store.touch_access_many(Map.keys(pages))
+    if Keyword.get(opts, :touch, true), do: Store.touch_access_many(Map.keys(pages))
 
     pages
     |> Enum.flat_map(fn {url_hash, page} -> card_entry(url_hash, page) end)

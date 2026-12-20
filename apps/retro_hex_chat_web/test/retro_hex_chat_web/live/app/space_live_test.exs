@@ -617,6 +617,44 @@ defmodule RetroHexChatWeb.App.SpaceLiveTest do
       assert render(view) =~ other
     end
 
+    # A room behind one of the space's gates says its own list; the surface
+    # puts it beside the others it holds rather than reading every room again.
+    test "a room's news is counted without reading the space again", %{conn: conn} do
+      nickname = "Part#{uid()}" |> String.slice(0, 16)
+      channel = start_channel(nickname)
+      stop_space(channel)
+
+      {:ok, _joined} =
+        VirtualSpace.join_channel_space(channel, %{user_id: nil, nickname: nickname})
+
+      {:ok, view, _html} = conn |> chat_conn(nickname) |> live(path(channel))
+
+      :erlang.trace_pattern({VirtualSpace, :_, :_}, true, [:local])
+      on_exit(fn -> :erlang.trace_pattern({VirtualSpace, :_, :_}, false, [:local]) end)
+      :erlang.trace(view.pid, true, [:call])
+
+      send(
+        view.pid,
+        {:space_roster, %{space_id: channel, room: "office:" <> channel, participants: ["Zed"]}}
+      )
+
+      roster = :sys.get_state(view.pid).socket.assigns.roster
+      :erlang.trace(view.pid, false, [:call])
+
+      assert roster == Enum.sort([nickname, "Zed"])
+      # Putting the lists together is all that happens; nothing is read.
+      for read <- [:roster, :roster_parts, :snapshot] do
+        refute_received {:trace, _, :call, {VirtualSpace, ^read, _}}
+      end
+
+      send(
+        view.pid,
+        {:space_roster, %{space_id: channel, room: "office:" <> channel, participants: []}}
+      )
+
+      assert :sys.get_state(view.pid).socket.assigns.roster == [nickname]
+    end
+
     # Nobody has opened the space, so there is nobody in it. The members of the
     # channel it hangs off are not people standing in a room, and saying they
     # were would put a crowd at the door of an empty world.

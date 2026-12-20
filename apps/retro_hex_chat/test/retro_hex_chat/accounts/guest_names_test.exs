@@ -175,4 +175,27 @@ defmodule RetroHexChat.Accounts.GuestNamesTest do
       assert GuestNames.count(server) == 0
     end
   end
+
+  # A visitor's tab opening asks the registry once: its name and its language
+  # together.
+  describe "claim_reading/3" do
+    test "claims the name and records the language in one call" do
+      server = start_supervised!({GuestNames, name: nil}, id: :reading)
+      browser = "browser-#{System.unique_integer([:positive])}"
+
+      name = GuestNames.claim_reading(browser, "fr", server)
+
+      assert name == GuestNames.claim(browser, server)
+      assert GuestNames.locales([name], server) == %{name => "fr"}
+    end
+
+    test "records nothing for a tab with no language" do
+      server = start_supervised!({GuestNames, name: nil}, id: :reading)
+
+      name =
+        GuestNames.claim_reading("browser-#{System.unique_integer([:positive])}", nil, server)
+
+      assert GuestNames.locales([name], server) == %{}
+    end
+  end
 end

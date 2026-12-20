@@ -18,18 +18,20 @@ defmodule RetroHexChat.Channels.Server do
     Events,
     Masks,
     Membership,
+    Memberships,
     Modes,
     Mutes,
     Pins,
     Policy,
     Queries,
     Registry,
-    ScheduledEvents
+    ScheduledEvents,
+    Snapshots
   }
 
   alias RetroHexChat.Channels.Supervisor, as: ChannelSupervisor
   alias RetroHexChat.Chat
-  alias RetroHexChat.Chat.{Attachments, Content, SendOptions}
+  alias RetroHexChat.Chat.{Attachments, Content, MessageFacts, SendOptions}
   alias RetroHexChat.Locales
   alias RetroHexChat.Nickname
   alias RetroHexChat.Notifications
@@ -157,7 +159,7 @@ defmodule RetroHexChat.Channels.Server do
   @spec get_state(String.t()) :: {:ok, map()} | {:error, :not_found}
   def get_state(channel_name) do
     case Registry.lookup(channel_name) do
-      {:ok, _pid} -> {:ok, GenServer.call(via(channel_name), :get_state)}
+      {:ok, _pid} -> published_or_asked(channel_name)
       {:error, :not_found} -> {:error, :not_found}
     end
   catch
@@ -426,7 +428,10 @@ defmodule RetroHexChat.Channels.Server do
   @doc "Get the welcome message for a channel."
   @spec get_welcome(String.t()) :: {:ok, %{message: String.t(), set_by: String.t()}} | {:ok, nil}
   def get_welcome(channel_name) do
-    GenServer.call(via(channel_name), :get_welcome)
+    case get_state(channel_name) do
+      {:ok, state} -> {:ok, state.welcome_message}
+      {:error, :not_found} -> {:ok, nil}
+    end
   end
 
   @doc "Mute a user in the channel. Requires operator privilege."
@@ -482,6 +487,16 @@ defmodule RetroHexChat.Channels.Server do
     end
   catch
     :exit, _reason -> :ok
+  end
+
+  # Read from the channel's published snapshot (`Snapshots`) — never queued
+  # behind the lines the channel is writing. A channel still starting has none
+  # yet, and is asked.
+  defp published_or_asked(channel_name) do
+    case Snapshots.get(channel_name) do
+      {:ok, snapshot} -> {:ok, snapshot}
+      :none -> {:ok, GenServer.call(via(channel_name), :get_state)}
+    end
   end
 
   @doc "The channel every chat opens on — a member's first join, a visitor's first look."
@@ -586,7 +601,9 @@ defmodule RetroHexChat.Channels.Server do
       watchers: %{},
       # The watchers' names, each with how many of its tabs watch: a visitor
       # reading in several tabs is several watchers and one guest.
-      guests: %{}
+      guests: %{},
+      # What the last published snapshot was built from (`publish_snapshot/1`).
+      published: nil
     }
 
     {:ok,
@@ -626,7 +643,7 @@ defmodule RetroHexChat.Channels.Server do
       )
 
       new_state = maybe_touch_activity(new_state)
-      reply({:ok, state_to_map(new_state)}, new_state)
+      reply_with_state(new_state)
     else
       {:error, _} = err -> reply(err, state)
     end
@@ -693,7 +710,7 @@ defmodule RetroHexChat.Channels.Server do
   end
 
   def handle_call(:get_state, _from, state) do
-    reply(state_to_map(state), state)
+    reply_published(state)
   end
 
   def handle_call({:watch, pid, guest_name}, _from, state) do
@@ -702,7 +719,7 @@ defmodule RetroHexChat.Channels.Server do
         reply({:error, :not_watchable}, state)
 
       Map.has_key?(state.watchers, pid) ->
-        reply({:ok, state_to_map(state)}, state)
+        reply_with_state(state)
 
       true ->
         watcher = {Process.monitor(pid), guest_name}
@@ -713,9 +730,8 @@ defmodule RetroHexChat.Channels.Server do
             guests: add_guest(state.guests, guest_name)
         }
 
-        maybe_broadcast_watchers(state, new_state)
         maybe_broadcast_arrival(state, new_state, guest_name)
-        reply({:ok, state_to_map(new_state)}, new_state)
+        reply_with_state(new_state)
     end
   end
 
@@ -749,7 +765,13 @@ defmodule RetroHexChat.Channels.Server do
       broadcast(
         state.name,
         {:mode_changed,
-         %{channel: state.name, nickname: nickname, mode_string: mode_string, params: params}}
+         %{
+           channel: state.name,
+           nickname: nickname,
+           mode_string: mode_string,
+           params: params,
+           modes: Modes.to_string(new_state.modes)
+         }}
       )
 
       reply(:ok, new_state)
@@ -973,10 +995,6 @@ defmodule RetroHexChat.Channels.Server do
     reply(:ok, new_state)
   end
 
-  def handle_call(:get_welcome, _from, state) do
-    reply({:ok, state.welcome_message}, state)
-  end
-
   # The row may already say what language the room speaks and what it is
   # about — a Retro Games channel is written with both — so the badges come
   # from it.
@@ -1099,6 +1117,7 @@ defmodule RetroHexChat.Channels.Server do
          %{
            nickname: current_owner,
            mode_string: "+q",
+           modes: Modes.to_string(state.modes),
            params: [new_owner],
            channel: state.name
          }}
@@ -1110,6 +1129,7 @@ defmodule RetroHexChat.Channels.Server do
          %{
            nickname: current_owner,
            mode_string: "-q",
+           modes: Modes.to_string(state.modes),
            params: [current_owner],
            channel: state.name
          }}
@@ -1121,6 +1141,7 @@ defmodule RetroHexChat.Channels.Server do
          %{
            nickname: current_owner,
            mode_string: "+o",
+           modes: Modes.to_string(state.modes),
            params: [current_owner],
            channel: state.name
          }}
@@ -1217,7 +1238,7 @@ defmodule RetroHexChat.Channels.Server do
       # told again.
       SendOptions.before_broadcast(opts, id)
 
-      broadcast(state.name, %{event: "new_message", payload: payload})
+      broadcast(state.name, %{event: "new_message", payload: MessageFacts.put(payload, opts)})
       Notifications.notify_channel_message(payload)
 
       reply({:ok, id}, maybe_touch_activity(state))
@@ -1467,7 +1488,34 @@ defmodule RetroHexChat.Channels.Server do
 
   defp reply(value, state), do: {:reply, value, refresh_directory(state)}
 
+  # The state a caller gets back is the snapshot just published, not a second
+  # copy built for it.
+  defp reply_with_state(state) do
+    state = refresh_directory(state)
+    {:reply, {:ok, published(state)}, state}
+  end
+
+  defp reply_published(state) do
+    state = refresh_directory(state)
+    {:reply, published(state), state}
+  end
+
+  defp published(state) do
+    {:ok, snapshot} = Snapshots.get(state.name)
+    snapshot
+  end
+
+  @impl true
+  def terminate(_reason, state) do
+    Snapshots.delete(state.name)
+    Memberships.forget(state.name)
+    flush_broadcasts()
+    :ok
+  end
+
   defp refresh_directory(state) do
+    state = publish_snapshot(state)
+
     Directory.publish(state.name, %{
       name: state.name,
       topic: state.topic,
@@ -1482,8 +1530,40 @@ defmodule RetroHexChat.Channels.Server do
       modes: Modes.to_string(state.modes)
     })
 
+    flush_broadcasts()
     state
   end
+
+  # The snapshot is rebuilt only when something a reader sees changed. The key
+  # holds the very terms it was built from, and an unchanged field is the same
+  # term, so the comparison costs nothing for a line said in the room.
+  defp publish_snapshot(state) do
+    key =
+      {state.topic, state.topic_set_by, state.topic_set_at, state.locale, state.category,
+       state.welcome_message, state.membership, state.guests, state.modes, state.bans,
+       state.channel_mutes, state.ban_exceptions, state.invite_exceptions}
+
+    if key == state.published do
+      state
+    else
+      Snapshots.put(state.name, state_to_map(state))
+      index_membership(state.published, state)
+      %{state | published: key}
+    end
+  end
+
+  # The reverse index of who is where (`Memberships`), moved by the difference
+  # whenever the membership itself changed.
+  defp index_membership(published, state) do
+    before = if published, do: elem(published, 6), else: Membership.new()
+
+    if before != state.membership,
+      do: Memberships.change(state.name, member_keys(before), member_keys(state.membership))
+  end
+
+  defp member_keys(membership),
+    do:
+      membership |> Membership.to_list() |> MapSet.new(fn {nick, _role} -> Nickname.key(nick) end)
 
   defp via(channel_name), do: Registry.via_tuple(channel_name)
 
@@ -1504,7 +1584,7 @@ defmodule RetroHexChat.Channels.Server do
       {{ref, guest_name}, watchers} ->
         Process.demonitor(ref, [:flush])
         new_state = %{state | watchers: watchers, guests: drop_guest(state.guests, guest_name)}
-        maybe_broadcast_watchers(state, new_state)
+        maybe_broadcast_departure(state, new_state, guest_name)
         new_state
     end
   end
@@ -1515,32 +1595,23 @@ defmodule RetroHexChat.Channels.Server do
     if map_size(state.watchers) > 0 and not Modes.watchable?(state.modes) do
       Enum.each(state.watchers, fn {_pid, {ref, _name}} -> Process.demonitor(ref, [:flush]) end)
       broadcast(state.name, {:watch_closed, %{channel: state.name}})
-      new_state = %{state | watchers: %{}, guests: %{}}
-      broadcast_watchers(new_state)
-      new_state
+      Enum.each(guest_names(state), &broadcast_departure(state.name, &1))
+      %{state | watchers: %{}, guests: %{}}
     else
       state
     end
   end
 
-  defp broadcast_watchers(state) do
-    broadcast(
-      state.name,
-      {:watchers_changed,
-       %{channel: state.name, count: watcher_count(state), guests: guest_names(state)}}
-    )
-  end
-
-  # Another tab of a guest already listed, or one that is not its last, leaves
-  # the list as it was: nothing to tell the channel.
-  defp maybe_broadcast_watchers(old_state, new_state) do
-    if map_size(old_state.guests) != map_size(new_state.guests),
-      do: broadcast_watchers(new_state)
-  end
-
+  # The room hears about one visitor at a time, as it hears about members
+  # (`:user_joined`/`:user_left`): each screen adds or drops that one row. The
+  # whole list goes out only in `state_to_map/1`, to the one who asked: sent
+  # to everybody with every arrival, a burst of N visitors would redraw N² rows
+  # on the screens of the room's own readers.
+  #
   # A visitor arrives with their first tab; another tab of a guest already
-  # here is the same person. The room's bots greet arrivals — a watcher never
-  # joins, so this is the only way they learn a visitor is reading.
+  # here is the same person, and only the last tab closing is a departure. The
+  # room's bots greet arrivals — a watcher never joins, so this is the only way
+  # they learn a visitor is reading.
   defp maybe_broadcast_arrival(old_state, new_state, guest_name) do
     if map_size(new_state.guests) > map_size(old_state.guests),
       do:
@@ -1549,6 +1620,14 @@ defmodule RetroHexChat.Channels.Server do
           {:visitor_arrived, %{channel: new_state.name, nickname: guest_name}}
         )
   end
+
+  defp maybe_broadcast_departure(old_state, new_state, guest_name) do
+    if map_size(new_state.guests) < map_size(old_state.guests),
+      do: broadcast_departure(new_state.name, guest_name)
+  end
+
+  defp broadcast_departure(channel_name, guest_name),
+    do: broadcast(channel_name, {:visitor_left, %{channel: channel_name, nickname: guest_name}})
 
   defp add_guest(guests, guest_name) do
     Map.update(guests, Nickname.key(guest_name), {guest_name, 1}, fn {name, tabs} ->
@@ -1575,7 +1654,25 @@ defmodule RetroHexChat.Channels.Server do
 
   defp watcher_count(state), do: map_size(state.guests)
 
+  # What a callback tells the room is said after it publishes the state it
+  # left (`publish_snapshot/1`), so a reader acting on the news reads the state
+  # that made it. The callback's broadcasts keep their order and all go out
+  # before its reply.
   defp broadcast(channel_name, message) do
+    Process.put(:pending_broadcasts, [
+      {channel_name, message} | Process.get(:pending_broadcasts, [])
+    ])
+
+    :ok
+  end
+
+  defp flush_broadcasts do
+    pending = Process.get(:pending_broadcasts, [])
+    Process.put(:pending_broadcasts, [])
+    pending |> Enum.reverse() |> Enum.each(fn {name, message} -> deliver(name, message) end)
+  end
+
+  defp deliver(channel_name, message) do
     {event, metadata} = broadcast_observability(channel_name, message)
 
     Observability.span(event, metadata, fn ->

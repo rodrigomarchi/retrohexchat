@@ -434,23 +434,40 @@ defmodule RetroHexChat.VirtualSpace do
   actually there.
   """
   @spec roster(String.t()) :: [String.t()]
-  def roster(space_id) do
+  def roster(space_id), do: space_id |> roster_parts() |> union()
+
+  @doc """
+  The roster of a space room by room — the space itself and each room behind
+  its gates, since somebody in one of those is in the space — so a reader that
+  follows the roster topic can put one room's news beside the others
+  (`union/1`) instead of reading every room again. Each room's list is the one
+  it published (`VirtualSpace.Rosters`), not a question put to it.
+  """
+  @spec roster_parts(String.t()) :: %{String.t() => [String.t()]}
+  def roster_parts(space_id) do
     case space_kind(space_id) do
-      :direct_message -> with_construct(space_id, nicknames(direct_message_snapshot(space_id)))
-      :channel -> with_construct(space_id, nicknames(snapshot(space_id)))
-      :construct -> nicknames(snapshot(space_id))
+      :direct_message ->
+        space_id
+        |> construct_parts()
+        |> Map.put(space_id, ChannelSpaceServer.direct_message_roster(space_id))
+
+      :channel ->
+        space_id |> construct_parts() |> Map.put(space_id, ChannelSpaceServer.roster(space_id))
+
+      :construct ->
+        %{space_id => ChannelSpaceServer.roster(space_id)}
     end
   end
 
-  # Somebody in a room behind one of a space's gates is in the space: it is a
-  # room of it.
-  defp with_construct(space_id, nicknames) do
-    inside =
-      Enum.flat_map(Construct.kinds(), fn kind ->
-        space_id |> Construct.space_id(kind) |> snapshot() |> nicknames()
-      end)
+  @doc "Everybody in a space whose rooms' rosters are `parts`, once each, sorted."
+  @spec union(%{String.t() => [String.t()]}) :: [String.t()]
+  def union(parts), do: parts |> Map.values() |> List.flatten() |> Enum.uniq() |> Enum.sort()
 
-    Enum.sort(Enum.uniq(nicknames ++ inside))
+  defp construct_parts(space_id) do
+    Map.new(Construct.kinds(), fn kind ->
+      room = Construct.space_id(space_id, kind)
+      {room, ChannelSpaceServer.roster(room)}
+    end)
   end
 
   @doc """
@@ -529,12 +546,6 @@ defmodule RetroHexChat.VirtualSpace do
   @doc "How many distinct people passed through one gathering."
   @spec session_visitors(Session.t()) :: non_neg_integer()
   def session_visitors(%Session{id: id}), do: SessionRecorder.count_visitors(id)
-
-  defp nicknames({:ok, %{participants: participants}}) do
-    participants |> Elixir.Map.values() |> Enum.map(& &1.nickname) |> Enum.sort()
-  end
-
-  defp nicknames(_absent), do: []
 
   @spec get_map(String.t()) :: {:ok, map()} | {:error, :unknown_map}
   defdelegate get_map(map_id), to: SpaceMap, as: :get

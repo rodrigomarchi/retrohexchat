@@ -9,6 +9,7 @@ defmodule RetroHexChatWeb.LiveMatchPages do
 
   alias Ecto.Adapters.SQL.Sandbox
   alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Games.Board
   alias RetroHexChat.Repo
 
   @doc "Each of `nicknames` plays `game_id` over the session `token`."
@@ -34,6 +35,9 @@ defmodule RetroHexChatWeb.LiveMatchPages do
       on_exit(fn -> Process.exit(pid, :kill) end)
     end
 
+    # The board works the change out a moment later for everybody; a test
+    # reading it straight away asks for it now.
+    Board.refresh()
     :ok
   end
 end

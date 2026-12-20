@@ -81,6 +81,20 @@ defmodule RetroHexChat.Chat.CustomEmojisTest do
     end
   end
 
+  # Asked once per line drawn, to decide whether there is anything to look
+  # for: the table's size, never the table read and sorted.
+  describe "count/0" do
+    test "is how many the server has", ctx do
+      assert CustomEmojis.count() == 0
+
+      {:ok, _} = CustomEmojis.add("shrug", uploaded_file().id, ctx.admin)
+      {:ok, _} = CustomEmojis.add("wave", uploaded_file("wave.png").id, ctx.admin)
+
+      assert CustomEmojis.count() == 2
+      assert CustomEmojis.count() == length(CustomEmojis.all())
+    end
+  end
+
   describe "the cache" do
     # Read on the render path of every message, so it is ETS rather than a
     # query — and the write has to reach it or the picker offers something the

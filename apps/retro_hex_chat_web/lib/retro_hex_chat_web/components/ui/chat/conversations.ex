@@ -303,7 +303,8 @@ defmodule RetroHexChatWeb.Components.UI.Conversations do
 
     assigns =
       assign(assigns,
-        channel_rows: channel_rows,
+        channel_rows: Enum.map(channel_rows, &channel_row_state(&1, assigns)),
+        pm_rows: assigns.pm_conversations |> Enum.uniq() |> Enum.map(&pm_row(&1, assigns)),
         has_conversations_content: has_conversations_content?(assigns),
         channel_count: length(assigns.channels),
         pm_count: length(assigns.pm_conversations),
@@ -398,25 +399,29 @@ defmodule RetroHexChatWeb.Components.UI.Conversations do
             on_toggle={@on_toggle_section}
             testid="conversations-section-channels"
           >
+            <%!-- Each row reads only its own state, built whole beforehand:
+                  a count, an unread mark or an activity that moves one room
+                  redraws that room's row, not every row in the list. --%>
             <.channel_item
               :for={row <- @channel_rows}
+              :key={row.name}
               name={row.name}
               joined={row.joined}
               pinned={row.pinned}
               has_key={row.has_key}
-              active={row.name == @active_channel}
-              unread={member?(@unread_channels, row.name)}
-              unread_count={unread_count(@unread_counts, row.name)}
-              mention_count={unread_count(@mention_counts, row.name)}
-              highlight={member?(@highlight_channels, row.name) or member?(@flash_channels, row.name)}
-              flash={member?(@flash_channels, row.name)}
-              muted={member?(@muted_channels, row.name)}
-              disconnected={member?(@disconnected_channels, row.name)}
-              group_call_active={member?(@group_call_channels, row.name)}
-              group_call_summary={Map.get(@group_call_summaries || %{}, row.name)}
-              user_count={Map.get(@channel_user_counts || %{}, row.name)}
-              locale={Map.get(@channel_locales, row.name)}
-              category={Map.get(@channel_categories, row.name)}
+              active={row.active}
+              unread={row.unread}
+              unread_count={row.unread_count}
+              mention_count={row.mention_count}
+              highlight={row.highlight}
+              flash={row.flash}
+              muted={row.muted}
+              disconnected={row.disconnected}
+              group_call_active={row.group_call_active}
+              group_call_summary={row.group_call_summary}
+              user_count={row.user_count}
+              locale={row.locale}
+              category={row.category}
               on_click={@on_channel_click}
             />
           </.conversation_section>
@@ -432,19 +437,20 @@ defmodule RetroHexChatWeb.Components.UI.Conversations do
             testid="conversations-section-pms"
           >
             <.pm_item
-              :for={pm <- @pm_conversations}
-              nick={pm}
-              active={pm == @active_pm}
-              open_tab={member?(@open_pm_tabs, pm)}
-              unread={member?(@unread_pms, pm)}
-              highlight={member?(@highlight_channels, "pm:#{pm}")}
-              unread_count={unread_count(@unread_counts, "pm:#{pm}")}
-              mention_count={unread_count(@mention_counts, "pm:#{pm}")}
-              flash={member?(@flash_channels, "pm:#{pm}")}
-              muted={member?(@muted_channels, "pm:#{pm}")}
-              nick_color={nick_color(assigns, pm)}
-              locale={Map.get(@pm_locales, pm)}
-              p2p_session={p2p_session_for_pm(assigns, pm)}
+              :for={pm <- @pm_rows}
+              :key={pm.nick}
+              nick={pm.nick}
+              active={pm.active}
+              open_tab={pm.open_tab}
+              unread={pm.unread}
+              highlight={pm.highlight}
+              unread_count={pm.unread_count}
+              mention_count={pm.mention_count}
+              flash={pm.flash}
+              muted={pm.muted}
+              nick_color={pm.nick_color}
+              locale={pm.locale}
+              p2p_session={pm.p2p_session}
               on_click={@on_pm_click}
             />
 
@@ -1018,6 +1024,48 @@ defmodule RetroHexChatWeb.Components.UI.Conversations do
   # in wins the spelling, because that is the one the server just used; the
   # auto-join list only contributes the rooms you are not in yet, in the order
   # it would join them.
+  # A channel row with everything it draws, read from the sidebar's maps once.
+  defp channel_row_state(row, assigns) do
+    name = row.name
+    flash = member?(assigns.flash_channels, name)
+
+    Map.merge(row, %{
+      active: name == assigns.active_channel,
+      unread: member?(assigns.unread_channels, name),
+      unread_count: unread_count(assigns.unread_counts, name),
+      mention_count: unread_count(assigns.mention_counts, name),
+      highlight: member?(assigns.highlight_channels, name) or flash,
+      flash: flash,
+      muted: member?(assigns.muted_channels, name),
+      disconnected: member?(assigns.disconnected_channels, name),
+      group_call_active: member?(assigns.group_call_channels, name),
+      group_call_summary: Map.get(assigns.group_call_summaries || %{}, name),
+      user_count: Map.get(assigns.channel_user_counts || %{}, name),
+      locale: Map.get(assigns.channel_locales, name),
+      category: Map.get(assigns.channel_categories, name)
+    })
+  end
+
+  # A private conversation's row, built the same way.
+  defp pm_row(pm, assigns) do
+    key = "pm:#{pm}"
+
+    %{
+      nick: pm,
+      active: pm == assigns.active_pm,
+      open_tab: member?(assigns.open_pm_tabs, pm),
+      unread: member?(assigns.unread_pms, pm),
+      highlight: member?(assigns.highlight_channels, key),
+      unread_count: unread_count(assigns.unread_counts, key),
+      mention_count: unread_count(assigns.mention_counts, key),
+      flash: member?(assigns.flash_channels, key),
+      muted: member?(assigns.muted_channels, key),
+      nick_color: nick_color(assigns, pm),
+      locale: Map.get(assigns.pm_locales, pm),
+      p2p_session: p2p_session_for_pm(assigns, pm)
+    }
+  end
+
   defp channel_rows(assigns) do
     pinned = autojoin_index(assigns.autojoin_entries)
     joined_keys = MapSet.new(assigns.channels, &String.downcase/1)
@@ -1057,7 +1105,9 @@ defmodule RetroHexChatWeb.Components.UI.Conversations do
         }
       end)
 
-    open_rows ++ saved_rows
+    # One row per room: the rows are keyed by name, and two rows with one name
+    # would be two doors to the same room.
+    Enum.uniq_by(open_rows ++ saved_rows, &to_key(&1.name))
   end
 
   defp autojoin_index(entries) do

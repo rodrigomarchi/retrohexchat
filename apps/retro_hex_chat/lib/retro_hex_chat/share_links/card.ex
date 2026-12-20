@@ -224,11 +224,20 @@ defmodule RetroHexChat.ShareLinks.Card do
   # name when a stranger could have listed it anyway. A channel that is neither
   # running nor registered is gone, and a card says so rather than drawing a
   # blank where a room used to be.
+  # One read of the room answers all three: whether it may be named, how many
+  # are in it, and its name. A registered room with no process is asked of
+  # its row, through `Liveness`, and has nobody in it.
   defp room_state("channel", %{"channel" => name}) when is_binary(name) and name != "" do
-    if Liveness.live?("channel", %{"channel" => name}) do
-      %{state: :live, count: member_count(name), channel_name: nameable(name)}
-    else
-      %{state: :ended, reason: :over}
+    case Server.get_state(name) do
+      {:ok, state} ->
+        if Visibility.nameable_state?(state),
+          do: %{state: :live, count: state.member_count, channel_name: name},
+          else: %{state: :ended, reason: :over}
+
+      {:error, :not_found} ->
+        if Liveness.live?("channel", %{"channel" => name}),
+          do: %{state: :live, count: 0, channel_name: name},
+          else: %{state: :ended, reason: :over}
     end
   end
 
@@ -347,13 +356,6 @@ defmodule RetroHexChat.ShareLinks.Card do
 
   defp terminal_room?(%{status: status}) when is_binary(status), do: Room.terminal?(status)
   defp terminal_room?(_room), do: false
-
-  defp member_count(name) do
-    case Server.get_state(name) do
-      {:ok, %{members: members}} -> map_size(Map.new(members))
-      _not_running -> 0
-    end
-  end
 
   defp participant_nicks(summary) do
     summary

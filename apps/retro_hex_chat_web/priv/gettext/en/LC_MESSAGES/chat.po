@@ -91,12 +91,12 @@ msgstr "  /ns info [nickname]       — Look up registration info"
 msgid "  /ns register <password>   — Register your current nickname"
 msgstr "  /ns register <password>   — Register your current nickname"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:237
 #, elixir-autogen, elixir-format
 msgid "  Registered: no"
 msgstr "  Registered: no"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:234
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:235
 #, elixir-autogen, elixir-format
 msgid "  Registered: yes (%{status})"
 msgstr "  Registered: yes (%{status})"
@@ -169,7 +169,7 @@ msgstr[1] "%{count} users"
 msgid "%{field}: %{errors}"
 msgstr "%{field}: %{errors}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:487
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:486
 #, elixir-autogen, elixir-format
 msgid "%{message} (%{reason})"
 msgstr "%{message} (%{reason})"
@@ -179,7 +179,7 @@ msgstr "%{message} (%{reason})"
 msgid "%{nickname} already has a custom color"
 msgstr "%{nickname} already has a custom color"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:278
 #, elixir-autogen, elixir-format
 msgid "%{nickname} changed the topic to: %{topic}"
 msgstr "%{nickname} changed the topic to: %{topic}"
@@ -189,12 +189,12 @@ msgstr "%{nickname} changed the topic to: %{topic}"
 msgid "%{nickname} has joined the channel"
 msgstr "%{nickname} has joined the channel"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:82
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:84
 #, elixir-autogen, elixir-format
 msgid "%{nickname} has left"
 msgstr "%{nickname} has left"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:80
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:82
 #, elixir-autogen, elixir-format
 msgid "%{nickname} has left (%{reason})"
 msgstr "%{nickname} has left (%{reason})"
@@ -216,7 +216,7 @@ msgstr "%{nickname} is already in your contacts"
 msgid "%{nickname} is already in your notify list"
 msgstr "%{nickname} is already in your notify list"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:499
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:502
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is away: %{message}"
 msgstr "%{nickname} is away: %{message}"
@@ -240,33 +240,33 @@ msgstr "%{nickname} is not in your ignore list"
 msgid "%{nickname} is not in your notify list"
 msgstr "%{nickname} is not in your notify list"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:37
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:51
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:36
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:50
 #, elixir-autogen, elixir-format
 msgid "%{nickname} sets mode %{mode}"
 msgstr "%{nickname} sets mode %{mode}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:126
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:128
 #, elixir-autogen, elixir-format
 msgid "%{old_nick} is now known as %{new_nick}"
 msgstr "%{old_nick} is now known as %{new_nick}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:144
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{operator} added ban exception for %{nickname} in %{channel}"
 msgstr "%{operator} added ban exception for %{nickname} in %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:180
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:179
 #, elixir-autogen, elixir-format
 msgid "%{operator} added invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} added invite exception for %{nickname} in %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:162
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:161
 #, elixir-autogen, elixir-format
 msgid "%{operator} removed ban exception for %{nickname} in %{channel}"
 msgstr "%{operator} removed ban exception for %{nickname} in %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:198
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:197
 #, elixir-autogen, elixir-format
 msgid "%{operator} removed invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} removed invite exception for %{nickname} in %{channel}"
@@ -276,29 +276,29 @@ msgstr "%{operator} removed invite exception for %{nickname} in %{channel}"
 msgid "%{syntax} - %{description}"
 msgstr "%{syntax} - %{description}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:368
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:367
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:208
 #, elixir-autogen, elixir-format
 msgid "%{target} has been muted in %{channel}."
 msgstr "%{target} has been muted in %{channel}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:383
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:382
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:224
 #, elixir-autogen, elixir-format
 msgid "%{target} has been unmuted in %{channel}."
 msgstr "%{target} has been unmuted in %{channel}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:112
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:111
 #, elixir-autogen, elixir-format
 msgid "%{target} was banned by %{operator}"
 msgstr "%{target} was banned by %{operator}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:73
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:72
 #, elixir-autogen, elixir-format
 msgid "%{target} was kicked by %{operator}"
 msgstr "%{target} was kicked by %{operator}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:125
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:124
 #, elixir-autogen, elixir-format
 msgid "%{target} was unbanned by %{operator}"
 msgstr "%{target} was unbanned by %{operator}"
@@ -318,22 +318,22 @@ msgstr "(edited)"
 msgid "* %{channel} is not invite-only — anyone can join"
 msgstr "* %{channel} is not invite-only — anyone can join"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:263
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:235
 #, elixir-autogen, elixir-format
 msgid "* %{inviter} has invited you to %{channel}"
 msgstr "* %{inviter} has invited you to %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:106
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:105
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has gone offline"
 msgstr "* %{nickname} has gone offline"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:410
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:409
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has knocked on %{channel}"
 msgstr "* %{nickname} has knocked on %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:404
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:403
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has knocked on %{channel} (%{message})"
 msgstr "* %{nickname} has knocked on %{channel} (%{message})"
@@ -362,7 +362,7 @@ msgid "* %{nickname} is no longer ignored (timer expired)"
 msgstr "* %{nickname} is no longer ignored (timer expired)"
 
 #: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:300
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:935
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:942
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now ignored"
 msgstr "* %{nickname} is now ignored"
@@ -373,7 +373,7 @@ msgstr "* %{nickname} is now ignored"
 msgid "* %{nickname} is now ignored (%{type})"
 msgstr "* %{nickname} is now ignored (%{type})"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:105
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:104
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now online"
 msgstr "* %{nickname} is now online"
@@ -488,7 +488,7 @@ msgstr "* Inviting %{target} to %{channel}"
 msgid "* Moved command from position %{from} to %{to}"
 msgstr "* Moved command from position %{from} to %{to}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:321
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:322
 #, elixir-autogen, elixir-format
 msgid "* New activity"
 msgstr "* New activity"
@@ -533,7 +533,7 @@ msgstr "* Removed %{channel} from auto-join list"
 msgid "* Removed command at position %{position}"
 msgstr "* Removed command at position %{position}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:509
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:512
 #, elixir-autogen, elixir-format
 msgid "* Sent away auto-reply to %{sender}"
 msgstr "* Sent away auto-reply to %{sender}"
@@ -563,8 +563,8 @@ msgstr "* Timer '%{name}' stopped"
 msgid "* Timer '%{name}' target window is no longer available"
 msgstr "* Timer '%{name}' target window is no longer available"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:406
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:410
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:479
 #, elixir-autogen, elixir-format
 msgid "* User '%{target}' not found"
 msgstr "* User '%{target}' not found"
@@ -574,7 +574,7 @@ msgstr "* User '%{target}' not found"
 msgid "* You are not a channel operator"
 msgstr "* You are not a channel operator"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:212
 #, elixir-autogen, elixir-format
 msgid "* You have been invited to %{channel} by %{inviter} (auto-joined)"
 msgstr "* You have been invited to %{channel} by %{inviter} (auto-joined)"
@@ -584,12 +584,12 @@ msgstr "* You have been invited to %{channel} by %{inviter} (auto-joined)"
 msgid "* Your bio: %{bio}"
 msgstr "* Your bio: %{bio}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:141
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:143
 #, elixir-autogen, elixir-format
 msgid "* Your notify list buddy %{old_nick} is now known as %{new_nick}"
 msgstr "* Your notify list buddy %{old_nick} is now known as %{new_nick}"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:370
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:371
 #, elixir-autogen, elixir-format
 msgid "/join #channel to get started"
 msgstr "/join #channel to get started"
@@ -628,7 +628,7 @@ msgid "Added %{nickname} to notify list"
 msgstr "Added %{nickname} to notify list"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:142
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:287
 #, elixir-autogen, elixir-format
 msgid "Address Book"
 msgstr "Address Book"
@@ -711,12 +711,12 @@ msgstr ""
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:145
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:113
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:265
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:503
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:505
 #: lib/retro_hex_chat_web/live/chat_live/away_events.ex:33
 #: lib/retro_hex_chat_web/live/chat_live/components/hover_card.ex:117
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:160
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:139
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:440
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:143
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:448
 #, elixir-autogen, elixir-format
 msgid "Away"
 msgstr "Away"
@@ -727,13 +727,13 @@ msgstr "Away"
 msgid "Ban"
 msgstr "Ban"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:728
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:766
 #, elixir-autogen, elixir-format
 msgid "Ban error: %{message}"
 msgstr "Ban error: %{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:731
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:740
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:769
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:778
 #, elixir-autogen, elixir-format
 msgid "Ban exception error: %{message}"
 msgstr "Ban exception error: %{message}"
@@ -754,7 +754,7 @@ msgid "Bold (Ctrl+Shift+B)"
 msgstr "Bold (Ctrl+Shift+B)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:261
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:449
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:573
 #, elixir-autogen, elixir-format
 msgid "Bot"
 msgstr "Bot"
@@ -775,13 +775,13 @@ msgstr "Bot management is restricted to server administrators."
 msgid "Brown"
 msgstr "Brown"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:549
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:555
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:57
 #, elixir-autogen, elixir-format
 msgid "Browse All Channels..."
 msgstr "Browse All Channels..."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:380
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:381
 #, elixir-autogen, elixir-format
 msgid "Browse channels"
 msgstr "Browse channels"
@@ -792,8 +792,8 @@ msgid "Browser"
 msgstr "Browser"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:79
-#: lib/retro_hex_chat_web/live/app/space_live.ex:239
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:551
+#: lib/retro_hex_chat_web/live/app/space_live.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:560
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Cancel"
@@ -836,28 +836,28 @@ msgstr "Case sensitive"
 msgid "ChanServ manages channel registration and access control."
 msgstr "ChanServ manages channel registration and access control."
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:675
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:680
 #, elixir-autogen, elixir-format
 msgid "Changing nickname"
 msgstr "Changing nickname"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:317
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:327
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:316
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:326
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} has been deleted by %{admin}."
 msgstr "Channel %{channel} has been deleted by %{admin}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:340
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:339
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} history from %{from} was purged by %{admin}."
 msgstr "Channel %{channel} history from %{from} was purged by %{admin}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:346
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:345
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} history was purged by %{admin}."
 msgstr "Channel %{channel} history was purged by %{admin}."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:595
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:612
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} not found"
 msgstr "Channel %{channel} not found"
@@ -878,18 +878,18 @@ msgstr "Channel Settings"
 msgid "Channel filter must start with #"
 msgstr "Channel filter must start with #"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:413
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:430
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:242
 #, elixir-autogen, elixir-format
 msgid "Channel ownership transferred to %{target}."
 msgstr "Channel ownership transferred to %{target}."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:344
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:393
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:345
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:394
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:202
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:138
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:198
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:469
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:477
 #, elixir-autogen, elixir-format
 msgid "Channels"
 msgstr "Channels"
@@ -978,8 +978,8 @@ msgstr "Connection Lost"
 msgid "Connection failed"
 msgstr "Connection failed"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:391
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:453
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:460
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:452
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
 msgstr "Connection lost"
@@ -1000,7 +1000,7 @@ msgid "Contact list is full (max 100 entries)"
 msgstr "Contact list is full (max 100 entries)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:82
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:337
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:338
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:54
 #, elixir-autogen, elixir-format
 msgid "Conversations"
@@ -1049,7 +1049,7 @@ msgid "Delete"
 msgstr "Delete"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:153
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:659
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:665
 #, elixir-autogen, elixir-format
 msgid "Disconnected"
 msgstr "Disconnected"
@@ -1189,7 +1189,7 @@ msgid "Grey"
 msgstr "Grey"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:253
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:447
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:571
 #, elixir-autogen, elixir-format
 msgid "Half-Op"
 msgstr "Half-Op"
@@ -1241,7 +1241,7 @@ msgstr "Ignore list is full (max 100 entries)"
 msgid "Ignored"
 msgstr "Ignored"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:657
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:662
 #, elixir-autogen, elixir-format
 msgid "Incorrect password"
 msgstr "Incorrect password"
@@ -1309,8 +1309,8 @@ msgstr "Invalid regex"
 msgid "Invalid trigger event"
 msgstr "Invalid trigger event"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:734
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:743
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:772
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:781
 #, elixir-autogen, elixir-format
 msgid "Invite exception error: %{message}"
 msgstr "Invite exception error: %{message}"
@@ -1325,7 +1325,7 @@ msgstr "Italic (Ctrl+Shift+Y)"
 msgid "Item not found"
 msgstr "Item not found"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:857
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:863
 #, elixir-autogen, elixir-format
 msgid "Join %{channel}"
 msgstr "Join %{channel}"
@@ -1363,9 +1363,9 @@ msgid "Leave Channel"
 msgstr "Leave Channel"
 
 #: lib/retro_hex_chat_web/live/chat_live/command_dispatch.ex:495
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:594
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:603
 #: lib/retro_hex_chat_web/live/chat_live/menu_toolbar_events.ex:93
-#: lib/retro_hex_chat_web/live/desktop_live.ex:401
+#: lib/retro_hex_chat_web/live/desktop_live.ex:413
 #, elixir-autogen, elixir-format
 msgid "Leaving"
 msgstr "Leaving"
@@ -1406,13 +1406,13 @@ msgstr "Maximum 10 auto-respond rules"
 msgid "Menu is full (max 10 items per type)"
 msgstr "Menu is full (max 10 items per type)"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:236
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:241
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:243
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:248
 #, elixir-autogen, elixir-format
 msgid "Message to %{target} — / for commands"
 msgstr "Message to %{target} — / for commands"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:846
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:884
 #, elixir-autogen, elixir-format
 msgid "Mode error: %{message}"
 msgstr "Mode error: %{message}"
@@ -1457,7 +1457,7 @@ msgstr "Navy"
 msgid "Next"
 msgstr "Next"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1190
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1199
 #, elixir-autogen, elixir-format
 msgid "Next: %{parameter}"
 msgstr "Next: %{parameter}"
@@ -1480,12 +1480,12 @@ msgstr ""
 "NickServ protects your nickname with a password so nobody else can use it."
 
 #: lib/retro_hex_chat_web/live/chat_live/command_dispatch.ex:416
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:637
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:642
 #, elixir-autogen, elixir-format
 msgid "Nickname %{nickname} is already in use"
 msgstr "Nickname %{nickname} is already in use"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:345
+#: lib/retro_hex_chat_web/live/app/space_live.ex:346
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:156
 #, elixir-autogen, elixir-format
 msgid "No"
@@ -1496,7 +1496,7 @@ msgstr "No"
 msgid "No auto-respond rules configured."
 msgstr "No auto-respond rules configured."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:369
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:370
 #, elixir-autogen, elixir-format
 msgid "No channels"
 msgstr "No channels"
@@ -1574,7 +1574,7 @@ msgid "Open in Help Topics"
 msgstr "Open in Help Topics"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:249
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:446
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:570
 #, elixir-autogen, elixir-format
 msgid "Operator"
 msgstr "Operator"
@@ -1585,7 +1585,7 @@ msgid "Orange"
 msgstr "Orange"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:245
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:445
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:569
 #, elixir-autogen, elixir-format
 msgid "Owner"
 msgstr "Owner"
@@ -1699,7 +1699,7 @@ msgstr "Removed custom color for %{nickname}"
 msgid "Reply"
 msgstr "Reply"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:259
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:263
 #, elixir-autogen, elixir-format
 msgid "Reply parent message is not currently loaded. Scroll up to load older history, then try again."
 msgstr ""
@@ -1721,7 +1721,7 @@ msgstr "Replying to %{author}"
 msgid "Reset (Ctrl+Shift+X)"
 msgstr "Reset (Ctrl+Shift+X)"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:364
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:353
 #, elixir-autogen
 msgid "RetroHexChat"
 msgstr "RetroHexChat"
@@ -1849,7 +1849,7 @@ msgstr "Symbols"
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:98
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:134
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:159
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:536
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:544
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "System"
@@ -1894,7 +1894,7 @@ msgstr "Timer '%{name}' not found"
 msgid "Tip: Go to Help > Help Topics for the full documentation."
 msgstr "Tip: Go to Help > Help Topics for the full documentation."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:326
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:343
 #, elixir-autogen, elixir-format
 msgid "Topic error: %{message}"
 msgstr "Topic error: %{message}"
@@ -1924,8 +1924,8 @@ msgstr "Type /help chanserv or /help channel-permissions for full details."
 msgid "Type /help nickserv for full details."
 msgstr "Type /help nickserv for full details."
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:233
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:246
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:240
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:253
 #, elixir-autogen, elixir-format
 msgid "Type a command — / for list"
 msgstr "Type a command — / for list"
@@ -1940,7 +1940,7 @@ msgstr "Type a message..."
 msgid "URL saved to URL Catcher"
 msgstr "URL saved to URL Catcher"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:737
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:775
 #, elixir-autogen, elixir-format
 msgid "Unban error: %{message}"
 msgstr "Unban error: %{message}"
@@ -1957,10 +1957,10 @@ msgid "Unignore"
 msgstr "Unignore"
 
 #: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:584
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:176
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:185
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:190
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:195
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:180
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:189
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:194
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:199
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "Unknown"
@@ -2009,7 +2009,7 @@ msgid "User not registered"
 msgstr "User not registered"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:257
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:448
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:572
 #, elixir-autogen, elixir-format
 msgid "Voiced"
 msgstr "Voiced"
@@ -2063,7 +2063,7 @@ msgstr "Yellow"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:17
-#: lib/retro_hex_chat_web/live/app/space_live.ex:335
+#: lib/retro_hex_chat_web/live/app/space_live.ex:336
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:156
 #, elixir-autogen, elixir-format
 msgid "Yes"
@@ -2087,18 +2087,18 @@ msgstr "You are no longer away"
 msgid "You are now away: %{message}"
 msgstr "You are now away: %{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:654
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:273
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:663
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:275
 #, elixir-autogen, elixir-format
 msgid "You are now identified as %{nickname}"
 msgstr "You are now identified as %{nickname}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:584
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:593
 #, elixir-autogen, elixir-format
 msgid "You are now known as %{nickname}"
 msgstr "You are now known as %{nickname}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1203
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1212
 #, elixir-autogen, elixir-format
 msgid "You are setting: %{flag} (%{label})"
 msgstr "You are setting: %{flag} (%{label})"
@@ -2123,7 +2123,7 @@ msgstr "You have been muted by an administrator: %{reason}"
 msgid "You have been unmuted by an administrator."
 msgstr "You have been unmuted by an administrator."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:586
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:603
 #, elixir-autogen, elixir-format
 msgid "You must be a member of %{channel} to open Channel Central"
 msgstr "You must be a member of %{channel} to open Channel Central"
@@ -2168,7 +2168,7 @@ msgstr "Your perform list is empty"
 msgid "Your server role has been changed to: %{role}"
 msgstr "Your server role has been changed to: %{role}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:224
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:225
 #, elixir-autogen, elixir-format
 msgid "[Auto-Whois] %{nickname}:"
 msgstr "[Auto-Whois] %{nickname}:"
@@ -2223,7 +2223,7 @@ msgstr "[BotService] Failed to create bot '%{name}': %{message}"
 msgid "[ChanServ] Channel Services Online"
 msgstr "[ChanServ] Channel Services Online"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:246
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:248
 #, elixir-autogen, elixir-format
 msgid "[NickServ] %{reason}. You are now %{nickname}"
 msgstr "[NickServ] %{reason}. You are now %{nickname}"
@@ -2233,7 +2233,7 @@ msgstr "[NickServ] %{reason}. You are now %{nickname}"
 msgid "[NickServ] Nickname Services Online"
 msgstr "[NickServ] Nickname Services Online"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:662
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:671
 #, elixir-autogen, elixir-format
 msgid "[NickServ] This nickname is registered. You have 60 seconds to identify via /ns identify <password> or you will be renamed."
 msgstr ""
@@ -2245,7 +2245,7 @@ msgstr ""
 msgid "[Wallops] %{sender}: %{content}"
 msgstr "[Wallops] %{sender}: %{content}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:359
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:428
 #, elixir-autogen, elixir-format
 msgid "[Welcome] %{message}"
 msgstr "[Welcome] %{message}"
@@ -2291,7 +2291,7 @@ msgstr "expands to itself and will hit the recursion limit"
 msgid "hover to preview"
 msgstr "hover to preview"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:231
 #, elixir-autogen, elixir-format
 msgid "identified"
 msgstr "identified"
@@ -2307,12 +2307,12 @@ msgid "is typing..."
 msgstr "is typing..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/ignore_list_dialog.ex:150
-#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:357
+#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:384
 #, elixir-autogen, elixir-format
 msgid "messages"
 msgstr "messages"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:231
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:232
 #, elixir-autogen, elixir-format
 msgid "not identified"
 msgstr "not identified"
@@ -2374,24 +2374,24 @@ msgid "* Missing invite target"
 msgstr "* Missing invite target"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_taskbar.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:435
 #, elixir-autogen, elixir-format
 msgid "Account"
 msgstr "Account"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:405
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:413
 #, elixir-autogen, elixir-format
 msgid "Alias Editor"
 msgstr "Alias Editor"
 
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:271
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:273
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:453
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:461
 #, elixir-autogen, elixir-format
 msgid "Arcade"
 msgstr "Arcade"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:402
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:410
 #, elixir-autogen, elixir-format
 msgid "Auto Respond"
 msgstr "Auto Respond"
@@ -2406,7 +2406,7 @@ msgstr "Bio"
 msgid "Bio is limited to 200 characters; extra text was not kept."
 msgstr "Bio is limited to 200 characters; extra text was not kept."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:519
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:527
 #, elixir-autogen, elixir-format
 msgid "Bot Management"
 msgstr "Bot Management"
@@ -2417,17 +2417,17 @@ msgid "Cancel notice"
 msgstr "Cancel notice"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:136
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:265
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:273
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
 msgstr "Channel Central"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:904
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:893
 #, elixir-autogen, elixir-format
 msgid "Channel Central: %{channel}"
 msgstr "Channel Central: %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:244
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:252
 #, elixir-autogen, elixir-format
 msgid "Channel List"
 msgstr "Channel List"
@@ -2453,7 +2453,7 @@ msgstr "Choose an access level."
 msgid "Contact note"
 msgstr "Contact note"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:408
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:416
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "Custom Menus"
@@ -2518,12 +2518,12 @@ msgstr "Error"
 msgid "Failed to update bot status."
 msgstr "Failed to update bot status."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:419
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
 #, elixir-autogen, elixir-format
 msgid "Flood Protection"
 msgstr "Flood Protection"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:301
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:309
 #, elixir-autogen, elixir-format
 msgid "Highlight Words"
 msgstr "Highlight Words"
@@ -2539,22 +2539,22 @@ msgstr "Idle for"
 msgid "Invite to Channel..."
 msgstr "Invite to Channel..."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:357
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:374
 #, elixir-autogen, elixir-format
 msgid "Join throttle disabled."
 msgstr "Join throttle disabled."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:941
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:979
 #, elixir-autogen, elixir-format
 msgid "Join throttle must be a non-negative integer."
 msgstr "Join throttle must be a non-negative integer."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:365
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:382
 #, elixir-autogen, elixir-format
 msgid "Join throttle set to %{seconds} seconds."
 msgstr "Join throttle set to %{seconds} seconds."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:279
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
 msgstr "Keyboard Shortcuts"
@@ -2581,13 +2581,13 @@ msgstr "Last Seen: %{target}"
 msgid "Last seen"
 msgstr "Last seen"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:356
+#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:383
 #, elixir-autogen, elixir-format
 msgid "Loading %{channel}..."
 msgstr "Loading %{channel}..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:97
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:487
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:495
 #, elixir-autogen, elixir-format
 msgid "MOTD"
 msgstr "MOTD"
@@ -2613,8 +2613,8 @@ msgstr "Nickname"
 msgid "Nickname is required"
 msgstr "Nickname is required"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:260
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:399
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:277
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:416
 #: lib/retro_hex_chat_web/live/chat_live/user_lookup_events.ex:91
 #, elixir-autogen, elixir-format
 msgid "Nickname is required."
@@ -2630,7 +2630,7 @@ msgstr "No server settings changed."
 msgid "Notice message"
 msgstr "Notice message"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:719
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:728
 #, elixir-autogen, elixir-format
 msgid "Notice message cannot be empty"
 msgstr "Notice message cannot be empty"
@@ -2640,12 +2640,12 @@ msgstr "Notice message cannot be empty"
 msgid "Notice to %{target}:"
 msgstr "Notice to %{target}:"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:296
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:304
 #, elixir-autogen, elixir-format
 msgid "Notify List"
 msgstr "Notify List"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:494
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:496
 #: lib/retro_hex_chat_web/components/ui/lobby/panel_parts.ex:43
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:103
 #, elixir-autogen, elixir-format
@@ -2657,17 +2657,17 @@ msgstr "Offline"
 msgid "Online for"
 msgstr "Online for"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1052
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1090
 #, elixir-autogen, elixir-format
 msgid "Only channel operators can register this channel."
 msgstr "Only channel operators can register this channel."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:195
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:212
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop a channel."
 msgstr "Only the founder can drop a channel."
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:365
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:354
 #, elixir-autogen, elixir-format
 msgid "Opening chat..."
 msgstr "Opening chat..."
@@ -2685,7 +2685,7 @@ msgstr "Password is required"
 msgid "Passwords do not match"
 msgstr "Passwords do not match"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:390
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:398
 #, elixir-autogen, elixir-format
 msgid "Perform"
 msgstr "Perform"
@@ -2744,13 +2744,13 @@ msgstr "Send Notice..."
 msgid "Shared channels"
 msgstr "Shared channels"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:416
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:424
 #, elixir-autogen, elixir-format
 msgid "Sound Settings"
 msgstr "Sound Settings"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:958
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:960
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:996
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:998
 #, elixir-autogen, elixir-format
 msgid "Throttle error: %{message}"
 msgstr "Throttle error: %{message}"
@@ -2760,7 +2760,7 @@ msgstr "Throttle error: %{message}"
 msgid "Timer not found"
 msgstr "Timer not found"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:309
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:317
 #, elixir-autogen, elixir-format
 msgid "Timers"
 msgstr "Timers"
@@ -2780,7 +2780,7 @@ msgstr "Type the channel name to confirm."
 msgid "Type the server name to confirm."
 msgstr "Type the server name to confirm."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:237
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:245
 #, elixir-autogen, elixir-format
 msgid "URL Catcher"
 msgstr "URL Catcher"
@@ -2792,7 +2792,7 @@ msgid "Unmute (channel)"
 msgstr "Unmute (channel)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:147
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:306
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:314
 #, elixir-autogen, elixir-format
 msgid "User Lookup"
 msgstr "User Lookup"
@@ -2802,20 +2802,20 @@ msgstr "User Lookup"
 msgid "Wallops"
 msgstr "Wallops"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:913
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:915
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:932
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:934
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:951
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:953
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:970
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:972
 #, elixir-autogen, elixir-format
 msgid "Welcome error: %{message}"
 msgstr "Welcome error: %{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:926
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:964
 #, elixir-autogen, elixir-format
 msgid "Welcome message cleared."
 msgstr "Welcome message cleared."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:907
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:945
 #, elixir-autogen, elixir-format
 msgid "Welcome message saved."
 msgstr "Welcome message saved."
@@ -2830,27 +2830,27 @@ msgstr "Whois: %{target}"
 msgid "You are already using that nickname"
 msgstr "You are already using that nickname"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:865
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:872
 #, elixir-autogen, elixir-format
 msgid "You are not in any channel"
 msgstr "You are not in any channel"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1058
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1096
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to manage this list."
 msgstr "You do not have permission to manage this list."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1049
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1087
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to change this setting."
 msgstr "You must be a channel operator to change this setting."
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:861
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:868
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to use this command"
 msgstr "You must be a channel operator to use this command"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1055
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1093
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use ChanServ."
 msgstr "You must be identified with NickServ to use ChanServ."
@@ -2865,7 +2865,7 @@ msgstr "min 10s for repeating timers"
 msgid "%{nick} cancelled the P2P invite."
 msgstr "%{nick} cancelled the P2P invite."
 
-#: lib/retro_hex_chat_web/live/chat_live/p2p_session_events.ex:107
+#: lib/retro_hex_chat_web/live/chat_live/p2p_session_events.ex:113
 #, elixir-autogen, elixir-format
 msgid "%{nick} declined the P2P invite."
 msgstr "%{nick} declined the P2P invite."
@@ -2895,12 +2895,12 @@ msgstr "%{peer} lost the P2P connection — waiting for them to return..."
 msgid "Arcade session ended."
 msgstr "Arcade session ended."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:853
+#: lib/retro_hex_chat_web/live/app/space_live.ex:866
 #, elixir-autogen, elixir-format
 msgid "Channel Space"
 msgstr "Channel Space"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:238
 #, elixir-autogen, elixir-format
 msgid "Chat"
 msgstr "Chat"
@@ -2940,7 +2940,7 @@ msgstr "Default device"
 msgid "End P2P Call Media"
 msgstr "End P2P Call Media"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:863
+#: lib/retro_hex_chat_web/live/app/space_live.ex:876
 #, elixir-autogen, elixir-format
 msgid "Entering channel space..."
 msgstr "Entering channel space..."
@@ -2965,7 +2965,7 @@ msgstr "Mute, unmute, or enable your P2P microphone"
 msgid "Next P2P Layout"
 msgstr "Next P2P Layout"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:862
+#: lib/retro_hex_chat_web/live/app/space_live.ex:875
 #, elixir-autogen, elixir-format
 msgid "Opening private room..."
 msgstr "Opening private room..."
@@ -2973,7 +2973,7 @@ msgstr "Opening private room..."
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:107
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:187
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:115
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:478
 #, elixir-autogen, elixir-format
 msgid "P2P"
 msgstr "P2P"
@@ -2998,7 +2998,7 @@ msgstr "P2P session connecting"
 msgid "P2P session with %{peer} ended."
 msgstr "P2P session with %{peer} ended."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:852
+#: lib/retro_hex_chat_web/live/app/space_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Private Space"
 msgstr "Private Space"
@@ -3006,7 +3006,7 @@ msgstr "Private Space"
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:103
 #: lib/retro_hex_chat_web/components/ui/space/conversation_entry.ex:44
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:12
-#: lib/retro_hex_chat_web/live/app/space_live.ex:818
+#: lib/retro_hex_chat_web/live/app/space_live.ex:831
 #, elixir-autogen, elixir-format
 msgid "Space"
 msgstr "Space"
@@ -3159,32 +3159,32 @@ msgstr "Start or stop screen sharing in the focused P2P Session Console"
 msgid "Admin tools are restricted to server administrators."
 msgstr "Admin tools are restricted to server administrators."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:481
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:489
 #, elixir-autogen, elixir-format
 msgid "Audit Log"
 msgstr "Audit Log"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:499
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:507
 #, elixir-autogen, elixir-format
 msgid "Broadcast"
 msgstr "Broadcast"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:511
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:519
 #, elixir-autogen, elixir-format
 msgid "Console"
 msgstr "Console"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:505
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:513
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr "Danger Zone"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:483
 #, elixir-autogen, elixir-format
 msgid "Server Settings"
 msgstr "Server Settings"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:493
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:501
 #, elixir-autogen, elixir-format
 msgid "TURN"
 msgstr "TURN"
@@ -3192,8 +3192,8 @@ msgstr "TURN"
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:92
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:80
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:216
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:450
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:463
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:574
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:471
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "Users"
@@ -3203,7 +3203,7 @@ msgstr "Users"
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} accepted the P2P request - connecting..."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:396
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:404
 #, elixir-autogen, elixir-format
 msgid "Auto-Join"
 msgstr "Auto-Join"
@@ -3213,7 +3213,7 @@ msgstr "Auto-Join"
 msgid "P2P request"
 msgstr "P2P request"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:267
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:265
 #, elixir-autogen, elixir-format
 msgid "P2P request from %{from} - join it from the PM header."
 msgstr "P2P request from %{from} - join it from the PM header."
@@ -3223,22 +3223,22 @@ msgstr "P2P request from %{from} - join it from the PM header."
 msgid "Use the P2P control in this private message."
 msgstr "Use the P2P control in this private message."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:436
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
 #, elixir-autogen, elixir-format
 msgid "Profile"
 msgstr "Profile"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:452
 #, elixir-autogen, elixir-format
 msgid "User Modes"
 msgstr "User Modes"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:290
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:298
 #, elixir-autogen, elixir-format
 msgid "Ignore List"
 msgstr "Ignore List"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:284
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:292
 #, elixir-autogen, elixir-format
 msgid "Nick Colors"
 msgstr "Nick Colors"
@@ -3291,7 +3291,7 @@ msgstr "Session ended."
 msgid "This terminal is not remembered."
 msgstr "This terminal is not remembered."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:431
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:439
 #, elixir-autogen, elixir-format
 msgid "Trusted Terminals"
 msgstr "Trusted Terminals"
@@ -3336,10 +3336,10 @@ msgstr "Formatting Toolbar"
 msgid "IRC colors"
 msgstr "IRC colors"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:926
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:932
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:122
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:272
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:511
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:513
 #, elixir-autogen, elixir-format
 msgid "Muted"
 msgstr "Muted"
@@ -3377,18 +3377,18 @@ msgstr "[BotService] Feed added: %{url} → %{channel}"
 msgid "[BotService] Feed removed."
 msgstr "[BotService] Feed removed."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:358
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:359
 #, elixir-autogen, elixir-format
 msgid "Auto"
 msgstr "Auto"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:351
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:352
 #, elixir-autogen, elixir-format
 msgid "PM"
 msgstr "PM"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:131
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:327
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:328
 #, elixir-autogen, elixir-format
 msgid "Collapse conversations"
 msgstr "Collapse conversations"
@@ -3415,14 +3415,14 @@ msgid "Expand user list"
 msgstr "Expand user list"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:139
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:343
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:344
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:55
 #, elixir-autogen, elixir-format
 msgid "Open channels"
 msgstr "Open channels"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:156
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:515
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:521
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:56
 #, elixir-autogen, elixir-format
 msgid "Popular channels"
@@ -3443,39 +3443,39 @@ msgstr "User list rail"
 msgid "Archive"
 msgstr "Archive"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:503
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:504
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:512
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:513
 #, elixir-autogen, elixir-format
 msgid "Attach file"
 msgstr "Attach file"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:756
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:765
 #, elixir-autogen, elixir-format
 msgid "Attachment exceeds the %{mb} MB limit"
 msgstr "Attachment exceeds the %{mb} MB limit"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:762
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:771
 #, elixir-autogen, elixir-format
 msgid "Attachment type not accepted"
 msgstr "Attachment type not accepted"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:697
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:810
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:706
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:819
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:146
 #, elixir-autogen, elixir-format
 msgid "Attachment upload could not be confirmed"
 msgstr "Attachment upload could not be confirmed"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:763
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:776
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:846
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:857
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:772
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:785
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:855
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:866
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:174
 #, elixir-autogen, elixir-format
 msgid "Attachment upload failed"
 msgstr "Attachment upload failed"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:459
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:463
 #, elixir-autogen, elixir-format
 msgid "Attachments can only be sent with messages"
 msgstr "Attachments can only be sent with messages"
@@ -3576,7 +3576,7 @@ msgid "Office"
 msgstr "Office"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:192
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:477
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:480
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr "Open"
@@ -3602,7 +3602,7 @@ msgstr "Preview"
 msgid "Quote"
 msgstr "Quote"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:601
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:610
 #, elixir-autogen, elixir-format
 msgid "Remove attachment"
 msgstr "Remove attachment"
@@ -3613,7 +3613,7 @@ msgid "Strikethrough"
 msgstr "Strikethrough"
 
 #: lib/retro_hex_chat_web/components/ui/chat/formatting_toolbar.ex:325
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:551
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:556
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:337
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:143
 #, elixir-autogen, elixir-format
@@ -3625,8 +3625,8 @@ msgstr "Strip Formatting"
 msgid "Text"
 msgstr "Text"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:849
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:770
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:858
 #, elixir-autogen, elixir-format
 msgid "Too many attachments"
 msgstr "Too many attachments"
@@ -3641,7 +3641,7 @@ msgstr "Video"
 msgid "Write"
 msgstr "Write"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:929
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:938
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "You"
@@ -3651,42 +3651,42 @@ msgstr "You"
 msgid "file"
 msgstr "file"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:542
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:550
 #, elixir-autogen, elixir-format
 msgid "App Info"
 msgstr "App Info"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:565
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:573
 #, elixir-autogen, elixir-format
 msgid "Applications"
 msgstr "Applications"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:596
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:604
 #, elixir-autogen, elixir-format
 msgid "Database Stats"
 msgstr "Database Stats"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:570
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:578
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
 msgstr "ETS Tables"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:602
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:610
 #, elixir-autogen, elixir-format
 msgid "Live Log"
 msgstr "Live Log"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:585
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:593
 #, elixir-autogen, elixir-format
 msgid "Memory Allocators"
 msgstr "Memory Allocators"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:548
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:556
 #, elixir-autogen, elixir-format
 msgid "Metrics"
 msgstr "Metrics"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:590
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:598
 #, elixir-autogen, elixir-format
 msgid "OS Data"
 msgstr "OS Data"
@@ -3697,17 +3697,17 @@ msgstr "OS Data"
 msgid "P2P action failed: %{reason}"
 msgstr "P2P action failed: %{reason}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:575
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:583
 #, elixir-autogen, elixir-format
 msgid "Ports"
 msgstr "Ports"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:560
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:568
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "Processes"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:580
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:588
 #, elixir-autogen, elixir-format
 msgid "Sockets"
 msgstr "Sockets"
@@ -3742,12 +3742,12 @@ msgstr "Round-trip to the server"
 msgid "Conversation actions"
 msgstr "Conversation actions"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:442
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:566
 #, elixir-autogen, elixir-format
 msgid "Participants"
 msgstr "Participants"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:429
+#: lib/retro_hex_chat_web/live/app/space_live.ex:430
 #, elixir-autogen, elixir-format
 msgid "%{count} in the space"
 msgid_plural "%{count} in the space"
@@ -3764,30 +3764,30 @@ msgstr "Inside right now"
 msgid "Nobody is in here yet."
 msgstr "Nobody is in here yet."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:814
-#: lib/retro_hex_chat_web/live/app/space_live.ex:816
+#: lib/retro_hex_chat_web/live/app/space_live.ex:827
+#: lib/retro_hex_chat_web/live/app/space_live.ex:829
 #, elixir-autogen, elixir-format
 msgid "Space · %{name}"
 msgstr "Space · %{name}"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:686
-#: lib/retro_hex_chat_web/live/app/space_live.ex:701
-#: lib/retro_hex_chat_web/live/app/space_live.ex:721
+#: lib/retro_hex_chat_web/live/app/space_live.ex:699
+#: lib/retro_hex_chat_web/live/app/space_live.ex:714
+#: lib/retro_hex_chat_web/live/app/space_live.ex:734
 #, elixir-autogen, elixir-format
 msgid "That address does not name a space."
 msgstr "That address does not name a space."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:733
+#: lib/retro_hex_chat_web/live/app/space_live.ex:746
 #, elixir-autogen, elixir-format
 msgid "This private space belongs to two other people."
 msgstr "This private space belongs to two other people."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:681
+#: lib/retro_hex_chat_web/live/app/space_live.ex:694
 #, elixir-autogen, elixir-format
 msgid "This space is no longer available."
 msgstr "This space is no longer available."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:763
+#: lib/retro_hex_chat_web/live/app/space_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "You have to be in %{channel} to enter its space."
 msgstr "You have to be in %{channel} to enter its space."
@@ -3822,12 +3822,12 @@ msgstr "%{game} · match"
 msgid "%{peer} is back."
 msgstr "%{peer} is back."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:768
+#: lib/retro_hex_chat_web/live/app/space_live.ex:781
 #, elixir-autogen, elixir-format
 msgid "This space belongs to a channel you are not in."
 msgstr "This space belongs to a channel you are not in."
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:470
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:472
 #, elixir-autogen, elixir-format
 msgid "In the channel call"
 msgstr "In the channel call"
@@ -3887,7 +3887,7 @@ msgstr "Register your nickname to put the space card here"
 msgid "This P2P session is open in another tab of yours"
 msgstr "This P2P session is open in another tab of yours"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:296
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:298
 #, elixir-autogen, elixir-format
 msgid "Registration dropped — you are no longer identified as %{nickname}."
 msgstr "Registration dropped — you are no longer identified as %{nickname}."
@@ -3933,7 +3933,7 @@ msgid_plural "%{count} mentions"
 msgstr[0] "%{count} mention"
 msgstr[1] "%{count} mentions"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:250
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:258
 #, elixir-autogen, elixir-format
 msgid "Mentions"
 msgstr "Mentions"
@@ -3966,7 +3966,7 @@ msgstr "Message unpinned."
 
 #: lib/retro_hex_chat_web/components/ui/space_construct_panel.ex:95
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:116
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:253
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:261
 #, elixir-autogen, elixir-format
 msgid "Pinned"
 msgstr "Pinned"
@@ -4001,7 +4001,7 @@ msgstr "Remove from Saved"
 msgid "Save for Later"
 msgstr "Save for Later"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:256
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:264
 #, elixir-autogen, elixir-format
 msgid "Saved Messages"
 msgstr "Saved Messages"
@@ -4026,7 +4026,7 @@ msgid_plural "Open Thread (%{count} replies)"
 msgstr[0] "Open Thread (%{count} reply)"
 msgstr[1] "Open Thread (%{count} replies)"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:259
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:267
 #, elixir-autogen, elixir-format
 msgid "Thread"
 msgstr "Thread"
@@ -4038,7 +4038,7 @@ msgid_plural "%{count} going"
 msgstr[0] "%{count} going"
 msgstr[1] "%{count} going"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:238
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:237
 #, elixir-autogen, elixir-format
 msgid "%{title} is about to start."
 msgstr "%{title} is about to start."
@@ -4053,7 +4053,7 @@ msgstr "%{title} was called off."
 msgid "Called off"
 msgstr "Called off"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:262
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:270
 #, elixir-autogen, elixir-format
 msgid "Events"
 msgstr "Events"
@@ -4079,7 +4079,7 @@ msgstr "Where"
 msgid "Character Portraits"
 msgstr "Character Portraits"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:524
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:532
 #, elixir-autogen, elixir-format
 msgid "Server Emoji"
 msgstr "Server Emoji"
@@ -4100,24 +4100,24 @@ msgstr "This server"
 msgid "Discard the recording"
 msgstr "Discard the recording"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:890
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:899
 #, elixir-autogen, elixir-format
 msgid "This browser cannot record. Attach an audio file instead."
 msgstr "This browser cannot record. Attach an audio file instead."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:884
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:893
 #, elixir-autogen, elixir-format
 msgid "This browser did not give access to the microphone."
 msgstr "This browser did not give access to the microphone."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:865
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:874
 #, elixir-autogen, elixir-format
 msgid "This browser recorded in a format this chat cannot send"
 msgstr "This browser recorded in a format this chat cannot send"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:152
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:315
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:545
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:554
 #, elixir-autogen, elixir-format
 msgid "Voice message"
 msgstr "Voice message"
@@ -4133,14 +4133,14 @@ msgid "You already have a P2P session with %{target}. Its card is the line below
 msgstr ""
 "You already have a P2P session with %{target}. Its card is the line below."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1142
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1192
 #, elixir-autogen, elixir-format
 msgid "%{channel} — %{count} person here"
 msgid_plural "%{channel} — %{count} people here"
 msgstr[0] "%{channel} — %{count} person here"
 msgstr[1] "%{channel} — %{count} people here"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1138
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1188
 #, elixir-autogen, elixir-format
 msgid "%{channel} — saved, not open. Opens when you click it."
 msgstr "%{channel} — saved, not open. Opens when you click it."
@@ -4152,17 +4152,17 @@ msgid_plural "%{count} unread"
 msgstr[0] "%{count} unread"
 msgstr[1] "%{count} unread"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1157
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1207
 #, elixir-autogen, elixir-format
 msgid "%{nick} — not open. Opens when you click it."
 msgstr "%{nick} — not open. Opens when you click it."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:883
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:889
 #, elixir-autogen, elixir-format
 msgid "Actions for %{name}"
 msgstr "Actions for %{name}"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:841
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:847
 #, elixir-autogen, elixir-format
 msgid "Join %{channel} — %{count} person here"
 msgid_plural "Join %{channel} — %{count} people here"
@@ -4174,29 +4174,29 @@ msgstr[1] "Join %{channel} — %{count} people here"
 msgid "Join on connect"
 msgstr "Join on connect"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:357
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1164
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:358
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1214
 #, elixir-autogen, elixir-format
 msgid "Joined on connect"
 msgstr "Joined on connect"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1161
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1211
 #, elixir-autogen, elixir-format
 msgid "Joined on connect, with a key"
 msgstr "Joined on connect, with a key"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:791
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:829
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is not on this list."
 msgstr "%{nickname} is not on this list."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:785
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:823
 #, elixir-autogen, elixir-format
 msgid "That row carries no nickname to remove."
 msgstr "That row carries no nickname to remove."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:350
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:426
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:351
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:431
 #, elixir-autogen, elixir-format
 msgid "Recent private messages"
 msgstr "Recent private messages"
@@ -4216,7 +4216,7 @@ msgstr "Recording"
 msgid "Record a voice message"
 msgstr "Record a voice message"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:887
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:896
 #, elixir-autogen, elixir-format
 msgid "No microphone is available."
 msgstr "No microphone is available."
@@ -4252,10 +4252,10 @@ msgid "  • Capital letters do not matter: \"Alice\" and \"alice\" are the same
 msgstr "  • Capital letters do not matter: \"Alice\" and \"alice\" are the same nick"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:69
-#: lib/retro_hex_chat_web/live/app/space_live.ex:218
-#: lib/retro_hex_chat_web/live/app/space_live.ex:375
+#: lib/retro_hex_chat_web/live/app/space_live.ex:219
 #: lib/retro_hex_chat_web/live/app/space_live.ex:376
-#: lib/retro_hex_chat_web/live/app/space_live.ex:380
+#: lib/retro_hex_chat_web/live/app/space_live.ex:377
+#: lib/retro_hex_chat_web/live/app/space_live.ex:381
 #, elixir-autogen, elixir-format
 msgid "Change character"
 msgstr "Change character"
@@ -4273,23 +4273,23 @@ msgstr "Say"
 msgid "Say something"
 msgstr "Say something"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:843
-#: lib/retro_hex_chat_web/live/app/space_live.ex:849
+#: lib/retro_hex_chat_web/live/app/space_live.ex:856
+#: lib/retro_hex_chat_web/live/app/space_live.ex:862
 #, elixir-autogen, elixir-format
 msgid "Say something to %{name}..."
 msgstr "Say something to %{name}..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:844
+#: lib/retro_hex_chat_web/live/app/space_live.ex:857
 #, elixir-autogen, elixir-format
 msgid "Say something..."
 msgstr "Say something..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:302
+#: lib/retro_hex_chat_web/live/app/space_live.ex:303
 #, elixir-autogen, elixir-format
 msgid "%{name} is back on their feet."
 msgstr "%{name} is back on their feet."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:301
+#: lib/retro_hex_chat_web/live/app/space_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "%{name} is knocked out!"
 msgstr "%{name} is knocked out!"
@@ -4311,14 +4311,14 @@ msgstr "Build"
 msgid "Chair"
 msgstr "Chair"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:867
+#: lib/retro_hex_chat_web/live/app/space_live.ex:880
 #, elixir-autogen, elixir-format
 msgid "Construct"
 msgstr "Construct"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:316
-#: lib/retro_hex_chat_web/live/app/space_live.ex:318
-#: lib/retro_hex_chat_web/live/app/space_live.ex:320
+#: lib/retro_hex_chat_web/live/app/space_live.ex:317
+#: lib/retro_hex_chat_web/live/app/space_live.ex:319
+#: lib/retro_hex_chat_web/live/app/space_live.ex:321
 #, elixir-autogen, elixir-format
 msgid "Go back to the End of Time?"
 msgstr "Go back to the End of Time?"
@@ -4334,7 +4334,7 @@ msgstr "Keep the way to the gate clear."
 msgid "Lamp"
 msgstr "Lamp"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:861
+#: lib/retro_hex_chat_web/live/app/space_live.ex:874
 #, elixir-autogen, elixir-format
 msgid "Loading the Construct..."
 msgstr "Loading the Construct..."
@@ -4391,7 +4391,7 @@ msgctxt "furniture"
 msgid "Table"
 msgstr "Table"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:315
+#: lib/retro_hex_chat_web/live/app/space_live.ex:316
 #, elixir-autogen, elixir-format
 msgid "Go into the Construct?"
 msgstr "Go into the Construct?"
@@ -4417,7 +4417,7 @@ msgid "Only one piece at a time, please wait."
 msgstr "Only one piece at a time, please wait."
 
 #: lib/retro_hex_chat_web/components/ui/space_virtual_pad.ex:61
-#: lib/retro_hex_chat_web/live/app/space_live.ex:407
+#: lib/retro_hex_chat_web/live/app/space_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Use"
 msgstr "Use"
@@ -5175,7 +5175,7 @@ msgstr "Hair colour"
 msgid "Main colour"
 msgstr "Main colour"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:171
+#: lib/retro_hex_chat_web/live/app/space_live.ex:172
 #, elixir-autogen, elixir-format
 msgid "Make your character"
 msgstr "Make your character"
@@ -5214,13 +5214,13 @@ msgid "Turn right"
 msgstr "Turn right"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:62
-#: lib/retro_hex_chat_web/live/app/space_live.ex:183
+#: lib/retro_hex_chat_web/live/app/space_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Walk in"
 msgstr "Walk in"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:74
-#: lib/retro_hex_chat_web/live/app/space_live.ex:229
+#: lib/retro_hex_chat_web/live/app/space_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Wear this"
 msgstr "Wear this"
@@ -5643,81 +5643,81 @@ msgctxt "character outfit"
 msgid "Robe"
 msgstr "Robe"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:400
-#: lib/retro_hex_chat_web/live/app/space_live.ex:402
-#: lib/retro_hex_chat_web/live/app/space_live.ex:404
+#: lib/retro_hex_chat_web/live/app/space_live.ex:401
+#: lib/retro_hex_chat_web/live/app/space_live.ex:403
+#: lib/retro_hex_chat_web/live/app/space_live.ex:405
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Back to the End of Time"
 msgstr "Back to the End of Time"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:399
+#: lib/retro_hex_chat_web/live/app/space_live.ex:400
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the Construct"
 msgstr "Enter the Construct"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:412
+#: lib/retro_hex_chat_web/live/app/space_live.ex:413
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Flip the coin"
 msgstr "Flip the coin"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:409
+#: lib/retro_hex_chat_web/live/app/space_live.ex:410
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Open or close"
 msgstr "Open or close"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:414
+#: lib/retro_hex_chat_web/live/app/space_live.ex:415
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Play"
 msgstr "Play"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:413
+#: lib/retro_hex_chat_web/live/app/space_live.ex:414
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Read"
 msgstr "Read"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:415
+#: lib/retro_hex_chat_web/live/app/space_live.ex:416
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Read the board"
 msgstr "Read the board"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:411
+#: lib/retro_hex_chat_web/live/app/space_live.ex:412
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Roll the die"
 msgstr "Roll the die"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:405
+#: lib/retro_hex_chat_web/live/app/space_live.ex:406
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Sit"
 msgstr "Sit"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:406
+#: lib/retro_hex_chat_web/live/app/space_live.ex:407
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Stand up"
 msgstr "Stand up"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:408
+#: lib/retro_hex_chat_web/live/app/space_live.ex:409
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Switch the light"
 msgstr "Switch the light"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:410
+#: lib/retro_hex_chat_web/live/app/space_live.ex:411
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Teleport"
 msgstr "Teleport"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:416
+#: lib/retro_hex_chat_web/live/app/space_live.ex:417
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Watch"
@@ -5728,7 +5728,7 @@ msgstr "Watch"
 msgid "Cubicle partition"
 msgstr "Cubicle partition"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:317
+#: lib/retro_hex_chat_web/live/app/space_live.ex:318
 #, elixir-autogen, elixir-format
 msgid "Go into the office?"
 msgstr "Go into the office?"
@@ -5753,13 +5753,13 @@ msgstr "The office is full."
 msgid "Wastebasket"
 msgstr "Wastebasket"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:401
+#: lib/retro_hex_chat_web/live/app/space_live.ex:402
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the office"
 msgstr "Enter the office"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:865
+#: lib/retro_hex_chat_web/live/app/space_live.ex:878
 #, elixir-autogen, elixir-format
 msgctxt "space room"
 msgid "Office"
@@ -5770,7 +5770,7 @@ msgstr "Office"
 msgid "This furniture belongs to the office and cannot be moved."
 msgstr "This furniture belongs to the office and cannot be moved."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:856
+#: lib/retro_hex_chat_web/live/app/space_live.ex:869
 #, elixir-autogen, elixir-format
 msgid "Entering the office..."
 msgstr "Entering the office..."
@@ -5795,12 +5795,12 @@ msgstr "Workstation"
 msgid "Arcade carpet"
 msgstr "Arcade carpet"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:859
+#: lib/retro_hex_chat_web/live/app/space_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Entering the game room..."
 msgstr "Entering the game room..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:319
+#: lib/retro_hex_chat_web/live/app/space_live.ex:320
 #, elixir-autogen, elixir-format
 msgid "Go into the game room?"
 msgstr "Go into the game room?"
@@ -5815,39 +5815,39 @@ msgstr "The game room is full."
 msgid "This furniture belongs to the game room and cannot be moved."
 msgstr "This furniture belongs to the game room and cannot be moved."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:403
+#: lib/retro_hex_chat_web/live/app/space_live.ex:404
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the game room"
 msgstr "Enter the game room"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:866
+#: lib/retro_hex_chat_web/live/app/space_live.ex:879
 #, elixir-autogen, elixir-format
 msgctxt "space room"
 msgid "Game Room"
 msgstr "Game Room"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:326
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:332
 #, elixir-autogen, elixir-format
 msgid "%{channel} is no longer open to visitors."
 msgstr "%{channel} is no longer open to visitors."
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:307
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:308
 #, elixir-autogen, elixir-format
 msgid "Visitors"
 msgstr "Visitors"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:318
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:320
 #, elixir-autogen, elixir-format
 msgid "Watching without an account"
 msgstr "Watching without an account"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:303
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:309
 #, elixir-autogen, elixir-format
 msgid "%{channel} cannot be watched without an account."
 msgstr "%{channel} cannot be watched without an account."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:221
 #, elixir-autogen, elixir-format
 msgid "Calls are for registered members."
 msgstr "Calls are for registered members."
@@ -5857,32 +5857,32 @@ msgstr "Calls are for registered members."
 msgid "Create an account or sign in, and you come back right where you were."
 msgstr "Create an account or sign in, and you come back right where you were."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:218
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
 #, elixir-autogen, elixir-format
 msgid "Games are for registered players."
 msgstr "Games are for registered players."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:223
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:225
 #, elixir-autogen, elixir-format
 msgid "Private sessions are for registered members."
 msgstr "Private sessions are for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:222
 #, elixir-autogen, elixir-format
 msgid "Spaces are for registered members."
 msgstr "Spaces are for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:242
 #, elixir-autogen, elixir-format
 msgid "This feature needs an account."
 msgstr "This feature needs an account."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:217
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
 #, elixir-autogen, elixir-format
 msgid "Writing in the chat needs an account."
 msgstr "Writing in the chat needs an account."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:225
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
 #, elixir-autogen, elixir-format
 msgid "You need an account to open links."
 msgstr "You need an account to open links."
@@ -5892,7 +5892,7 @@ msgstr "You need an account to open links."
 msgid "Create an account to talk"
 msgstr "Create an account to talk"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:638
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:647
 #, elixir-autogen, elixir-format
 msgid "You are watching as a visitor."
 msgstr "You are watching as a visitor."
@@ -5964,7 +5964,7 @@ msgstr "Walk this channel's 8-bit world with your own character."
 msgid "Write here, in any channel, or privately to anyone."
 msgstr "Write here, in any channel, or privately to anyone."
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:482
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:484
 #, elixir-autogen, elixir-format
 msgid "Playing %{game}"
 msgstr "Playing %{game}"
@@ -5977,12 +5977,12 @@ msgstr "Playing %{game}"
 msgid "Watch the Match"
 msgstr "Watch the Match"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:745
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:732
 #, elixir-autogen, elixir-format
 msgid "%{nickname} removed this channel's language."
 msgstr "%{nickname} removed this channel's language."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:749
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:736
 #, elixir-autogen, elixir-format
 msgid "%{nickname} set this channel's language to %{language}."
 msgstr "%{nickname} set this channel's language to %{language}."
@@ -6007,22 +6007,22 @@ msgstr "[BotService] Failed to set the language: %{message}"
 msgid "[BotService] Unknown language '%{language}'."
 msgstr "[BotService] Unknown language '%{language}'."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:758
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:745
 #, elixir-autogen, elixir-format
 msgid "%{nickname} removed this channel's category."
 msgstr "%{nickname} removed this channel's category."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:762
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:749
 #, elixir-autogen, elixir-format
 msgid "%{nickname} set this channel's category to %{category}."
 msgstr "%{nickname} set this channel's category to %{category}."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:508
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:514
 #, elixir-autogen, elixir-format
 msgid "See more…"
 msgstr "See more…"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:502
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:508
 #, elixir-autogen, elixir-format
 msgid "%{category}: every channel, in the Channel List"
 msgstr "%{category}: every channel, in the Channel List"
@@ -6042,12 +6042,12 @@ msgstr "React to %{nick}"
 msgid "(attachment)"
 msgstr "(attachment)"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:214
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:221
 #, elixir-autogen, elixir-format
 msgid "%{hours}h %{minutes}m"
 msgstr "%{hours}h %{minutes}m"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:216
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:223
 #, elixir-autogen, elixir-format
 msgid "%{minutes}m %{seconds}s"
 msgstr "%{minutes}m %{seconds}s"
@@ -6067,17 +6067,17 @@ msgstr "Could not connect to %{peer}."
 msgid "The game expired before it started."
 msgstr "The game expired before it started."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:324
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:332
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "ASCII Art"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:229
 #, elixir-autogen, elixir-format
 msgid "ASCII Art is for registered members."
 msgstr "ASCII Art is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:226
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:228
 #, elixir-autogen, elixir-format
 msgid "Hex Paint is for registered members."
 msgstr "Hex Paint is for registered members."
@@ -6087,52 +6087,52 @@ msgstr "Hex Paint is for registered members."
 msgid "Left button colour, right button colour"
 msgstr "Left button colour, right button colour"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:228
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:230
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is for registered members."
 msgstr "Hex Radio is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:476
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:479
 #, elixir-autogen, elixir-format
 msgid "%{nick} invites you to a P2P session."
 msgstr "%{nick} invites you to a P2P session."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:350
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:358
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "DOS Prompt"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:229
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:231
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is for registered members."
 msgstr "The DOS Prompt is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:232
 #, elixir-autogen, elixir-format
 msgid "The ReactOS PC is for registered members."
 msgstr "The ReactOS PC is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:233
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:235
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS PC is for registered members."
 msgstr "The KolibriOS PC is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:235
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:237
 #, elixir-autogen, elixir-format
 msgid "The RISC OS PC is for registered members."
 msgstr "The RISC OS PC is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:238
 #, elixir-autogen, elixir-format
 msgid "The Atari ST is for registered members."
 msgstr "The Atari ST is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:237
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:239
 #, elixir-autogen, elixir-format
 msgid "The DSL PC is for registered members."
 msgstr "The DSL PC is for registered members."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:238
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:240
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 is for registered members."
 msgstr "The PDP-11 is for registered members."

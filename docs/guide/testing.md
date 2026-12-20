@@ -135,3 +135,36 @@ Part of the [Agent Guide](../AGENT-GUIDE.md) (§13). Section numbers there are s
   reproducible failure disappear. Instrument the browser — a `WebSocket` tap
   through `addInitScript` survives a reload and costs the server nothing — and
   raise server logging to a level the default already prints.
+- **What a crowd costs is measured by the load harness, never by the suite.**
+  `apps/retro_hex_chat_web/test/load/visitor_burst_test.exs` is tagged `:load` and excluded
+  everywhere; run it on its own, with production's scheduler count:
+
+  ```bash
+  cd apps/retro_hex_chat_web
+  ELIXIR_ERL_OPTIONS="+S 3:3" LOAD_SIZES=25,50,100,200 LOAD_GATE=1 \
+    mix test test/load/visitor_burst_test.exs \
+    --only "test:test a burst of visitors, arriving and leaving"
+  ```
+
+  Four scenarios: a burst of visitors arriving and leaving (`LOAD_SIZES`, `LOAD_PATH`), what
+  an arrival costs the visitors already there (`LOAD_BASE`, `LOAD_EXTRA`, always profiled),
+  members signing in (`LOAD_MEMBERS`) and a line said to everybody watching (`LOAD_READERS`,
+  `LOAD_LINES`). `LOAD_PROFILE=1` adds a per-function profile of the screens involved
+  (`LOAD_PROFILE_ROWS` lines of it); `LOAD_GATE=1` turns the burst report into a verdict — no
+  visitor fails, and the server's cost per visitor at the largest burst is at most twice the
+  smallest's.
+  - **Only the server is counted.** Each visitor is a LiveViewTest client in the same node,
+    holding tens of megabytes of DOM against well under one for the LiveView it drives; the report
+    leaves the clients out of every figure, and "the server caught up" waits on the channel's
+    and the LiveViews' mailboxes, not on the clients still parsing. The clients are also why
+    a burst of a few hundred kills the test's node on a laptop: that is the harness's ceiling,
+    not the server's — the report prints both memories, so the next run says where it is.
+  - **The database outlives the sandbox's patience.** The harness takes the sandbox over with
+    an owner of its own (`start_owner!(shared: true, ownership_timeout: :infinity)`, after
+    switching the mode back to manual), and turns `RetroHexChat.Flight` on, as production has
+    it — the suite runs with it off, because concurrent tests each see their own database.
+  - **`:tprof` is not on the code path by default.** `Mix.ensure_application!(:tools)` puts
+    it there before a profile; the compiler's "undefined" warnings about it in this file are
+    expected.
+  - **A cost found here gets a test of its own in the suite** — a trace of the function that
+    must not run, a count of the queries a screen makes — so it cannot come back unseen.

@@ -14,6 +14,7 @@ defmodule RetroHexChat.Chat.Service do
     Content,
     Conversation,
     Message,
+    MessageFacts,
     Policy,
     PrivateMessage,
     Queries,
@@ -58,7 +59,7 @@ defmodule RetroHexChat.Chat.Service do
            ) do
       Observability.set_current_span_attributes(%{"chat.message.id" => message.id})
       SendOptions.before_broadcast(opts, message.id)
-      broadcast_message(channel_name, message)
+      broadcast_message(channel_name, message, opts)
       {:ok, message}
     end
   end
@@ -243,7 +244,7 @@ defmodule RetroHexChat.Chat.Service do
            type: "system"
          }) do
       {:ok, message} ->
-        broadcast_message(channel_name, message)
+        broadcast_message(channel_name, message, [])
         {:ok, message}
 
       {:error, _} = err ->
@@ -282,7 +283,7 @@ defmodule RetroHexChat.Chat.Service do
            ) do
       Observability.set_current_span_attributes(%{"chat.message.id" => pm.id})
       SendOptions.before_broadcast(opts, pm.id)
-      broadcast_private_message(sender, recipient, pm)
+      broadcast_private_message(sender, recipient, pm, opts)
       {:ok, pm}
     end
   end
@@ -410,7 +411,12 @@ defmodule RetroHexChat.Chat.Service do
 
         broadcast(Conversation.topics(parent), %{
           event: "reply_quote_updated",
-          payload: %{parent_id: parent.id, new_preview: preview, reply_ids: reply_ids}
+          payload: %{
+            parent_id: parent.id,
+            new_preview: preview,
+            reply_ids: reply_ids,
+            rows: MessageFacts.rows(row_kind(parent), reply_ids)
+          }
         })
     end
   end
@@ -426,7 +432,7 @@ defmodule RetroHexChat.Chat.Service do
   # The copies differ only in who the other person is and which way the message
   # went, which is exactly what a reader needs to file it without asking who it
   # is again.
-  defp broadcast_private_message(sender, recipient, pm) do
+  defp broadcast_private_message(sender, recipient, pm, opts) do
     payload = %{
       sender: pm.sender_nickname,
       recipient: pm.recipient_nickname,
@@ -440,6 +446,8 @@ defmodule RetroHexChat.Chat.Service do
       reply_to_preview: pm.reply_to_preview,
       attachments: Attachments.payloads(pm)
     }
+
+    payload = MessageFacts.put(payload, opts)
 
     Observability.span(
       [:retro_hex_chat, :chat, :message, :broadcast],
@@ -470,7 +478,7 @@ defmodule RetroHexChat.Chat.Service do
     end
   end
 
-  defp broadcast_message(channel_name, message) do
+  defp broadcast_message(channel_name, message, opts) do
     payload = %{
       channel: channel_name,
       author: message.author_nickname,
@@ -484,6 +492,8 @@ defmodule RetroHexChat.Chat.Service do
       reply_to_preview: message.reply_to_preview,
       attachments: Attachments.payloads(message)
     }
+
+    payload = MessageFacts.put(payload, opts)
 
     Observability.span(
       [:retro_hex_chat, :chat, :message, :broadcast],
@@ -514,15 +524,21 @@ defmodule RetroHexChat.Chat.Service do
   # What happened to a message reaches whoever is in the conversation it was
   # written in, and says which conversation that was — a channel names itself, a
   # private one names a participant, and a reader tells them apart by that.
+  # Every reader redraws the line, so the row travels with the news
+  # (`MessageFacts.row/1`) rather than each reader reading it back.
   defp broadcast_to_conversation(message, event, payload) do
     broadcast(Conversation.topics(message), %{
       event: event,
       payload:
         payload
         |> Map.put(:id, message.id)
+        |> Map.put(:row, MessageFacts.row(message))
         |> Map.merge(Conversation.address(message))
     })
   end
+
+  defp row_kind(%PrivateMessage{}), do: :private_message
+  defp row_kind(_message), do: :message
 
   defp broadcast(topics, message) do
     Enum.each(topics, &Phoenix.PubSub.broadcast(RetroHexChat.PubSub, &1, message))

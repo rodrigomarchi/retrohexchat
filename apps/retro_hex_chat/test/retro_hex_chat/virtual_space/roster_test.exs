@@ -121,6 +121,35 @@ defmodule RetroHexChat.VirtualSpace.RosterTest do
       assert_receive {:space_roster, %{space_id: ^channel, participants: ["ana", "bob"]}}, 1_000
     end
 
+    # The list goes to every screen showing the space's card and to its
+    # antechamber; telling them a list they already have is only traffic.
+    test "is silent when the list did not change" do
+      channel = start_channel_space(["ana"])
+      {:ok, _joined} = ChannelSpaceServer.join(channel, %{user_id: nil, nickname: "ana"})
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.space_roster(channel))
+
+      # Looking in again from a second tab seats nobody new.
+      {:ok, _again} = ChannelSpaceServer.join(channel, %{user_id: nil, nickname: "ana"})
+
+      refute_receive {:space_roster, _payload}, 150
+    end
+
+    # Who is inside is read from what each room published; asking the space
+    # and every room behind its gates was a call per room per reader.
+    test "is read without asking the space" do
+      channel = start_channel_space(["ana"])
+      {:ok, _joined} = ChannelSpaceServer.join(channel, %{user_id: nil, nickname: "ana"})
+      {:ok, space_pid} = RetroHexChat.VirtualSpace.Registry.lookup({:channel_space, channel})
+      _ = :sys.get_state(space_pid)
+
+      :erlang.trace(space_pid, true, [:receive])
+      roster = VirtualSpace.roster(channel)
+      :erlang.trace(space_pid, false, [:receive])
+
+      assert roster == ["ana"]
+      refute_received {:trace, ^space_pid, :receive, {:"$gen_call", _, :snapshot}}
+    end
+
     test "carries none of the movement the space's own topic carries" do
       channel = start_channel_space(["ana"])
       {:ok, joined} = ChannelSpaceServer.join(channel, %{user_id: nil, nickname: "ana"})

@@ -104,9 +104,22 @@ defmodule RetroHexChat.Chat.Content.Markdown do
     end
   end
 
+  # The attributes read and written here, each with its patterns compiled with
+  # the module rather than once per attribute of every line rendered.
+  @attr_names ~w(alt src href data-url target loading decoding referrerpolicy)
+
+  @attr_value_patterns (for name <- @attr_names, into: %{} do
+                          {name,
+                           Regex.compile!("\\s" <> Regex.escape(name) <> "=\"([^\"]*)\"", "i")}
+                        end)
+
+  @attr_present_patterns (for name <- @attr_names, into: %{} do
+                            {name, Regex.compile!("\\s" <> Regex.escape(name) <> "=", "i")}
+                          end)
+
   @spec attr_value(String.t(), String.t()) :: String.t() | nil
   defp attr_value(attrs, name) do
-    case Regex.run(~r/\s#{Regex.escape(name)}="([^"]*)"/i, attrs) do
+    case Regex.run(Map.fetch!(@attr_value_patterns, name), attrs) do
       [_full_match, value] -> value
       nil -> nil
     end
@@ -122,7 +135,7 @@ defmodule RetroHexChat.Chat.Content.Markdown do
 
   @spec ensure_attr(String.t(), String.t(), String.t()) :: String.t()
   defp ensure_attr(attrs, name, value) do
-    if Regex.match?(~r/\s#{Regex.escape(name)}=/i, attrs) do
+    if Regex.match?(Map.fetch!(@attr_present_patterns, name), attrs) do
       attrs
     else
       attrs <> ~s( #{name}="#{value}")

@@ -40,6 +40,7 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
   alias RetroHexChat.VirtualSpace.Events
   alias RetroHexChat.VirtualSpace.Map, as: SpaceMap
   alias RetroHexChat.VirtualSpace.Registry
+  alias RetroHexChat.VirtualSpace.Rosters
 
   @pubsub RetroHexChat.PubSub
   @action_cooldown_ms 250
@@ -287,6 +288,34 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
     call(channel_name, :snapshot)
   end
 
+  @doc """
+  Who is inside the room `space_id` (a channel's space or a room behind its
+  gates) — from what the room published (`Rosters`), without asking it. A room
+  that is not running has nobody inside; one that has not published yet is
+  asked.
+  """
+  @spec roster(String.t()) :: [String.t()]
+  def roster(space_id), do: roster_of(registry_key(space_id), space_id)
+
+  @doc "The same, for a private space."
+  @spec direct_message_roster(String.t()) :: [String.t()]
+  def direct_message_roster(space_id), do: roster_of({:direct_message_space, space_id}, space_id)
+
+  defp roster_of(key, space_id) do
+    with {:ok, _pid} <- Registry.lookup(key),
+         {:ok, nicknames} <- Rosters.get(space_id) do
+      nicknames
+    else
+      {:error, :not_found} -> []
+      :none -> key |> call_by_key(:snapshot) |> snapshot_nicknames()
+    end
+  end
+
+  defp snapshot_nicknames({:ok, %{participants: participants}}),
+    do: participants |> Map.values() |> Enum.map(& &1.nickname) |> Enum.sort()
+
+  defp snapshot_nicknames(_absent), do: []
+
   @spec direct_message_snapshot(String.t()) :: {:ok, map()} | {:error, :not_found}
   def direct_message_snapshot(space_id) do
     call_by_key({:direct_message_space, space_id}, :snapshot)
@@ -327,6 +356,12 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
   # --- GenServer callbacks ---
 
   @impl true
+  def terminate(_reason, state) do
+    Rosters.delete(state.channel_name)
+    :ok
+  end
+
+  @impl true
   def init({:channel, channel_name}) do
     init_channel_state(channel_name)
   end
@@ -358,7 +393,9 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
           participants: %{},
           seats: %{},
           viewer_count: 0,
-          participant_counts: %{current: 0, peak: 0}
+          participant_counts: %{current: 0, peak: 0},
+          # The list last told on the roster topic (`update_participant_counts/1`).
+          told_roster: nil
         }
 
         state = sync_channel_members(state)
@@ -399,7 +436,8 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
         participants: %{},
         seats: %{},
         viewer_count: 0,
-        participant_counts: %{current: 0, peak: 0}
+        participant_counts: %{current: 0, peak: 0},
+        told_roster: nil
       }
 
       state =
@@ -442,7 +480,9 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
           participants: %{},
           seats: %{},
           viewer_count: 0,
-          participant_counts: %{current: 0, peak: 0}
+          participant_counts: %{current: 0, peak: 0},
+          # The list last told on the roster topic (`update_participant_counts/1`).
+          told_roster: nil
         })
 
       state = seed_construct_members(state)
@@ -696,16 +736,23 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
           |> Enum.reject(&MapSet.member?(current_keys, &1))
           |> Enum.reduce(state, &remove_channel_member_by_key/2)
 
-        # Every new seat's flag in one lookup rather than one per member.
-        locales =
-          members
-          |> Enum.map(fn {nick, _role} -> nick end)
-          |> Enum.reject(&Map.has_key?(state.participants, channel_participant_key(&1)))
-          |> NickLocales.for_nicks()
+        # Only the members not seated yet are seated — every seat's flag in one
+        # lookup — and a seated member is touched only when their role in the
+        # channel moved, so a sync with nothing new costs a set difference. A
+        # seat somebody is looking out of stays lit.
+        {new_members, seated} =
+          Enum.split_with(members, fn {nick, _role} ->
+            not Map.has_key?(state.participants, channel_participant_key(nick))
+          end)
 
-        Enum.reduce(members, state, fn {nick, role}, acc ->
-          add_channel_member(acc, nick, role, nil, {:known, Map.get(locales, nick)})
-        end)
+        locales = new_members |> Enum.map(fn {nick, _role} -> nick end) |> NickLocales.for_nicks()
+
+        state =
+          Enum.reduce(new_members, state, fn {nick, role}, acc ->
+            add_channel_member(acc, nick, role, nil, {:known, Map.get(locales, nick)})
+          end)
+
+        Enum.reduce(seated, state, fn {nick, role}, acc -> put_channel_role(acc, nick, role) end)
 
       {:error, :not_found} ->
         state
@@ -713,6 +760,16 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
   end
 
   defp sync_channel_members(state), do: state
+
+  # A seated member's role follows the channel's, written only when it moved.
+  defp put_channel_role(state, nick, role) do
+    key = channel_participant_key(nick)
+    role = channel_role(role)
+
+    if state.participants[key].role == role,
+      do: state,
+      else: update_in(state.participants[key], &%{&1 | role: role})
+  end
 
   defp remove_channel_member_by_key(key, state) do
     case Map.fetch(state.participants, key) do
@@ -1753,27 +1810,36 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
   # antechamber someone is standing in before they walk in, and the chat's card
   # for a space its reader is not in. It rides its own topic because the space's
   # own topic is a movement delta per step per character.
-  defp broadcast_roster(state) do
+  #
+  # Told only when the list changed: a member joining the channel, a second tab
+  # coming online, a rename that lands on the same names change nothing on it.
+  defp broadcast_roster(%{told_roster: told} = state, online) when online == told, do: state
+
+  defp broadcast_roster(state, online) do
+    Rosters.put(state.channel_name, online)
+
     Phoenix.PubSub.broadcast(
       @pubsub,
       Topics.space_roster(state.channel_name),
-      {:space_roster, %{space_id: state.channel_name, participants: online_nicknames(state)}}
+      {:space_roster, %{space_id: state.channel_name, participants: online}}
     )
 
-    broadcast_parent_roster(state)
+    broadcast_parent_roster(state, online)
+    %{state | told_roster: online}
   end
 
   # A Construct is a room of its space, so who is in it changes who is in the
-  # space: the space's card and antechamber are told to read it again.
-  defp broadcast_parent_roster(%{realm: :construct, membership_id: parent_id}) do
+  # space: the space hears this room's own list, and puts it beside the others
+  # it holds rather than reading every room again.
+  defp broadcast_parent_roster(%{realm: :construct, membership_id: parent_id} = state, online) do
     Phoenix.PubSub.broadcast(
       @pubsub,
       Topics.space_roster(parent_id),
-      {:space_roster, %{space_id: parent_id, changed: :construct}}
+      {:space_roster, %{space_id: parent_id, room: state.channel_name, participants: online}}
     )
   end
 
-  defp broadcast_parent_roster(_state), do: :ok
+  defp broadcast_parent_roster(_state, _online), do: :ok
 
   # Wire-protocol snapshot (see `js/lib/space/protocol.js`): a server timestamp
   # plus participants keyed by participant key, each in the public view shape.
@@ -1812,7 +1878,7 @@ defmodule RetroHexChat.VirtualSpace.ChannelSpaceServer do
   defp update_participant_counts(state) do
     count = online_count(state)
     Events.emit_participant_count(state.channel_name, count)
-    broadcast_roster(state)
+    state = broadcast_roster(state, online_nicknames(state))
 
     participant_counts = %{
       current: count,

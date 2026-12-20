@@ -34,7 +34,11 @@ defmodule RetroHexChatWeb.ChatLive.GroupCallReadModel do
       when is_list(channels) do
     channels
     |> Enum.filter(&is_binary/1)
-    |> Enum.reduce(socket, &refresh(&2, &1))
+    |> GroupCallSummary.fetch_many()
+    |> Enum.reduce(socket, fn
+      {channel, nil}, acc -> mark_inactive(acc, channel)
+      {channel, summary}, acc -> mark_active(acc, channel, summary)
+    end)
   end
 
   def refresh_all(socket), do: socket

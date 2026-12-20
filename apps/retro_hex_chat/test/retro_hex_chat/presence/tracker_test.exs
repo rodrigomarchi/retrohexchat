@@ -106,4 +106,36 @@ defmodule RetroHexChat.Presence.TrackerTest do
       assert user.away_message == nil
     end
   end
+
+  # Every presence read and write is a call to the shard owning its topic; one
+  # shard would serialise every channel on the server behind each other.
+  test "runs one shard per scheduler" do
+    assert [{:pool_size, size}] = :ets.lookup(Tracker, :pool_size)
+    assert size == System.schedulers_online()
+  end
+
+  describe "metas/2" do
+    test "reads several people at once, keyed and leaving out the absent" do
+      topic = "test:metas:#{System.unique_integer([:positive])}"
+      test = self()
+
+      pid =
+        spawn(fn ->
+          Tracker.track_user(topic, "Ana", %{locale: "pt_BR"})
+          Tracker.track_user(topic, "Ben", %{locale: "en"})
+          send(test, :tracked)
+          receive do: (:stop -> :ok)
+        end)
+
+      assert_receive :tracked
+      on_exit(fn -> send(pid, :stop) end)
+
+      metas = Tracker.metas(topic, ["ana", "Ben", "Nobody"])
+
+      assert Map.keys(metas) |> Enum.sort() == ["ana", "ben"]
+      assert metas["ana"].locale == "pt_BR"
+      assert Tracker.metas(topic, ["ANA"]) |> Map.keys() == ["ana"]
+      assert Tracker.metas(topic, []) == %{}
+    end
+  end
 end

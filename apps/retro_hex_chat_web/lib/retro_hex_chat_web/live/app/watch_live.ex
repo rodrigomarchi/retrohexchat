@@ -29,7 +29,7 @@ defmodule RetroHexChatWeb.App.WatchLive do
 
   alias Phoenix.LiveView.Socket
   alias RetroHexChat.Accounts.NickLocales
-  alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Games.Board
   alias RetroHexChat.Games.Catalog
   alias RetroHexChat.Games.Result
   alias RetroHexChat.Games.Watchers
@@ -61,8 +61,9 @@ defmodule RetroHexChatWeb.App.WatchLive do
          player_locales:
            NickLocales.for_nicks(Enum.reject([summary.created_by, summary.peer], &is_nil/1)),
          round: 0,
-         watchers: Watchers.count(token)
+         watcher_keys: Watchers.keys(token)
        )
+       |> then(&assign(&1, watchers: MapSet.size(&1.assigns.watcher_keys)))
        |> assign_game(Lobby.current_game(token) || %{status: "idle", game_id: nil})}
     else
       _not_watchable ->
@@ -99,8 +100,13 @@ defmodule RetroHexChatWeb.App.WatchLive do
   @spec handle_info(term(), Socket.t()) :: {:noreply, Socket.t()}
   def handle_info({:watch_game, payload}, socket), do: {:noreply, assign_game(socket, payload)}
 
-  def handle_info(%{event: "presence_diff"}, socket),
-    do: {:noreply, assign(socket, :watchers, Watchers.count(socket.assigns.token))}
+  # Each page watching counts once under a key of its own: the set is kept by
+  # the diffs — a join already held is not counted twice — rather than by
+  # reading everybody watching again on every arrival.
+  def handle_info(%{event: "presence_diff", payload: diff}, socket) do
+    keys = Watchers.apply_diff(Map.get(socket.assigns, :watcher_keys, MapSet.new()), diff)
+    {:noreply, assign(socket, watcher_keys: keys, watchers: MapSet.size(keys))}
+  end
 
   # A new game gets a new canvas, so its engine starts from nothing.
   defp assign_game(socket, %{status: "playing"} = game) do
@@ -128,7 +134,7 @@ defmodule RetroHexChatWeb.App.WatchLive do
 
   # The matches somebody who came for this one could watch instead.
   defp others(token) do
-    Activity.live_matches()
+    Board.current().live_matches
     |> Enum.reject(&(&1.token == token))
     |> Enum.take(5)
     |> LiveMatch.put_player_locales()

@@ -14,13 +14,18 @@ defmodule RetroHexChatWeb.Site.About do
   alias RetroHexChatWeb.I18n
   alias RetroHexChatWeb.I18n.Locales
   alias RetroHexChatWeb.Icons
+  alias RetroHexChatWeb.PerLocale
   alias RetroHexChatWeb.PublicPages
   alias RetroHexChatWeb.SEO
   alias RetroHexChatWeb.Site.Window
 
   @doc "The About window's declaration."
   @spec window() :: Window.t()
-  def window do
+  def window, do: PerLocale.fetch({__MODULE__, :window}, &build_window/0)
+
+  # Translations and the build's version: the same for every reader of one
+  # language, drawn by the taskbar, the Start menu and the desktop.
+  defp build_window do
     Window.new("about", dgettext("landing", "About"), :icon_lightbulb,
       width: 640,
       body: &about/1,

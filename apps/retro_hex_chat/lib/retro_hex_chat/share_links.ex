@@ -56,6 +56,10 @@ defmodule RetroHexChat.ShareLinks do
   @spec describe_many([term()]) :: %{String.t() => Card.t()}
   defdelegate describe_many(slugs), to: Service
 
+  @doc "The same, described once for every reader of one event (`key`)."
+  @spec describe_many([term()], term()) :: %{String.t() => Card.t()}
+  defdelegate describe_many(slugs, key), to: Service
+
   @spec revoke(term(), String.t()) ::
           {:ok, Schema.Link.t()} | {:error, :not_found | :unauthorized}
   defdelegate revoke(slug, revoked_by), to: Service

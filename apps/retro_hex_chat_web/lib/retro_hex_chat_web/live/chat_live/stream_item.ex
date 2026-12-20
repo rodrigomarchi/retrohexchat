@@ -32,6 +32,9 @@ defmodule RetroHexChatWeb.ChatLive.StreamItem do
   alias RetroHexChatWeb.ChatLive.Helpers.Messages
 
   @optional_fields [
+    # What the broadcast already looked up for every reader
+    # (`RetroHexChat.Chat.MessageFacts`); the viewport reads it and drops it.
+    :facts,
     :reply_to_id,
     :reply_to_author,
     :reply_to_preview,
@@ -72,6 +75,11 @@ defmodule RetroHexChatWeb.ChatLive.StreamItem do
     )
     |> put_optional(message)
   end
+
+  @doc "The row for a stored line of either kind, by the table it came from."
+  @spec from_message_like(map()) :: map()
+  def from_message_like(%RetroHexChat.Chat.PrivateMessage{} = pm), do: from_private_message(pm)
+  def from_message_like(message), do: from_message(message)
 
   @doc "The row for a message written in a private conversation."
   @spec from_private_message(map()) :: map()

@@ -45,9 +45,12 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
 
   alias RetroHexChat.Accounts.Avatars
   alias RetroHexChat.Accounts.NickLocales
+  alias RetroHexChat.Accounts.NicknameValidator
   alias RetroHexChat.Arcade
   alias RetroHexChat.Channels.ScheduledEvents
+  alias RetroHexChat.Flight
   alias RetroHexChat.Games.Results
+  alias RetroHexChat.Nickname
   alias RetroHexChat.Scraper
   alias RetroHexChat.ShareLinks
   alias RetroHexChat.ShareLinks.Card
@@ -155,6 +158,22 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   end
 
   @doc """
+  `restyle/1` for one person's colour: only the rows that draw their name —
+  the lines they said and the lines answering them — are drawn again, in place.
+  """
+  @spec restyle_nick(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
+  def restyle_nick(socket, nick) do
+    send_update(__MODULE__, id: @id, action: {:restyle_nick, nick})
+    socket
+  end
+
+  # The two places a row prints a name in its owner's colour.
+  defp draws_nick?(row, nick) do
+    Nickname.equal?(Map.get(row, :author), nick) or
+      Nickname.equal?(Map.get(row, :reply_to_author), nick)
+  end
+
+  @doc """
   Gives the rows waiting on a page the card it just became. Returns the socket.
 
   A link pasted a second before the scrape finished would otherwise stay bare
@@ -189,6 +208,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
        show_avatars: true,
        unread_boundary_id: nil,
        rendered: [],
+       rendered_ids: MapSet.new(),
        share_card_spaces: MapSet.new(),
        scrollback?: false
      )
@@ -200,13 +220,13 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   def update(%{action: {:insert, msg}}, socket) do
     msg = decorate(socket, msg)
 
-    case Enum.find(socket.assigns.rendered, &(&1.id == Map.get(msg, :id))) do
+    case on_screen(socket, Map.get(msg, :id)) do
       nil ->
         msg = socket.assigns.rendered |> MessageGrouping.annotate_after([msg], tz(socket)) |> hd()
 
         {:ok,
          socket
-         |> track(fn rendered -> upsert(rendered, msg) end)
+         |> append(msg)
          |> stream_insert(:chat_messages, msg, tail_opts(socket))
          |> restart_top()}
 
@@ -221,7 +241,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # to "is this row on screen" — and the row is dropped rather than appended
   # when it is not.
   def update(%{action: {:insert_if_present, msg}}, socket) do
-    if Enum.any?(socket.assigns.rendered, &(&1.id == Map.get(msg, :id))) do
+    if MapSet.member?(socket.assigns.rendered_ids, Map.get(msg, :id)) do
       update(%{action: {:insert, msg}}, socket)
     else
       {:ok, socket}
@@ -272,7 +292,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # same thing (rows removed, rows added), and guessing between them throws a
   # reader paging through history down to the newest message.
   def update(%{action: {:reset, items}}, socket) do
-    items = items |> decorate_all(viewer(socket)) |> MessageGrouping.annotate_all(tz(socket))
+    items = items |> decorate_page(viewer(socket)) |> MessageGrouping.annotate_all(tz(socket))
 
     {:ok,
      socket
@@ -298,8 +318,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # a conference nobody joined must not repaint a screenful of messages, and a
   # reset would throw a reader in the middle of a scrollback down to the newest
   # line to say that somebody entered a call.
-  def update(%{action: :refresh_share_cards}, socket) do
-    {:ok, refresh_share_cards(socket)}
+  def update(%{action: {:refresh_share_cards, scope}}, socket) do
+    {:ok, refresh_share_cards(socket, scope)}
   end
 
   # Re-streaming what is already held is what makes a presentation change cost
@@ -308,6 +328,13 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   #
   # The timezone is part of the presentation, so headers and day breaks are
   # drawn again; every band stays the one it was given.
+  def update(%{action: {:restyle_nick, nick}}, socket) do
+    {:ok,
+     socket.assigns.rendered
+     |> Enum.filter(&draws_nick?(&1, nick))
+     |> Enum.reduce(socket, &stream_insert(&2, :chat_messages, &1))}
+  end
+
   def update(%{action: :restyle}, socket) do
     rendered = MessageGrouping.place_again(socket.assigns.rendered, tz(socket))
 
@@ -440,9 +467,38 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
     rendered = if socket.assigns.scrollback?, do: rendered, else: Enum.take(rendered, -@dom_limit)
 
     socket
-    |> assign(rendered: rendered)
+    |> assign(rendered: rendered, rendered_ids: MapSet.new(rendered, & &1.id))
     |> announce_share_card_spaces()
   end
+
+  # A new row at the foot — what every line said in the room costs every
+  # reader. The mirror moves by the row and the rows the tail drops, and the
+  # Spaces on screen are counted again only when one of those carries one.
+  defp append(socket, msg) do
+    rendered = socket.assigns.rendered
+    excess = if socket.assigns.scrollback?, do: 0, else: length(rendered) + 1 - @dom_limit
+    {dropped, kept} = if excess > 0, do: Enum.split(rendered, excess), else: {[], rendered}
+
+    ids =
+      dropped
+      |> Enum.reduce(socket.assigns.rendered_ids, &MapSet.delete(&2, &1.id))
+      |> MapSet.put(msg.id)
+
+    socket = assign(socket, rendered: kept ++ [msg], rendered_ids: ids)
+
+    if Enum.any?([msg | dropped], &space_card?/1),
+      do: announce_share_card_spaces(socket),
+      else: socket
+  end
+
+  # The row on screen with this id, or nil — the index answers "is it there"
+  # without walking the rows.
+  defp on_screen(socket, id) do
+    if MapSet.member?(socket.assigns.rendered_ids, id),
+      do: Enum.find(socket.assigns.rendered, &(&1.id == id))
+  end
+
+  defp space_card?(row), do: match?(%{kind: "space"}, Map.get(row, :share_card))
 
   # An arriving message drops the oldest row once the tail is full, and drops
   # nothing at all once the reader has paged back.
@@ -452,14 +508,16 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
 
   # ── Live share cards ───────────────────────────────────────
 
-  @spec refresh_share_cards(Phoenix.LiveView.Socket.t()) :: Phoenix.LiveView.Socket.t()
-  defp refresh_share_cards(socket) do
-    carrying = Enum.filter(socket.assigns.rendered, &is_map(Map.get(&1, :share_card)))
+  @spec refresh_share_cards(Phoenix.LiveView.Socket.t(), map()) :: Phoenix.LiveView.Socket.t()
+  # Only the cards the news is about are described again — and once for every
+  # reader of the same news (`ShareLinks.describe_many/2`).
+  defp refresh_share_cards(socket, scope) do
+    carrying = Enum.filter(socket.assigns.rendered, &in_scope?(Map.get(&1, :share_card), scope))
 
     described =
       carrying
       |> Enum.map(& &1.share_card.slug)
-      |> ShareLinks.describe_many()
+      |> ShareLinks.describe_many(scope.key)
 
     changed =
       carrying
@@ -469,6 +527,14 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
 
     replace_rows(socket, changed)
   end
+
+  defp in_scope?(%{kind: kind} = card, scope) do
+    kind in scope.kinds and
+      (not Map.has_key?(scope, :space_id) or
+         Map.get(card.target || %{}, "space_id") == scope.space_id)
+  end
+
+  defp in_scope?(_card, _scope), do: false
 
   # A card described again is the same person's: the flag looked up with the
   # page stays, rather than a lookup per refresh.
@@ -576,17 +642,29 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
 
   defp viewer(socket), do: socket.assigns[:viewer]
 
+  # A page read by somebody without an account — a visitor, whose guest name
+  # nobody can register — is decorated the same for all of them: no answer of
+  # their own to an event. So a crowd arriving together decorates it once
+  # (`RetroHexChat.Flight`).
+  defp decorate_page(items, viewer) do
+    if is_nil(viewer) or NicknameValidator.guest?(viewer),
+      do: Flight.run({:decorated_page, items}, fn -> decorate_all(items, nil) end),
+      else: decorate_all(items, viewer)
+  end
+
   @spec decorate_all([map()], String.t() | nil) :: [map()]
   defp decorate_all([], _viewer), do: []
 
   defp decorate_all(items, viewer) do
     items = Enum.map(items, &tag_link/1)
 
+    # An arrival's links were read once where it was broadcast, and the read
+    # recorded there; a page of history records its own.
     cards =
       items
       |> Enum.map(&Map.get(&1, :link_preview_hash))
       |> Enum.reject(&is_nil/1)
-      |> Scraper.cards()
+      |> Scraper.cards(touch: not Enum.all?(items, &Map.has_key?(&1, :facts)))
 
     items
     |> Enum.map(&put_card(&1, cards))
@@ -595,7 +673,16 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
     |> put_result_cards()
     |> put_avatars()
     |> put_locales()
+    |> Enum.map(&Map.delete(&1, :facts))
   end
+
+  # A line that arrived with its facts (`RetroHexChat.Chat.MessageFacts`) says
+  # whether anything hangs a card off it; one sent without a card hook has none,
+  # and every reader asking the database to be sure was the cost of each line.
+  defp may_carry_card?(%{facts: %{cards?: cards?}}), do: cards?
+  defp may_carry_card?(_item), do: true
+
+  defp card_candidates(items), do: Enum.filter(items, &may_carry_card?/1)
 
   # The ids of the rows written in one kind of conversation. Channel lines and
   # private lines are numbered apart, so anything resolved by a line's id asks
@@ -612,14 +699,21 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # one, so a screenful of plain private lines asks nothing.
   @spec put_result_cards([map()]) :: [map()]
   defp put_result_cards(items) do
+    candidates = card_candidates(items)
+
     cards = %{
-      channel: Results.cards_for_messages(:channel, ids_from(items, :channel)),
+      channel: Results.cards_for_messages(:channel, ids_from(candidates, :channel)),
       private:
-        Results.cards_for_messages(:private, ids_from(Enum.filter(items, &p2p_line?/1), :private))
+        Results.cards_for_messages(
+          :private,
+          ids_from(Enum.filter(candidates, &p2p_line?/1), :private)
+        )
     }
 
     cards = put_player_locales(cards)
-    plays = items |> ids_from(:channel) |> Arcade.play_cards_for_messages() |> put_play_locales()
+
+    plays =
+      candidates |> ids_from(:channel) |> Arcade.play_cards_for_messages() |> put_play_locales()
 
     Enum.map(items, fn item ->
       item = put_play_card(item, plays)
@@ -686,28 +780,53 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   @spec put_avatars([map()]) :: [map()]
   defp put_avatars(items) do
     avatars =
-      items |> Enum.map(&Map.get(&1, :author)) |> Enum.filter(&is_binary/1) |> Avatars.for_nicks()
+      items
+      |> Enum.reject(&(Map.has_key?(&1, :facts) or narration?(&1)))
+      |> Enum.map(&Map.get(&1, :author))
+      |> Enum.filter(&is_binary/1)
+      |> Avatars.for_nicks()
 
-    Enum.map(items, &StreamItem.put_avatar(&1, Map.get(avatars, Map.get(&1, :author))))
+    Enum.map(items, fn item ->
+      known = item |> Map.get(:facts, %{}) |> Map.get(:avatars, avatars)
+      StreamItem.put_avatar(item, Map.get(known, Map.get(item, :author)))
+    end)
   end
 
   # The flag beside each nickname, for the same batch and for the same reason —
   # the authors, whoever they answer, and whoever shared a card they posted.
+  # The rows whose author is never drawn with a flag or a portrait.
+  @narration [:system, :service, :error, :announcement, :inline_help, :visitor_greeting]
+
+  defp narration?(item), do: Map.get(item, :type) in @narration
+
   @spec put_locales([map()]) :: [map()]
   defp put_locales(items) do
-    locales =
+    looked_up =
       items
-      |> Enum.flat_map(&[Map.get(&1, :author), Map.get(&1, :reply_to_author), share_creator(&1)])
+      |> Enum.flat_map(&locale_nicks/1)
       |> Enum.filter(&is_binary/1)
       |> NickLocales.for_nicks()
 
     Enum.map(items, fn item ->
+      locales = item |> Map.get(:facts, %{}) |> Map.get(:locales, %{}) |> Map.merge(looked_up)
+
       item
       |> StreamItem.put_locale(Map.get(locales, Map.get(item, :author)))
       |> StreamItem.put_reply_locale(Map.get(locales, Map.get(item, :reply_to_author)))
       |> put_creator_locale(locales)
     end)
   end
+
+  # The author and the person answered come with an arrival's facts; only a
+  # shared card's creator is still asked about, and only when there is one.
+  defp locale_nicks(%{facts: _facts} = item), do: [share_creator(item)]
+
+  # Narration — the server's notices, help, a greeting — draws no author's
+  # flag or portrait, so nobody is asked about its author.
+  defp locale_nicks(%{type: type} = item) when type in @narration, do: [share_creator(item)]
+
+  defp locale_nicks(item),
+    do: [Map.get(item, :author), Map.get(item, :reply_to_author), share_creator(item)]
 
   defp share_creator(%{share_card: %{creator_nick: nick}}), do: nick
   defp share_creator(_item), do: nil
@@ -724,16 +843,34 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # the cards and one for this reader's own answers, per screenful.
   @spec put_event_cards([map()], String.t() | nil) :: [map()]
   defp put_event_cards(items, viewer) do
-    cards = items |> ids_from(:channel) |> ScheduledEvents.cards_for_messages()
+    {known, rest} = Enum.split_with(items, &event_known?/1)
 
-    if map_size(cards) == 0 do
-      items
-    else
-      going =
-        ScheduledEvents.attending_many(viewer || "", Enum.map(Map.values(cards), & &1.event_id))
+    cards =
+      rest |> card_candidates() |> ids_from(:channel) |> ScheduledEvents.cards_for_messages()
 
-      Enum.map(items, &put_event_card(&1, cards, going))
-    end
+    going =
+      if map_size(cards) == 0,
+        do: MapSet.new(),
+        else:
+          ScheduledEvents.attending_many(viewer || "", Enum.map(Map.values(cards), & &1.event_id))
+
+    known_ids = MapSet.new(known, & &1.id)
+
+    Enum.map(items, fn item ->
+      if MapSet.member?(known_ids, item.id),
+        do: put_known_event(item, viewer),
+        else: put_event_card(item, cards, going)
+    end)
+  end
+
+  # A row that brought its event card and who is going (`MessageFacts.row/1`)
+  # answers this reader's own question on the spot.
+  defp event_known?(item), do: item |> Map.get(:facts, %{}) |> Map.has_key?(:event_card)
+
+  defp put_known_event(%{facts: %{event_card: card, attendees: attendees}} = item, viewer) do
+    item
+    |> Map.put(:event_card, card)
+    |> Map.put(:event_attending, is_binary(viewer) and viewer in attendees)
   end
 
   @spec put_event_card(map(), map(), MapSet.t()) :: map()
@@ -852,8 +989,22 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageViewport do
   # Rows already on screen, drawn again in place: the mirror and the stream
   # change together.
   defp replace_rows(socket, msgs) do
-    socket
-    |> track(fn rendered -> Enum.reduce(msgs, rendered, &upsert(&2, &1)) end)
-    |> then(&Enum.reduce(msgs, &1, fn msg, acc -> stream_insert(acc, :chat_messages, msg) end))
+    rendered = socket.assigns.rendered
+    ids = MapSet.new(msgs, & &1.id)
+    replaced = Enum.filter(rendered, &MapSet.member?(ids, &1.id))
+    rendered = Enum.reduce(msgs, rendered, &upsert(&2, &1))
+
+    socket =
+      assign(socket,
+        rendered: rendered,
+        rendered_ids: Enum.reduce(msgs, socket.assigns.rendered_ids, &MapSet.put(&2, &1.id))
+      )
+
+    socket =
+      if Enum.any?(msgs ++ replaced, &space_card?/1),
+        do: announce_share_card_spaces(socket),
+        else: socket
+
+    Enum.reduce(msgs, socket, fn msg, acc -> stream_insert(acc, :chat_messages, msg) end)
   end
 end

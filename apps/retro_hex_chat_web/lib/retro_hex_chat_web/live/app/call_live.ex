@@ -384,7 +384,7 @@ defmodule RetroHexChatWeb.App.CallLive do
   end
 
   def handle_info({:group_call_ended, _payload}, socket) do
-    {:noreply, Events.refresh_roster(socket)}
+    {:noreply, Events.refresh_roster(socket, :ended)}
   end
 
   # Being removed from a conference has to end the page you are removed from,
@@ -426,9 +426,11 @@ defmodule RetroHexChatWeb.App.CallLive do
   def handle_info({:channel_membership_lost, _payload}, socket), do: {:noreply, socket}
 
   defp apply_room_broadcast(socket, payload) do
+    summary = Map.get(payload, :summary)
+
     socket
-    |> Events.refresh_roster()
-    |> Events.apply_summary(Map.get(payload, :channel), Map.get(payload, :summary))
+    |> Events.refresh_roster(summary)
+    |> Events.apply_summary(Map.get(payload, :channel), summary)
   end
 
   defp subscribe_to_room(socket, channel_name) do

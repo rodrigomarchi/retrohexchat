@@ -16,7 +16,7 @@ msgstr ""
 msgid "+s and +p are mutually exclusive"
 msgstr "+s e +p sono reciprocamente esclusivi"
 
-#: lib/retro_hex_chat/channels/server.ex:1692
+#: lib/retro_hex_chat/channels/server.ex:1788
 #, elixir-autogen, elixir-format
 msgid "Already in channel"
 msgstr "Già in canale"
@@ -26,8 +26,8 @@ msgstr "Già in canale"
 msgid "Bad channel key (+k)"
 msgstr "Chiave del canale cattivo (+k)"
 
-#: lib/retro_hex_chat/channels/server.ex:813
-#: lib/retro_hex_chat/channels/server.ex:1311
+#: lib/retro_hex_chat/channels/server.ex:835
+#: lib/retro_hex_chat/channels/server.ex:1331
 #, elixir-autogen, elixir-format
 msgid "Banned"
 msgstr "Banati"
@@ -62,22 +62,22 @@ msgstr "Canale è solo invito (+i)"
 msgid "Channel is moderated (+m). You need voice (+v) to speak."
 msgstr "Il canale è moderato (+m). Hai bisogno di voce (+v) per parlare."
 
-#: lib/retro_hex_chat/channels/server.ex:1012
+#: lib/retro_hex_chat/channels/server.ex:1030
 #, elixir-autogen, elixir-format
 msgid "Channel is not invite-only"
 msgstr "Canale non è solo invito"
 
-#: lib/retro_hex_chat/channels/server.ex:1715
+#: lib/retro_hex_chat/channels/server.ex:1811
 #, elixir-autogen, elixir-format
 msgid "Channel join throttle active, please try again shortly"
 msgstr "Canale unire throttle attivo, si prega di riprovare a breve"
 
-#: lib/retro_hex_chat/channels/server.ex:109
-#: lib/retro_hex_chat/channels/server.ex:112
-#: lib/retro_hex_chat/channels/server.ex:312
-#: lib/retro_hex_chat/channels/server.ex:316
-#: lib/retro_hex_chat/channels/server.ex:467
-#: lib/retro_hex_chat/channels/server.ex:470
+#: lib/retro_hex_chat/channels/server.ex:111
+#: lib/retro_hex_chat/channels/server.ex:114
+#: lib/retro_hex_chat/channels/server.ex:314
+#: lib/retro_hex_chat/channels/server.ex:318
+#: lib/retro_hex_chat/channels/server.ex:472
+#: lib/retro_hex_chat/channels/server.ex:475
 #, elixir-autogen, elixir-format
 msgid "Channel not found"
 msgstr "Canale non trovato"
@@ -86,9 +86,9 @@ msgstr "Canale non trovato"
 #: lib/retro_hex_chat/channels/policy.ex:145
 #: lib/retro_hex_chat/channels/policy.ex:170
 #: lib/retro_hex_chat/channels/policy.ex:171
-#: lib/retro_hex_chat/channels/server.ex:1056
-#: lib/retro_hex_chat/channels/server.ex:1075
-#: lib/retro_hex_chat/channels/server.ex:1078
+#: lib/retro_hex_chat/channels/server.ex:1074
+#: lib/retro_hex_chat/channels/server.ex:1093
+#: lib/retro_hex_chat/channels/server.ex:1096
 #, elixir-autogen, elixir-format
 msgid "Insufficient privileges"
 msgstr "privilegi insufficienti"
@@ -104,17 +104,17 @@ msgstr "privilegi insufficienti per impostare le modalità di canale"
 msgid "Invalid mode string: must start with + or -"
 msgstr "stringa di modalità non valida: deve iniziare con + o -"
 
-#: lib/retro_hex_chat/channels/server.ex:1015
+#: lib/retro_hex_chat/channels/server.ex:1033
 #, elixir-autogen, elixir-format
 msgid "Knocking is disabled for this channel"
 msgstr "Knocking è disabilitato per questo canale"
 
-#: lib/retro_hex_chat/channels/server.ex:664
+#: lib/retro_hex_chat/channels/server.ex:681
 #, elixir-autogen, elixir-format
 msgid "Not in channel"
 msgstr "Non nel canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1133
+#: lib/retro_hex_chat/channels/server.ex:1154
 #, elixir-autogen, elixir-format
 msgid "Only the channel owner can transfer ownership"
 msgstr "Solo il proprietario del canale può trasferire la proprietà"
@@ -124,23 +124,23 @@ msgstr "Solo il proprietario del canale può trasferire la proprietà"
 msgid "User %{target} is not in channel"
 msgstr "Utente %{target} non è in canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1053
-#: lib/retro_hex_chat/channels/server.ex:1138
+#: lib/retro_hex_chat/channels/server.ex:1071
+#: lib/retro_hex_chat/channels/server.ex:1159
 #, elixir-autogen, elixir-format
 msgid "User is not in channel"
 msgstr "L'utente non è in canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1022
+#: lib/retro_hex_chat/channels/server.ex:1040
 #, elixir-autogen, elixir-format
 msgid "You are already in that channel"
 msgstr "Sei già in quel canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1019
+#: lib/retro_hex_chat/channels/server.ex:1037
 #, elixir-autogen, elixir-format
 msgid "You are banned from that channel"
 msgstr "Sei vietato da quel canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1456
+#: lib/retro_hex_chat/channels/server.ex:1476
 #, elixir-autogen, elixir-format
 msgid "You are muted in this channel"
 msgstr "Sei muto in questo canale"
@@ -148,10 +148,10 @@ msgstr "Sei muto in questo canale"
 #: lib/retro_hex_chat/channels/policy.ex:77
 #: lib/retro_hex_chat/channels/policy.ex:84
 #: lib/retro_hex_chat/channels/policy.ex:99
-#: lib/retro_hex_chat/channels/server.ex:266
-#: lib/retro_hex_chat/channels/server.ex:271
-#: lib/retro_hex_chat/channels/server.ex:274
-#: lib/retro_hex_chat/channels/server.ex:1451
+#: lib/retro_hex_chat/channels/server.ex:268
+#: lib/retro_hex_chat/channels/server.ex:273
+#: lib/retro_hex_chat/channels/server.ex:276
+#: lib/retro_hex_chat/channels/server.ex:1471
 #, elixir-autogen, elixir-format
 msgid "You are not in this channel"
 msgstr "Tu non sei in questo canale"
@@ -161,7 +161,7 @@ msgstr "Tu non sei in questo canale"
 msgid "You cannot ban yourself"
 msgstr "Non puoi vietarti"
 
-#: lib/retro_hex_chat/channels/server.ex:1836
+#: lib/retro_hex_chat/channels/server.ex:1935
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator"
 msgstr "Devi essere un operatore di canale"
@@ -171,18 +171,18 @@ msgstr "Devi essere un operatore di canale"
 msgid "You must be a channel operator to change the topic"
 msgstr "Devi essere un operatore di canale per cambiare l'argomento"
 
-#: lib/retro_hex_chat/channels/server.ex:935
-#: lib/retro_hex_chat/channels/server.ex:1327
+#: lib/retro_hex_chat/channels/server.ex:957
+#: lib/retro_hex_chat/channels/server.ex:1347
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to unban users"
 msgstr "Devi essere un operatore di canale per gli utenti unban"
 
-#: lib/retro_hex_chat/channels/server.ex:1060
+#: lib/retro_hex_chat/channels/server.ex:1078
 #, elixir-autogen, elixir-format
 msgid "Could not persist channel mute"
 msgstr "Impossibile salvare il silenziamento del canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1082
+#: lib/retro_hex_chat/channels/server.ex:1100
 #, elixir-autogen, elixir-format
 msgid "Could not persist channel unmute"
 msgstr "Impossibile salvare la riattivazione dell'audio del canale"
@@ -213,19 +213,19 @@ msgstr "Questo canale tiene già %{count} messaggi. Liberane uno prima."
 msgid "You must be a channel operator to pin messages"
 msgstr "Bisogna essere operatori del canale per fissare messaggi"
 
-#: lib/retro_hex_chat/channels/server.ex:1889
+#: lib/retro_hex_chat/channels/server.ex:1988
 #, elixir-autogen, elixir-format
 msgid "%{nickname} scheduled: %{title}"
 msgstr "%{nickname} ha programmato: %{title}"
 
-#: lib/retro_hex_chat/channels/server.ex:1921
+#: lib/retro_hex_chat/channels/server.ex:2020
 #, elixir-autogen, elixir-format
 msgid "That event belongs to another channel."
 msgstr "Quell'evento appartiene a un altro canale."
 
 #: lib/retro_hex_chat/channels/scheduled_events.ex:120
 #: lib/retro_hex_chat/channels/scheduled_events.ex:146
-#: lib/retro_hex_chat/channels/server.ex:1918
+#: lib/retro_hex_chat/channels/server.ex:2017
 #, elixir-autogen, elixir-format
 msgid "That event could not be found."
 msgstr "Quell'evento non è stato trovato."
@@ -275,23 +275,23 @@ msgstr "Non può cambiare il ruolo di un utente con grado uguale o superiore"
 msgid "You must identify with NickServ to join this channel"
 msgstr "È necessario identificare con NickServ per aderire a questo canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1962
+#: lib/retro_hex_chat/channels/server.ex:2061
 #, elixir-autogen, elixir-format
 msgid "Identify with NickServ before changing the channel's language"
 msgstr "Identificati con NickServ prima di modificare la lingua del canale"
 
-#: lib/retro_hex_chat/channels/server.ex:1968
+#: lib/retro_hex_chat/channels/server.ex:2067
 #, elixir-autogen, elixir-format
 msgid "Only the founder of a registered channel can set its language"
 msgstr "Solo il fondatore di un canale registrato può impostarne la lingua"
 
-#: lib/retro_hex_chat/channels/server.ex:279
-#: lib/retro_hex_chat/channels/server.ex:320
+#: lib/retro_hex_chat/channels/server.ex:281
+#: lib/retro_hex_chat/channels/server.ex:322
 #, elixir-autogen, elixir-format
 msgid "The channel did not answer. Try again."
 msgstr "Il canale non ha risposto. Riprova."
 
-#: lib/retro_hex_chat/channels/server.ex:337
+#: lib/retro_hex_chat/channels/server.ex:339
 #, elixir-autogen, elixir-format
 msgid "Unknown language: %{code}"
 msgstr "Lingua sconosciuta: %{code}"
@@ -321,7 +321,7 @@ msgstr "Giochi"
 msgid "Help"
 msgstr "Aiuto"
 
-#: lib/retro_hex_chat/channels/server.ex:1965
+#: lib/retro_hex_chat/channels/server.ex:2064
 #, elixir-autogen, elixir-format
 msgid "Identify with NickServ before changing the channel's category"
 msgstr "Identificati con NickServ prima di modificare la categoria del canale"
@@ -336,7 +336,7 @@ msgstr "Stile di vita"
 msgid "News"
 msgstr "Notizie"
 
-#: lib/retro_hex_chat/channels/server.ex:1971
+#: lib/retro_hex_chat/channels/server.ex:2070
 #, elixir-autogen, elixir-format
 msgid "Only the founder of a registered channel can set its category"
 msgstr "Solo il fondatore di un canale registrato può impostarne la categoria"
@@ -376,17 +376,17 @@ msgstr "Sport"
 msgid "Technology"
 msgstr "Tecnologia"
 
-#: lib/retro_hex_chat/channels/server.ex:327
+#: lib/retro_hex_chat/channels/server.ex:329
 #, elixir-autogen, elixir-format
 msgid "Unknown category: %{code}"
 msgstr "Categoria sconosciuta: %{code}"
 
-#: lib/retro_hex_chat/channels/server.ex:1444
+#: lib/retro_hex_chat/channels/server.ex:1464
 #, elixir-autogen, elixir-format
 msgid "Channel is moderated (+m). You need voice (+v) to react."
 msgstr "Canale è moderato (+m). Hai bisogno di una voce (+v) per reagire."
 
-#: lib/retro_hex_chat/virtual_space.ex:493
+#: lib/retro_hex_chat/virtual_space.ex:510
 #, elixir-autogen, elixir-format
 msgid "Left the space"
 msgstr "Ha lasciato lo spazio"

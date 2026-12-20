@@ -21,6 +21,11 @@ defmodule RetroHexChat.Application do
       {DNSCluster, query: Application.get_env(:retro_hex_chat, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: RetroHexChat.PubSub},
       {Registry, keys: :unique, name: RetroHexChat.Channels.ChannelRegistry},
+      RetroHexChat.Services.SettingsCache,
+      RetroHexChat.Flight,
+      RetroHexChat.Channels.Snapshots,
+      RetroHexChat.Channels.Memberships,
+      RetroHexChat.ShareLinks.Memo,
       RetroHexChat.Channels.Supervisor,
       RetroHexChat.Accounts.GuestNames,
       RetroHexChat.P2P.RateLimitTable,
@@ -41,7 +46,13 @@ defmodule RetroHexChat.Application do
       RetroHexChat.Admin.RoleCache,
       RetroHexChat.Chat.CustomEmojis,
       RetroHexChat.Admin.GlobalMuteTable,
-      RetroHexChat.Presence.Tracker,
+      # One shard per scheduler: every presence read and write is a call to the
+      # shard that owns the topic, and a single shard serialises the whole
+      # server's channels behind each other.
+      {RetroHexChat.Presence.Tracker, pool_size: System.schedulers_online()},
+      RetroHexChat.Presence.Activity,
+      RetroHexChat.Games.Board,
+      RetroHexChat.VirtualSpace.Rosters,
       # Ahead of nothing in particular, but after the channel servers it parts
       # people from: it decides when the last of someone's screens has closed.
       RetroHexChat.Surfaces,

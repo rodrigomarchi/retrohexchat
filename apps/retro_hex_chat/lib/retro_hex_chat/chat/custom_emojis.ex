@@ -110,9 +110,37 @@ defmodule RetroHexChat.Chat.CustomEmojis do
 
   def get(_name), do: nil
 
-  @doc "How many the server has."
+  @doc """
+  A number that moves every time the server's emoji change — added, removed or
+  seeded again. Whatever is drawn with them can be kept under it and is stale
+  once it moves.
+  """
+  @spec generation() :: non_neg_integer()
+  def generation, do: :counters.get(generation_ref(), 1)
+
+  defp bump_generation, do: :counters.add(generation_ref(), 1, 1)
+
+  # One counter for the node, made the first time it is asked for.
+  defp generation_ref do
+    case :persistent_term.get({__MODULE__, :generation}, nil) do
+      nil ->
+        ref = :counters.new(1, [:write_concurrency])
+        :persistent_term.put({__MODULE__, :generation}, ref)
+        ref
+
+      ref ->
+        ref
+    end
+  end
+
+  @doc "How many the server has — the table's size, without reading it."
   @spec count() :: non_neg_integer()
-  def count, do: length(all())
+  def count do
+    case :ets.info(@table, :size) do
+      :undefined -> 0
+      size -> size
+    end
+  end
 
   @doc """
   Empties the table and seeds it from the database again.
@@ -126,12 +154,14 @@ defmodule RetroHexChat.Chat.CustomEmojis do
     ensure_table()
     :ets.delete_all_objects(@table)
     seed_from_db()
+    bump_generation()
     :ok
   end
 
   @impl true
   def init(_opts) do
     ensure_table()
+    _ = generation_ref()
     seed_from_db()
     {:ok, %{}}
   end
@@ -158,12 +188,14 @@ defmodule RetroHexChat.Chat.CustomEmojis do
 
   defp cache_put(emoji) do
     :ets.insert(@table, {normalize(emoji.name), entry(emoji)})
+    bump_generation()
   rescue
     ArgumentError -> false
   end
 
   defp cache_delete(emoji) do
     :ets.delete(@table, normalize(emoji.name))
+    bump_generation()
   rescue
     ArgumentError -> false
   end

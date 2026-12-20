@@ -243,15 +243,20 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.ChannelBadge do
     |> Enum.reject(&is_nil(&1.id))
   end
 
+  # Who is in the call, from the summary's own list of them. A channel's
+  # summary travels without the room's statistics, which then read as empty —
+  # zeros that are no count at all; statistics are taken only once the room
+  # has actually reported them.
   defp participant_count(summary) do
     room_stats = Params.value(summary.server_stats, :room) || %{}
+    reported? = (Params.value(summary.server_stats, :updated_at_ms) || 0) > 0
 
     cond do
-      is_integer(Params.value(room_stats, :participant_count)) ->
-        Params.value(room_stats, :participant_count)
-
       summary.participants != [] ->
         length(summary.participants)
+
+      reported? and is_integer(Params.value(room_stats, :participant_count)) ->
+        Params.value(room_stats, :participant_count)
 
       true ->
         0

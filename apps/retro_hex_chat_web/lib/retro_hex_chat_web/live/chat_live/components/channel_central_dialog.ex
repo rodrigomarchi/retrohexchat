@@ -80,12 +80,29 @@ defmodule RetroHexChatWeb.ChatLive.Components.ChannelCentralDialog do
 
   # ── Directives (driven by parent send_update) ────────────────────
 
+  @doc """
+  Tells Channel Central that `channel` changed. It draws the change only when
+  it is open on that channel; `:members` says only who is in the room changed.
+  Nothing is sent to a screen that does not carry the window — a visitor's.
+  """
+  @spec refresh(Phoenix.LiveView.Socket.t(), String.t(), :all | :members) ::
+          Phoenix.LiveView.Socket.t()
+  def refresh(socket, channel, scope \\ :all) do
+    unless "channel-central" in Map.get(socket.assigns, :hidden_windows, []),
+      do: Phoenix.LiveView.send_update(__MODULE__, id: id(), refresh: channel, scope: scope)
+
+    socket
+  end
+
   @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
   def update(%{open: channel}, socket), do: {:ok, open_channel_central(socket, channel)}
 
-  def update(%{refresh: channel}, socket) do
+  def update(%{refresh: channel} = directive, socket) do
     if socket.assigns.show_channel_central and socket.assigns.channel_central_channel == channel do
-      {:ok, refresh_channel_central(socket)}
+      case Map.get(directive, :scope, :all) do
+        :members -> {:ok, refresh_members(socket)}
+        :all -> {:ok, refresh_channel_central(socket)}
+      end
     else
       {:ok, socket}
     end
@@ -601,6 +618,27 @@ defmodule RetroHexChatWeb.ChatLive.Components.ChannelCentralDialog do
     socket
     |> assign(@closed)
     |> push_event("window_command", %{action: "close", id: "channel-central"})
+  end
+
+  # Somebody came or went: who is in the room changed, and nothing of its
+  # registration did.
+  defp refresh_members(socket) do
+    case Server.get_state(socket.assigns.channel_central_channel) do
+      {:ok, state} ->
+        nickname = socket.assigns.session.nickname
+
+        socket
+        |> assign(
+          channel_central_state: state,
+          channel_central_operator:
+            nickname in state.operators or nickname in Map.get(state, :owners, []),
+          channel_central_owner: nickname in Map.get(state, :owners, [])
+        )
+        |> put_locales()
+
+      {:error, _} ->
+        close_channel_central(socket)
+    end
   end
 
   defp refresh_channel_central(socket) do

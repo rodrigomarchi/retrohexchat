@@ -38,6 +38,7 @@ defmodule RetroHexChatWeb.ChatLive.P2PReadModel do
   alias Phoenix.LiveView.Socket
   alias RetroHexChat.Lobby
   alias RetroHexChat.Lobby.Schema.Session, as: LobbySession
+  alias RetroHexChat.Services.Queries, as: ServiceQueries
   alias RetroHexChatWeb.App.Paths
   alias RetroHexChatWeb.App.SessionHelpers
   alias RetroHexChatWeb.Live.OpenSurfaces
@@ -53,10 +54,19 @@ defmodule RetroHexChatWeb.ChatLive.P2PReadModel do
       when is_binary(nickname) do
     case SessionHelpers.resolve_user_id(nickname) do
       {:ok, user_id} ->
+        db_sessions = Lobby.active_sessions_for_user(user_id)
+
+        # Every peer's nickname in one query: the sessions are in hand, and only
+        # the other side's id is needed.
+        peers =
+          db_sessions
+          |> Enum.map(&peer_id(&1, user_id))
+          |> Enum.reject(&is_nil/1)
+          |> ServiceQueries.nicknames_by_ids()
+
         sessions =
-          user_id
-          |> Lobby.active_sessions_for_user()
-          |> Enum.map(&pm_session(&1, user_id))
+          db_sessions
+          |> Enum.map(&pm_session(&1, user_id, Map.get(peers, peer_id(&1, user_id))))
           |> Enum.filter(&is_binary(&1.peer_nick))
           |> put_peer_locales()
           |> Map.new(&{Nickname.key(&1.peer_nick), &1})
@@ -82,7 +92,8 @@ defmodule RetroHexChatWeb.ChatLive.P2PReadModel do
       when is_binary(peer_nick) do
     with {:ok, user_id} <- SessionHelpers.resolve_user_id(nickname),
          %LobbySession{} = db_session <- Lobby.active_session_between_nicks(nickname, peer_nick) do
-      read_model = pm_session(db_session, user_id)
+      peer = peer_id(db_session, user_id)
+      read_model = pm_session(db_session, user_id, ServiceQueries.get_nickname_by_id(peer))
       [read_model] = put_peer_locales([read_model], pm_sessions(socket))
       put_pm_session(socket, read_model)
     else
@@ -135,22 +146,6 @@ defmodule RetroHexChatWeb.ChatLive.P2PReadModel do
   def role_of(%LobbySession{creator_id: user_id}, user_id), do: :creator
   def role_of(_db_session, _user_id), do: :peer
 
-  @doc """
-  The other person's nickname in `token`, as this `user_id` sees it.
-
-  Read from the domain rather than remembered: the chat can be asked to draw a
-  session it has never been inside.
-  """
-  @spec peer_nick_for(String.t(), integer()) :: String.t() | nil
-  def peer_nick_for(token, user_id) do
-    with {:ok, summary} <- Lobby.session_summary(token),
-         {:ok, db_session} <- Lobby.get_session(token) do
-      if db_session.creator_id == user_id, do: summary.peer, else: summary.created_by
-    else
-      _absent -> nil
-    end
-  end
-
   # The peer's language, for the flag beside their name on the badge: one
   # lookup for every session, and none for a peer whose badge already had it.
   defp put_peer_locales(read_models, known \\ %{}) do
@@ -190,14 +185,17 @@ defmodule RetroHexChatWeb.ChatLive.P2PReadModel do
   # `game` is the one field that is not in the database: what the two of them
   # are playing lives in the session's process, and a session only has one
   # once it is connected.
-  defp pm_session(%LobbySession{} = db_session, user_id) do
+  defp peer_id(%LobbySession{creator_id: user_id, peer_id: peer}, user_id), do: peer
+  defp peer_id(%LobbySession{creator_id: creator}, _user_id), do: creator
+
+  defp pm_session(%LobbySession{} = db_session, user_id, peer_nick) do
     role = role_of(db_session, user_id)
 
     %{
       token: db_session.token,
       user_id: user_id,
       role: role,
-      peer_nick: peer_nick_for(db_session.token, user_id),
+      peer_nick: peer_nick,
       state: state_for(db_session.status, role),
       game: game_for(db_session),
       path: Paths.p2p_path(db_session.token)

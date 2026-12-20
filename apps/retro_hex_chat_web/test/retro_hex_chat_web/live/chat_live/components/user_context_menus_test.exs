@@ -142,4 +142,37 @@ defmodule RetroHexChatWeb.ChatLive.Components.UserContextMenusTest do
     assert socket.assigns.context_menu.y == 7
     refute socket.assigns.chat_context_menu.visible
   end
+
+  # The moderation entries follow the viewer's role in the roster on screen;
+  # the room itself is not asked, so a room with no process answers the same.
+  describe "the viewer's channel role" do
+    defp nick_menu(role) do
+      session = "alice" |> Session.new() |> Session.set_active_channel("#nowhere-#{uid()}")
+
+      menus(%{
+        session: session,
+        conversation_members: [
+          %{nickname: "Alice", role: role},
+          %{nickname: "bob", role: :regular}
+        ],
+        context_menu: %{
+          visible: true,
+          x: 1,
+          y: 1,
+          target_nick: "bob",
+          is_target_registered: false
+        }
+      })
+    end
+
+    test "an operator in the roster is offered the moderation entries" do
+      assert nick_menu(:operator) =~ "context-menu-item-context_kick"
+      assert nick_menu(:owner) =~ "context-menu-item-context_kick"
+    end
+
+    test "anybody else is not" do
+      refute nick_menu(:half_operator) =~ "context-menu-item-context_kick"
+      refute nick_menu(:regular) =~ "context-menu-item-context_kick"
+    end
+  end
 end

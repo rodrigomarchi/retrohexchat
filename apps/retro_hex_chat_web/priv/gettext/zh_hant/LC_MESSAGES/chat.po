@@ -91,12 +91,12 @@ msgstr "  /ns info [nickname]       — Look up registration info"
 msgid "  /ns register <password>   — Register your current nickname"
 msgstr "  /ns register <password>   — Register your current nickname"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:237
 #, elixir-autogen, elixir-format
 msgid "  Registered: no"
 msgstr "  已註冊:否"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:234
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:235
 #, elixir-autogen, elixir-format
 msgid "  Registered: yes (%{status})"
 msgstr "  已註冊:是 (%{status})"
@@ -165,7 +165,7 @@ msgstr[0] "%{count} 位使用者"
 msgid "%{field}: %{errors}"
 msgstr "%{field}: %{errors}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:487
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:486
 #, elixir-autogen, elixir-format
 msgid "%{message} (%{reason})"
 msgstr "%{message} (%{reason})"
@@ -175,7 +175,7 @@ msgstr "%{message} (%{reason})"
 msgid "%{nickname} already has a custom color"
 msgstr "%{nickname} 已有自訂顏色"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:278
 #, elixir-autogen, elixir-format
 msgid "%{nickname} changed the topic to: %{topic}"
 msgstr "%{nickname} 將主題改為:%{topic}"
@@ -185,12 +185,12 @@ msgstr "%{nickname} 將主題改為:%{topic}"
 msgid "%{nickname} has joined the channel"
 msgstr "%{nickname} 已加入頻道"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:82
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:84
 #, elixir-autogen, elixir-format
 msgid "%{nickname} has left"
 msgstr "%{nickname} 已離開"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:80
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:82
 #, elixir-autogen, elixir-format
 msgid "%{nickname} has left (%{reason})"
 msgstr "%{nickname} 已離開 (%{reason})"
@@ -212,7 +212,7 @@ msgstr "%{nickname} 已在你的聯絡人中"
 msgid "%{nickname} is already in your notify list"
 msgstr "%{nickname} 已在你的通知列表中"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:499
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:502
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is away: %{message}"
 msgstr "%{nickname} 已離開:%{message}"
@@ -236,33 +236,33 @@ msgstr "%{nickname} 不在你的忽略列表中"
 msgid "%{nickname} is not in your notify list"
 msgstr "%{nickname} 不在通知列表中"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:37
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:51
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:36
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:50
 #, elixir-autogen, elixir-format
 msgid "%{nickname} sets mode %{mode}"
 msgstr "%{nickname} 設定模式 %{mode}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:126
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:128
 #, elixir-autogen, elixir-format
 msgid "%{old_nick} is now known as %{new_nick}"
 msgstr "%{old_nick} 現在的暱稱是 %{new_nick}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:144
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{operator} added ban exception for %{nickname} in %{channel}"
 msgstr "%{operator} 在 %{channel} 為 %{nickname} 新增了封鎖例外"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:180
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:179
 #, elixir-autogen, elixir-format
 msgid "%{operator} added invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} 在 %{channel} 為 %{nickname} 新增了邀請例外"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:162
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:161
 #, elixir-autogen, elixir-format
 msgid "%{operator} removed ban exception for %{nickname} in %{channel}"
 msgstr "%{operator} 在 %{channel} 移除了 %{nickname} 的封鎖例外"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:198
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:197
 #, elixir-autogen, elixir-format
 msgid "%{operator} removed invite exception for %{nickname} in %{channel}"
 msgstr "%{operator} 在 %{channel} 移除了 %{nickname} 的邀請例外"
@@ -272,29 +272,29 @@ msgstr "%{operator} 在 %{channel} 移除了 %{nickname} 的邀請例外"
 msgid "%{syntax} - %{description}"
 msgstr "%{syntax} - %{description}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:368
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:367
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:208
 #, elixir-autogen, elixir-format
 msgid "%{target} has been muted in %{channel}."
 msgstr "%{target} 在 %{channel} 已被靜音。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:383
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:382
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:224
 #, elixir-autogen, elixir-format
 msgid "%{target} has been unmuted in %{channel}."
 msgstr "%{target} 在 %{channel} 已取消靜音。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:112
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:111
 #, elixir-autogen, elixir-format
 msgid "%{target} was banned by %{operator}"
 msgstr "%{target} 被 %{operator} 封鎖"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:73
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:72
 #, elixir-autogen, elixir-format
 msgid "%{target} was kicked by %{operator}"
 msgstr "%{target} 被 %{operator} 踢出"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:125
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:124
 #, elixir-autogen, elixir-format
 msgid "%{target} was unbanned by %{operator}"
 msgstr "%{target} 被 %{operator} 解除封鎖"
@@ -314,22 +314,22 @@ msgstr "(已編輯)"
 msgid "* %{channel} is not invite-only — anyone can join"
 msgstr "* %{channel} 並非僅限邀請——任何人都可以加入"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:263
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:235
 #, elixir-autogen, elixir-format
 msgid "* %{inviter} has invited you to %{channel}"
 msgstr "* %{inviter} 邀請你加入 %{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:106
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:105
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has gone offline"
 msgstr "* %{nickname} 已離線"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:410
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:409
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has knocked on %{channel}"
 msgstr "* %{nickname} 正在敲 %{channel} 的門"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:404
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:403
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} has knocked on %{channel} (%{message})"
 msgstr "* %{nickname} 正在敲 %{channel} 的門 (%{message})"
@@ -358,7 +358,7 @@ msgid "* %{nickname} is no longer ignored (timer expired)"
 msgstr "* %{nickname} 已不再被忽略(計時器已到期)"
 
 #: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:300
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:935
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:942
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now ignored"
 msgstr "* %{nickname} 現在已被忽略"
@@ -369,7 +369,7 @@ msgstr "* %{nickname} 現在已被忽略"
 msgid "* %{nickname} is now ignored (%{type})"
 msgstr "* %{nickname} 現在已被忽略(%{type})"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:105
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:104
 #, elixir-autogen, elixir-format
 msgid "* %{nickname} is now online"
 msgstr "* %{nickname} 現在已上線"
@@ -484,7 +484,7 @@ msgstr "* 正在邀請 %{target} 加入 %{channel}"
 msgid "* Moved command from position %{from} to %{to}"
 msgstr "* 已將指令從位置 %{from} 移至位置 %{to}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:321
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:322
 #, elixir-autogen, elixir-format
 msgid "* New activity"
 msgstr "* 有新動態"
@@ -529,7 +529,7 @@ msgstr "* 已從自動加入清單移除 %{channel}"
 msgid "* Removed command at position %{position}"
 msgstr "* 已移除位置 %{position} 的指令"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:509
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:512
 #, elixir-autogen, elixir-format
 msgid "* Sent away auto-reply to %{sender}"
 msgstr "* 已向 %{sender} 傳送離開自動回覆"
@@ -559,8 +559,8 @@ msgstr "* 計時器 '%{name}' 已停止"
 msgid "* Timer '%{name}' target window is no longer available"
 msgstr "* 計時器 '%{name}' 的目標視窗已無法使用"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:406
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:410
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:479
 #, elixir-autogen, elixir-format
 msgid "* User '%{target}' not found"
 msgstr "* 找不到使用者 '%{target}'"
@@ -570,7 +570,7 @@ msgstr "* 找不到使用者 '%{target}'"
 msgid "* You are not a channel operator"
 msgstr "* 你不是頻道管理員/操作員"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/presence.ex:212
 #, elixir-autogen, elixir-format
 msgid "* You have been invited to %{channel} by %{inviter} (auto-joined)"
 msgstr "* %{inviter} 邀請你加入 %{channel}(已自動加入)"
@@ -580,12 +580,12 @@ msgstr "* %{inviter} 邀請你加入 %{channel}(已自動加入)"
 msgid "* Your bio: %{bio}"
 msgstr "* 你的個人簡介:%{bio}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:141
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:143
 #, elixir-autogen, elixir-format
 msgid "* Your notify list buddy %{old_nick} is now known as %{new_nick}"
 msgstr "* 你的通知名單好友 %{old_nick} 現在改名為 %{new_nick}"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:370
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:371
 #, elixir-autogen, elixir-format
 msgid "/join #channel to get started"
 msgstr "/join #channel to get started"
@@ -624,7 +624,7 @@ msgid "Added %{nickname} to notify list"
 msgstr "已將 %{nickname} 新增至通知名單"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_context_menu.ex:142
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:279
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:287
 #, elixir-autogen, elixir-format
 msgid "Address Book"
 msgstr "通訊錄"
@@ -706,12 +706,12 @@ msgstr ""
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:145
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:113
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:265
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:503
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:505
 #: lib/retro_hex_chat_web/live/chat_live/away_events.ex:33
 #: lib/retro_hex_chat_web/live/chat_live/components/hover_card.ex:117
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:160
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:139
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:440
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:143
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:448
 #, elixir-autogen, elixir-format
 msgid "Away"
 msgstr "離開"
@@ -722,13 +722,13 @@ msgstr "離開"
 msgid "Ban"
 msgstr "封鎖"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:728
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:766
 #, elixir-autogen, elixir-format
 msgid "Ban error: %{message}"
 msgstr "封鎖錯誤:%{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:731
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:740
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:769
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:778
 #, elixir-autogen, elixir-format
 msgid "Ban exception error: %{message}"
 msgstr "封鎖例外錯誤:%{message}"
@@ -749,7 +749,7 @@ msgid "Bold (Ctrl+Shift+B)"
 msgstr "粗體 (Ctrl+Shift+B)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:261
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:449
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:573
 #, elixir-autogen, elixir-format
 msgid "Bot"
 msgstr "機器人"
@@ -770,13 +770,13 @@ msgstr "機器人管理僅限伺服器管理員。"
 msgid "Brown"
 msgstr "棕色"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:549
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:555
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:57
 #, elixir-autogen, elixir-format
 msgid "Browse All Channels..."
 msgstr "瀏覽所有頻道..."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:380
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:381
 #, elixir-autogen, elixir-format
 msgid "Browse channels"
 msgstr "瀏覽頻道"
@@ -787,8 +787,8 @@ msgid "Browser"
 msgstr "瀏覽器"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:79
-#: lib/retro_hex_chat_web/live/app/space_live.ex:239
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:551
+#: lib/retro_hex_chat_web/live/app/space_live.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:560
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "取消"
@@ -831,28 +831,28 @@ msgstr "區分大小寫"
 msgid "ChanServ manages channel registration and access control."
 msgstr "ChanServ 負責管理頻道註冊和存取控制。"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:675
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:680
 #, elixir-autogen, elixir-format
 msgid "Changing nickname"
 msgstr "正在變更暱稱"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:317
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:327
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:316
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:326
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} has been deleted by %{admin}."
 msgstr "頻道 %{channel} 已被 %{admin} 刪除。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:340
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:339
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} history from %{from} was purged by %{admin}."
 msgstr "頻道 %{channel} 自 %{from} 起的歷史記錄已被 %{admin} 清除。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:346
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:345
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} history was purged by %{admin}."
 msgstr "頻道 %{channel} 的歷史記錄已被 %{admin} 清除。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:595
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:612
 #, elixir-autogen, elixir-format
 msgid "Channel %{channel} not found"
 msgstr "找不到頻道 %{channel}"
@@ -873,18 +873,18 @@ msgstr "頻道設定"
 msgid "Channel filter must start with #"
 msgstr "頻道篩選條件必須以 # 開頭"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:413
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:430
 #: lib/retro_hex_chat_web/live/chat_live/ui_actions/core.ex:242
 #, elixir-autogen, elixir-format
 msgid "Channel ownership transferred to %{target}."
 msgstr "頻道擁有權已轉移給 %{target}。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:344
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:393
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:345
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:394
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:202
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:138
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:198
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:469
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:477
 #, elixir-autogen, elixir-format
 msgid "Channels"
 msgstr "頻道"
@@ -973,8 +973,8 @@ msgstr "連線中斷"
 msgid "Connection failed"
 msgstr "連線失敗"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:391
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:453
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:460
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:452
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
 msgstr "連接已丟失"
@@ -995,7 +995,7 @@ msgid "Contact list is full (max 100 entries)"
 msgstr "聯絡人列表已滿(最多 100 筆)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:82
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:337
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:338
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:54
 #, elixir-autogen, elixir-format
 msgid "Conversations"
@@ -1044,7 +1044,7 @@ msgid "Delete"
 msgstr "刪除"
 
 #: lib/retro_hex_chat_web/components/ui/chat/connection_status.ex:153
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:659
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:665
 #, elixir-autogen, elixir-format
 msgid "Disconnected"
 msgstr "已斷線"
@@ -1184,7 +1184,7 @@ msgid "Grey"
 msgstr "灰色"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:253
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:447
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:571
 #, elixir-autogen, elixir-format
 msgid "Half-Op"
 msgstr "半 Op"
@@ -1236,7 +1236,7 @@ msgstr "忽略清單已滿(最多 100 筆)"
 msgid "Ignored"
 msgstr "已忽略"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:657
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:662
 #, elixir-autogen, elixir-format
 msgid "Incorrect password"
 msgstr "密碼錯誤"
@@ -1304,8 +1304,8 @@ msgstr "無效的正規表示式"
 msgid "Invalid trigger event"
 msgstr "無效的觸發事件"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:734
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:743
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:772
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:781
 #, elixir-autogen, elixir-format
 msgid "Invite exception error: %{message}"
 msgstr "邀請例外錯誤: %{message}"
@@ -1320,7 +1320,7 @@ msgstr "斜體(Ctrl+Shift+Y)"
 msgid "Item not found"
 msgstr "找不到項目"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:857
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:863
 #, elixir-autogen, elixir-format
 msgid "Join %{channel}"
 msgstr "加入 %{channel}"
@@ -1358,9 +1358,9 @@ msgid "Leave Channel"
 msgstr "離開頻道"
 
 #: lib/retro_hex_chat_web/live/chat_live/command_dispatch.ex:495
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:594
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:603
 #: lib/retro_hex_chat_web/live/chat_live/menu_toolbar_events.ex:93
-#: lib/retro_hex_chat_web/live/desktop_live.ex:401
+#: lib/retro_hex_chat_web/live/desktop_live.ex:413
 #, elixir-autogen, elixir-format
 msgid "Leaving"
 msgstr "離開"
@@ -1401,13 +1401,13 @@ msgstr "最多 10 條自動回覆規則"
 msgid "Menu is full (max 10 items per type)"
 msgstr "選單已滿(每類最多 10 項)"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:236
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:241
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:243
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:248
 #, elixir-autogen, elixir-format
 msgid "Message to %{target} — / for commands"
 msgstr "傳送訊息給 %{target} — 輸入 / 使用指令"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:846
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:884
 #, elixir-autogen, elixir-format
 msgid "Mode error: %{message}"
 msgstr "模式錯誤:%{message}"
@@ -1452,7 +1452,7 @@ msgstr "海軍藍"
 msgid "Next"
 msgstr "下一步"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1190
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1199
 #, elixir-autogen, elixir-format
 msgid "Next: %{parameter}"
 msgstr "下一個:%{parameter}"
@@ -1474,12 +1474,12 @@ msgid "NickServ protects your nickname with a password so nobody else can use it
 msgstr "NickServ 用密碼保護你的暱稱,這樣別人就無法使用。"
 
 #: lib/retro_hex_chat_web/live/chat_live/command_dispatch.ex:416
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:637
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:642
 #, elixir-autogen, elixir-format
 msgid "Nickname %{nickname} is already in use"
 msgstr "暱稱 %{nickname} 已被使用"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:345
+#: lib/retro_hex_chat_web/live/app/space_live.ex:346
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:156
 #, elixir-autogen, elixir-format
 msgid "No"
@@ -1490,7 +1490,7 @@ msgstr "否"
 msgid "No auto-respond rules configured."
 msgstr "尚未設定自動回覆規則。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:369
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:370
 #, elixir-autogen, elixir-format
 msgid "No channels"
 msgstr "沒有頻道"
@@ -1568,7 +1568,7 @@ msgid "Open in Help Topics"
 msgstr "在說明主題中開啟"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:249
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:446
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:570
 #, elixir-autogen, elixir-format
 msgid "Operator"
 msgstr "管理員/操作員"
@@ -1579,7 +1579,7 @@ msgid "Orange"
 msgstr "橙色"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:245
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:445
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:569
 #, elixir-autogen, elixir-format
 msgid "Owner"
 msgstr "擁有者"
@@ -1693,7 +1693,7 @@ msgstr "已移除 %{nickname} 的自訂顏色"
 msgid "Reply"
 msgstr "回覆"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:259
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:263
 #, elixir-autogen, elixir-format
 msgid "Reply parent message is not currently loaded. Scroll up to load older history, then try again."
 msgstr "被回覆的訊息目前尚未載入。請向上捲動以載入較早的記錄,然後再試一次。"
@@ -1713,7 +1713,7 @@ msgstr "回覆 %{author}"
 msgid "Reset (Ctrl+Shift+X)"
 msgstr "重設(Ctrl+Shift+X)"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:364
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:353
 #, elixir-autogen
 msgid "RetroHexChat"
 msgstr "反轉HexChat"
@@ -1841,7 +1841,7 @@ msgstr "符號"
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:98
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:134
 #: lib/retro_hex_chat_web/live/chat_live/helpers/messages.ex:159
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:536
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:544
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "系統"
@@ -1886,7 +1886,7 @@ msgstr "找不到計時器「%{name}」"
 msgid "Tip: Go to Help > Help Topics for the full documentation."
 msgstr "提示:前往「說明」>「說明主題」查看完整文件。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:326
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:343
 #, elixir-autogen, elixir-format
 msgid "Topic error: %{message}"
 msgstr "主題錯誤:%{message}"
@@ -1916,8 +1916,8 @@ msgstr "/helpchanserv或/help頻道-許可,以獲取完整細節."
 msgid "Type /help nickserv for full details."
 msgstr "輸入 /help nickserv 查看完整詳情。"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:233
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:246
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:240
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:253
 #, elixir-autogen, elixir-format
 msgid "Type a command — / for list"
 msgstr "輸入指令 — 輸入 / 檢視列表"
@@ -1932,7 +1932,7 @@ msgstr "輸入訊息..."
 msgid "URL saved to URL Catcher"
 msgstr "網址已儲存到網址擷取器"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:737
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:775
 #, elixir-autogen, elixir-format
 msgid "Unban error: %{message}"
 msgstr "解除封鎖錯誤:%{message}"
@@ -1949,10 +1949,10 @@ msgid "Unignore"
 msgstr "取消忽略"
 
 #: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:584
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:176
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:185
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:190
-#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:195
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:180
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:189
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:194
+#: lib/retro_hex_chat_web/live/chat_live/hover_events.ex:199
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "未知"
@@ -2001,7 +2001,7 @@ msgid "User not registered"
 msgstr "使用者未註冊"
 
 #: lib/retro_hex_chat_web/components/ui/chat/hover_card.ex:257
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:448
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:572
 #, elixir-autogen, elixir-format
 msgid "Voiced"
 msgstr "發言/語音"
@@ -2055,7 +2055,7 @@ msgstr "黃色"
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:15
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_game_room.html.heex:17
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_office.html.heex:17
-#: lib/retro_hex_chat_web/live/app/space_live.ex:335
+#: lib/retro_hex_chat_web/live/app/space_live.ex:336
 #: lib/retro_hex_chat_web/live/chat_live/helpers/whois.ex:156
 #, elixir-autogen, elixir-format
 msgid "Yes"
@@ -2079,18 +2079,18 @@ msgstr "你已不再離開"
 msgid "You are now away: %{message}"
 msgstr "你現在已離開:%{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:654
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:273
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:663
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:275
 #, elixir-autogen, elixir-format
 msgid "You are now identified as %{nickname}"
 msgstr "你現在已通過 %{nickname} 的身分驗證"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:584
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:593
 #, elixir-autogen, elixir-format
 msgid "You are now known as %{nickname}"
 msgstr "你現在的暱稱是 %{nickname}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1203
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:1212
 #, elixir-autogen, elixir-format
 msgid "You are setting: %{flag} (%{label})"
 msgstr "你正在設定:%{flag} (%{label})"
@@ -2115,7 +2115,7 @@ msgstr "你已被管理員靜音:%{reason}"
 msgid "You have been unmuted by an administrator."
 msgstr "你已被管理員取消靜音。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:586
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:603
 #, elixir-autogen, elixir-format
 msgid "You must be a member of %{channel} to open Channel Central"
 msgstr "你必須是 %{channel} 的成員才能開啟頻道中心"
@@ -2160,7 +2160,7 @@ msgstr "你的執行列表是空的"
 msgid "Your server role has been changed to: %{role}"
 msgstr "你的伺服器角色已變更為:%{role}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:224
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:225
 #, elixir-autogen, elixir-format
 msgid "[Auto-Whois] %{nickname}:"
 msgstr "[Auto-Whois] %{nickname}:"
@@ -2215,7 +2215,7 @@ msgstr "[BotService] 建立機器人「%{name}」失敗:%{message}"
 msgid "[ChanServ] Channel Services Online"
 msgstr "[ChanServ] 頻道服務已上線"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:246
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:248
 #, elixir-autogen, elixir-format
 msgid "[NickServ] %{reason}. You are now %{nickname}"
 msgstr "[NickServ] %{reason}。你現在是 %{nickname}"
@@ -2225,7 +2225,7 @@ msgstr "[NickServ] %{reason}。你現在是 %{nickname}"
 msgid "[NickServ] Nickname Services Online"
 msgstr "[NickServ] 暱稱服務已上線"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:662
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:671
 #, elixir-autogen, elixir-format
 msgid "[NickServ] This nickname is registered. You have 60 seconds to identify via /ns identify <password> or you will be renamed."
 msgstr "[NickServ] 此暱稱已註冊。你有 60 秒的時間透過 /ns identify <password> 進行身分驗證,否則將被重新命名。"
@@ -2235,7 +2235,7 @@ msgstr "[NickServ] 此暱稱已註冊。你有 60 秒的時間透過 /ns identif
 msgid "[Wallops] %{sender}: %{content}"
 msgstr "[Wallops] %{sender}: %{content}"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:359
+#: lib/retro_hex_chat_web/live/chat_live/helpers/channel.ex:428
 #, elixir-autogen, elixir-format
 msgid "[Welcome] %{message}"
 msgstr "[歡迎] %{message}"
@@ -2281,7 +2281,7 @@ msgstr "會展開成自己,並將達到遞迴上限"
 msgid "hover to preview"
 msgstr "將滑鼠移上去即可預覽"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:231
 #, elixir-autogen, elixir-format
 msgid "identified"
 msgstr "已驗證"
@@ -2297,12 +2297,12 @@ msgid "is typing..."
 msgstr "正在輸入..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/ignore_list_dialog.ex:150
-#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:357
+#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:384
 #, elixir-autogen, elixir-format
 msgid "messages"
 msgstr "訊息"
 
-#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:231
+#: lib/retro_hex_chat_web/live/chat_live/helpers/session.ex:232
 #, elixir-autogen, elixir-format
 msgid "not identified"
 msgstr "未驗證"
@@ -2364,24 +2364,24 @@ msgid "* Missing invite target"
 msgstr "* 缺少邀請目標"
 
 #: lib/retro_hex_chat_web/components/ui/chat/chat_taskbar.ex:286
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:435
 #, elixir-autogen, elixir-format
 msgid "Account"
 msgstr "帳號"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:405
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:413
 #, elixir-autogen, elixir-format
 msgid "Alias Editor"
 msgstr "別名編輯器"
 
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:271
 #: lib/retro_hex_chat_web/components/ui/games/solo_lobby.ex:273
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:453
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:461
 #, elixir-autogen, elixir-format
 msgid "Arcade"
 msgstr "街機"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:402
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:410
 #, elixir-autogen, elixir-format
 msgid "Auto Respond"
 msgstr "自動回應"
@@ -2396,7 +2396,7 @@ msgstr "自我介紹"
 msgid "Bio is limited to 200 characters; extra text was not kept."
 msgstr "自我介紹最多 200 個字元,超出的部分未保留。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:519
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:527
 #, elixir-autogen, elixir-format
 msgid "Bot Management"
 msgstr "機器人管理"
@@ -2407,17 +2407,17 @@ msgid "Cancel notice"
 msgstr "取消提示"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:136
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:265
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:273
 #, elixir-autogen, elixir-format
 msgid "Channel Central"
 msgstr "頻道中心"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:904
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:893
 #, elixir-autogen, elixir-format
 msgid "Channel Central: %{channel}"
 msgstr "頻道中心:%{channel}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:244
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:252
 #, elixir-autogen, elixir-format
 msgid "Channel List"
 msgstr "頻道列表"
@@ -2443,7 +2443,7 @@ msgstr "請選擇存取等級。"
 msgid "Contact note"
 msgstr "聯絡備註"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:408
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:416
 #, elixir-autogen, elixir-format
 msgid "Custom Menus"
 msgstr "自訂選單"
@@ -2508,12 +2508,12 @@ msgstr "錯誤"
 msgid "Failed to update bot status."
 msgstr "更新 bot 狀態失敗。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:419
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:427
 #, elixir-autogen, elixir-format
 msgid "Flood Protection"
 msgstr "洪水防護"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:301
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:309
 #, elixir-autogen, elixir-format
 msgid "Highlight Words"
 msgstr "醒目提示字詞"
@@ -2529,22 +2529,22 @@ msgstr "閒置爲"
 msgid "Invite to Channel..."
 msgstr "邀請到頻道..."
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:357
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:374
 #, elixir-autogen, elixir-format
 msgid "Join throttle disabled."
 msgstr "已停用加入限流。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:941
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:979
 #, elixir-autogen, elixir-format
 msgid "Join throttle must be a non-negative integer."
 msgstr "加入限流必須是非負整數。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:365
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:382
 #, elixir-autogen, elixir-format
 msgid "Join throttle set to %{seconds} seconds."
 msgstr "加入限流已設定為 %{seconds} 秒。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:271
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:279
 #, elixir-autogen, elixir-format
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快捷鍵"
@@ -2571,13 +2571,13 @@ msgstr "最後上線：%{target}"
 msgid "Last seen"
 msgstr "最後上線"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:356
+#: lib/retro_hex_chat_web/live/chat_live/components/message_viewport.ex:383
 #, elixir-autogen, elixir-format
 msgid "Loading %{channel}..."
 msgstr "正在載入 %{channel}..."
 
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:97
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:487
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:495
 #, elixir-autogen, elixir-format
 msgid "MOTD"
 msgstr "每日訊息"
@@ -2603,8 +2603,8 @@ msgstr "暱稱"
 msgid "Nickname is required"
 msgstr "必須輸入暱稱"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:260
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:399
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:277
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:416
 #: lib/retro_hex_chat_web/live/chat_live/user_lookup_events.ex:91
 #, elixir-autogen, elixir-format
 msgid "Nickname is required."
@@ -2620,7 +2620,7 @@ msgstr "未變更任何伺服器設定。"
 msgid "Notice message"
 msgstr "通知訊息"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:719
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:728
 #, elixir-autogen, elixir-format
 msgid "Notice message cannot be empty"
 msgstr "通知訊息不能為空"
@@ -2630,12 +2630,12 @@ msgstr "通知訊息不能為空"
 msgid "Notice to %{target}:"
 msgstr "通知 %{target}："
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:296
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:304
 #, elixir-autogen, elixir-format
 msgid "Notify List"
 msgstr "通知清單"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:494
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:496
 #: lib/retro_hex_chat_web/components/ui/lobby/panel_parts.ex:43
 #: lib/retro_hex_chat_web/live/chat_live/components/status_viewport.ex:103
 #, elixir-autogen, elixir-format
@@ -2647,17 +2647,17 @@ msgstr "離線"
 msgid "Online for"
 msgstr "已在線上"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1052
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1090
 #, elixir-autogen, elixir-format
 msgid "Only channel operators can register this channel."
 msgstr "只有頻道管理員可以註冊此頻道。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:195
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:212
 #, elixir-autogen, elixir-format
 msgid "Only the founder can drop a channel."
 msgstr "只有建立者才能刪除頻道。"
 
-#: lib/retro_hex_chat_web/live/desktop_live.html.heex:365
+#: lib/retro_hex_chat_web/live/desktop_live.html.heex:354
 #, elixir-autogen, elixir-format
 msgid "Opening chat..."
 msgstr "正在開啟聊天..."
@@ -2675,7 +2675,7 @@ msgstr "需要密碼"
 msgid "Passwords do not match"
 msgstr "密碼不一致"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:390
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:398
 #, elixir-autogen, elixir-format
 msgid "Perform"
 msgstr "自動執行"
@@ -2734,13 +2734,13 @@ msgstr "傳送通知..."
 msgid "Shared channels"
 msgstr "共同頻道"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:416
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:424
 #, elixir-autogen, elixir-format
 msgid "Sound Settings"
 msgstr "音效設定"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:958
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:960
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:996
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:998
 #, elixir-autogen, elixir-format
 msgid "Throttle error: %{message}"
 msgstr "節流錯誤：%{message}"
@@ -2750,7 +2750,7 @@ msgstr "節流錯誤：%{message}"
 msgid "Timer not found"
 msgstr "未找到計時器"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:309
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:317
 #, elixir-autogen, elixir-format
 msgid "Timers"
 msgstr "計時器"
@@ -2770,7 +2770,7 @@ msgstr "請輸入頻道名稱以確認。"
 msgid "Type the server name to confirm."
 msgstr "請輸入伺服器名稱以確認。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:237
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:245
 #, elixir-autogen, elixir-format
 msgid "URL Catcher"
 msgstr "網址擷取器"
@@ -2782,7 +2782,7 @@ msgid "Unmute (channel)"
 msgstr "取消靜音 (頻道)"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:147
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:306
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:314
 #, elixir-autogen, elixir-format
 msgid "User Lookup"
 msgstr "使用者查詢"
@@ -2792,20 +2792,20 @@ msgstr "使用者查詢"
 msgid "Wallops"
 msgstr "Wallops"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:913
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:915
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:932
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:934
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:951
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:953
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:970
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:972
 #, elixir-autogen, elixir-format
 msgid "Welcome error: %{message}"
 msgstr "歡迎訊息錯誤：%{message}"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:926
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:964
 #, elixir-autogen, elixir-format
 msgid "Welcome message cleared."
 msgstr "歡迎訊息已清除。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:907
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:945
 #, elixir-autogen, elixir-format
 msgid "Welcome message saved."
 msgstr "歡迎訊息已儲存。"
@@ -2820,27 +2820,27 @@ msgstr "Whois：%{target}"
 msgid "You are already using that nickname"
 msgstr "你已經在使用這個暱稱了"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:865
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:872
 #, elixir-autogen, elixir-format
 msgid "You are not in any channel"
 msgstr "你不在任何頻道中"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1058
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1096
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to manage this list."
 msgstr "你沒有權限管理此列表。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1049
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1087
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to change this setting."
 msgstr "你必須是頻道管理員/操作員才能變更此設定。"
 
-#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:861
+#: lib/retro_hex_chat_web/live/chat_live/context_menu_events.ex:868
 #, elixir-autogen, elixir-format
 msgid "You must be a channel operator to use this command"
 msgstr "你必須是頻道管理員/操作員才能使用此指令"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1055
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:1093
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use ChanServ."
 msgstr "你必須先向 NickServ 完成身分驗證才能使用 ChanServ。"
@@ -2855,7 +2855,7 @@ msgstr "重複計時器最少 10 秒"
 msgid "%{nick} cancelled the P2P invite."
 msgstr "%{nick} 取消了 P2P 邀請。"
 
-#: lib/retro_hex_chat_web/live/chat_live/p2p_session_events.ex:107
+#: lib/retro_hex_chat_web/live/chat_live/p2p_session_events.ex:113
 #, elixir-autogen, elixir-format
 msgid "%{nick} declined the P2P invite."
 msgstr "%{nick} 拒絕了 P2P 邀請。"
@@ -2885,12 +2885,12 @@ msgstr "%{peer} 的 P2P 連線中斷了——正在等待對方回來..."
 msgid "Arcade session ended."
 msgstr "街機工作階段已結束。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:853
+#: lib/retro_hex_chat_web/live/app/space_live.ex:866
 #, elixir-autogen, elixir-format
 msgid "Channel Space"
 msgstr "頻道空間"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:238
 #, elixir-autogen, elixir-format
 msgid "Chat"
 msgstr "聊天"
@@ -2930,7 +2930,7 @@ msgstr "預設裝置"
 msgid "End P2P Call Media"
 msgstr "結束 P2P 通話媒體"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:863
+#: lib/retro_hex_chat_web/live/app/space_live.ex:876
 #, elixir-autogen, elixir-format
 msgid "Entering channel space..."
 msgstr "正在進入頻道空間..."
@@ -2955,7 +2955,7 @@ msgstr "靜音、取消靜音或啟用你的 P2P 麥克風"
 msgid "Next P2P Layout"
 msgstr "下一個 P2P 版面配置"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:862
+#: lib/retro_hex_chat_web/live/app/space_live.ex:875
 #, elixir-autogen, elixir-format
 msgid "Opening private room..."
 msgstr "正在開啟私人房間..."
@@ -2963,7 +2963,7 @@ msgstr "正在開啟私人房間..."
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:107
 #: lib/retro_hex_chat_web/components/ui/chat/message_row.ex:187
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:115
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:478
 #, elixir-autogen, elixir-format
 msgid "P2P"
 msgstr "P2P"
@@ -2988,7 +2988,7 @@ msgstr "P2P 工作階段連線中"
 msgid "P2P session with %{peer} ended."
 msgstr "與 %{peer} 的 P2P 工作階段已結束。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:852
+#: lib/retro_hex_chat_web/live/app/space_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Private Space"
 msgstr "私人空間"
@@ -2996,7 +2996,7 @@ msgstr "私人空間"
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:103
 #: lib/retro_hex_chat_web/components/ui/space/conversation_entry.ex:44
 #: lib/retro_hex_chat_web/controllers/help_content/feature_virtual_spaces.html.heex:12
-#: lib/retro_hex_chat_web/live/app/space_live.ex:818
+#: lib/retro_hex_chat_web/live/app/space_live.ex:831
 #, elixir-autogen, elixir-format
 msgid "Space"
 msgstr "空白鍵"
@@ -3149,32 +3149,32 @@ msgstr "在焦點所在的 P2P 工作階段主控台中開始或停止螢幕分�
 msgid "Admin tools are restricted to server administrators."
 msgstr "管理工具僅限伺服器管理員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:481
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:489
 #, elixir-autogen, elixir-format
 msgid "Audit Log"
 msgstr "稽核記錄"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:499
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:507
 #, elixir-autogen, elixir-format
 msgid "Broadcast"
 msgstr "廣播"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:511
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:519
 #, elixir-autogen, elixir-format
 msgid "Console"
 msgstr "主控台"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:505
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:513
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr "危險區域"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:475
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:483
 #, elixir-autogen, elixir-format
 msgid "Server Settings"
 msgstr "伺服器設定"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:493
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:501
 #, elixir-autogen, elixir-format
 msgid "TURN"
 msgstr "TURN"
@@ -3182,8 +3182,8 @@ msgstr "TURN"
 #: lib/retro_hex_chat_web/components/ui/chat/conversation_toolbar_actions.ex:92
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:80
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:216
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:450
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:463
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:574
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:471
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "使用者"
@@ -3193,7 +3193,7 @@ msgstr "使用者"
 msgid "%{peer} accepted the P2P request - connecting..."
 msgstr "%{peer} 已接受 P2P 請求,連線中..."
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:396
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:404
 #, elixir-autogen, elixir-format
 msgid "Auto-Join"
 msgstr "自動加入"
@@ -3203,7 +3203,7 @@ msgstr "自動加入"
 msgid "P2P request"
 msgstr "P2P 請求"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:267
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers.ex:265
 #, elixir-autogen, elixir-format
 msgid "P2P request from %{from} - join it from the PM header."
 msgstr "%{from} 發來 P2P 請求,請從私訊標題列加入。"
@@ -3213,22 +3213,22 @@ msgstr "%{from} 發來 P2P 請求,請從私訊標題列加入。"
 msgid "Use the P2P control in this private message."
 msgstr "請使用此私訊中的 P2P 控制項。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:436
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
 #, elixir-autogen, elixir-format
 msgid "Profile"
 msgstr "個人檔案"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:444
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:452
 #, elixir-autogen, elixir-format
 msgid "User Modes"
 msgstr "使用者模式"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:290
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:298
 #, elixir-autogen, elixir-format
 msgid "Ignore List"
 msgstr "忽略列表"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:284
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:292
 #, elixir-autogen, elixir-format
 msgid "Nick Colors"
 msgstr "暱稱顏色"
@@ -3281,7 +3281,7 @@ msgstr "工作階段已結束。"
 msgid "This terminal is not remembered."
 msgstr "此終端機未被記住。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:431
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:439
 #, elixir-autogen, elixir-format
 msgid "Trusted Terminals"
 msgstr "受信任的終端機"
@@ -3326,10 +3326,10 @@ msgstr "格式工具列"
 msgid "IRC colors"
 msgstr "IRC 顏色"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:926
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:932
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:122
 #: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:272
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:511
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:513
 #, elixir-autogen, elixir-format
 msgid "Muted"
 msgstr "已靜音"
@@ -3367,18 +3367,18 @@ msgstr "[BotService] 訂閱源 加上: %{url} → %{channel}"
 msgid "[BotService] Feed removed."
 msgstr "[BotService]Feed被移除."
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:358
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:359
 #, elixir-autogen, elixir-format
 msgid "Auto"
 msgstr "自動"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:351
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:352
 #, elixir-autogen, elixir-format
 msgid "PM"
 msgstr "私訊"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:131
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:327
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:328
 #, elixir-autogen, elixir-format
 msgid "Collapse conversations"
 msgstr "收合對話"
@@ -3405,14 +3405,14 @@ msgid "Expand user list"
 msgstr "展開使用者清單"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:139
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:343
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:344
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:55
 #, elixir-autogen, elixir-format
 msgid "Open channels"
 msgstr "已開啟的頻道"
 
 #: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:156
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:515
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:521
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:56
 #, elixir-autogen, elixir-format
 msgid "Popular channels"
@@ -3433,39 +3433,39 @@ msgstr "使用者清單側欄"
 msgid "Archive"
 msgstr "壓縮檔"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:503
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:504
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:512
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:513
 #, elixir-autogen, elixir-format
 msgid "Attach file"
 msgstr "附加檔案"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:756
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:765
 #, elixir-autogen, elixir-format
 msgid "Attachment exceeds the %{mb} MB limit"
 msgstr "附件超過 %{mb} MB 的限制"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:762
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:771
 #, elixir-autogen, elixir-format
 msgid "Attachment type not accepted"
 msgstr "附件類型未被接受"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:697
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:810
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:706
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:819
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:146
 #, elixir-autogen, elixir-format
 msgid "Attachment upload could not be confirmed"
 msgstr "附件上傳無法確認"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:763
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:776
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:846
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:857
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:772
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:785
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:855
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:866
 #: lib/retro_hex_chat_web/live/chat_live/components/paint_window.ex:174
 #, elixir-autogen, elixir-format
 msgid "Attachment upload failed"
 msgstr "附件上傳失敗"
 
-#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:459
+#: lib/retro_hex_chat_web/live/chat_live/core_events.ex:463
 #, elixir-autogen, elixir-format
 msgid "Attachments can only be sent with messages"
 msgstr "附件只能隨訊息一起傳送"
@@ -3566,7 +3566,7 @@ msgid "Office"
 msgstr "Office"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:192
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:477
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:480
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr "開啟"
@@ -3592,7 +3592,7 @@ msgstr "預覽"
 msgid "Quote"
 msgstr "引用"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:601
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:610
 #, elixir-autogen, elixir-format
 msgid "Remove attachment"
 msgstr "移除附件"
@@ -3603,7 +3603,7 @@ msgid "Strikethrough"
 msgstr "刪除線"
 
 #: lib/retro_hex_chat_web/components/ui/chat/formatting_toolbar.ex:325
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:551
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:556
 #: lib/retro_hex_chat_web/components/ui/shell/menu_bar_app.ex:337
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:143
 #, elixir-autogen, elixir-format
@@ -3615,8 +3615,8 @@ msgstr "移除格式"
 msgid "Text"
 msgstr "文字"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:761
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:849
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:770
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:858
 #, elixir-autogen, elixir-format
 msgid "Too many attachments"
 msgstr "附件過多"
@@ -3631,7 +3631,7 @@ msgstr "視訊"
 msgid "Write"
 msgstr "編寫"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:929
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:938
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "你"
@@ -3641,42 +3641,42 @@ msgstr "你"
 msgid "file"
 msgstr "檔案"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:542
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:550
 #, elixir-autogen, elixir-format
 msgid "App Info"
 msgstr "應用程式資訊"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:565
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:573
 #, elixir-autogen, elixir-format
 msgid "Applications"
 msgstr "應用程式"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:596
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:604
 #, elixir-autogen, elixir-format
 msgid "Database Stats"
 msgstr "資料庫統計"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:570
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:578
 #, elixir-autogen, elixir-format
 msgid "ETS Tables"
 msgstr "ETS 資料表"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:602
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:610
 #, elixir-autogen, elixir-format
 msgid "Live Log"
 msgstr "即時記錄"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:585
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:593
 #, elixir-autogen, elixir-format
 msgid "Memory Allocators"
 msgstr "記憶體配置器"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:548
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:556
 #, elixir-autogen, elixir-format
 msgid "Metrics"
 msgstr "指標"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:590
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:598
 #, elixir-autogen, elixir-format
 msgid "OS Data"
 msgstr "作業系統資料"
@@ -3687,17 +3687,17 @@ msgstr "作業系統資料"
 msgid "P2P action failed: %{reason}"
 msgstr "P2P 動作失敗: %{reason}"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:575
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:583
 #, elixir-autogen, elixir-format
 msgid "Ports"
 msgstr "連接埠"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:560
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:568
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "處理程序"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:580
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:588
 #, elixir-autogen, elixir-format
 msgid "Sockets"
 msgstr "Socket"
@@ -3732,12 +3732,12 @@ msgstr "與伺服器的往返時間"
 msgid "Conversation actions"
 msgstr "對話操作"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:442
+#: lib/retro_hex_chat_web/live/chat_live/components/nicklist.ex:566
 #, elixir-autogen, elixir-format
 msgid "Participants"
 msgstr "參與者"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:429
+#: lib/retro_hex_chat_web/live/app/space_live.ex:430
 #, elixir-autogen, elixir-format
 msgid "%{count} in the space"
 msgid_plural "%{count} in the space"
@@ -3753,30 +3753,30 @@ msgstr "此刻在裡面"
 msgid "Nobody is in here yet."
 msgstr "這裡還沒有人。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:814
-#: lib/retro_hex_chat_web/live/app/space_live.ex:816
+#: lib/retro_hex_chat_web/live/app/space_live.ex:827
+#: lib/retro_hex_chat_web/live/app/space_live.ex:829
 #, elixir-autogen, elixir-format
 msgid "Space · %{name}"
 msgstr "空間 · %{name}"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:686
-#: lib/retro_hex_chat_web/live/app/space_live.ex:701
-#: lib/retro_hex_chat_web/live/app/space_live.ex:721
+#: lib/retro_hex_chat_web/live/app/space_live.ex:699
+#: lib/retro_hex_chat_web/live/app/space_live.ex:714
+#: lib/retro_hex_chat_web/live/app/space_live.ex:734
 #, elixir-autogen, elixir-format
 msgid "That address does not name a space."
 msgstr "該位址不指向任何空間。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:733
+#: lib/retro_hex_chat_web/live/app/space_live.ex:746
 #, elixir-autogen, elixir-format
 msgid "This private space belongs to two other people."
 msgstr "這個私人空間屬於另外兩個人。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:681
+#: lib/retro_hex_chat_web/live/app/space_live.ex:694
 #, elixir-autogen, elixir-format
 msgid "This space is no longer available."
 msgstr "此空間已無法使用。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:763
+#: lib/retro_hex_chat_web/live/app/space_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "You have to be in %{channel} to enter its space."
 msgstr "你需要先加入 %{channel} 才能進入它的空間。"
@@ -3811,12 +3811,12 @@ msgstr "%{game} · 對局"
 msgid "%{peer} is back."
 msgstr "%{peer} 回來了。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:768
+#: lib/retro_hex_chat_web/live/app/space_live.ex:781
 #, elixir-autogen, elixir-format
 msgid "This space belongs to a channel you are not in."
 msgstr "這個空間屬於一個你未加入的頻道。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:470
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:472
 #, elixir-autogen, elixir-format
 msgid "In the channel call"
 msgstr "在頻道通話中"
@@ -3876,7 +3876,7 @@ msgstr "註冊你的暱稱，才能把空間卡片放在這裡"
 msgid "This P2P session is open in another tab of yours"
 msgstr "這個 P2P 工作階段在你的另一個分頁裡開著"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:296
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/membership.ex:298
 #, elixir-autogen, elixir-format
 msgid "Registration dropped — you are no longer identified as %{nickname}."
 msgstr "註冊已移除 — 你不再被識別為 %{nickname}。"
@@ -3921,7 +3921,7 @@ msgid "%{count} mention"
 msgid_plural "%{count} mentions"
 msgstr[0] "%{count} 則提及"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:250
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:258
 #, elixir-autogen, elixir-format
 msgid "Mentions"
 msgstr "提及"
@@ -3954,7 +3954,7 @@ msgstr "已取消置頂。"
 
 #: lib/retro_hex_chat_web/components/ui/space_construct_panel.ex:95
 #: lib/retro_hex_chat_web/controllers/help_content/feature_space_construct.html.heex:116
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:253
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:261
 #, elixir-autogen, elixir-format
 msgid "Pinned"
 msgstr "已置頂"
@@ -3989,7 +3989,7 @@ msgstr "從已儲存中移除"
 msgid "Save for Later"
 msgstr "稍後查看"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:256
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:264
 #, elixir-autogen, elixir-format
 msgid "Saved Messages"
 msgstr "已儲存的訊息"
@@ -4012,7 +4012,7 @@ msgid "Open Thread (%{count} reply)"
 msgid_plural "Open Thread (%{count} replies)"
 msgstr[0] "開啟討論串（%{count} 則回覆）"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:259
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:267
 #, elixir-autogen, elixir-format
 msgid "Thread"
 msgstr "討論串"
@@ -4023,7 +4023,7 @@ msgid "%{count} going"
 msgid_plural "%{count} going"
 msgstr[0] "%{count} 人參加"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:238
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:237
 #, elixir-autogen, elixir-format
 msgid "%{title} is about to start."
 msgstr "%{title} 即將開始。"
@@ -4038,7 +4038,7 @@ msgstr "%{title} 已取消。"
 msgid "Called off"
 msgstr "已取消"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:262
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:270
 #, elixir-autogen, elixir-format
 msgid "Events"
 msgstr "活動"
@@ -4064,7 +4064,7 @@ msgstr "在哪"
 msgid "Character Portraits"
 msgstr "角色頭像"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:524
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:532
 #, elixir-autogen, elixir-format
 msgid "Server Emoji"
 msgstr "伺服器表情符號"
@@ -4085,24 +4085,24 @@ msgstr "這台伺服器"
 msgid "Discard the recording"
 msgstr "捨棄錄音"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:890
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:899
 #, elixir-autogen, elixir-format
 msgid "This browser cannot record. Attach an audio file instead."
 msgstr "此瀏覽器無法錄音。請改為附加音訊檔案。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:884
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:893
 #, elixir-autogen, elixir-format
 msgid "This browser did not give access to the microphone."
 msgstr "此瀏覽器沒有授予麥克風權限。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:865
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:874
 #, elixir-autogen, elixir-format
 msgid "This browser recorded in a format this chat cannot send"
 msgstr "此瀏覽器錄製的格式無法在本聊天中傳送"
 
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:152
 #: lib/retro_hex_chat_web/components/ui/chat/attachment_tile.ex:315
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:545
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:554
 #, elixir-autogen, elixir-format
 msgid "Voice message"
 msgstr "語音訊息"
@@ -4117,13 +4117,13 @@ msgstr "空間已經開放，它的卡片就是下面這一行。"
 msgid "You already have a P2P session with %{target}. Its card is the line below."
 msgstr "你和 %{target} 已經有一個 P2P 工作階段，它的卡片就是下面這一行。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1142
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1192
 #, elixir-autogen, elixir-format
 msgid "%{channel} — %{count} person here"
 msgid_plural "%{channel} — %{count} people here"
 msgstr[0] "%{channel} — %{count} 人在此"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1138
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1188
 #, elixir-autogen, elixir-format
 msgid "%{channel} — saved, not open. Opens when you click it."
 msgstr "%{channel}——已儲存，尚未開啟。點擊後即會開啟。"
@@ -4134,17 +4134,17 @@ msgid "%{count} unread"
 msgid_plural "%{count} unread"
 msgstr[0] "%{count} 則未讀"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1157
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1207
 #, elixir-autogen, elixir-format
 msgid "%{nick} — not open. Opens when you click it."
 msgstr "%{nick}——尚未開啟。點擊後即會開啟。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:883
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:889
 #, elixir-autogen, elixir-format
 msgid "Actions for %{name}"
 msgstr "%{name} 的動作"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:841
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:847
 #, elixir-autogen, elixir-format
 msgid "Join %{channel} — %{count} person here"
 msgid_plural "Join %{channel} — %{count} people here"
@@ -4155,29 +4155,29 @@ msgstr[0] "加入 %{channel} — %{count} 人在此"
 msgid "Join on connect"
 msgstr "連線時加入"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:357
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1164
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:358
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1214
 #, elixir-autogen, elixir-format
 msgid "Joined on connect"
 msgstr "連線時加入"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1161
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:1211
 #, elixir-autogen, elixir-format
 msgid "Joined on connect, with a key"
 msgstr "連線時使用金鑰加入"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:791
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:829
 #, elixir-autogen, elixir-format
 msgid "%{nickname} is not on this list."
 msgstr "%{nickname}不在名單上。"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:785
+#: lib/retro_hex_chat_web/live/chat_live/components/channel_central_dialog.ex:823
 #, elixir-autogen, elixir-format
 msgid "That row carries no nickname to remove."
 msgstr "該行沒有可移除的暱稱。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:350
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:426
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:351
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:431
 #, elixir-autogen, elixir-format
 msgid "Recent private messages"
 msgstr "最近的私訊"
@@ -4197,7 +4197,7 @@ msgstr "錄音中"
 msgid "Record a voice message"
 msgstr "錄製語音訊息"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:887
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:896
 #, elixir-autogen, elixir-format
 msgid "No microphone is available."
 msgstr "沒有麥克風可用。"
@@ -4233,10 +4233,10 @@ msgid "  • Capital letters do not matter: \"Alice\" and \"alice\" are the same
 msgstr "  • 大寫小寫不影響:\"Alice\"和\"alice\"是同一個暱稱"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:69
-#: lib/retro_hex_chat_web/live/app/space_live.ex:218
-#: lib/retro_hex_chat_web/live/app/space_live.ex:375
+#: lib/retro_hex_chat_web/live/app/space_live.ex:219
 #: lib/retro_hex_chat_web/live/app/space_live.ex:376
-#: lib/retro_hex_chat_web/live/app/space_live.ex:380
+#: lib/retro_hex_chat_web/live/app/space_live.ex:377
+#: lib/retro_hex_chat_web/live/app/space_live.ex:381
 #, elixir-autogen, elixir-format
 msgid "Change character"
 msgstr "更換角色"
@@ -4254,23 +4254,23 @@ msgstr "說"
 msgid "Say something"
 msgstr "說點什麼"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:843
-#: lib/retro_hex_chat_web/live/app/space_live.ex:849
+#: lib/retro_hex_chat_web/live/app/space_live.ex:856
+#: lib/retro_hex_chat_web/live/app/space_live.ex:862
 #, elixir-autogen, elixir-format
 msgid "Say something to %{name}..."
 msgstr "跟%{name}說點什麼..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:844
+#: lib/retro_hex_chat_web/live/app/space_live.ex:857
 #, elixir-autogen, elixir-format
 msgid "Say something..."
 msgstr "說點什麼..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:302
+#: lib/retro_hex_chat_web/live/app/space_live.ex:303
 #, elixir-autogen, elixir-format
 msgid "%{name} is back on their feet."
 msgstr "%{name}重新站了起來。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:301
+#: lib/retro_hex_chat_web/live/app/space_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "%{name} is knocked out!"
 msgstr "%{name}被擊倒!"
@@ -4292,14 +4292,14 @@ msgstr "建造"
 msgid "Chair"
 msgstr "椅子"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:867
+#: lib/retro_hex_chat_web/live/app/space_live.ex:880
 #, elixir-autogen, elixir-format
 msgid "Construct"
 msgstr "構造空間"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:316
-#: lib/retro_hex_chat_web/live/app/space_live.ex:318
-#: lib/retro_hex_chat_web/live/app/space_live.ex:320
+#: lib/retro_hex_chat_web/live/app/space_live.ex:317
+#: lib/retro_hex_chat_web/live/app/space_live.ex:319
+#: lib/retro_hex_chat_web/live/app/space_live.ex:321
 #, elixir-autogen, elixir-format
 msgid "Go back to the End of Time?"
 msgstr "返回 End of Time?"
@@ -4315,7 +4315,7 @@ msgstr "別擋住通往大門的路。"
 msgid "Lamp"
 msgstr "燈"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:861
+#: lib/retro_hex_chat_web/live/app/space_live.ex:874
 #, elixir-autogen, elixir-format
 msgid "Loading the Construct..."
 msgstr "正在裝入 構造空間..."
@@ -4372,7 +4372,7 @@ msgctxt "furniture"
 msgid "Table"
 msgstr "桌子"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:315
+#: lib/retro_hex_chat_web/live/app/space_live.ex:316
 #, elixir-autogen, elixir-format
 msgid "Go into the Construct?"
 msgstr "進入構造空間?"
@@ -4398,7 +4398,7 @@ msgid "Only one piece at a time, please wait."
 msgstr "一次只能放一個物件,請稍候。"
 
 #: lib/retro_hex_chat_web/components/ui/space_virtual_pad.ex:61
-#: lib/retro_hex_chat_web/live/app/space_live.ex:407
+#: lib/retro_hex_chat_web/live/app/space_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Use"
 msgstr "使用"
@@ -5156,7 +5156,7 @@ msgstr "髮色"
 msgid "Main colour"
 msgstr "主色"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:171
+#: lib/retro_hex_chat_web/live/app/space_live.ex:172
 #, elixir-autogen, elixir-format
 msgid "Make your character"
 msgstr "建立你的角色"
@@ -5195,13 +5195,13 @@ msgid "Turn right"
 msgstr "向右轉"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:62
-#: lib/retro_hex_chat_web/live/app/space_live.ex:183
+#: lib/retro_hex_chat_web/live/app/space_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Walk in"
 msgstr "進入"
 
 #: lib/retro_hex_chat_web/controllers/help_content/feature_choose_character.html.heex:74
-#: lib/retro_hex_chat_web/live/app/space_live.ex:229
+#: lib/retro_hex_chat_web/live/app/space_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Wear this"
 msgstr "穿上這個"
@@ -5624,81 +5624,81 @@ msgctxt "character outfit"
 msgid "Robe"
 msgstr "長袍"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:400
-#: lib/retro_hex_chat_web/live/app/space_live.ex:402
-#: lib/retro_hex_chat_web/live/app/space_live.ex:404
+#: lib/retro_hex_chat_web/live/app/space_live.ex:401
+#: lib/retro_hex_chat_web/live/app/space_live.ex:403
+#: lib/retro_hex_chat_web/live/app/space_live.ex:405
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Back to the End of Time"
 msgstr "返回 End of Time"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:399
+#: lib/retro_hex_chat_web/live/app/space_live.ex:400
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the Construct"
 msgstr "進入構造空間"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:412
+#: lib/retro_hex_chat_web/live/app/space_live.ex:413
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Flip the coin"
 msgstr "擲硬幣"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:409
+#: lib/retro_hex_chat_web/live/app/space_live.ex:410
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Open or close"
 msgstr "開關門"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:414
+#: lib/retro_hex_chat_web/live/app/space_live.ex:415
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Play"
 msgstr "玩"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:413
+#: lib/retro_hex_chat_web/live/app/space_live.ex:414
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Read"
 msgstr "閱讀"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:415
+#: lib/retro_hex_chat_web/live/app/space_live.ex:416
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Read the board"
 msgstr "查看公告板"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:411
+#: lib/retro_hex_chat_web/live/app/space_live.ex:412
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Roll the die"
 msgstr "擲骰子"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:405
+#: lib/retro_hex_chat_web/live/app/space_live.ex:406
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Sit"
 msgstr "坐下"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:406
+#: lib/retro_hex_chat_web/live/app/space_live.ex:407
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Stand up"
 msgstr "起身"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:408
+#: lib/retro_hex_chat_web/live/app/space_live.ex:409
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Switch the light"
 msgstr "開關燈"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:410
+#: lib/retro_hex_chat_web/live/app/space_live.ex:411
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Teleport"
 msgstr "傳送"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:416
+#: lib/retro_hex_chat_web/live/app/space_live.ex:417
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Watch"
@@ -5709,7 +5709,7 @@ msgstr "觀看"
 msgid "Cubicle partition"
 msgstr "隔板"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:317
+#: lib/retro_hex_chat_web/live/app/space_live.ex:318
 #, elixir-autogen, elixir-format
 msgid "Go into the office?"
 msgstr "進入辦公室?"
@@ -5734,13 +5734,13 @@ msgstr "辦公室已滿。"
 msgid "Wastebasket"
 msgstr "廢紙簍"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:401
+#: lib/retro_hex_chat_web/live/app/space_live.ex:402
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the office"
 msgstr "進入辦公室"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:865
+#: lib/retro_hex_chat_web/live/app/space_live.ex:878
 #, elixir-autogen, elixir-format
 msgctxt "space room"
 msgid "Office"
@@ -5751,7 +5751,7 @@ msgstr "辦公室"
 msgid "This furniture belongs to the office and cannot be moved."
 msgstr "這些家具屬於辦公室,無法移動。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:856
+#: lib/retro_hex_chat_web/live/app/space_live.ex:869
 #, elixir-autogen, elixir-format
 msgid "Entering the office..."
 msgstr "正在進入辦公室..."
@@ -5776,12 +5776,12 @@ msgstr "工作站"
 msgid "Arcade carpet"
 msgstr "街機地毯"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:859
+#: lib/retro_hex_chat_web/live/app/space_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Entering the game room..."
 msgstr "正在進入遊戲房間..."
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:319
+#: lib/retro_hex_chat_web/live/app/space_live.ex:320
 #, elixir-autogen, elixir-format
 msgid "Go into the game room?"
 msgstr "進入遊戲房間?"
@@ -5796,39 +5796,39 @@ msgstr "遊戲房間已滿。"
 msgid "This furniture belongs to the game room and cannot be moved."
 msgstr "這些家具屬於遊戲房間,無法移動。"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:403
+#: lib/retro_hex_chat_web/live/app/space_live.ex:404
 #, elixir-autogen, elixir-format
 msgctxt "space prompt"
 msgid "Enter the game room"
 msgstr "進入遊戲房間"
 
-#: lib/retro_hex_chat_web/live/app/space_live.ex:866
+#: lib/retro_hex_chat_web/live/app/space_live.ex:879
 #, elixir-autogen, elixir-format
 msgctxt "space room"
 msgid "Game Room"
 msgstr "遊戲房間"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:326
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:332
 #, elixir-autogen, elixir-format
 msgid "%{channel} is no longer open to visitors."
 msgstr "%{channel}已不再對訪客開放。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:307
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:308
 #, elixir-autogen, elixir-format
 msgid "Visitors"
 msgstr "訪客"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:318
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:320
 #, elixir-autogen, elixir-format
 msgid "Watching without an account"
 msgstr "無需帳號即可觀看"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:303
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:309
 #, elixir-autogen, elixir-format
 msgid "%{channel} cannot be watched without an account."
 msgstr "沒有帳號就無法觀看%{channel}。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:221
 #, elixir-autogen, elixir-format
 msgid "Calls are for registered members."
 msgstr "通話功能僅限註冊會員使用。"
@@ -5838,32 +5838,32 @@ msgstr "通話功能僅限註冊會員使用。"
 msgid "Create an account or sign in, and you come back right where you were."
 msgstr "建立帳號或登入後,你會回到剛才所在的位置。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:218
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
 #, elixir-autogen, elixir-format
 msgid "Games are for registered players."
 msgstr "遊戲僅限註冊玩家參加。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:223
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:225
 #, elixir-autogen, elixir-format
 msgid "Private sessions are for registered members."
 msgstr "私人對話僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:220
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:222
 #, elixir-autogen, elixir-format
 msgid "Spaces are for registered members."
 msgstr "空間僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:240
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:242
 #, elixir-autogen, elixir-format
 msgid "This feature needs an account."
 msgstr "此功能需要帳號。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:217
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:219
 #, elixir-autogen, elixir-format
 msgid "Writing in the chat needs an account."
 msgstr "在聊天中發言需要帳號。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:225
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
 #, elixir-autogen, elixir-format
 msgid "You need an account to open links."
 msgstr "你需要帳號才能開啟連結。"
@@ -5873,7 +5873,7 @@ msgstr "你需要帳號才能開啟連結。"
 msgid "Create an account to talk"
 msgstr "建立帳號以聊天"
 
-#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:638
+#: lib/retro_hex_chat_web/live/chat_live/components/composer.ex:647
 #, elixir-autogen, elixir-format
 msgid "You are watching as a visitor."
 msgstr "你正以訪客身分觀看。"
@@ -5945,7 +5945,7 @@ msgstr "用你自己的角色走進這個頻道的 8-bit 世界。"
 msgid "Write here, in any channel, or privately to anyone."
 msgstr "在這裡、任何頻道，或私訊任何人，都可以發言。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:482
+#: lib/retro_hex_chat_web/components/ui/chat/nicklist.ex:484
 #, elixir-autogen, elixir-format
 msgid "Playing %{game}"
 msgstr "正在玩 %{game}"
@@ -5958,12 +5958,12 @@ msgstr "正在玩 %{game}"
 msgid "Watch the Match"
 msgstr "觀看比賽"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:745
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:732
 #, elixir-autogen, elixir-format
 msgid "%{nickname} removed this channel's language."
 msgstr "%{nickname} 移除了此頻道的語言。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:749
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:736
 #, elixir-autogen, elixir-format
 msgid "%{nickname} set this channel's language to %{language}."
 msgstr "%{nickname} 將此頻道的語言設為 %{language}。"
@@ -5988,22 +5988,22 @@ msgstr "[BotService] 設定語言失敗：%{message}"
 msgid "[BotService] Unknown language '%{language}'."
 msgstr "[BotService] 未知語言 '%{language}'。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:758
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:745
 #, elixir-autogen, elixir-format
 msgid "%{nickname} removed this channel's category."
 msgstr "%{nickname} 移除了此頻道的分類。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:762
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:749
 #, elixir-autogen, elixir-format
 msgid "%{nickname} set this channel's category to %{category}."
 msgstr "%{nickname} 將此頻道的分類設為 %{category}。"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:508
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:514
 #, elixir-autogen, elixir-format
 msgid "See more…"
 msgstr "查看更多…"
 
-#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:502
+#: lib/retro_hex_chat_web/components/ui/chat/conversations.ex:508
 #, elixir-autogen, elixir-format
 msgid "%{category}: every channel, in the Channel List"
 msgstr "%{category}：在頻道列表中查看全部頻道"
@@ -6023,12 +6023,12 @@ msgstr "回應 %{nick} 的訊息"
 msgid "(attachment)"
 msgstr "(附件)"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:214
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:221
 #, elixir-autogen, elixir-format
 msgid "%{hours}h %{minutes}m"
 msgstr "%{hours}h %{minutes}m"
 
-#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:216
+#: lib/retro_hex_chat_web/live/app/chat_helpers.ex:223
 #, elixir-autogen, elixir-format
 msgid "%{minutes}m %{seconds}s"
 msgstr "%{minutes}m %{seconds}s"
@@ -6048,17 +6048,17 @@ msgstr "無法連線到 %{peer}。"
 msgid "The game expired before it started."
 msgstr "遊戲尚未開始就已過期。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:324
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:332
 #, elixir-autogen, elixir-format
 msgid "ASCII Art"
 msgstr "ASCII 藝術"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:227
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:229
 #, elixir-autogen, elixir-format
 msgid "ASCII Art is for registered members."
 msgstr "ASCII 藝術爲註冊會員."
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:226
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:228
 #, elixir-autogen, elixir-format
 msgid "Hex Paint is for registered members."
 msgstr "Hex Paint 僅限註冊會員使用。"
@@ -6068,52 +6068,52 @@ msgstr "Hex Paint 僅限註冊會員使用。"
 msgid "Left button colour, right button colour"
 msgstr "左鍵顏色、右鍵顏色"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:228
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:230
 #, elixir-autogen, elixir-format
 msgid "Hex Radio is for registered members."
 msgstr "Hex Radio 僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:476
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/messages.ex:479
 #, elixir-autogen, elixir-format
 msgid "%{nick} invites you to a P2P session."
 msgstr "%{nick} 邀請你加入 P2P 工作階段。"
 
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:350
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:358
 #, elixir-autogen, elixir-format
 msgid "DOS Prompt"
 msgstr "DOS 命令提示字元"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:229
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:231
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is for registered members."
 msgstr "監督事務司的提示是針對註冊成員的。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:230
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:232
 #, elixir-autogen, elixir-format
 msgid "The ReactOS PC is for registered members."
 msgstr "ReactOS 電腦僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:233
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:235
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS PC is for registered members."
 msgstr "KolibriOS 電腦是給註冊會員使用的。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:235
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:237
 #, elixir-autogen, elixir-format
 msgid "The RISC OS PC is for registered members."
 msgstr "RISC OS 電腦僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:236
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:238
 #, elixir-autogen, elixir-format
 msgid "The Atari ST is for registered members."
 msgstr "Atari ST 僅限註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:237
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:239
 #, elixir-autogen, elixir-format
 msgid "The DSL PC is for registered members."
 msgstr "DSL PC 專供註冊會員使用。"
 
-#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:238
+#: lib/retro_hex_chat_web/live/chat_live/visitor.ex:240
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 is for registered members."
 msgstr "PDP-11僅限註冊成員使用。"

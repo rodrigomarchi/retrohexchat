@@ -168,6 +168,16 @@ defmodule RetroHexChat.Chat.URLDetectorTest do
       assert result =~ ~s(href="https://b.com")
     end
 
+    test "links every occurrence of a URL, escaping the text around each" do
+      result = URLDetector.linkify("<i> https://a.com & https://a.com/x & https://a.com")
+
+      assert result =~ ~r/\A&lt;i&gt; <a href="https:\/\/a.com"/
+      assert length(String.split(result, ~s(href="https://a.com"))) == 3
+      assert result =~ ~s(href="https://a.com/x")
+      assert result =~ "&amp;"
+      refute result =~ " & "
+    end
+
     test "truncates display text for URLs over 100 chars" do
       long_path = String.duplicate("a", 90)
       url = "https://example.com/#{long_path}"

@@ -9,7 +9,7 @@ defmodule RetroHexChat.ShareLinks.Service do
   what stops a link from becoming a way in.
   """
 
-  alias RetroHexChat.ShareLinks.{Card, Liveness, Policy, Queries, Slug}
+  alias RetroHexChat.ShareLinks.{Card, Liveness, Memo, Policy, Queries, Slug}
   alias RetroHexChat.ShareLinks.Schema.Link
 
   @type resolution :: %{
@@ -128,6 +128,14 @@ defmodule RetroHexChat.ShareLinks.Service do
     |> Queries.list_by_slugs()
     |> Map.new(&{&1.slug, Card.of(&1)})
   end
+
+  @doc """
+  `describe_many/1` for the readers of one event: described once, under the
+  event's identity `key`, and shared by every reader that asks with it
+  (`ShareLinks.Memo`).
+  """
+  @spec describe_many([String.t()], term()) :: %{String.t() => Card.t()}
+  def describe_many(slugs, key), do: Memo.fetch(Enum.uniq(slugs), key, &describe_many/1)
 
   @doc """
   Closes the link, leaving the room it names untouched.

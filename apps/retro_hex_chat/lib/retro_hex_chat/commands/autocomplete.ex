@@ -14,6 +14,7 @@ defmodule RetroHexChat.Commands.Autocomplete do
   use Gettext, backend: RetroHexChat.Gettext
 
   alias RetroHexChat.Channels.Directory
+  alias RetroHexChat.Flight
 
   # Result types
 
@@ -397,10 +398,22 @@ defmodule RetroHexChat.Commands.Autocomplete do
   def list_visible_channels(user_channels, opts \\ []) do
     opts
     |> Keyword.take([:search, :limit, :pinned])
-    |> Directory.catalog()
+    |> catalog(Keyword.get(opts, :shared, false))
     |> Enum.flat_map(&visible_channel(&1, &1.name in user_channels))
     |> of_category(Keyword.get(opts, :category))
   end
+
+  # Somebody's own question — the channel list, `/list`, a search — is read
+  # for them alone. `shared: true` is for the suggestions every screen fills:
+  # the same catalogue for all of them, read once for everybody asking at the
+  # same moment (`Flight`), and never kept past that read.
+  defp catalog(opts, true = _shared) do
+    if Keyword.has_key?(opts, :search),
+      do: Directory.catalog(opts),
+      else: Flight.run({:channel_catalog, Enum.sort(opts)}, fn -> Directory.catalog(opts) end)
+  end
+
+  defp catalog(opts, false = _shared), do: Directory.catalog(opts)
 
   # After visibility, not before: a private room is shown only as a placeholder
   # that says nothing about it, its subject included, so a subject never finds it.

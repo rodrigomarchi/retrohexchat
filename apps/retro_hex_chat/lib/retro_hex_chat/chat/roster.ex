@@ -154,7 +154,17 @@ defmodule RetroHexChat.Chat.Roster do
     # query a member. The same goes for the flag beside it.
     nicknames = Enum.map(state.members, fn {nickname, _role} -> nickname end)
     avatars = Avatars.for_nicks(nicknames)
-    locales = NickLocales.for_nicks(nicknames)
+
+    # The channel's own presence entries carry each screen's language already;
+    # only the rest — bots, mostly — are asked anywhere else.
+    live =
+      for nickname <- nicknames,
+          %{locale: locale} when is_binary(locale) <-
+            [Map.get(presence, Nickname.key(nickname))],
+          into: %{},
+          do: {nickname, locale}
+
+    locales = NickLocales.for_nicks(nicknames, live: live)
 
     Enum.map(state.members, fn {nickname, role} ->
       meta = Map.get(presence, Nickname.key(nickname), %{})

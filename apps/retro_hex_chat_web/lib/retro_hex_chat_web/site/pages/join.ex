@@ -232,11 +232,16 @@ defmodule RetroHexChatWeb.Site.Pages.Join do
   # A channel names itself only when a stranger could have listed it anyway —
   # the same rule a call and a space follow, for the same reason: the card is
   # read by people who are not in the channel and may not be in the product.
+  # One read of the room answers both whether it may be named and its topic; a
+  # registered room with no process is asked of its row and has no topic yet.
   defp subject(%{kind: "channel", target: %{"channel" => name}}) when is_binary(name) do
-    if Visibility.nameable?(name) do
-      %{name: name, tagline: channel_tagline(name), icon: "channels"}
-    else
-      nil
+    case Channels.Server.get_state(name) do
+      {:ok, state} ->
+        if Visibility.nameable_state?(state),
+          do: %{name: name, tagline: topic_of(state), icon: "channels"}
+
+      {:error, :not_found} ->
+        if Visibility.nameable?(name), do: %{name: name, tagline: nil, icon: "channels"}
     end
   end
 
@@ -317,12 +322,8 @@ defmodule RetroHexChatWeb.Site.Pages.Join do
 
   defp match_tagline(_target), do: nil
 
-  defp channel_tagline(name) do
-    case Channels.Server.get_state(name) do
-      {:ok, %{topic: topic}} when is_binary(topic) and topic != "" -> topic
-      _no_topic -> nil
-    end
-  end
+  defp topic_of(%{topic: topic}) when is_binary(topic) and topic != "", do: topic
+  defp topic_of(_state), do: nil
 
   # The preview is the difference between "somebody sent you a link" and "look
   # what they are talking about", and it is the whole reason this card is worth

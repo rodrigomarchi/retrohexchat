@@ -13,6 +13,7 @@ defmodule RetroHexChatWeb.SpacePanelsTest do
   alias RetroHexChat.Channels.Supervisor, as: ChannelSupervisor
   alias RetroHexChat.Chat.Queries
   alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Games.Board
   alias RetroHexChatWeb.GameCatalog
   alias RetroHexChatWeb.SpacePanels
 
@@ -84,6 +85,7 @@ defmodule RetroHexChatWeb.SpacePanelsTest do
     channel = channel_with(["ana"])
     nick = "pnl#{System.unique_integer([:positive])}"
     :ok = Activity.playing(nick, "hex_tennis_quick")
+    Board.refresh()
 
     %{games: games} = SpacePanels.fill(%{kind: "arcade"}, "construct:" <> channel, "ana")
 

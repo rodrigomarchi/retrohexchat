@@ -28,6 +28,7 @@ defmodule RetroHexChatWeb.GameCatalog do
   alias RetroHexChat.Games.Catalog, as: Games
   alias RetroHexChatWeb.App.Paths
   alias RetroHexChatWeb.Endpoint
+  alias RetroHexChatWeb.PerLocale
   alias RetroHexChatWeb.PublicPages
 
   @shots_dir Path.expand("../../priv/static/images/games", __DIR__)
@@ -200,7 +201,14 @@ defmodule RetroHexChatWeb.GameCatalog do
   @spec slug(String.t()) :: String.t()
   defdelegate slug(id), to: Games
 
-  defp arcade_games do
+  # The catalogue is code and translations, drawn several times on every
+  # render of the desktop: built once per language (`PerLocale`).
+  defp arcade_games, do: PerLocale.fetch({__MODULE__, :arcade}, &build_arcade_games/0)
+
+  defp multiplayer_games,
+    do: PerLocale.fetch({__MODULE__, :multiplayer}, &build_multiplayer_games/0)
+
+  defp build_arcade_games do
     Enum.map(Arcade.list_games(), fn game ->
       sheet = sheet(game)
 
@@ -227,7 +235,7 @@ defmodule RetroHexChatWeb.GameCatalog do
     end)
   end
 
-  defp multiplayer_games do
+  defp build_multiplayer_games do
     Enum.map(Games.base_games(), fn game ->
       modes =
         game.id

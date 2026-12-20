@@ -56,7 +56,6 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
   alias RetroHexChatWeb.App.ChatHelpers
   alias RetroHexChatWeb.ChatLive.Components.EmojiPickerDialog
   alias RetroHexChatWeb.ChatLive.DirectUpload
-  alias RetroHexChatWeb.ChatLive.Helpers.NickFlags
   alias RetroHexChatWeb.Components.UI.Format
   alias RetroHexChatWeb.Components.UI.FormattingToolbar
   import RetroHexChatWeb.Components.UI.ToolButton
@@ -155,6 +154,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
        show_status_tab: false,
        show_emoji_picker: false,
        pm_typing_from: nil,
+       pm_typing_locale: nil,
+       own_locale: nil,
        edit_mode_message_id: nil,
        timestamp_format: :hh_mm,
        timezone: "Etc/UTC",
@@ -165,8 +166,11 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
   # ── Adapter directives (driven by parent `send_update`) ──────────
 
   @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
-  def update(%{autocomplete_query: params}, socket),
-    do: {:ok, compute_autocomplete(socket, params)}
+  # The conversation's members come with the requests that read them — a
+  # name to complete — rather than as a standing assign: the roster changes
+  # with every arrival and leaving, and the composer draws none of it.
+  def update(%{autocomplete_query: params} = assigns, socket),
+    do: {:ok, socket |> put_members(assigns) |> compute_autocomplete(params)}
 
   def update(%{autocomplete_navigate: direction}, socket),
     do: {:ok, navigate_autocomplete(socket, direction)}
@@ -192,8 +196,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
   def update(%{syntax_dismiss: true}, socket),
     do: {:ok, assign(socket, syntax_tooltip: nil)}
 
-  def update(%{tab_complete: params}, socket),
-    do: {:ok, tab_complete(socket, params)}
+  def update(%{tab_complete: params} = assigns, socket),
+    do: {:ok, socket |> put_members(assigns) |> tab_complete(params)}
 
   def update(%{set_reply_to: reply_to}, socket),
     do: {:ok, assign(socket, reply_to: reply_to)}
@@ -287,6 +291,11 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
   end
 
   def update(assigns, socket), do: {:ok, assign(socket, assigns)}
+
+  defp put_members(socket, %{conversation_members: members}),
+    do: assign(socket, conversation_members: members)
+
+  defp put_members(socket, _assigns), do: socket
 
   defp derive_from_session(socket) do
     session = socket.assigns.session
@@ -447,7 +456,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
           <.reply_bar
             :if={@reply_to}
             author={@reply_to.author}
-            locale={NickFlags.member_locale(@conversation_members, @reply_to.author)}
+            locale={Map.get(@reply_to, :locale)}
             message={@reply_to.preview}
             on_dismiss="cancel_reply"
           />
@@ -455,7 +464,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
           <.typing_indicator
             :if={@capabilities.typing_indicator}
             nick={@pm_typing_from}
-            locale={NickFlags.member_locale(@conversation_members, @pm_typing_from)}
+            locale={@pm_typing_locale}
           />
 
           <div class="relative">
@@ -468,7 +477,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.Composer do
                 timestamp={preview_timestamp(@timestamp_format, @timezone)}
                 meta_title={preview_datetime(@timezone)}
                 nick={preview_nick(@nickname)}
-                locale={NickFlags.member_locale(@conversation_members, @nickname)}
+                locale={@own_locale}
                 nick_color="text-text"
                 class="composer-markdown-preview__message"
               >

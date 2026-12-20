@@ -5,9 +5,15 @@ defmodule RetroHexChatWeb.Application do
 
   use Application
 
+  alias RetroHexChatWeb.Components.UI.ClassMerge
+
   @impl true
   def start(_type, _args) do
     RetroHexChatWeb.OpenTelemetry.setup()
+
+    # Built before the first page is drawn: every component merges its classes
+    # with it, and the first screens would otherwise build it at once.
+    ClassMerge.config()
 
     children =
       [
@@ -15,6 +21,8 @@ defmodule RetroHexChatWeb.Application do
         RetroHexChatWeb.Telemetry,
         # Tailwind class merging cache (used by UI primitive components)
         TwMerge.Cache,
+        # Lines drawn once for every screen that shows them
+        RetroHexChatWeb.RenderedContent,
         # Start to serve requests, typically the last entry
         RetroHexChatWeb.Endpoint
       ] ++ warm_caches()

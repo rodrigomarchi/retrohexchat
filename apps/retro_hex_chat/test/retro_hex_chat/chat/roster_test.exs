@@ -39,6 +39,42 @@ defmodule RetroHexChat.Chat.RosterTest do
     :ok
   end
 
+  # The presence reads `fun` makes, as `{function, args}`. A process cannot
+  # trace its own calls, so `fun` runs in one of its own, traced from here.
+  defp presence_reads(fun) do
+    test = self()
+    :erlang.trace_pattern({Tracker, :meta, 2}, true, [:local])
+    :erlang.trace_pattern({Tracker, :list, 1}, true, [:local])
+
+    on_exit(fn ->
+      :erlang.trace_pattern({Tracker, :meta, 2}, false, [:local])
+      :erlang.trace_pattern({Tracker, :list, 1}, false, [:local])
+    end)
+
+    pid =
+      spawn(fn ->
+        receive do
+          :go -> send(test, {:result, fun.()})
+        end
+      end)
+
+    :erlang.trace(pid, true, [:call])
+    send(pid, :go)
+    assert_receive {:result, result}, 5_000
+
+    reads =
+      Stream.repeatedly(fn ->
+        receive do
+          {:trace, ^pid, :call, {Tracker, fun_name, args}} -> {fun_name, args}
+        after
+          0 -> nil
+        end
+      end)
+      |> Enum.take_while(&(&1 != nil))
+
+    {result, reads}
+  end
+
   defp member(roster, nickname) do
     Enum.find(roster.members, &(&1.nickname == nickname))
   end
@@ -100,6 +136,26 @@ defmodule RetroHexChat.Chat.RosterTest do
       {:ok, _} = Server.join(channel, nick)
 
       assert member(Roster.of({:channel, channel}), nick).online
+    end
+
+    # The channel's presence entries already carry each screen's language; the
+    # roster reads them there and asks nobody else, however many are in the room.
+    test "takes each member's language from the channel's presence, without asking per member" do
+      channel = unique_channel()
+      :ok = start_channel(channel)
+      nicks = for n <- 1..4, do: unique_nick("loc#{n}")
+
+      for nick <- nicks do
+        {:ok, _} = Server.join(channel, nick)
+        :ok = track(Topics.channel(channel), nick, %{locale: "de"})
+      end
+
+      {roster, reads} = presence_reads(fn -> Roster.of({:channel, channel}) end)
+
+      assert Enum.all?(nicks, &(member(roster, &1).locale == "de"))
+      assert {:list, [Topics.channel(channel)]} in reads
+      refute Enum.any?(reads, &match?({:meta, _}, &1))
+      refute {:list, [Topics.presence()]} in reads
     end
 
     # An empty user list and a channel that is not there look the same on

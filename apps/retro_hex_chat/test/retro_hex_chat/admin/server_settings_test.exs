@@ -1,5 +1,7 @@
 defmodule RetroHexChat.Admin.ServerSettingsTest do
-  use RetroHexChat.DataCase, async: true
+  # Server settings are read through a cache every test shares, so a test that
+  # writes one runs alone.
+  use RetroHexChat.DataCase, async: false
 
   @moduletag :integration
 
@@ -38,5 +40,54 @@ defmodule RetroHexChat.Admin.ServerSettingsTest do
 
     assert Admin.server_settings_values() ==
              Map.new(Admin.server_setting_keys(), &{&1, Admin.server_setting(&1)})
+  end
+
+  # The server's name and welcome are read for every visitor who arrives; the
+  # database is asked once, and a write is seen at once.
+  describe "reading through the cache" do
+    defp reads(fun) do
+      test = self()
+      handler = "settings-#{System.unique_integer([:positive])}"
+
+      :telemetry.attach(
+        handler,
+        [:retro_hex_chat, :repo, :query],
+        fn _e, _m, metadata, _c ->
+          if metadata.query =~ "server_settings", do: send(test, :read)
+        end,
+        nil
+      )
+
+      result = fun.()
+      :telemetry.detach(handler)
+
+      count =
+        Stream.repeatedly(fn ->
+          receive do
+            :read -> 1
+          after
+            0 -> nil
+          end
+        end)
+        |> Enum.take_while(&(&1 != nil))
+        |> length()
+
+      {result, count}
+    end
+
+    test "a second read asks nothing" do
+      {_name, first} = reads(fn -> Admin.server_name() end)
+      {_name, second} = reads(fn -> Admin.server_name() end)
+
+      assert first == 1
+      assert second == 0
+    end
+
+    test "a write is what the next read answers" do
+      _ = Admin.server_name()
+      {:ok, _} = Queries.upsert_setting("server_name", "Lanterns", "Admin")
+
+      assert Admin.server_name() == "Lanterns"
+    end
   end
 end

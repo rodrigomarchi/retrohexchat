@@ -13,7 +13,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Whois do
   alias RetroHexChat.Accounts.Session
   alias RetroHexChat.Channels.Visibility
   alias RetroHexChat.Chat.{TimeFormatter, UserBio}
-  alias RetroHexChat.Presence.{Tracker, WhowasCache}
+  alias RetroHexChat.Presence.{Activity, Tracker, WhowasCache}
   alias RetroHexChat.Services.NickServ
   alias RetroHexChat.Topics
   alias RetroHexChatWeb.ChatLive.Helpers.Messages
@@ -224,7 +224,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Whois do
     do: seconds_since(socket.assigns.last_activity_at)
 
   defp whois_idle_seconds(false, _socket, meta),
-    do: seconds_since(meta && meta[:last_activity_at])
+    do: seconds_since(meta && (Activity.last(meta[:nickname]) || meta[:last_activity_at]))
 
   defp seconds_since(nil), do: 0
   defp seconds_since(dt), do: DateTime.diff(DateTime.utc_now(), dt, :second)

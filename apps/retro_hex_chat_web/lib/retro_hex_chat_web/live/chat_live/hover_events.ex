@@ -9,6 +9,8 @@ defmodule RetroHexChatWeb.ChatLive.HoverEvents do
   Attached as `attach_hook(:hover_events, :handle_event, ...)` in ChatLive.mount/3.
   """
 
+  import Phoenix.Component, only: [assign: 2]
+
   alias RetroHexChat.Accounts.ContactList
   alias RetroHexChat.Nickname
 
@@ -22,6 +24,7 @@ defmodule RetroHexChatWeb.ChatLive.HoverEvents do
   alias RetroHexChat.Channels.Server
   alias RetroHexChat.Channels.Visibility
   alias RetroHexChat.Chat.{IgnoreList, TimeFormatter}
+  alias RetroHexChat.Presence.Activity
   alias RetroHexChat.Presence.Tracker
   alias RetroHexChat.Services.NickServ
   alias RetroHexChatWeb.ChatLive.Components.HoverCard
@@ -66,7 +69,8 @@ defmodule RetroHexChatWeb.ChatLive.HoverEvents do
         action: {:set, build_hover_card(session, nick, x, y)}
       )
 
-      {:halt, socket}
+      # Followed while the card is up, so it hears them go away or come back.
+      {:halt, assign(socket, hover_nick: nick)}
     end
   end
 
@@ -74,7 +78,7 @@ defmodule RetroHexChatWeb.ChatLive.HoverEvents do
 
   def handle_event("nick_hover_dismiss", _params, socket) do
     send_update(HoverCard, id: HoverCard.id(), action: :dismiss)
-    {:halt, socket}
+    {:halt, assign(socket, hover_nick: nil)}
   end
 
   # -- nick_dblclick --
@@ -190,7 +194,7 @@ defmodule RetroHexChatWeb.ChatLive.HoverEvents do
   defp format_idle_time(nil), do: dgettext("chat", "Unknown")
 
   defp format_idle_time(meta) do
-    case meta[:last_activity_at] do
+    case Activity.last(meta[:nickname]) || meta[:last_activity_at] do
       nil ->
         dgettext("chat", "Unknown")
 

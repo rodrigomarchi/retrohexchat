@@ -7,7 +7,7 @@ defmodule RetroHexChat.Commands.AutocompleteChannelsTest do
 
   @moduletag :integration
 
-  import ExUnit.Callbacks, only: [on_exit: 1]
+  import ExUnit.Callbacks, only: [on_exit: 1, setup: 1]
 
   alias RetroHexChat.Channels.{Registry, Supervisor}
   alias RetroHexChat.Commands.Autocomplete
@@ -127,6 +127,35 @@ defmodule RetroHexChat.Commands.AutocompleteChannelsTest do
       rows = Autocomplete.list_visible_channels([], category: "news")
 
       refute Enum.any?(rows, &(&1.name == "Prv"))
+    end
+  end
+
+  # The suggestions every screen fills are read for everybody asking at the
+  # same moment, never kept: a room made a second ago is already suggested.
+  describe "shared: true" do
+    setup do
+      previous = Application.get_env(:retro_hex_chat, :flight)
+      Application.put_env(:retro_hex_chat, :flight, true)
+      on_exit(fn -> Application.put_env(:retro_hex_chat, :flight, previous) end)
+    end
+
+    test "is the catalogue as it is now, rooms made a moment ago included" do
+      before = Autocomplete.list_visible_channels([], shared: true, limit: 500)
+      fresh = unique("shared")
+      register_channel(fresh)
+
+      names =
+        [] |> Autocomplete.list_visible_channels(shared: true, limit: 500) |> Enum.map(& &1.name)
+
+      assert fresh in names
+      refute fresh in Enum.map(before, & &1.name)
+    end
+
+    test "answers what a reader asking alone would be told" do
+      register_channel(unique("same"))
+
+      assert Autocomplete.list_visible_channels([], shared: true, limit: 500) ==
+               Autocomplete.list_visible_channels([], limit: 500)
     end
   end
 end

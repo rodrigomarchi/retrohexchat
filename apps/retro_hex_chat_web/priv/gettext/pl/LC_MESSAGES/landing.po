@@ -57,7 +57,7 @@ msgid "6 questions"
 msgstr "6 pytań"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:235
-#: lib/retro_hex_chat_web/site/about.ex:24
+#: lib/retro_hex_chat_web/site/about.ex:29
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr "O programie"
@@ -195,7 +195,7 @@ msgstr "Discord może jutro zablokować twój serwer."
 msgid "Do I need to run my own server?"
 msgstr "Czy muszę uruchamiać własny serwer?"
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:651
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:656
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:403
 #: lib/retro_hex_chat_web/site/about.html.heex:67
 #, elixir-autogen, elixir-format
@@ -385,7 +385,7 @@ msgstr "Tylko czysty kod. ✨"
 msgid "Legal"
 msgstr "Informacje prawne"
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:681
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:686
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:501
 #: lib/retro_hex_chat_web/site/about.html.heex:62
 #, elixir-autogen, elixir-format
@@ -417,7 +417,7 @@ msgstr "Ln 1, Kol 1"
 msgid "MIT"
 msgstr "MIT"
 
-#: lib/retro_hex_chat_web/site/about.ex:27
+#: lib/retro_hex_chat_web/site/about.ex:32
 #: lib/retro_hex_chat_web/site/about.html.heex:96
 #: lib/retro_hex_chat_web/site/pages/community.ex:30
 #, elixir-autogen, elixir-format
@@ -981,7 +981,7 @@ msgid "34 multiplayer games via WebRTC."
 msgstr "34 gry wieloosobowe przez WebRTC."
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:81
-#: lib/retro_hex_chat_web/site/pages/game.ex:281
+#: lib/retro_hex_chat_web/site/pages/game.ex:290
 #: lib/retro_hex_chat_web/site/pages/games.ex:30
 #: lib/retro_hex_chat_web/site/pages/index.ex:95
 #, elixir-autogen, elixir-format
@@ -1397,7 +1397,7 @@ msgstr "Wszystkie gry"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life i klasyczne przygodówki w przeglądarce, a do tego wieloosobowe gry zręcznościowe ze znajomymi — za darmo, bez instalacji."
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:166
+#: lib/retro_hex_chat_web/site/pages/game.ex:167
 #: lib/retro_hex_chat_web/site/pages/program_page.ex:55
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
@@ -1418,12 +1418,12 @@ msgstr "Jak grać"
 msgid "More games"
 msgstr "Więcej gier"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:294
+#: lib/retro_hex_chat_web/site/pages/game.ex:303
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser"
 msgstr "Zagraj w %{name} w przeglądarce"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:293
+#: lib/retro_hex_chat_web/site/pages/game.ex:302
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "Zagraj w %{name} w przeglądarce — Retro Hex Chat"
@@ -1447,7 +1447,7 @@ msgid "Retro games you can play in your browser — Retro Hex Chat"
 msgstr "Gry retro do grania w przeglądarce — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:52
-#: lib/retro_hex_chat_web/site/pages/game.ex:329
+#: lib/retro_hex_chat_web/site/pages/game.ex:338
 #, elixir-autogen, elixir-format
 msgid "Screenshot of %{name}"
 msgstr "Zrzut ekranu z %{name}"
@@ -1809,7 +1809,7 @@ msgstr "Co pozostaje bez zmian"
 msgid "Yes. It costs nothing to use, and the software is open source under the MIT license, so you can also run your own server."
 msgstr "Tak. Korzystanie nic nie kosztuje, a oprogramowanie jest open source na licencji MIT, więc możesz też uruchomić własny serwer."
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:427
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:432
 #, elixir-autogen, elixir-format
 msgid "About this site"
 msgstr "O tej witrynie"
@@ -1898,8 +1898,8 @@ msgid "Play now"
 msgstr "Graj teraz"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:250
-#: lib/retro_hex_chat_web/site/pages/game.ex:96
-#: lib/retro_hex_chat_web/site/pages/game.ex:167
+#: lib/retro_hex_chat_web/site/pages/game.ex:97
+#: lib/retro_hex_chat_web/site/pages/game.ex:168
 #, elixir-autogen, elixir-format
 msgid "%{count} game played this week"
 msgid_plural "%{count} games played this week"
@@ -1907,7 +1907,7 @@ msgstr[0] "%{count} gra rozegrana w tym tygodniu"
 msgstr[1] "%{count} gry rozegrane w tym tygodniu"
 msgstr[2] "%{count} gier rozegranych w tym tygodniu"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:103
+#: lib/retro_hex_chat_web/site/pages/game.ex:104
 #, elixir-autogen, elixir-format
 msgid "%{count} playing now"
 msgid_plural "%{count} playing now"
@@ -2188,32 +2188,32 @@ msgstr "Najlepsze wyniki"
 msgid "Retro Games"
 msgstr "Gry retro"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:303
+#: lib/retro_hex_chat_web/site/pages/game.ex:312
 #, elixir-autogen, elixir-format
 msgid "Klondike solitaire"
 msgstr "Pasjans"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:305
+#: lib/retro_hex_chat_web/site/pages/game.ex:314
 #, elixir-autogen, elixir-format
 msgid "FreeCell solitaire"
 msgstr "FreeCell solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:308
+#: lib/retro_hex_chat_web/site/pages/game.ex:317
 #, elixir-autogen, elixir-format
 msgid "Spider solitaire"
 msgstr "Pasjans Pająk"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:311
+#: lib/retro_hex_chat_web/site/pages/game.ex:320
 #, elixir-autogen, elixir-format
 msgid "Minesweeper"
 msgstr "Saper"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:314
+#: lib/retro_hex_chat_web/site/pages/game.ex:323
 #, elixir-autogen, elixir-format
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:317
+#: lib/retro_hex_chat_web/site/pages/game.ex:326
 #, elixir-autogen, elixir-format
 msgid "Falling blocks puzzle"
 msgstr "Układanka ze spadającymi klockami"
@@ -2234,7 +2234,7 @@ msgid "A picture you turn into art stays on your computer: only the characters a
 msgstr "Obraz, który zamieniasz w grafikę, zostaje na twoim komputerze: wysyłane są tylko znaki."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:32
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:349
 #: lib/retro_hex_chat_web/program_sheets.ex:111
 #: lib/retro_hex_chat_web/public_pages.ex:125
 #: lib/retro_hex_chat_web/site/pages/ascii_art.ex:23

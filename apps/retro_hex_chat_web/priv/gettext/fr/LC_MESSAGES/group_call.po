@@ -93,8 +93,8 @@ msgstr ""
 "participants seront déconnectés."
 
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:109
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:340
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:369
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:345
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:374
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1040
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1041
 #: lib/retro_hex_chat_web/live/app/call_live.ex:62
@@ -129,7 +129,7 @@ msgstr "Les médias d'appel de groupe sont dégradés."
 msgid "Group calls are available in channels only."
 msgstr "Les appels de groupe sont disponibles en canaux seulement."
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:341
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:346
 #, elixir-autogen, elixir-format
 msgid "Identify with NickServ to use group calls"
 msgstr "Identifier avec NickServ pour utiliser les appels de groupe"
@@ -239,7 +239,7 @@ msgstr "Activer/désactiver le micro"
 msgid "Unmute participant"
 msgstr "Participant unique"
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:475
+#: lib/retro_hex_chat_web/live/app/call_live.ex:477
 #: lib/retro_hex_chat_web/live/chat_live/group_call_events.ex:163
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use group calls."
@@ -251,7 +251,7 @@ msgstr ""
 msgid "You must be registered to moderate group calls."
 msgstr "Vous devez être inscrit aux appels de groupe modérés."
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:482
+#: lib/retro_hex_chat_web/live/app/call_live.ex:484
 #: lib/retro_hex_chat_web/live/chat_live/group_call_events.ex:82
 #, elixir-autogen, elixir-format
 msgid "You must be registered with NickServ to use group calls."
@@ -265,80 +265,80 @@ msgstr ""
 msgid "%{active}/%{total} active"
 msgstr "%{active}/%{total} actif"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:544
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:543
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{count} conference camera."
 msgid_plural "%{actor} allowed %{count} conference cameras."
 msgstr[0] "%{actor} autorisé %{count} caméra de conférence."
 msgstr[1] "%{actor} autorisé %{count} caméras de conférence."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:530
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:529
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{count} conference microphone."
 msgid_plural "%{actor} allowed %{count} conference microphones."
 msgstr[0] "%{actor} autorisé %{count} microphone de conférence."
 msgstr[1] "%{actor} autorisé %{count} microphones de conférence."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:627
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:626
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target} to share a screen again."
 msgstr "%{actor} a permis à %{target} de partager à nouveau un écran."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:638
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:637
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target} to speak."
 msgstr "%{actor} a permis à %{target} de parler."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:591
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:590
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target}'s conference camera."
 msgstr "%{actor} autorisé la caméra de conférence de %{target}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:569
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:568
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target}'s conference microphone."
 msgstr "%{actor} autorisé le microphone de conférence de %{target}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:656
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:655
 #, elixir-autogen, elixir-format
 msgid "%{actor} locked the conference."
 msgstr "%{actor} verrouillé la conférence."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:502
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:501
 #, elixir-autogen, elixir-format
 msgid "%{actor} muted %{count} conference microphone."
 msgid_plural "%{actor} muted %{count} conference microphones."
 msgstr[0] "%{actor} microphone de conférence muté %{count}."
 msgstr[1] "%{actor} microphones de conférence mutés %{count}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:558
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:557
 #, elixir-autogen, elixir-format
 msgid "%{actor} muted %{target}'s conference microphone."
 msgstr "%{actor} microphone de conférence muté %{target}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:649
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:648
 #, elixir-autogen, elixir-format
 msgid "%{actor} removed %{target} from the conference."
 msgstr "%{actor} enlevé %{target} de la conférence."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:616
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:615
 #, elixir-autogen, elixir-format
 msgid "%{actor} stopped %{target}'s screen share."
 msgstr "%{actor} a arrêté la part d'écran de %{target}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:516
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:515
 #, elixir-autogen, elixir-format
 msgid "%{actor} turned off %{count} conference camera."
 msgid_plural "%{actor} turned off %{count} conference cameras."
 msgstr[0] "%{actor} éteint la caméra de conférence %{count}."
 msgstr[1] "%{actor} éteint les caméras de conférence %{count}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:580
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:579
 #, elixir-autogen, elixir-format
 msgid "%{actor} turned off %{target}'s conference camera."
 msgstr "%{actor} a désactivé la caméra de conférence de %{target}."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:660
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:659
 #, elixir-autogen, elixir-format
 msgid "%{actor} unlocked the conference."
 msgstr "%{actor} a déverrouillé la conférence."
@@ -359,7 +359,7 @@ msgstr "%{connected}/%{total} connecté"
 msgid "%{connection} / ICE %{ice}"
 msgstr "%{connection} / CIE %{ice}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:301
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:306
 #, elixir-autogen, elixir-format
 msgid "%{hours}h %{minutes}m"
 msgstr "%{hours}h %{minutes}m"
@@ -376,7 +376,7 @@ msgstr ""
 "%{level} qualité: RTT %{rtt} ms, perte %{loss}%, %{bitrate} kbps, %{fps} "
 "fps, gels %{freezes}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:303
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:308
 #, elixir-autogen, elixir-format
 msgid "%{minutes}m"
 msgstr "%{minutes}m"
@@ -444,7 +444,7 @@ msgstr "%{packets} et/ou %{bytes}"
 msgid "%{sent} up / %{received} down"
 msgstr "%{sent} haut / %{received} bas"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:344
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:349
 #, elixir-autogen, elixir-format
 msgid "%{state} conference in %{channel}: %{count}/%{max} participants, %{duration}"
 msgstr ""
@@ -461,12 +461,12 @@ msgstr "%{status} / max %{max}"
 msgid "%{subs} subs / %{routes} routes"
 msgstr "Voies %{subs} subs / %{routes}"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:601
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:600
 #, elixir-autogen, elixir-format
 msgid "%{target} started sharing a screen."
 msgstr "%{target} a commencé à partager un écran."
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:608
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:607
 #, elixir-autogen, elixir-format
 msgid "%{target} stopped sharing a screen."
 msgstr "%{target} a cessé de partager un écran."
@@ -492,9 +492,9 @@ msgstr "0 actif"
 msgid "0 connected"
 msgstr "0 connecté"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:289
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:310
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:314
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:294
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:315
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:319
 #, elixir-autogen, elixir-format
 msgid "0m"
 msgstr "0m"
@@ -654,7 +654,7 @@ msgstr "Contrôles de conférence compacts"
 msgid "Conference connection closes"
 msgstr "Clôture des conférences"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:464
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:463
 #, elixir-autogen, elixir-format
 msgid "Conference ended in %{channel}."
 msgstr "La conférence s'est terminée par %{channel}."
@@ -669,7 +669,7 @@ msgstr "Contrôles de la configuration des conférences"
 msgid "Conference media"
 msgstr "Médias de conférence"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:664
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:663
 #, elixir-autogen, elixir-format
 msgid "Conference moderation updated."
 msgstr "Mise à jour de la modération des conférences."
@@ -689,7 +689,7 @@ msgstr "Participants à la Conférence"
 msgid "Conference reactions"
 msgstr "Réactions de la Conférence"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:431
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:430
 #, elixir-autogen, elixir-format
 msgid "Conference started in %{channel}."
 msgstr "La conférence a débuté dans %{channel}."
@@ -734,7 +734,7 @@ msgstr "Impossible de mettre à jour le partage d'écran des participants."
 msgid "Could not update participants."
 msgstr "Impossible de mettre à jour les participants."
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:992
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1019
 #, elixir-autogen, elixir-format
 msgid "Could not update raised hand."
 msgstr "Impossible de mettre à jour la main levée."
@@ -744,7 +744,7 @@ msgstr "Impossible de mettre à jour la main levée."
 msgid "Default device"
 msgstr "Appareil par défaut"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:358
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:363
 #, elixir-autogen, elixir-format
 msgid "Degraded"
 msgstr "Instable"
@@ -755,7 +755,7 @@ msgstr "Instable"
 msgid "Download"
 msgstr "Télécharger"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:359
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:364
 #, elixir-autogen, elixir-format
 msgid "Ending"
 msgstr "Se termine"
@@ -815,7 +815,7 @@ msgstr "Taux-cadre"
 msgid "Freezes"
 msgstr "Négligence"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:356
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:361
 #, elixir-autogen, elixir-format
 msgid "Full"
 msgstr "Complet"
@@ -956,7 +956,7 @@ msgstr "Limité par"
 msgid "Lock conference"
 msgstr "Conférence de verrouillage"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:357
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:362
 #, elixir-autogen, elixir-format
 msgid "Locked"
 msgstr "Verrouillé"
@@ -1491,7 +1491,7 @@ msgstr "Attendre les participants"
 msgid "Your camera is not being sent."
 msgstr "Votre caméra n'est pas envoyée."
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:1004
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1031
 #, elixir-autogen, elixir-format
 msgid "Your camera was disabled by a moderator."
 msgstr "Votre caméra a été désactivée par un modérateur."
@@ -1506,7 +1506,7 @@ msgstr "Votre aperçu local apparaît ici lorsque la caméra est prête."
 msgid "Your microphone and camera are off."
 msgstr "Votre microphone et votre caméra sont éteints."
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:1001
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1028
 #, elixir-autogen, elixir-format
 msgid "Your microphone was muted by a moderator."
 msgstr "Votre micro a été muté par un modérateur."
@@ -1789,12 +1789,12 @@ msgstr "Déjà dans la salle"
 msgid "Nobody yet — you would be the first."
 msgstr "Personne pour l'instant — vous seriez le premier."
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:468
+#: lib/retro_hex_chat_web/live/app/call_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "This conference has ended."
 msgstr "Cette conférence est terminée."
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:462
+#: lib/retro_hex_chat_web/live/app/call_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "This conference is no longer available."
 msgstr "Cette conférence n'est plus disponible."
@@ -1845,12 +1845,12 @@ msgstr "La conférence dans %{channel} est ouverte. Sa carte est la ligne ci-des
 msgid "Moderation"
 msgstr "Modération"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:372
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:377
 #, elixir-autogen, elixir-format
 msgid "Group Call · %{state}"
 msgstr "Appel de groupe · %{state}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:355
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:360
 #, elixir-autogen, elixir-format
 msgid "In progress"
 msgstr "En cours"

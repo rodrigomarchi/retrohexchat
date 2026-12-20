@@ -34,6 +34,34 @@ defmodule RetroHexChat.Presence.Tracker do
     untrack(self(), topic, Nickname.key(nickname))
   end
 
+  @doc """
+  The entries of several people on `topic`, keyed by `Nickname.key/1`; the
+  absent are left out.
+
+  Every presence read is a call to the tracker's shard, so a batch is one read
+  of the topic — never one call per person, which a roster or a page of
+  messages would multiply by everybody on it. A single name is still a keyed
+  read, cheaper than listing a topic that may hold everybody connected.
+  """
+  @spec metas(String.t(), [String.t()]) :: %{String.t() => map()}
+  def metas(_topic, []), do: %{}
+
+  def metas(topic, [nickname]) do
+    case meta(topic, nickname) do
+      nil -> %{}
+      found -> %{Nickname.key(nickname) => found}
+    end
+  end
+
+  def metas(topic, nicknames) do
+    wanted = MapSet.new(nicknames, &Nickname.key/1)
+
+    for {key, %{metas: [meta | _]}} <- list(topic),
+        MapSet.member?(wanted, key),
+        into: %{},
+        do: {key, meta}
+  end
+
   @spec list_users(String.t()) :: [map()]
   def list_users(topic) do
     topic
@@ -101,13 +129,6 @@ defmodule RetroHexChat.Presence.Tracker do
   def update_away(topic, nickname, away, message \\ nil) do
     update(self(), topic, Nickname.key(nickname), fn meta ->
       %{meta | away: away, away_message: message}
-    end)
-  end
-
-  @spec update_activity(String.t(), String.t()) :: {:ok, binary()} | {:error, any()}
-  def update_activity(topic, nickname) do
-    update(self(), topic, Nickname.key(nickname), fn meta ->
-      Map.put(meta, :last_activity_at, DateTime.utc_now())
     end)
   end
 

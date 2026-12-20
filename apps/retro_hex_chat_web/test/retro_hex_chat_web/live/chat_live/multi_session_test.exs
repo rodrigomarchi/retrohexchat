@@ -100,7 +100,7 @@ defmodule RetroHexChatWeb.ChatLive.MultiSessionTest do
 
     test "does not announce that the person went offline", ctx do
       phone = open_chat(build_conn(), ctx.nick, "browser-phone")
-      :ok = Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.presence())
+      :ok = Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.person(ctx.nick))
 
       close(ctx.desktop)
 
@@ -109,7 +109,7 @@ defmodule RetroHexChatWeb.ChatLive.MultiSessionTest do
     end
 
     test "announces it once the last screen goes", ctx do
-      :ok = Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.presence())
+      :ok = Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.person(ctx.nick))
 
       close(ctx.desktop)
 

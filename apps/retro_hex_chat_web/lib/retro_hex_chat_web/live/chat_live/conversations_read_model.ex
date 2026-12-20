@@ -105,7 +105,7 @@ defmodule RetroHexChatWeb.ChatLive.ConversationsReadModel do
     joined = socket.assigns.session.channels
 
     joined
-    |> Autocomplete.list_visible_channels(pinned: lead_rooms())
+    |> Autocomplete.list_visible_channels(pinned: lead_rooms(), shared: true)
     |> suggestions(joined, socket.assigns[:locale])
     |> then(&assign(socket, &1))
   end

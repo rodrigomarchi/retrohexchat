@@ -47,14 +47,16 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Membership do
     msg = dgettext("chat", "%{nickname} has joined the channel", nickname: nick)
     role = Map.get(payload, :role, :regular)
     channel = Map.get(payload, :channel)
-    user = Roster.channel_member(nick, role)
 
     socket =
       socket
       |> increment_channel_user_count(channel)
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel, :members)
 
+    # The row is built only for the room on screen: a joined room in the
+    # background has no list to draw it in.
     if active_channel?(socket, channel) do
+      user = Roster.channel_member(nick, role)
       users = upsert_channel_user(socket.assigns.conversation_members, user)
 
       {:halt,
@@ -87,7 +89,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Membership do
     socket =
       socket
       |> decrement_channel_user_count(channel)
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel, :members)
 
     if active_channel?(socket, channel) do
       users =
@@ -305,18 +307,22 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Membership do
 
   # ── Visitors watching a channel ────────────────────────────
 
-  def handle_info({:watchers_changed, %{channel: channel, guests: guests}}, socket) do
+  # One visitor at a time, as members come and go: the channel says who
+  # arrived or left, and the screen adds or drops that one row. The same
+  # arrival is what the room's bots greet.
+  def handle_info({:visitor_arrived, %{channel: channel, nickname: guest}}, socket) do
     {:halt,
      socket
-     |> ChannelHelpers.put_channel_guests(channel, guests)
-     |> maybe_refresh_cc(channel)}
+     |> ChannelHelpers.add_channel_guest(channel, guest)
+     |> ChannelCentralDialog.refresh(channel, :members)}
   end
 
-  # A visitor began reading the room. The channel says so for the room's bots,
-  # which greet arrivals; this screen draws the visitor from the
-  # `:watchers_changed` the channel sends alongside it, so there is nothing
-  # left here to do.
-  def handle_info({:visitor_arrived, _payload}, socket), do: {:halt, socket}
+  def handle_info({:visitor_left, %{channel: channel, nickname: guest}}, socket) do
+    {:halt,
+     socket
+     |> ChannelHelpers.remove_channel_guest(channel, guest)
+     |> ChannelCentralDialog.refresh(channel, :members)}
+  end
 
   # Only a visitor was watching; a member's view of the room is unchanged.
   def handle_info({:watch_closed, %{channel: channel}}, socket) do
@@ -330,13 +336,6 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Membership do
   def handle_info(_, socket), do: {:cont, socket}
 
   # ── Private helpers ───────────────────────────────────────
-
-  # Member-count change while Channel Central is open → drive the island's refresh.
-  # The component self-guards on the open channel and no-ops otherwise.
-  defp maybe_refresh_cc(socket, channel) do
-    send_update(ChannelCentralDialog, id: ChannelCentralDialog.id(), refresh: channel)
-    socket
-  end
 
   defp increment_channel_user_count(socket, nil), do: socket
 

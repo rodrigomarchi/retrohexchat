@@ -144,9 +144,11 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Persistence do
     if session.notify_list.entries == [] do
       session
     else
+      # Only the people on the list are looked up, never everybody connected.
       online_nicks =
-        Tracker.list_users(Topics.presence())
-        |> Enum.map(& &1.nickname)
+        Topics.presence()
+        |> Tracker.metas(Enum.map(session.notify_list.entries, & &1.tracked_nickname))
+        |> Enum.map(fn {_key, meta} -> meta.nickname end)
 
       updated_list = NotifyList.sync_online_status(session.notify_list, online_nicks)
       Session.set_notify_list(session, updated_list)

@@ -33,6 +33,7 @@ defmodule RetroHexChatWeb.ChatLive.CoreEvents do
   alias RetroHexChat.Presence.Tracker
   alias RetroHexChat.Services.NickServ
   alias RetroHexChatWeb.ChatLive
+  alias RetroHexChatWeb.ChatLive.Helpers.NickFlags
 
   alias RetroHexChatWeb.ChatLive.Components.{
     Composer,
@@ -207,7 +208,10 @@ defmodule RetroHexChatWeb.ChatLive.CoreEvents do
   def handle_event("reply_to_message", %{"message_id" => msg_id_str}, socket) do
     with {:ok, msg_id} <- parse_message_id(msg_id_str),
          %{} = message <- get_reply_parent(socket.assigns.session, msg_id) do
-      {:halt, put_composer(socket, set_reply_to: build_reply_to(message))}
+      {:halt,
+       put_composer(socket,
+         set_reply_to: build_reply_to(message, socket.assigns.conversation_members)
+       )}
     else
       _ -> {:halt, socket}
     end
@@ -542,12 +546,13 @@ defmodule RetroHexChatWeb.ChatLive.CoreEvents do
     end
   end
 
-  defp build_reply_to(message) do
+  defp build_reply_to(message, members) do
     author = Map.get(message, :author_nickname) || Map.get(message, :sender_nickname, "?")
 
     %{
       id: message.id,
       author: author,
+      locale: NickFlags.member_locale(members, author),
       preview: String.slice(message.content, 0, 100)
     }
   end

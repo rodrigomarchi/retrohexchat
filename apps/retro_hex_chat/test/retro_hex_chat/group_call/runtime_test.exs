@@ -1196,4 +1196,37 @@ defmodule RetroHexChat.GroupCall.RuntimeTest do
       assert audit_event_types(ctx.room.id) == ["conference_started"]
     end
   end
+
+  # Everybody in the channel hears a call change, in the call or not. What they
+  # are told is who is in and the flag beside each name, looked up once by the
+  # room — never the server stats, which the room gathers by asking each peer
+  # and which only the call's own panel reads.
+  describe "what the channel hears" do
+    test "a join, without server stats and with the names' flags" do
+      ctx = create_call_with_member("lightsum", "owner")
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.channel_calls(ctx.channel))
+
+      payload = join_call(ctx)
+      mark_ready(ctx, payload)
+
+      assert_receive {:group_call_updated, %{reason: "participant_joined", summary: summary}},
+                     1_000
+
+      refute Map.has_key?(summary, :server_stats)
+      assert is_map(summary.nick_locales)
+      assert Enum.any?(summary.participants, &(&1.nickname == ctx.nick.nickname))
+    end
+
+    test "the summary a reader asks for carries no server stats either" do
+      ctx = create_call_with_member("lightask", "owner")
+      payload = join_call(ctx)
+      mark_ready(ctx, payload)
+
+      assert {:ok, light} = GroupCall.get_channel_summary(ctx.token)
+      refute Map.has_key?(light, :server_stats)
+
+      assert {:ok, full} = GroupCall.get_summary(ctx.token)
+      assert Map.has_key?(full, :server_stats)
+    end
+  end
 end

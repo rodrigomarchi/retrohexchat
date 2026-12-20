@@ -8,6 +8,8 @@ defmodule RetroHexChatWeb.App.WatchLiveTest do
   @moduletag :liveview
 
   alias RetroHexChat.Accounts.NickLocales
+  alias RetroHexChat.Games.Board
+  alias RetroHexChat.Games.Watchers
   alias RetroHexChat.Lobby
   alias RetroHexChat.Lobby.SessionServer
   alias RetroHexChat.Services.RegisteredNick
@@ -105,9 +107,14 @@ defmodule RetroHexChatWeb.App.WatchLiveTest do
 
     {:ok, _second, _html} = live(build_conn(), "/watch/#{token}")
 
-    # Presence says so on its own; saying it here makes the order certain.
+    # Presence says so on its own; saying it here makes the order certain. The
+    # page keeps the set of watching pages, so a join it already holds — its
+    # own included — does not count twice.
+    joins = token |> Watchers.keys() |> Map.new(&{&1, %{metas: []}})
+
     Phoenix.PubSub.broadcast(RetroHexChat.PubSub, Topics.lobby_watchers(token), %{
-      event: "presence_diff"
+      event: "presence_diff",
+      payload: %{joins: joins, leaves: %{}}
     })
 
     assert first |> element(~s([data-testid="watch-watchers"])) |> render() =~ "2 watching"
@@ -119,21 +126,29 @@ defmodule RetroHexChatWeb.App.WatchLiveTest do
     LiveMatchPages.playing([host.nickname, guest.nickname], "hex_pong", other)
     :ok = NickLocales.remember(host.nickname, "ja", store: true)
 
+    Board.refresh()
     {:ok, view, _html} = live(conn, "/watch/#{token}")
     send(view.pid, {:watch_game, %{status: "closed"}})
 
     html = view |> element(~s([data-testid="watch-others"])) |> render()
     assert html =~ ~s(href="/watch/#{other}")
 
-    text = html |> Floki.parse_fragment!() |> Floki.text() |> String.split() |> Enum.join(" ")
+    # The list is every live match on the server; this one is read by its own
+    # entry, whatever else is being played meanwhile.
+    entry =
+      html
+      |> Floki.parse_fragment!()
+      |> Floki.find("li")
+      |> Enum.find(&(Floki.find(&1, ~s(a[href="/watch/#{other}"])) != []))
+
+    text = entry |> Floki.text() |> String.split() |> Enum.join(" ")
 
     assert text =~ "#{host.nickname} × #{guest.nickname}" or
              text =~ "#{guest.nickname} × #{host.nickname}"
 
     # Each player's name after the flag of their language; nobody knows the
     # guest's, so only the host has one.
-    assert html
-           |> Floki.parse_fragment!()
+    assert entry
            |> Floki.find(~s([data-testid="nick-flag"]))
            |> Enum.flat_map(&Floki.attribute(&1, "data-locale")) == ["ja"]
   end
@@ -144,7 +159,13 @@ defmodule RetroHexChatWeb.App.WatchLiveTest do
 
     {:ok, _view, html} = live(conn, "/watch/#{token}")
 
-    players = html |> Floki.parse_document!() |> Floki.find(~s([data-testid="match-player"]))
+    # The players of the match being watched — not those of the other live
+    # matches the page lists below it.
+    players =
+      html
+      |> Floki.parse_document!()
+      |> Floki.filter_out(~s([data-testid="watch-others"]))
+      |> Floki.find(~s([data-testid="match-player"]))
 
     assert Enum.map(players, &String.trim(Floki.text(&1))) == [
              "#{host.nickname} ×",

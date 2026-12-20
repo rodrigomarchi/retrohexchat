@@ -41,6 +41,7 @@ defmodule RetroHexChatWeb.Components.UI.DesktopLaunchers do
   alias RetroHexChatWeb.GameCatalog
   alias RetroHexChatWeb.Icons
   alias RetroHexChatWeb.Icons.Registry
+  alias RetroHexChatWeb.PerLocale
   alias RetroHexChatWeb.PublicPages
   alias RetroHexChatWeb.Site.About
 
@@ -281,7 +282,11 @@ defmodule RetroHexChatWeb.Components.UI.DesktopLaunchers do
   Games group both read these.
   """
   @spec catalogues() :: [map()]
-  def catalogues do
+  def catalogues, do: PerLocale.fetch({__MODULE__, :catalogues}, &build_catalogues/0)
+
+  # Code and translations alone, drawn by four parts of the desktop on every
+  # render: built once per language.
+  defp build_catalogues do
     for {kind, id} <- @catalogues do
       categories =
         for group <- GameCatalog.groups(kind) do

@@ -141,25 +141,19 @@ defmodule RetroHexChat.Chat.URLDetector do
 
   @spec replace_urls_in_text(String.t(), [String.t()], (String.t() -> String.t())) :: String.t()
   defp replace_urls_in_text(text, urls, escape_fn) do
-    # Build a regex that matches any of the URLs (longest first to avoid partial matches)
-    sorted_urls = Enum.sort_by(urls, &String.length/1, :desc)
+    # Every occurrence of any of the URLs, left to right; where two start at
+    # the same place the longer wins, so a URL is never cut at a shorter one.
+    {parts, rest_at} =
+      text
+      |> :binary.matches(Enum.uniq(urls))
+      |> Enum.reduce({[], 0}, fn {at, size}, {parts, from} ->
+        before = binary_part(text, from, at - from)
+        url = binary_part(text, at, size)
+        {[build_link(url), escape_fn.(before) | parts], at + size}
+      end)
 
-    escaped_urls =
-      Enum.map(sorted_urls, fn url -> Regex.escape(url) end)
-
-    pattern = Regex.compile!(Enum.join(escaped_urls, "|"))
-
-    parts = Regex.split(pattern, text, include_captures: true)
-
-    parts
-    |> Enum.map(fn part ->
-      if part in urls do
-        build_link(part)
-      else
-        escape_fn.(part)
-      end
-    end)
-    |> Enum.join()
+    tail = escape_fn.(binary_part(text, rest_at, byte_size(text) - rest_at))
+    IO.iodata_to_binary(Enum.reverse([tail | parts]))
   end
 
   @spec strip_html_tags(String.t()) :: String.t()

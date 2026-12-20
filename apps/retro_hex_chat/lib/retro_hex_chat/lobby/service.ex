@@ -107,7 +107,13 @@ defmodule RetroHexChat.Lobby.Service do
   """
   @spec seat_changed(Session.t()) :: :ok
   def seat_changed(%Session{metadata: %{"channel" => channel}}) when is_binary(channel) do
-    Phoenix.PubSub.broadcast(@pubsub, Topics.channel(channel), {:share_cards_changed, channel})
+    # The reference names this change: two changes to the same channel are two
+    # pieces of news, and the cards are described once for each.
+    Phoenix.PubSub.broadcast(
+      @pubsub,
+      Topics.channel(channel),
+      {:share_cards_changed, channel, make_ref()}
+    )
   end
 
   def seat_changed(_session), do: :ok

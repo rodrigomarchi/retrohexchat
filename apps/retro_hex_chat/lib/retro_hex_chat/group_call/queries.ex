@@ -59,6 +59,23 @@ defmodule RetroHexChat.GroupCall.Queries do
     |> Repo.one()
   end
 
+  @doc """
+  The live room of each of these channels, keyed by channel, in one query:
+  the latest room that has not ended, for every channel that has one.
+  """
+  @spec active_rooms_for_channels([String.t()]) :: %{String.t() => Room.t()}
+  def active_rooms_for_channels([]), do: %{}
+
+  def active_rooms_for_channels(channel_names) do
+    Room
+    |> where([r], r.channel_name in ^channel_names)
+    |> where([r], r.status not in ^@room_terminal_statuses)
+    |> order_by([r], asc: r.channel_name, desc: r.inserted_at)
+    |> distinct([r], r.channel_name)
+    |> Repo.all()
+    |> Map.new(&{&1.channel_name, &1})
+  end
+
   @spec list_stale_rooms(DateTime.t(), keyword()) :: [Room.t()]
   def list_stale_rooms(before_datetime, opts \\ []),
     do: StaleRecords.list(@stale_rooms, before_datetime, opts)

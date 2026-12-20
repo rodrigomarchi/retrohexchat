@@ -30,14 +30,13 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Presence do
 
   alias RetroHexChat.Accounts.Session
   alias RetroHexChat.Chat.{CapturedURL, IgnoreList}
-  alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Games.Board
   alias RetroHexChat.Presence.NotifyList
   alias RetroHexChat.Scraper.Store
   alias RetroHexChatWeb.ChatLive.Components.HoverCard
   alias RetroHexChatWeb.ChatLive.Components.MessageViewport
   alias RetroHexChatWeb.ChatLive.Components.Nicklist
   alias RetroHexChatWeb.ChatLive.Helpers.Conversation
-  alias RetroHexChatWeb.ChatLive.Helpers.NickFlags
   alias RetroHexChatWeb.ChatLive.Helpers.PendingInvite
   alias RetroHexChatWeb.Components.UI.LiveMatch
   alias RetroHexChatWeb.Site.Documents
@@ -170,57 +169,30 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.Presence do
   # ── Catch-all: pass unhandled to next hook ────────────────
 
   # Who is in a Retro Games match anywhere, for the badge in the user list and
-  # the matches to watch. Presence is the source: a tab that closes mid-match
-  # takes its badge with it. Every connected page hears every diff, so a burst
-  # of them — matches starting together, somebody toggling a game — is read
-  # once, a moment after the first.
-  @games_refresh_ms 1_000
+  # the matches to watch. The board works out who plays what once for everybody
+  # (`RetroHexChat.Games.Board`) and says it with the answer.
+  def handle_info({:games_board, board}, socket), do: {:halt, mark_games_playing(socket, board)}
 
-  def handle_info(%{event: "presence_diff"}, socket) do
-    if socket.assigns[:games_refresh_due] do
-      {:halt, socket}
-    else
-      Process.send_after(self(), :refresh_games_playing, @games_refresh_ms)
-      {:halt, assign(socket, games_refresh_due: true)}
-    end
-  end
-
-  def handle_info(:refresh_games_playing, socket) do
-    {:halt,
-     socket
-     |> assign(games_refresh_due: false)
-     |> mark_games_playing()}
-  end
+  def handle_info(:refresh_games_playing, socket),
+    do: {:halt, mark_games_playing(socket, Board.current())}
 
   def handle_info(_, socket), do: {:cont, socket}
 
-  defp mark_games_playing(socket) do
-    games = Map.new(Activity.now(), fn {key, %{game_id: game_id}} -> {key, game_id} end)
+  defp mark_games_playing(socket, board) do
+    games = Map.new(board.now, fn {key, %{game_id: game_id}} -> {key, game_id} end)
 
     socket
     |> Nicklist.mark_playing(games)
-    |> assign_live_matches(Activity.live_matches())
-    |> refresh_game_home()
-  end
-
-  # The flag before each player's name, asked for again only when somebody
-  # else is playing — not on every move of anybody's presence.
-  defp assign_live_matches(socket, matches) do
-    nicks = LiveMatch.player_nicks(matches)
-    {_nicks, locales} = cache = NickFlags.locales(nicks, socket.assigns[:live_match_locales])
-
-    assign(socket,
-      live_matches: LiveMatch.put_player_locales(matches, locales),
-      live_match_locales: cache
-    )
+    |> assign(live_matches: LiveMatch.put_player_locales(board.live_matches, board.locales))
+    |> refresh_game_home(board)
   end
 
   # A game's home, when one is open, says who is playing it now: loaded again
   # only when that changed, not on every move of anybody's presence.
-  defp refresh_game_home(socket) do
+  defp refresh_game_home(socket, board) do
     case socket.assigns.docs[:site] do
       %{page: Pages.Game, open?: true, assigns: loaded} ->
-        if Pages.Game.live_changed?(loaded),
+        if Pages.Game.live_changed?(loaded, board),
           do: Documents.refresh(socket, Pages.Game),
           else: socket
 

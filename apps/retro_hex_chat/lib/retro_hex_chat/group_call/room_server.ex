@@ -281,13 +281,25 @@ defmodule RetroHexChat.GroupCall.RoomServer do
     end
   end
 
+  @doc """
+  The room as the channel hears it (`RoomPayload.channel_summary/1`): without
+  the server stats, so answering it asks no peer process anything.
+  """
+  @spec channel_summary(String.t()) :: {:ok, map()} | {:error, :not_found}
+  def channel_summary(room_token) do
+    case GroupRegistry.lookup_room({:room, room_token}) do
+      {:ok, pid} -> ask_summary(pid, :channel_summary)
+      {:error, :not_found} -> {:error, :not_found}
+    end
+  end
+
   # A room can stop between being found and being asked — the conference was
   # closed a moment ago. That is the room not being there, the answer the
   # registry would have given a moment later, and every chat in the channel
   # asks; crashing them all for it would be the bug. A timeout is not this and
   # still exits.
-  defp ask_summary(pid) do
-    GenServer.call(pid, :summary)
+  defp ask_summary(pid, request \\ :summary) do
+    GenServer.call(pid, request)
   catch
     :exit, {reason, {GenServer, :call, _}} when reason in [:noproc, :normal, :shutdown] ->
       {:error, :not_found}
@@ -664,6 +676,10 @@ defmodule RetroHexChat.GroupCall.RoomServer do
 
   def handle_call(:summary, _from, state) do
     {:reply, {:ok, RoomPayload.summary(state)}, state}
+  end
+
+  def handle_call(:channel_summary, _from, state) do
+    {:reply, {:ok, RoomPayload.channel_summary(state)}, state}
   end
 
   defp join_authorized_participant(state, actor, signal_pid, client_info, membership) do
@@ -1310,7 +1326,7 @@ defmodule RetroHexChat.GroupCall.RoomServer do
         channel: state.room.channel_name,
         token: state.room.token,
         reason: reason,
-        summary: RoomPayload.summary(state)
+        summary: RoomPayload.channel_summary(state)
       }
     })
   end

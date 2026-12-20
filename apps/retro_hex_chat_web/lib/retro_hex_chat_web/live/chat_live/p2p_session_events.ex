@@ -73,8 +73,14 @@ defmodule RetroHexChatWeb.ChatLive.P2PSessionEvents do
   same place, which is the conversation re-reading the row.
   """
   @spec handle_info(term(), Socket.t()) :: event_result()
-  def handle_info(%{event: "lobby_session_progress", payload: %{peer_nick: peer_nick}}, socket) do
-    {:halt, socket |> P2PReadModel.refresh_pm(peer_nick) |> ShareCards.refresh()}
+  def handle_info(
+        %{event: "lobby_session_progress", payload: %{peer_nick: peer_nick} = payload},
+        socket
+      ) do
+    {:halt,
+     socket
+     |> P2PReadModel.refresh_pm(peer_nick)
+     |> ShareCards.refresh(ShareCards.scope(["play"], payload))}
   end
 
   def handle_info(%{event: "lobby_session_ended", payload: payload}, socket) do
@@ -86,11 +92,11 @@ defmodule RetroHexChatWeb.ChatLive.P2PSessionEvents do
   # A session that ended is a card that has to say so. The invite row is
   # refreshed by hand because it is a persisted message and not a badge: the
   # row in the history keeps the token that names which card to redraw.
-  defp ended(socket, %{peer_nick: peer_nick, token: token}) do
+  defp ended(socket, %{peer_nick: peer_nick, token: token} = payload) do
     socket
     |> P2PReadModel.refresh_pm(peer_nick)
     |> PMHelper.refresh_p2p_invite_row(peer_nick, token)
-    |> ShareCards.refresh()
+    |> ShareCards.refresh(ShareCards.scope(["play"], payload))
   end
 
   defp ended(socket, _payload), do: socket
@@ -110,7 +116,7 @@ defmodule RetroHexChatWeb.ChatLive.P2PSessionEvents do
       socket
       |> P2PReadModel.drop_pm(creator)
       |> PMHelper.refresh_p2p_invite_row(creator, token)
-      |> ShareCards.refresh()
+      |> ShareCards.refresh(%{kinds: ["play"], key: make_ref()})
     else
       {:error, message} -> Messages.system_event(socket, message)
       _unregistered -> socket

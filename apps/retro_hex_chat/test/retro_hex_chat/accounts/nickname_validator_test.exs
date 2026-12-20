@@ -131,6 +131,9 @@ defmodule RetroHexChat.Accounts.NicknameValidatorTest do
       refute NicknameValidator.guest?("Guest12a")
       refute NicknameValidator.guest?("MyGuest12")
       refute NicknameValidator.guest?(nil)
+      refute NicknameValidator.guest?("Gue5t12")
+      refute NicknameValidator.guest?("Guest 12")
+      refute NicknameValidator.guest?("Guést12")
     end
   end
 end

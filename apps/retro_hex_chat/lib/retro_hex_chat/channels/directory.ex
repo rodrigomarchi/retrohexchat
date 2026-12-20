@@ -92,6 +92,15 @@ defmodule RetroHexChat.Channels.Directory do
     ArgumentError -> :ok
   end
 
+  @doc "The snapshot of `channel_name` when it is running, or `nil`. One ETS lookup."
+  @spec get(String.t()) :: snapshot() | nil
+  def get(channel_name) do
+    case Registry.lookup(ChannelRegistry.registry_name(), channel_name) do
+      [{_pid, %{} = snapshot}] -> snapshot
+      _not_running -> nil
+    end
+  end
+
   @doc """
   Every channel's snapshot, alphabetical. One ETS select, no process messages.
 

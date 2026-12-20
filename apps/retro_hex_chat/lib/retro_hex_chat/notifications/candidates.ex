@@ -50,7 +50,7 @@ defmodule RetroHexChat.Notifications.Candidates do
   def nick_tokens("", _content_format), do: []
 
   def nick_tokens(content, content_format) when is_binary(content) do
-    plain = content |> visible_text(content_format) |> Highlight.mask_urls()
+    plain = Highlight.visible(content, content_format)
 
     (addressed(plain) ++ String.split(plain, @separators, trim: true))
     |> Enum.filter(&candidate?/1)
@@ -61,14 +61,6 @@ defmodule RetroHexChat.Notifications.Candidates do
   @spec addressed(String.t()) :: [String.t()]
   defp addressed(plain) do
     @addressed |> Regex.scan(plain) |> Enum.map(&List.last/1)
-  end
-
-  @spec visible_text(String.t(), Content.format_input()) :: String.t()
-  defp visible_text(content, content_format) do
-    case Content.normalize_format(content_format) do
-      {:ok, normalized} -> Content.plain_text(content, normalized)
-      :error -> Content.plain_text(content, :irc)
-    end
   end
 
   @spec candidate?(String.t()) :: boolean()

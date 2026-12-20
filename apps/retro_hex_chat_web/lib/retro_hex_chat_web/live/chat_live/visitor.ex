@@ -57,6 +57,7 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   alias RetroHexChatWeb.ChatLive.Helpers.Channel, as: ChannelHelpers
   alias RetroHexChatWeb.ChatLive.Helpers.Conversation
   alias RetroHexChatWeb.ChatLive.Helpers.Messages
+  alias RetroHexChatWeb.PerLocale
   alias RetroHexChatWeb.PublicPages
   alias RetroHexChatWeb.Site.Address
 
@@ -172,12 +173,11 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.announcements())
     Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.server_settings())
     # Who is playing what is something to read, like the list it is drawn in.
-    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.games_playing())
+    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.games_board())
     send(self(), :refresh_games_playing)
 
     default_channel = Server.default_channel()
-    guest = GuestNames.claim(socket.assigns.browser_id)
-    if socket.assigns[:locale], do: GuestNames.put_locale(socket.assigns.locale)
+    guest = GuestNames.claim_reading(socket.assigns.browser_id, socket.assigns[:locale])
 
     # What a room's bots say to this visitor alone — a greeting on arrival —
     # is addressed to the guest name. Subscribed before watching, because
@@ -198,7 +198,9 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   other only itself. Anything else asks them to sign in (`VisitorLinkGuardHook`).
   """
   @spec open_paths() :: [String.t()]
-  def open_paths do
+  def open_paths, do: PerLocale.fetch({__MODULE__, :open_paths}, &build_open_paths/0)
+
+  defp build_open_paths do
     pages = ["/chat/help", "/c", "/connect", "/join", "/watch" | PublicPages.paths()]
     localized = Enum.uniq(pages ++ Enum.map(pages, &PublicPages.localized_path/1))
 
@@ -281,23 +283,27 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
     end
   end
 
+  # Subscribed before watching, so the state `watch/3` returns and the
+  # arrivals and departures announced after it leave nobody out.
   defp start_watching(socket, channel) do
-    case Server.watch(channel, self(), socket.assigns.visitor_nick) do
-      {:ok, _state} ->
-        Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.channel(channel))
+    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.channel(channel))
 
+    case Server.watch(channel, self(), socket.assigns.visitor_nick) do
+      {:ok, state} ->
         session = Session.add_channel(socket.assigns.session, channel)
 
         socket
         |> assign(session: session, show_status_tab: false)
         |> Analytics.track("channel_watch", %{channel: channel})
         |> ConversationsReadModel.touch_channel_activity(channel)
-        |> ChannelHelpers.load_channel_user_count(channel)
+        |> ChannelHelpers.put_channel_state(channel, state)
         |> Conversation.activate_channel(channel)
         |> then(&ChannelHelpers.maybe_show_welcome(&1, channel, &1.assigns.session))
         |> ConversationsReadModel.load_discovery()
 
       {:error, _reason} ->
+        Phoenix.PubSub.unsubscribe(RetroHexChat.PubSub, Topics.channel(channel))
+
         Messages.error_event(
           socket,
           dgettext("chat", "%{channel} cannot be watched without an account.", channel: channel)

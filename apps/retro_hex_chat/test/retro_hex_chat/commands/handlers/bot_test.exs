@@ -112,7 +112,7 @@ defmodule RetroHexChat.Commands.Handlers.BotTest do
   describe "execute set language" do
     test "sets the language written loosely, tells every screen, and clears it" do
       Bot.execute(["create", "BotCmdTest"], @admin_ctx)
-      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.presence())
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.profiles())
       nickname = Queries.get_bot_by_name("BotCmdTest").nickname
 
       assert {:ok, :system, %{content: c}} =

@@ -74,14 +74,17 @@ defmodule RetroHexChat.Locales do
 
   defp normalize_found_locale(_locale), do: nil
 
-  defp alias_index do
-    @locales
-    |> Enum.flat_map(fn locale ->
-      ([locale.code] ++ locale.aliases)
-      |> Enum.map(&{locale_key(&1), locale})
-    end)
-    |> Map.new()
-  end
+  # Every code and alias, folded the way `locale_key/1` folds what it is
+  # asked: built with the module, not on every lookup — a flag is drawn
+  # beside every name on every line.
+  @alias_index (for locale <- @locales,
+                    name <- [locale.code | locale.aliases],
+                    into: %{} do
+                  key = name |> String.trim() |> String.replace("-", "_") |> String.downcase()
+                  {key, locale}
+                end)
+
+  defp alias_index, do: @alias_index
 
   defp locale_key(locale) do
     locale

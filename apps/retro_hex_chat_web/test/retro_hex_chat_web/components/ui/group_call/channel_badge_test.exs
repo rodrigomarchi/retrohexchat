@@ -14,6 +14,8 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.ChannelBadgeTest do
   import Phoenix.LiveViewTest
   import RetroHexChatWeb.Components.UI.GroupCall.ChannelBadge
 
+  alias RetroHexChatWeb.App.GroupCallStats
+
   @moduletag :unit
 
   @room_token "roomtoken123"
@@ -80,5 +82,23 @@ defmodule RetroHexChatWeb.Components.UI.GroupCall.ChannelBadgeTest do
       |> Floki.find(~s([data-testid="group-call-channel-popover"] [data-testid="nick-flag"]))
 
     assert Floki.attribute(flag, "data-locale") == ["pt_BR"]
+  end
+
+  # A channel's summary travels without the room's statistics; read as
+  # empty they are zeros, which must not pass for the count.
+  describe "the count of people in the call" do
+    test "is the summary's own participants when the room reported nothing" do
+      empty_stats = GroupCallStats.empty_server()
+      html = render_entry(summary: summary(%{server_stats: empty_stats}))
+
+      assert html =~ ~s(data-participant-count="2")
+    end
+
+    test "is the room's statistics when there is no participant list" do
+      stats = %{updated_at_ms: 1, room: %{participant_count: 3}}
+      html = render_entry(summary: summary(%{participants: [], server_stats: stats}))
+
+      assert html =~ ~s(data-participant-count="3")
+    end
   end
 end

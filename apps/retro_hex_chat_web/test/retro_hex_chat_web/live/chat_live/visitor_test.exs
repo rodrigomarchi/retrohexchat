@@ -9,6 +9,7 @@ defmodule RetroHexChatWeb.ChatLive.VisitorTest do
   alias RetroHexChat.Services.NickServ
   alias RetroHexChatWeb.App.BrowserIdCookie
   alias RetroHexChatWeb.App.Paths
+  alias RetroHexChatWeb.ChatLive.Helpers.Channel, as: ChannelHelpers
   alias RetroHexChatWeb.Site.Address
 
   # A member keeps the lobby up: an unregistered room nobody is in stops when
@@ -28,7 +29,11 @@ defmodule RetroHexChatWeb.ChatLive.VisitorTest do
 
   defp assigns(view), do: :sys.get_state(view.pid).socket.assigns
 
+  # The state is read from what the channel published; a tab that just closed
+  # is still a message in the channel's mailbox until the channel handles it.
   defp guests(channel) do
+    {:ok, pid} = RetroHexChat.Channels.Registry.lookup(channel)
+    _ = :sys.get_state(pid)
     {:ok, state} = Server.get_state(channel)
     state.guests
   end
@@ -389,7 +394,10 @@ defmodule RetroHexChatWeb.ChatLive.VisitorTest do
 
       _ = render(member_view)
 
-      assert guest_name in Map.get(assigns(member_view).channel_guests, "#lobby", [])
+      assert guest_name in ChannelHelpers.channel_guest_names(
+               assigns(member_view).channel_guests,
+               "#lobby"
+             )
     end
   end
 

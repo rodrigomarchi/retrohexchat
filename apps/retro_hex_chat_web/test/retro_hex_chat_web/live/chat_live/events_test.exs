@@ -190,4 +190,56 @@ defmodule RetroHexChatWeb.ChatLive.EventsTest do
   end
 
   defp day_month_year(date), do: Calendar.strftime(date, "%d/%m/%Y")
+
+  # Everybody's copy of the card carries the headcount. The announcement's row
+  # travels with the news, so another reader redraws it without asking the
+  # database — and tells on the spot whether it is going.
+  test "an answer redraws everybody's card without asking", ctx do
+    {:ok, guest_view, _html} =
+      build_conn() |> chat_conn(ctx.guest, pre_identified: true) |> live("/")
+
+    submit_command_sync(guest_view, "/join #{ctx.channel}")
+    submit_command_sync(ctx.view, "/event 2h Tuesday tournament")
+    [event] = ScheduledEvents.list(ctx.channel).items
+    _ = :sys.get_state(guest_view.pid)
+    _ = :sys.get_state(guest_view.pid)
+
+    queries =
+      queries_by(guest_view.pid, fn ->
+        render_click(ctx.view, "event_attend", %{"event_id" => to_string(event.id)})
+      end)
+
+    assert queries == []
+    card = guest_view |> element(~s([data-testid="event-card-#{event.id}"])) |> render()
+    assert card =~ "1"
+  end
+
+  defp queries_by(pid, fun) do
+    test = self()
+    handler = "events-cost-#{System.unique_integer([:positive])}"
+
+    :telemetry.attach(
+      handler,
+      [:retro_hex_chat, :repo, :query],
+      fn _event, _measurements, metadata, _config ->
+        if self() == pid, do: send(test, {:query, metadata.query})
+      end,
+      nil
+    )
+
+    on_exit(fn -> :telemetry.detach(handler) end)
+    fun.()
+    _ = :sys.get_state(pid)
+    _ = :sys.get_state(pid)
+    :telemetry.detach(handler)
+
+    Stream.repeatedly(fn ->
+      receive do
+        {:query, sql} -> sql
+      after
+        0 -> nil
+      end
+    end)
+    |> Enum.take_while(&(&1 != nil))
+  end
 end

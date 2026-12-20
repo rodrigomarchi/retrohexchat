@@ -39,7 +39,7 @@ defmodule RetroHexChat.Channels.WatchersTest do
       assert state.member_count == 1
       refute Enum.any?(state.members, fn {nick, _role} -> nick == "Guest1234" end)
 
-      assert_receive {:watchers_changed, %{channel: ^channel, count: 1, guests: ["Guest1234"]}}
+      assert_receive {:visitor_arrived, %{channel: ^channel, nickname: "Guest1234"}}
       refute_received {:user_joined, _}
       assert directory_entry(channel).watcher_count == 1
     end
@@ -65,7 +65,7 @@ defmodule RetroHexChat.Channels.WatchersTest do
 
       send(pid, :stop)
 
-      assert_receive {:watchers_changed, %{channel: ^channel, count: 0, guests: []}}
+      assert_receive {:visitor_left, %{channel: ^channel, nickname: "Guest2222"}}
       {:ok, state} = Server.get_state(channel)
       assert state.guests == []
     end
@@ -79,24 +79,39 @@ defmodule RetroHexChat.Channels.WatchersTest do
       second = visitor()
 
       {:ok, _} = Server.watch(channel, first, "Guest4444")
-      assert_receive {:watchers_changed, %{count: 1, guests: ["Guest4444"]}}
+      assert_receive {:visitor_arrived, %{nickname: "Guest4444"}}
 
       # The second tab changes nothing anybody sees, so nothing is said.
       {:ok, state} = Server.watch(channel, second, "Guest4444")
       assert state.guests == ["Guest4444"]
       assert state.watcher_count == 1
       assert directory_entry(channel).watcher_count == 1
-      refute_received {:watchers_changed, _}
+      refute_received {:visitor_arrived, _}
 
       :ok = Server.unwatch(channel, first)
       {:ok, state} = Server.get_state(channel)
       assert state.guests == ["Guest4444"]
       assert state.watcher_count == 1
-      refute_received {:watchers_changed, _}
+      refute_received {:visitor_left, _}
 
       :ok = Server.unwatch(channel, second)
-      assert_receive {:watchers_changed, %{count: 0, guests: []}}
+      assert_receive {:visitor_left, %{nickname: "Guest4444"}}
       assert directory_entry(channel).watcher_count == 0
+    end
+
+    # Each screen in the room adds one row per arrival; the whole list would
+    # make a burst of visitors cost every screen a redraw per visitor.
+    test "tells the room about one visitor at a time, never the whole list" do
+      channel = unique_channel()
+      start_channel(channel)
+      {:ok, _} = Server.watch(channel, visitor(), "Guest1010")
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.channel(channel))
+
+      {:ok, _} = Server.watch(channel, visitor(), "Guest2020")
+
+      assert_receive {:visitor_arrived, payload}
+      assert payload == %{channel: channel, nickname: "Guest2020"}
+      refute_received {:watchers_changed, _}
     end
 
     test "counts two visitors as two" do
@@ -183,6 +198,7 @@ defmodule RetroHexChat.Channels.WatchersTest do
       :ok = Server.set_mode(channel, "founder", "+s")
 
       assert_receive {:watch_closed, %{channel: ^channel}}
+      assert_receive {:visitor_left, %{channel: ^channel, nickname: "Guest7777"}}
       {:ok, state} = Server.get_state(channel)
       assert state.guests == []
     end

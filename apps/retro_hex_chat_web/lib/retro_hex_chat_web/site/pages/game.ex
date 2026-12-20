@@ -22,7 +22,7 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
 
   alias RetroHexChat.Accounts.NickLocales
   alias RetroHexChat.Arcade
-  alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Games.Board
   alias RetroHexChat.Games.Catalog
   alias RetroHexChat.Games.Challenges
   alias RetroHexChat.Games.Ratings
@@ -85,7 +85,8 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
     week_ago = DateTime.add(DateTime.utc_now(), -7, :day)
     challenge = Challenges.for_week(game_id, Date.utc_today())
     week_count = Results.count_since(game_id, week_ago)
-    playing_now = Activity.playing_in(game_id)
+    board = Board.current()
+    playing_now = Board.playing_in(board, game_id)
 
     [
       Window.new("game", game.name, :game_icon,
@@ -128,7 +129,7 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
               ),
             ratings: Ratings.top(game_id, 5),
             playing_now: playing_now,
-            live: Activity.live_matches(game_id),
+            live: Board.live_matches(board, game_id),
             challenge: challenge,
             challenge_leader: Challenges.leader(challenge),
             computer:
@@ -216,14 +217,22 @@ defmodule RetroHexChatWeb.Site.Pages.Game do
   may be watched, is no longer what the page shows — the one part of it that
   moves with presence rather than with a recorded match.
   """
-  @spec live_changed?(map()) :: boolean()
-  def live_changed?(%{game: %{kind: :multiplayer, id: game_id}, windows: [home | _rest]}) do
+  @spec live_changed?(map(), Board.t()) :: boolean()
+  def live_changed?(
+        %{game: %{kind: :multiplayer, id: game_id}, windows: [home | _rest]},
+        board
+      ) do
     shown = Map.take(home.assigns, [:playing_now, :live])
-    now = %{playing_now: Activity.playing_in(game_id), live: Activity.live_matches(game_id)}
+
+    now = %{
+      playing_now: Board.playing_in(board, game_id),
+      live: Board.live_matches(board, game_id)
+    }
+
     shown != now
   end
 
-  def live_changed?(_loaded), do: false
+  def live_changed?(_loaded, _board), do: false
 
   # The reader's own record — private matches included — so only for a
   # nickname this session has proved: holding somebody's registered nickname

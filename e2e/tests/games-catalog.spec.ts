@@ -10,6 +10,7 @@ import { expect, test } from "@playwright/test";
 import { uniqueNickname } from "../pages/ConnectPage";
 import { shot } from "../helpers/screenshots";
 import { openSiteTab } from "../helpers/siteWindows";
+import { waitForView } from "../helpers/liveView";
 
 const SIGN_IN_WINDOW = '[data-testid="document-window-connect"]';
 
@@ -198,6 +199,8 @@ test("the catalogue and an Arcade game's page are one window each (PW44)", async
 
     await page.goto("/games/doom-shareware");
     await expect(page.locator("[data-window-group]")).toHaveCount(1);
+    // The tabs switch once the page's view has joined.
+    await waitForView(page);
     await page.getByTestId("game-home-tab-more").click();
     const more = page.getByTestId("game-home-more");
     await expect(more.locator('a[href^="/games/"]').first()).toBeVisible();
@@ -212,6 +215,7 @@ test("the catalogue and an Arcade game's page are one window each (PW44)", async
     // A Retro Game's page has the same last tab.
     await page.goto("/games/hex-pong");
     await expect(page.locator("[data-window-group]")).toHaveCount(1);
+    await waitForView(page);
     await page.getByTestId("game-home-tab-more").click();
     const retroMore = page.getByTestId("game-home-more");
     await expect(retroMore.locator('a[href^="/games/"]').first()).toBeVisible();

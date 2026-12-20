@@ -21,6 +21,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.EmojiPickerDialog do
   alias RetroHexChat.Chat.CustomEmojis
   alias RetroHexChat.Chat.EmojiData
   alias RetroHexChatWeb.ChatLive.Components.DialogIsland
+  alias RetroHexChatWeb.PerLocale
 
   use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "emoji-picker"
   @default_category "Smileys & Emotion"
@@ -28,8 +29,13 @@ defmodule RetroHexChatWeb.ChatLive.Components.EmojiPickerDialog do
   @impl true
   @spec mount(Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
   def mount(socket) do
+    # Every emoji with its name and keywords in the reader's language — the
+    # same for every screen of one language, and mounted with every composer:
+    # built once per language.
     categories_all =
-      Enum.map(EmojiData.categories(), fn cat -> {cat, EmojiData.by_category(cat)} end)
+      PerLocale.fetch({__MODULE__, :categories}, fn ->
+        Enum.map(EmojiData.categories(), fn cat -> {cat, EmojiData.by_category(cat)} end)
+      end)
 
     {:ok,
      assign(socket,
@@ -72,7 +78,8 @@ defmodule RetroHexChatWeb.ChatLive.Components.EmojiPickerDialog do
       assign(assigns,
         categories: categories,
         active_category: active_category,
-        custom: CustomEmojis.all()
+        # The server's own emoji are read only while the picker is open.
+        custom: if(assigns.visible, do: CustomEmojis.all(), else: [])
       )
 
     ~H"""

@@ -26,8 +26,23 @@ defmodule RetroHexChat.Nickname do
 
   @doc "Whether two nicknames name the same person. Anything that is not a nickname names nobody."
   @spec equal?(String.t() | nil, String.t() | nil) :: boolean()
-  def equal?(a, b) when is_binary(a) and is_binary(b), do: key(a) == key(b)
+  # `key(a) == key(b)`, compared byte by byte without building either key:
+  # it is asked of every member of a list on every arrival in a busy room,
+  # and two different names usually differ within their first few letters.
+  def equal?(a, b) when is_binary(a) and is_binary(b),
+    do: byte_size(a) == byte_size(b) and folded_equal?(a, b)
+
   def equal?(_a, _b), do: false
+
+  defp folded_equal?(<<>>, <<>>), do: true
+
+  defp folded_equal?(<<x, a::binary>>, <<x, b::binary>>), do: folded_equal?(a, b)
+
+  defp folded_equal?(<<x, a::binary>>, <<y, b::binary>>),
+    do: fold(x) == fold(y) and folded_equal?(a, b)
+
+  defp fold(byte) when byte in ?A..?Z, do: byte + 32
+  defp fold(byte), do: byte
 
   @doc "Whether any nickname in `nicknames` names the same person as `nickname`."
   @spec member?(Enumerable.t(), String.t()) :: boolean()

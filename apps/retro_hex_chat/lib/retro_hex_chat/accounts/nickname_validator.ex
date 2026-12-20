@@ -30,8 +30,17 @@ defmodule RetroHexChat.Accounts.NicknameValidator do
   `Guest1234` would be indistinguishable from a visitor.
   """
   @spec guest?(term()) :: boolean()
-  def guest?(nickname) when is_binary(nickname), do: Regex.match?(~r/^guest[0-9]+$/i, nickname)
+  # Asked of every name on every list drawn, so a match on the bytes rather
+  # than a pattern: "guest" in any case, then one or more digits.
+  def guest?(<<prefix::binary-size(5), digits::binary>>) when digits != "" do
+    String.downcase(prefix, :ascii) == "guest" and all_digits?(digits)
+  end
+
   def guest?(_nickname), do: false
+
+  defp all_digits?(<<>>), do: true
+  defp all_digits?(<<digit, rest::binary>>) when digit in ?0..?9, do: all_digits?(rest)
+  defp all_digits?(_other), do: false
 
   # The server's own services speak under these names, in channels and in
   # replies. A person holding one could put words in a service's mouth.

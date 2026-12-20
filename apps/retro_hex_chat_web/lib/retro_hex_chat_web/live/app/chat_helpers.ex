@@ -11,6 +11,7 @@ defmodule RetroHexChatWeb.App.ChatHelpers do
   alias RetroHexChat.Chat.Content.Html
   alias RetroHexChat.Chat.CustomEmojis
   alias RetroHexChat.Chat.EmojiData
+  alias RetroHexChatWeb.RenderedContent
   alias RetroHexChatWeb.Timezone
 
   @nick_color_count 12
@@ -40,8 +41,14 @@ defmodule RetroHexChatWeb.App.ChatHelpers do
 
   @spec format_content(String.t(), Content.format_input(), boolean()) :: String.t()
   def format_content(content, content_format, strip_formatting) do
-    content
-    |> format_as(normalize_content_format(content_format), strip_formatting)
+    format = normalize_content_format(content_format)
+
+    # The same line is drawn for every screen it reaches: drawn once, kept
+    # with the server's emoji generation it was drawn under.
+    RenderedContent.fetch(
+      {:html, content, format, strip_formatting, CustomEmojis.generation()},
+      fn -> format_as(content, format, strip_formatting) end
+    )
   end
 
   # A block of art is a picture: its `#` runs and colons are drawing, not

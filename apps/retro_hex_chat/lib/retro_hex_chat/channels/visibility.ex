@@ -8,17 +8,16 @@ defmodule RetroHexChat.Channels.Visibility do
   membership. Somebody already in it learns nothing new, so for them it is
   listed.
 
-  Reading it goes through `Channels.Directory`, whose snapshot already carries
-  each channel's `secret?` — so the only thing still worth a message to a
-  channel process is its member list, one question per channel rather than two.
-  A channel whose process cannot be reached contributes nothing rather than
-  raising: this describes where somebody is, and a channel that is not answering
-  is a channel nobody is being told about.
+  Where somebody is comes from `Channels.Memberships`, the index each channel
+  keeps of its own members, and whether a channel is secret from its
+  `Channels.Directory` snapshot — one lookup each, no message to any channel. A
+  channel that is not running contributes nothing: this describes where
+  somebody is, and a channel that is not there is a channel nobody is told
+  about.
   """
 
-  alias RetroHexChat.Nickname
-
   alias RetroHexChat.Channels.Directory
+  alias RetroHexChat.Channels.Memberships
   alias RetroHexChat.Channels.Modes
   alias RetroHexChat.Channels.Server
   alias RetroHexChat.Services.Queries, as: ServiceQueries
@@ -30,11 +29,11 @@ defmodule RetroHexChat.Channels.Visibility do
   @spec channels_of(String.t(), [String.t()]) :: [String.t()]
   def channels_of(target, viewer_channels)
       when is_binary(target) and is_list(viewer_channels) do
-    wanted = Nickname.key(target)
-
-    Directory.all()
+    target
+    |> Memberships.of()
+    |> Enum.map(&Directory.get/1)
+    |> Enum.reject(&is_nil/1)
     |> Enum.filter(&tellable?(&1, viewer_channels))
-    |> Enum.filter(&member?(&1.name, wanted))
     |> Enum.map(& &1.name)
     |> Enum.sort()
   end
@@ -62,6 +61,16 @@ defmodule RetroHexChat.Channels.Visibility do
   end
 
   def nameable?(_channel_name), do: false
+
+  @doc """
+  `nameable?/1` for a state already in hand (`Channels.Server.get_state/1`),
+  so a caller that needs more than the answer reads the channel once.
+  """
+  @spec nameable_state?(map()) :: boolean()
+  def nameable_state?(%{modes_detail: modes}) do
+    not (Map.get(modes, :secret, false) or Map.get(modes, :private, false) or
+           Map.get(modes, :invite_only, false))
+  end
 
   @doc """
   Whether somebody without an account may read `channel_name` — what a visitor
@@ -124,14 +133,4 @@ defmodule RetroHexChat.Channels.Visibility do
   # viewer is not in is dropped without a message being sent at all.
   defp tellable?(%{secret?: true, name: name}, viewer_channels), do: name in viewer_channels
   defp tellable?(_snapshot, _viewer_channels), do: true
-
-  defp member?(channel_name, wanted) do
-    case Server.get_state(channel_name) do
-      {:ok, state} ->
-        Enum.any?(state.members, fn {nick, _role} -> Nickname.key(nick) == wanted end)
-
-      {:error, _unreachable} ->
-        false
-    end
-  end
 end

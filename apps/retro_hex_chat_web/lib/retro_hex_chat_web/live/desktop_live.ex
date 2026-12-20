@@ -85,6 +85,7 @@ defmodule RetroHexChatWeb.DesktopLive do
   alias RetroHexChatWeb.ChatLive.ChatContext
   alias RetroHexChatWeb.ChatLive.ChatTitle
   alias RetroHexChatWeb.ChatLive.GroupCallReadModel
+  alias RetroHexChatWeb.ChatLive.Helpers.Presence, as: PresenceHelpers
   alias RetroHexChatWeb.ChatLive.P2PReadModel
   alias RetroHexChatWeb.ChatLive.SpaceReadModel
   alias RetroHexChatWeb.ChatLive.Visitor
@@ -98,6 +99,7 @@ defmodule RetroHexChatWeb.DesktopLive do
 
   alias RetroHexChatWeb.App.Paths
   alias RetroHexChatWeb.App.SessionNickname
+  alias RetroHexChatWeb.ChatLive.Helpers.Channel, as: ChannelHelpers
   alias RetroHexChatWeb.ChatLive.Helpers.Conversation
   alias RetroHexChatWeb.ChatLive.WindowRegistry
   alias RetroHexChatWeb.Live.OpenSurfaces
@@ -192,8 +194,11 @@ defmodule RetroHexChatWeb.DesktopLive do
     SessionControl.enforce_limit(nickname, chat_device_session_ref)
 
     Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.inbox(nickname))
-    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.presence())
-    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.games_playing())
+    # How people are drawn — characters and flags — wherever they appear here.
+    # Who comes and goes is heard per person (`Topics.person/1`), only for the
+    # people this screen has a reason to follow (`PresenceHelpers.follow_people/1`).
+    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.profiles())
+    Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.games_board())
     # A game's home open on this desktop follows its matches as they end.
     Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.game_results())
     # And an arcade game's home, the players who start it.
@@ -208,7 +213,7 @@ defmodule RetroHexChatWeb.DesktopLive do
 
     Phoenix.PubSub.broadcast(
       RetroHexChat.PubSub,
-      Topics.presence(),
+      Topics.person(nickname),
       {:user_connected, %{nickname: nickname}}
     )
 
@@ -240,6 +245,10 @@ defmodule RetroHexChatWeb.DesktopLive do
     if connected?(socket) and is_binary(params["open"]),
       do: send(self(), {:open_window_link, params["open"]})
 
+    # The language this nickname was known by before this screen opened, read
+    # before tracking it so the answer is not this screen's own.
+    previous_locale = NickLocales.for_nick(nickname)
+
     ChatLive.Helpers.safe_track_user(
       Topics.presence(),
       nickname,
@@ -248,8 +257,11 @@ defmodule RetroHexChatWeb.DesktopLive do
 
     # The flag beside this nickname on every other screen. Written to the row
     # only for somebody who proved the name, so a stranger typing it cannot
-    # repaint its owner's.
-    NickLocales.remember(nickname, socket.assigns[:locale], store: identified?)
+    # repaint its owner's; announced only when it changed.
+    NickLocales.remember(nickname, socket.assigns[:locale],
+      store: identified?,
+      previous: previous_locale
+    )
 
     # The chat is one of this person's surfaces, and a live one owns the
     # lifetime of their channel membership again: whatever departure a previous
@@ -431,7 +443,7 @@ defmodule RetroHexChatWeb.DesktopLive do
   defp announce_departure(socket, session, quit_reason) do
     Phoenix.PubSub.broadcast(
       RetroHexChat.PubSub,
-      Topics.presence(),
+      Topics.person(session.nickname),
       {:user_disconnected, %{nickname: session.nickname}}
     )
 
@@ -921,9 +933,15 @@ defmodule RetroHexChatWeb.DesktopLive do
         attach_hook(acc, name, :handle_event, fun)
       end)
 
-    Enum.reduce(info_hooks, socket, fn {name, fun}, acc ->
-      attach_hook(acc, name, :handle_info, fun)
-    end)
+    socket =
+      Enum.reduce(info_hooks, socket, fn {name, fun}, acc ->
+        attach_hook(acc, name, :handle_info, fun)
+      end)
+
+    # Whoever this screen follows — private conversations, the notify list, an
+    # open hover card — can change on any event; after each render the
+    # per-person subscriptions are brought in line with it.
+    attach_hook(socket, :follow_people, :after_render, &PresenceHelpers.follow_people/1)
   end
 
   # ── Assign defaults ───────────────────────────────────────────
@@ -1040,6 +1058,7 @@ defmodule RetroHexChatWeb.DesktopLive do
       flash_channels: MapSet.new(),
       disconnected_channels: MapSet.new(),
       pm_typing_from: nil,
+      pm_typing_locale: nil,
       pm_typing_timer: nil,
       last_activity_at: DateTime.utc_now(),
       user_timers: %{},
@@ -1111,6 +1130,46 @@ defmodule RetroHexChatWeb.DesktopLive do
   end
 
   defp channel_group_call_summary(_summaries, _channel_name), do: nil
+
+  # The conversation's Space and its P2P session, each worked out inside its
+  # own component from what it is given: a value computed in the page's
+  # template would be computed — and its entry redrawn — on every render.
+  attr :session, :map, required: true
+  attr :show_status_tab, :boolean, required: true
+
+  defp active_space_entry(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :space,
+        SpaceReadModel.conversation_space(assigns.session, assigns.show_status_tab)
+      )
+
+    ~H"""
+    <.space_conversation_entry
+      :if={@space}
+      space_id={@space.space_id}
+      identified={@session.identified}
+    />
+    """
+  end
+
+  attr :session, :map, required: true
+  attr :p2p_pm_sessions, :map, required: true
+
+  defp active_p2p_entry(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :p2p,
+        p2p_pm_session_for_active_pm(assigns.p2p_pm_sessions, assigns.session.active_pm) ||
+          p2p_idle_session_for_active_pm(assigns.session)
+      )
+
+    ~H"""
+    <.p2p_peer_entry :if={@p2p} peer={@session.active_pm} session={@p2p} current={true} />
+    """
+  end
 
   defp p2p_pm_session_for_active_pm(pm_sessions, active_pm)
        when is_map(pm_sessions) and is_binary(active_pm) do

@@ -48,9 +48,9 @@ defmodule RetroHexChat.Accounts.NickLocales do
   `store: true` writes it to the nickname's row as well — only for somebody
   who has proved the nickname, or whoever typed a registered name without
   its password would repaint its owner's flag — and then says nothing when
-  the row already had it. Without a row there is nothing to compare with, so
-  the news goes out every time and a screen that already shows that flag
-  leaves its row alone. The broadcast is what restyles rows already on other
+  the row already had it. Without a row, `previous:` — the language this
+  nickname was known by before this screen opened — is what is compared with:
+  unchanged, nothing is said. The broadcast is what restyles rows already on other
   screens: the user lists are streams, and a stream does not redraw a row
   nobody re-inserts.
   """
@@ -61,6 +61,11 @@ defmodule RetroHexChat.Accounts.NickLocales do
         {:error, :invalid_locale}
 
       Keyword.get(opts, :store, false) and store(nickname, locale) == :unchanged ->
+        :ok
+
+      # The flag every screen already draws for this nickname: telling them
+      # again would only send every connected screen a message on each visit.
+      Keyword.has_key?(opts, :previous) and Keyword.get(opts, :previous) == locale ->
         :ok
 
       true ->
@@ -77,7 +82,7 @@ defmodule RetroHexChat.Accounts.NickLocales do
   def announce(nickname, locale) do
     Phoenix.PubSub.broadcast(
       RetroHexChat.PubSub,
-      Topics.presence(),
+      Topics.profiles(),
       {:locale_changed, %{nickname: nickname, locale: locale}}
     )
   end
@@ -110,20 +115,26 @@ defmodule RetroHexChat.Accounts.NickLocales do
 
   At most one query for a whole roster or a page of messages, and only for the
   names nobody connected answered for. A guest name is asked of the visitors'
-  registry alone and every other name of the rows alone: a guest name can
-  never be registered, and a registered one is never a visitor's.
+  registry alone — never of presence, which cannot hold one — and every other
+  name of presence first, then of the rows: a guest name can never be
+  registered, and a registered one is never a visitor's.
+
+  `live:` hands over languages the caller already read from presence — a
+  roster has its channel's entries in hand — so those names are not asked
+  again.
   """
-  @spec for_nicks([String.t()]) :: %{String.t() => String.t()}
-  def for_nicks(nicknames) do
-    nicknames = nicknames |> Enum.filter(&is_binary/1) |> Enum.uniq()
-
-    live = Map.new(for nick <- nicknames, locale = live_locale(nick), do: {nick, locale})
-
-    {guests, members} =
+  @spec for_nicks([String.t()], keyword()) :: %{String.t() => String.t()}
+  def for_nicks(nicknames, opts \\ []) do
+    {guests, others} =
       nicknames
-      |> Enum.reject(&Map.has_key?(live, &1))
+      |> Enum.filter(&is_binary/1)
+      |> Enum.uniq()
       |> Enum.split_with(&NicknameValidator.guest?/1)
 
+    known = Keyword.get(opts, :live, %{})
+    {given, unknown} = Enum.split_with(others, &is_binary(Map.get(known, &1)))
+    live = Map.merge(Map.new(given, &{&1, Map.fetch!(known, &1)}), live_locales(unknown))
+    members = Enum.reject(others, &Map.has_key?(live, &1))
     stored = stored(members)
 
     live
@@ -144,11 +155,25 @@ defmodule RetroHexChat.Accounts.NickLocales do
     |> Map.new(fn {nickname, locale} -> {Map.fetch!(by_key, Nickname.key(nickname)), locale} end)
   end
 
-  defp live_locale(nickname) do
-    case Tracker.meta(Topics.presence(), nickname) do
-      %{locale: locale} when is_binary(locale) -> locale
-      _absent -> nil
-    end
+  @doc """
+  The languages of the screens these people have open right now — presence
+  alone, one read for the batch, never the database. For a reader that runs
+  for everybody and must not depend on the database answering: anybody in a
+  match, say, is connected by definition.
+  """
+  @spec live([String.t()]) :: %{String.t() => String.t()}
+  def live(nicknames), do: nicknames |> Enum.filter(&is_binary/1) |> Enum.uniq() |> live_locales()
+
+  defp live_locale(nickname), do: Map.get(live_locales([nickname]), nickname)
+
+  # The screens open right now, in one presence read for the whole batch.
+  defp live_locales(nicknames) do
+    metas = Tracker.metas(Topics.presence(), nicknames)
+
+    for nick <- nicknames,
+        %{locale: locale} when is_binary(locale) <- [Map.get(metas, Nickname.key(nick))],
+        into: %{},
+        do: {nick, locale}
   end
 
   # The registry is a process of the running application; a node without it

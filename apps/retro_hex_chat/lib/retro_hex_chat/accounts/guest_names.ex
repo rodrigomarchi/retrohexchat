@@ -47,6 +47,16 @@ defmodule RetroHexChat.Accounts.GuestNames do
   end
 
   @doc """
+  `claim/2` and `put_locale/2` in one call — what a visitor's tab does as it
+  opens, so a burst of visitors asks this one process once each, not twice.
+  A `nil` language records nothing.
+  """
+  @spec claim_reading(String.t() | nil, String.t() | nil, GenServer.server()) :: String.t()
+  def claim_reading(browser_id, locale, server \\ __MODULE__) do
+    GenServer.call(server, {:claim, holder(browser_id, self()), self(), locale})
+  end
+
+  @doc """
   Records the language the calling tab reads the chat in, against the guest
   name it claimed — the flag drawn beside that name in the user list. One per
   guest, the latest tab's: a visitor reading in two languages at once is rare,
@@ -87,24 +97,17 @@ defmodule RetroHexChat.Accounts.GuestNames do
 
   @impl true
   def handle_call({:claim, holder, pid}, _from, state) do
-    case state.holders do
-      %{^holder => %{name: name, tabs: tabs}} when is_map_key(tabs, pid) ->
-        {:reply, name, state}
+    {name, state} = claim_name(state, holder, pid)
+    {:reply, name, state}
+  end
 
-      %{^holder => %{name: name}} ->
-        {:reply, name, add_tab(state, holder, pid)}
+  def handle_call({:claim, holder, pid, locale}, _from, state) do
+    {name, state} = claim_name(state, holder, pid)
 
-      _none ->
-        name = free_name(state)
+    state =
+      if is_binary(locale), do: put_in(state, [:holders, holder, :locale], locale), else: state
 
-        state =
-          state
-          |> put_in([:holders, holder], %{name: name, tabs: %{}})
-          |> put_in([:names, Nickname.key(name)], holder)
-          |> add_tab(holder, pid)
-
-        {:reply, name, state}
-    end
+    {:reply, name, state}
   end
 
   def handle_call({:put_locale, pid, locale}, _from, state) do
@@ -158,6 +161,27 @@ defmodule RetroHexChat.Accounts.GuestNames do
     state
     |> put_in([:holders, holder, :tabs, pid], ref)
     |> put_in([:tabs, pid], holder)
+  end
+
+  defp claim_name(state, holder, pid) do
+    case state.holders do
+      %{^holder => %{name: name, tabs: tabs}} when is_map_key(tabs, pid) ->
+        {name, state}
+
+      %{^holder => %{name: name}} ->
+        {name, add_tab(state, holder, pid)}
+
+      _none ->
+        name = free_name(state)
+
+        state =
+          state
+          |> put_in([:holders, holder], %{name: name, tabs: %{}})
+          |> put_in([:names, Nickname.key(name)], holder)
+          |> add_tab(holder, pid)
+
+        {name, state}
+    end
   end
 
   defp free_name(state) do

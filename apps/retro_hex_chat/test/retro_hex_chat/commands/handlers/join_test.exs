@@ -1,6 +1,8 @@
 defmodule RetroHexChat.Commands.Handlers.JoinTest do
   # The channel limit is a server setting, read from the database.
-  use RetroHexChat.DataCase, async: true
+  # Server settings are read through a cache every test shares, so a test that
+  # writes one runs alone.
+  use RetroHexChat.DataCase, async: false
 
   @moduletag :integration
 

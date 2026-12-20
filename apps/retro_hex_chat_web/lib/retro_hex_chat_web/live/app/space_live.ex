@@ -78,6 +78,7 @@ defmodule RetroHexChatWeb.App.SpaceLive do
         creator_tab: hd(SpaceCharacterCreator.tabs()),
         join_token: nil,
         roster: [],
+        roster_parts: %{},
         share_url: nil,
         share_slug: nil,
         space: nil,
@@ -99,7 +100,7 @@ defmodule RetroHexChatWeb.App.SpaceLive do
          socket
          |> assign(space: space)
          |> subscribe_to_roster(space)
-         |> assign(roster: VirtualSpace.roster(space.id))
+         |> put_roster_parts(VirtualSpace.roster_parts(space.id))
          |> walk_through(params["avatar"])}
 
       {:error, message} ->
@@ -603,9 +604,21 @@ defmodule RetroHexChatWeb.App.SpaceLive do
     {:noreply, assign(socket, roster: participants)}
   end
 
-  def handle_info({:space_roster, _changed}, %{assigns: %{space: %{} = space}} = socket) do
-    {:noreply, assign(socket, roster: VirtualSpace.roster(space.id))}
+  # Each room says its own list — the space under its id, a room behind a gate
+  # under the room's — and the count is everybody in all of them.
+  def handle_info(
+        {:space_roster, %{space_id: space_id, participants: participants} = news},
+        %{assigns: %{space: %{} = space}} = socket
+      )
+      when space_id == space.id do
+    room = Map.get(news, :room, space_id)
+    {:noreply, put_roster_parts(socket, Map.put(socket.assigns.roster_parts, room, participants))}
   end
+
+  def handle_info({:space_roster, _other_space}, socket), do: {:noreply, socket}
+
+  defp put_roster_parts(socket, parts),
+    do: assign(socket, roster_parts: parts, roster: VirtualSpace.union(parts))
 
   defp subscribe_to_roster(socket, space) do
     if connected?(socket) do

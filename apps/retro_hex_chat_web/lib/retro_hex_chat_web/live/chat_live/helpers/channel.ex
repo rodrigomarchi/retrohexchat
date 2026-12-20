@@ -15,6 +15,8 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
   alias RetroHexChat.Channels.Server
   alias RetroHexChat.Channels.Supervisor, as: ChannelSupervisor
   alias RetroHexChat.Chat.{AutoJoinList, Queries, UnreadTracker}
+  alias RetroHexChat.Flight
+  alias RetroHexChat.Nickname
   alias RetroHexChat.Page
   alias RetroHexChat.Topics
   alias RetroHexChatWeb.Analytics
@@ -25,7 +27,6 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
   alias RetroHexChatWeb.ChatLive.Components.Composer
   alias RetroHexChatWeb.ChatLive.Components.MessageViewport
   alias RetroHexChatWeb.ChatLive.ConversationsReadModel
-  alias RetroHexChatWeb.ChatLive.GroupCallEvents
   alias RetroHexChatWeb.ChatLive.GroupCallReadModel
   alias RetroHexChatWeb.ChatLive.Helpers.Conversation
   alias RetroHexChatWeb.ChatLive.Helpers.Persistence
@@ -115,7 +116,6 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
     )
     |> ConversationsReadModel.touch_channel_activity(channel_name)
     |> GroupCallReadModel.refresh(channel_name)
-    |> GroupCallEvents.rehydrate()
     |> tap(fn _ -> send_update(Composer, id: Composer.id(), reset_input: true) end)
     |> Conversation.load_roster()
     |> load_channel_user_count(channel_name)
@@ -141,7 +141,6 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
     |> assign(session: new_session)
     |> ConversationsReadModel.touch_channel_activity(channel_name)
     |> GroupCallReadModel.refresh(channel_name)
-    |> GroupCallEvents.rehydrate()
     |> load_channel_user_count(channel_name)
     |> push_event("channel_joined_flash", %{channel: channel_name})
     |> SessionHelpers.push_reconnect_state()
@@ -262,11 +261,26 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
   @spec load_channel_user_count(Phoenix.LiveView.Socket.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def load_channel_user_count(socket, channel_name) do
-    {members, guests, state} =
-      case Server.get_state(channel_name) do
-        {:ok, state} -> {state.member_count, Map.get(state, :guests, []), state}
-        {:error, _} -> {0, [], %{}}
-      end
+    case Server.get_state(channel_name) do
+      {:ok, state} -> put_channel_state(socket, channel_name, state)
+      {:error, _} -> put_channel_state(socket, channel_name, %{})
+    end
+  end
+
+  @doc """
+  What the channel's own state says about it beside its name: the count, the
+  visitors, the language and the category — from a state already in hand, as
+  `Channels.Server.watch/3` returns it.
+
+  The visitors then change one at a time (`:visitor_arrived`, `:visitor_left`),
+  so the state has to be read after subscribing to the channel's topic: an
+  arrival between the read and the subscription would never reach the list.
+  """
+  @spec put_channel_state(Phoenix.LiveView.Socket.t(), String.t(), map()) ::
+          Phoenix.LiveView.Socket.t()
+  def put_channel_state(socket, channel_name, state) do
+    members = Map.get(state, :member_count, 0)
+    guests = Map.get(state, :guests, [])
 
     # The count beside a channel is everybody in it — members and the visitors
     # watching without an account. The guests are kept by name as well: they
@@ -276,7 +290,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
     assign(socket,
       channel_user_counts:
         Map.put(socket.assigns.channel_user_counts, channel_name, members + length(guests)),
-      channel_guests: Map.put(socket.assigns.channel_guests, channel_name, guests),
+      channel_guests: Map.put(socket.assigns.channel_guests, channel_name, guest_set(guests)),
       channel_locales:
         Map.put(socket.assigns.channel_locales, channel_name, Map.get(state, :locale)),
       channel_categories:
@@ -285,25 +299,78 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
   end
 
   @doc """
-  The visitors watching a channel changed: move the count beside it by the
-  difference and keep the new list of guest names.
+  A visitor began watching the channel: list them and count them beside it.
+  The list stays in the order the channel keeps it, case folded.
   """
-  @spec put_channel_guests(Phoenix.LiveView.Socket.t(), String.t(), [String.t()]) ::
+  @spec add_channel_guest(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
-  def put_channel_guests(socket, channel_name, guests) do
-    known = socket.assigns.channel_guests
-    delta = length(guests) - length(Map.get(known, channel_name, []))
+  def add_channel_guest(socket, channel_name, guest) do
+    guests = Map.get(socket.assigns.channel_guests, channel_name, :gb_trees.empty())
+    put_channel_guests(socket, channel_name, :gb_trees.enter(Nickname.key(guest), guest, guests))
+  end
 
-    assign(socket,
-      channel_user_counts:
-        Map.update(
-          socket.assigns.channel_user_counts,
+  @doc "A visitor stopped watching the channel: drop them from its list and its count."
+  @spec remove_channel_guest(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
+          Phoenix.LiveView.Socket.t()
+  def remove_channel_guest(socket, channel_name, guest) do
+    case Map.fetch(socket.assigns.channel_guests, channel_name) do
+      {:ok, guests} ->
+        put_channel_guests(
+          socket,
           channel_name,
-          length(guests),
-          &max(&1 + delta, 0)
-        ),
-      channel_guests: Map.put(known, channel_name, guests)
-    )
+          :gb_trees.delete_any(Nickname.key(guest), guests)
+        )
+
+      :error ->
+        socket
+    end
+  end
+
+  @doc """
+  The visitors watching `channel_name`, in name order, as a screen keeps them.
+
+  Kept as an ordered tree from each name's key to the name, so a visitor
+  arriving or leaving — hundreds of them at once on a busy channel, seen by
+  every screen in it — is one step, not the whole list sorted again.
+  """
+  @spec channel_guest_names(map(), String.t() | nil) :: [String.t()]
+  def channel_guest_names(channel_guests, channel_name) do
+    case Map.fetch(channel_guests, channel_name) do
+      {:ok, guests} -> :gb_trees.values(guests)
+      :error -> []
+    end
+  end
+
+  defp guest_set(names) do
+    Enum.reduce(names, :gb_trees.empty(), &:gb_trees.enter(Nickname.key(&1), &1, &2))
+  end
+
+  # Moves the count beside the channel by the difference and keeps the list.
+  defp put_channel_guests(socket, channel_name, guests) do
+    known = socket.assigns.channel_guests
+
+    before =
+      case Map.fetch(known, channel_name) do
+        {:ok, tree} -> :gb_trees.size(tree)
+        :error -> 0
+      end
+
+    delta = :gb_trees.size(guests) - before
+
+    if delta == 0 do
+      socket
+    else
+      assign(socket,
+        channel_user_counts:
+          Map.update(
+            socket.assigns.channel_user_counts,
+            channel_name,
+            :gb_trees.size(guests),
+            &max(&1 + delta, 0)
+          ),
+        channel_guests: Map.put(known, channel_name, guests)
+      )
+    end
   end
 
   @spec load_channel_messages_with_pagination(Phoenix.LiveView.Socket.t(), String.t()) ::
@@ -318,9 +385,11 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Channel do
     # Both filters go through `Page.filter/2`, so neither can shorten the page
     # into claiming there is nothing older. `has_more` and the cursor come from
     # what the database returned, before anything was hidden.
+    # Everyone opening the room at the same moment reads the same page: read
+    # once for all of them, then filtered for each.
     page =
-      channel_name
-      |> Queries.list_messages(limit: limit)
+      {:channel_page, channel_name, limit}
+      |> Flight.run(fn -> Queries.list_messages(channel_name, limit: limit) end)
       |> Page.filter(&(not Messages.cleared_from_conversation?(socket, channel_name, &1)))
       |> Messages.visible_channel_page(socket.assigns.session.ignore_list)
 

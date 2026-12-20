@@ -175,11 +175,6 @@
 
           <%!-- Chat area --%>
           <div class="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden">
-            <% conversation_space = SpaceReadModel.conversation_space(@session, @show_status_tab) %>
-            <% p2p_pm_session =
-              p2p_pm_session_for_active_pm(@p2p_pm_sessions, @session.active_pm) ||
-                p2p_idle_session_for_active_pm(@session) %>
-
             <%!-- Topic bar --%>
             <.topic_bar
               topic={@current_topic || ""}
@@ -266,7 +261,9 @@
                 current_nick={@visitor_nick || @session.nickname}
                 show_avatars={@session.show_avatars}
                 nick_color_fn={@nick_color_fn}
-                guests={Map.get(@channel_guests, @session.active_channel, [])}
+                guests={
+                  ChannelHelpers.channel_guest_names(@channel_guests, @session.active_channel)
+                }
               />
             </div>
 
@@ -281,9 +278,10 @@
               id={RetroHexChatWeb.ChatLive.Components.Composer.id()}
               session={@session}
               show_status_tab={@show_status_tab}
-              conversation_members={@conversation_members}
               show_emoji_picker={@show_emoji_picker}
               pm_typing_from={@pm_typing_from}
+              pm_typing_locale={@pm_typing_locale}
+              own_locale={@locale}
               edit_mode_message_id={@edit_mode_message_id}
               timestamp_format={@timestamp_format}
               timezone={@timezone}
@@ -338,17 +336,8 @@
                     )
                   }
                 />
-                <.space_conversation_entry
-                  :if={conversation_space}
-                  space_id={conversation_space.space_id}
-                  identified={@session.identified}
-                />
-                <.p2p_peer_entry
-                  :if={p2p_pm_session}
-                  peer={@session.active_pm}
-                  session={p2p_pm_session}
-                  current={true}
-                />
+                <.active_space_entry session={@session} show_status_tab={@show_status_tab} />
+                <.active_p2p_entry session={@session} p2p_pm_sessions={@p2p_pm_sessions} />
               </:actions>
             </.chat_tabs>
           </div>
@@ -1169,7 +1158,6 @@
     module={RetroHexChatWeb.ChatLive.Components.UserContextMenus}
     id={RetroHexChatWeb.ChatLive.Components.UserContextMenus.id()}
     session={@session}
-    conversation_members={@conversation_members}
     nick_color_fn={@nick_color_fn}
   />
 

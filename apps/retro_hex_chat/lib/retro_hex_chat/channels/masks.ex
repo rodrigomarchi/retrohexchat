@@ -21,13 +21,28 @@ defmodule RetroHexChat.Channels.Masks do
     nick_pattern != "" and wildcard_match?(nick_pattern, nickname)
   end
 
+  # `*` is any run of characters, `?` any one, everything else itself, ASCII
+  # letters in either case; the whole value must match. Asked for every ban
+  # and exception on every join, so it walks the two strings rather than
+  # compiling a pattern each time.
   defp wildcard_match?(pattern, value) do
-    regex =
-      pattern
-      |> Regex.escape()
-      |> String.replace("\\*", ".*")
-      |> String.replace("\\?", ".")
-
-    Regex.match?(Regex.compile!("^#{regex}$", "i"), value)
+    glob(String.downcase(pattern, :ascii), String.downcase(value, :ascii), nil)
   end
+
+  # `star` holds where to resume after the last `*`: the pattern after it, and
+  # the value one character further on than it was last tried.
+  defp glob(<<?*, pattern::binary>>, value, _star), do: glob(pattern, value, {pattern, value})
+
+  defp glob(<<?\?, pattern::binary>>, <<_char::utf8, value::binary>>, star),
+    do: glob(pattern, value, star)
+
+  defp glob(<<char::utf8, pattern::binary>>, <<char::utf8, value::binary>>, star),
+    do: glob(pattern, value, star)
+
+  defp glob(<<>>, <<>>, _star), do: true
+
+  defp glob(_pattern, _value, {after_star, <<_char::utf8, rest::binary>>}),
+    do: glob(after_star, rest, {after_star, rest})
+
+  defp glob(_pattern, _value, _star), do: false
 end

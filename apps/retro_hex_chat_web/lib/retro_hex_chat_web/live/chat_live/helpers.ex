@@ -79,7 +79,6 @@ defmodule RetroHexChatWeb.ChatLive.Helpers do
   defdelegate safe_track_user(topic, nickname, extra_meta), to: __MODULE__.Presence
   defdelegate safe_untrack_user(topic, nickname), to: __MODULE__.Presence
   defdelegate safe_update_away(topic, nickname, away, message), to: __MODULE__.Presence
-  defdelegate safe_update_activity(topic, nickname), to: __MODULE__.Presence
   defdelegate safe_update_bio(topic, nickname, bio), to: __MODULE__.Presence
   defdelegate reset_activity(socket), to: __MODULE__.Presence
 

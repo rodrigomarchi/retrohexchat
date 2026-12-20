@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:223
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:216
 #, elixir-autogen, elixir-format
 msgid "  %{id} | %{title} | %{channel} | %{url}"
 msgstr "%{id} %{title} %{channel} %{url} (英语)."
@@ -63,14 +63,14 @@ msgstr ""
 msgid "%{rank}. %{name}: %{points}pts"
 msgstr "%{rank}. %{name}:%{points}分"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:638
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:670
 #: lib/retro_hex_chat/bots/capabilities/rss/feed_parser.ex:123
 #: lib/retro_hex_chat/bots/capabilities/rss/feed_parser.ex:151
 #, elixir-autogen, elixir-format
 msgid "(no title)"
 msgstr "(无标题)"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:225
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:218
 #, elixir-autogen, elixir-format
 msgid "(untitled)"
 msgstr "(无标题)"
@@ -115,7 +115,7 @@ msgstr "活动的定时任务:"
 msgid "Add a scheduled message"
 msgstr "添加定时消息"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:196
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:189
 #, elixir-autogen, elixir-format
 msgid "Add an RSS feed"
 msgstr "添加一个 RSS 订阅源"
@@ -145,7 +145,7 @@ msgstr "阿尔及利亚"
 msgid "Alias for roll"
 msgstr "roll 的别名"
 
-#: lib/retro_hex_chat/bots/server.ex:168
+#: lib/retro_hex_chat/bots/server.ex:178
 #, elixir-autogen, elixir-format
 msgid "Already in channel"
 msgstr "已经在频道中"
@@ -235,7 +235,7 @@ msgstr "蓝色外星人"
 msgid "Bot destroyed"
 msgstr "机器人已销毁"
 
-#: lib/retro_hex_chat/bots/server.ex:1024
+#: lib/retro_hex_chat/bots/server.ex:1035
 #, elixir-autogen, elixir-format
 msgid "Bot leaving"
 msgstr "机器人离开"
@@ -355,18 +355,18 @@ msgstr "错误:最多允许 %{max} 个面。"
 msgid "Famous for rings"
 msgstr "以戒指闻名"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:255
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:248
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' added: %{url} → %{channel}"
 msgstr "Feed '%{id}' 添加: %{url} → %{channel}"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:274
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:287
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:268
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:281
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' not found."
 msgstr "找不到 订阅源 '%{id}' 。"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:272
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:266
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' removed."
 msgstr "Feed '%{id}' 已删除 。"
@@ -381,7 +381,7 @@ msgstr "最终得分:%{ranked}"
 msgid "Finnish"
 msgstr "芬兰语"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:199
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:192
 #, elixir-autogen, elixir-format
 msgid "Force check a feed now"
 msgstr "强制检查 订阅源 现在"
@@ -436,7 +436,7 @@ msgstr "古腾堡"
 msgid "HBO"
 msgstr "HBO"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:498
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:525
 #, elixir-autogen, elixir-format
 msgid "HTTP %{status}"
 msgstr "HTTP %{status}"
@@ -628,7 +628,7 @@ msgstr "灯塔"
 msgid "Linus Torvalds"
 msgstr "莱纳斯·托瓦尔兹"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:197
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:190
 #, elixir-autogen, elixir-format
 msgid "List RSS feeds"
 msgstr "列表 RSS 订阅源"
@@ -658,7 +658,7 @@ msgstr "马里亚纳海沟"
 msgid "Mars"
 msgstr "火星"
 
-#: lib/retro_hex_chat/bots/feeds.ex:148
+#: lib/retro_hex_chat/bots/feeds.ex:149
 #, elixir-autogen, elixir-format
 msgid "Maximum %{max} feeds reached."
 msgstr "达到最大%{max} 订阅源."
@@ -698,7 +698,7 @@ msgstr "我的世界"
 msgid "Minimum interval is %{minutes} minutes."
 msgstr "最小间隔为 %{minutes} 分钟。"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:237
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:230
 #, elixir-autogen, elixir-format
 msgid "Missing channel. Usage: rss add <url> <#channel>"
 msgstr "缺少频道。用法:rss add <url> <#channel>"
@@ -758,7 +758,7 @@ msgstr "尼罗河"
 msgid "Nintendo"
 msgstr "任天堂"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:220
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:213
 #, elixir-autogen, elixir-format
 msgid "No RSS feeds configured."
 msgstr "没有配置 RSS 订阅源 。"
@@ -799,7 +799,7 @@ msgstr "不是悉尼"
 msgid "Not Toronto"
 msgstr "不是多伦多"
 
-#: lib/retro_hex_chat/bots/server.ex:188
+#: lib/retro_hex_chat/bots/server.ex:198
 #, elixir-autogen, elixir-format
 msgid "Not in channel"
 msgstr "不在频道中"
@@ -895,12 +895,12 @@ msgstr "RDJ"
 msgid "ROY G BIV"
 msgstr "ROY G BIV"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:221
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:214
 #, elixir-autogen, elixir-format
 msgid "RSS Feeds:"
 msgstr "RSS 订阅源: (英语)."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:34
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:35
 #, elixir-autogen, elixir-format
 msgid "RSS feed reader that posts updates to channels"
 msgstr "RSS 订阅源 读取器将更新发布到频道"
@@ -920,7 +920,7 @@ msgstr "红药丸"
 msgid "Remove a schedule"
 msgstr "移除计划"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:198
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:191
 #, elixir-autogen, elixir-format
 msgid "Remove an RSS feed"
 msgstr "删除 RSS 订阅源"
@@ -1168,7 +1168,7 @@ msgstr "未知类别“%{category}”。可用类别：%{categories}"
 msgid "Unknown feed format (expected RSS 2.0 or Atom)"
 msgstr "未知的 订阅源 格式( 预期为 RSS 2.0 或 Atom)"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:238
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:231
 #, elixir-autogen, elixir-format
 msgid "Usage: rss add <url> <#channel>"
 msgstr "用法：rss add <url> <#channel>"
@@ -1714,22 +1714,22 @@ msgstr "[昵称]"
 msgid "~3 x 10^5 km/s"
 msgstr "~3 x 10^5公里/s"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:305
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:299
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' checked. Nothing new."
 msgstr "订阅源 '%{id}' 确认. 没什么新鲜事"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:293
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:287
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' posts to %{channel}. Ask there to check it."
 msgstr "订阅源'%{id}'帖子到%{channel}. 问那里看."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:692
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:724
 #, elixir-autogen, elixir-format
 msgid "RSS"
 msgstr "RSS"
 
-#: lib/retro_hex_chat/bots/feeds.ex:118
+#: lib/retro_hex_chat/bots/feeds.ex:119
 #, elixir-autogen, elixir-format
 msgid "Refusing %{url}: %{reason}"
 msgstr "拒绝 %{url}：%{reason}"
@@ -1739,7 +1739,7 @@ msgstr "拒绝 %{url}：%{reason}"
 msgid "Repeat window must be a non-negative number of seconds"
 msgstr "重复窗口必须是非负的秒数"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:162
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:155
 #, elixir-autogen, elixir-format
 msgid "Only server administrators can manage feeds."
 msgstr "只有服务器管理员可以管理订阅源。"
@@ -1749,12 +1749,12 @@ msgstr "只有服务器管理员可以管理订阅源。"
 msgid "Only server administrators can manage schedules."
 msgstr "只有服务器管理员可以管理定时任务。"
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:71
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:72
 #, elixir-autogen, elixir-format
 msgid "redirect without location"
 msgstr "重定向缺少目标地址"
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:68
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:69
 #, elixir-autogen, elixir-format
 msgid "too many redirects"
 msgstr "重定向次数过多"
@@ -1814,17 +1814,17 @@ msgstr "控制方式及如何开始"
 msgid "Announces Retro Games matches and arcade games as they start, rankings and the weekly challenge"
 msgstr "在复古游戏比赛和街机游戏开始时发布公告，并播报排行榜和每周挑战"
 
-#: lib/retro_hex_chat/bots/feeds.ex:138
+#: lib/retro_hex_chat/bots/feeds.ex:139
 #, elixir-autogen, elixir-format
 msgid "%{bot} has not joined %{channel}. Add %{channel} to the bot first."
 msgstr "%{bot} 尚未加入 %{channel}。请先将 %{channel} 添加到该机器人。"
 
-#: lib/retro_hex_chat/bots/feeds.ex:124
+#: lib/retro_hex_chat/bots/feeds.ex:125
 #, elixir-autogen, elixir-format
 msgid "Write the channel name after the #."
 msgstr "请在 # 后面写上频道名称。"
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:84
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:85
 #, elixir-autogen, elixir-format
 msgid "This feed is too large."
 msgstr "这个订阅源太大了."

@@ -436,8 +436,17 @@ defmodule RetroHexChat.GroupCall do
   end
 
   @spec get_summary(String.t()) :: {:ok, map()} | {:error, :not_found}
-  def get_summary(token) do
-    case RoomServer.summary(token) do
+  def get_summary(token), do: summary_or_rows(RoomServer.summary(token), token)
+
+  @doc """
+  The summary every reader of the channel needs — who is in, who waits, which
+  tracks flow — without the stats only the call's own panel reads.
+  """
+  @spec get_channel_summary(String.t()) :: {:ok, map()} | {:error, :not_found}
+  def get_channel_summary(token), do: summary_or_rows(RoomServer.channel_summary(token), token)
+
+  defp summary_or_rows(answer, token) do
+    case answer do
       {:ok, _summary} = ok ->
         ok
 
@@ -490,6 +499,10 @@ defmodule RetroHexChat.GroupCall do
 
   @spec active_room_for_channel(String.t()) :: Room.t() | nil
   defdelegate active_room_for_channel(channel_name), to: Queries, as: :get_active_room_for_channel
+
+  @doc "The live room of each of these channels, in one query."
+  @spec active_rooms_for_channels([String.t()]) :: %{String.t() => Room.t()}
+  defdelegate active_rooms_for_channels(channel_names), to: Queries
 
   @spec active_room_exists?(String.t()) :: boolean()
   defdelegate active_room_exists?(channel_name), to: Queries

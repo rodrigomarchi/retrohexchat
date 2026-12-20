@@ -125,95 +125,180 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
         away_count: 0,
         muted_count: 0,
         guests: [],
+        guest_count: 0,
         guest_locales: %{},
+        rendered_rows: [],
+        row_memo: %{},
+        row_context: nil,
         call_nicks: MapSet.new(),
         playing: %{},
         show_avatars: true,
         nick_color_fn: fn _nick -> nil end
       )
 
-    {:ok, Enum.reduce(@role_sections, socket, &stream_role_section(&2, &1, []))}
+    socket = Enum.reduce(@role_sections, socket, &stream_role_section(&2, &1, []))
+    {:ok, stream(socket, :guest_rows, [], dom_id: &guest_dom_id/1)}
   end
 
+  # Every way the list changes ends in `sync_rows/1`: the rows are worked out
+  # from the members and the markers around them, and only the rows that
+  # differ from the ones on screen are streamed. One person joining a busy
+  # room sends that person's row, not every row.
   @impl true
   @spec update(map(), Phoenix.LiveView.Socket.t()) :: {:ok, Phoenix.LiveView.Socket.t()}
   def update(%{action: {:reset, users}} = assigns, socket) do
-    users = sort_users(users)
-
-    {:ok,
-     socket
-     |> assign_context(assigns)
-     |> assign_roster(users)
-     |> reset_role_streams(users)}
+    {:ok, socket |> assign_context(assigns) |> put_users(users)}
   end
 
   def update(%{action: {:upsert, user}} = assigns, socket) do
-    users =
-      socket.assigns.users
-      |> upsert_user(user)
-      |> sort_users()
-
-    {:ok,
-     socket
-     |> assign_context(assigns)
-     |> assign_roster(users)
-     |> reset_role_streams(users)}
+    users = upsert_user(socket.assigns.users, keyed(user))
+    {:ok, socket |> assign_context(assigns) |> put_sorted_users(users)}
   end
 
   def update(%{action: {:remove, nick}} = assigns, socket) do
-    users = Enum.reject(socket.assigns.users, &Nickname.equal?(&1.nickname, nick))
-
-    {:ok,
-     socket
-     |> assign_context(assigns)
-     |> assign_roster(users)
-     |> reset_role_streams(users)}
+    key = Nickname.key(nick)
+    users = Enum.reject(socket.assigns.users, &(&1.nick_key == key))
+    {:ok, socket |> assign_context(assigns) |> put_sorted_users(users)}
   end
 
   # Who is in the channel's conference, from the summary the chat already keeps
-  # for the badge and the card. Re-streaming rather than reading it per row on
-  # render: these are stream items, and a stream item is drawn when it is
-  # inserted, not when an assign around it changes.
+  # for the badge and the card.
   def update(%{action: {:in_call, nicks}} = assigns, socket) do
     wanted = MapSet.new(nicks, &Nickname.key/1)
-
-    if wanted == socket.assigns.call_nicks do
-      {:ok, assign_context(socket, assigns)}
-    else
-      socket = assign_context(socket, Map.put(assigns, :call_nicks, wanted))
-      {:ok, reset_role_streams(socket, socket.assigns.users)}
-    end
+    {:ok, socket |> assign_context(Map.put(assigns, :call_nicks, wanted)) |> sync_rows()}
   end
 
   # Who is playing what, from presence. A match starting anywhere on the server
-  # arrives here, so the rows are re-streamed only when somebody in this list
-  # started or stopped one.
+  # arrives here; only a row whose marker changed is streamed again.
   def update(%{action: {:playing, games_by_key}} = assigns, socket) do
-    members = MapSet.new(socket.assigns.users, &Nickname.key(&1.nickname))
-
-    visible = fn games ->
-      Map.filter(games, fn {key, _game} -> MapSet.member?(members, key) end)
-    end
-
-    changed? = visible.(games_by_key) != visible.(socket.assigns.playing)
-    socket = assign_context(socket, Map.put(assigns, :playing, games_by_key))
-
-    if changed?,
-      do: {:ok, reset_role_streams(socket, socket.assigns.users)},
-      else: {:ok, socket}
+    {:ok, socket |> assign_context(Map.put(assigns, :playing, games_by_key)) |> sync_rows()}
   end
 
-  # The rows are a stream, and a stream does not restyle what nobody re-inserts:
-  # turning the portraits off has to re-stream the list, or the faces stay on
-  # screen until the next channel switch.
+  # Portraits, colours and the viewer's own nick are drawn into each row, so a
+  # change to any of them restyles the rows it touches.
   def update(assigns, socket) do
-    before = socket.assigns.show_avatars
-    socket = assign_context(socket, assigns)
+    {:ok, socket |> assign_context(assigns) |> sync_rows()}
+  end
 
-    if socket.assigns.show_avatars == before do
-      {:ok, socket}
-    else
-      {:ok, reset_role_streams(socket, socket.assigns.users)}
+  # A list handed over whole: each member's key is worked out once, here, and
+  # carried on the member from then on.
+  defp put_users(socket, users) do
+    put_sorted_users(socket, users |> Enum.map(&keyed/1) |> sort_users())
+  end
+
+  defp put_sorted_users(socket, users) do
+    socket
+    |> assign_roster(users)
+    |> sync_rows()
+  end
+
+  defp keyed(user), do: Map.put(user, :nick_key, Nickname.key(user.nickname))
+
+  # The rows on screen are the first `@max_rendered` members in roster order,
+  # each grouped under its role and carrying exactly what its line draws.
+  defp sync_rows(socket) do
+    socket = put_row_memo(socket)
+    rows = socket.assigns.rendered_rows_next
+    shown = socket.assigns.rendered_rows
+
+    cond do
+      rows == shown ->
+        socket
+
+      shown == [] or disjoint?(rows, shown) ->
+        socket |> reset_role_streams(rows) |> assign(rendered_rows: rows)
+
+      true ->
+        socket |> stream_row_changes(shown, rows) |> assign(rendered_rows: rows)
+    end
+  end
+
+  # Each member's row is kept, by the member, for as long as what every row
+  # draws from — the reader's own nick, who is in the call, who is playing,
+  # the colours, the portraits — stays the same: a member arriving builds one
+  # row, not the whole list's.
+  defp put_row_memo(socket) do
+    assigns = socket.assigns
+
+    context =
+      {assigns.current_nick, assigns.call_nicks, assigns.playing, assigns.nick_color_fn,
+       assigns.show_avatars}
+
+    memo = if context == assigns.row_context, do: assigns.row_memo, else: %{}
+    current_key = if is_binary(assigns.current_nick), do: Nickname.key(assigns.current_nick)
+
+    rows =
+      assigns.users
+      |> Enum.take(@max_rendered)
+      |> Enum.map(fn user ->
+        {user, Map.get_lazy(memo, user, fn -> row(user, assigns, current_key) end)}
+      end)
+
+    assign(socket,
+      row_memo: Map.new(rows),
+      row_context: context,
+      rendered_rows_next: Enum.map(rows, &elem(&1, 1))
+    )
+  end
+
+  defp row(user, assigns, current_key) do
+    key = user.nick_key
+
+    %{
+      id: "nick-" <> key,
+      section: Role.key(Map.get(user, :role, :regular)),
+      nickname: user.nickname,
+      role: Map.get(user, :role, :normal),
+      status: row_status(user),
+      muted: Map.get(user, :muted, false),
+      current: key == current_key,
+      in_call: MapSet.member?(assigns.call_nicks, key),
+      playing_game: Map.get(assigns.playing, key),
+      nick_color: assigns.nick_color_fn.(user.nickname),
+      avatar: assigns.show_avatars && Map.get(user, :avatar),
+      locale: Map.get(user, :locale)
+    }
+  end
+
+  defp disjoint?(rows, shown) do
+    ids = MapSet.new(shown, & &1.id)
+    not Enum.any?(rows, &MapSet.member?(ids, &1.id))
+  end
+
+  # Rows that left (or moved to another role) are deleted first; then the new
+  # and moved rows are inserted at their place in their section, in order, and
+  # a row that only changed is replaced where it stands.
+  defp stream_row_changes(socket, shown, rows) do
+    before = Map.new(shown, &{&1.id, &1})
+    now = Map.new(rows, &{&1.id, &1})
+
+    socket =
+      Enum.reduce(shown, socket, fn old, acc ->
+        case Map.get(now, old.id) do
+          %{section: section} when section == old.section ->
+            acc
+
+          _gone_or_moved ->
+            stream_delete_by_dom_id(acc, section_stream(old.section), old.id)
+        end
+      end)
+
+    rows
+    |> Enum.group_by(& &1.section)
+    |> Enum.reduce(socket, fn {section, section_rows}, acc ->
+      section_rows
+      |> Enum.with_index()
+      |> Enum.reduce(acc, &stream_row(&2, &1, section, before))
+    end)
+  end
+
+  # A row unchanged is left alone; changed in its section, replaced where it
+  # stands; new or come from another section, inserted at its place.
+  defp stream_row(socket, {row, at}, section, before) do
+    case Map.get(before, row.id) do
+      ^row -> socket
+      %{section: ^section} -> stream_insert(socket, section_stream(section), row)
+      _new_or_moved -> stream_insert(socket, section_stream(section), row, at: at)
     end
   end
 
@@ -274,28 +359,33 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
               phx-update="stream"
             >
               <.nicklist_item
-                :for={{dom_id, user} <- stream_rows(@streams, section.stream)}
+                :for={{dom_id, row} <- stream_rows(@streams, section.stream)}
                 id={dom_id}
-                nick={user.nickname}
-                role={Map.get(user, :role, :normal)}
-                status={row_status(user)}
-                muted={Map.get(user, :muted, false)}
-                current={Nickname.equal?(user.nickname, @current_nick)}
-                in_call={MapSet.member?(@call_nicks, Nickname.key(user.nickname))}
-                playing_game={Map.get(@playing, Nickname.key(user.nickname))}
-                nick_color={@nick_color_fn.(user.nickname)}
-                avatar={@show_avatars && Map.get(user, :avatar)}
-                locale={Map.get(user, :locale)}
-                data-nick={user.nickname}
+                nick={row.nickname}
+                role={row.role}
+                status={row.status}
+                muted={row.muted}
+                current={row.current}
+                in_call={row.in_call}
+                playing_game={row.playing_game}
+                nick_color={row.nick_color}
+                avatar={row.avatar}
+                locale={row.locale}
+                data-nick={row.nickname}
               />
             </div>
           </.nicklist_section>
           <.list_count_strip shown={min(@total, @max_rendered)} total={@total} />
           <.nicklist_guests
             :if={@variant == "channel"}
-            guests={@guests}
-            locales={@guest_locales}
+            rows={@streams.guest_rows}
+            count={@guest_count}
             current={@current_nick}
+          />
+          <.list_count_strip
+            :if={@variant == "channel"}
+            shown={min(@guest_count, @max_rendered)}
+            total={@guest_count}
           />
         </.nicklist_body>
       </.nicklist_sidebar>
@@ -303,16 +393,11 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
     """
   end
 
-  @spec row_dom_id(map()) :: String.t()
-  defp row_dom_id(user), do: dom_id(user.nickname)
-
   # What the parent sent, else what was there; the two derived keys are worked
   # out against what was there before.
   defp assign_context(socket, assigns) do
-    derived = %{
-      guest_locales: guest_locales(assigns, socket),
-      call_nicks: normalize_call_nicks(assigns, socket)
-    }
+    socket = sync_guests(socket, assigns)
+    derived = %{call_nicks: normalize_call_nicks(assigns, socket)}
 
     known =
       DialogIsland.known(socket, assigns, [
@@ -323,24 +408,62 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
         :current_modes,
         :current_nick,
         :nick_color_fn,
-        :show_avatars,
-        :guests
+        :show_avatars
       ])
 
     assign(socket, Map.merge(known, derived))
   end
 
-  # A visitor's flag is asked of the guest registry when the list of guests
-  # changes, not on every update the user list gets.
-  defp guest_locales(assigns, socket) do
-    case Map.get(assigns, :guests) do
-      guests when is_list(guests) and guests != socket.assigns.guests ->
-        NickLocales.for_nicks(guests)
+  # The visitors arrive one at a time and the rows follow them: only the guest
+  # names that came or went are streamed, and only a newcomer's flag is asked
+  # of the guest registry. A room switch is a new list, drawn whole. Like the
+  # members, at most `@max_rendered` of them are rows — the first in name
+  # order — and the count says how many there are.
+  defp sync_guests(socket, %{guests: all}) when is_list(all) do
+    socket = assign(socket, guest_count: length(all))
+    guests = Enum.take(all, @max_rendered)
+    known = socket.assigns.guests
 
-      _unchanged ->
+    if guests == known do
+      socket
+    else
+      before = MapSet.new(known)
+      now = MapSet.new(guests)
+      arrived = Enum.reject(guests, &MapSet.member?(before, &1))
+      left = Enum.reject(known, &MapSet.member?(now, &1))
+
+      locales =
         socket.assigns.guest_locales
+        |> Map.drop(left)
+        |> Map.merge(NickLocales.for_nicks(arrived))
+
+      socket = assign(socket, guests: guests, guest_locales: locales)
+
+      if known == [] or MapSet.disjoint?(before, now),
+        do: stream(socket, :guest_rows, Enum.map(guests, &guest_row(&1, locales)), reset: true),
+        else: stream_guest_changes(socket, guests, arrived, left, locales)
     end
   end
+
+  defp sync_guests(socket, _assigns), do: socket
+
+  defp stream_guest_changes(socket, guests, arrived, left, locales) do
+    socket =
+      Enum.reduce(left, socket, &stream_delete_by_dom_id(&2, :guest_rows, guest_dom_id(&1)))
+
+    at = guests |> Enum.with_index() |> Map.new()
+
+    arrived
+    |> Enum.sort_by(&Map.fetch!(at, &1))
+    |> Enum.reduce(socket, fn guest, acc ->
+      stream_insert(acc, :guest_rows, guest_row(guest, locales), at: Map.fetch!(at, guest))
+    end)
+  end
+
+  defp guest_row(guest, locales), do: %{nickname: guest, locale: Map.get(locales, guest)}
+
+  defp guest_dom_id(%{nickname: guest}), do: guest_dom_id(guest)
+  defp guest_dom_id(guest) when is_binary(guest), do: "guest-" <> Nickname.key(guest)
 
   # Normalised on the way in, once. The summary spells a nickname the way its
   # owner typed it and the rows are keyed by the downcased form; matching them
@@ -390,19 +513,20 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
     end
   end
 
-  defp reset_role_streams(socket, users) do
-    visible_groups =
-      users
-      |> Enum.take(@max_rendered)
-      |> Enum.group_by(&Role.key(Map.get(&1, :role, :regular)))
+  defp reset_role_streams(socket, rows) do
+    by_section = Enum.group_by(rows, & &1.section)
 
     Enum.reduce(@role_sections, socket, fn section, acc ->
-      stream_role_section(acc, section, Map.get(visible_groups, section.key, []), reset: true)
+      stream_role_section(acc, section, Map.get(by_section, section.key, []), reset: true)
     end)
   end
 
-  defp stream_role_section(socket, section, users, opts \\ []) do
-    stream(socket, section.stream, users, Keyword.merge([dom_id: &row_dom_id/1], opts))
+  defp stream_role_section(socket, section, rows, opts \\ []) do
+    stream(socket, section.stream, rows, Keyword.merge([dom_id: & &1.id], opts))
+  end
+
+  defp section_stream(key) do
+    Enum.find_value(@role_sections, fn section -> section.key == key && section.stream end)
   end
 
   defp section_counts(users) do
@@ -413,21 +537,21 @@ defmodule RetroHexChatWeb.ChatLive.Components.Nicklist do
 
   defp stream_rows(streams, stream_name), do: Map.get(streams, stream_name, [])
 
+  # The member's place in the order, among members already in it: by rank,
+  # then name, as `sort_users/1` puts them.
   defp upsert_user(users, user) do
-    users
-    |> Enum.reject(&Nickname.equal?(&1.nickname, user.nickname))
-    |> then(&[user | &1])
+    others = Enum.reject(users, &(&1.nick_key == user.nick_key))
+    {before, rest} = Enum.split_while(others, &(sort_key(&1) <= sort_key(user)))
+    before ++ [user | rest]
   end
 
   # The roster ranks its members — by role in a channel, by who the conversation
   # is with in a private one — and a single-row upsert has to land in the same
   # order the full load produced.
-  defp sort_users(users) do
-    Enum.sort_by(users, fn user ->
-      {Map.get(user, :rank) || role_rank(Map.get(user, :role, :regular)),
-       Nickname.key(user.nickname)}
-    end)
-  end
+  defp sort_users(users), do: Enum.sort_by(users, &sort_key/1)
+
+  defp sort_key(user),
+    do: {Map.get(user, :rank) || role_rank(Map.get(user, :role, :regular)), user.nick_key}
 
   defp role_rank(:owner), do: 0
   defp role_rank(:operator), do: 1

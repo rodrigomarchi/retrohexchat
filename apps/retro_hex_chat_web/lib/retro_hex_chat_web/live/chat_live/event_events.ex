@@ -20,6 +20,7 @@ defmodule RetroHexChatWeb.ChatLive.EventEvents do
   use Gettext, backend: RetroHexChatWeb.Gettext
 
   alias RetroHexChat.Channels.ScheduledEvents
+  alias RetroHexChat.Chat.MessageFacts
   alias RetroHexChat.Chat.Queries
   alias RetroHexChat.Topics
   alias RetroHexChatWeb.ChatLive.Components.EventsDialog
@@ -50,8 +51,10 @@ defmodule RetroHexChatWeb.ChatLive.EventEvents do
 
   @spec handle_info(term(), Phoenix.LiveView.Socket.t()) ::
           {:halt, Phoenix.LiveView.Socket.t()} | {:cont, Phoenix.LiveView.Socket.t()}
-  def handle_info({:event_rsvp_changed, event_id}, socket) do
-    {:halt, socket |> refresh_card(event_id) |> refresh_window()}
+  # The announcement's row travels with the news, read once where it was
+  # broadcast; each reader redraws it without asking.
+  def handle_info({:event_rsvp_changed, _event_id, row}, socket) do
+    {:halt, socket |> redraw(row) |> refresh_window()}
   end
 
   def handle_info(_message, socket), do: {:cont, socket}
@@ -107,6 +110,24 @@ defmodule RetroHexChatWeb.ChatLive.EventEvents do
     end
   end
 
+  defp announcement_row(%{announcement_message_id: id}) when is_integer(id),
+    do: :message |> MessageFacts.rows([id]) |> List.first()
+
+  defp announcement_row(_event), do: nil
+
+  defp redraw(socket, nil), do: socket
+
+  defp redraw(socket, %{message: message} = row) do
+    item =
+      message
+      |> StreamItem.from_message()
+      |> StreamItem.put_reactions(row.reactions)
+      |> StreamItem.put_reply_count(row.reply_count)
+      |> Map.put(:facts, row.facts)
+
+    MessageViewport.insert_if_present(socket, item)
+  end
+
   @spec answer(Phoenix.LiveView.Socket.t(), term(), :attend | :unattend) ::
           Phoenix.LiveView.Socket.t()
   defp answer(socket, raw_id, action) do
@@ -135,10 +156,11 @@ defmodule RetroHexChatWeb.ChatLive.EventEvents do
         :ok
 
       event ->
-        Phoenix.PubSub.broadcast(
+        Phoenix.PubSub.broadcast_from(
           @pubsub,
+          self(),
           Topics.channel(event.channel_name),
-          {:event_rsvp_changed, event_id}
+          {:event_rsvp_changed, event_id, announcement_row(event)}
         )
     end
   end

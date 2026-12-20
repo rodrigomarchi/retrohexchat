@@ -37,6 +37,19 @@ defmodule RetroHexChatWeb.App.GroupCallSummary do
   def fetch(_channel_name), do: nil
 
   @doc """
+  `fetch/1` for several channels at once: one query finds which have a call,
+  and only those are asked for their summary.
+  """
+  @spec fetch_many([String.t()]) :: %{String.t() => map() | nil}
+  def fetch_many(channel_names) do
+    rooms = GroupCall.active_rooms_for_channels(channel_names)
+
+    Map.new(channel_names, fn name ->
+      {name, rooms |> Map.get(name) |> then(&(&1 && summary_for(&1)))}
+    end)
+  end
+
+  @doc """
   The shape every reader of a channel call walks, whatever the source spelled.
 
   `nil` becomes the shape of a room that exists with nobody in it rather than
@@ -68,6 +81,7 @@ defmodule RetroHexChatWeb.App.GroupCallSummary do
       tracks: GroupCallShape.normalize_tracks(GroupCallShape.value(summary, :tracks)),
       server_stats:
         GroupCallShape.normalize_server_stats(GroupCallShape.value(summary, :server_stats)),
+      nick_locales: GroupCallShape.value(summary, :nick_locales) || %{},
       participant_quality:
         GroupCallShape.value(summary, :participant_quality) ||
           GroupCallShape.empty_participant_quality()
@@ -89,7 +103,10 @@ defmodule RetroHexChatWeb.App.GroupCallSummary do
   @spec put_nick_locales(map(), map() | nil) :: map()
   def put_nick_locales(holder, known \\ nil) when is_map(holder) do
     nicks = roster_nicks(holder)
-    known = Map.take(known || Map.get(holder, :nick_locales) || %{}, nicks)
+    # What the summary brought (`RoomPayload.channel_summary/1`) and what the
+    # caller already held both count as known.
+    given = Map.get(holder, :nick_locales) || %{}
+    known = Map.take(Map.merge(given, known || %{}), nicks)
 
     locales =
       case Enum.reject(nicks, &Map.has_key?(known, &1)) do
@@ -112,8 +129,10 @@ defmodule RetroHexChatWeb.App.GroupCallSummary do
     |> Enum.uniq()
   end
 
+  # The chat's badge, the antechamber and a rejoin read who is in the room;
+  # the stats panel fetches the full summary itself.
   defp summary_for(room) do
-    case GroupCall.get_summary(room.token) do
+    case GroupCall.get_channel_summary(room.token) do
       {:ok, summary} -> summary
       {:error, _reason} -> row_only_summary(room)
     end

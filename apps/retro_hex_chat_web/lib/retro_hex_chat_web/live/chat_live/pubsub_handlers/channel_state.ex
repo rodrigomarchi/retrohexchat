@@ -18,7 +18,6 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     ]
 
   alias RetroHexChat.Channels.Categories
-  alias RetroHexChat.Channels.Server
   alias RetroHexChat.Chat.Roster
   alias RetroHexChatWeb.ChatLive.Components.ChannelCentralDialog
   alias RetroHexChatWeb.ChatLive.Components.KickQueueDialog
@@ -54,7 +53,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     socket =
       socket
       |> maybe_update_current_modes(payload)
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
       |> system_event(msg)
 
     {:halt, socket}
@@ -117,7 +116,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
 
     {:halt,
      socket
-     |> maybe_refresh_cc(channel)
+     |> ChannelCentralDialog.refresh(channel)
      |> system_event(msg)}
   end
 
@@ -127,7 +126,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
 
     {:halt,
      socket
-     |> maybe_refresh_cc(channel)
+     |> ChannelCentralDialog.refresh(channel)
      |> system_event(msg)}
   end
 
@@ -139,7 +138,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
       ) do
     socket =
       socket
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
       |> system_event(
         dgettext("chat", "%{operator} added ban exception for %{nickname} in %{channel}",
           operator: op,
@@ -157,7 +156,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
       ) do
     socket =
       socket
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
       |> system_event(
         dgettext("chat", "%{operator} removed ban exception for %{nickname} in %{channel}",
           operator: op,
@@ -175,7 +174,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
       ) do
     socket =
       socket
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
       |> system_event(
         dgettext("chat", "%{operator} added invite exception for %{nickname} in %{channel}",
           operator: op,
@@ -193,7 +192,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
       ) do
     socket =
       socket
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
       |> system_event(
         dgettext("chat", "%{operator} removed invite exception for %{nickname} in %{channel}",
           operator: op,
@@ -250,7 +249,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     socket =
       socket
       |> assign(channel_locales: Map.put(socket.assigns.channel_locales, channel, locale))
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
 
     case locale_changed_message(payload) do
       nil -> {:halt, socket}
@@ -266,7 +265,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     socket =
       socket
       |> assign(channel_categories: Map.put(socket.assigns.channel_categories, channel, category))
-      |> maybe_refresh_cc(channel)
+      |> ChannelCentralDialog.refresh(channel)
 
     case category_changed_message(payload) do
       nil -> {:halt, socket}
@@ -289,7 +288,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
 
     {:halt,
      socket
-     |> maybe_refresh_cc(channel)
+     |> ChannelCentralDialog.refresh(channel)
      |> system_event(msg)}
   end
 
@@ -425,7 +424,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     socket =
       socket
       |> GroupCallReadModel.mark_active(channel, Map.get(payload, :summary))
-      |> ShareCards.refresh()
+      |> ShareCards.refresh(ShareCards.scope(["call"], payload))
       |> maybe_group_call_system_event(
         channel,
         dgettext("group_call", "Conference started in %{channel}.", channel: channel)
@@ -440,7 +439,7 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     {:halt,
      socket
      |> GroupCallReadModel.mark_active(channel, Map.get(payload, :summary))
-     |> ShareCards.refresh()}
+     |> ShareCards.refresh(ShareCards.scope(["call"], payload))}
   end
 
   def handle_info({:group_call_moderation, %{channel: channel} = payload}, socket) do
@@ -454,11 +453,11 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     {:halt, socket}
   end
 
-  def handle_info({:group_call_ended, %{channel: channel}}, socket) do
+  def handle_info({:group_call_ended, %{channel: channel} = payload}, socket) do
     socket =
       socket
       |> GroupCallReadModel.mark_inactive(channel)
-      |> ShareCards.refresh()
+      |> ShareCards.refresh(ShareCards.scope(["call"], payload))
       |> maybe_group_call_system_event(
         channel,
         dgettext("group_call", "Conference ended in %{channel}.", channel: channel)
@@ -471,8 +470,8 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
 
   # Somebody took the seat a card in this channel offered, or it expired: the
   # card says "Taken" or "Over" now, for everybody reading the channel.
-  def handle_info({:share_cards_changed, _channel}, socket),
-    do: {:halt, ShareCards.refresh(socket)}
+  def handle_info({:share_cards_changed, _channel, ref}, socket),
+    do: {:halt, ShareCards.refresh(socket, %{kinds: ["play"], key: ref})}
 
   # ── Catch-all: pass unhandled to next hook ────────────────
 
@@ -719,24 +718,12 @@ defmodule RetroHexChatWeb.ChatLive.PubsubHandlers.ChannelState do
     end)
   end
 
-  defp maybe_update_current_modes(socket, payload) do
-    channel = Map.get(payload, :channel)
-
-    if channel && channel == socket.assigns.session.active_channel do
-      case Server.get_state(channel) do
-        {:ok, state} -> assign(socket, current_modes: state.modes)
-        {:error, _} -> socket
-      end
-    else
-      socket
-    end
-  end
-
-  # Channel Central is a stateful island that self-guards on the open channel;
-  # blindly drive its refresh and let it no-op when closed or on another channel.
-  defp maybe_refresh_cc(socket, channel) do
-    send_update(ChannelCentralDialog, id: ChannelCentralDialog.id(), refresh: channel)
-    socket
+  # The channel says what its modes are after the change, so the bar on
+  # screen follows it without asking the channel back.
+  defp maybe_update_current_modes(socket, %{channel: channel, modes: modes}) do
+    if channel == socket.assigns.session.active_channel,
+      do: assign(socket, current_modes: modes),
+      else: socket
   end
 
   defp locale_changed_message(%{nickname: nil}), do: nil

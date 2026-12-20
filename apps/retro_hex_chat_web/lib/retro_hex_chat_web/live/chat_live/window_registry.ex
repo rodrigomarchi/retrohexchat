@@ -50,6 +50,7 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
   use Gettext, backend: RetroHexChatWeb.Gettext
 
   alias RetroHexChatWeb.ChatLive.Components
+  alias RetroHexChatWeb.PerLocale
 
   @type condition ::
           :always
@@ -90,7 +91,11 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
   first member, so reordering here reorders the strip.
   """
   @spec windows() :: [t()]
-  def windows do
+  def windows, do: PerLocale.fetch({__MODULE__, :windows}, &build_windows/0)
+
+  # The registry is code and translations, read by every window the desktop
+  # draws on every render: built once per language (`PerLocale`).
+  defp build_windows do
     core() ++
       tools() ++
       accessories() ++ automation() ++ settings() ++ account() ++ calls() ++ admin() ++ system()
@@ -98,7 +103,10 @@ defmodule RetroHexChatWeb.ChatLive.WindowRegistry do
 
   @doc "One window by id, or nil."
   @spec fetch(String.t()) :: t() | nil
-  def fetch(id), do: Enum.find(windows(), &(&1.id == id))
+  def fetch(id), do: Map.get(by_id(), id)
+
+  defp by_id,
+    do: PerLocale.fetch({__MODULE__, :by_id}, fn -> Map.new(windows(), &{&1.id, &1}) end)
 
   @doc "The ids whose lifecycle the server owns — mounted only while open."
   @spec managed_ids() :: [String.t()]

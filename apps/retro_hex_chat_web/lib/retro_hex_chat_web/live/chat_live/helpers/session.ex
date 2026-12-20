@@ -4,6 +4,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Session do
   """
 
   alias RetroHexChat.Nickname
+  alias RetroHexChatWeb.RenderedContent
 
   import Phoenix.Component, only: [assign: 2]
   import Phoenix.LiveView, only: [push_event: 3, redirect: 2]
@@ -331,11 +332,18 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Session do
   rather than dropped, because a link is a link either way.
   """
   @spec extract_content_urls(String.t(), Content.format_input()) :: [String.t()]
+  # The links of a line are the same for every screen it reaches, and finding
+  # them in Markdown draws the whole line: found once for the node.
   def extract_content_urls(content, content_format) do
-    case Content.normalize_format(content_format) do
-      {:ok, normalized_format} -> Content.extract_urls(content, normalized_format)
-      :error -> Content.extract_urls(content, :irc)
-    end
+    format =
+      case Content.normalize_format(content_format) do
+        {:ok, normalized_format} -> normalized_format
+        :error -> :irc
+      end
+
+    RenderedContent.fetch({:urls, content, format}, fn ->
+      Content.extract_urls(content, format)
+    end)
   end
 
   # ── Session / Reconnect ────────────────────────────────────
@@ -501,13 +509,7 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Session do
       when type in [:message, :action] do
     words = Session.get_highlight_words(session).entries
 
-    case Highlight.check(
-           payload.content,
-           Map.get(payload, :content_format, "irc"),
-           session.nickname,
-           words,
-           payload.author
-         ) do
+    case Highlight.check_visible(highlight_text(payload), session.nickname, words, payload.author) do
       {:highlight, color} ->
         Map.merge(payload, %{highlighted: true, highlight_color: color})
 
@@ -517,6 +519,13 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Session do
   end
 
   def maybe_highlight(payload, _session), do: payload
+
+  # A line that came with its facts carries the text highlighting reads,
+  # rendered once for every reader; any other is read here.
+  defp highlight_text(%{facts: %{highlight_text: text}}) when is_binary(text), do: text
+
+  defp highlight_text(payload),
+    do: Highlight.visible(payload.content, Map.get(payload, :content_format, "irc"))
 
   # ── Nick change / Quit / Away / Action ─────────────────────
 
@@ -696,11 +705,12 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Session do
 
   # Private helpers
 
+  # A reader only reads: the line's links were asked for where it was
+  # broadcast, and a page still on its way is announced on the scraper's topic.
   defp fetch_preview_for_url(url) do
-    case Scraper.preview(url) do
+    case Scraper.known(url) do
       {:ok, page} -> send(self(), {:scraped_page, page_announcement(page)})
-      :pending -> :ok
-      :unknown -> :ok
+      :miss -> :ok
     end
   end
 

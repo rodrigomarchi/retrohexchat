@@ -4,6 +4,7 @@ defmodule RetroHexChat.Channels.ServerTest do
   @moduletag :integration
 
   alias RetroHexChat.Channels.{ChannelMute, Mutes, Registry, Server, Supervisor}
+  alias RetroHexChat.Channels.Snapshots
   alias RetroHexChat.Chat.Queries, as: ChatQueries
   alias RetroHexChat.Jobs.ChannelMuteExpiryWorker
 
@@ -163,11 +164,13 @@ defmodule RetroHexChat.Channels.ServerTest do
     end
 
     test "a channel that stops before answering reads as not found" do
-      # An emptied room shuts itself down, so a caller can find it in the
-      # registry and lose it before the call is answered. Suspending the
-      # server holds the call in its mailbox while the room goes away.
+      # A channel with nothing published yet — one still starting — is asked
+      # directly, and an emptied room shuts itself down, so a caller can find
+      # it in the registry and lose it before the call is answered. Suspending
+      # the server holds the call in its mailbox while the room goes away.
       channel = unique_channel()
       {:ok, pid} = start_channel(channel)
+      :ok = Snapshots.delete(channel)
       :sys.suspend(pid)
 
       asking = Task.async(fn -> Server.get_state(channel) end)
@@ -503,7 +506,13 @@ defmodule RetroHexChat.Channels.ServerTest do
 
       :ok = Server.set_mode(channel, "op", "+m")
 
-      assert_receive {:mode_changed, %{nickname: "op", mode_string: "+m", params: []}}
+      assert_receive {:mode_changed, %{nickname: "op", mode_string: "+m", params: []} = payload}
+
+      # The modes after the change travel with it, so no screen asks the
+      # channel back to learn them.
+      {:ok, state} = Server.get_state(channel)
+      assert payload.modes == state.modes
+      assert payload.modes =~ "m"
     end
 
     test "+o grants operator role to user" do
@@ -1695,6 +1704,60 @@ defmodule RetroHexChat.Channels.ServerTest do
       assert :ok = Server.clear_welcome(channel, "owner")
 
       assert {:ok, nil} = Server.get_welcome(channel)
+    end
+  end
+
+  # A channel also writes every line said in it, so a question put to its
+  # process waits behind those writes. Its state is read from what it
+  # published, and is current the moment a change returns.
+  describe "get_state/1 reads the published state" do
+    test "without a message to the channel's process" do
+      channel = unique_channel()
+      {:ok, pid} = start_channel(channel)
+      {:ok, _} = Server.join(channel, "reader")
+
+      :erlang.trace(pid, true, [:receive])
+      {:ok, state} = Server.get_state(channel)
+      :erlang.trace(pid, false, [:receive])
+
+      assert {"reader", _role} = Enum.find(state.members, &match?({"reader", _}, &1))
+      refute_received {:trace, ^pid, :receive, {:"$gen_call", _, :get_state}}
+    end
+
+    test "current as soon as a change returns" do
+      channel = unique_channel()
+      {:ok, _pid} = start_channel(channel)
+      {:ok, _} = Server.join(channel, "op")
+      {:ok, _} = Server.join(channel, "second")
+      :ok = Server.set_mode(channel, "op", "+m")
+      :ok = Server.set_topic(channel, "op", "fresh topic")
+      visitor = spawn(fn -> receive do: (:stop -> :ok) end)
+      {:ok, _} = Server.watch(channel, visitor, "Guest1357")
+
+      {:ok, state} = Server.get_state(channel)
+
+      assert state.member_count == 2
+      assert state.modes =~ "m"
+      assert state.topic == "fresh topic"
+      assert state.guests == ["Guest1357"]
+
+      :ok = Server.part(channel, "second")
+      {:ok, state} = Server.get_state(channel)
+      assert state.member_count == 1
+
+      send(visitor, :stop)
+    end
+
+    test "a channel that stopped has no state" do
+      channel = unique_channel()
+      {:ok, pid} = start_channel(channel)
+      {:ok, _} = Server.join(channel, "only")
+      ref = Process.monitor(pid)
+
+      :ok = Server.part(channel, "only")
+      assert_receive {:DOWN, ^ref, :process, ^pid, _}
+
+      assert {:error, :not_found} = Server.get_state(channel)
     end
   end
 end

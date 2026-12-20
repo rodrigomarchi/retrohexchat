@@ -694,9 +694,7 @@ defmodule RetroHexChatWeb.CallLive.Events do
     channel_name
     |> GroupCallSummary.fetch()
     |> GroupCallSummary.normalize(channel_name)
-    |> Map.fetch!(:participants)
-    |> Enum.map(& &1.nickname)
-    |> Enum.reject(&(is_nil(&1) or &1 == ""))
+    |> nicknames()
   end
 
   @spec room_token(String.t()) :: String.t() | nil
@@ -729,13 +727,42 @@ defmodule RetroHexChatWeb.CallLive.Events do
 
   def apply_summary(socket, _channel_name, _summary), do: socket
 
-  @doc "Redraw the antechamber's roster after the room told us it changed."
-  @spec refresh_roster(Socket.t()) :: Socket.t()
-  def refresh_roster(%{assigns: %{group_call_prejoin: %{channel_name: channel_name}}} = socket) do
+  @doc """
+  Redraw the antechamber's roster after the room told us it changed — from the
+  summary the news carried when it carried one, so every page at the door does
+  not ask the room back; a call that ended has nobody in it.
+  """
+  @spec refresh_roster(Socket.t(), map() | nil | :ended) :: Socket.t()
+  def refresh_roster(socket, summary \\ nil)
+
+  def refresh_roster(%{assigns: %{group_call_prejoin: %{channel_name: _}}} = socket, :ended),
+    do: assign(socket, prejoin_roster: [])
+
+  def refresh_roster(
+        %{assigns: %{group_call_prejoin: %{channel_name: channel_name}}} = socket,
+        summary
+      )
+      when is_map(summary) do
+    assign(socket,
+      prejoin_roster: summary |> GroupCallSummary.normalize(channel_name) |> nicknames()
+    )
+  end
+
+  def refresh_roster(
+        %{assigns: %{group_call_prejoin: %{channel_name: channel_name}}} = socket,
+        nil
+      ) do
     assign(socket, prejoin_roster: roster(channel_name))
   end
 
-  def refresh_roster(socket), do: socket
+  def refresh_roster(socket, _summary), do: socket
+
+  defp nicknames(normalized) do
+    normalized
+    |> Map.fetch!(:participants)
+    |> Enum.map(& &1.nickname)
+    |> Enum.reject(&(is_nil(&1) or &1 == ""))
+  end
 
   defp rejoinable_participant(channel_name, nickname) do
     summary = GroupCallSummary.fetch(channel_name)

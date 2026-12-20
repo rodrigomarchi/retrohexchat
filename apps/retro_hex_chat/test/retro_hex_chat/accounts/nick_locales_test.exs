@@ -41,6 +41,42 @@ defmodule RetroHexChat.Accounts.NickLocalesTest do
     on_exit(fn -> send(pid, :stop) end)
   end
 
+  # The presence reads `fun` makes, as `{function, args}`. A process cannot
+  # trace its own calls, so `fun` runs in one of its own, traced from here.
+  defp presence_reads(fun) do
+    test = self()
+    :erlang.trace_pattern({Tracker, :meta, 2}, true, [:local])
+    :erlang.trace_pattern({Tracker, :list, 1}, true, [:local])
+
+    on_exit(fn ->
+      :erlang.trace_pattern({Tracker, :meta, 2}, false, [:local])
+      :erlang.trace_pattern({Tracker, :list, 1}, false, [:local])
+    end)
+
+    pid =
+      spawn(fn ->
+        receive do
+          :go -> send(test, {:result, fun.()})
+        end
+      end)
+
+    :erlang.trace(pid, true, [:call])
+    send(pid, :go)
+    assert_receive {:result, result}, 5_000
+
+    reads =
+      Stream.repeatedly(fn ->
+        receive do
+          {:trace, ^pid, :call, {Tracker, fun_name, args}} -> {fun_name, args}
+        after
+          0 -> nil
+        end
+      end)
+      |> Enum.take_while(&(&1 != nil))
+
+    {result, reads}
+  end
+
   defp stored(nickname), do: Repo.get_by!(RegisteredNick, nickname: nickname).locale
 
   describe "remember/3" do
@@ -57,7 +93,7 @@ defmodule RetroHexChat.Accounts.NickLocalesTest do
     end
 
     test "tells every session when the language changed", ctx do
-      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.presence())
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.profiles())
       nickname = ctx.nickname
 
       :ok = NickLocales.remember(nickname, "de", store: true)
@@ -66,6 +102,22 @@ defmodule RetroHexChat.Accounts.NickLocalesTest do
       # The same language again is no news.
       :ok = NickLocales.remember(nickname, "de", store: true)
       refute_receive {:locale_changed, %{nickname: ^nickname}}, 50
+    end
+
+    # Every screen that opens says its language; only a change is news, or
+    # each visit would message every connected screen.
+    test "says nothing when the language is the one already known", ctx do
+      Phoenix.PubSub.subscribe(RetroHexChat.PubSub, Topics.profiles())
+      nickname = ctx.nickname
+
+      :ok = NickLocales.remember(nickname, "fr", previous: "fr")
+      refute_receive {:locale_changed, %{nickname: ^nickname}}, 50
+
+      :ok = NickLocales.remember(nickname, "fr", previous: "en")
+      assert_receive {:locale_changed, %{nickname: ^nickname, locale: "fr"}}
+
+      :ok = NickLocales.remember(nickname, "fr", previous: nil)
+      assert_receive {:locale_changed, %{nickname: ^nickname, locale: "fr"}}
     end
 
     test "refuses what is not a locale", ctx do
@@ -129,6 +181,47 @@ defmodule RetroHexChat.Accounts.NickLocalesTest do
       on_exit(fn -> send(pid, :stop) end)
 
       assert NickLocales.for_nick(guest) == "pl"
+    end
+
+    # A guest name is the registry's to answer: presence would be asked once per
+    # visitor for a name it can never hold, and a screen asks about every
+    # visitor in the room each time one arrives.
+    test "never asks presence about a visitor" do
+      test = self()
+
+      pid =
+        spawn(fn ->
+          name = GuestNames.claim("browser-#{System.unique_integer([:positive])}")
+          :ok = GuestNames.put_locale("pl")
+          send(test, {:guest, name})
+
+          receive do
+            :stop -> :ok
+          end
+        end)
+
+      assert_receive {:guest, guest}, 1_000
+      on_exit(fn -> send(pid, :stop) end)
+      connect(guest, "es")
+
+      assert NickLocales.for_nicks([guest]) == %{guest => "pl"}
+    end
+
+    # Each presence read is a call to the tracker; a batch is one read.
+    test "asks presence once for a whole batch", ctx do
+      others = for n <- 1..3, do: "Batch#{n}#{System.unique_integer([:positive])}"
+      Enum.each(others, &connect(&1, "it"))
+
+      {answer, reads} = presence_reads(fn -> NickLocales.for_nicks([ctx.nickname | others]) end)
+
+      assert Map.take(answer, others) == Map.new(others, &{&1, "it"})
+      assert reads == [{:list, [Topics.presence()]}]
+    end
+
+    test "takes what the caller already read from presence", ctx do
+      answer = NickLocales.for_nicks([ctx.nickname], live: %{ctx.nickname => "ko"})
+
+      assert answer == %{ctx.nickname => "ko"}
     end
 
     test "keys the answer by the spelling it was asked with", ctx do

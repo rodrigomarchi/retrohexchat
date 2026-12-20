@@ -23,6 +23,18 @@ defmodule RetroHexChat.NicknameTest do
     end
   end
 
+  # `equal?/2` compares without building keys; it must answer exactly what
+  # comparing the keys answers, whatever the bytes.
+  test "equal? agrees with comparing keys, for every pair over a small alphabet" do
+    alphabet = ["a", "A", "z", "Z", "[", "{", "_", "1", "é", "É", "@", "`"]
+    names = ["" | for(x <- alphabet, y <- ["" | alphabet], do: x <> y)]
+
+    for a <- names, b <- names do
+      assert Nickname.equal?(a, b) == (Nickname.key(a) == Nickname.key(b)),
+             "#{inspect(a)} vs #{inspect(b)}"
+    end
+  end
+
   describe "equal?/2, member?/2 and find/3" do
     test "equal? ignores case only" do
       assert Nickname.equal?("Alice", "aLiCe")

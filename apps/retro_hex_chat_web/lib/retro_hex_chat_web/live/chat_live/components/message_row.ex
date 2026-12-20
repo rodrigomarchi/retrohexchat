@@ -21,6 +21,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageRow do
   alias RetroHexChat.Chat.Content
   alias RetroHexChat.Nickname
   alias RetroHexChatWeb.App.ChatHelpers
+  alias RetroHexChatWeb.RenderedContent
 
   attr :dom_id, :string, required: true
   attr :msg, :map, required: true
@@ -163,10 +164,14 @@ defmodule RetroHexChatWeb.ChatLive.Components.MessageRow do
 
   defp source_to_text(nil, _content_format), do: nil
 
+  # The same for every screen the line reaches, so read once for the node.
   defp source_to_text(content, content_format) do
-    case Content.normalize_format(content_format) do
-      {:ok, normalized_format} -> Content.plain_text(content, normalized_format)
-      :error -> Content.plain_text(content, :irc)
-    end
+    format =
+      case Content.normalize_format(content_format) do
+        {:ok, normalized_format} -> normalized_format
+        :error -> :irc
+      end
+
+    RenderedContent.fetch({:plain, content, format}, fn -> Content.plain_text(content, format) end)
   end
 end

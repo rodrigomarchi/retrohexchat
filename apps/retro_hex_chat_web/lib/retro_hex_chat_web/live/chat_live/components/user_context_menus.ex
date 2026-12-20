@@ -17,22 +17,21 @@ defmodule RetroHexChatWeb.ChatLive.Components.UserContextMenus do
   this component via `send_update` (the events module's `put_*_menu`/`open_color_picker`
   helpers); every other `context_*`/`ctx_chat_*` action reads its target from the
   menu item's `phx-value` params and does the privileged session/server work on the
-  parent. The read-model the menus derive from — `session`, the canonical
-  `conversation_members` list, and `nick_color_fn` — stays parent-owned and arrives here as
-  passthrough; the menus derive viewer/target permissions, ignore state, and custom
-  items in `render/1` (helpers moved here from the parent). Change-tracking isolates
-  both menus from parent hot-path re-renders.
+  parent. The read-model the menus derive from stays parent-owned: `session` and
+  `nick_color_fn` arrive as passthrough, and the `conversation_members` roster
+  arrives with each change the parent makes to the menus, never as a standing
+  attribute — a room's arrivals and leavings do not reach this island. The menus
+  derive viewer/target permissions, ignore state, and custom items in `render/1`,
+  reading the roster only while a menu is open.
   """
   use RetroHexChatWeb, :live_component
-
-  require Logger
 
   import RetroHexChatWeb.Components.UI.ChatContextMenu
   import RetroHexChatWeb.Components.UI.NicklistContextMenu
 
-  alias RetroHexChat.Channels.Server
   alias RetroHexChat.Chat.{CustomMenus, IgnoreList, KeyBindings}
   alias RetroHexChat.Games.Activity
+  alias RetroHexChat.Nickname
 
   use RetroHexChatWeb.ChatLive.Components.DialogIsland, id: "user-context-menus"
 
@@ -102,8 +101,10 @@ defmodule RetroHexChatWeb.ChatLive.Components.UserContextMenus do
     chat = assigns.chat_context_menu
     nick_menu = assigns.context_menu
     session = assigns.session
-    users = assigns.conversation_members
-    viewer_op = viewer_is_op?(session)
+    # The roster is read for the menus on screen; closed, they draw nothing
+    # of it, and a room's arrivals and leavings cost them nothing.
+    users = if chat.visible or nick_menu.visible, do: assigns.conversation_members, else: []
+    viewer_op = viewer_is_op?(session, users)
 
     assigns =
       assign(assigns,
@@ -182,29 +183,18 @@ defmodule RetroHexChatWeb.ChatLive.Components.UserContextMenus do
 
   # ── Derivation helpers (moved from the parent) ───────────────────
 
-  @spec viewer_is_op?(map() | nil) :: boolean()
-  defp viewer_is_op?(nil), do: false
-
-  defp viewer_is_op?(session) do
-    case session.active_channel do
-      nil ->
-        false
-
-      channel ->
-        case Server.get_state(channel) do
-          {:ok, state} ->
-            session.nickname in state.operators or
-              session.nickname in Map.get(state, :owners, [])
-
-          {:error, _} ->
-            false
-        end
-    end
-  rescue
-    e ->
-      Logger.warning("Failed to check operator status: #{inspect(e)}")
-      false
+  # Read from the roster on screen — the same rows the user list draws, kept
+  # current by every join, part and mode change — never from the channel
+  # process: this renders on every change to the roster, and asking the room
+  # for its whole state there would cost the room one call per reader per join.
+  @spec viewer_is_op?(map() | nil, [map()]) :: boolean()
+  defp viewer_is_op?(%{active_channel: channel, nickname: nick}, users) when is_binary(channel) do
+    Enum.any?(users, fn user ->
+      Nickname.equal?(user.nickname, nick) and Map.get(user, :role) in [:owner, :operator]
+    end)
   end
+
+  defp viewer_is_op?(_session, _users), do: false
 
   # Asked only of an open menu, not of every render of the chat: a presence
   # lookup, while the menu is up.

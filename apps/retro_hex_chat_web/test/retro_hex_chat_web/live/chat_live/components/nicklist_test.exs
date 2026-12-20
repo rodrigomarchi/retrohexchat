@@ -3,6 +3,7 @@ defmodule RetroHexChatWeb.ChatLive.Components.NicklistTest do
 
   import Phoenix.LiveViewTest
 
+  alias Phoenix.LiveView.LiveStream
   alias RetroHexChatWeb.ChatLive.Components.Nicklist
 
   @moduletag :unit
@@ -210,6 +211,145 @@ defmodule RetroHexChatWeb.ChatLive.Components.NicklistTest do
         )
 
       assert html =~ ~s(data-testid="nicklist-in-call-Bob")
+    end
+  end
+
+  # What each change sends to the browser. A stream keeps the operations of
+  # one update until the page renders it; `settle/1` stands in for that render,
+  # so the next update's operations are read on their own.
+  describe "a change streams only the rows it touches" do
+    @room [
+      %{nickname: "Alice", role: :operator, away: false, muted: false},
+      %{nickname: "Bob", role: :regular, away: false, muted: false},
+      %{nickname: "Carol", role: :regular, away: false, muted: false}
+    ]
+
+    defp shown(users) do
+      socket = %Phoenix.LiveView.Socket{private: %{lifecycle: %Phoenix.LiveView.Lifecycle{}}}
+      {:ok, socket} = Nicklist.mount(socket)
+      {:ok, socket} = Nicklist.update(%{nick_color_fn: fn _ -> nil end}, socket)
+      {:ok, socket} = Nicklist.update(%{action: {:reset, users}}, socket)
+      settle(socket)
+    end
+
+    defp settle(socket) do
+      streams =
+        Map.new(socket.assigns.streams, fn
+          {name, %LiveStream{} = stream} ->
+            {name, LiveStream.prune(stream)}
+
+          other ->
+            other
+        end)
+
+      put_in(socket.assigns.streams, streams)
+    end
+
+    defp ops(socket, stream) do
+      %{inserts: inserts, deletes: deletes, reset?: reset?} = socket.assigns.streams[stream]
+
+      %{
+        inserted: inserts |> Enum.map(&elem(&1, 0)) |> Enum.sort(),
+        deleted: Enum.sort(deletes),
+        reset: reset?
+      }
+    end
+
+    defp untouched?(socket, stream),
+      do: ops(socket, stream) == %{inserted: [], deleted: [], reset: false}
+
+    test "a member joining sends that member's row alone" do
+      {:ok, socket} =
+        Nicklist.update(%{action: {:upsert, %{nickname: "Dave", role: :regular}}}, shown(@room))
+
+      assert ops(socket, :regulars) == %{inserted: ["nick-dave"], deleted: [], reset: false}
+      assert untouched?(socket, :operators)
+    end
+
+    test "a member leaving deletes that member's row alone" do
+      {:ok, socket} = Nicklist.update(%{action: {:remove, "Bob"}}, shown(@room))
+
+      assert ops(socket, :regulars) == %{inserted: [], deleted: ["nick-bob"], reset: false}
+      assert untouched?(socket, :operators)
+    end
+
+    test "a role change moves one row between sections" do
+      {:ok, socket} =
+        Nicklist.update(%{action: {:upsert, %{nickname: "Alice", role: :regular}}}, shown(@room))
+
+      assert ops(socket, :operators) == %{inserted: [], deleted: ["nick-alice"], reset: false}
+      assert ops(socket, :regulars) == %{inserted: ["nick-alice"], deleted: [], reset: false}
+    end
+
+    test "going away replaces that one row, even when the whole list is handed over" do
+      away = Enum.map(@room, &if(&1.nickname == "Bob", do: %{&1 | away: true}, else: &1))
+      {:ok, socket} = Nicklist.update(%{action: {:reset, away}}, shown(@room))
+
+      assert ops(socket, :regulars) == %{inserted: ["nick-bob"], deleted: [], reset: false}
+      assert untouched?(socket, :operators)
+    end
+
+    test "the conference marker restyles only the rows whose marker changed" do
+      {:ok, socket} = Nicklist.update(%{action: {:in_call, ["carol"]}}, shown(@room))
+
+      assert ops(socket, :regulars) == %{inserted: ["nick-carol"], deleted: [], reset: false}
+      assert untouched?(socket, :operators)
+    end
+
+    test "nothing changed sends nothing" do
+      {:ok, socket} = Nicklist.update(%{action: {:reset, @room}}, shown(@room))
+
+      assert untouched?(socket, :regulars)
+      assert untouched?(socket, :operators)
+    end
+
+    test "another conversation is drawn whole" do
+      other = [%{nickname: "Zed", role: :regular, away: false, muted: false}]
+      {:ok, socket} = Nicklist.update(%{action: {:reset, other}}, shown(@room))
+
+      assert ops(socket, :regulars) == %{inserted: ["nick-zed"], deleted: [], reset: true}
+    end
+  end
+
+  # The visitors watching a room can be many more than anyone scrolls through:
+  # like the members, at most 500 are rows, the first in name order, and the
+  # count is all of them.
+  describe "visitors past the rows a list draws" do
+    defp guests(n), do: for(i <- 1..n, do: "Guest" <> String.pad_leading("#{i}", 4, "0"))
+
+    defp with_guests(all) do
+      {:ok, socket} = Nicklist.update(%{guests: all}, shown(@room))
+      socket
+    end
+
+    test "a crowd draws 500 rows and counts everyone" do
+      socket = with_guests(guests(600))
+
+      assert socket.assigns.guest_count == 600
+      assert length(ops(socket, :guest_rows).inserted) == 500
+      assert "guest-guest0500" in ops(socket, :guest_rows).inserted
+      refute "guest-guest0501" in ops(socket, :guest_rows).inserted
+    end
+
+    test "a drawn visitor leaving brings the next one in" do
+      socket = settle(with_guests(guests(600)))
+      {:ok, socket} = Nicklist.update(%{guests: List.delete(guests(600), "Guest0007")}, socket)
+
+      assert ops(socket, :guest_rows) == %{
+               inserted: ["guest-guest0501"],
+               deleted: ["guest-guest0007"],
+               reset: false
+             }
+
+      assert socket.assigns.guest_count == 599
+    end
+
+    test "a visitor arriving past the drawn rows only moves the count" do
+      socket = settle(with_guests(guests(600)))
+      {:ok, socket} = Nicklist.update(%{guests: guests(600) ++ ["Guest9999"]}, socket)
+
+      assert untouched?(socket, :guest_rows)
+      assert socket.assigns.guest_count == 601
     end
   end
 end

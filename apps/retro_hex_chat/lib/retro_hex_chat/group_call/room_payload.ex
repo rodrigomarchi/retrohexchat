@@ -6,6 +6,7 @@ defmodule RetroHexChat.GroupCall.RoomPayload do
   its stats.
   """
 
+  alias RetroHexChat.Accounts.NickLocales
   alias RetroHexChat.GroupCall.{PeerServer, RoomFanout, RoomServer}
   alias RetroHexChat.GroupCall.Schema.{Participant, Room, Track}
 
@@ -30,6 +31,34 @@ defmodule RetroHexChat.GroupCall.RoomPayload do
         |> Enum.map(&participant(&1.participant)),
       tracks: state.tracks |> Map.values() |> Enum.map(&track/1),
       server_stats: server_stats_payload(state)
+    }
+  end
+
+  @doc """
+  The room as the channel hears it — everybody in it, whether or not they are
+  in the call: who is in, who is waiting and which tracks flow, without the
+  server-side stats. Those are asked of each peer process in turn, and only the
+  stats panel inside the call reads them, which fetches its own.
+  """
+  @spec channel_summary(RoomServer.state()) :: map()
+  def channel_summary(state) do
+    participants = state.participants |> Map.values() |> Enum.map(&participant(&1.participant))
+
+    pending =
+      state.pending_participants |> Map.values() |> Enum.map(&participant(&1.participant))
+
+    %{
+      room: room(state.room),
+      participants: participants,
+      pending_participants: pending,
+      tracks: state.tracks |> Map.values() |> Enum.map(&track/1),
+      # The flag beside each name, looked up once here for every screen in
+      # the channel rather than by each of them.
+      nick_locales:
+        (participants ++ pending)
+        |> Enum.map(& &1.nickname)
+        |> Enum.filter(&is_binary/1)
+        |> NickLocales.for_nicks()
     }
   end
 

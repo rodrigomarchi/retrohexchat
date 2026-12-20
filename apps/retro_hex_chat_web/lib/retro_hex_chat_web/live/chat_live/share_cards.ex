@@ -34,11 +34,30 @@ defmodule RetroHexChatWeb.ChatLive.ShareCards do
   question about the same summary, so they are refreshed together — separating
   them is how one of them comes to be right and the other stale.
   """
-  @spec refresh(Socket.t()) :: Socket.t()
-  def refresh(socket) do
-    send_update(MessageViewport, id: MessageViewport.id(), action: :refresh_share_cards)
-    mark_nicklist(socket)
+  @spec refresh(Socket.t(), scope()) :: Socket.t()
+  def refresh(socket, %{kinds: kinds} = scope) do
+    send_update(MessageViewport, id: MessageViewport.id(), action: {:refresh_share_cards, scope})
+    if "call" in kinds, do: mark_nicklist(socket), else: socket
   end
+
+  @typedoc """
+  What changed, so only the cards it touches are described again: their
+  `kinds`, a `space_id` when one space's roster moved, and the event's identity
+  `key`, under which every reader of the same news shares one description.
+  """
+  @type scope :: %{
+          required(:kinds) => [String.t()],
+          required(:key) => term(),
+          optional(:space_id) => String.t()
+        }
+
+  @doc "The scope of a piece of news about `kinds`, identified by its payload."
+  @spec scope([String.t()], term()) :: scope()
+  def scope(kinds, payload), do: %{kinds: kinds, key: {kinds, :erlang.phash2(payload)}}
+
+  @doc "Marks who is in the room's conference, in the user list."
+  @spec mark_in_call(Socket.t()) :: Socket.t()
+  def mark_in_call(socket), do: mark_nicklist(socket)
 
   defp mark_nicklist(%{assigns: %{session: %{active_channel: channel}}} = socket)
        when is_binary(channel) do
@@ -75,10 +94,17 @@ defmodule RetroHexChatWeb.ChatLive.ShareCards do
   """
   @spec handle_info(term(), Socket.t()) :: {:cont | :halt, Socket.t()}
   def handle_info({:share_card_spaces, %MapSet{} = spaces}, socket) do
-    {:halt, socket |> watch_spaces(spaces) |> refresh()}
+    {:halt, socket |> watch_spaces(spaces) |> refresh(%{kinds: ["space"], key: make_ref()})}
   end
 
-  def handle_info({:space_roster, _payload}, socket), do: {:halt, refresh(socket)}
+  def handle_info({:space_roster, payload}, socket) do
+    scope =
+      ["space"]
+      |> scope(payload)
+      |> Map.put(:space_id, Map.get(payload, :space_id))
+
+    {:halt, refresh(socket, scope)}
+  end
 
   def handle_info(_message, socket), do: {:cont, socket}
 

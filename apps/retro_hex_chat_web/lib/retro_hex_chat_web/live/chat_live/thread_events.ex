@@ -84,8 +84,8 @@ defmodule RetroHexChatWeb.ChatLive.ThreadEvents do
     kind = kind(socket)
 
     socket
-    |> recount_root(kind, root_id)
-    |> forward_to_thread(kind, root_id, item)
+    |> recount_root(kind, root_id, item)
+    |> forward_to_thread(kind, root_id, Map.delete(item, :facts))
   end
 
   def reply_arrived(socket, _item), do: socket
@@ -110,7 +110,20 @@ defmodule RetroHexChatWeb.ChatLive.ThreadEvents do
     )
   end
 
-  defp recount_root(socket, kind, root_id) do
+  # The answer brought its root's row, read once where it was broadcast
+  # (`RetroHexChat.Chat.MessageFacts`); a row from elsewhere is read here.
+  defp recount_root(socket, _kind, _root_id, %{facts: %{root: %{message: message} = root}}) do
+    row =
+      message
+      |> StreamItem.from_message_like()
+      |> StreamItem.put_reactions(root.reactions)
+      |> StreamItem.put_reply_count(root.reply_count)
+      |> Map.put(:facts, root.facts)
+
+    MessageViewport.insert_if_present(socket, row)
+  end
+
+  defp recount_root(socket, kind, root_id, _item) do
     case root_row(kind, root_id) do
       nil -> socket
       row -> MessageViewport.insert_if_present(socket, row)

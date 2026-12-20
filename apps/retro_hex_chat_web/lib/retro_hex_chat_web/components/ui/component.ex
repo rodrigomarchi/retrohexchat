@@ -20,9 +20,10 @@ defmodule RetroHexChatWeb.Component do
 
       alias Phoenix.HTML.Form, as: HTMLForm
       alias Phoenix.LiveView.JS
+      alias RetroHexChatWeb.Components.UI.ClassMerge
 
       defp classes(input) do
-        TwMerge.merge(input)
+        ClassMerge.merge(input)
       end
     end
   end

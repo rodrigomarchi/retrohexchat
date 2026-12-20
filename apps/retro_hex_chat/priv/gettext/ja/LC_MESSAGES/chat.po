@@ -127,10 +127,10 @@ msgstr "メッセージは空にすることはできません"
 msgid "Message has already been deleted."
 msgstr "メッセージは既に削除されました。"
 
-#: lib/retro_hex_chat/chat/service.ex:112
-#: lib/retro_hex_chat/chat/service.ex:160
-#: lib/retro_hex_chat/chat/service.ex:177
-#: lib/retro_hex_chat/chat/service.ex:218
+#: lib/retro_hex_chat/chat/service.ex:113
+#: lib/retro_hex_chat/chat/service.ex:161
+#: lib/retro_hex_chat/chat/service.ex:178
+#: lib/retro_hex_chat/chat/service.ex:219
 #, elixir-autogen, elixir-format
 msgid "Message not found."
 msgstr "メッセージが見つかりません。"
@@ -230,7 +230,7 @@ msgstr "Open/close 無視リスト"
 msgid "Open/close the keyboard shortcut cheatsheet"
 msgstr "Open/close キーボードショートカットチートシート"
 
-#: lib/retro_hex_chat/chat/service.ex:299
+#: lib/retro_hex_chat/chat/service.ex:300
 #, elixir-autogen, elixir-format
 msgid "Original message not found."
 msgstr "元のメッセージが見つかりませんでした。"
@@ -317,7 +317,7 @@ msgid "Switch to window 9"
 msgstr "ウィンドウ9に切り替える"
 
 #: lib/retro_hex_chat/chat/key_bindings.ex:281
-#: lib/retro_hex_chat/chat/service.ex:241
+#: lib/retro_hex_chat/chat/service.ex:242
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "システム"
@@ -481,8 +481,8 @@ msgstr "会議カメラの切り替え"
 msgid "Toggle Conference Microphone"
 msgstr "会議マイクの切り替え"
 
-#: lib/retro_hex_chat/channels/server.ex:1747
-#: lib/retro_hex_chat/chat/service.ex:394
+#: lib/retro_hex_chat/channels/server.ex:1846
+#: lib/retro_hex_chat/chat/service.ex:395
 #, elixir-autogen, elixir-format
 msgid "Attachment could not be attached to the message"
 msgstr "添付ファイルをメッセージに添付できませんでした"
@@ -594,22 +594,22 @@ msgstr "%{span}後"
 msgid "now"
 msgstr "今"
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:193
+#: lib/retro_hex_chat/chat/custom_emojis.ex:225
 #, elixir-autogen, elixir-format
 msgid "An emoji name is 2 to 32 characters: lower-case letters, digits and underscores."
 msgstr "絵文字の名前は 2〜32 文字です。小文字、数字、アンダースコアが使えます。"
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:199
+#: lib/retro_hex_chat/chat/custom_emojis.ex:231
 #, elixir-autogen, elixir-format
 msgid "That emoji could not be saved."
 msgstr "その絵文字は保存できませんでした。"
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:190
+#: lib/retro_hex_chat/chat/custom_emojis.ex:222
 #, elixir-autogen, elixir-format
 msgid "This server already answers to that name."
 msgstr "このサーバーはすでにその名前に応えています。"
 
-#: lib/retro_hex_chat/chat/custom_emojis.ex:182
+#: lib/retro_hex_chat/chat/custom_emojis.ex:214
 #, elixir-autogen, elixir-format
 msgid "This server already has %{count} emoji."
 msgstr "このサーバーにはすでに %{count} 個の絵文字があります。"
@@ -635,7 +635,7 @@ msgstr "このプライベートスペースは他の2人専用です。"
 msgid "Type something to say first."
 msgstr "まず話したい内容を入力してください。"
 
-#: lib/retro_hex_chat/chat/service.ex:182
+#: lib/retro_hex_chat/chat/service.ex:183
 #: lib/retro_hex_chat/virtual_space/speech.ex:50
 #, elixir-autogen, elixir-format
 msgid "You are muted by an administrator"

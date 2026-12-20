@@ -285,8 +285,9 @@ defmodule RetroHexChatWeb.Components.UI.Nicklist do
   no voice, nothing to right-click — the rows carry no `data-nick`, so the
   user-list hook offers no menu on them. Nothing renders while there are none.
   """
-  attr :guests, :list, default: []
-  attr :locales, :map, default: %{}, doc: "each guest's locale, by guest name"
+  attr :id, :string, default: "nicklist-guests"
+  attr :rows, :any, default: [], doc: "the guests as stream rows: `{dom_id, %{nickname, locale}}`"
+  attr :count, :integer, default: 0
   attr :current, :string, default: nil, doc: "the guest name of the visitor looking"
   attr :class, :any, default: nil
   attr :rest, :global
@@ -295,7 +296,7 @@ defmodule RetroHexChatWeb.Components.UI.Nicklist do
   def nicklist_guests(assigns) do
     ~H"""
     <section
-      :if={@guests != []}
+      hidden={@count == 0}
       class={classes(["chat-nicklist-section", "chat-nicklist-section--guest", @class])}
       data-testid="nicklist-section-guest"
       {@rest}
@@ -306,19 +307,20 @@ defmodule RetroHexChatWeb.Components.UI.Nicklist do
         </span>
         <span class="chat-nicklist-section__label">{dgettext("chat", "Visitors")}</span>
         <span class="chat-nicklist-section__count" data-testid="nicklist-guest-count">
-          {length(@guests)}
+          {@count}
         </span>
       </div>
-      <div class="chat-nicklist-section__rows">
+      <div id={@id} class="chat-nicklist-section__rows" phx-update="stream">
         <div
-          :for={guest <- @guests}
+          :for={{dom_id, guest} <- @rows}
+          id={dom_id}
           class="chat-nicklist-row chat-nicklist-row--guest"
-          data-testid={"nicklist-guest-#{guest}"}
-          data-current={to_string(guest == @current)}
+          data-testid={"nicklist-guest-#{guest.nickname}"}
+          data-current={to_string(guest.nickname == @current)}
           title={dgettext("chat", "Watching without an account")}
         >
-          <.nick_flag locale={Map.get(@locales, guest)} />
-          <span class="chat-nicklist-row__nick text-muted-foreground">{guest}</span>
+          <.nick_flag locale={guest.locale} />
+          <span class="chat-nicklist-row__nick text-muted-foreground">{guest.nickname}</span>
         </div>
       </div>
     </section>

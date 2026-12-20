@@ -13,6 +13,7 @@ defmodule RetroHexChat.ShareLinks.CardTest do
 
   @moduletag :integration
 
+  alias RetroHexChat.Channels.Server
   alias RetroHexChat.GroupCall.Schema.Participant
   alias RetroHexChat.GroupCall.Schema.Room
   alias RetroHexChat.Lobby
@@ -347,5 +348,41 @@ defmodule RetroHexChat.ShareLinks.CardTest do
       revoked_at: nil,
       expires_at: nil
     }
+  end
+
+  # One read of the room answers whether it may be named, how many are in it
+  # and its name; every reader of a busy room describes its card.
+  describe "a channel's card" do
+    test "reads the room once" do
+      channel = "#card-#{System.unique_integer([:positive])}"
+      {:ok, pid} = RetroHexChat.Channels.Supervisor.start_child(channel)
+
+      on_exit(fn ->
+        if Process.alive?(pid), do: RetroHexChat.Channels.Supervisor.stop_child(pid)
+      end)
+
+      {:ok, _} = Server.join(channel, "host")
+      {:ok, _} = Server.join(channel, "guest")
+
+      server = Server
+      :erlang.trace_pattern({server, :get_state, 1}, true, [:local])
+      on_exit(fn -> :erlang.trace_pattern({server, :get_state, 1}, false, [:local]) end)
+      test = self()
+
+      describer =
+        spawn(fn ->
+          receive do
+            :go -> send(test, {:card, Card.of(link("channel", %{"channel" => channel}))})
+          end
+        end)
+
+      :erlang.trace(describer, true, [:call])
+      send(describer, :go)
+      assert_receive {:card, card}
+
+      assert %{state: :live, count: 2, channel_name: ^channel} = card
+      assert_received {:trace, ^describer, :call, {^server, :get_state, _}}
+      refute_received {:trace, ^describer, :call, {^server, :get_state, _}}
+    end
   end
 end

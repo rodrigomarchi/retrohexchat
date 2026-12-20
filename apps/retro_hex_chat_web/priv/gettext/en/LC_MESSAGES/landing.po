@@ -57,7 +57,7 @@ msgid "6 questions"
 msgstr "6 questions"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_home.ex:235
-#: lib/retro_hex_chat_web/site/about.ex:24
+#: lib/retro_hex_chat_web/site/about.ex:29
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr "About"
@@ -195,7 +195,7 @@ msgstr "Discord can ban your server tomorrow."
 msgid "Do I need to run my own server?"
 msgstr "Do I need to run my own server?"
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:651
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:656
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:403
 #: lib/retro_hex_chat_web/site/about.html.heex:67
 #, elixir-autogen, elixir-format
@@ -385,7 +385,7 @@ msgstr "Just clean code. ✨"
 msgid "Legal"
 msgstr "Legal"
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:681
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:686
 #: lib/retro_hex_chat_web/components/ui/shell/start_menu_app.ex:501
 #: lib/retro_hex_chat_web/site/about.html.heex:62
 #, elixir-autogen, elixir-format
@@ -417,7 +417,7 @@ msgstr "Ln 1, Col 1"
 msgid "MIT"
 msgstr "MIT"
 
-#: lib/retro_hex_chat_web/site/about.ex:27
+#: lib/retro_hex_chat_web/site/about.ex:32
 #: lib/retro_hex_chat_web/site/about.html.heex:96
 #: lib/retro_hex_chat_web/site/pages/community.ex:30
 #, elixir-autogen, elixir-format
@@ -973,7 +973,7 @@ msgid "34 multiplayer games via WebRTC."
 msgstr "34 multiplayer games via WebRTC."
 
 #: lib/retro_hex_chat_web/site/pages/features.ex:81
-#: lib/retro_hex_chat_web/site/pages/game.ex:281
+#: lib/retro_hex_chat_web/site/pages/game.ex:290
 #: lib/retro_hex_chat_web/site/pages/games.ex:30
 #: lib/retro_hex_chat_web/site/pages/index.ex:95
 #, elixir-autogen, elixir-format
@@ -1388,7 +1388,7 @@ msgstr "All games"
 msgid "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 msgstr "DOOM, Quake, Wolfenstein 3D, Half-Life and classic adventures in the browser, plus multiplayer arcade games to play with friends — free, nothing to install."
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:166
+#: lib/retro_hex_chat_web/site/pages/game.ex:167
 #: lib/retro_hex_chat_web/site/pages/program_page.ex:55
 #: lib/retro_hex_chat_web/site/pages/spaces.ex:62
 #, elixir-autogen, elixir-format
@@ -1409,12 +1409,12 @@ msgstr "How to play"
 msgid "More games"
 msgstr "More games"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:294
+#: lib/retro_hex_chat_web/site/pages/game.ex:303
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser"
 msgstr "Play %{name} in your browser"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:293
+#: lib/retro_hex_chat_web/site/pages/game.ex:302
 #, elixir-autogen, elixir-format
 msgid "Play %{name} in your browser — Retro Hex Chat"
 msgstr "Play %{name} in your browser — Retro Hex Chat"
@@ -1438,7 +1438,7 @@ msgid "Retro games you can play in your browser — Retro Hex Chat"
 msgstr "Retro games you can play in your browser — Retro Hex Chat"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_cards.ex:52
-#: lib/retro_hex_chat_web/site/pages/game.ex:329
+#: lib/retro_hex_chat_web/site/pages/game.ex:338
 #, elixir-autogen, elixir-format
 msgid "Screenshot of %{name}"
 msgstr "Screenshot of %{name}"
@@ -1799,7 +1799,7 @@ msgstr "What stays the same"
 msgid "Yes. It costs nothing to use, and the software is open source under the MIT license, so you can also run your own server."
 msgstr "Yes. It costs nothing to use, and the software is open source under the MIT license, so you can also run your own server."
 
-#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:427
+#: lib/retro_hex_chat_web/components/ui/shell/desktop_launchers.ex:432
 #, elixir-autogen, elixir-format
 msgid "About this site"
 msgstr "About this site"
@@ -1887,15 +1887,15 @@ msgid "Play now"
 msgstr "Play now"
 
 #: lib/retro_hex_chat_web/components/ui/landing/game_community.ex:250
-#: lib/retro_hex_chat_web/site/pages/game.ex:96
-#: lib/retro_hex_chat_web/site/pages/game.ex:167
+#: lib/retro_hex_chat_web/site/pages/game.ex:97
+#: lib/retro_hex_chat_web/site/pages/game.ex:168
 #, elixir-autogen, elixir-format
 msgid "%{count} game played this week"
 msgid_plural "%{count} games played this week"
 msgstr[0] "%{count} game played this week"
 msgstr[1] "%{count} games played this week"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:103
+#: lib/retro_hex_chat_web/site/pages/game.ex:104
 #, elixir-autogen, elixir-format
 msgid "%{count} playing now"
 msgid_plural "%{count} playing now"
@@ -2173,32 +2173,32 @@ msgstr "Best scores"
 msgid "Retro Games"
 msgstr "Retro Games"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:303
+#: lib/retro_hex_chat_web/site/pages/game.ex:312
 #, elixir-autogen, elixir-format
 msgid "Klondike solitaire"
 msgstr "Klondike solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:305
+#: lib/retro_hex_chat_web/site/pages/game.ex:314
 #, elixir-autogen, elixir-format
 msgid "FreeCell solitaire"
 msgstr "FreeCell solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:308
+#: lib/retro_hex_chat_web/site/pages/game.ex:317
 #, elixir-autogen, elixir-format
 msgid "Spider solitaire"
 msgstr "Spider solitaire"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:311
+#: lib/retro_hex_chat_web/site/pages/game.ex:320
 #, elixir-autogen, elixir-format
 msgid "Minesweeper"
 msgstr "Minesweeper"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:314
+#: lib/retro_hex_chat_web/site/pages/game.ex:323
 #, elixir-autogen, elixir-format
 msgid "Sudoku"
 msgstr "Sudoku"
 
-#: lib/retro_hex_chat_web/site/pages/game.ex:317
+#: lib/retro_hex_chat_web/site/pages/game.ex:326
 #, elixir-autogen, elixir-format
 msgid "Falling blocks puzzle"
 msgstr "Falling blocks puzzle"
@@ -2219,7 +2219,7 @@ msgid "A picture you turn into art stays on your computer: only the characters a
 msgstr "A picture you turn into art stays on your computer: only the characters are posted."
 
 #: lib/retro_hex_chat_web/controllers/help_content/ui_ascii_art.html.heex:32
-#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:341
+#: lib/retro_hex_chat_web/live/chat_live/window_registry.ex:349
 #: lib/retro_hex_chat_web/program_sheets.ex:111
 #: lib/retro_hex_chat_web/public_pages.ex:125
 #: lib/retro_hex_chat_web/site/pages/ascii_art.ex:23

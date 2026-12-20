@@ -18,7 +18,9 @@ defmodule RetroHexChatWeb.App.ComposerEvents do
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           {:halt | :cont, Phoenix.LiveView.Socket.t()}
   def handle_event("autocomplete_query", params, socket),
-    do: {:halt, put_composer(socket, autocomplete_query: params)}
+    do:
+      {:halt,
+       put_composer(socket, autocomplete_query: params, conversation_members: members(socket))}
 
   def handle_event("autocomplete_close", _params, socket),
     do: {:halt, put_composer(socket, autocomplete_close: true)}
@@ -39,7 +41,7 @@ defmodule RetroHexChatWeb.App.ComposerEvents do
     do: {:halt, put_composer(socket, history_navigate: direction)}
 
   def handle_event("tab_complete", params, socket),
-    do: {:halt, put_composer(socket, tab_complete: params)}
+    do: {:halt, put_composer(socket, tab_complete: params, conversation_members: members(socket))}
 
   def handle_event("syntax_tooltip_query", %{"command" => command, "args" => args}, socket),
     do: {:halt, put_composer(socket, syntax_query: %{command: command, args: args})}
@@ -48,6 +50,9 @@ defmodule RetroHexChatWeb.App.ComposerEvents do
     do: {:halt, put_composer(socket, syntax_dismiss: true)}
 
   def handle_event(_event, _params, socket), do: {:cont, socket}
+
+  # Who can be named here, read at the moment a name is being completed.
+  defp members(socket), do: Map.get(socket.assigns, :conversation_members, [])
 
   defp put_composer(socket, attrs) do
     send_update(Composer, [id: Composer.id()] ++ attrs)

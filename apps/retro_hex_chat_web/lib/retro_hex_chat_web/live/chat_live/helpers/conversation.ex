@@ -127,9 +127,9 @@ defmodule RetroHexChatWeb.ChatLive.Helpers.Conversation do
     socket
     |> assign(conversation_members: members)
     |> Nicklist.reset(members)
-    # A reset rebuilds every row, so the conference marker has to be said
-    # again: the rows that carried it are gone.
-    |> ShareCards.refresh()
+    # The conference marker follows the room on screen, which may be another
+    # room than the list held before.
+    |> ShareCards.mark_in_call()
   end
 
   @doc "Drops the mobile drawers, which overlay the conversation rather than sitting beside it."

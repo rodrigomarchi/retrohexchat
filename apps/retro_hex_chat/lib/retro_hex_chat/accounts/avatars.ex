@@ -41,7 +41,7 @@ defmodule RetroHexChat.Accounts.Avatars do
          :ok <- write(nickname, avatar) do
       Phoenix.PubSub.broadcast(
         RetroHexChat.PubSub,
-        Topics.presence(),
+        Topics.profiles(),
         {:avatar_changed, %{nickname: nickname, avatar: avatar}}
       )
 

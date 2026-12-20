@@ -112,6 +112,26 @@ defmodule RetroHexChat.Topics do
   def presence, do: "presence:global"
 
   @doc """
+  One person coming and going: connecting, leaving, going away and back.
+
+  Heard only by the screens that have a reason to — a private conversation
+  with them open, them on a notify list, their hover card up — rather than by
+  everybody connected, which would make each person's arrival a message to the
+  whole server. Keyed by `Nickname.key/1`, so every spelling is one person.
+  """
+  @spec person(String.t()) :: String.t()
+  def person(nickname) when is_binary(nickname), do: "person:" <> Nickname.key(nickname)
+
+  @doc """
+  The way a person is drawn beside their name — their character and their
+  language's flag — changed. Every screen hears it: the row it restyles may be
+  in any list. A change someone makes by choice, not one every connection
+  makes.
+  """
+  @spec profiles() :: String.t()
+  def profiles, do: "profiles"
+
+  @doc """
   Every Retro Games result as it is recorded, whoever played it and wherever.
 
   One topic for all games rather than one per game: its readers — the service
@@ -131,6 +151,13 @@ defmodule RetroHexChat.Topics do
   """
   @spec games_playing() :: String.t()
   def games_playing, do: "games:playing"
+
+  @doc """
+  Who is playing what and the live matches, worked out once by
+  `RetroHexChat.Games.Board` and told to every screen with the answer.
+  """
+  @spec games_board() :: String.t()
+  def games_board, do: "games:board"
 
   @doc """
   Every arcade game as somebody starts it, whoever and whichever game: what a

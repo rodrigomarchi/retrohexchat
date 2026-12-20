@@ -25,6 +25,7 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
   """
 
   alias RetroHexChat.Nickname
+  alias RetroHexChatWeb.ChatLive.Components.MessageViewport
   alias RetroHexChatWeb.Params
 
   import Phoenix.Component, only: [assign: 2]
@@ -42,7 +43,6 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
       error_event: 2,
       cancel_ignore_timer: 2,
       rebuild_nick_color_fn: 2,
-      refresh_active_message_stream: 2,
       maybe_persist_nick_colors: 2
     ]
 
@@ -346,7 +346,7 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
          |> close_context_menu()
          |> assign(session: new_session)
          |> rebuild_nick_color_fn(new_session)
-         |> refresh_active_message_stream(new_session)
+         |> MessageViewport.restyle_nick(target)
          |> maybe_persist_nick_colors(new_session)
          |> push_status_message(
            dgettext("chat", "Set %{nickname}'s color to %{color}",
@@ -768,8 +768,15 @@ defmodule RetroHexChatWeb.ChatLive.ContextMenuEvents do
     )
   end
 
+  # The roster goes with every change to the menus: what a menu offers (op,
+  # voice, mute) is read from it, and only while a menu is open.
   defp put_menu(socket, attrs) do
-    send_update(UserContextMenus, [id: UserContextMenus.id()] ++ attrs)
+    send_update(
+      UserContextMenus,
+      [id: UserContextMenus.id(), conversation_members: socket.assigns.conversation_members] ++
+        attrs
+    )
+
     socket
   end
 

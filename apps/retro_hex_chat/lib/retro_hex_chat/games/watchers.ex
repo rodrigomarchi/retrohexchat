@@ -19,6 +19,23 @@ defmodule RetroHexChat.Games.Watchers do
     :ok
   end
 
+  @doc """
+  The keys of the pages watching the match of `session_token` now: a page
+  following the watchers topic keeps this set by its diffs (`apply_diff/2`),
+  where a join it already holds is not counted twice.
+  """
+  @spec keys(String.t()) :: MapSet.t(String.t())
+  def keys(session_token),
+    do: session_token |> Topics.lobby_watchers() |> Tracker.list() |> Map.keys() |> MapSet.new()
+
+  @doc "The set of watching pages after a presence diff."
+  @spec apply_diff(MapSet.t(String.t()), %{joins: map(), leaves: map()}) :: MapSet.t(String.t())
+  def apply_diff(keys, %{joins: joins, leaves: leaves}) do
+    keys
+    |> MapSet.union(MapSet.new(Map.keys(joins)))
+    |> MapSet.difference(MapSet.new(Map.keys(leaves)))
+  end
+
   @doc "How many pages are watching the match of `session_token` now."
   @spec count(String.t()) :: non_neg_integer()
   def count(session_token),

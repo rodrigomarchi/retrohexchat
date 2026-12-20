@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:223
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:216
 #, elixir-autogen, elixir-format
 msgid "  %{id} | %{title} | %{channel} | %{url}"
 msgstr "%{id} | %{title} | %{channel} | %{url}"
@@ -63,14 +63,14 @@ msgstr ""
 msgid "%{rank}. %{name}: %{points}pts"
 msgstr "%{rank}. %{name}: %{points} очк."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:638
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:670
 #: lib/retro_hex_chat/bots/capabilities/rss/feed_parser.ex:123
 #: lib/retro_hex_chat/bots/capabilities/rss/feed_parser.ex:151
 #, elixir-autogen, elixir-format
 msgid "(no title)"
 msgstr "(без названия)"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:225
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:218
 #, elixir-autogen, elixir-format
 msgid "(untitled)"
 msgstr "(без названия)"
@@ -115,7 +115,7 @@ msgstr "Активные расписания:"
 msgid "Add a scheduled message"
 msgstr "Добавить запланированное сообщение"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:196
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:189
 #, elixir-autogen, elixir-format
 msgid "Add an RSS feed"
 msgstr "Добавить RSS фид"
@@ -145,7 +145,7 @@ msgstr "Алжир"
 msgid "Alias for roll"
 msgstr "Псевдоним для roll"
 
-#: lib/retro_hex_chat/bots/server.ex:168
+#: lib/retro_hex_chat/bots/server.ex:178
 #, elixir-autogen, elixir-format
 msgid "Already in channel"
 msgstr "Уже на канале"
@@ -237,7 +237,7 @@ msgstr "Синие пришельцы"
 msgid "Bot destroyed"
 msgstr "Бот уничтожен"
 
-#: lib/retro_hex_chat/bots/server.ex:1024
+#: lib/retro_hex_chat/bots/server.ex:1035
 #, elixir-autogen, elixir-format
 msgid "Bot leaving"
 msgstr "Бот уходит"
@@ -357,18 +357,18 @@ msgstr "Ошибка: разрешено не более %{max} граней."
 msgid "Famous for rings"
 msgstr "Известен кольцами"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:255
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:248
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' added: %{url} → %{channel}"
 msgstr "Фид '%{id} добавил: %{url} → %{channel}"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:274
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:287
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:268
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:281
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' not found."
 msgstr "Фид '%{id}' не найден."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:272
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:266
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' removed."
 msgstr "Фид '%{id}' удален."
@@ -383,7 +383,7 @@ msgstr "Итоговые баллы: %{ranked}"
 msgid "Finnish"
 msgstr "Финский"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:199
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:192
 #, elixir-autogen, elixir-format
 msgid "Force check a feed now"
 msgstr "Силовая проверка фид"
@@ -438,7 +438,7 @@ msgstr "Гутенберг"
 msgid "HBO"
 msgstr "HBO"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:498
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:525
 #, elixir-autogen, elixir-format
 msgid "HTTP %{status}"
 msgstr "HTTP %{status}"
@@ -630,7 +630,7 @@ msgstr "Маяк"
 msgid "Linus Torvalds"
 msgstr "Линус Торвальдс"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:197
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:190
 #, elixir-autogen, elixir-format
 msgid "List RSS feeds"
 msgstr "Список RSS фиды"
@@ -660,7 +660,7 @@ msgstr "Марианская впадина"
 msgid "Mars"
 msgstr "Марс"
 
-#: lib/retro_hex_chat/bots/feeds.ex:148
+#: lib/retro_hex_chat/bots/feeds.ex:149
 #, elixir-autogen, elixir-format
 msgid "Maximum %{max} feeds reached."
 msgstr "Максимум %{max} фиды достигнут."
@@ -700,7 +700,7 @@ msgstr "Minecraft"
 msgid "Minimum interval is %{minutes} minutes."
 msgstr "Минимальный интервал: %{minutes} мин."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:237
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:230
 #, elixir-autogen, elixir-format
 msgid "Missing channel. Usage: rss add <url> <#channel>"
 msgstr "Не указан канал. Использование: rss add <url> <#channel>"
@@ -760,7 +760,7 @@ msgstr "Нил"
 msgid "Nintendo"
 msgstr "Nintendo"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:220
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:213
 #, elixir-autogen, elixir-format
 msgid "No RSS feeds configured."
 msgstr "RSS фиды не настроен."
@@ -801,7 +801,7 @@ msgstr "Не Сидней"
 msgid "Not Toronto"
 msgstr "Не Торонто"
 
-#: lib/retro_hex_chat/bots/server.ex:188
+#: lib/retro_hex_chat/bots/server.ex:198
 #, elixir-autogen, elixir-format
 msgid "Not in channel"
 msgstr "Не в канале"
@@ -897,12 +897,12 @@ msgstr "RDJ"
 msgid "ROY G BIV"
 msgstr "Рой Джи Бив"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:221
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:214
 #, elixir-autogen, elixir-format
 msgid "RSS Feeds:"
 msgstr "RSS Фиды:"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:34
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:35
 #, elixir-autogen, elixir-format
 msgid "RSS feed reader that posts updates to channels"
 msgstr "RSS фид Reader, который публикует обновления для каналов"
@@ -922,7 +922,7 @@ msgstr "Красная таблетка"
 msgid "Remove a schedule"
 msgstr "Удалить расписание"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:198
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:191
 #, elixir-autogen, elixir-format
 msgid "Remove an RSS feed"
 msgstr "Удалить RSS фид"
@@ -1170,7 +1170,7 @@ msgstr "Неизвестная категория «%{category}». Доступ�
 msgid "Unknown feed format (expected RSS 2.0 or Atom)"
 msgstr "Неизвестный формат фид (ожидаемый RSS 2.0 или Atom)"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:238
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:231
 #, elixir-autogen, elixir-format
 msgid "Usage: rss add <url> <#channel>"
 msgstr "Использование: rss add <url> <#channel>"
@@ -1716,22 +1716,22 @@ msgstr "{никнейм}"
 msgid "~3 x 10^5 km/s"
 msgstr "~3 x 105 км/s"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:305
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:299
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' checked. Nothing new."
 msgstr "Фид '%{id}' проверено. Ничего нового."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:293
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:287
 #, elixir-autogen, elixir-format
 msgid "Feed '%{id}' posts to %{channel}. Ask there to check it."
 msgstr "Фид '%{id}' посты на %{channel}. Попросите там проверить."
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:692
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:724
 #, elixir-autogen, elixir-format
 msgid "RSS"
 msgstr "RSS"
 
-#: lib/retro_hex_chat/bots/feeds.ex:118
+#: lib/retro_hex_chat/bots/feeds.ex:119
 #, elixir-autogen, elixir-format
 msgid "Refusing %{url}: %{reason}"
 msgstr "Отказано для %{url}: %{reason}"
@@ -1741,7 +1741,7 @@ msgstr "Отказано для %{url}: %{reason}"
 msgid "Repeat window must be a non-negative number of seconds"
 msgstr "Окно повтора должно быть неотрицательным числом секунд"
 
-#: lib/retro_hex_chat/bots/capabilities/rss.ex:162
+#: lib/retro_hex_chat/bots/capabilities/rss.ex:155
 #, elixir-autogen, elixir-format
 msgid "Only server administrators can manage feeds."
 msgstr "Управлять лентами могут только администраторы сервера."
@@ -1751,12 +1751,12 @@ msgstr "Управлять лентами могут только админис
 msgid "Only server administrators can manage schedules."
 msgstr "Управлять расписаниями могут только администраторы сервера."
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:71
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:72
 #, elixir-autogen, elixir-format
 msgid "redirect without location"
 msgstr "перенаправление без адреса"
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:68
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:69
 #, elixir-autogen, elixir-format
 msgid "too many redirects"
 msgstr "Слишком много перенаправлений"
@@ -1816,17 +1816,17 @@ msgstr "Управление и как начать"
 msgid "Announces Retro Games matches and arcade games as they start, rankings and the weekly challenge"
 msgstr "Анонсирует матчи Ретро-игр и аркадные игры по мере их запуска, рейтинги и еженедельное испытание"
 
-#: lib/retro_hex_chat/bots/feeds.ex:138
+#: lib/retro_hex_chat/bots/feeds.ex:139
 #, elixir-autogen, elixir-format
 msgid "%{bot} has not joined %{channel}. Add %{channel} to the bot first."
 msgstr "%{bot} не присоединился к %{channel}. Сначала добавьте %{channel} боту."
 
-#: lib/retro_hex_chat/bots/feeds.ex:124
+#: lib/retro_hex_chat/bots/feeds.ex:125
 #, elixir-autogen, elixir-format
 msgid "Write the channel name after the #."
 msgstr "Напишите имя канала после #."
 
-#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:84
+#: lib/retro_hex_chat/bots/capabilities/rss/fetcher.ex:85
 #, elixir-autogen, elixir-format
 msgid "This feed is too large."
 msgstr "фид слишком большой."

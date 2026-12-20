@@ -16,6 +16,7 @@ defmodule RetroHexChat.Services.Queries do
   alias RetroHexChat.Services.RegisteredChannel
   alias RetroHexChat.Services.RegisteredNick
   alias RetroHexChat.Services.ServerSetting
+  alias RetroHexChat.Services.SettingsCache
 
   # Curated lists grow only when an operator adds an entry, never from traffic.
   # The bound exists so the query cannot be unbounded, not to stop anyone.
@@ -42,6 +43,16 @@ defmodule RetroHexChat.Services.Queries do
   def get_nickname_by_id(id) do
     from(n in RegisteredNick, where: n.id == ^id, select: n.nickname)
     |> Repo.one()
+  end
+
+  @doc "The nicknames of these registered ids, keyed by id, in one query."
+  @spec nicknames_by_ids([integer()]) :: %{integer() => String.t()}
+  def nicknames_by_ids([]), do: %{}
+
+  def nicknames_by_ids(ids) do
+    from(n in RegisteredNick, where: n.id in ^ids, select: {n.id, n.nickname})
+    |> Repo.all()
+    |> Map.new()
   end
 
   @doc "Whether `id` is a registered nickname's (nil never is)."
@@ -614,26 +625,32 @@ defmodule RetroHexChat.Services.Queries do
 
   @spec get_setting(String.t()) :: String.t() | nil
   def get_setting(key) do
-    case Repo.get_by(ServerSetting, key: key) do
-      nil -> nil
-      setting -> setting.value
-    end
+    SettingsCache.fetch(key, fn ->
+      case Repo.get_by(ServerSetting, key: key) do
+        nil -> nil
+        setting -> setting.value
+      end
+    end)
   end
 
   @spec upsert_setting(String.t(), String.t() | nil, String.t()) ::
           {:ok, ServerSetting.t()} | {:error, Ecto.Changeset.t()}
   def upsert_setting(key, value, updated_by) do
-    case Repo.get_by(ServerSetting, key: key) do
-      nil ->
-        %ServerSetting{}
-        |> ServerSetting.changeset(%{key: key, value: value, updated_by: updated_by})
-        |> Repo.insert()
+    written =
+      case Repo.get_by(ServerSetting, key: key) do
+        nil ->
+          %ServerSetting{}
+          |> ServerSetting.changeset(%{key: key, value: value, updated_by: updated_by})
+          |> Repo.insert()
 
-      existing ->
-        existing
-        |> ServerSetting.changeset(%{value: value, updated_by: updated_by})
-        |> Repo.update()
-    end
+        existing ->
+          existing
+          |> ServerSetting.changeset(%{value: value, updated_by: updated_by})
+          |> Repo.update()
+      end
+
+    with {:ok, setting} <- written, do: SettingsCache.put(key, setting.value)
+    written
   end
 
   @doc "Every server setting, by key. Curated by admins, so bounded."

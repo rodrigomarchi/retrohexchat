@@ -20,6 +20,7 @@ defmodule RetroHexChat.DataCase do
   alias RetroHexChat.Channels.Server, as: ChannelServer
   alias RetroHexChat.Channels.Supervisor, as: ChannelSupervisor
   alias RetroHexChat.Scraper.Cache, as: ScraperCache
+  alias RetroHexChat.Services.SettingsCache
 
   using do
     quote do
@@ -50,9 +51,11 @@ defmodule RetroHexChat.DataCase do
     # test starts, and that test silently gets the previous test's answer instead
     # of reaching its own stub.
     ScraperCache.clear()
+    SettingsCache.clear()
 
     on_exit(fn ->
       ScraperCache.clear()
+      SettingsCache.clear()
       Sandbox.stop_owner(pid)
     end)
   end

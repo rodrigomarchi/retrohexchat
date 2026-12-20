@@ -128,3 +128,7 @@ config :phoenix, :stacktrace_depth, 20
 config :retro_hex_chat,
   admins: ["Admin"],
   server_operators: ["Oper"]
+
+# Values built once per language (RetroHexChat.PerLocale) would outlive the
+# code the reloader swaps under them: development builds them on every call.
+config :retro_hex_chat, per_locale_memo: false

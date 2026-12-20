@@ -218,4 +218,45 @@ defmodule RetroHexChat.Chat.HighlightTest do
                )
     end
   end
+
+  # The whole-word rule, case by case: a word character is [A-Za-z0-9_], and
+  # case folds over ASCII letters only.
+  describe "whole-word boundaries" do
+    defp hit?(text, word) do
+      words = [HighlightWord.new(word: word, bg_color: nil, position: 0)]
+      Highlight.check(text, "Nobody", words, "Alice") != :no_highlight
+    end
+
+    @tag :unit
+    test "at the start, at the end and alone" do
+      assert hit?("deploy now", "deploy")
+      assert hit?("now deploy", "deploy")
+      assert hit?("deploy", "deploy")
+      assert hit?("DePloY!", "deploy")
+    end
+
+    @tag :unit
+    test "never inside a longer word, digits and underscores included" do
+      refute hit?("redeploy", "deploy")
+      refute hit?("deploys", "deploy")
+      refute hit?("deploy2", "deploy")
+      refute hit?("_deploy", "deploy")
+    end
+
+    @tag :unit
+    test "a later occurrence counts when an earlier one is inside a word" do
+      assert hit?("redeploy then deploy", "deploy")
+    end
+
+    @tag :unit
+    test "an occurrence overlapping an earlier one counts" do
+      assert hit?("xx x x", "x x")
+    end
+
+    @tag :unit
+    test "letters outside ASCII are neither folded nor word characters" do
+      refute hit?("ÉCOLE", "école")
+      assert hit?("éteam", "team")
+    end
+  end
 end

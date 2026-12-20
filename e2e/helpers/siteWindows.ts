@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from "@playwright/test";
+import { waitForView } from "./liveView";
 
 /**
  * The windows of a page of the site, as a reader meets them: a group over the
@@ -62,12 +63,7 @@ export async function bringForward(page: Page, windowId: string) {
 export async function openSiteTab(page: Page, section: string) {
   // A tab chosen before the socket joins is drawn again by the join, on the
   // page's first tab: a reader does not click that fast, so wait as they do.
-  await page.waitForFunction(
-    () =>
-      !!document
-        .querySelector("[data-phx-main]")
-        ?.classList.contains("phx-connected"),
-  );
+  await waitForView(page);
   const window = page.getByTestId("site-window-page");
   await window.getByTestId(`site-tab-${section}`).click();
   const panel = window.getByTestId(`site-tab-panel-${section}`);

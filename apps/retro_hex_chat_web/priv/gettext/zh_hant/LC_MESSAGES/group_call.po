@@ -91,8 +91,8 @@ msgid "End the group call in %{channel} for everyone? All participants will be d
 msgstr "要為所有人結束 %{channel} 的群組通話嗎?所有參與者都會被中斷連線。"
 
 #: lib/retro_hex_chat_web/components/ui/chat/visitor_greeting_card.ex:109
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:340
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:369
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:345
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:374
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1040
 #: lib/retro_hex_chat_web/components/ui/group_call/panel.ex:1041
 #: lib/retro_hex_chat_web/live/app/call_live.ex:62
@@ -127,7 +127,7 @@ msgstr "群組通話的媒體品質不穩定。"
 msgid "Group calls are available in channels only."
 msgstr "群組通話只能在頻道中使用。"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:341
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:346
 #, elixir-autogen, elixir-format
 msgid "Identify with NickServ to use group calls"
 msgstr "請先向 NickServ 驗證身分才能使用群組通話"
@@ -235,7 +235,7 @@ msgstr "開關麥克風"
 msgid "Unmute participant"
 msgstr "取消參與者靜音"
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:475
+#: lib/retro_hex_chat_web/live/app/call_live.ex:477
 #: lib/retro_hex_chat_web/live/chat_live/group_call_events.ex:163
 #, elixir-autogen, elixir-format
 msgid "You must be identified with NickServ to use group calls."
@@ -246,7 +246,7 @@ msgstr "你必須先向 NickServ 驗證身分才能使用群組通話。"
 msgid "You must be registered to moderate group calls."
 msgstr "你必須先註冊才能管理群組通話。"
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:482
+#: lib/retro_hex_chat_web/live/app/call_live.ex:484
 #: lib/retro_hex_chat_web/live/chat_live/group_call_events.ex:82
 #, elixir-autogen, elixir-format
 msgid "You must be registered with NickServ to use group calls."
@@ -258,76 +258,76 @@ msgstr "你必須在 NickServ 註冊才能使用群組通話。"
 msgid "%{active}/%{total} active"
 msgstr "%{active}/%{total} 使用中"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:544
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:543
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{count} conference camera."
 msgid_plural "%{actor} allowed %{count} conference cameras."
 msgstr[0] "%{actor} 允許了 %{count} 個會議攝影機。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:530
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:529
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{count} conference microphone."
 msgid_plural "%{actor} allowed %{count} conference microphones."
 msgstr[0] "%{actor} 允許了 %{count} 個會議麥克風。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:627
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:626
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target} to share a screen again."
 msgstr "%{actor} 允許 %{target} 再次分享螢幕。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:638
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:637
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target} to speak."
 msgstr "%{actor} 允許了 %{target} 發言。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:591
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:590
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target}'s conference camera."
 msgstr "%{actor} 允許了 %{target} 的會議攝影機。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:569
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:568
 #, elixir-autogen, elixir-format
 msgid "%{actor} allowed %{target}'s conference microphone."
 msgstr "%{actor} 允許了 %{target} 的會議麥克風。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:656
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:655
 #, elixir-autogen, elixir-format
 msgid "%{actor} locked the conference."
 msgstr "%{actor} 鎖定了會議。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:502
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:501
 #, elixir-autogen, elixir-format
 msgid "%{actor} muted %{count} conference microphone."
 msgid_plural "%{actor} muted %{count} conference microphones."
 msgstr[0] "%{actor} 將 %{count} 個會議麥克風靜音。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:558
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:557
 #, elixir-autogen, elixir-format
 msgid "%{actor} muted %{target}'s conference microphone."
 msgstr "%{actor} 將 %{target} 的會議麥克風靜音。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:649
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:648
 #, elixir-autogen, elixir-format
 msgid "%{actor} removed %{target} from the conference."
 msgstr "%{actor} 將 %{target} 移出了會議。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:616
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:615
 #, elixir-autogen, elixir-format
 msgid "%{actor} stopped %{target}'s screen share."
 msgstr "%{actor} 停止了 %{target} 的螢幕分享。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:516
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:515
 #, elixir-autogen, elixir-format
 msgid "%{actor} turned off %{count} conference camera."
 msgid_plural "%{actor} turned off %{count} conference cameras."
 msgstr[0] "%{actor} 關閉了 %{count} 個會議攝影機。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:580
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:579
 #, elixir-autogen, elixir-format
 msgid "%{actor} turned off %{target}'s conference camera."
 msgstr "%{actor} 關閉了 %{target} 的會議攝影機。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:660
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:659
 #, elixir-autogen, elixir-format
 msgid "%{actor} unlocked the conference."
 msgstr "%{actor} 解除鎖定了會議。"
@@ -348,7 +348,7 @@ msgstr "%{connected}/%{total} 已連線"
 msgid "%{connection} / ICE %{ice}"
 msgstr "%{connection}/ ICE %{ice}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:301
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:306
 #, elixir-autogen, elixir-format
 msgid "%{hours}h %{minutes}m"
 msgstr "%{hours}h %{minutes}m"
@@ -363,7 +363,7 @@ msgstr "%{inbound} 進 / %{fanout} 扇出"
 msgid "%{level} quality: RTT %{rtt} ms, loss %{loss}%, %{bitrate} kbps, %{fps} fps, freezes %{freezes}"
 msgstr "%{level} 品質:RTT %{rtt} ms,遺失 %{loss}%,%{bitrate} kbps,%{fps} fps,凍結 %{freezes}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:303
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:308
 #, elixir-autogen, elixir-format
 msgid "%{minutes}m"
 msgstr "%{minutes}米"
@@ -431,7 +431,7 @@ msgstr "%{packets} 封包 / %{bytes}"
 msgid "%{sent} up / %{received} down"
 msgstr "%{sent} 上 / %{received} 下"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:344
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:349
 #, elixir-autogen, elixir-format
 msgid "%{state} conference in %{channel}: %{count}/%{max} participants, %{duration}"
 msgstr "%{channel} 的%{state}會議:%{count}/%{max} 位參與者,%{duration}"
@@ -446,12 +446,12 @@ msgstr "%{status} / 上限 %{max}"
 msgid "%{subs} subs / %{routes} routes"
 msgstr "%{subs} 個訂閱 / %{routes} 條路由"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:601
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:600
 #, elixir-autogen, elixir-format
 msgid "%{target} started sharing a screen."
 msgstr "%{target} 開始分享螢幕。"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:608
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:607
 #, elixir-autogen, elixir-format
 msgid "%{target} stopped sharing a screen."
 msgstr "%{target} 停止分享螢幕。"
@@ -477,9 +477,9 @@ msgstr "0 個使用中"
 msgid "0 connected"
 msgstr "0 個已連線"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:289
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:310
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:314
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:294
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:315
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:319
 #, elixir-autogen, elixir-format
 msgid "0m"
 msgstr "0m"
@@ -639,7 +639,7 @@ msgstr "精簡會議控制"
 msgid "Conference connection closes"
 msgstr "會議連線會關閉"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:464
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:463
 #, elixir-autogen, elixir-format
 msgid "Conference ended in %{channel}."
 msgstr "%{channel} 的會議已結束。"
@@ -654,7 +654,7 @@ msgstr "會議版面配置控制"
 msgid "Conference media"
 msgstr "會議媒體"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:664
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:663
 #, elixir-autogen, elixir-format
 msgid "Conference moderation updated."
 msgstr "會議管理設定已更新。"
@@ -674,7 +674,7 @@ msgstr "會議參與者"
 msgid "Conference reactions"
 msgstr "會議回應"
 
-#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:431
+#: lib/retro_hex_chat_web/live/chat_live/pubsub_handlers/channel_state.ex:430
 #, elixir-autogen, elixir-format
 msgid "Conference started in %{channel}."
 msgstr "會議已在 %{channel} 開始。"
@@ -719,7 +719,7 @@ msgstr "無法更新參與者的螢幕分享。"
 msgid "Could not update participants."
 msgstr "無法更新參與者。"
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:992
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1019
 #, elixir-autogen, elixir-format
 msgid "Could not update raised hand."
 msgstr "無法更新舉手狀態。"
@@ -729,7 +729,7 @@ msgstr "無法更新舉手狀態。"
 msgid "Default device"
 msgstr "預設裝置"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:358
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:363
 #, elixir-autogen, elixir-format
 msgid "Degraded"
 msgstr "不穩定"
@@ -740,7 +740,7 @@ msgstr "不穩定"
 msgid "Download"
 msgstr "下載"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:359
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:364
 #, elixir-autogen, elixir-format
 msgid "Ending"
 msgstr "正在結束"
@@ -800,7 +800,7 @@ msgstr "影格率"
 msgid "Freezes"
 msgstr "畫面凍結"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:356
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:361
 #, elixir-autogen, elixir-format
 msgid "Full"
 msgstr "已滿"
@@ -939,7 +939,7 @@ msgstr "限制原因"
 msgid "Lock conference"
 msgstr "鎖定會議"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:357
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:362
 #, elixir-autogen, elixir-format
 msgid "Locked"
 msgstr "已鎖定"
@@ -1463,7 +1463,7 @@ msgstr "等待參與者加入"
 msgid "Your camera is not being sent."
 msgstr "你的攝影機未傳送畫面。"
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:1004
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1031
 #, elixir-autogen, elixir-format
 msgid "Your camera was disabled by a moderator."
 msgstr "你的攝影機已被主持人停用。"
@@ -1478,7 +1478,7 @@ msgstr "攝影機就緒後,你的本機預覽會顯示在這裡。"
 msgid "Your microphone and camera are off."
 msgstr "你的麥克風和攝影機都已關閉。"
 
-#: lib/retro_hex_chat_web/live/call_live/events.ex:1001
+#: lib/retro_hex_chat_web/live/call_live/events.ex:1028
 #, elixir-autogen, elixir-format
 msgid "Your microphone was muted by a moderator."
 msgstr "你的麥克風已被主持人靜音。"
@@ -1755,12 +1755,12 @@ msgstr "已在房間內"
 msgid "Nobody yet — you would be the first."
 msgstr "還沒有人——你會是第一個。"
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:468
+#: lib/retro_hex_chat_web/live/app/call_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "This conference has ended."
 msgstr "此會議已結束。"
 
-#: lib/retro_hex_chat_web/live/app/call_live.ex:462
+#: lib/retro_hex_chat_web/live/app/call_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "This conference is no longer available."
 msgstr "此會議已無法使用。"
@@ -1811,12 +1811,12 @@ msgstr "%{channel} 的會議正在進行，它的卡片就是下面這一行。"
 msgid "Moderation"
 msgstr "管理"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:372
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:377
 #, elixir-autogen, elixir-format
 msgid "Group Call · %{state}"
 msgstr "群組通話 · %{state}"
 
-#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:355
+#: lib/retro_hex_chat_web/components/ui/group_call/channel_badge.ex:360
 #, elixir-autogen, elixir-format
 msgid "In progress"
 msgstr "進行中"
