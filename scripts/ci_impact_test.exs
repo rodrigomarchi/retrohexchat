@@ -49,6 +49,22 @@ defmodule CIImpactTest do
     assert "script_tooling" in plan.surfaces
   end
 
+  test "art generators and fixtures run the Python tests; the pixel-art tools also lint.css" do
+    art =
+      CIImpact.plan([
+        "apps/retro_hex_chat_web/assets/art/cards/build_deck.py",
+        "e2e/scripts/make_cake_fixture.py"
+      ])
+
+    assert art.fallback == nil
+    assert art.checks == ["py_tests"]
+
+    tools = CIImpact.plan(["virtual.space/tools/author_ui.py"])
+    assert tools.fallback == nil
+    assert "lint_css" in tools.checks
+    assert "py_tests" in tools.checks
+  end
+
   test "the Makefile and the CI's own Python still fall back to the full guard" do
     for file <- ["Makefile", "scripts/ci_cache.py"] do
       assert CIImpact.plan([file]).fallback.level == :full, file

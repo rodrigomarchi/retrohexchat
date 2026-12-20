@@ -183,6 +183,7 @@ defmodule CIImpact do
         plan
         |> surface("script_tooling", "#{file} changed Python tooling")
         |> add("py_tests", "#{file} changed Python tooling")
+        |> maybe_generated_art(file)
 
       true ->
         full(plan, "#{file} has no impact rule")
@@ -696,11 +697,18 @@ defmodule CIImpact do
 
   defp script_test?(file), do: String.starts_with?(file, "scripts/tests/")
 
-  # Report and console scripts run outside mix; their tests are the Python suite.
+  # Python runs outside mix: reports, consoles, art generators, fixtures. Its
+  # tests are the Python suite; the CI's own Python is a global file instead.
   defp python_tooling?(file) do
-    (String.starts_with?(file, "scripts/") and String.ends_with?(file, ".py")) or
-      file == "mk/tooling.mk"
+    String.ends_with?(file, ".py") or file == "mk/tooling.mk"
   end
+
+  # The pixel-art tools build committed UI kits and the character creator,
+  # which lint.css rebuilds and compares.
+  defp maybe_generated_art(plan, "virtual.space/tools/" <> _ = file),
+    do: add(plan, "lint_css", "#{file} builds art lint.css compares")
+
+  defp maybe_generated_art(plan, _file), do: plan
 
   defp path_contains_any?(file, patterns), do: Enum.any?(patterns, &String.contains?(file, &1))
 end
