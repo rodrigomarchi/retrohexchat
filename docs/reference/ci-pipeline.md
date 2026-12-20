@@ -22,7 +22,12 @@ and this file is the defect.
    needs. A file no rule knows, or one everything depends on (the Makefile,
    `mix.exs`, `mix.lock`, `config/`, `test/support/`, `test_helper.exs`,
    migrations, the CI scripts), runs the full list. Browser smokes join only with
-   `BROWSER=1`, since the full run never opens a browser either.
+   `BROWSER=1`, since the full run never opens a browser either. Python tooling
+   — any `scripts/**.py` outside the CI's own, and `mk/tooling.mk` — runs only
+   the Python tests, so a report target belongs in `mk/tooling.mk`, never in the
+   Makefile, whose every edit runs everything. When `EXPLAIN=1` still says
+   `Fallback: full` for a diff with no Elixir in it, give the file a rule here
+   rather than paying for the full run.
 3. **The tests** (`scripts/ci_test_selection.exs`), after compile, from the xref
    graph and the router: a test runs when it changed, is named after a changed
    file, names a module the change reaches by walking back through callers, or

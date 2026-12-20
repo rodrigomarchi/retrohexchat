@@ -35,6 +35,26 @@ defmodule CIImpactTest do
     assert plan.checks == CIImpact.full_checks()
   end
 
+  test "Python tooling runs the Python tests, not the full guard" do
+    plan =
+      CIImpact.plan([
+        "scripts/analytics_console.py",
+        "scripts/analytics/ga.py",
+        "scripts/seo/google.py",
+        "mk/tooling.mk"
+      ])
+
+    assert plan.fallback == nil
+    assert plan.checks == ["py_tests"]
+    assert "script_tooling" in plan.surfaces
+  end
+
+  test "the Makefile and the CI's own Python still fall back to the full guard" do
+    for file <- ["Makefile", "scripts/ci_cache.py"] do
+      assert CIImpact.plan([file]).fallback.level == :full, file
+    end
+  end
+
   test "domain source protects domain and web consumers" do
     plan = CIImpact.plan(["apps/retro_hex_chat/lib/retro_hex_chat/chat/message.ex"])
 

@@ -179,6 +179,11 @@ defmodule CIImpact do
         |> add("ci_impact_tests", "#{file} changed script tests")
         |> add("py_tests", "#{file} changed script tests")
 
+      python_tooling?(file) ->
+        plan
+        |> surface("script_tooling", "#{file} changed Python tooling")
+        |> add("py_tests", "#{file} changed Python tooling")
+
       true ->
         full(plan, "#{file} has no impact rule")
     end
@@ -627,6 +632,7 @@ defmodule CIImpact do
       ".formatter.exs",
       ".credo.exs",
       "scripts/ci.exs",
+      "scripts/ci_cache.py",
       "scripts/ci_impact.exs",
       "scripts/ci_impact_test.exs",
       "scripts/ci_github_plan.exs",
@@ -689,6 +695,12 @@ defmodule CIImpact do
   end
 
   defp script_test?(file), do: String.starts_with?(file, "scripts/tests/")
+
+  # Report and console scripts run outside mix; their tests are the Python suite.
+  defp python_tooling?(file) do
+    (String.starts_with?(file, "scripts/") and String.ends_with?(file, ".py")) or
+      file == "mk/tooling.mk"
+  end
 
   defp path_contains_any?(file, patterns), do: Enum.any?(patterns, &String.contains?(file, &1))
 end
