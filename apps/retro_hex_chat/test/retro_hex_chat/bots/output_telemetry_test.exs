@@ -62,9 +62,11 @@ defmodule RetroHexChat.Bots.OutputTelemetryTest do
   end
 
   # Test config sets no gap between a bot's messages; this one restores a real
-  # gap, short enough not to cost seconds and wide enough to tell a wait from
-  # the time a send takes.
-  @interval_ms 200
+  # gap. A message is held back only when the send before it took less than
+  # the gap, so the gap has to be wider than the slowest send of a machine
+  # running the whole suite in parallel partitions: a fifth of a second was
+  # not, and the third message went out without waiting.
+  @interval_ms 1_000
 
   defp with_pace_interval(interval_ms) do
     previous = Application.get_env(:retro_hex_chat, :bot_pace_interval_ms)
