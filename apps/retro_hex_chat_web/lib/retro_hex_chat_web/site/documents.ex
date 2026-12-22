@@ -329,11 +329,13 @@ defmodule RetroHexChatWeb.Site.Documents do
   # ── The chat ──────────────────────────────────────────────────
 
   defp show_chat(socket, canonical_path, stays_behind? \\ false) do
+    named = named_channel(canonical_path)
+
     head =
       Head.for_chat(
-        chat_title(socket.assigns, canonical_path),
+        chat_title(socket.assigns, canonical_path, named),
         canonical_path,
-        chat_description(canonical_path)
+        chat_description(named)
       )
 
     socket
@@ -345,48 +347,49 @@ defmodule RetroHexChatWeb.Site.Documents do
   defp canonical_chat_path(:channel, %{"channel" => channel}), do: Address.channel_path(channel)
   defp canonical_chat_path(_action, _params), do: "/"
 
-  # A channel names itself only when a stranger could have listed it anyway:
-  # the title of an address is what a shared link unfurls into.
-  defp chat_title(_assigns, "/c/" <> _ = path) do
+  # The channel an address may name to a stranger, with the game it is about,
+  # asked once for the title and the description together. A channel names
+  # itself only when a stranger could have listed it anyway: the title of an
+  # address is what a shared link unfurls into. Every channel address arrives
+  # here, existing or not, so the answer costs one lookup however many lines
+  # of the head use it.
+  defp named_channel("/c/" <> _ = path) do
     channel = path |> String.replace_prefix("/c/", "") |> URI.decode() |> Name.ensure_prefix()
 
-    cond do
-      not Visibility.nameable?(channel) -> "RetroHexChat"
-      game = game_named(channel) -> "#{channel} — #{game} — RetroHexChat"
-      true -> "#{channel} — RetroHexChat"
-    end
+    if Visibility.nameable?(channel), do: {channel, game_named(channel)}
   end
 
-  defp chat_title(assigns, _path), do: ChatTitle.document_title(assigns.session, false)
+  defp named_channel(_path), do: nil
+
+  defp chat_title(_assigns, "/c/" <> _, nil), do: "RetroHexChat"
+  defp chat_title(_assigns, "/c/" <> _, {channel, nil}), do: "#{channel} — RetroHexChat"
+
+  defp chat_title(_assigns, "/c/" <> _, {channel, game}),
+    do: "#{channel} — #{game} — RetroHexChat"
+
+  defp chat_title(assigns, _path, _named), do: ChatTitle.document_title(assigns.session, false)
 
   # What a shared link to a channel says under its title, in the link's
   # language: what the channel is and that anyone may read it, never what is
   # said in it. A channel that may not be named says nothing of its own.
-  defp chat_description("/c/" <> _ = path) do
-    channel = path |> String.replace_prefix("/c/", "") |> URI.decode() |> Name.ensure_prefix()
+  defp chat_description(nil), do: nil
 
-    cond do
-      not Visibility.nameable?(channel) ->
-        nil
-
-      game = game_named(channel) ->
-        dgettext(
-          "landing",
-          "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play.",
-          channel: channel,
-          game: game
-        )
-
-      true ->
-        dgettext(
-          "landing",
-          "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk.",
-          channel: channel
-        )
-    end
+  defp chat_description({channel, nil}) do
+    dgettext(
+      "landing",
+      "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk.",
+      channel: channel
+    )
   end
 
-  defp chat_description(_path), do: nil
+  defp chat_description({channel, game}) do
+    dgettext(
+      "landing",
+      "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play.",
+      channel: channel,
+      game: game
+    )
+  end
 
   # A game's channel says which game it is about in a shared link's preview.
   defp game_named(channel) do

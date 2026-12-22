@@ -63,4 +63,40 @@ defmodule RetroHexChatWeb.Site.ChannelPreviewTest do
     refute description =~ name
     assert description =~ "Run your own chat server"
   end
+
+  # Any name at all can be typed after /c/, and a crawler that invents them
+  # arrives with a new one each time: the head is answered from one lookup
+  # for the channel, not one per line of it.
+  test "a channel's head asks for the channel once", %{conn: conn, slug: slug} do
+    for path <- ["/c/#{slug}", "/c/never-registered-#{slug}"] do
+      handler = "channel-head-lookups-#{System.unique_integer([:positive])}"
+      test_pid = self()
+
+      :telemetry.attach(
+        handler,
+        [:retro_hex_chat, :repo, :query],
+        fn _event, _measurements, %{source: source}, _config ->
+          send(test_pid, {:query, source})
+        end,
+        nil
+      )
+
+      try do
+        conn |> recycle() |> get(path) |> html_response(200)
+      after
+        :telemetry.detach(handler)
+      end
+
+      assert lookups(0) == 1, "#{path} looked the channel up more than once"
+    end
+  end
+
+  defp lookups(seen) do
+    receive do
+      {:query, "registered_channels"} -> lookups(seen + 1)
+      {:query, _other} -> lookups(seen)
+    after
+      0 -> seen
+    end
+  end
 end
