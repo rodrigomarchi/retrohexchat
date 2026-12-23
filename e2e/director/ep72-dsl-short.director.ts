@@ -56,9 +56,13 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
     // DSL's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
+    // The mirror fetches DSL's CD from the real host once: here, off camera, so
+    // the start the viewer sees never waits for this machine's network.
+    const warm = await browser.newContext();
+    await openDslPc(await warm.newPage());
+    await warm.close();
     ctx = await cameraContext(browser, NICK, {
       timezoneId: "America/Sao_Paulo",
       mobile: true,

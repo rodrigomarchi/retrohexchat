@@ -60,8 +60,7 @@ test.describe("EP70 Short RISC OS on a phone", () => {
     // The Risc PC's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
     ctx = await cameraContext(browser, NICK, {
       timezoneId: "America/Sao_Paulo",
@@ -80,6 +79,12 @@ test.describe("EP70 Short RISC OS on a phone", () => {
       "placeholder",
       new RegExp(ROOM),
     );
+    // Off camera: RISC OS started once on this phone, so the mirror holds its
+    // 19 MB and the start the viewer sees never waits for the network.
+    const warm = await ctx.newPage();
+    await openRiscosPc(warm);
+    await warm.close();
+    await page.bringToFront();
   });
 
   test.afterAll(async () => {

@@ -98,8 +98,7 @@ test.describe("EP68 ReactOS in your browser", () => {
     // ReactOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
 
     ctx = await cameraContext(browser, NICK, {

@@ -59,9 +59,13 @@ test.describe("EP69 Short KolibriOS on a phone", () => {
     // KolibriOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
+    // The mirror fetches KolibriOS from the real host once: here, off camera, so
+    // the start the viewer sees never waits for this machine's network.
+    const warm = await browser.newContext();
+    await openKolibriosPc(await warm.newPage());
+    await warm.close();
     ctx = await cameraContext(browser, NICK, {
       timezoneId: "America/Sao_Paulo",
     });

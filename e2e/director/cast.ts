@@ -1,4 +1,4 @@
-import { Browser } from "@playwright/test";
+import { Browser, expect } from "@playwright/test";
 import { closeUsers, TestUser } from "../helpers/chatUsers";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
@@ -103,6 +103,21 @@ export class Cast {
     const member = this.members.get(nick);
     if (!member) throw new Error(`${nick} is not in the cast (${this.nicks})`);
     return member;
+  }
+
+  /**
+   * Takes people into a channel and waits until each one's screen is on it: a
+   * line typed while the window still changes channel is lost with the input.
+   */
+  async join(nicks: readonly string[], room: string): Promise<void> {
+    for (const nick of nicks) {
+      const { chat } = this.member(nick);
+      await chat.sendMessage(`/join ${room}`);
+      await expect(chat.chatInput).toHaveAttribute(
+        "placeholder",
+        new RegExp(room),
+      );
+    }
   }
 
   /**

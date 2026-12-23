@@ -84,8 +84,7 @@ test.describe("EP70 RISC OS in your browser", () => {
     // The Risc PC's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
 
     ctx = await cameraContext(browser, NICK, {

@@ -18,6 +18,7 @@ import {
   fingerToStartOnReactos,
   openReactosPc,
   programOnTaskbar,
+  runOnReactos,
 } from "../helpers/reactosPc";
 import { ChatPage } from "../pages/ChatPage";
 import { ConnectPage } from "../pages/ConnectPage";
@@ -56,9 +57,18 @@ test.describe("EP68 Short ReactOS on a phone", () => {
     // ReactOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
-    for (const nick of FRIENDS)
-      await cast.member(nick).chat.sendMessage(`/join ${ROOM}`);
+    await cast.join(FRIENDS, ROOM);
     await cast.play(EARLIER);
+    // The mirror fetches ReactOS and Solitaire's part of the disk from the
+    // real host once: here, off camera, so nothing the viewer sees waits for
+    // this machine's network.
+    const warm = await browser.newContext();
+    const warmPage = await openReactosPc(await warm.newPage());
+    await runOnReactos(warmPage, "sol");
+    await expect
+      .poll(() => programOnTaskbar(warmPage), { timeout: 60_000 })
+      .toBe(true);
+    await warm.close();
     ctx = await cameraContext(browser, NICK, {
       timezoneId: "America/Sao_Paulo",
     });
@@ -146,10 +156,10 @@ test.describe("EP68 Short ReactOS on a phone", () => {
         await cue("Start, Programs, Games");
         await fingerFromToOnReactos(tab, DESKTOP.start, DESKTOP.programs);
         await fingerTapOnReactos(tab);
-        await tab.waitForTimeout(700);
+        await tab.waitForTimeout(400);
         await fingerFromToOnReactos(tab, DESKTOP.programs, DESKTOP.games);
         await fingerTapOnReactos(tab);
-        await tab.waitForTimeout(1000);
+        await tab.waitForTimeout(700);
         await fingerFromToOnReactos(tab, DESKTOP.games, DESKTOP.solitaire);
         await fingerTapOnReactos(tab);
         await expect
