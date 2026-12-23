@@ -220,7 +220,11 @@ defmodule RetroHexChatWeb.Components.UI.SoundSettingsDialog do
               </div>
 
               <div class="ss-event-controls">
-                <form phx-change={@on_sound_change} class="ss-field ss-select-form">
+                <form
+                  id={"#{@id}-sound-form-#{event}"}
+                  phx-change={@on_sound_change}
+                  class="ss-field ss-select-form"
+                >
                   <span class="ss-form-label">{dgettext("dialogs", "Sound")}</span>
                   <.select
                     :let={builder}

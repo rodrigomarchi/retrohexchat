@@ -94,7 +94,7 @@ import { createAutopilot, createPointerAutopilot, reportSeen } from "./autopilot
 import { toCanvasPoint } from "./pointer.js";
 import { createGameAudio } from "./synth.js";
 import { MSG, dispatcher } from "./messages.js";
-import { log } from "../../logger.js";
+import { capturePointer } from "../../ui/dom.js";
 
 const REQUIRED = ["inputs", "schema", "init", "flow", "render", "disconnectResult"];
 const ONE_PLAYER_REQUIRED = ["inputs", "init", "flow", "render", "standing"];
@@ -581,12 +581,7 @@ export function defineGame(def) {
 
     // A drag that leaves the canvas keeps reporting to it.
     _capturePointer(id) {
-      if (typeof this.canvas.setPointerCapture !== "function") return;
-      try {
-        this.canvas.setPointerCapture(id);
-      } catch (error) {
-        log.debug("[defineGame] pointer capture refused", error);
-      }
+      capturePointer(this.canvas, id, "defineGame");
     }
 
     _cancelPendingPhase() {

@@ -152,7 +152,7 @@ defmodule RetroHexChatWeb.Components.UI.UrlCatcher do
           <%!-- Filters row --%>
           <div class="uc-toolbar">
             <%!-- Channel filter --%>
-            <form phx-change={@on_filter} class="uc-filter-form">
+            <form id={"#{@id}-filter-form"} phx-change={@on_filter} class="uc-filter-form">
               <.select
                 :let={builder}
                 id="url-catcher-channel-filter"
@@ -185,7 +185,12 @@ defmodule RetroHexChatWeb.Components.UI.UrlCatcher do
             </form>
 
             <%!-- Search --%>
-            <form phx-change={@on_search} phx-submit={@on_search} class="uc-search-form">
+            <form
+              id={"#{@id}-search-form"}
+              phx-change={@on_search}
+              phx-submit={@on_search}
+              class="uc-search-form"
+            >
               <.input
                 type="text"
                 value={@search_query}

@@ -32,11 +32,7 @@ export default defineConfig({
     // A quarter of the cores leaves room for the rest of the pipeline, and the
     // longer deadline covers a fork that is merely slow to be scheduled.
     pool: "forks",
-    poolOptions: {
-      forks: {
-        maxForks: Math.max(2, Math.floor((availableParallelism?.() ?? 4) / 4)),
-      },
-    },
+    maxWorkers: Math.max(2, Math.floor((availableParallelism?.() ?? 4) / 4)),
     teardownTimeout: 30_000,
   },
 });

@@ -23,6 +23,7 @@
  * against the wrong ones.
  */
 import { log } from "../logger";
+import { capturePointer } from "./dom";
 import { repositionMenu } from "./menu";
 import {
   MIN_COLUMN_WIDTH,
@@ -293,14 +294,9 @@ export function createRetroTable(el, ports = {}) {
 
       // Without capture the drag still tracks, it just ends early if the pointer
       // leaves the table — so a browser that has none is not a reason to abort.
-      if (typeof grip.setPointerCapture !== "function") return;
-
-      try {
-        grip.setPointerCapture(e.pointerId);
+      if (capturePointer(grip, e.pointerId, "RetroTable")) {
         this.drag.grip = grip;
         this.drag.pointerId = e.pointerId;
-      } catch (error) {
-        log.warn("[RetroTable] pointer capture refused", error);
       }
     },
 

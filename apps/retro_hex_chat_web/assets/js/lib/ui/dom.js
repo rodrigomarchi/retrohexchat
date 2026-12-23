@@ -92,3 +92,27 @@ export function cssEscape(value) {
   }
   return String(value).replace(/["\\]/g, "\\$&");
 }
+
+/**
+ * Captures `pointerId` on `el`, so a drag that leaves it keeps reporting to it.
+ *
+ * Capture is an improvement to a drag, never a condition for one: an element
+ * without the API simply gets no capture, and a refusal — the pointer is no
+ * longer active, or was never one the browser tracked — is logged and the
+ * press goes on being handled.
+ *
+ * @param {Element | {setPointerCapture?: Function}} el
+ * @param {number} pointerId
+ * @param {string} owner - who asked, for the log line
+ * @returns {boolean} whether the pointer is now captured
+ */
+export function capturePointer(el, pointerId, owner) {
+  if (typeof el?.setPointerCapture !== "function") return false;
+  try {
+    el.setPointerCapture(pointerId);
+    return true;
+  } catch (error) {
+    log.debug(`[${owner}] pointer capture refused`, error);
+    return false;
+  }
+}

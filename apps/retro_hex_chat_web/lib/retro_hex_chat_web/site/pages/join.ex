@@ -58,7 +58,7 @@ defmodule RetroHexChatWeb.Site.Pages.Join do
         slug: slug,
         page_title: dgettext("share", "Join - RetroHexChat"),
         robots: SEO.noindex_content(),
-        canonical_path: ~p"/join/#{slug}",
+        canonical_path: join_path(slug),
         hreflang_alternates: false,
         chat_path: Paths.chat_path()
       )
@@ -78,6 +78,13 @@ defmodule RetroHexChatWeb.Site.Pages.Join do
   end
 
   defp assign(socket, values), do: Phoenix.Component.assign(socket, values)
+
+  # The address is rebuilt only from a slug this app could have minted. Anything
+  # else names no link — the card says it is gone — and may not even be a valid
+  # path segment, so its canonical address is the chat it falls back to.
+  defp join_path(slug) do
+    if ShareLinks.valid_slug?(slug), do: ~p"/join/#{slug}", else: Paths.chat_path()
+  end
 
   # The card's own words, lifted into the tags a link preview reads.
   #
@@ -394,7 +401,7 @@ defmodule RetroHexChatWeb.Site.Pages.Join do
   defp enter_path(%{kind: "channel"} = resolution, false, _slug), do: surface_path(resolution)
 
   defp enter_path(resolution, false, slug),
-    do: Paths.visitor_sign_in_path(visitor_feature(resolution), ~p"/join/#{slug}")
+    do: Paths.visitor_sign_in_path(visitor_feature(resolution), join_path(slug))
 
   defp enter_path(resolution, true, _slug), do: surface_path(resolution)
 

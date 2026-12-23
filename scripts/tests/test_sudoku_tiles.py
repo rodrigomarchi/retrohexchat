@@ -51,7 +51,7 @@ class AtlasTest(unittest.TestCase):
     def test_each_ink_draws_its_digit_in_its_own_colour(self):
         for name, ink in tiles.INKS.items():
             for n in DIGITS:
-                self.assertIn(ink, set(tiles.square(n, ink).getdata()), (name, n))
+                self.assertIn(ink, set(tiles.square(n, ink).get_flattened_data()), (name, n))
 
     def test_a_note_sits_in_its_own_ninth_of_the_square(self):
         def box(n):

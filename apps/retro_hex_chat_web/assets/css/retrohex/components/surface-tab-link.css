@@ -41,8 +41,11 @@
     line-height: 2.25rem;
   }
 
-  /* On the space's say bar the chip is the line, and it is already a key. */
+  /* On the space's say bar the chip is the line, and it is already a key: a
+     fingertip square (2rem) is enough, and a phone shows the arrow alone
+     (space-ui.css), leaving the width to the field. */
   .space-ui-chip .surface-back-to-chat {
+    min-width: 2rem;
     line-height: 2rem;
   }
 }

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
 import {
   aiRequest,
@@ -56,8 +56,8 @@ describe("reflect", () => {
     expect(reflect(NaN, 10, 100, 55)).toBe(55);
   });
 
-  it("always lands between the walls", () => {
-    fc.assert(
+  it("always lands between the walls", async () => {
+    await fc.assert(
       fc.property(fc.double({ min: -1e6, max: 1e6, noNaN: true }), (value) => {
         const r = reflect(value, 10, 100);
         return r >= 10 && r <= 100;
@@ -67,8 +67,8 @@ describe("reflect", () => {
 });
 
 describe("interceptAt", () => {
-  it("is where a ball bouncing between two walls crosses the target line", () => {
-    fc.assert(
+  it("is where a ball bouncing between two walls crosses the target line", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 20, max: 400 }),
         fc.integer({ min: 1, max: 8 }),
@@ -163,11 +163,11 @@ describe("angles", () => {
     expect(normalizeAngle(NaN)).toBe(0);
   });
 
-  it("rotationDelta is the shortest signed turn from one heading to another", () => {
+  it("rotationDelta is the shortest signed turn from one heading to another", async () => {
     expect(rotationDelta(0, Math.PI / 2)).toBeCloseTo(Math.PI / 2);
     expect(rotationDelta(0.1, 2 * Math.PI - 0.1)).toBeCloseTo(-0.2);
     expect(rotationDelta(2 * Math.PI - 0.1, 0.1)).toBeCloseTo(0.2);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.double({ min: -100, max: 100, noNaN: true }),
         fc.double({ min: -100, max: 100, noNaN: true }),

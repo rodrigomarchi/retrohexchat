@@ -818,7 +818,7 @@ describe("defineGame", () => {
       vi.stubGlobal("cancelAnimationFrame", () => {});
       let now = 0;
       const drawFrames = (ms) => {
-        for (const end = now + ms; now < end; ) {
+        for (const end = now + ms; now < end;) {
           now += 1000 / 60;
           frames.shift()?.(now);
         }

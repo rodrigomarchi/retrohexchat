@@ -13,7 +13,7 @@ defmodule RetroHexChatWeb.Components.UI.LanguageSelect do
 
   ## Usage
 
-      <form phx-change="bot_set_locale">
+      <form id="bot-language-form" phx-change="bot_set_locale">
         <.language_select id="bot-language-select" locale={@locale} />
       </form>
   """

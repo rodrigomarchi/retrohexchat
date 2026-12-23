@@ -26,7 +26,7 @@ import {
 } from "./picking.js";
 import { createBuildPalette } from "./palette.js";
 import { renderPanel } from "./panels.js";
-import { isEditableTarget } from "../../ui/dom.js";
+import { capturePointer, isEditableTarget } from "../../ui/dom.js";
 
 export class ConstructController {
   /**
@@ -165,7 +165,7 @@ export class ConstructController {
     this._canvas.focus?.({ preventScroll: true });
     this._apply(this._mode.pointerDown({ ...target, button: event.button }));
     if (this._mode.state().mode === "dragging") {
-      this._canvas.setPointerCapture?.(event.pointerId);
+      capturePointer(this._canvas, event.pointerId, "Construct");
     }
   }
 

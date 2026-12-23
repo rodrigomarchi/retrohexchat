@@ -40,5 +40,5 @@ def save_sheet(image, path):
 def assert_identical(image, path):
     """Prove a written sheet reads back pixel for pixel. Raises on mismatch."""
     written = Image.open(path).convert("RGBA")
-    if list(written.getdata()) != list(image.convert("RGBA").getdata()):
+    if list(written.get_flattened_data()) != list(image.convert("RGBA").get_flattened_data()):
         raise AssertionError(f"{path} did not round-trip losslessly")

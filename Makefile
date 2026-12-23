@@ -539,6 +539,7 @@ lint.css.build: ## Prove the stylesheet compiles
 		-o $(CSS_BUILD_CHECK_OUT)
 
 lint.bundle: ## Enforce frontend bundle budgets
+	mix esbuild.install --if-missing
 	npm run bundle:budget --prefix $(WEB_APP)/assets
 
 # `make ci` runs what the diff against CI_BASE (staged, unstaged and untracked

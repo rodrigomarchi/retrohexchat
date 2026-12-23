@@ -328,10 +328,12 @@
   display: none;
 }
 
-/* A phone keeps the field wide: the send key, the character key and the count
-   show a glyph, a face and a number; their words stay for a screen reader. */
+/* A phone keeps the field wide: the way back, the send key, the character key
+   and the count show an arrow, a glyph, a face and a number; their words stay
+   for a screen reader. */
 @media (max-width: 480px) {
-  .space-say-bar__label {
+  .space-say-bar__label,
+  .space-ui-chip .surface-back-to-chat__label {
     position: absolute;
     width: 1px;
     height: 1px;

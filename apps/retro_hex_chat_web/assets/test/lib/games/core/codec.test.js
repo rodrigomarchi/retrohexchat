@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   schema,
   u8,
@@ -379,8 +379,8 @@ describe("codec", () => {
       }),
     });
 
-    it("decode(encode(state)) gives the state back, for any state in range", () => {
-      fc.assert(
+    it("decode(encode(state)) gives the state back, for any state in range", async () => {
+      await fc.assert(
         fc.property(state, (s) => {
           const back = shape.decode(shape.encode(s));
           expect({ ...back, x: Math.round(back.x * 10) }).toEqual({
@@ -391,12 +391,14 @@ describe("codec", () => {
       );
     });
 
-    it("byteLength always matches encode", () => {
-      fc.assert(fc.property(state, (s) => shape.byteLength(s) === shape.encode(s).byteLength));
+    it("byteLength always matches encode", async () => {
+      await fc.assert(
+        fc.property(state, (s) => shape.byteLength(s) === shape.encode(s).byteLength),
+      );
     });
 
-    it("decoding any bytes at all never throws", () => {
-      fc.assert(
+    it("decoding any bytes at all never throws", async () => {
+      await fc.assert(
         fc.property(fc.uint8Array({ maxLength: 64 }), (raw) => {
           // Behind the right type byte, so the fields themselves are read.
           const buf = new Uint8Array([0x80, ...raw]).buffer;

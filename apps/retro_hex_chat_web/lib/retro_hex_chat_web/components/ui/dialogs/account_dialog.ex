@@ -91,6 +91,7 @@ defmodule RetroHexChatWeb.Components.UI.AccountDialog do
 
             <form
               :if={!@identified}
+              id={"#{@id}-auth-form"}
               phx-change="account_auth_change"
               phx-submit="account_register_submit"
             >

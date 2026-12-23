@@ -144,7 +144,7 @@ config :retro_hex_chat_web, RetroHexChatWeb.PromEx,
 
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.25.4",
+  version: "0.28.2",
   # Split: the desktop's first-paint bundle imports the chat's LiveSocket
   # dynamically, so the socket lands in its own chunk instead of the bundle
   # every reader and every crawler downloads.

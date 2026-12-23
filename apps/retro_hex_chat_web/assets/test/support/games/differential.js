@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { hex } from "./channel_pair.js";
 
 /**
@@ -15,7 +15,7 @@ import { hex } from "./channel_pair.js";
  * @param {(buf: ArrayBuffer) => unknown} pair.newDecode
  * @param {number} [pair.runs]
  */
-export function expectSameWire({
+export async function expectSameWire({
   arbitrary,
   oldEncode,
   newEncode,
@@ -23,7 +23,7 @@ export function expectSameWire({
   newDecode,
   runs = 1000,
 }) {
-  fc.assert(
+  await fc.assert(
     fc.property(arbitrary, (value) => {
       const wire = oldEncode(value);
       expect(hex(newEncode(value))).toBe(hex(wire));

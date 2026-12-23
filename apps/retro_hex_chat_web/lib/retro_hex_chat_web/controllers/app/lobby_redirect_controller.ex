@@ -15,8 +15,10 @@ defmodule RetroHexChatWeb.App.LobbyRedirectController do
   alias RetroHexChatWeb.App.Paths
 
   @spec show(Plug.Conn.t(), map()) :: Plug.Conn.t()
-  def show(conn, %{"token" => token}) when is_binary(token) and token != "" do
-    redirect(conn, to: Paths.p2p_path(token))
+  def show(conn, %{"token" => token}) do
+    if Paths.path_segment?(token),
+      do: redirect(conn, to: Paths.p2p_path(token)),
+      else: redirect(conn, to: Paths.chat_path())
   end
 
   def show(conn, _params), do: redirect(conn, to: Paths.chat_path())

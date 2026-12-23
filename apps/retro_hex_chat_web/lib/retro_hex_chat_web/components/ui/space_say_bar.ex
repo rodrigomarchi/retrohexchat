@@ -43,6 +43,7 @@ defmodule RetroHexChatWeb.Components.UI.SpaceSayBar do
       phx-key="Enter"
     >
       <form
+        id={"#{@id}-form"}
         phx-submit="space_say"
         phx-change="space_say_change"
         class="space-say-form flex items-center gap-1"

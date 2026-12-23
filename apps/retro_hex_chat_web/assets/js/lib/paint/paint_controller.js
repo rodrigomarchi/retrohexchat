@@ -14,6 +14,7 @@
  */
 import { contains, toCanvasPoint } from "../games/core/pointer.js";
 import { t } from "../i18n.js";
+import { capturePointer } from "../ui/dom.js";
 import { log } from "../logger.js";
 import { colourAt, createDrawing, decode, encode } from "./document.js";
 import { drawOnto, postedScale, toPng } from "./export.js";
@@ -166,7 +167,7 @@ export function createPaint(el, ports) {
     event.preventDefault();
     // The window's keys (undo, the tools) follow the press into it.
     el.focus({ preventScroll: true });
-    canvas.setPointerCapture?.(event.pointerId);
+    capturePointer(canvas, event.pointerId, "Paint");
     const which = event.button === 2 ? "bg" : "fg";
     if (tool === "picker") {
       colours = { ...colours, [which]: colourAt(history.now, at[0], at[1]) };

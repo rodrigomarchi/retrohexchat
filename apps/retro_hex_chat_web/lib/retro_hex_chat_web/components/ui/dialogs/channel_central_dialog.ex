@@ -404,6 +404,7 @@ defmodule RetroHexChatWeb.Components.UI.ChannelCentralDialog do
             )}
           </span>
           <form
+            id="cc-language-form"
             phx-change={@on_language}
             phx-target={@target}
             data-testid="cc-language-form"
@@ -441,6 +442,7 @@ defmodule RetroHexChatWeb.Components.UI.ChannelCentralDialog do
             )}
           </span>
           <form
+            id="cc-category-form"
             phx-change={@on_category}
             phx-target={@target}
             class="flex items-center gap-2"
@@ -722,6 +724,7 @@ defmodule RetroHexChatWeb.Components.UI.ChannelCentralDialog do
       </.dialog_header>
       <.dialog_body>
         <form
+          id="cc-cs-access-form"
           phx-submit={@on_submit}
           phx-change={@on_change}
           phx-target={@target}

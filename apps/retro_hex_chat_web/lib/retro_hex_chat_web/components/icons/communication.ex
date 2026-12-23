@@ -427,7 +427,7 @@ defmodule RetroHexChatWeb.Icons.Communication do
     ~H"""
     <svg class={@class} viewBox="0 0 32 32" aria-hidden="true">
       <!-- Matrix of channels -->
-      
+
       <!-- Top Left -->
       <rect x="3" y="2" width="12" height="12" rx="2" fill="#000" transform="translate(1,1)" />
       <rect x="3" y="2" width="12" height="12" rx="2" fill="#000080" stroke="#000" stroke-width="1.5" />

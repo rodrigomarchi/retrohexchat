@@ -184,6 +184,7 @@ defmodule RetroHexChatWeb.Components.UI.TimersDialog do
             </.dialog_header>
             <.dialog_body>
               <form
+                id={"#{@id}-edit-form"}
                 phx-change={@on_change}
                 phx-submit={@on_save}
                 data-testid="timers-edit-form"

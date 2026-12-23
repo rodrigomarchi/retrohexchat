@@ -59,7 +59,12 @@ defmodule RetroHexChatWeb.Components.UI.SearchBar do
 
       <.window_body class="p-retro-8 space-y-retro-8">
         <%!-- Search input row --%>
-        <form class="flex items-center gap-retro-4" phx-change={@on_search} phx-submit={@on_search}>
+        <form
+          id="search-bar-form"
+          class="flex items-center gap-retro-4"
+          phx-change={@on_search}
+          phx-submit={@on_search}
+        >
           <.input
             type="text"
             id="search-bar-input"

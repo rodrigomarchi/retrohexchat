@@ -117,6 +117,7 @@ defmodule RetroHexChatWeb.Components.UI.ChatInput do
         </.tool_button>
       </div>
       <form
+        id={@input_id && "#{@input_id}-form"}
         phx-submit={@on_submit}
         phx-change={@on_change}
         phx-target={@target}

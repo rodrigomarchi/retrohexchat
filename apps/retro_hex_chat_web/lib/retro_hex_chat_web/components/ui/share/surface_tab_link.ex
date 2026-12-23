@@ -109,7 +109,8 @@ defmodule RetroHexChatWeb.Components.UI.SurfaceTabLink do
   defp back_link(assigns) do
     ~H"""
     <.link href={@href} navigate={@navigate} class="surface-back-to-chat" {@rest}>
-      ← {dgettext("share", "Chat")}
+      <span aria-hidden="true">←</span>
+      <span class="surface-back-to-chat__label">{dgettext("share", "Chat")}</span>
     </.link>
     """
   end

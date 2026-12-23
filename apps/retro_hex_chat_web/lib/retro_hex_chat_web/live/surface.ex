@@ -79,24 +79,31 @@ defmodule RetroHexChatWeb.Live.Surface do
   # Somebody without an account opened a surface: they land in the chat as a
   # visitor, told which feature needs one, and come back to this address once
   # they have it. The address is rebuilt from the route's own params — the
-  # path itself only arrives later, in `handle_params`.
-  defp visitor_destination(CallLive, %{"token" => token}), do: {:calls, Paths.call_path(token)}
+  # path itself only arrives later, in `handle_params`. A param that cannot be
+  # a path segment names nothing, so the visitor just lands in the chat.
+  defp visitor_destination(view, params) do
+    if params |> Map.values() |> Enum.all?(&Paths.path_segment?/1),
+      do: destination(view, params),
+      else: {:open, Paths.chat_path()}
+  end
 
-  defp visitor_destination(SpaceLive, %{"slug" => slug}) do
+  defp destination(CallLive, %{"token" => token}), do: {:calls, Paths.call_path(token)}
+
+  defp destination(SpaceLive, %{"slug" => slug}) do
     case SpaceRef.space_id(slug) do
       {:ok, space_id} -> {:space, Paths.space_path(space_id)}
       _unknown -> {:space, Paths.chat_path()}
     end
   end
 
-  defp visitor_destination(_view, %{"game" => game, "token" => token}),
+  defp destination(_view, %{"game" => game, "token" => token}),
     do: {:games, Paths.play_match_path(game, token)}
 
-  defp visitor_destination(_view, %{"token" => token}), do: {:p2p, Paths.p2p_path(token)}
-  defp visitor_destination(_view, %{"game" => game}), do: {:games, Paths.play_path(game)}
+  defp destination(_view, %{"token" => token}), do: {:p2p, Paths.p2p_path(token)}
+  defp destination(_view, %{"game" => game}), do: {:games, Paths.play_path(game)}
   # `/play` with no game names nothing to play: the catalogue it points at is
   # public, so a visitor reads it without being asked for an account.
-  defp visitor_destination(_view, _params), do: {:open, Paths.localized("/games")}
+  defp destination(_view, _params), do: {:open, Paths.localized("/games")}
 
   defp attach(socket, nickname) do
     if connected?(socket) do

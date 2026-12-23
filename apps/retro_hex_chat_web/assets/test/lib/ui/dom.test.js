@@ -1,4 +1,9 @@
-import { copyText, findClosestWithData, isEditableTarget } from "../../../js/lib/ui/dom.js";
+import {
+  capturePointer,
+  copyText,
+  findClosestWithData,
+  isEditableTarget,
+} from "../../../js/lib/ui/dom.js";
 
 describe("findClosestWithData", () => {
   it("returns data attribute from matching ancestor", () => {
@@ -121,5 +126,43 @@ describe("copyText", () => {
     await copyText("hello", { fallback });
 
     expect(fallback).toHaveBeenCalledOnce();
+  });
+});
+
+describe("capturePointer", () => {
+  it("captures the pointer and says so", () => {
+    const el = { setPointerCapture: vi.fn() };
+
+    expect(capturePointer(el, 7, "test")).toBe(true);
+    expect(el.setPointerCapture).toHaveBeenCalledWith(7);
+  });
+
+  // A pointer that is no longer active (released before the handler ran, or
+  // one the browser never tracked) makes the call throw. The press that asked
+  // for it still has to be handled.
+  it("survives a refusal and says capture did not happen", () => {
+    const refused = new DOMException(
+      "No active pointer with the given id (2) is found.",
+      "NotFoundError",
+    );
+    const el = {
+      setPointerCapture: () => {
+        throw refused;
+      },
+    };
+
+    expect(capturePointer(el, 2, "test")).toBe(false);
+  });
+
+  it("is a no-op where the element has no capture at all", () => {
+    expect(capturePointer({}, 1, "test")).toBe(false);
+  });
+
+  it("captures on a real element whose pointer is not active, without throwing", () => {
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+
+    expect(() => capturePointer(el, 99, "test")).not.toThrow();
+    el.remove();
   });
 });

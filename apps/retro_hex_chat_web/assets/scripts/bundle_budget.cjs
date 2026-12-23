@@ -38,8 +38,9 @@ const BUDGETS = {
   // the desktop's windows on the first paint — the window in front named by the
   // server, a page of the site opened as a group of windows
   // (lib/window_manager/window_groups.js), the focus reported as an address —
-  // before anything else runs, so none of it can be lazy.
-  entry: 530 * KIB,
+  // before anything else runs, so none of it can be lazy. About half of it is
+  // phoenix_live_view's own client, which moves with every LiveView release.
+  entry: 585 * KIB,
   entryGzip: 130 * KIB,
   // A browser catalog holds every message the JS asks to translate
   // (scripts/i18n_js_catalog_check.py), which is twice what it held when this
@@ -116,8 +117,10 @@ const CHUNK_OVERRIDES = [
   },
   {
     pattern: /^faro-faro_sdk-/,
-    budget: 780 * KIB,
-    reason: "Grafana Faro SDK + OTel tracing: fetched only when RUM is on, and only once idle",
+    budget: 910 * KIB,
+    reason:
+      "Grafana Faro SDK + OTel tracing, one OTel version only (npm dedupe): fetched only when " +
+      "RUM is on, and only once idle",
   },
 ];
 
@@ -161,9 +164,25 @@ function overrideReasonFor(filename, inputs) {
   return override ? override.reason : null;
 }
 
+// The budget measures what production ships, so it runs the binary the build
+// runs: the version pinned in config/config.exs, which `mix esbuild.install`
+// puts at `_build/esbuild-<target>`.
+function esbuildBinary() {
+  const buildDir = path.join(REPO_ROOT, "_build");
+  const found = fs.existsSync(buildDir)
+    ? fs.readdirSync(buildDir).filter((name) => /^esbuild-[a-z0-9_-]+(\.exe)?$/.test(name))
+    : [];
+  if (found.length !== 1) {
+    throw new Error(
+      `expected one esbuild binary in ${buildDir}, found ${found.length}: run \`mix esbuild.install\``,
+    );
+  }
+  return path.join(buildDir, found[0]);
+}
+
 function runEsbuild({ entry, chunkNames, metafile }) {
   execFileSync(
-    path.join(ASSETS_ROOT, "node_modules/.bin/esbuild"),
+    esbuildBinary(),
     [
       entry,
       "--bundle",

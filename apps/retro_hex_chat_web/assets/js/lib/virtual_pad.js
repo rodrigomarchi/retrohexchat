@@ -16,6 +16,8 @@
  * @module virtual_pad
  */
 
+import { capturePointer } from "./ui/dom.js";
+
 export class VirtualPadController {
   /**
    * @param {object} opts
@@ -83,7 +85,7 @@ export class VirtualPadController {
 
     event.preventDefault();
     // Capture so the slide keeps reporting to the pad even outside its box.
-    this._root.setPointerCapture?.(event.pointerId);
+    capturePointer(this._root, event.pointerId, "VirtualPad");
 
     if (control.action) {
       // Actions are one-shot on a fresh press; no slide-into, no repeat.

@@ -289,13 +289,15 @@ test.describe("EP71 The Atari ST in your browser", () => {
         await pace(600);
         await cue("Desktop info");
         await clickOn(tab, ST.deskInfo);
-        await cue("File opens and closes windows");
+        // Read, then closed within its own sentence: the next one is short.
+        await pace(3600);
         await clickOn(tab, ST.deskInfoOk);
+        await cue("File opens and closes windows");
         await pointOn(tab, ST.menu.file, 12);
-        await pace(1000);
+        await pace(900);
         // A click on the empty desktop, right of File's list, closes it.
         await clickOn(tab, { x: 560, y: 330 });
-        await pace(600);
+        await pace(200);
         await leaveScreenUp(tab);
         await cue("And at the top of the tab");
         await drawnPointer(tab, true);

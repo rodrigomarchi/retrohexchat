@@ -66,6 +66,7 @@ defmodule RetroHexChatWeb.Components.UI.ChannelList do
       <%!-- Search, and the subject. One form, so a change to either sends
             both and the list is always what the two together select. --%>
       <form
+        id={"#{@id}-search-form"}
         class="cl-search-form"
         phx-change={@on_search}
         phx-submit={@on_search}

@@ -249,6 +249,7 @@ defmodule RetroHexChatWeb.Components.UI.Help.HelpViewer do
       </.link>
 
       <form
+        id="help-search-form"
         phx-change="help_search"
         phx-submit="help_search"
         phx-target={@target}

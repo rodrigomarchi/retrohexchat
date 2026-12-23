@@ -7,10 +7,10 @@
 # The versions match .tool-versions, the ones the project is built and tested
 # with.
 
-ARG ELIXIR_VERSION=1.20.4
-ARG OTP_VERSION=28.5.0.8
-ARG DEBIAN_VERSION=bookworm-20261027
-ARG NODE_VERSION=22
+ARG ELIXIR_VERSION=1.20.5
+ARG OTP_VERSION=29.2.1
+ARG DEBIAN_VERSION=bookworm-20261218
+ARG NODE_VERSION=26
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}-slim"

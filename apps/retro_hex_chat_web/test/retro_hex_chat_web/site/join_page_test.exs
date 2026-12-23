@@ -191,6 +191,17 @@ defmodule RetroHexChatWeb.Site.JoinPageTest do
       refute html =~ "join-enter"
     end
 
+    # A dot segment cannot go into a verified route, so an address the app
+    # never minted has to stop being a path before anything builds one from it.
+    test "a dot segment is a dead link, not a crash", %{conn: conn} do
+      for segment <- ["%2E", "%2E%2E"] do
+        {:ok, _view, html} = live(conn, "/join/#{segment}")
+
+        assert html =~ "join-gone"
+        refute html =~ "join-enter"
+      end
+    end
+
     # Every dead card offers the next plausible thing rather than a dead end.
     test "a dead card still points somewhere", %{conn: conn} do
       {:ok, _view, html} = live(conn, ~p"/join/abcdefghjk")

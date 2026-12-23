@@ -100,7 +100,7 @@ defmodule RetroHexChatWeb.Components.UI.EmojiPicker do
 
         <%!-- Search --%>
         <div class="p-retro-4">
-          <form phx-change={@on_search}>
+          <form id={"#{@id}-search-form"} phx-change={@on_search}>
             <.input
               type="text"
               value={@search}

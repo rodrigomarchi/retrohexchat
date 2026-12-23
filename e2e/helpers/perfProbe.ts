@@ -25,8 +25,7 @@ export async function samplePerf(page: Page): Promise<PerfSample> {
     () =>
       new Promise<PerfSample>((resolve) => {
         const nav = performance.getEntriesByType("navigation")[0] as
-          | PerformanceNavigationTiming
-          | undefined;
+          PerformanceNavigationTiming | undefined;
         const paint = performance
           .getEntriesByType("paint")
           .find((entry) => entry.name === "first-contentful-paint");
@@ -93,8 +92,7 @@ export async function sampleResources(page: Page) {
 export async function loadEventEnd(page: Page): Promise<number> {
   return page.evaluate(() => {
     const nav = performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
+      PerformanceNavigationTiming | undefined;
     return nav?.loadEventEnd ?? 0;
   });
 }

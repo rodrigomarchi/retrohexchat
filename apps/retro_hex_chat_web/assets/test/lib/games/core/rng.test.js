@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { createRng } from "../../../../js/lib/games/core/rng.js";
 import { mulberry32 } from "../../../support/games/seeded_random.js";
@@ -23,8 +23,8 @@ describe("createRng", () => {
     expect(draws(next, 3)).toEqual(draws(mulberry32(3), 3));
   });
 
-  it("keeps int within its bounds, both included, and range within [min, max)", () => {
-    fc.assert(
+  it("keeps int within its bounds, both included, and range within [min, max)", async () => {
+    await fc.assert(
       fc.property(
         fc.integer(),
         fc.integer({ min: -1000, max: 1000 }),

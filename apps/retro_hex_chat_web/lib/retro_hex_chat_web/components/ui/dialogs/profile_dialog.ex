@@ -99,7 +99,11 @@ defmodule RetroHexChatWeb.Components.UI.ProfileDialog do
               </.dialog_section>
             </form>
 
-            <form phx-change="profile_bio_change" phx-submit="profile_bio_submit">
+            <form
+              id={"#{@id}-bio-form"}
+              phx-change="profile_bio_change"
+              phx-submit="profile_bio_submit"
+            >
               <.dialog_section
                 legend={dgettext("dialogs", "Bio")}
                 description={

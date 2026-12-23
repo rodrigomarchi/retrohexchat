@@ -33,18 +33,23 @@ defmodule RetroHexChatWeb.LiveViewCase do
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 
-  @view_exit_timeout 5_000
+  # A view's `terminate/2` queues for a database connection like everything
+  # else, and in a loaded `make ci` partition that queue is seconds long. The
+  # wait ends as soon as the view does; the ceiling only matters for one that
+  # never ends, and that one is reported rather than left to fail as an
+  # OwnershipError somewhere else.
+  @view_exit_timeout 15_000
 
   # The processes a test started carry its pid in `$callers`.
   defp await_views_of(test_pid) do
-    refs =
+    watched =
       for pid <- Process.list(),
           pid != self(),
           test_pid in callers(pid),
-          do: Process.monitor(pid)
+          do: {pid, Process.monitor(pid)}
 
     deadline = System.monotonic_time(:millisecond) + @view_exit_timeout
-    Enum.each(refs, &await_down(&1, deadline))
+    Enum.each(watched, &await_down(&1, deadline))
   end
 
   defp callers(pid) do
@@ -54,13 +59,20 @@ defmodule RetroHexChatWeb.LiveViewCase do
     end
   end
 
-  defp await_down(ref, deadline) do
+  defp await_down({pid, ref}, deadline) do
     timeout = max(deadline - System.monotonic_time(:millisecond), 0)
 
     receive do
       {:DOWN, ^ref, :process, _pid, _reason} -> :ok
     after
-      timeout -> Process.demonitor(ref, [:flush])
+      timeout ->
+        Process.demonitor(ref, [:flush])
+
+        IO.warn(
+          "#{inspect(pid)} was still running #{@view_exit_timeout}ms after its test ended; " <>
+            "the sandbox owner stops now, so a database write it still makes will fail",
+          []
+        )
     end
   end
 

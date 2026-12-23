@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { createFlow } from "../../../../js/lib/games/core/flow.js";
 
 const PHASE = { WAITING: 0, COUNTDOWN: 1, SERVING: 2, PLAYING: 3, SCORED: 4, FINISHED: 5 };
@@ -286,7 +286,7 @@ describe("flow", () => {
     expect(() => flow.go("NOPE")).toThrow(/unknown phase NOPE/);
   });
 
-  it("whatever happens, the phase is always one of the declared ones, and a final one holds", () => {
+  it("whatever happens, the phase is always one of the declared ones, and a final one holds", async () => {
     const states = {
       COUNTDOWN: { every: { ticks: 6, count: 2 }, next: "SERVING" },
       SERVING: { after: { ticks: 3 }, next: "PLAYING" },
@@ -299,7 +299,7 @@ describe("flow", () => {
       fc.integer({ min: 0, max: 20 }).map((n) => ({ wait: n })),
       fc.constant({ step: true }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(action, { maxLength: 40 }), (actions) => {
         const { flow, state } = match(states);
         let finished = false;

@@ -28,7 +28,12 @@ describe("readUiTheme", () => {
     const theme = readUiTheme(canvas, FALLBACK);
     expect(theme.bubbleInk).toBe("rgb(1, 2, 3)");
     expect(theme.labelInk).toBe("label");
-    expect(theme.font).toBe(`${UI_FONT_PX}px "RH Pixel", monospace`);
+    // The family is the page's own computed value, quoted the way that engine
+    // serializes it; the theme only puts the design size in front.
+    const family = getComputedStyle(canvas).getPropertyValue("font-family");
+    expect(family).toMatch(/RH Pixel/);
+    expect(theme.family).toBe(family);
+    expect(theme.font).toBe(`${UI_FONT_PX}px ${family}`);
   });
 
   it("keeps every fallback for a stand-in canvas", () => {

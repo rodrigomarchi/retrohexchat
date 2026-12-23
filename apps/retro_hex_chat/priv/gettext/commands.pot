@@ -82,7 +82,6 @@ msgid "%{field}: %{errors}"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/admin.ex:12
-#: lib/retro_hex_chat/commands/handlers/admin.ex:12
 #, elixir-autogen, elixir-format
 msgid "/admin <subcommand> [args]"
 msgstr ""
@@ -157,150 +156,125 @@ msgid "/admin user list"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/alias.ex:13
-#: lib/retro_hex_chat/commands/handlers/alias.ex:13
 #, elixir-autogen, elixir-format
 msgid "/alias [list|add|remove]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/alias.ex:25
 #: lib/retro_hex_chat/commands/handlers/alias.ex:25
 #, elixir-autogen, elixir-format
 msgid "/alias add greet /me waves at $1"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/alias.ex:24
-#: lib/retro_hex_chat/commands/handlers/alias.ex:24
 #, elixir-autogen, elixir-format
 msgid "/alias add hi /me says hello everyone!"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/alias.ex:23
 #: lib/retro_hex_chat/commands/handlers/alias.ex:23
 #, elixir-autogen, elixir-format
 msgid "/alias list"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/alias.ex:26
-#: lib/retro_hex_chat/commands/handlers/alias.ex:26
 #, elixir-autogen, elixir-format
 msgid "/alias remove hi"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/announce.ex:15
 #: lib/retro_hex_chat/commands/handlers/announce.ex:15
 #, elixir-autogen, elixir-format
 msgid "/announce <message>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/announce.ex:26
-#: lib/retro_hex_chat/commands/handlers/announce.ex:26
 #, elixir-autogen, elixir-format
 msgid "/announce Server will restart at midnight"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:15
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:15
 #, elixir-autogen, elixir-format
 msgid "/autojoin [list|add|remove|clear]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:25
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:25
 #, elixir-autogen, elixir-format
 msgid "/autojoin add #elixir"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:26
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:26
 #, elixir-autogen, elixir-format
 msgid "/autojoin add #secret mykey"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:28
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:28
 #, elixir-autogen, elixir-format
 msgid "/autojoin clear"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:24
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:24
 #, elixir-autogen, elixir-format
 msgid "/autojoin list"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/autojoin.ex:27
-#: lib/retro_hex_chat/commands/handlers/autojoin.ex:27
 #, elixir-autogen, elixir-format
 msgid "/autojoin remove #elixir"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/auto_respond.ex:18
 #: lib/retro_hex_chat/commands/handlers/auto_respond.ex:18
 #, elixir-autogen, elixir-format
 msgid "/autorespond [list|add|remove]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/auto_respond.ex:32
-#: lib/retro_hex_chat/commands/handlers/auto_respond.ex:32
 #, elixir-autogen, elixir-format
 msgid "/autorespond add on_join #welcome /notice $nick Welcome!"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/auto_respond.ex:31
 #: lib/retro_hex_chat/commands/handlers/auto_respond.ex:31
 #, elixir-autogen, elixir-format
 msgid "/autorespond list"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/auto_respond.ex:34
-#: lib/retro_hex_chat/commands/handlers/auto_respond.ex:34
 #, elixir-autogen, elixir-format
 msgid "/autorespond remove 0"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/away.ex:23
 #: lib/retro_hex_chat/commands/handlers/away.ex:23
 #, elixir-autogen, elixir-format
 msgid "/away Gone to lunch"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/away.ex:12
-#: lib/retro_hex_chat/commands/handlers/away.ex:12
 #, elixir-autogen, elixir-format
 msgid "/away [message]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ban.ex:14
 #: lib/retro_hex_chat/commands/handlers/ban.ex:14
 #, elixir-autogen, elixir-format
 msgid "/ban <nickname> [reason]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ban.ex:26
-#: lib/retro_hex_chat/commands/handlers/ban.ex:26
 #, elixir-autogen, elixir-format
 msgid "/ban troll"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ban.ex:27
 #: lib/retro_hex_chat/commands/handlers/ban.ex:27
 #, elixir-autogen, elixir-format
 msgid "/ban troll Repeated violations"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/bio.ex:23
-#: lib/retro_hex_chat/commands/handlers/bio.ex:23
 #, elixir-autogen, elixir-format
 msgid "/bio Elixir enthusiast from Brazil"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/bio.ex:11
-#: lib/retro_hex_chat/commands/handlers/bio.ex:11
 #, elixir-autogen, elixir-format
 msgid "/bio [<text>|clear]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/bio.ex:25
 #: lib/retro_hex_chat/commands/handlers/bio.ex:25
 #, elixir-autogen, elixir-format
 msgid "/bio clear"
@@ -347,672 +321,560 @@ msgid "/bot set GreeterBot greeting Welcome, {nickname}!"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:25
-#: lib/retro_hex_chat/commands/handlers/cs.ex:25
 #, elixir-autogen, elixir-format
 msgid "/cs <subcommand> [args]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/cs.ex:40
 #: lib/retro_hex_chat/commands/handlers/cs.ex:40
 #, elixir-autogen, elixir-format
 msgid "/cs aop del nick"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:35
-#: lib/retro_hex_chat/commands/handlers/cs.ex:35
 #, elixir-autogen, elixir-format
 msgid "/cs drop"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/cs.ex:36
 #: lib/retro_hex_chat/commands/handlers/cs.ex:36
 #, elixir-autogen, elixir-format
 msgid "/cs info"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:34
-#: lib/retro_hex_chat/commands/handlers/cs.ex:34
 #, elixir-autogen, elixir-format
 msgid "/cs register"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/cs.ex:39
 #: lib/retro_hex_chat/commands/handlers/cs.ex:39
 #, elixir-autogen, elixir-format
 msgid "/cs sop add nick"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:41
-#: lib/retro_hex_chat/commands/handlers/cs.ex:41
 #, elixir-autogen, elixir-format
 msgid "/cs vop list"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/deop.ex:14
 #: lib/retro_hex_chat/commands/handlers/deop.ex:14
 #, elixir-autogen, elixir-format
 msgid "/deop <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/deop.ex:21
-#: lib/retro_hex_chat/commands/handlers/deop.ex:21
 #, elixir-autogen, elixir-format
 msgid "/deop alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/devoice.ex:14
 #: lib/retro_hex_chat/commands/handlers/devoice.ex:14
 #, elixir-autogen, elixir-format
 msgid "/devoice <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/devoice.ex:21
-#: lib/retro_hex_chat/commands/handlers/devoice.ex:21
 #, elixir-autogen, elixir-format
 msgid "/devoice alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/help.ex:12
 #: lib/retro_hex_chat/commands/handlers/help.ex:12
 #, elixir-autogen, elixir-format
 msgid "/help [command]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/help.ex:23
-#: lib/retro_hex_chat/commands/handlers/help.ex:23
 #, elixir-autogen, elixir-format
 msgid "/help join"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ignore.ex:27
 #: lib/retro_hex_chat/commands/handlers/ignore.ex:27
 #, elixir-autogen, elixir-format
 msgid "/ignore AnnoyingGuy pms"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ignore.ex:28
-#: lib/retro_hex_chat/commands/handlers/ignore.ex:28
 #, elixir-autogen, elixir-format
 msgid "/ignore LoudPerson all 5m"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ignore.ex:26
 #: lib/retro_hex_chat/commands/handlers/ignore.ex:26
 #, elixir-autogen, elixir-format
 msgid "/ignore SpamBot"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ignore.ex:14
-#: lib/retro_hex_chat/commands/handlers/ignore.ex:14
 #, elixir-autogen, elixir-format
 msgid "/ignore [nickname] [type] [duration]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/invite.ex:13
 #: lib/retro_hex_chat/commands/handlers/invite.ex:13
 #, elixir-autogen, elixir-format
 msgid "/invite <nickname> [#channel]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/invite.ex:25
-#: lib/retro_hex_chat/commands/handlers/invite.ex:25
 #, elixir-autogen, elixir-format
 msgid "/invite Alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/invite.ex:26
 #: lib/retro_hex_chat/commands/handlers/invite.ex:26
 #, elixir-autogen, elixir-format
 msgid "/invite Alice #private"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/invite.ex:27
-#: lib/retro_hex_chat/commands/handlers/invite.ex:27
 #, elixir-autogen, elixir-format
 msgid "/invite auto"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:18
 #: lib/retro_hex_chat/commands/handlers/join.ex:18
 #, elixir-autogen, elixir-format
 msgid "/join #channel [password]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/join.ex:30
-#: lib/retro_hex_chat/commands/handlers/join.ex:30
 #, elixir-autogen, elixir-format
 msgid "/join #elixir"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/join.ex:31
 #: lib/retro_hex_chat/commands/handlers/join.ex:31
 #, elixir-autogen, elixir-format
 msgid "/join #secret mypassword"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/kick.ex:14
-#: lib/retro_hex_chat/commands/handlers/kick.ex:14
 #, elixir-autogen, elixir-format
 msgid "/kick <nickname> [reason]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/kick.ex:26
 #: lib/retro_hex_chat/commands/handlers/kick.ex:26
 #, elixir-autogen, elixir-format
 msgid "/kick troll"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/kick.ex:27
-#: lib/retro_hex_chat/commands/handlers/kick.ex:27
 #, elixir-autogen, elixir-format
 msgid "/kick troll Spamming the channel"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/knock.ex:11
 #: lib/retro_hex_chat/commands/handlers/knock.ex:11
 #, elixir-autogen, elixir-format
 msgid "/knock #channel [message]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/knock.ex:23
-#: lib/retro_hex_chat/commands/handlers/knock.ex:23
 #, elixir-autogen, elixir-format
 msgid "/knock #private"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/knock.ex:24
 #: lib/retro_hex_chat/commands/handlers/knock.ex:24
 #, elixir-autogen, elixir-format
 msgid "/knock #private Hey, can I join?"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/me.ex:12
-#: lib/retro_hex_chat/commands/handlers/me.ex:12
 #, elixir-autogen, elixir-format
 msgid "/me <action>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/me.ex:23
 #: lib/retro_hex_chat/commands/handlers/me.ex:23
 #, elixir-autogen, elixir-format
 msgid "/me is away"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/me.ex:23
-#: lib/retro_hex_chat/commands/handlers/me.ex:23
 #, elixir-autogen, elixir-format
 msgid "/me waves hello"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/mode.ex:26
 #: lib/retro_hex_chat/commands/handlers/mode.ex:26
 #, elixir-autogen, elixir-format
 msgid "/mode +k secret"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/mode.ex:25
-#: lib/retro_hex_chat/commands/handlers/mode.ex:25
 #, elixir-autogen, elixir-format
 msgid "/mode +m"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/mode.ex:28
 #: lib/retro_hex_chat/commands/handlers/mode.ex:28
 #, elixir-autogen, elixir-format
 msgid "/mode +o nickname"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/mode.ex:27
-#: lib/retro_hex_chat/commands/handlers/mode.ex:27
 #, elixir-autogen, elixir-format
 msgid "/mode -t"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/mode.ex:13
 #: lib/retro_hex_chat/commands/handlers/mode.ex:13
 #, elixir-autogen, elixir-format
 msgid "/mode <+/-flags> [params]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/msg.ex:13
-#: lib/retro_hex_chat/commands/handlers/msg.ex:13
 #, elixir-autogen, elixir-format
 msgid "/msg <nickname> <message>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/msg.ex:25
 #: lib/retro_hex_chat/commands/handlers/msg.ex:25
 #, elixir-autogen, elixir-format
 msgid "/msg Nick Hello there!"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/msg.ex:26
-#: lib/retro_hex_chat/commands/handlers/msg.ex:26
 #, elixir-autogen, elixir-format
 msgid "/msg Nick How are you?"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:13
 #: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:13
 #, elixir-autogen, elixir-format
 msgid "/mute <nickname> [duration]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:20
-#: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:20
 #, elixir-autogen, elixir-format
 msgid "/mute troll"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:20
 #: lib/retro_hex_chat/commands/handlers/mute_cmd.ex:20
 #, elixir-autogen, elixir-format
 msgid "/mute troll 30m"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/nick.ex:13
-#: lib/retro_hex_chat/commands/handlers/nick.ex:13
 #, elixir-autogen, elixir-format
 msgid "/nick <newnick>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/nick.ex:24
 #: lib/retro_hex_chat/commands/handlers/nick.ex:24
 #, elixir-autogen, elixir-format
 msgid "/nick NewNick"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/nick.ex:24
-#: lib/retro_hex_chat/commands/handlers/nick.ex:24
 #, elixir-autogen, elixir-format
 msgid "/nick [Bot]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/notice.ex:27
 #: lib/retro_hex_chat/commands/handlers/notice.ex:27
 #, elixir-autogen, elixir-format
 msgid "/notice #elixir Server maintenance in 30 minutes"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/notice.ex:14
-#: lib/retro_hex_chat/commands/handlers/notice.ex:14
 #, elixir-autogen, elixir-format
 msgid "/notice <target> <message>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/notice.ex:26
 #: lib/retro_hex_chat/commands/handlers/notice.ex:26
 #, elixir-autogen, elixir-format
 msgid "/notice Alice Check out #project"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/notify.ex:11
-#: lib/retro_hex_chat/commands/handlers/notify.ex:11
 #, elixir-autogen, elixir-format
 msgid "/notify [add|remove|edit|list] [args]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/notify.ex:23
 #: lib/retro_hex_chat/commands/handlers/notify.ex:23
 #, elixir-autogen, elixir-format
 msgid "/notify add Alice Works on Elixir"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/notify.ex:25
-#: lib/retro_hex_chat/commands/handlers/notify.ex:25
 #, elixir-autogen, elixir-format
 msgid "/notify edit Alice New note"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/notify.ex:26
 #: lib/retro_hex_chat/commands/handlers/notify.ex:26
 #, elixir-autogen, elixir-format
 msgid "/notify list"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/notify.ex:24
-#: lib/retro_hex_chat/commands/handlers/notify.ex:24
 #, elixir-autogen, elixir-format
 msgid "/notify remove Alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ns.ex:23
 #: lib/retro_hex_chat/commands/handlers/ns.ex:23
 #, elixir-autogen, elixir-format
 msgid "/ns <subcommand> [args]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ns.ex:39
-#: lib/retro_hex_chat/commands/handlers/ns.ex:39
 #, elixir-autogen, elixir-format
 msgid "/ns drop mypassword"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ns.ex:37
 #: lib/retro_hex_chat/commands/handlers/ns.ex:37
 #, elixir-autogen, elixir-format
 msgid "/ns ghost othernick mypassword"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ns.ex:36
-#: lib/retro_hex_chat/commands/handlers/ns.ex:36
 #, elixir-autogen, elixir-format
 msgid "/ns identify mypassword"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ns.ex:38
 #: lib/retro_hex_chat/commands/handlers/ns.ex:38
 #, elixir-autogen, elixir-format
 msgid "/ns info"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ns.ex:35
-#: lib/retro_hex_chat/commands/handlers/ns.ex:35
 #, elixir-autogen, elixir-format
 msgid "/ns register mypassword"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/op.ex:14
 #: lib/retro_hex_chat/commands/handlers/op.ex:14
 #, elixir-autogen, elixir-format
 msgid "/op <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/op.ex:21
-#: lib/retro_hex_chat/commands/handlers/op.ex:21
 #, elixir-autogen, elixir-format
 msgid "/op alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/lobby.ex:19
 #: lib/retro_hex_chat/commands/handlers/lobby.ex:19
 #, elixir-autogen, elixir-format
 msgid "/p2p <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/lobby.ex:30
-#: lib/retro_hex_chat/commands/handlers/lobby.ex:30
 #, elixir-autogen, elixir-format
 msgid "/p2p mario"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/part.ex:24
 #: lib/retro_hex_chat/commands/handlers/part.ex:24
 #, elixir-autogen, elixir-format
 msgid "/part #elixir"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/part.ex:25
-#: lib/retro_hex_chat/commands/handlers/part.ex:25
 #, elixir-autogen, elixir-format
 msgid "/part #elixir Goodbye!"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/part.ex:11
 #: lib/retro_hex_chat/commands/handlers/part.ex:11
 #, elixir-autogen, elixir-format
 msgid "/part [#channel] [message]"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/perform.ex:17
-#: lib/retro_hex_chat/commands/handlers/perform.ex:17
 #, elixir-autogen, elixir-format
 msgid "/perform [list|add|remove|move|clear]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/perform.ex:31
 #: lib/retro_hex_chat/commands/handlers/perform.ex:31
 #, elixir-autogen, elixir-format
 msgid "/perform add /join #elixir"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/perform.ex:32
-#: lib/retro_hex_chat/commands/handlers/perform.ex:32
 #, elixir-autogen, elixir-format
 msgid "/perform add /ns identify mypassword"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/perform.ex:35
 #: lib/retro_hex_chat/commands/handlers/perform.ex:35
 #, elixir-autogen, elixir-format
 msgid "/perform clear"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/perform.ex:30
-#: lib/retro_hex_chat/commands/handlers/perform.ex:30
 #, elixir-autogen, elixir-format
 msgid "/perform list"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/perform.ex:34
 #: lib/retro_hex_chat/commands/handlers/perform.ex:34
 #, elixir-autogen, elixir-format
 msgid "/perform move 0 2"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/perform.ex:33
-#: lib/retro_hex_chat/commands/handlers/perform.ex:33
 #, elixir-autogen, elixir-format
 msgid "/perform remove 0"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/query.ex:12
 #: lib/retro_hex_chat/commands/handlers/query.ex:12
 #, elixir-autogen, elixir-format
 msgid "/query <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/query.ex:23
-#: lib/retro_hex_chat/commands/handlers/query.ex:23
 #, elixir-autogen, elixir-format
 msgid "/query Nick"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/quit.ex:23
 #: lib/retro_hex_chat/commands/handlers/quit.ex:23
 #, elixir-autogen, elixir-format
 msgid "/quit Goodbye!"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/quit.ex:12
-#: lib/retro_hex_chat/commands/handlers/quit.ex:12
 #, elixir-autogen, elixir-format
 msgid "/quit [message]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/set_motd.ex:13
 #: lib/retro_hex_chat/commands/handlers/set_motd.ex:13
 #, elixir-autogen, elixir-format
 msgid "/setmotd <text>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/set_motd.ex:24
-#: lib/retro_hex_chat/commands/handlers/set_motd.ex:24
 #, elixir-autogen, elixir-format
 msgid "/setmotd Welcome to RetroHexChat!"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/set_welcome.ex:13
 #: lib/retro_hex_chat/commands/handlers/set_welcome.ex:13
 #, elixir-autogen, elixir-format
 msgid "/setwelcome <message>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/set_welcome.ex:24
-#: lib/retro_hex_chat/commands/handlers/set_welcome.ex:24
 #, elixir-autogen, elixir-format
 msgid "/setwelcome Welcome to our channel!"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/slow.ex:20
 #: lib/retro_hex_chat/commands/handlers/slow.ex:20
 #, elixir-autogen, elixir-format
 msgid "/slow 0"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/slow.ex:20
-#: lib/retro_hex_chat/commands/handlers/slow.ex:20
 #, elixir-autogen, elixir-format
 msgid "/slow 30"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/slow.ex:13
 #: lib/retro_hex_chat/commands/handlers/slow.ex:13
 #, elixir-autogen, elixir-format
 msgid "/slow <seconds>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/timer.ex:12
-#: lib/retro_hex_chat/commands/handlers/timer.ex:12
 #, elixir-autogen, elixir-format
 msgid "/timer <name> [repeat] <seconds> <command>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/timer.ex:25
 #: lib/retro_hex_chat/commands/handlers/timer.ex:25
 #, elixir-autogen, elixir-format
 msgid "/timer heartbeat repeat 600 /me is still here"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/timer.ex:26
-#: lib/retro_hex_chat/commands/handlers/timer.ex:26
 #, elixir-autogen, elixir-format
 msgid "/timer list"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/timer.ex:24
 #: lib/retro_hex_chat/commands/handlers/timer.ex:24
 #, elixir-autogen, elixir-format
 msgid "/timer remind 1800 /me reminds everyone: standup in 30 minutes"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/timer.ex:27
-#: lib/retro_hex_chat/commands/handlers/timer.ex:27
 #, elixir-autogen, elixir-format
 msgid "/timer stop heartbeat"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/topic.ex:22
 #: lib/retro_hex_chat/commands/handlers/topic.ex:22
 #, elixir-autogen, elixir-format
 msgid "/topic Welcome to #elixir!"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/topic.ex:11
-#: lib/retro_hex_chat/commands/handlers/topic.ex:11
 #, elixir-autogen, elixir-format
 msgid "/topic [new topic]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/transfer.ex:14
 #: lib/retro_hex_chat/commands/handlers/transfer.ex:14
 #, elixir-autogen, elixir-format
 msgid "/transfer <nickname>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/transfer.ex:21
-#: lib/retro_hex_chat/commands/handlers/transfer.ex:21
 #, elixir-autogen, elixir-format
 msgid "/transfer alice"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/umode.ex:19
 #: lib/retro_hex_chat/commands/handlers/umode.ex:19
 #, elixir-autogen, elixir-format
 msgid "/umode +w"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/umode.ex:19
-#: lib/retro_hex_chat/commands/handlers/umode.ex:19
 #, elixir-autogen, elixir-format
 msgid "/umode -w"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/umode.ex:11
 #: lib/retro_hex_chat/commands/handlers/umode.ex:11
 #, elixir-autogen, elixir-format
 msgid "/umode <+/-mode>"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/unban.ex:13
-#: lib/retro_hex_chat/commands/handlers/unban.ex:13
 #, elixir-autogen, elixir-format
 msgid "/unban <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/unban.ex:21
 #: lib/retro_hex_chat/commands/handlers/unban.ex:21
 #, elixir-autogen, elixir-format
 msgid "/unban user123"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/unignore.ex:13
-#: lib/retro_hex_chat/commands/handlers/unignore.ex:13
 #, elixir-autogen, elixir-format
 msgid "/unignore <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/unignore.ex:25
 #: lib/retro_hex_chat/commands/handlers/unignore.ex:25
 #, elixir-autogen, elixir-format
 msgid "/unignore SpamBot"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/unmute.ex:14
-#: lib/retro_hex_chat/commands/handlers/unmute.ex:14
 #, elixir-autogen, elixir-format
 msgid "/unmute <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/unmute.ex:21
 #: lib/retro_hex_chat/commands/handlers/unmute.ex:21
 #, elixir-autogen, elixir-format
 msgid "/unmute alice"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/voice_cmd.ex:14
-#: lib/retro_hex_chat/commands/handlers/voice_cmd.ex:14
 #, elixir-autogen, elixir-format
 msgid "/voice <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/voice_cmd.ex:21
 #: lib/retro_hex_chat/commands/handlers/voice_cmd.ex:21
 #, elixir-autogen, elixir-format
 msgid "/voice alice"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/wallops.ex:14
-#: lib/retro_hex_chat/commands/handlers/wallops.ex:14
 #, elixir-autogen, elixir-format
 msgid "/wallops <message>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/wallops.ex:25
 #: lib/retro_hex_chat/commands/handlers/wallops.ex:25
 #, elixir-autogen, elixir-format
 msgid "/wallops Server maintenance in 10 minutes"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/whois.ex:12
-#: lib/retro_hex_chat/commands/handlers/whois.ex:12
 #, elixir-autogen, elixir-format
 msgid "/whois <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/whois.ex:19
 #: lib/retro_hex_chat/commands/handlers/whois.ex:19
 #, elixir-autogen, elixir-format
 msgid "/whois SomeUser"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/whowas.ex:12
-#: lib/retro_hex_chat/commands/handlers/whowas.ex:12
 #, elixir-autogen, elixir-format
 msgid "/whowas <nickname>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/whowas.ex:19
 #: lib/retro_hex_chat/commands/handlers/whowas.ex:19
 #, elixir-autogen, elixir-format
 msgid "/whowas SomeUser"
@@ -2797,24 +2659,20 @@ msgid "%{count} active sessions ended."
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ns.ex:40
-#: lib/retro_hex_chat/commands/handlers/ns.ex:40
 #, elixir-autogen, elixir-format
 msgid "/ns devices"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ns.ex:43
 #: lib/retro_hex_chat/commands/handlers/ns.ex:43
 #, elixir-autogen, elixir-format
 msgid "/ns kill-session 44"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/ns.ex:42
-#: lib/retro_hex_chat/commands/handlers/ns.ex:42
 #, elixir-autogen, elixir-format
 msgid "/ns revoke-device 12"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/ns.ex:41
 #: lib/retro_hex_chat/commands/handlers/ns.ex:41
 #, elixir-autogen, elixir-format
 msgid "/ns sessions"
@@ -2984,12 +2842,10 @@ msgid "Public greeting set to '%{greeting}'."
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/pin.ex:11
-#: lib/retro_hex_chat/commands/handlers/pin.ex:11
 #, elixir-autogen, elixir-format
 msgid "/pin <message id>"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/unpin.ex:11
 #: lib/retro_hex_chat/commands/handlers/unpin.ex:11
 #, elixir-autogen, elixir-format
 msgid "/unpin <message id>"
@@ -3040,7 +2896,6 @@ msgstr ""
 msgid "Which message? Use /unpin <id>, or unpin it from the Pinned window."
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/event.ex:13
 #: lib/retro_hex_chat/commands/handlers/event.ex:13
 #, elixir-autogen, elixir-format
 msgid "/event [<when> <title> | cancel <id>]"
@@ -3229,7 +3084,6 @@ msgid "Takes a subcommand; on its own it opens the notify list."
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/auto_respond.ex:33
-#: lib/retro_hex_chat/commands/handlers/auto_respond.ex:33
 #, elixir-autogen, elixir-format
 msgid "/autorespond add on_part /me waves goodbye to $nick"
 msgstr ""
@@ -3251,36 +3105,30 @@ msgid "%{game} has no mode called %{mode}."
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/challenge.ex:26
-#: lib/retro_hex_chat/commands/handlers/challenge.ex:26
 #, elixir-autogen, elixir-format
 msgid "/challenge <nickname> [mode]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/challenge.ex:35
 #: lib/retro_hex_chat/commands/handlers/challenge.ex:35
 #, elixir-autogen, elixir-format
 msgid "/challenge mario"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/challenge.ex:36
-#: lib/retro_hex_chat/commands/handlers/challenge.ex:36
 #, elixir-autogen, elixir-format
 msgid "/challenge mario quick"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/lfg.ex:32
 #: lib/retro_hex_chat/commands/handlers/lfg.ex:32
 #, elixir-autogen, elixir-format
 msgid "/lfg"
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/lfg.ex:20
-#: lib/retro_hex_chat/commands/handlers/lfg.ex:20
 #, elixir-autogen, elixir-format
 msgid "/lfg [mode]"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/lfg.ex:32
 #: lib/retro_hex_chat/commands/handlers/lfg.ex:32
 #, elixir-autogen, elixir-format
 msgid "/lfg blitz"
@@ -3348,7 +3196,6 @@ msgid "The bot will not greet visitors."
 msgstr ""
 
 #: lib/retro_hex_chat/commands/handlers/cs.ex:37
-#: lib/retro_hex_chat/commands/handlers/cs.ex:37
 #, elixir-autogen, elixir-format
 msgid "/cs language pt_BR"
 msgstr ""
@@ -3414,7 +3261,6 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: lib/retro_hex_chat/commands/handlers/cs.ex:38
 #: lib/retro_hex_chat/commands/handlers/cs.ex:38
 #, elixir-autogen, elixir-format
 msgid "/cs category news"

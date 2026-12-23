@@ -72,7 +72,7 @@ class AtlasTest(unittest.TestCase):
     def test_a_gem_is_drawn_in_its_own_colours_only(self):
         art = tiles.source()
         for colour, ramp in tiles.RAMPS.items():
-            used = {p for p in tiles.gem(art, ramp).getdata() if p[3] > 0}
+            used = {p for p in tiles.gem(art, ramp).get_flattened_data() if p[3] > 0}
             self.assertTrue(used <= {tiles.rgba(c) for c in ramp}, colour)
             self.assertGreaterEqual(len(used), 4, colour)
 

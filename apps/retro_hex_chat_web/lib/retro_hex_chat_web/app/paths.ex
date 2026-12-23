@@ -87,6 +87,18 @@ defmodule RetroHexChatWeb.App.Paths do
   def game_page_path(game_id),
     do: localized("/games/" <> Catalog.slug(Catalog.base_id(game_id)))
 
+  @doc """
+  Whether `value` can go into a verified route as a path segment.
+
+  The builders below take ids the app minted. A value that came off a request
+  can be a dot segment (`.` or `..`, sent encoded), which verified routes refuse
+  to build — such an address names nothing, and is answered before any path is
+  rebuilt from it.
+  """
+  @spec path_segment?(term()) :: boolean()
+  def path_segment?(value) when value in [".", ".."], do: false
+  def path_segment?(value), do: is_binary(value) and value != ""
+
   @doc "A game at its own address, by its catalogue id."
   @spec play_path(String.t()) :: String.t()
   def play_path(game_id), do: ~p"/play/#{game_id}"

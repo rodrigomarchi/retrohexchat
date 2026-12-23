@@ -25,13 +25,7 @@ export const ATARIST_PC_BASE =
 
 /** The programs' disks, as the page's Disk list names them. */
 export type Disk =
-  | "uranus"
-  | "nova"
-  | "frog"
-  | "core"
-  | "rayoid"
-  | "stepback"
-  | "tstd0hmg";
+  "uranus" | "nova" | "frog" | "core" | "rayoid" | "stepback" | "tstd0hmg";
 
 /** Where things are on EmuTOS's desktop, in the canvas' 640x400. */
 export const ST = {

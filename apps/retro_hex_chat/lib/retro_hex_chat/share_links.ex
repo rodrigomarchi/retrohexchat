@@ -13,7 +13,7 @@ defmodule RetroHexChat.ShareLinks do
   which belongs in an address bar.
   """
 
-  alias RetroHexChat.ShareLinks.{Card, Schema, Service}
+  alias RetroHexChat.ShareLinks.{Card, Schema, Service, Slug}
 
   @type resolution :: Service.resolution()
 
@@ -46,6 +46,15 @@ defmodule RetroHexChat.ShareLinks do
   @spec retarget(Schema.Link.t(), map()) ::
           {:ok, Schema.Link.t()} | {:error, Ecto.Changeset.t()}
   defdelegate retarget(link, target), to: Service
+
+  @doc """
+  Whether `value` has the shape of a slug this app could have minted.
+
+  An address that fails it names nothing, and is not safe to build a path from:
+  a dot segment, for one, is refused by verified routes.
+  """
+  @spec valid_slug?(term()) :: boolean()
+  defdelegate valid_slug?(value), to: Slug, as: :valid?
 
   @spec resolve(term()) :: {:ok, resolution()} | {:error, :not_found | :revoked | :expired}
   defdelegate resolve(slug), to: Service

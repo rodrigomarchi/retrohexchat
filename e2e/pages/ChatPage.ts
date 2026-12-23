@@ -3,12 +3,7 @@ import { enterThroughNewCard } from "../helpers/surfaceEntry";
 import { CHAT_URL } from "../helpers/urls";
 
 export type AddressBookControlType =
-  | "all"
-  | "messages"
-  | "pms"
-  | "actions"
-  | "notices"
-  | "invites";
+  "all" | "messages" | "pms" | "actions" | "notices" | "invites";
 
 type ChannelCentralTab = "general" | "modes" | "access_lists" | "registration";
 
@@ -16,9 +11,7 @@ type ChannelCentralTab = "general" | "modes" | "access_lists" | "registration";
 type ChannelCentralAccessList = "bans" | "ban_exceptions" | "invite_exceptions";
 
 type ChannelCentralModeLabel =
-  | "Moderated (+m)"
-  | "Invite Only (+i)"
-  | "Topic Lock (+t)";
+  "Moderated (+m)" | "Invite Only (+i)" | "Topic Lock (+t)";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

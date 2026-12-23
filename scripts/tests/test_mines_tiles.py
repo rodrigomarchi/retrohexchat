@@ -45,13 +45,13 @@ class AtlasTest(unittest.TestCase):
 
     def test_each_number_is_drawn_in_its_own_colour(self):
         for n in range(1, 9):
-            colours = {p for p in tiles.number(n).getdata() if p == tiles.NUMBER_INK[n]}
+            colours = {p for p in tiles.number(n).get_flattened_data() if p == tiles.NUMBER_INK[n]}
             self.assertTrue(colours, n)
 
     def test_a_digit_lights_only_its_segments(self):
         one = tiles.digit("1")
-        lit = sum(1 for p in one.getdata() if p == tiles.LED_ON)
-        eight = sum(1 for p in tiles.digit("8").getdata() if p == tiles.LED_ON)
+        lit = sum(1 for p in one.get_flattened_data() if p == tiles.LED_ON)
+        eight = sum(1 for p in tiles.digit("8").get_flattened_data() if p == tiles.LED_ON)
         self.assertLess(lit, eight)
 
 
