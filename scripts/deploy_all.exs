@@ -30,6 +30,11 @@ defmodule DeployAll do
     }
   }
   @default_rollout_timeout_s 300
+  # The server build can print nothing for minutes (a full compile after a
+  # toolchain change). A keepalive every 30 s keeps the connection alive through
+  # NAT idle timeouts, and a connection that dies anyway fails after six missed
+  # answers instead of leaving the deploy waiting forever.
+  @ssh_keepalive ["-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=6"]
 
   def main(args) do
     {opts, _rest} = parse_args(args)
@@ -138,12 +143,14 @@ defmodule DeployAll do
     start = System.monotonic_time(:millisecond)
 
     # Step 1: scp deploy.sh
-    scp_args = [
-      "-P",
-      to_string(@ssh_port),
-      "scripts/deploy.sh",
-      "#{@deploy_user}@#{ip}:~/deploy.sh"
-    ]
+    scp_args =
+      @ssh_keepalive ++
+        [
+          "-P",
+          to_string(@ssh_port),
+          "scripts/deploy.sh",
+          "#{@deploy_user}@#{ip}:~/deploy.sh"
+        ]
 
     {scp_output, scp_exit} = run_cmd("scp", scp_args, project_root)
 
@@ -158,12 +165,14 @@ defmodule DeployAll do
       :fail
     else
       # Step 2: ssh deploy
-      ssh_args = [
-        "-p",
-        to_string(@ssh_port),
-        "#{@deploy_user}@#{ip}",
-        "bash ~/deploy.sh #{ref}"
-      ]
+      ssh_args =
+        @ssh_keepalive ++
+          [
+            "-p",
+            to_string(@ssh_port),
+            "#{@deploy_user}@#{ip}",
+            "bash ~/deploy.sh #{ref}"
+          ]
 
       {ssh_output, ssh_exit} = run_cmd("ssh", ssh_args, project_root)
       elapsed = System.monotonic_time(:millisecond) - start
