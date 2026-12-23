@@ -1,8 +1,8 @@
 defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
   @moduledoc """
-  The RISC OS PC, from the desktop: a window that explains the PC and opens
-  it in a tab of its own — the PC never runs inside the chat's page. Opening
-  it records a boot of the RISC OS PC, which `#riscos` hears about.
+  The Risc PC, from the desktop: a window that explains the Risc PC and opens
+  it in a tab of its own — the Risc PC never runs inside the chat's page. Opening
+  it records a boot of the Risc PC, which `#riscos` hears about.
   """
   use RetroHexChatWeb.LiveViewCase, async: false
 
@@ -45,7 +45,7 @@ defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
     assert_push_event(ctx.view, "window_command", %{action: "open", id: "riscos"})
   end
 
-  test "Open the PC is a link to /play/riscos in a new tab, and records a RISC OS boot",
+  test "Open RISC OS is a link to /play/riscos in a new tab, and records a RISC OS boot",
        ctx do
     view = open(ctx.view)
 
@@ -59,7 +59,8 @@ defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
     assert riscos_boots() == before + 1
   end
 
-  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+  test "it shows the Risc PC's desktop, says what runs it and links its licences and source",
+       ctx do
     html = ctx.view |> open() |> render()
     base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
 
@@ -106,7 +107,7 @@ defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
       assert has_element?(view, ~s([data-testid="riscos-card-minehunt"]))
     end
 
-    test "the sheet's Open the PC records a boot too", ctx do
+    test "the sheet's Open RISC OS records a boot too", ctx do
       view = open(ctx.view)
       view |> element(~s([data-testid="riscos-tab-accessories"])) |> render_click()
       view |> element(~s([data-testid="riscos-card-draw"])) |> render_click()
@@ -160,7 +161,7 @@ defmodule RetroHexChatWeb.ChatLive.RiscosWindowTest do
         params: %{feature: :riscos}
       })
 
-      assert render(view) =~ "The RISC OS PC is for registered members."
+      assert render(view) =~ "RISC OS is for registered members."
       refute has_element?(view, ~s([data-testid="riscos-window"]))
     end
   end

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Reactos.Sheets do
   @moduledoc """
-  The ReactOS PC's programs (`RetroHexChat.Reactos.Catalog`) as the arcade's
+  ReactOS's programs (`RetroHexChat.Reactos.Catalog`) as the arcade's
   card and sheet draw them, with their pictures from `make reactos.shots`
   (`RetroHexChatWeb.Pcs.Sheets`).
   """

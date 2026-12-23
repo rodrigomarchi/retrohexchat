@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Kolibrios.Content.Demos do
-  @moduledoc "The KolibriOS PC's 2D and 3D demos, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
+  @moduledoc "KolibriOS's 2D and 3D demos, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -82,7 +82,7 @@ defmodule RetroHexChat.Kolibrios.Content.Demos do
         about: [
           dgettext(
             "kolibrios",
-            "Lines turn and turn into a colour spiral; it is also the PC's screen saver."
+            "Lines turn and turn into a colour spiral; it is also KolibriOS's screen saver."
           )
         ],
         open: %{lines: ["Menu ▸ 2D Demos ▸ Spiral"], note: Shared.run_note("/sys/demos/spiral")},
@@ -145,7 +145,7 @@ defmodule RetroHexChat.Kolibrios.Content.Demos do
         id: "trantest",
         command: "/sys/demos/trantest",
         name: "TranTest",
-        tagline: dgettext("kolibrios", "Coloured triangles as fast as the PC can draw"),
+        tagline: dgettext("kolibrios", "Coloured triangles as fast as it can draw them"),
         about: [
           dgettext(
             "kolibrios",

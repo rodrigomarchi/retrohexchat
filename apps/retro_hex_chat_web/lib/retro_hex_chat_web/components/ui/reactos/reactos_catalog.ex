@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
   @moduledoc """
-  The ReactOS PC's window: what ReactOS is, how the PC runs in the browser
+  ReactOS's window: what ReactOS is, how ReactOS runs in the browser
   and why that is safe, the first steps on its desktop, then a tab per
   category of programs, each card opening its sheet in place — the shared PC
   window (`PcCatalog`) with ReactOS's own tabs and words.
@@ -68,7 +68,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
       alt:
         dgettext(
           "landing",
-          "Paint open on the ReactOS PC, its tools and colours around the canvas"
+          "Paint open on ReactOS, its tools and colours around the canvas"
         )
     }
 
@@ -80,7 +80,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           "landing",
           "Solitaire, Spider Solitaire and Minesweeper, the games every PC of the era came with, played with the mouse."
         ),
-      alt: dgettext("landing", "Solitaire on the ReactOS PC, the cards dealt on green")
+      alt: dgettext("landing", "Solitaire on ReactOS, the cards dealt on green")
     }
 
   def category_feature(:screensavers),
@@ -91,23 +91,27 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           "landing",
           "The animations a PC showed when nobody used it: the Matrix rain, a maze that solves itself, starfields and butterflies in 3D."
         ),
-      alt: dgettext("landing", "The maze screen saver on the ReactOS PC, finding its way through")
+      alt: dgettext("landing", "The maze screen saver on ReactOS, finding its way through")
     }
 
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("reactos", "Open ReactOS")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("reactos", "Open the PC, then in ReactOS:")
+  def how_to_open, do: dgettext("reactos", "Open ReactOS, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "ReactOS's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open ReactOS leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -154,7 +158,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on ReactOS as a list, category by category: each program's name,
   its line and its Run command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -180,11 +184,11 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
         icon={:icon_reactos}
         heading={@heading}
         heading_id="reactos-heading"
-        title={dgettext("landing", "ReactOS online: a free Windows-like PC in your browser")}
+        title={dgettext("landing", "ReactOS online: a free Windows-like system in your browser")}
       >
         {dgettext(
           "landing",
-          "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, in a tab of your browser, opened from the chat's desktop."
+          "ReactOS, a free operating system made to run Windows programs, runs in a tab of your browser, opened from the chat's desktop."
         )}
         {dgettext(
           "landing",
@@ -192,7 +196,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -221,12 +225,12 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "reactos",
-              "Its own makers call it alpha software: some programs work well, others not yet. Here that does no harm, since nothing on the PC is kept."
+              "Its own makers call it alpha software: some programs work well, others not yet. Here that does no harm, since nothing in it is kept."
             )}
           </p>
         </.section>
       </div>
-      <.section icon={:icon_reactos_games} title={dgettext("reactos", "What is on this PC?")}>
+      <.section icon={:icon_reactos_games} title={dgettext("reactos", "What comes with ReactOS?")}>
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Reactos.Catalog.categories()}
@@ -241,7 +245,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How ReactOS runs in the browser and why that is safe: the window's tab and the public page."
   @spec reactos_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def reactos_safety(assigns) do
     ~H"""
@@ -250,7 +254,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "reactos",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It opens straight at its desktop: the PC was switched on once, ahead of time, and saved there."
+            "It opens in a new tab, so the chat stays fast while it runs. It opens straight at its desktop: it was started once, ahead of time, and saved there."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -295,23 +299,23 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
             <li>
               {dgettext(
                 "reactos",
-                "Click the PC's screen and the mouse moves its pointer; press Esc to have your mouse back."
+                "Click the screen and your mouse moves the pointer; press Esc to have your mouse back."
               )}
             </li>
             <li>
-              {dgettext("reactos", "The PC uses an American keyboard, whatever yours is.")}
+              {dgettext("reactos", "ReactOS uses an American keyboard, whatever yours is.")}
             </li>
             <li>
               {dgettext(
                 "reactos",
-                "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. The PC is easiest with a mouse."
+                "On a phone, drag a finger across the screen to move the pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. It is easiest with a mouse."
               )}
             </li>
             <li>
               <.keycap>Ctrl+Alt+Del</.keycap>
               {dgettext(
                 "reactos",
-                "is a button at the top of the PC's tab: the browser keeps those keys."
+                "is a button at the top of ReactOS's tab: the browser keeps those keys."
               )}
             </li>
           </ul>
@@ -320,7 +324,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "reactos",
-              "Alt+F4, or the × at a window's top right, closes it. If the PC gets stuck, Restart in its tab brings back the desktop as it was."
+              "Alt+F4, or the × at a window's top right, closes it. If ReactOS gets stuck, Restart in its tab brings back the desktop as it was."
             )}
           </p>
         </.section>
@@ -328,7 +332,7 @@ defmodule RetroHexChatWeb.Components.UI.ReactosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "reactos",
-              "ReactOS has no driver yet for the sound card this PC imitates, so it plays silently."
+              "ReactOS has no driver yet for the sound card emulated here, so it plays silently."
             )}
           </p>
         </.section>

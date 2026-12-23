@@ -84,8 +84,8 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
     },
     # A control drawn on the device's own screen, or the screen it is read on:
     # Brazilian Portuguese made it a big screen at a venue ("o botão dele no
-    # telão", "em um telão estreito" for "on a narrow screen").
-    r"\bon\s+(?:an?\s+(?:\w+\s+)?)?screen\b": {
+    # telão", "em um telão estreito" for "on a narrow screen", "Clique no telão").
+    r"\bon\s+(?:an?\s+(?:\w+\s+)?)?screen\b|\bclick\s+the\s+screen\b": {
         "pt": ("tela", "ecrã"),
         "es": ("pantalla",),
         "fr": ("écran",),
@@ -95,7 +95,7 @@ _TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "pl": ("ekran",),
         "ru": ("экран",),
         "id": ("layar",),
-        "ja": ("画面",),
+        "ja": ("画面", "スクリーン"),
         "zh_hans": ("屏幕",),
         "zh_hant": ("螢幕",),
     },

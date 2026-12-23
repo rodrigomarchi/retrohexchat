@@ -1640,54 +1640,15 @@ msgstr "Alt + X"
 #: lib/retro_hex_chat/pcs/announcer.ex:42
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the DOS PC"
-msgstr "%{nickname} włączył komputer DOS"
+msgstr "%{nickname} włącza komputer DOS"
 
 #: lib/retro_hex_chat/pcs/digest.ex:44
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the DOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj komputer DOS został włączony raz przez %{players}."
+msgstr[0] "Wczoraj komputer DOS został raz włączony przez %{players}."
 msgstr[1] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
 msgstr[2] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:45
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the ReactOS PC"
-msgstr "%{nickname} włączył(a) komputer ReactOS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:55
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the ReactOS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the ReactOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj komputer ReactOS został włączony raz przez %{players}."
-msgstr[1] "Wczoraj komputer ReactOS został włączony %{count} razy przez %{players}."
-msgstr[2] "Wczoraj komputer ReactOS został włączony %{count} razy przez %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:48
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the KolibriOS PC"
-msgstr "%{nickname} włączył(a) komputer KolibriOS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:66
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the KolibriOS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj komputer KolibriOS został włączony raz przez %{players}."
-msgstr[1] "Wczoraj komputer KolibriOS został włączony %{count} razy przez %{players}."
-msgstr[2] "Wczoraj komputer KolibriOS został włączony %{count} razy przez %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:51
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the RISC OS PC"
-msgstr "%{nickname} włączył(a) komputer RISC OS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:77
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the RISC OS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the RISC OS PC was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj komputer RISC OS został włączony raz przez %{players}."
-msgstr[1] "Wczoraj komputer RISC OS został włączony %{count} razy przez %{players}."
-msgstr[2] "Wczoraj komputer RISC OS został włączony %{count} razy przez %{players}."
 
 #: lib/retro_hex_chat/pcs/announcer.ex:54
 #, elixir-autogen, elixir-format
@@ -1702,19 +1663,6 @@ msgstr[0] "Wczoraj Atari ST został włączony raz przez %{players}."
 msgstr[1] "Wczoraj Atari ST został włączony %{count} razy przez %{players}."
 msgstr[2] "Wczoraj Atari ST został włączony %{count} razy przez %{players}."
 
-#: lib/retro_hex_chat/pcs/announcer.ex:57
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the DSL PC"
-msgstr "%{nickname} włączył(a) komputer DSL"
-
-#: lib/retro_hex_chat/pcs/digest.ex:99
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the DSL PC was switched on once by %{players}."
-msgid_plural "Yesterday, the DSL PC was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj komputer DSL został włączony raz przez %{players}."
-msgstr[1] "Wczoraj komputer DSL został włączony %{count} razy przez %{players}."
-msgstr[2] "Wczoraj komputer DSL został włączony %{count} razy przez %{players}."
-
 #: lib/retro_hex_chat/pcs/announcer.ex:60
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the PDP-11"
@@ -1724,6 +1672,58 @@ msgstr "%{nickname} włączył(a) PDP-11"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the PDP-11 was switched on once by %{players}."
 msgid_plural "Yesterday, the PDP-11 was switched on %{count} times by %{players}."
-msgstr[0] "Wczoraj PDP-11 został(o) włączony(-a) raz przez %{players}."
-msgstr[1] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
-msgstr[2] "Wczoraj komputer DOS został włączony %{count} razy przez %{players}."
+msgstr[0] "Wczoraj PDP-11 został raz włączony przez %{players}."
+msgstr[1] "Wczoraj PDP-11 został włączony %{count} razy przez %{players}."
+msgstr[2] "Wczoraj PDP-11 został włączony %{count} razy przez %{players}."
+
+#: lib/retro_hex_chat/pcs/announcer.ex:57
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened Damn Small Linux"
+msgstr "%{nickname} otworzył(a) Damn Small Linux"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:48
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened KolibriOS"
+msgstr "%{nickname} otworzył(a) KolibriOS"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:51
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened RISC OS"
+msgstr "%{nickname} otworzył(a) RISC OS"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:45
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened ReactOS"
+msgstr "%{nickname} otworzył(a) ReactOS"
+
+#: lib/retro_hex_chat/pcs/digest.ex:99
+#, elixir-autogen, elixir-format
+msgid "Yesterday, Damn Small Linux was opened once by %{players}."
+msgid_plural "Yesterday, Damn Small Linux was opened %{count} times by %{players}."
+msgstr[0] "Wczoraj %{players} otworzył(a) Damn Small Linux raz."
+msgstr[1] "Wczoraj %{players} otworzył(a) Damn Small Linux %{count} razy."
+msgstr[2] "Wczoraj %{players} otworzył(a) Damn Small Linux %{count} razy."
+
+#: lib/retro_hex_chat/pcs/digest.ex:66
+#, elixir-autogen, elixir-format
+msgid "Yesterday, KolibriOS was opened once by %{players}."
+msgid_plural "Yesterday, KolibriOS was opened %{count} times by %{players}."
+msgstr[0] "Wczoraj %{players} otworzył(a) KolibriOS raz."
+msgstr[1] "Wczoraj %{players} otworzył(a) KolibriOS %{count} razy."
+msgstr[2] "Wczoraj %{players} otworzył(a) KolibriOS %{count} razy."
+
+#: lib/retro_hex_chat/pcs/digest.ex:77
+#, elixir-autogen, elixir-format
+msgid "Yesterday, RISC OS was opened once by %{players}."
+msgid_plural "Yesterday, RISC OS was opened %{count} times by %{players}."
+msgstr[0] "Wczoraj %{players} otworzył(a) RISC OS raz."
+msgstr[1] "Wczoraj %{players} otworzył(a) RISC OS %{count} razy."
+msgstr[2] "Wczoraj %{players} otworzył(a) RISC OS %{count} razy."
+
+#: lib/retro_hex_chat/pcs/digest.ex:55
+#, elixir-autogen, elixir-format
+msgid "Yesterday, ReactOS was opened once by %{players}."
+msgid_plural "Yesterday, ReactOS was opened %{count} times by %{players}."
+msgstr[0] "Wczoraj %{players} otworzył(a) ReactOS raz."
+msgstr[1] "Wczoraj %{players} otworzył(a) ReactOS %{count} razy."
+msgstr[2] "Wczoraj %{players} otworzył(a) ReactOS %{count} razy."

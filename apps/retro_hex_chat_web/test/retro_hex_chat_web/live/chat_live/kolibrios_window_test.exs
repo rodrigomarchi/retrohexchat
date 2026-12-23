@@ -1,8 +1,8 @@
 defmodule RetroHexChatWeb.ChatLive.KolibriosWindowTest do
   @moduledoc """
-  The KolibriOS PC, from the desktop: a window that explains the PC and opens
-  it in a tab of its own — the PC never runs inside the chat's page. Opening
-  it records a boot of the KolibriOS PC, which `#kolibrios` hears about.
+  KolibriOS, from the desktop: a window that explains KolibriOS and opens
+  it in a tab of its own — KolibriOS never runs inside the chat's page. Opening
+  it records a boot of KolibriOS, which `#kolibrios` hears about.
   """
   use RetroHexChatWeb.LiveViewCase, async: false
 
@@ -45,7 +45,7 @@ defmodule RetroHexChatWeb.ChatLive.KolibriosWindowTest do
     assert_push_event(ctx.view, "window_command", %{action: "open", id: "kolibrios"})
   end
 
-  test "Open the PC is a link to /play/kolibrios in a new tab, and records a KolibriOS boot",
+  test "Open KolibriOS is a link to /play/kolibrios in a new tab, and records a KolibriOS boot",
        ctx do
     view = open(ctx.view)
 
@@ -59,7 +59,7 @@ defmodule RetroHexChatWeb.ChatLive.KolibriosWindowTest do
     assert kolibrios_boots() == before + 1
   end
 
-  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+  test "it shows KolibriOS's desktop, says what runs it and links its licences and source", ctx do
     html = ctx.view |> open() |> render()
     base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
 
@@ -104,7 +104,7 @@ defmodule RetroHexChatWeb.ChatLive.KolibriosWindowTest do
       assert has_element?(view, ~s([data-testid="kolibrios-card-tetris"]))
     end
 
-    test "the sheet's Open the PC records a boot too", ctx do
+    test "the sheet's Open KolibriOS records a boot too", ctx do
       view = open(ctx.view)
       view |> element(~s([data-testid="kolibrios-tab-accessories"])) |> render_click()
       view |> element(~s([data-testid="kolibrios-card-animage"])) |> render_click()
@@ -158,7 +158,7 @@ defmodule RetroHexChatWeb.ChatLive.KolibriosWindowTest do
         params: %{feature: :kolibrios}
       })
 
-      assert render(view) =~ "The KolibriOS PC is for registered members."
+      assert render(view) =~ "KolibriOS is for registered members."
       refute has_element?(view, ~s([data-testid="kolibrios-window"]))
     end
   end

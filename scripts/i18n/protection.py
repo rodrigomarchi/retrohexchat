@@ -37,18 +37,18 @@ BRAND_RE = re.compile(
     r"Mylo Steamwitz|Billy Blaze|Vorticons|Shikadi|Gnosticus IV|Paddle War|Apogee Software|"
     r"Monster Bash|Johnny Dash|Count Chuckula|Duke Nukem II|Hocus Pocus|Hocus|Moonlite Software|"
     r"Raptor|Cygnus Studios|Major Stryker|Stryker|"
-    # The ReactOS PC and the programs it ships, named as its English desktop
+    # ReactOS and the programs it ships, named as its English desktop
     # names them.
     r"ReactOS Explorer|ReactOS|ReactX|WineMine|Wine|WordPad|Notepad|Paint|Spider Solitaire|"
     r"Solitaire|CardLib|Gregor Schneider|J Brown|OpenGL|Sun Microsystems|"
-    # The KolibriOS PC and the programs on its floppy, named as its English
+    # KolibriOS and the programs on its floppy, named as its English
     # desktop names them.
     r"KolibriOS|Kolibri|MenuetOS|Ville Turjanmaa|TinyPad|Animage|IconEdit|Palitra|Eolite|KFAR|KFM2|"
     r"CodeEdit|CEdit|MidAMP|AC97SND|Pixie|Flat Assembler|FASM|Floppy Bird|Kosilka|Xonix|"
     r"View3DS|HEED|Sound Blaster|Game Center|RUN|"
-    # The RISC OS PC and the programs RISC OS Open ships, named as its English
+    # RISC OS and the programs RISC OS Open ships, named as its English
     # desktop names them.
-    r"RISC OS Open|RISC OS Developments|RISC OS|Risc PC|Archimedes|Acorn Computers|Acorn|RPCEmu|"
+    r"RISC OS Open|RISC OS Developments|Draw(?= and Maestro)|RISC OS|Risc PC|Archimedes|Acorn Computers|Acorn|RPCEmu|"
     r"HostFS|ShellCLI|Filer_Run|Filer|MineHunt|Meteors|Maestro|SciCalc|CloseUp|Neil Raine|"
     r"Paul LeBeau|Ran Mokady|Bach|"
     # The Atari ST and the programs on its disks, named as their authors name them.
@@ -139,7 +139,7 @@ PC_MENU_PATH_RE = re.compile(rf"{_PC_SEGMENT}(?: ▸ {_PC_SEGMENT})+")
 PC_UI_NAME_RE = re.compile(
     r"\b(?:Task Manager|Security|Character Map|On-Screen Keyboard|Command Prompt|Control Panel|"
     r"Registry Editor|Device Manager|System Configuration|My Computer|Recycle Bin|Characters to copy|"
-    r"Desktop info|Disk list|Shuffle|APPLY|PrintScreen|Restart(?!\s+(?:the|a|an|it|your|this)\b))\b"
+    r"Desktop info|Disk list|Display(?= changes)|Date and Time(?= sets)|Mouse(?= sets)|Shuffle|APPLY|PrintScreen|Restart(?!\s+(?:the|a|an|it|your|this)\b))\b"
 )
 # A capitalised word right before "button" is the label the PC prints on it
 # ("its New button", "the DRG button", "the S/M/L button"); pt_BR wrote "o

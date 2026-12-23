@@ -2441,7 +2441,7 @@ msgstr "DOS-Eingabeaufforderung"
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOS Prompt: FreeDOS online, in Ihrem Browser"
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:208
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:212
 #, elixir-autogen, elixir-format
 msgid "DOS online: a FreeDOS PC in your browser"
 msgstr "DOS online: ein FreeDOS PC in Ihrem Browser"
@@ -2466,7 +2466,7 @@ msgstr "The DOS Prompt at C:\\> auf dem Desktop des Chats"
 msgid "The OpenGEM desktop on the DOS Prompt, its disks on the right"
 msgstr "Der OpenGEM Desktop auf dem DOS Prompt, seine Festplatten auf der rechten Seite"
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:218
 #, elixir-autogen, elixir-format
 msgid "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
 msgstr "Geben Sie DIR auf der C:\\>-Prompt ein, spielen Sie DOS-Spiele, öffnen Sie den OpenGEM Desktop oder schreiben Sie ein Programm in Free Pascal, C oder BASIC."
@@ -2496,18 +2496,12 @@ msgstr "Verwenden Sie DOS kostenlos online: einen PC, der FreeDOS in Ihrem Brows
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "Schreiben Sie ein Programm, kompilieren Sie es und führen Sie es, alles innerhalb des PC."
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:176
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:218
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:181
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:200
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:171
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:193
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:173
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:222
 #, elixir-autogen, elixir-format
 msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
 msgstr "Nichts ist installiert und nichts wird gespeichert: Jedes Mal, wenn es geöffnet wird, startet der PC afresh."
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:210
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "Der DOS Prompt ist ein PC, der FreeDOS, eine kostenlose DOS, in einer Registerkarte Ihres Browsers, vom Desktop des Chats geöffnet."
@@ -2517,36 +2511,15 @@ msgstr "Der DOS Prompt ist ein PC, der FreeDOS, eine kostenlose DOS, in einer Re
 msgid "Draw in Paint, write a letter in WordPad, take notes in Notepad or work out sums on the calculator."
 msgstr "Zeichne in Paint, schreib einen Brief in WordPad, mach dir Notizen in Notepad oder rechne mit dem Taschenrechner."
 
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:189
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:193
 #, elixir-autogen, elixir-format
 msgid "It opens at its desktop in a few seconds: play Solitaire, draw in Paint, write in WordPad, look around Explorer and the Control Panel."
 msgstr "Es öffnet sich in wenigen Sekunden mit seinem Desktop: Spiel Solitaire, zeichne in Paint, schreib in WordPad, stöber im Explorer und in der Systemsteuerung."
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:69
-#, elixir-autogen, elixir-format
-msgid "Paint open on the ReactOS PC, its tools and colours around the canvas"
-msgstr "Paint geöffnet auf dem ReactOS-PC, seine Werkzeuge und Farben rund um die Zeichenfläche"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:183
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:31
-#, elixir-autogen, elixir-format
-msgid "ReactOS online: a free Windows-like PC in your browser"
-msgstr "ReactOS online: ein kostenloser Windows-ähnlicher PC in deinem Browser"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:83
-#, elixir-autogen, elixir-format
-msgid "Solitaire on the ReactOS PC, the cards dealt on green"
-msgstr "Solitaire auf dem ReactOS-PC, die Karten auf grünem Tisch ausgeteilt"
 
 #: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Solitaire, Spider Solitaire and Minesweeper, the games every PC of the era came with, played with the mouse."
 msgstr "Solitaire, Spider Solitaire und Minesweeper, die Spiele, die jeder PC dieser Zeit mitbrachte, mit der Maus gespielt."
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:185
-#, elixir-autogen, elixir-format
-msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, in a tab of your browser, opened from the chat's desktop."
-msgstr "Der ReactOS-PC läuft mit ReactOS, einem kostenlosen Betriebssystem, das Windows-Programme ausführen kann, in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
 
 #: lib/retro_hex_chat_web/site/pages/reactos.ex:32
 #, elixir-autogen, elixir-format
@@ -2558,42 +2531,17 @@ msgstr "Das ReactOS-Fenster auf dem Desktop des Chats"
 msgid "The animations a PC showed when nobody used it: the Matrix rain, a maze that solves itself, starfields and butterflies in 3D."
 msgstr "Die Animationen, die ein PC zeigte, wenn ihn niemand benutzte: der Matrix-Regen, ein Labyrinth, das sich selbst löst, Sternenfelder und Schmetterlinge in 3D."
 
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:94
-#, elixir-autogen, elixir-format
-msgid "The maze screen saver on the ReactOS PC, finding its way through"
-msgstr "Der Labyrinth-Bildschirmschoner auf dem ReactOS-PC, der seinen Weg findet"
-
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:27
-#, elixir-autogen, elixir-format
-msgid "Use ReactOS online for free: a PC running ReactOS, a free system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
-msgstr "Nutze ReactOS online kostenlos: ein PC mit ReactOS, einem kostenlosen System für Windows-Programme, in deinem Browser, mit Solitaire, Paint, WordPad und Bildschirmschonern."
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:79
-#, elixir-autogen, elixir-format
-msgid "Accessories open on the KolibriOS PC"
-msgstr "Zubehör öffnet sich auf dem KolibriOS-PC"
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:90
-#, elixir-autogen, elixir-format
-msgid "Demos running on the KolibriOS PC"
-msgstr "Demos, die auf dem KolibriOS-PC laufen"
-
 #: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:75
 #, elixir-autogen, elixir-format
 msgid "Draw in Animage, write in TinyPad, keep accounts in its spreadsheet, play an MP3 with sound, or work out sums on the calculator."
 msgstr "Zeichne in Animage, schreibe in TinyPad, führe Konten in der Tabellenkalkulation, spiele eine MP3 mit Ton ab oder rechne Summen im Taschenrechner aus."
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:101
-#, elixir-autogen, elixir-format
-msgid "Games open on the KolibriOS PC's desktop"
-msgstr "Spiele öffnen sich auf dem Desktop des KolibriOS-PCs"
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:196
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:200
 #, elixir-autogen, elixir-format
 msgid "Its desktop, its games, its demos and its programs all fit on one 1.44 MB floppy: play Tetris or Snake, watch the plasma and 3D demos, draw in Animage, write in TinyPad."
 msgstr "Sein Desktop, seine Spiele, seine Demos und seine Programme passen alle auf eine einzige 1,44-MB-Diskette: Spiele Tetris oder Snake, sieh dir die Plasma- und 3D-Demos an, zeichne in Animage, schreibe in TinyPad."
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:190
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:194
 #: lib/retro_hex_chat_web/site/pages/kolibrios.ex:33
 #, elixir-autogen, elixir-format
 msgid "KolibriOS online: a whole system on one floppy, in your browser"
@@ -2604,61 +2552,36 @@ msgstr "KolibriOS online: ein ganzes System auf einer Diskette, in deinem Browse
 msgid "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tanks and puzzles, each a few kilobytes of assembly or C."
 msgstr "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, Panzer und Denkspiele, jedes nur wenige Kilobyte Assembler oder C."
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:192
-#, elixir-autogen, elixir-format
-msgid "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
-msgstr "Der KolibriOS-PC startet KolibriOS, ein winziges, freies Betriebssystem, das in Assemblersprache geschrieben ist, in einem Tab deines Browsers, geöffnet vom Desktop des Chats aus."
-
 #: lib/retro_hex_chat_web/site/pages/kolibrios.ex:34
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS window on the chat's desktop"
 msgstr "Das KolibriOS-Fenster auf dem Desktop des Chats"
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:28
-#, elixir-autogen, elixir-format
-msgid "Use KolibriOS online for free: a PC booting KolibriOS, a whole desktop system on one floppy, in your browser, with Tetris, demos, a paint program and a text editor."
-msgstr "Nutze KolibriOS online kostenlos: ein PC, der KolibriOS startet, ein ganzes Desktop-System auf einer Diskette, in deinem Browser, mit Tetris, Demos, einem Malprogramm und einem Texteditor."
 
 #: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:86
 #, elixir-autogen, elixir-format
 msgid "Plasma, fireworks, a ray tracer and spinning 3D gears: the small graphics programs the demoscene loved, running on the emulated PC."
 msgstr "Plasma, Feuerwerk, ein Raytracer und rotierende 3D-Zahnräder: die kleinen Grafikprogramme, die die Demoszene geliebt hat, laufen auf dem emulierten PC."
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:169
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:173
 #, elixir-autogen, elixir-format
 msgid "Draw a map in Draw, paint in Paint, play Bach in Maestro, or shoot meteors: the programs come with RISC OS itself."
 msgstr "Zeichne eine Karte in Draw, male in Paint, spiele Bach in Maestro oder schieße auf Meteoriten: Die Programme gehören zu RISC OS selbst."
-
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:63
-#, elixir-autogen, elixir-format
-msgid "Draw and Maestro open on the RISC OS PC"
-msgstr "Draw und Maestro öffnen sich auf dem RISC OS-PC"
 
 #: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:59
 #, elixir-autogen, elixir-format
 msgid "Draw shapes and maps in Draw, paint in Paint, write music in Maestro and notes in Edit."
 msgstr "Zeichne Formen und Karten in Draw, male in Paint, schreibe Musik in Maestro und Notizen in Edit."
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:74
-#, elixir-autogen, elixir-format
-msgid "Games open on the RISC OS PC"
-msgstr "Spiele öffnen sich auf dem RISC OS-PC"
-
 #: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:70
 #, elixir-autogen, elixir-format
 msgid "Meteors, MineHunt, Patience, Blocks and the sliding puzzle: the games that came on the Acorn disc."
 msgstr "Meteors, MineHunt, Patience, Blocks und das Schiebepuzzle: die Spiele, die auf der Acorn-Disc mitkamen."
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:163
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:167
 #: lib/retro_hex_chat_web/site/pages/riscos.ex:31
 #, elixir-autogen, elixir-format
 msgid "RISC OS online: the Acorn desktop in your browser"
 msgstr "RISC OS online: der Acorn-Desktop in deinem Browser"
-
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:165
-#, elixir-autogen, elixir-format
-msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
-msgstr "Der RISC OS-PC läuft mit RISC OS 5, dem Betriebssystem der Acorn-Computer, auf einem emulierten Risc PC in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
 
 #: lib/retro_hex_chat_web/site/pages/riscos.ex:32
 #, elixir-autogen, elixir-format
@@ -2675,7 +2598,7 @@ msgstr "Nutze RISC OS online kostenlos: ein Acorn-Risc PC mit RISC OS 5 in deine
 msgid "A demo by the MegaBuSTers on the Atari ST"
 msgstr "Eine Demo von MegaBuSTers auf dem Atari ST"
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:166
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:170
 #: lib/retro_hex_chat_web/site/pages/atarist.ex:31
 #, elixir-autogen, elixir-format
 msgid "Atari ST online: free games and demos in your browser"
@@ -2686,12 +2609,12 @@ msgstr "Atari ST online: kostenlose Spiele und Demos in deinem Browser"
 msgid "Nova Defense on the Atari ST, the aliens marching down"
 msgstr "Nova Defense auf dem Atari ST, die Aliens marschieren nach unten"
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:172
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:176
 #, elixir-autogen, elixir-format
 msgid "Pick a floppy and it starts: land on Uranus, defend the earth, help a frog across the road, or watch a demo made this decade."
 msgstr "Wähle eine Diskette und es startet: Lande auf Uranus, verteidige die Erde, hilf einem Frosch über die Straße oder sieh dir eine Demo aus diesem Jahrzehnt an."
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:168
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:172
 #, elixir-autogen, elixir-format
 msgid "The Atari ST runs EmuTOS, a free system for the computer of 1985, in a tab of your browser, opened from the chat's desktop."
 msgstr "Der Atari ST führt EmuTOS aus, ein freies System für den Computer von 1985, in einem Tab deines Browsers, geöffnet vom Desktop des Chats aus."
@@ -2711,18 +2634,18 @@ msgstr "Die Demoszene macht bis heute Grafiken und Musik für den Atari ST: zwei
 msgid "Use an Atari ST online for free: the free EmuTOS in your browser, with games and demos whose authors let anyone share them."
 msgstr "Nutze einen Atari ST online kostenlos: das freie EmuTOS in deinem Browser, mit Spielen und Demos, die ihre Autoren für alle zum Teilen freigegeben haben."
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:173
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:181
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux fits a whole Linux desktop on a 50 MB CD; here it boots in a tab of your browser, opened from the chat's desktop."
 msgstr "Damn Small Linux packt einen ganzen Linux-Desktop auf eine 50-MB-CD; hier startet er in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:171
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:179
 #: lib/retro_hex_chat_web/site/pages/dsl.ex:32
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux online: a whole Linux desktop in your browser"
 msgstr "Damn Small Linux online: ein ganzer Linux-Desktop in deinem Browser"
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:177
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:185
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Freecell and Minesweeper, paint in mtPaint, write in Ted, or type commands in a real Linux terminal."
 msgstr "Spiele Solitaire, Freecell und Minesweeper, male in mtPaint, schreibe in Ted oder tippe Befehle in einem echten Linux-Terminal."
@@ -2762,7 +2685,7 @@ msgstr "mtPaint auf Damn Small Linux"
 msgid "Adventure and Zork, the first text adventures; Star Trek, Robots, Worm and Hunt the Wumpus; card games, quizzes and Fortune."
 msgstr "Adventure und Zork, die ersten Textadventures; Star Trek, Robots, Worm und Hunt the Wumpus; Kartenspiele, Quizze und Fortune."
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:161
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:165
 #: lib/retro_hex_chat_web/site/pages/pdp11.ex:31
 #, elixir-autogen, elixir-format
 msgid "PDP-11 online: Unix V5 and 2.11BSD in your browser"
@@ -2778,7 +2701,7 @@ msgstr "Robots auf 2.11BSD, an der Konsole des PDP-11"
 msgid "The C compiler, vi and ed, bc and cal, the manual, and the source code of Unix itself, as Ken Thompson and Dennis Ritchie wrote it."
 msgstr "Der C-Compiler, vi und ed, bc und cal, das Handbuch und der Quellcode von Unix selbst, so wie Ken Thompson und Dennis Ritchie ihn geschrieben haben."
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:163
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:167
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 is the minicomputer Unix grew up on; here a PDP-11/70 boots Unix V5 from 1974 or 2.11BSD in a tab of your browser, opened from the chat's desktop."
 msgstr "Der PDP-11 ist der Minicomputer, auf dem Unix aufgewachsen ist; hier bootet ein PDP-11/70 Unix V5 von 1974 oder 2.11BSD in einem Tab deines Browsers, geöffnet vom Desktop des Chats aus."
@@ -2793,7 +2716,7 @@ msgstr "Das PDP-11-Fenster auf dem Desktop des Chats"
 msgid "Use a PDP-11 online for free: Unix V5 from 1974 and 2.11BSD in your browser, with Adventure, Zork, the C compiler and vi."
 msgstr "Nutze einen PDP-11 online und kostenlos: Unix V5 von 1974 und 2.11BSD in deinem Browser, mit Adventure, Zork, dem C-Compiler und vi."
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:167
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:171
 #, elixir-autogen, elixir-format
 msgid "Explore Colossal Cave in Adventure, the great underground empire in Zork, compile Hello world in C, or read Unix's own source code from 1974."
 msgstr "Erkunde Colossal Cave in Adventure, dem großen unterirdischen Imperium in Zork, kompiliere „Hello world\" in C oder lies den Quellcode von Unix aus dem Jahr 1974."
@@ -3136,12 +3059,12 @@ msgstr "wird nur gesetzt, wenn du dich entscheidest, ein Gerät zu merken, und z
 msgid "the site's font is loaded from Google, so Google sees your IP address when a page loads."
 msgstr "die Schriftart der Seite wird von Google geladen, daher sieht Google deine IP-Adresse, wenn eine Seite geladen wird."
 
-#: lib/retro_hex_chat_web/site/documents.ex:381
+#: lib/retro_hex_chat_web/site/documents.ex:378
 #, elixir-autogen, elixir-format
 msgid "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk."
 msgstr "%{channel} ist ein öffentlicher Kanal auf RetroHexChat, einem Retro-Chat im Browser. Lies live mit, ganz ohne Konto; wähle einen Nick, um mitzuchatten."
 
-#: lib/retro_hex_chat_web/site/documents.ex:373
+#: lib/retro_hex_chat_web/site/documents.ex:386
 #, elixir-autogen, elixir-format
 msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
 msgstr "%{channel} ist der Kanal von %{game} auf RetroHexChat, einem Retro-Chat im Browser. Lies live mit, ganz ohne Konto; wähle einen Nick, um mitzuchatten und zu spielen."
@@ -3319,7 +3242,7 @@ msgstr "HTTPS davor"
 msgid "How it fits together"
 msgstr "So passt es zusammen"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:72
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "It is free under the MIT license: use it, change it and share it."
 msgstr "Es ist frei unter der MIT-Lizenz: Benutze, verändere und teile es."
@@ -3489,11 +3412,6 @@ msgstr "Die Schritte 2 bis 4 sind Befehle, die du im Terminal des Servers eingib
 msgid "The Docker image built by the repository's Dockerfile, or an Elixir release built from the source. It starts with bin/server, which updates the database first."
 msgstr "Das Docker-Image, das mit dem Dockerfile des Repositorys gebaut wird, oder ein aus dem Quellcode gebautes Elixir-Release. Es startet mit bin/server, das zuerst die Datenbank aktualisiert."
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
-#, elixir-autogen, elixir-format
-msgid "The Retro Games, the Arcade and the retro PCs, all in the browser."
-msgstr "Die Retro-Spiele, die Arcade und die Retro-PCs, alles im Browser."
-
 #: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "The accounts, channels and messages are in the database: save a copy of it regularly, and keep it away from the server."
@@ -3574,7 +3492,7 @@ msgstr "Die Seite und der Chat, über HTTPS"
 msgid "The site does not open, or HTTPS fails"
 msgstr "Die Seite öffnet sich nicht oder HTTPS schlägt fehl"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:74
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "The source code is on GitHub."
 msgstr "Der Quellcode liegt auf GitHub."
@@ -3659,7 +3577,7 @@ msgstr "Warum eine eigene Instanz"
 msgid "Your copy is the same program that runs retrohexchat.app, not a reduced edition. The conversations, accounts and files stay on your server, and you decide who runs it and how."
 msgstr "Deine Kopie ist dasselbe Programm, das retrohexchat.app betreibt, keine abgespeckte Ausgabe. Die Unterhaltungen, Konten und Dateien bleiben auf deinem Server, und du entscheidest, wer es betreibt und wie."
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:63
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Your data in your own PostgreSQL database, with backups you make yourself."
 msgstr "Deine Daten in deiner eigenen PostgreSQL-Datenbank, mit Backups, die du selbst erstellst."
@@ -3678,3 +3596,89 @@ msgstr "Dein Server, deine Regeln"
 #, elixir-autogen, elixir-format
 msgid "Uranus Lander, Nova Defense, Frank the Frog and CORE, made this decade, and Rayoïd, an Asteroids-style shooter from 1992."
 msgstr "Uranus Lander, Nova Defense, Frank the Frog und CORE, in diesem Jahrzehnt entstanden, sowie Rayoïd, ein Asteroids-ähnlicher Shooter von 1992."
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:79
+#, elixir-autogen, elixir-format
+msgid "Accessories open on the KolibriOS desktop"
+msgstr "Zubehör auf dem Desktop von KolibriOS geöffnet"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:90
+#, elixir-autogen, elixir-format
+msgid "Demos running on KolibriOS"
+msgstr "Demos, die auf KolibriOS laufen"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:63
+#, elixir-autogen, elixir-format
+msgid "Draw and Maestro open on RISC OS"
+msgstr "Draw und Maestro öffnen sich auf RISC OS"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:74
+#, elixir-autogen, elixir-format
+msgid "Games open on RISC OS"
+msgstr "Spiele geöffnet auf RISC OS"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:101
+#, elixir-autogen, elixir-format
+msgid "Games open on the KolibriOS desktop"
+msgstr "Spiele geöffnet auf dem Desktop von KolibriOS"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:196
+#, elixir-autogen, elixir-format
+msgid "KolibriOS, a tiny free operating system written in assembly language, boots in a tab of your browser, opened from the chat's desktop."
+msgstr "KolibriOS, ein winziges, kostenloses Betriebssystem in Assemblersprache, startet in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
+
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:180
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:189
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:204
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:175
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:197
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:177
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
+msgstr "Nichts wird installiert und nichts wird gespeichert: Bei jedem Öffnen startet es von vorn."
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:69
+#, elixir-autogen, elixir-format
+msgid "Paint open on ReactOS, its tools and colours around the canvas"
+msgstr "Paint geöffnet auf ReactOS, seine Werkzeuge und Farben rund um die Zeichenfläche"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:169
+#, elixir-autogen, elixir-format
+msgid "RISC OS 5, the operating system of the Acorn computers, runs on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
+msgstr "RISC OS 5, das Betriebssystem der Acorn-Computer, läuft auf einem emulierten Risc PC in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:187
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:31
+#, elixir-autogen, elixir-format
+msgid "ReactOS online: a free Windows-like system in your browser"
+msgstr "ReactOS online: ein kostenloses Windows-ähnliches System in deinem Browser"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:189
+#, elixir-autogen, elixir-format
+msgid "ReactOS, a free operating system made to run Windows programs, runs in a tab of your browser, opened from the chat's desktop."
+msgstr "ReactOS, ein kostenloses Betriebssystem, das Windows-Programme ausführen soll, läuft in einem Tab deines Browsers und wird vom Desktop des Chats aus geöffnet."
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:83
+#, elixir-autogen, elixir-format
+msgid "Solitaire on ReactOS, the cards dealt on green"
+msgstr "Solitaire auf ReactOS, die Karten auf Grün ausgeteilt"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "The Retro Games, the Arcade and the retro systems, all in the browser."
+msgstr "Die Retro-Spiele, die Arcade und die Retro-Systeme, alles im Browser."
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:94
+#, elixir-autogen, elixir-format
+msgid "The maze screen saver on ReactOS, finding its way through"
+msgstr "Der Labyrinth-Bildschirmschoner auf ReactOS, der seinen Weg hindurch findet"
+
+#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:28
+#, elixir-autogen, elixir-format
+msgid "Use KolibriOS online for free: a whole desktop system on one floppy, in your browser, with Tetris, demos, a paint program and a text editor."
+msgstr "Nutze KolibriOS online kostenlos: ein komplettes Desktop-System auf einer Diskette, in deinem Browser, mit Tetris, Demos, einem Malprogramm und einem Texteditor."
+
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:27
+#, elixir-autogen, elixir-format
+msgid "Use ReactOS online for free: a system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
+msgstr "Nutze ReactOS online kostenlos: ein System für Windows-Programme, in deinem Browser, mit Solitaire, Paint, WordPad und Bildschirmschonern."

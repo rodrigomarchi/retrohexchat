@@ -447,6 +447,13 @@ _ROWS = {
     # A sheet's heading over the way a program is started.
     "How to Open It": ("Como abrir", "Como abrir", "Cómo abrirlo", "Comment l'ouvrir", "So öffnen Sie es", "Come aprirlo", "Zo open je het", "Jak otworzyć", "Как открыть", "Cara membukanya", "開き方", "打开方式", "開啟方式"),
     "Open the PC":  ("Abrir o PC", "Abrir o PC", "Abrir el PC", "Ouvrir le PC", "PC öffnen", "Apri il PC", "Open de pc", "Otwórz PC", "Открыть ПК", "Buka PC", "PC を開く", "打开电脑", "開啟電腦"),
+    # Each emulated machine's own button, called by its name.
+    "Open the PDP-11": ("Abrir o PDP-11", "Abrir o PDP-11", "Abrir el PDP-11", "Ouvrir le PDP-11", "PDP-11 öffnen", "Apri il PDP-11", "Open de PDP-11", "Otwórz PDP-11", "Открыть PDP-11", "Buka PDP-11", "PDP-11 を開く", "打开 PDP-11", "開啟 PDP-11"),
+    "Open the Atari ST": ("Abrir o Atari ST", "Abrir o Atari ST", "Abrir el Atari ST", "Ouvrir l'Atari ST", "Atari ST öffnen", "Apri l'Atari ST", "Open de Atari ST", "Otwórz Atari ST", "Открыть Atari ST", "Buka Atari ST", "Atari ST を開く", "打开 Atari ST", "開啟 Atari ST"),
+    "Open RISC OS": ("Abrir o RISC OS", "Abrir o RISC OS", "Abrir RISC OS", "Ouvrir RISC OS", "RISC OS öffnen", "Apri RISC OS", "Open RISC OS", "Otwórz RISC OS", "Открыть RISC OS", "Buka RISC OS", "RISC OS を開く", "打开 RISC OS", "開啟 RISC OS"),
+    "Open ReactOS": ("Abrir o ReactOS", "Abrir o ReactOS", "Abrir ReactOS", "Ouvrir ReactOS", "ReactOS öffnen", "Apri ReactOS", "Open ReactOS", "Otwórz ReactOS", "Открыть ReactOS", "Buka ReactOS", "ReactOS を開く", "打开 ReactOS", "開啟 ReactOS"),
+    "Open KolibriOS": ("Abrir o KolibriOS", "Abrir o KolibriOS", "Abrir KolibriOS", "Ouvrir KolibriOS", "KolibriOS öffnen", "Apri KolibriOS", "Open KolibriOS", "Otwórz KolibriOS", "Открыть KolibriOS", "Buka KolibriOS", "KolibriOS を開く", "打开 KolibriOS", "開啟 KolibriOS"),
+    "Open Damn Small Linux": ("Abrir o Damn Small Linux", "Abrir o Damn Small Linux", "Abrir Damn Small Linux", "Ouvrir Damn Small Linux", "Damn Small Linux öffnen", "Apri Damn Small Linux", "Open Damn Small Linux", "Otwórz Damn Small Linux", "Открыть Damn Small Linux", "Buka Damn Small Linux", "Damn Small Linux を開く", "打开 Damn Small Linux", "開啟 Damn Small Linux"),
     "Licenses":     ("Licenças", "Licenças", "Licencias", "Licences", "Lizenzen", "Licenze", "Licenties", "Licencje", "Лицензии", "Lisensi", "ライセンス", "许可证", "授權條款"),
     "DOS Prompt":   ("Prompt do DOS", "Linha de comandos do DOS", "Símbolo del sistema de DOS", "Invite de commandes DOS", "DOS-Eingabeaufforderung", "Prompt di DOS", "DOS-prompt", "Wiersz poleceń DOS", "Командная строка DOS", "Prompt DOS", "DOS プロンプト", "DOS 命令提示符", "DOS 命令提示字元"),
     "Resume":       ("Retomar", "Retomar", "Reanudar", "Reprendre", "Fortsetzen", "Riprendi", "Hervatten", "Wznów", "Продолжить", "Lanjutkan", "再開", "继续", "繼續"),
@@ -1002,19 +1009,19 @@ _CONTEXT_ROWS = {
     ("dos-category", "Tools"): ("Ferramentas", "Ferramentas", "Herramientas", "Outils", "Werkzeuge", "Strumenti", "Hulpmiddelen", "Narzędzia", "Инструменты", "Alat", "ツール", "工具", "工具"),
     ("dos-category", "Programming"): ("Programação", "Programação", "Programación", "Programmation", "Programmierung", "Programmazione", "Programmeren", "Programowanie", "Программирование", "Pemrograman", "プログラミング", "编程", "程式設計"),
     ("dos-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
-    # The ReactOS PC's window: its categories and a tab, never the words elsewhere.
+    # ReactOS's window: its categories and a tab, never the words elsewhere.
     ("reactos-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
     ("reactos-category", "Accessories"): ("Acessórios", "Acessórios", "Accesorios", "Accessoires", "Zubehör", "Accessori", "Bureau-accessoires", "Akcesoria", "Стандартные", "Aksesori", "アクセサリ", "附件", "附屬應用程式"),
     ("reactos-category", "System"): ("Sistema", "Sistema", "Sistema", "Système", "System", "Sistema", "Systeem", "System", "Система", "Sistem", "システム", "系统", "系統"),
     ("reactos-category", "Screen Savers"): ("Protetores de tela", "Protetores de ecrã", "Protectores de pantalla", "Économiseurs d'écran", "Bildschirmschoner", "Salvaschermo", "Schermbeveiligingen", "Wygaszacze ekranu", "Заставки", "Screensaver", "スクリーンセーバー", "屏幕保护程序", "螢幕保護程式"),
     ("reactos-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
-    # The KolibriOS PC's window: its categories and a tab, never the words elsewhere.
+    # KolibriOS's window: its categories and a tab, never the words elsewhere.
     ("kolibrios-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
     ("kolibrios-category", "Demos"): ("Demos", "Demos", "Demos", "Démos", "Demos", "Demo", "Demo's", "Dema", "Демо", "Demo", "デモ", "演示", "展示"),
     ("kolibrios-category", "Accessories"): ("Acessórios", "Acessórios", "Accesorios", "Accessoires", "Zubehör", "Accessori", "Bureau-accessoires", "Akcesoria", "Стандартные", "Aksesori", "アクセサリ", "附件", "附屬應用程式"),
     ("kolibrios-category", "System"): ("Sistema", "Sistema", "Sistema", "Système", "System", "Sistema", "Systeem", "System", "Система", "Sistem", "システム", "系统", "系統"),
     ("kolibrios-tab", "First steps"): ("Primeiros passos", "Primeiros passos", "Primeros pasos", "Premiers pas", "Erste Schritte", "Primi passi", "Eerste stappen", "Pierwsze kroki", "Первые шаги", "Langkah pertama", "はじめの一歩", "入门", "入門"),
-    # The RISC OS PC's window: its categories and a tab, never the words elsewhere.
+    # RISC OS's window: its categories and a tab, never the words elsewhere.
     ("riscos-category", "Games"): ("Jogos", "Jogos", "Juegos", "Jeux", "Spiele", "Giochi", "Spellen", "Gry", "Игры", "Permainan", "ゲーム", "游戏", "遊戲"),
     ("riscos-category", "Accessories"): ("Acessórios", "Acessórios", "Accesorios", "Accessoires", "Zubehör", "Accessori", "Bureau-accessoires", "Akcesoria", "Стандартные", "Aksesori", "アクセサリ", "附件", "附屬應用程式"),
     ("riscos-category", "System"): ("Sistema", "Sistema", "Sistema", "Système", "System", "Sistema", "Systeem", "System", "Система", "Sistem", "システム", "系统", "系統"),

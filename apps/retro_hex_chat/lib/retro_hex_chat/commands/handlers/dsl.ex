@@ -14,12 +14,12 @@ defmodule RetroHexChat.Commands.Handlers.Dsl do
     summary:
       dgettext(
         "commands",
-        "Open the DSL PC, a whole Linux desktop from 2008, in your browser."
+        "Open Damn Small Linux, a whole Linux desktop from 2008, in your browser."
       ),
     description:
       dgettext(
         "commands",
-        "Open the DSL PC: Damn Small Linux, a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
+        "Open Damn Small Linux, DSL for short: a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
       ),
     examples: ["/dsl"]
 

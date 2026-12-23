@@ -537,20 +537,20 @@ included, is joined explicitly.
 /topic DOS Prompt — a FreeDOS PC in your browser: https://retrohexchat.app/?open=dos or type /dos. DOS games, OpenGEM, Free Pascal, C and BASIC. Whoever switches it on is announced here.
 /mode +tn
 
-# #reactos — the ReactOS PC, a free Windows-like system in the browser (Start >
+# #reactos — ReactOS, a free Windows-like system in the browser (Start >
 # Accessories, or /reactos). A tech room, as #dos: ReactOS itself, its programs
-# and the Windows of the 2000s. Pixel says in it whoever switches the PC on,
+# and the Windows of the 2000s. Pixel says in it whoever switches it on,
 # once in a while per person, and the day in the daily digest.
 /join #reactos
 /cs register
 /cs language en
 /cs category tech
-/topic ReactOS — a free Windows-like PC in your browser: https://retrohexchat.app/?open=reactos or type /reactos. Solitaire, Paint, WordPad and screen savers. Whoever switches it on is announced here.
+/topic ReactOS — a free Windows-like system in your browser: https://retrohexchat.app/?open=reactos or type /reactos. Solitaire, Paint, WordPad and screen savers. Whoever switches it on is announced here.
 /mode +tn
 
-# #kolibrios — the KolibriOS PC, a whole system on one floppy in the browser
+# #kolibrios — KolibriOS, a whole system on one floppy in the browser
 # (Start > Accessories, or /kolibrios). A tech room, as #dos: KolibriOS itself,
-# assembly language and tiny systems. Pixel says in it whoever switches the PC
+# assembly language and tiny systems. Pixel says in it whoever switches it
 # on, once in a while per person, and the day in the daily digest.
 /join #kolibrios
 /cs register
@@ -559,9 +559,9 @@ included, is joined explicitly.
 /topic KolibriOS — a whole system on one floppy, in your browser: https://retrohexchat.app/?open=kolibrios or type /kolibrios. Tetris, demos, Animage and TinyPad. Whoever switches it on is announced here.
 /mode +tn
 
-# #riscos — the RISC OS PC, the Acorn desktop in the browser (Start >
+# #riscos — RISC OS, the Acorn desktop in the browser (Start >
 # Accessories, or /riscos). A tech room, as #dos: RISC OS, Acorn and ARM
-# history. Pixel says in it whoever switches the PC on, once in a while per
+# history. Pixel says in it whoever switches it on, once in a while per
 # person, and the day in the daily digest.
 /join #riscos
 /cs register
@@ -572,7 +572,7 @@ included, is joined explicitly.
 
 # #atarist — the Atari ST, EmuTOS in the browser (Start > Accessories, or
 # /atarist). A tech room, as #dos: the ST, its games, demos and demoscene.
-# Pixel says in it whoever switches the PC on, once in a while per person,
+# Pixel says in it whoever switches it on, once in a while per person,
 # and the day in the daily digest.
 /join #atarist
 /cs register
@@ -583,7 +583,7 @@ included, is joined explicitly.
 
 # #dsl — Damn Small Linux in the browser (Start > Accessories, or /dsl). A
 # tech room, as #dos: DSL, Linux on old PCs, its programs and games. Pixel
-# says in it whoever switches the PC on, once in a while per person, and the
+# says in it whoever switches it on, once in a while per person, and the
 # day in the daily digest.
 /join #dsl
 /cs register
@@ -594,7 +594,7 @@ included, is joined explicitly.
 
 # #pdp11 — the PDP-11, Unix V5 and 2.11BSD in the browser (Start >
 # Accessories, or /pdp11). A tech room, as #dos: early Unix, BSD and the
-# PDP-11. Pixel says in it whoever switches the PC on, once in a while per
+# PDP-11. Pixel says in it whoever switches it on, once in a while per
 # person, and the day in the daily digest.
 /join #pdp11
 /cs register
@@ -808,13 +808,13 @@ included, is joined explicitly.
 
 /bot join Wanda #trivia
 
-# ── Pixel — #arcade, #retro, #dos and the PCs' rooms, and the arcade rooms ──
+# ── Pixel — #arcade, #retro, #dos and the emulated machines' rooms, and the arcade rooms ──
 # game_announce on gives Pixel the `game` capability: whoever starts an arcade
 # game is said under its name in that game's room and in #arcade, and each
 # room's day in the daily digest. In a game's room it also tells whoever
 # arrives what the game is and its controls, answers !howto with them, and opens a
 # room nothing was said in yet with the same. In #retro it has nothing to say;
-# in #dos, #reactos, #kolibrios, #riscos, #atarist, #dsl and #pdp11 only who switched each PC on.
+# in #dos, #reactos, #kolibrios, #riscos, #atarist, #dsl and #pdp11 only who switched each machine on.
 /bot create Pixel Arcade Operator and Retro Gaming Enthusiast
 /bot set Pixel language en
 /bot set Pixel game_announce on

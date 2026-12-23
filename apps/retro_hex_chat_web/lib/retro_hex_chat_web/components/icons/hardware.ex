@@ -653,7 +653,7 @@ defmodule RetroHexChatWeb.Icons.Hardware do
 
   attr :class, :string, default: nil
 
-  @doc "The ReactOS PC: a dark monitor on its desktop of planets, the taskbar along the bottom."
+  @doc "ReactOS: a dark monitor on its desktop of planets, the taskbar along the bottom."
   @spec icon_reactos(map()) :: Phoenix.LiveView.Rendered.t()
   def icon_reactos(assigns) do
     ~H"""

@@ -1,7 +1,7 @@
 /**
- * The pictures of the KolibriOS PC's catalogue: every program on the PC, as
+ * The pictures of KolibriOS's catalogue: every program on KolibriOS, as
  * retro-wasm-builder's photo pass saw it open (`scripts/kolibrios_shots.mjs`,
- * the PC's screen alone at 1024x768).
+ * KolibriOS's screen alone at 1024x768).
  *
  *   make kolibrios.shots
  *

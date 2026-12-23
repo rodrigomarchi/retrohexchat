@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Kolibrios.CatalogTest do
   @moduledoc """
-  What is on the KolibriOS PC, as its window and page tell it: every program
+  What is on KolibriOS, as its window and page tell it: every program
   with what it is, how to open it, its keys, how to close it and its licence.
   The programs and their RUN paths are the ones retro-wasm-builder
   photographed open on the real PC, with their RUN paths (`priv/kolibrios/programs.json`,
@@ -36,7 +36,7 @@ defmodule RetroHexChat.Kolibrios.CatalogTest do
     end
   end
 
-  # A program a visitor finds on the PC's desktop or in its menu: its sheet
+  # A program a visitor finds on KolibriOS's desktop or in its menu: its sheet
   # names where.
   test "every program says where it is: in the menu or on the desktop" do
     for program <- Catalog.programs() do
@@ -57,7 +57,7 @@ defmodule RetroHexChat.Kolibrios.CatalogTest do
   end
 
   # The builder's list is the proof: a program it did not see open, or a
-  # command it did not run, would send people to an error on the PC.
+  # command it did not run, would send people to an error on KolibriOS.
   @tag :sibling
   test "the programs and their commands are the ones the builder photographed" do
     if File.exists?(@builder) do

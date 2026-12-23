@@ -8,9 +8,9 @@
  * script (pdp11.spec.ts: AC49–AC53; pdp11-pc.spec.ts: AC178–AC183). Scenes 1
  * to 4 are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then the PDP-11's own tab;
  * scene 12 is a phone held upright, a browser of its own. Every scene is
- * filmable alone: each boots, off camera, a PC of its own. The PC has no
+ * filmable alone: each boots, off camera, a PDP-11 of its own. The PDP-11 has no
  * pointer of its own: the camera's drawn one is shown only to point at the
  * page's buttons, and keys are typed on the console as a person types them.
  *
@@ -86,7 +86,7 @@ test.describe("EP73 The PDP-11 in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The PDP-11's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -150,7 +150,7 @@ test.describe("EP73 The PDP-11 in your browser", () => {
     }, shown);
   }
 
-  /** Off camera: a PC freshly booted in a tab of its own, logged in, its console empty. */
+  /** Off camera: a PDP-11 freshly booted in a tab of its own, logged in, its console empty. */
   async function freshPc(system: Pdp11System = "bsd211"): Promise<Page> {
     const tab = await ctx.newPage();
     await openPdp11Pc(tab, system);
@@ -446,7 +446,7 @@ test.describe("EP73 The PDP-11 in your browser", () => {
       await phoneChat.switchToTab(ROOM);
       await page.bringToFront();
 
-      // Off camera: /pdp11, Open the PC, booted and logged in.
+      // Off camera: /pdp11, Open the PDP-11, booted and logged in.
       const input = page.getByTestId("chat-input-field");
       await input.tap();
       await input.fill("/pdp11");

@@ -186,11 +186,6 @@ msgstr "每個指令在手冊中都有專屬頁面:man ls 會說明 ls。"
 msgid "Every step you take, each robot steps towards you; two robots that collide leave a heap of junk the others crash into."
 msgstr "你每走一步,每個機器人都會朝你逼近一步;兩個機器人相撞會留下一堆廢鐵,其他機器人撞上去也會報廢。"
 
-#: lib/retro_hex_chat/pdp11/content/tools.ex:49
-#, elixir-autogen, elixir-format
-msgid "Files are lost when the PC is closed."
-msgstr "關閉 PC 後,檔案就會消失。"
-
 #: lib/retro_hex_chat/pdp11/content/games.ex:523
 #, elixir-autogen, elixir-format
 msgid "Four in a row in a four-by-four-by-four cube, against the computer."
@@ -405,11 +400,6 @@ msgstr "選擇情境"
 #, elixir-autogen, elixir-format
 msgid "Pick a subject and it asks the questions: state capitals, chemical elements, Latin, Greek and more."
 msgstr "選一個主題,它就會出題:州首府、化學元素、拉丁文、希臘文等等。"
-
-#: lib/retro_hex_chat/pdp11/content/shared.ex:13
-#, elixir-autogen, elixir-format
-msgid "Pick the system in the System list at the top of the PC's tab, then type the command at the # prompt and press Enter."
-msgstr "在 PC 分頁頂端的系統清單中選擇系統,然後在 # 提示符號下輸入指令並按 Enter。"
 
 #: lib/retro_hex_chat/pdp11/content/games.ex:32
 #, elixir-autogen, elixir-format
@@ -1018,3 +1008,13 @@ msgstr "掃描企業號周圍的星區"
 #, elixir-autogen, elixir-format
 msgid "The best score is 560 points."
 msgstr "最高分為 560 分。"
+
+#: lib/retro_hex_chat/pdp11/content/tools.ex:49
+#, elixir-autogen, elixir-format
+msgid "Files are lost when its tab is closed."
+msgstr "檔案會在關閉其分頁時遺失。"
+
+#: lib/retro_hex_chat/pdp11/content/shared.ex:13
+#, elixir-autogen, elixir-format
+msgid "Pick the system in the System list at the top of the tab, then type the command at the # prompt and press Enter."
+msgstr "在分頁頂端的系統列表中選擇系統,接著在 # 提示符號後輸入指令,再按 Enter。"

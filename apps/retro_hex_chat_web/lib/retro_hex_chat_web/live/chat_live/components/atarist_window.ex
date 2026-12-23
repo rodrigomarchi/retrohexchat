@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.ChatLive.Components.AtaristWindow do
   @moduledoc """
-  Island for the Atari ST PC's window (`Components.UI.AtaristCatalog`): what
-  Atari ST is, how the PC runs and why it is safe, the first steps on its
+  Island for the Atari ST's window (`Components.UI.AtaristCatalog`): what
+  Atari ST is, how the Atari ST runs and why it is safe, the first steps on its
   desktop, and a tab per category of programs whose cards open a sheet in
-  place. Its state and Open the PC are every PC window's (`PcWindow`).
+  place. Its state and Open the Atari ST are every PC window's (`PcWindow`).
   """
   import RetroHexChatWeb.Components.UI.AtaristCatalog, only: [atarist_catalog: 1]
 

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Riscos.Sheets do
   @moduledoc """
-  The RISC OS PC's programs (`RetroHexChat.Riscos.Catalog`) as the arcade's
+  The Risc PC's programs (`RetroHexChat.Riscos.Catalog`) as the arcade's
   card and sheet draw them, with their pictures from `make riscos.shots`
   (`RetroHexChatWeb.Pcs.Sheets`).
   """

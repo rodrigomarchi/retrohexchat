@@ -14,12 +14,12 @@ defmodule RetroHexChat.Commands.Handlers.Reactos do
     summary:
       dgettext(
         "commands",
-        "Open ReactOS, a PC running a free Windows-like system in your browser."
+        "Open ReactOS, a free Windows-like system in your browser."
       ),
     description:
       dgettext(
         "commands",
-        "Open the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
+        "Open ReactOS: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
       ),
     examples: ["/reactos"]
 

@@ -1,8 +1,8 @@
 defmodule RetroHexChatWeb.ChatLive.AtaristWindowTest do
   @moduledoc """
-  The Atari ST PC, from the desktop: a window that explains the PC and opens
-  it in a tab of its own — the PC never runs inside the chat's page. Opening
-  it records a boot of the Atari ST PC, which `#atarist` hears about.
+  The Atari ST, from the desktop: a window that explains the Atari ST and opens
+  it in a tab of its own — the Atari ST never runs inside the chat's page. Opening
+  it records a boot of the Atari ST, which `#atarist` hears about.
   """
   use RetroHexChatWeb.LiveViewCase, async: false
 
@@ -45,7 +45,7 @@ defmodule RetroHexChatWeb.ChatLive.AtaristWindowTest do
     assert_push_event(ctx.view, "window_command", %{action: "open", id: "atarist"})
   end
 
-  test "Open the PC is a link to /play/atarist in a new tab, and records a Atari ST boot",
+  test "Open the Atari ST is a link to /play/atarist in a new tab, and records an Atari ST boot",
        ctx do
     view = open(ctx.view)
 
@@ -59,7 +59,8 @@ defmodule RetroHexChatWeb.ChatLive.AtaristWindowTest do
     assert atarist_boots() == before + 1
   end
 
-  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+  test "it shows the Atari ST's desktop, says what runs it and links its licences and source",
+       ctx do
     html = ctx.view |> open() |> render()
     base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
 
@@ -104,7 +105,7 @@ defmodule RetroHexChatWeb.ChatLive.AtaristWindowTest do
       assert has_element?(view, ~s([data-testid="atarist-card-nova"]))
     end
 
-    test "the sheet's Open the PC records a boot too", ctx do
+    test "the sheet's Open the Atari ST records a boot too", ctx do
       view = open(ctx.view)
       view |> element(~s([data-testid="atarist-tab-demos"])) |> render_click()
       view |> element(~s([data-testid="atarist-card-stepback"])) |> render_click()

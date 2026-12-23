@@ -229,14 +229,14 @@ defmodule RetroHexChatWeb.ChatLive.Visitor do
   def feature_message(:ascii_art), do: dgettext("chat", "ASCII Art is for registered members.")
   def feature_message(:radio), do: dgettext("chat", "Hex Radio is for registered members.")
   def feature_message(:dos), do: dgettext("chat", "The DOS Prompt is for registered members.")
-  def feature_message(:reactos), do: dgettext("chat", "The ReactOS PC is for registered members.")
+  def feature_message(:reactos), do: dgettext("chat", "ReactOS is for registered members.")
 
   def feature_message(:kolibrios),
-    do: dgettext("chat", "The KolibriOS PC is for registered members.")
+    do: dgettext("chat", "KolibriOS is for registered members.")
 
-  def feature_message(:riscos), do: dgettext("chat", "The RISC OS PC is for registered members.")
+  def feature_message(:riscos), do: dgettext("chat", "RISC OS is for registered members.")
   def feature_message(:atarist), do: dgettext("chat", "The Atari ST is for registered members.")
-  def feature_message(:dsl), do: dgettext("chat", "The DSL PC is for registered members.")
+  def feature_message(:dsl), do: dgettext("chat", "Damn Small Linux is for registered members.")
   def feature_message(:pdp11), do: dgettext("chat", "The PDP-11 is for registered members.")
 
   def feature_message(_feature), do: dgettext("chat", "This feature needs an account.")

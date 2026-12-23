@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Atarist.CatalogTest do
   @moduledoc """
-  What is on the Atari ST PC, as its window and page tell it: every program
+  What is on the Atari ST, as its window and page tell it: every program
   with what it is, how to open it, its keys, how to close it and its licence.
   The programs and their disks are the ones retro-wasm-builder
   photographed open on the real PC, with their disks (`priv/atarist/programs.json`,
@@ -36,7 +36,7 @@ defmodule RetroHexChat.Atarist.CatalogTest do
     end
   end
 
-  # Every program is a floppy chosen in the PC's toolbar: its sheet names it.
+  # Every program is a floppy chosen in the Atari ST's toolbar: its sheet names it.
   test "every program says which disk to pick" do
     for program <- Catalog.programs() do
       assert hd(program.open.lines) =~ ~r/\ADisk ▸ /, program.id
@@ -56,7 +56,7 @@ defmodule RetroHexChat.Atarist.CatalogTest do
   end
 
   # The builder's list is the proof: a program it did not see open, or a
-  # command it did not run, would send people to an error on the PC.
+  # command it did not run, would send people to an error on the Atari ST.
   @tag :sibling
   test "the programs and their commands are the ones the builder photographed" do
     if File.exists?(@builder) do

@@ -5,7 +5,7 @@
  * (DIRECTOR_FRAME=phone). Not a test: nothing here guards a behaviour. The
  * script lives in `retro_hex_chat_videos/episodes/68-reactos-short/script.md`;
  * every beat is a flow a spec already proves (reactos.spec.ts: AC27;
- * reactos-pc.spec.ts: AC155). The PC is driven by a finger, as a touchpad:
+ * reactos-pc.spec.ts: AC155). ReactOS is driven by a finger, as a touchpad:
  * drags move its pointer, taps click.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
@@ -53,7 +53,7 @@ test.describe("EP68 Short ReactOS on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // ReactOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -105,7 +105,7 @@ test.describe("EP68 Short ReactOS on a phone", () => {
     });
   });
 
-  test("02 open the PC", async () => {
+  test("02 open ReactOS", async () => {
     if (!(await reactosWindow().count())) {
       await chat.sendMessage("/reactos");
       await expect(reactosWindow()).toBeVisible();

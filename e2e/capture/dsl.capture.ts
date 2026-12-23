@@ -1,7 +1,7 @@
 /**
- * The pictures of the DSL PC's catalogue: every program on the PC, as
+ * The pictures of DSL's catalogue: every program on DSL, as
  * retro-wasm-builder's photo pass saw it open (`scripts/dsl_shots.mjs`,
- * the PC's screen alone at 1024x768).
+ * DSL's screen alone at 1024x768).
  *
  *   make dsl.shots
  *

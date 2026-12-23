@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Reactos.Content.Accessories do
-  @moduledoc "The ReactOS PC's accessories — drawing, writing, the calculator and the tools for reading the screen — as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
+  @moduledoc "ReactOS's accessories — drawing, writing, the calculator and the tools for reading the screen — as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -39,7 +39,7 @@ defmodule RetroHexChat.Reactos.Content.Accessories do
           ),
           dgettext(
             "reactos",
-            "Nothing is saved when the PC is switched off: keep a drawing by taking a screenshot of your own screen."
+            "Nothing is saved when ReactOS is closed: keep a drawing by taking a screenshot of your own screen."
           )
         ],
         license: "GNU Lesser General Public License, Version 2 or later"

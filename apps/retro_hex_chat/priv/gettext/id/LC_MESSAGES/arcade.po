@@ -1635,46 +1635,13 @@ msgstr "Alt + X"
 #: lib/retro_hex_chat/pcs/announcer.ex:42
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the DOS PC"
-msgstr "%{nickname} diaktifkan PC DOS"
+msgstr "%{nickname} menyalakan PC DOS"
 
 #: lib/retro_hex_chat/pcs/digest.ex:44
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the DOS PC was switched on once by %{players}."
 msgid_plural "Yesterday, the DOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, DOS PC diaktifkan %{count} kali oleh %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:45
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the ReactOS PC"
-msgstr "%{nickname} menyalakan PC ReactOS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:55
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the ReactOS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the ReactOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, PC ReactOS dinyalakan %{count} kali oleh %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:48
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the KolibriOS PC"
-msgstr "%{nickname} menyalakan PC KolibriOS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:66
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the KolibriOS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, PC KolibriOS dinyalakan %{count} kali oleh %{players}."
-
-#: lib/retro_hex_chat/pcs/announcer.ex:51
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the RISC OS PC"
-msgstr "%{nickname} menyalakan PC RISC OS"
-
-#: lib/retro_hex_chat/pcs/digest.ex:77
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the RISC OS PC was switched on once by %{players}."
-msgid_plural "Yesterday, the RISC OS PC was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, PC RISC OS dinyalakan %{count} kali oleh %{players}."
+msgstr[0] "Kemarin, PC DOS dinyalakan %{count} kali oleh %{players}."
 
 #: lib/retro_hex_chat/pcs/announcer.ex:54
 #, elixir-autogen, elixir-format
@@ -1687,17 +1654,6 @@ msgid "Yesterday, the Atari ST was switched on once by %{players}."
 msgid_plural "Yesterday, the Atari ST was switched on %{count} times by %{players}."
 msgstr[0] "Kemarin, Atari ST dinyalakan %{count} kali oleh %{players}."
 
-#: lib/retro_hex_chat/pcs/announcer.ex:57
-#, elixir-autogen, elixir-format
-msgid "%{nickname} switched on the DSL PC"
-msgstr "%{nickname} menyalakan PC DSL"
-
-#: lib/retro_hex_chat/pcs/digest.ex:99
-#, elixir-autogen, elixir-format
-msgid "Yesterday, the DSL PC was switched on once by %{players}."
-msgid_plural "Yesterday, the DSL PC was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, PC DSL dinyalakan %{count} kali oleh %{players}."
-
 #: lib/retro_hex_chat/pcs/announcer.ex:60
 #, elixir-autogen, elixir-format
 msgid "%{nickname} switched on the PDP-11"
@@ -1707,4 +1663,48 @@ msgstr "%{nickname} mengaktifkan PDP-11"
 #, elixir-autogen, elixir-format
 msgid "Yesterday, the PDP-11 was switched on once by %{players}."
 msgid_plural "Yesterday, the PDP-11 was switched on %{count} times by %{players}."
-msgstr[0] "Kemarin, PDP-11 diaktifkan %{count} kali oleh %{players}."
+msgstr[0] "Kemarin, PDP-11 dinyalakan %{count} kali oleh %{players}."
+
+#: lib/retro_hex_chat/pcs/announcer.ex:57
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened Damn Small Linux"
+msgstr "%{nickname} membuka Damn Small Linux"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:48
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened KolibriOS"
+msgstr "%{nickname} membuka KolibriOS"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:51
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened RISC OS"
+msgstr "%{nickname} membuka RISC OS"
+
+#: lib/retro_hex_chat/pcs/announcer.ex:45
+#, elixir-autogen, elixir-format
+msgid "%{nickname} opened ReactOS"
+msgstr "%{nickname} membuka ReactOS"
+
+#: lib/retro_hex_chat/pcs/digest.ex:99
+#, elixir-autogen, elixir-format
+msgid "Yesterday, Damn Small Linux was opened once by %{players}."
+msgid_plural "Yesterday, Damn Small Linux was opened %{count} times by %{players}."
+msgstr[0] "Kemarin, Damn Small Linux dibuka %{count} kali oleh %{players}."
+
+#: lib/retro_hex_chat/pcs/digest.ex:66
+#, elixir-autogen, elixir-format
+msgid "Yesterday, KolibriOS was opened once by %{players}."
+msgid_plural "Yesterday, KolibriOS was opened %{count} times by %{players}."
+msgstr[0] "Kemarin, KolibriOS dibuka %{count} kali oleh %{players}."
+
+#: lib/retro_hex_chat/pcs/digest.ex:77
+#, elixir-autogen, elixir-format
+msgid "Yesterday, RISC OS was opened once by %{players}."
+msgid_plural "Yesterday, RISC OS was opened %{count} times by %{players}."
+msgstr[0] "Kemarin, RISC OS dibuka %{count} kali oleh %{players}."
+
+#: lib/retro_hex_chat/pcs/digest.ex:55
+#, elixir-autogen, elixir-format
+msgid "Yesterday, ReactOS was opened once by %{players}."
+msgid_plural "Yesterday, ReactOS was opened %{count} times by %{players}."
+msgstr[0] "Kemarin, ReactOS dibuka %{count} kali oleh %{players}."

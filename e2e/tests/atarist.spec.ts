@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC39 [done] Atari ST opens from Start > Accessories, from /atarist, from the Accessories folder on the desktop and from a link (?open=atarist), with the PC's desktop and Open the PC in view
- * @flow AC40 [done] Open the PC opens the Atari ST PC on the static host in a tab of its own (through /play/atarist); the PC never runs in the chat's page
+ * @flow AC39 [done] Atari ST opens from Start > Accessories, from /atarist, from the Accessories folder on the desktop and from a link (?open=atarist), with the Atari ST's desktop and Open the Atari ST in view
+ * @flow AC40 [done] Open the Atari ST opens the Atari ST on the static host in a tab of its own (through /play/atarist); the Atari ST never runs in the chat's page
  * @flow AC41 [done] A visitor who picks Start > Accessories > Atari ST is asked to register
- * @flow AC42 [done] On a phone the Atari ST window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=atarist) leaves it in front of the chat
+ * @flow AC42 [done] On a phone the Atari ST window and Open the Atari ST are in view, with no sideways scroll; a link that opens it (?open=atarist) leaves it in front of the chat
  * @flow AC43 [done] Atari ST explains itself in tabs (Atari ST, How it works, First steps) and lists its programs by category (Games, Demos, System) as cards with pictures; a card opens the program's sheet in the same tab (which disk to pick, its keys, how to leave it) and Back returns to the cards; the same on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -71,7 +71,7 @@ test("Atari ST opens from everywhere it is listed (AC39)", async ({
   }
 });
 
-test("Open the PC opens Atari ST on the static host, in a tab of its own (AC40)", async ({
+test("Open the Atari ST opens Atari ST on the static host, in a tab of its own (AC40)", async ({
   browser,
 }) => {
   const user = await newSignedInUser(browser, "sttab5");

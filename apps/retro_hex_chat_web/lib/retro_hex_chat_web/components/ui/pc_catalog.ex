@@ -2,9 +2,10 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   @moduledoc """
   The window of a desktop PC (the DOS Prompt, ReactOS, KolibriOS, RISC OS, the Atari ST, DSL, the PDP-11): the PC's own intro
   tabs, then a tab per category of programs — cards like the arcade's, each
-  opening its sheet in place, with a way back — and a footer with Open the
-  PC, what the PC runs on, its licences and its source. The PC itself opens
-  in a tab of its own.
+  opening its sheet in place, with a way back — and a footer with the button
+  that opens it, called by the machine's name (`open_label/0`), what it runs
+  on, its licences and its source. The PC itself opens in a tab of its own.
+  "PC" is the code's word for any of them; a reader sees each one's name.
 
   What differs per PC comes in: the intro tabs as slots, and a content
   module (`DosCatalog`, `ReactosCatalog`, `KolibriosCatalog`,
@@ -18,7 +19,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   (`Site.Pages.ProgramPage`): there, for a visitor, Open the PC leads to the sign-in
   window in the same tab (`sign_in_path`) instead of the PC's own tab.
 
-  The words every PC shares (Open the PC, Licenses, Back to…) live in the
+  The words every PC shares (Licenses, Back to…) live in the
   `dos` gettext domain, where the first PC put them.
   """
   use RetroHexChatWeb.Component
@@ -38,6 +39,9 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   @callback category_name(atom()) :: String.t()
   @callback category_blurb(atom()) :: String.t()
   @callback how_to_open() :: String.t()
+
+  @doc "The words on the button that opens the machine's own tab: it is called by its name."
+  @callback open_label() :: String.t()
 
   @typedoc "A picture at the top of a category's tab, with the sentence it illustrates."
   @type feature :: %{shot: map(), text: String.t(), alt: String.t()}
@@ -126,6 +130,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       <div class="dos-catalog__footer flex flex-wrap items-center gap-retro-8 p-retro-6">
         <.open_pc_button
           open_path={@open_path}
+          label={@content.open_label()}
           sign_in_path={@sign_in_path}
           target={@target}
           prefix={@prefix}
@@ -209,7 +214,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
   attr :target, :any, required: true
   attr :prefix, :string, required: true
   attr :icon, :atom, required: true
-  attr :label, :string, default: nil
+  attr :label, :string, required: true
 
   # A visitor is asked for an account in the sign-in window, here, rather
   # than sent to the PC's tab to be asked there.
@@ -217,7 +222,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
     ~H"""
     <.button patch={@sign_in_path} class="font-bold" data-testid={"#{@prefix}-open-pc"}>
       <:icon>{apply(Icons, @icon, [%{class: "h-4 w-4"}])}</:icon>
-      {@label || dgettext("dos", "Open the PC")}
+      {@label}
     </.button>
     """
   end
@@ -234,7 +239,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       data-testid={"#{@prefix}-open-pc"}
     >
       <:icon>{apply(Icons, @icon, [%{class: "h-4 w-4"}])}</:icon>
-      {@label || dgettext("dos", "Open the PC")}
+      {@label}
     </.button>
     """
   end
@@ -337,7 +342,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "dos",
-            "The PC is simulated by v86, an emulator: its processor, memory, screen, keyboard and hard disk exist only in your browser."
+            "The PC is simulated by v86, an emulator: its processor, memory, screen, keyboard and drives exist only in your browser."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -350,7 +355,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
       <.section icon={:icon_shield} title={dgettext("dos", "Why it is safe")}>
         <ul class="list-disc space-y-retro-4 pl-retro-16 text-sm leading-relaxed">
           <li>{dgettext("dos", "It runs inside the browser's sandbox, like any web page.")}</li>
-          <li>{dgettext("dos", "The PC cannot see your files, your other tabs or your network.")}</li>
+          <li>{dgettext("dos", "It cannot see your files, your other tabs or your network.")}</li>
           <li>{dgettext("dos", "It has no internet connection of its own.")}</li>
           <li>{dgettext("dos", "Close its tab and everything in it is gone.")}</li>
         </ul>
@@ -437,6 +442,7 @@ defmodule RetroHexChatWeb.Components.UI.PcCatalog do
         <:actions>
           <.open_pc_button
             open_path={@open_path}
+            label={@content.open_label()}
             sign_in_path={@sign_in_path}
             target={@target}
             prefix={@prefix}

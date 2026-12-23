@@ -147,7 +147,7 @@ defmodule RetroHexChatWeb.AccessoryPagesTest do
     %{
       key: "reactos",
       name: "ReactOS",
-      heading: "ReactOS online: a free Windows-like PC in your browser",
+      heading: "ReactOS online: a free Windows-like system in your browser",
       catalog: &ReactosCatalog.reactos_catalog/1,
       sheets: RetroHexChatWeb.Reactos.Sheets,
       tab: "reactos",

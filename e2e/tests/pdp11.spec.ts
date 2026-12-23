@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC49 [done] PDP-11 opens from Start > Accessories, from /pdp11, from the Accessories folder on the desktop and from a link (?open=pdp11), with the PC's desktop and Open the PC in view
- * @flow AC50 [done] Open the PC opens the PDP-11 PC on the static host in a tab of its own (through /play/pdp11); the PC never runs in the chat's page
+ * @flow AC49 [done] PDP-11 opens from Start > Accessories, from /pdp11, from the Accessories folder on the desktop and from a link (?open=pdp11), with the PDP-11's desktop and Open the PDP-11 in view
+ * @flow AC50 [done] Open the PDP-11 opens the PDP-11 on the static host in a tab of its own (through /play/pdp11); the PDP-11 never runs in the chat's page
  * @flow AC51 [done] A visitor who picks Start > Accessories > PDP-11 is asked to register
- * @flow AC52 [done] On a phone the PDP-11 window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=pdp11) leaves it in front of the chat
+ * @flow AC52 [done] On a phone the PDP-11 window and Open the PDP-11 are in view, with no sideways scroll; a link that opens it (?open=pdp11) leaves it in front of the chat
  * @flow AC53 [done] PDP-11 explains itself in tabs (PDP-11, How it works, First steps) and lists its programs by category (Games, Tools) as cards with pictures; a card opens the program's sheet in the same tab (which system, its command, how to stop it) and Back returns to the cards; the same on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -71,7 +71,7 @@ test("PDP-11 opens from everywhere it is listed (AC49)", async ({
   }
 });
 
-test("Open the PC opens PDP-11 on the static host, in a tab of its own (AC50)", async ({
+test("Open the PDP-11 opens PDP-11 on the static host, in a tab of its own (AC50)", async ({
   browser,
 }) => {
   const user = await newSignedInUser(browser, "kostab");

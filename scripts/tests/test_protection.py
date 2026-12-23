@@ -341,6 +341,19 @@ class PcInterfaceTest(unittest.TestCase):
 
         self.assertIn("Start ▸ Run…", replacements.values())
 
+    def test_a_window_named_as_a_sentence_s_subject_stays_english(self):
+        # pt_BR sent the reader to "Vídeo", a name ReactOS's Control Panel does not show.
+        source = "Display changes the wallpaper; Date and Time sets the clock; Mouse sets the pointer."
+        _, replacements = protect(source, pc_ui=True)
+
+        self.assertEqual({"Display", "Date and Time", "Mouse"}, set(replacements.values()))
+
+    def test_risc_os_s_draw_is_a_program_s_name(self):
+        # pt_BR wrote "Empate e Maestro": a draw in a game.
+        _, replacements = protect("Draw and Maestro open on RISC OS")
+
+        self.assertIn("Draw", replacements.values())
+
     def test_the_chat_s_own_paths_are_still_translated(self):
         # The chat itself is translated: its menus read in the reader's language.
         _, replacements = protect("Start ▸ Navigate opens the list")

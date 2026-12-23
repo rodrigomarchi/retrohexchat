@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Riscos.Content.Accessories do
-  @moduledoc "The RISC OS PC's accessories: drawing, painting, writing, music and small tools, as the catalogue (`RetroHexChat.Riscos.Catalog`) shows them."
+  @moduledoc "The Risc PC's accessories: drawing, painting, writing, music and small tools, as the catalogue (`RetroHexChat.Riscos.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 

@@ -239,6 +239,11 @@ class MissingTermsTest(unittest.TestCase):
 
         self.assertEqual(missing_terms(MODES, translated, "de"), [])
 
+    def test_the_screen_somebody_clicks_is_the_device_s(self):
+        source = "Click the screen before you play: the mouse then moves inside it."
+        self.assertTrue(missing_terms(source, "Clique no telão antes de jogar.", "pt_BR"))
+        self.assertEqual(missing_terms(source, "Clique na tela antes de jogar.", "pt_BR"), [])
+
     def test_a_card_of_a_card_game_is_a_playing_card(self):
         # What the Spanish model shipped for Hex Solitaire's help.
         source = "A face-down card turns over by itself once nothing lies on it."

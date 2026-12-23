@@ -52,11 +52,6 @@ msgstr "開新遊戲時會詢問難度:先從「Easy」、單色開始。"
 msgid "A notice about what it is made for opens first: click OK."
 msgstr "一則關於其用途的聲明會先開啟:按一下 OK。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:193
-#, elixir-autogen, elixir-format
-msgid "A report on the PC's display, sound and input"
-msgstr "一份關於這台 PC 的顯示、音效和輸入的報告"
-
 #: lib/retro_hex_chat/reactos/content/screensavers.ex:60
 #, elixir-autogen, elixir-format
 msgid "A spinning fractal of coloured cylinders"
@@ -167,11 +162,6 @@ msgstr "在每一欄再多發一張牌"
 msgid "Device Manager lists the hardware ReactOS found: here, the parts the emulator imitates, such as its disk controller, its video card and its keyboard."
 msgstr "Device Manager 會列出 ReactOS 找到的硬體:在這裡指的是模擬器所模仿的零件,例如它的磁碟控制器、顯示卡與鍵盤。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:113
-#, elixir-autogen, elixir-format
-msgid "Display ▸ Screen Saver tries every screen saver of the PC."
-msgstr "Display ▸ Screen Saver 會試用電腦中的每一種螢幕保護程式。"
-
 #: lib/retro_hex_chat/reactos/content/accessories.ex:17
 #, elixir-autogen, elixir-format
 msgid "Draw with a pencil, brushes, shapes and a paint bucket"
@@ -201,11 +191,6 @@ msgstr "某個字型的每一個字元,可複製到你的文字中"
 #, elixir-autogen, elixir-format
 msgid "Every square you open tells how many mines touch it. Use the numbers to find the mines, flag them and open everything else."
 msgstr "你打開的每一格都會告訴你有幾顆雷與它相鄰。利用這些數字找出雷的位置,插上旗子,再打開其餘所有格子。"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:19
-#, elixir-autogen, elixir-format
-msgid "Explorer shows the PC's disk as folders and files in windows: open them with a double click, copy them, rename them, delete them. It also draws the desktop, the taskbar and the Start menu."
-msgstr "檔案總管會把這台 PC 的磁碟以資料夾和檔案的形式顯示在視窗中:按兩下即可開啟,也可以複製、重新命名或刪除。它同時也負責繪製桌面、工作列和「開始」功能表。"
 
 #: lib/retro_hex_chat/reactos/content/accessories.ex:68
 #, elixir-autogen, elixir-format
@@ -263,11 +248,6 @@ msgstr "Gregor Schneider 為 ReactOS 而寫,和它的 Solitaire 使用同一套�
 msgid "HELP lists the commands; a command followed by /? explains it."
 msgstr "HELP 會列出所有指令;在指令後面加上 /? 即可查看該指令的說明。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:131
-#, elixir-autogen, elixir-format
-msgid "Here nothing you change can do harm: switching the PC off throws it all away."
-msgstr "在這裡,你所做的任何變更都不會造成損害:關閉電腦後一切都會被捨棄。"
-
 #: lib/retro_hex_chat/reactos/content/accessories.ex:36
 #, elixir-autogen, elixir-format
 msgid "Image ▸ Attributes sets the size of the picture."
@@ -314,16 +294,6 @@ msgstr "移動滑鼠或按下任意鍵"
 msgid "Notepad writes plain text, with no formatting: notes, lists, and the .TXT and .INI files programs read."
 msgstr "Notepad 編寫純文字,沒有任何格式:筆記、清單,以及程式讀取的 .TXT 和 .INI 檔案。"
 
-#: lib/retro_hex_chat/reactos/content/accessories.ex:40
-#, elixir-autogen, elixir-format
-msgid "Nothing is saved when the PC is switched off: keep a drawing by taking a screenshot of your own screen."
-msgstr "電腦關機後不會儲存任何內容:想保留繪圖,請對你自己的螢幕截圖。"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:104
-#, elixir-autogen, elixir-format
-msgid "One icon per part of the PC. Display changes the wallpaper, the colours and the screen saver; Date and Time sets the clock; Mouse sets how the pointer moves."
-msgstr "電腦的每個部分各有一個圖示。Display 可變更桌布、顏色和螢幕保護程式;Date and Time 可設定時鐘;Mouse 可設定指標的移動方式。"
-
 #: lib/retro_hex_chat/reactos/content/system.ex:30
 #, elixir-autogen, elixir-format
 msgid "Open a drive, folder or file"
@@ -369,11 +339,6 @@ msgstr "ReactOS 的 Paint 是它自己的,由其志工所編寫。"
 msgid "ReactOS's Solitaire was written by J Brown with his CardLib card library, and given to the ReactOS project in the public domain."
 msgstr "ReactOS 的 Solitaire 由 J Brown 以他的 CardLib 紙牌函式庫編寫,並以公有領域授權贈予 ReactOS 專案。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:195
-#, elixir-autogen, elixir-format
-msgid "ReactX is ReactOS's version of DirectX, what Windows games used for graphics and sound. Its diagnostic tool reports what the PC has, tab by tab."
-msgstr "ReactX 是 ReactOS 版本的 DirectX,也就是 Windows 遊戲過去用來處理圖形和音效的元件。它的診斷工具會逐個分頁回報電腦所具備的內容。"
-
 #: lib/retro_hex_chat/reactos/content/system.ex:143
 #, elixir-autogen, elixir-format
 msgid "Refresh"
@@ -415,20 +380,10 @@ msgstr "開始新遊戲"
 msgid "System Configuration shows the boot menu's settings, the services and the programs that start with the system."
 msgstr "System Configuration 會顯示開機選單的設定、服務,以及隨系統啟動的程式。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:73
-#, elixir-autogen, elixir-format
-msgid "Task Manager lists the open programs and every process, with how much of the processor and memory each one uses, and draws the PC's load as it changes."
-msgstr "Task Manager 會列出已開啟的程式與所有處理程序,以及各自使用的處理器與記憶體用量,並隨時間變化繪製電腦的負載。"
-
 #: lib/retro_hex_chat/reactos/content/games.ex:110
 #, elixir-autogen, elixir-format
 msgid "The Options menu has the Beginner, Advanced and Expert fields."
 msgstr "Options 選單中有 Beginner、Advanced 和 Expert 三種場地。"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:102
-#, elixir-autogen, elixir-format
-msgid "The PC's settings: display, mouse, date, sounds and more"
-msgstr "電腦的設定:顯示、滑鼠、日期、音效等"
 
 #: lib/retro_hex_chat/reactos/content/system.ex:91
 #, elixir-autogen, elixir-format
@@ -489,11 +444,6 @@ msgstr "輸入數字和運算"
 #, elixir-autogen, elixir-format
 msgid "View ▸ Scientific shows the scientific calculator."
 msgstr "View ▸ Scientific 會顯示科學計算機。"
-
-#: lib/retro_hex_chat/reactos/content/system.ex:173
-#, elixir-autogen, elixir-format
-msgid "What starts with the PC, and how it boots"
-msgstr "隨電腦一起啟動的項目,以及開機的方式"
 
 #: lib/retro_hex_chat/reactos/content/games.ex:94
 #, elixir-autogen, elixir-format
@@ -620,11 +570,6 @@ msgstr "繪製圖示大約需要半分鐘。"
 msgid "It takes ten to twenty seconds to appear."
 msgstr "大約需要十到二十秒才會出現。"
 
-#: lib/retro_hex_chat/reactos/content/system.ex:35
-#, elixir-autogen, elixir-format
-msgid "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until the PC is switched off."
-msgstr "My Computer 在桌面上會顯示磁碟機:軟碟機 A、C 磁碟與光碟機 D。所做的變更只會保留到電腦關機為止。"
-
 #: lib/retro_hex_chat/reactos/content/shared.ex:12
 #, elixir-autogen, elixir-format
 msgid "Or open Start ▸ Run…, type %{command} and press Enter."
@@ -634,3 +579,58 @@ msgstr "或者開啟 Start ▸ Run…,輸入 %{command} 後按下 Enter。"
 #, elixir-autogen, elixir-format
 msgid "The page's button opens the Security window, whose Task Manager button opens it"
 msgstr "頁面上的按鈕會開啟 Security 視窗,視窗中的 Task Manager 按鈕則會開啟它"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:193
+#, elixir-autogen, elixir-format
+msgid "A report on ReactOS's display, sound and input"
+msgstr "ReactOS 的顯示、音效與輸入報告"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:113
+#, elixir-autogen, elixir-format
+msgid "Display ▸ Screen Saver tries every screen saver ReactOS has."
+msgstr "Display ▸ Screen Saver 會試用 ReactOS 內建的每一種螢幕保護程式。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:19
+#, elixir-autogen, elixir-format
+msgid "Explorer shows the disk as folders and files in windows: open them with a double click, copy them, rename them, delete them. It also draws the desktop, the taskbar and the Start menu."
+msgstr "檔案總管會以資料夾與檔案的方式在視窗中顯示磁碟：按兩下即可開啟，也可以複製、重新命名、刪除。它同時也負責繪製桌面、工作列和「開始」選單。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:131
+#, elixir-autogen, elixir-format
+msgid "Here nothing you change can do harm: closing ReactOS throws it all away."
+msgstr "在這裡，你做的任何變更都不會造成損害：關閉 ReactOS 後一切都會被丟棄。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:35
+#, elixir-autogen, elixir-format
+msgid "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until ReactOS is closed."
+msgstr "My Computer 在桌面上顯示磁碟機：軟碟機 A、C 磁碟和光碟機 D。變更只會保留到 ReactOS 關閉為止。"
+
+#: lib/retro_hex_chat/reactos/content/accessories.ex:40
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved when ReactOS is closed: keep a drawing by taking a screenshot of your own screen."
+msgstr "關閉 ReactOS 時不會儲存任何內容：想保留畫作，請對你自己的螢幕截圖。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:104
+#, elixir-autogen, elixir-format
+msgid "One icon per part of the system. Display changes the wallpaper, the colours and the screen saver; Date and Time sets the clock; Mouse sets how the pointer moves."
+msgstr "系統中每個部分各有一個圖示。Display 可變更桌布、顏色與螢幕保護程式；Date and Time 可設定時鐘；Mouse 可設定指標的移動方式。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:102
+#, elixir-autogen, elixir-format
+msgid "ReactOS's settings: display, mouse, date, sounds and more"
+msgstr "ReactOS 的設定：顯示、滑鼠、日期、音效等等"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:195
+#, elixir-autogen, elixir-format
+msgid "ReactX is ReactOS's version of DirectX, what Windows games used for graphics and sound. Its diagnostic tool reports what ReactOS finds, tab by tab."
+msgstr "ReactX 是 ReactOS 版本的 DirectX，也就是 Windows 遊戲過去用來處理圖形與音效的元件。它的診斷工具會逐個索引標籤回報 ReactOS 偵測到的內容。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:73
+#, elixir-autogen, elixir-format
+msgid "Task Manager lists the open programs and every process, with how much of the processor and memory each one uses, and draws the system's load as it changes."
+msgstr "Task Manager 會列出開啟中的程式和所有處理程序，以及各自使用多少處理器和記憶體，並隨變化繪製系統的負載。"
+
+#: lib/retro_hex_chat/reactos/content/system.ex:173
+#, elixir-autogen, elixir-format
+msgid "What starts with ReactOS, and how it boots"
+msgstr "哪些項目會隨 ReactOS 啟動，以及它如何開機"

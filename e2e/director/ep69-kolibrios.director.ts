@@ -8,10 +8,10 @@
  * the script (kolibrios.spec.ts: AC29–AC33; kolibrios-pc.spec.ts: AC156–AC160).
  * Scenes 1 to 4 are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then KolibriOS's own tab;
  * scene 13 is a phone held upright, a browser of its own. Every scene is
  * filmable alone: each opens, off camera, what it needs — the KolibriOS
- * window, or a PC freshly booted from its floppy in a tab.
+ * window, or KolibriOS freshly booted from its floppy in a tab.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
  */
@@ -82,7 +82,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // KolibriOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -132,7 +132,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
   }
 
   /**
-   * The camera's drawn pointer shown or hidden in a PC's tab: KolibriOS
+   * The camera's drawn pointer shown or hidden in KolibriOS's tab: KolibriOS
    * draws its own pointer, and the drawn one, resting at the frame's edge,
    * would show there as a sliver.
    */
@@ -143,7 +143,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
     }, shown);
   }
 
-  /** Off camera: a PC freshly booted from its floppy, in a tab of its own. */
+  /** Off camera: KolibriOS freshly booted from its floppy, in a tab of its own. */
   async function freshPc(): Promise<Page> {
     const tab = await ctx.newPage();
     await openKolibriosPc(tab);
@@ -152,7 +152,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
     return tab;
   }
 
-  /** Text typed on the PC a key at a time, as a person types it. */
+  /** Text typed on KolibriOS a key at a time, as a person types it. */
   async function typed(tab: Page, text: string, gapMs = TYPING_MS) {
     for (const ch of text) {
       if (ch === "\n") await holdOn(tab, "Enter", 80);
@@ -405,7 +405,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
       await phoneChat.switchToTab(ROOM);
       await page.bringToFront();
 
-      // Off camera: /kolibrios and Open the PC; the floppy's boot outlasts a
+      // Off camera: /kolibrios and Open KolibriOS; the floppy's boot outlasts a
       // sentence, so the camera arrives as it boots.
       const input = page.getByTestId("chat-input-field");
       await input.tap();
@@ -448,7 +448,7 @@ test.describe("EP69 KolibriOS in your browser", () => {
       await film(tab, shotFor(14), async ({ cue, focus, pace }) => {
         await pace(500);
         await focus(tab.locator(".statusbar"));
-        await cue("Restart, and the PC boots");
+        await cue("Restart, and KolibriOS boots");
         await focus(null);
         const restart = tab.locator("#restart");
         await drawnPointer(tab, true);

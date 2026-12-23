@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC34 [done] RISC OS opens from Start > Accessories, from /riscos, from the Accessories folder on the desktop and from a link (?open=riscos), with the PC's desktop and Open the PC in view
- * @flow AC35 [done] Open the PC opens the RISC OS PC on the static host in a tab of its own (through /play/riscos); the PC never runs in the chat's page
+ * @flow AC34 [done] RISC OS opens from Start > Accessories, from /riscos, from the Accessories folder on the desktop and from a link (?open=riscos), with the Risc PC's desktop and Open RISC OS in view
+ * @flow AC35 [done] Open RISC OS opens the Risc PC on the static host in a tab of its own (through /play/riscos); the Risc PC never runs in the chat's page
  * @flow AC36 [done] A visitor who picks Start > Accessories > RISC OS is asked to register
- * @flow AC37 [done] On a phone the RISC OS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=riscos) leaves it in front of the chat
+ * @flow AC37 [done] On a phone the RISC OS window and Open RISC OS are in view, with no sideways scroll; a link that opens it (?open=riscos) leaves it in front of the chat
  * @flow AC38 [done] RISC OS explains itself in tabs (RISC OS, How it works, First steps) and lists its programs by category (Games, Accessories, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is from the icon bar, its command line, how to close it) and Back returns to the cards; the same on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -71,7 +71,7 @@ test("RISC OS opens from everywhere it is listed (AC34)", async ({
   }
 });
 
-test("Open the PC opens RISC OS on the static host, in a tab of its own (AC35)", async ({
+test("Open RISC OS opens RISC OS on the static host, in a tab of its own (AC35)", async ({
   browser,
 }) => {
   const user = await newSignedInUser(browser, "rostab5");

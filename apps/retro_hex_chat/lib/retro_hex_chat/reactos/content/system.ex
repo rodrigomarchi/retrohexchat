@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Reactos.Content.System do
-  @moduledoc "The ReactOS PC's system programs — the files, the prompt, the settings and the machine's insides — as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
+  @moduledoc "ReactOS's system programs — the files, the prompt, the settings and the machine's insides — as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -18,7 +18,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         about: [
           dgettext(
             "reactos",
-            "Explorer shows the PC's disk as folders and files in windows: open them with a double click, copy them, rename them, delete them. It also draws the desktop, the taskbar and the Start menu."
+            "Explorer shows the disk as folders and files in windows: open them with a double click, copy them, rename them, delete them. It also draws the desktop, the taskbar and the Start menu."
           )
         ],
         open: %{
@@ -34,7 +34,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         tips: [
           dgettext(
             "reactos",
-            "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until the PC is switched off."
+            "My Computer, on the desktop, shows the drives: the floppy A, the C disk and the CD drive D. Changes stay only until ReactOS is closed."
           )
         ],
         license: "GNU General Public License, Version 2"
@@ -72,7 +72,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         about: [
           dgettext(
             "reactos",
-            "Task Manager lists the open programs and every process, with how much of the processor and memory each one uses, and draws the PC's load as it changes."
+            "Task Manager lists the open programs and every process, with how much of the processor and memory each one uses, and draws the system's load as it changes."
           )
         ],
         open: %{
@@ -99,11 +99,11 @@ defmodule RetroHexChat.Reactos.Content.System do
         id: "control",
         command: "control",
         name: "Control Panel",
-        tagline: dgettext("reactos", "The PC's settings: display, mouse, date, sounds and more"),
+        tagline: dgettext("reactos", "ReactOS's settings: display, mouse, date, sounds and more"),
         about: [
           dgettext(
             "reactos",
-            "One icon per part of the PC. Display changes the wallpaper, the colours and the screen saver; Date and Time sets the clock; Mouse sets how the pointer moves."
+            "One icon per part of the system. Display changes the wallpaper, the colours and the screen saver; Date and Time sets the clock; Mouse sets how the pointer moves."
           )
         ],
         open: %{lines: ["Start ▸ Settings ▸ Control Panel"], note: Shared.run_note("control")},
@@ -112,7 +112,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         tips: [
           dgettext(
             "reactos",
-            "Display ▸ Screen Saver tries every screen saver of the PC."
+            "Display ▸ Screen Saver tries every screen saver ReactOS has."
           ),
           dgettext("reactos", "It takes about half a minute to draw its icons.")
         ],
@@ -130,7 +130,7 @@ defmodule RetroHexChat.Reactos.Content.System do
           ),
           dgettext(
             "reactos",
-            "Here nothing you change can do harm: switching the PC off throws it all away."
+            "Here nothing you change can do harm: closing ReactOS throws it all away."
           )
         ],
         open: %{
@@ -170,7 +170,7 @@ defmodule RetroHexChat.Reactos.Content.System do
         id: "msconfig",
         command: "msconfig",
         name: "System Configuration",
-        tagline: dgettext("reactos", "What starts with the PC, and how it boots"),
+        tagline: dgettext("reactos", "What starts with ReactOS, and how it boots"),
         about: [
           dgettext(
             "reactos",
@@ -190,11 +190,11 @@ defmodule RetroHexChat.Reactos.Content.System do
         id: "dxdiag",
         command: "dxdiag",
         name: "ReactX Diagnostic",
-        tagline: dgettext("reactos", "A report on the PC's display, sound and input"),
+        tagline: dgettext("reactos", "A report on ReactOS's display, sound and input"),
         about: [
           dgettext(
             "reactos",
-            "ReactX is ReactOS's version of DirectX, what Windows games used for graphics and sound. Its diagnostic tool reports what the PC has, tab by tab."
+            "ReactX is ReactOS's version of DirectX, what Windows games used for graphics and sound. Its diagnostic tool reports what ReactOS finds, tab by tab."
           )
         ],
         open: %{

@@ -22,14 +22,14 @@ defmodule RetroHexChat.Dsl.Content.System do
           ),
           dgettext("dsl", "The DSL button at the bottom left opens the menu with every program.")
         ],
-        open: %{lines: ["The PC starts here"], note: nil},
+        open: %{lines: ["DSL starts here"], note: nil},
         keys: [
           {"Alt+F1", dgettext("dsl", "Open the menu")},
           {"Alt+Tab", dgettext("dsl", "Switch windows")},
           {"Alt+F4", dgettext("dsl", "Close the window in front")}
         ],
         quit: Shared.desktop_stays(),
-        tips: [dgettext("dsl", "The PC starts here after its boot prompt; Enter skips the wait.")],
+        tips: [dgettext("dsl", "DSL starts here after its boot prompt; Enter skips the wait.")],
         license: Shared.gpl()
       },
       %{
@@ -92,7 +92,7 @@ defmodule RetroHexChat.Dsl.Content.System do
             "dsl",
             "Date and time, keyboard, backgrounds, printers, network and more, each a button that opens its tool."
           ),
-          dgettext("dsl", "Settings are lost when the PC is closed: it starts afresh every time.")
+          dgettext("dsl", "Settings are lost when DSL is closed: it starts afresh every time.")
         ],
         open: %{lines: ["Menu ▸ System ▸ Control Panel"], note: Shared.menu_note()},
         keys: [{"Click", dgettext("dsl", "Open a tool")}],

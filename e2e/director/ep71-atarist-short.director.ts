@@ -3,7 +3,7 @@
  *
  * Films the Short's scenes for the YouTube channel on a phone held upright
  * (DIRECTOR_FRAME=phone), laid out as a phone's browser lays a page out
- * (`mobile`: the PC's page builds its pad for a coarse pointer). Not a test:
+ * (`mobile`: the ST's page builds its pad for a coarse pointer). Not a test:
  * nothing here guards a behaviour. The script lives in
  * `retro_hex_chat_videos/episodes/71-atarist-short/script.md`; every beat is
  * a flow a spec already proves (atarist.spec.ts: AC42; atarist-pc.spec.ts:
@@ -55,7 +55,7 @@ test.describe("EP71 Short Atari ST on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The ST's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)

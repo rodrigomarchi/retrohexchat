@@ -46,7 +46,7 @@ defmodule RetroHexChat.Pdp11.Content.Tools do
           {":wq", dgettext("pdp11", "Save and quit")}
         ],
         quit: Shared.quit_vi(),
-        tips: [dgettext("pdp11", "Files are lost when the PC is closed.")],
+        tips: [dgettext("pdp11", "Files are lost when its tab is closed.")],
         license: Shared.bsd()
       },
       %{

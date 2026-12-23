@@ -1,16 +1,16 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC162 [done] The RISC OS PC starts from its ROM to its desktop and icon bar; a click on HostFS opens the disc's Filer window, a double click on Diversions opens the folder of games, and the middle button on a Filer window opens the Filer's menu
+ * @flow AC162 [done] The Risc PC starts from its ROM to its desktop and icon bar; a click on HostFS opens the disc's Filer window, a double click on Diversions opens the folder of games, and the middle button on a Filer window opens the Filer's menu
  * @flow AC163 [done] RISC OS's games from the Filer: a double click on Meteors opens its game, where Return fires and Z turns until a meteor hit adds to the score; Blocks waits on the icon bar and a click there opens its board, where 1 moves the piece left and 3 right; Patience deals its cards
  * @flow AC164 [done] RISC OS's menus and tasks: the middle button on the RISC OS logo opens its menu, and a click on the logo opens the Tasks window with the memory each task holds
  * @flow AC165 [done] RISC OS's documents: Documents, UserGuide and DrawTutor open from the Filer, and a double click on Map opens it in Draw
- * @flow AC167 [done] Restart on the RISC OS PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open
- * @flow AC166 [done] On a phone the RISC OS PC's page shows the whole screen and tells a finger how to drive it; a tap on HostFS opens its Filer window, two taps open a folder, and a finger held still opens a menu
+ * @flow AC167 [done] Restart on the Risc PC's page asks once, and a second click starts RISC OS again from its ROM to a desktop with no window open
+ * @flow AC166 [done] On a phone the Risc PC's page shows the whole screen and tells a finger how to drive it; a tap on HostFS opens its Filer window, two taps open a folder, and a finger held still opens a menu
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (RISCOS_PC_BASE overrides it). Its screen is
+ * The Risc PC is the static host's (RISCOS_PC_BASE overrides it). Its screen is
  * a picture: each step is proved by what changes on it, and shot.
  */
 import { expect, Page, test } from "@playwright/test";
@@ -57,7 +57,7 @@ async function diversions(page: Page) {
   );
 }
 
-test("the PC starts from its ROM; HostFS and Diversions open (AC162)", async ({
+test("the Risc PC starts from its ROM; HostFS and Diversions open (AC162)", async ({
   page,
 }) => {
   await openRiscosPc(page);

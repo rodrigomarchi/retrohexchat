@@ -121,6 +121,10 @@ defmodule RetroHexChatWeb.Components.UI.DosCatalog do
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("dos", "Open the PC")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
   def how_to_open, do: dgettext("dos", "Open the PC, then type at C:\\>:")
 

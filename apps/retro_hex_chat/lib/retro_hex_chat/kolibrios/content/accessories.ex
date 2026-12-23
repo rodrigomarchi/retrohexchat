@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Kolibrios.Content.Accessories do
-  @moduledoc "The KolibriOS PC's accessories: paint, text, numbers, music and clocks, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
+  @moduledoc "KolibriOS's accessories: paint, text, numbers, music and clocks, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -32,7 +32,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
           {"← → ↑ ↓", dgettext("kolibrios", "Scroll the picture")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("kolibrios", "Nothing is kept after the PC is switched off.")],
+        tips: [dgettext("kolibrios", "Nothing is kept after KolibriOS is closed.")],
         license: Shared.gpl()
       },
       %{
@@ -232,7 +232,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         about: [
           dgettext(
             "kolibrios",
-            "Shows a file as hexadecimal bytes beside their letters; open one of the PC's files to look inside."
+            "Shows a file as hexadecimal bytes beside their letters; open one of its files to look inside."
           )
         ],
         open: %{
@@ -256,7 +256,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         about: [
           dgettext(
             "kolibrios",
-            "Plays MP3, WAV and XM files aloud through the PC's sound card; here it opens on a short test tone."
+            "Plays MP3, WAV and XM files aloud through the emulated sound card; here it opens on a short test tone."
           )
         ],
         open: %{
@@ -272,7 +272,7 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         tips: [
           dgettext(
             "kolibrios",
-            "The browser may need a click on the PC's page before it lets sound out."
+            "The browser may need a click on the page before it lets sound out."
           )
         ],
         license: Shared.gpl()
@@ -366,9 +366,12 @@ defmodule RetroHexChat.Kolibrios.Content.Accessories do
         id: "easyshot",
         command: "/sys/easyshot",
         name: "Easyshot",
-        tagline: dgettext("kolibrios", "Take a picture of the PC's screen"),
+        tagline: dgettext("kolibrios", "Take a picture of the screen"),
         about: [
-          dgettext("kolibrios", "Saves the whole screen as a PNG file on the PC's memory disk.")
+          dgettext(
+            "kolibrios",
+            "Saves the whole screen as a PNG file on KolibriOS's memory disk."
+          )
         ],
         open: %{lines: ["Menu ▸ Other ▸ Easyshot"], note: Shared.run_note("/sys/easyshot")},
         keys: [

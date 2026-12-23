@@ -122,7 +122,7 @@ export function startArcadeMirror(): Promise<void> {
       keep(pathname).then(
         (kept) => {
           const size = statSync(kept.path).size;
-          // v86 reads a CD (the DSL PC's) in byte ranges, as the real host serves them.
+          // v86 reads a CD (DSL's) in byte ranges, as the real host serves them.
           const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
           if (range) {
             const start = range[1] ? Number(range[1]) : size - Number(range[2]);

@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.ChatLive.Components.DslWindow do
   @moduledoc """
-  Island for the DSL PC's window (`Components.UI.DslCatalog`): what
-  DSL is, how the PC runs and why it is safe, the first steps on its
+  Island for DSL's window (`Components.UI.DslCatalog`): what
+  DSL is, how DSL runs and why it is safe, the first steps on its
   desktop, and a tab per category of programs whose cards open a sheet in
-  place. Its state and Open the PC are every PC window's (`PcWindow`).
+  place. Its state and Open Damn Small Linux are every PC window's (`PcWindow`).
   """
   import RetroHexChatWeb.Components.UI.DslCatalog, only: [dsl_catalog: 1]
 

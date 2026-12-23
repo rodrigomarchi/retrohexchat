@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Riscos.Content.Shared do
   @moduledoc """
-  The words every program of the RISC OS PC shares in its sheet: how to open
+  The words every program of the Risc PC shares in its sheet: how to open
   it from the command line, how to close its window or quit it, and the
   licence most of them carry.
   """

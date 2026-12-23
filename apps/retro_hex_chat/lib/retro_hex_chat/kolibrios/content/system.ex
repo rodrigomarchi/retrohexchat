@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Kolibrios.Content.System do
-  @moduledoc "The KolibriOS PC's system tools, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
+  @moduledoc "KolibriOS's system tools, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -16,7 +16,10 @@ defmodule RetroHexChat.Kolibrios.Content.System do
         name: "System panel",
         tagline: dgettext("kolibrios", "Every setting and system tool in one window"),
         about: [
-          dgettext("kolibrios", "Icons that open the PC's settings, its monitors and its tests.")
+          dgettext(
+            "kolibrios",
+            "Icons that open KolibriOS's settings, its monitors and its tests."
+          )
         ],
         open: %{
           lines: ["Desktop ▸ SYSPANEL", "Menu ▸ System panel"],
@@ -54,7 +57,7 @@ defmodule RetroHexChat.Kolibrios.Content.System do
           {"Esc", dgettext("kolibrios", "Close")}
         ],
         quit: Shared.close_with_esc(),
-        tips: [dgettext("kolibrios", "The Ctrl+Alt+Del button of the PC's tab opens it.")],
+        tips: [dgettext("kolibrios", "The Ctrl+Alt+Del button at the top of the tab opens it.")],
         license: Shared.gpl()
       },
       %{
@@ -87,7 +90,7 @@ defmodule RetroHexChat.Kolibrios.Content.System do
         about: [
           dgettext(
             "kolibrios",
-            "Browse the PC's folders and files, open, copy, rename and delete them."
+            "Browse KolibriOS's folders and files, open, copy, rename and delete them."
           )
         ],
         open: %{
@@ -210,7 +213,7 @@ defmodule RetroHexChat.Kolibrios.Content.System do
         about: [
           dgettext(
             "kolibrios",
-            "The processor's maker, model, speed and features, as the PC sees them."
+            "The processor's maker, model, speed and features, as KolibriOS sees them."
           )
         ],
         open: %{
@@ -226,8 +229,10 @@ defmodule RetroHexChat.Kolibrios.Content.System do
         id: "pcidev",
         command: "/sys/pcidev",
         name: "PCI devices",
-        tagline: dgettext("kolibrios", "The chips and cards inside the PC"),
-        about: [dgettext("kolibrios", "Every device on the PC's PCI bus, by maker and kind.")],
+        tagline: dgettext("kolibrios", "The chips and cards inside the emulated PC"),
+        about: [
+          dgettext("kolibrios", "Every device on the emulated PC's PCI bus, by maker and kind.")
+        ],
         open: %{
           lines: ["Menu ▸ System panel ▸ Monitoring ▸ PciDevice"],
           note: Shared.run_note("/sys/pcidev")

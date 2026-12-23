@@ -1,10 +1,10 @@
 # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Atarist do
   @moduledoc """
-  The public page of the Atari ST, the desktop's PC that runs EmuTOS — a free
+  The public page of the Atari ST, the desktop's machine that runs EmuTOS — a free
   TOS — with free games and demos in the browser: the page a search for "Atari
   ST online" or "Atari ST emulator in the browser" should land on. Its window
-  is the PC's own (`ChatLive.Components.AtaristWindow`), built by
+  is the Atari ST's own (`ChatLive.Components.AtaristWindow`), built by
   `Site.Pages.ProgramPage`; this says only what is the Atari ST's.
   """
   use RetroHexChatWeb.Site.Page

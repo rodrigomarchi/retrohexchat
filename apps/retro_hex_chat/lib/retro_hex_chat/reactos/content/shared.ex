@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Reactos.Content.Shared do
   @moduledoc """
-  The words every program of the ReactOS PC shares in its sheet: how to open
+  The words every program of ReactOS shares in its sheet: how to open
   it from the Run box, and how to close a window.
   """
   use Gettext, backend: RetroHexChat.Gettext

@@ -1,17 +1,17 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC149 [done] The ReactOS PC opens at its desktop; a click on Start opens its menu, Programs then a click on Games opens the games, and Solitaire opens dealt; Alt+F4 closes it and its button leaves the taskbar
- * @flow AC150 [done] The ReactOS PC's games: a click on Solitaire's deck turns a card, and a click on WineMine's field uncovers squares
- * @flow AC151 [done] The ReactOS PC's accessories from the Run box (Win+R): a drag in Paint draws a line, text typed in WordPad appears on its page, and 12*12= typed in the Calculator shows its answer
- * @flow AC152 [done] The ReactOS PC's system: VER typed in the Command Prompt prints ReactOS's version, a double-click on My Computer opens its window, and the page's Ctrl+Alt+Del button opens the Security window, whose Task Manager button opens the Task Manager, listing the processes
- * @flow AC153 [done] The ReactOS PC's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back
- * @flow AC155 [done] On a phone the ReactOS PC's page tells a finger how to drive it (drag to move the pointer, tap to click) instead of the mouse's hint; a finger dragged across the screen takes the pointer to Start, and a tap opens the Start menu; drags and taps go on through Programs and Games to Solitaire, which opens
- * @flow AC154 [done] Restart on the ReactOS PC's page asks once, and a second click brings back the desktop as it was saved, with no program open
+ * @flow AC149 [done] ReactOS opens at its desktop; a click on Start opens its menu, Programs then a click on Games opens the games, and Solitaire opens dealt; Alt+F4 closes it and its button leaves the taskbar
+ * @flow AC150 [done] ReactOS's games: a click on Solitaire's deck turns a card, and a click on WineMine's field uncovers squares
+ * @flow AC151 [done] ReactOS's accessories from the Run box (Win+R): a drag in Paint draws a line, text typed in WordPad appears on its page, and 12*12= typed in the Calculator shows its answer
+ * @flow AC152 [done] ReactOS's system: VER typed in the Command Prompt prints ReactOS's version, a double-click on My Computer opens its window, and the page's Ctrl+Alt+Del button opens the Security window, whose Task Manager button opens the Task Manager, listing the processes
+ * @flow AC153 [done] ReactOS's screen savers run from the Run box: the Matrix one fills the screen with green characters, and a key brings the desktop back
+ * @flow AC155 [done] On a phone ReactOS's page tells a finger how to drive it (drag to move the pointer, tap to click) instead of the mouse's hint; a finger dragged across the screen takes the pointer to Start, and a tap opens the Start menu; drags and taps go on through Programs and Games to Solitaire, which opens
+ * @flow AC154 [done] Restart on ReactOS's page asks once, and a second click brings back the desktop as it was saved, with no program open
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (REACTOS_PC_BASE overrides it, e.g. with
+ * ReactOS is the static host's (REACTOS_PC_BASE overrides it, e.g. with
  * ../retro-wasm-builder's make serve while a build is checked). Its screen
  * is a picture: each step is proved by what changes on it, and shot.
  */

@@ -1,5 +1,5 @@
 defmodule RetroHexChat.Commands.Handlers.DslTest do
-  @moduledoc "/dsl opens the DSL PC window, the way its menu entry does."
+  @moduledoc "/dsl opens the DSL window, the way its menu entry does."
   use ExUnit.Case, async: true
 
   @moduletag :unit

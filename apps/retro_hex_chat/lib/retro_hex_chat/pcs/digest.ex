@@ -54,8 +54,8 @@ defmodule RetroHexChat.Pcs.Digest do
   def line(:reactos, %{boots: boots, people: people}) do
     dngettext(
       "arcade",
-      "Yesterday, the ReactOS PC was switched on once by %{players}.",
-      "Yesterday, the ReactOS PC was switched on %{count} times by %{players}.",
+      "Yesterday, ReactOS was opened once by %{players}.",
+      "Yesterday, ReactOS was opened %{count} times by %{players}.",
       boots,
       count: boots,
       players: players(people)
@@ -65,8 +65,8 @@ defmodule RetroHexChat.Pcs.Digest do
   def line(:kolibrios, %{boots: boots, people: people}) do
     dngettext(
       "arcade",
-      "Yesterday, the KolibriOS PC was switched on once by %{players}.",
-      "Yesterday, the KolibriOS PC was switched on %{count} times by %{players}.",
+      "Yesterday, KolibriOS was opened once by %{players}.",
+      "Yesterday, KolibriOS was opened %{count} times by %{players}.",
       boots,
       count: boots,
       players: players(people)
@@ -76,8 +76,8 @@ defmodule RetroHexChat.Pcs.Digest do
   def line(:riscos, %{boots: boots, people: people}) do
     dngettext(
       "arcade",
-      "Yesterday, the RISC OS PC was switched on once by %{players}.",
-      "Yesterday, the RISC OS PC was switched on %{count} times by %{players}.",
+      "Yesterday, RISC OS was opened once by %{players}.",
+      "Yesterday, RISC OS was opened %{count} times by %{players}.",
       boots,
       count: boots,
       players: players(people)
@@ -98,8 +98,8 @@ defmodule RetroHexChat.Pcs.Digest do
   def line(:dsl, %{boots: boots, people: people}) do
     dngettext(
       "arcade",
-      "Yesterday, the DSL PC was switched on once by %{players}.",
-      "Yesterday, the DSL PC was switched on %{count} times by %{players}.",
+      "Yesterday, Damn Small Linux was opened once by %{players}.",
+      "Yesterday, Damn Small Linux was opened %{count} times by %{players}.",
       boots,
       count: boots,
       players: players(people)

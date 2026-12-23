@@ -1,5 +1,5 @@
 /**
- * The KolibriOS PC itself, as a person drives it in its tab: the page on the
+ * KolibriOS itself, as a person drives it in its tab: the page on the
  * static host (or ../retro-wasm-builder's `make serve`, with
  * KOLIBRIOS_PC_BASE), booting its floppy to a 1024x768 desktop. The driving
  * is v86's, shared with the other graphical PCs (`v86Desktop.ts`); this file
@@ -25,7 +25,7 @@ export const KOLIBRIOS_PC_BASE =
   process.env.KOLIBRIOS_PC_BASE ||
   "https://static.retrohexchat.app/arcade/kolibrios/";
 
-/** Where things are on the PC's desktop, in its own pixels. */
+/** Where things are on KolibriOS's desktop, in its own pixels. */
 export const KOLIBRI = {
   menu: { x: 20, y: 757 },
   // The Menu's rows (the menu rises from its button).
@@ -76,7 +76,7 @@ const MENU_BUTTON: Region = { x: 4, y: 752, w: 30, h: 12 };
 /** The taskbar's strip where open programs get their buttons. */
 export const KOLIBRI_TASKBAR_BUTTONS: Region = { x: 64, y: 750, w: 120, h: 14 };
 
-/** The PC's page, booted from its floppy to its desktop. */
+/** KolibriOS's page, booted from its floppy to its desktop. */
 export async function openKolibriosPc(page: Page): Promise<Page> {
   await page.goto(KOLIBRIOS_PC_BASE + "index.html");
   await waitForKolibrios(page);
@@ -84,7 +84,7 @@ export async function openKolibriosPc(page: Page): Promise<Page> {
 }
 
 /**
- * A page already on its way to the PC: resolves once its desktop is up (the
+ * A page already on its way to KolibriOS: resolves once its desktop is up (the
  * Menu button drawn) and has settled (the icons drawn, the network notice
  * gone).
  */

@@ -186,11 +186,6 @@ msgstr "すべてのコマンドにはマニュアルにそれぞれのページ
 msgid "Every step you take, each robot steps towards you; two robots that collide leave a heap of junk the others crash into."
 msgstr "あなたが一歩進むたびに、すべてのロボットがあなたに向かって一歩ずつ近づきます。ロボット同士が衝突するとガラクタの山ができ、ほかのロボットがそこに突っ込んで壊れます。"
 
-#: lib/retro_hex_chat/pdp11/content/tools.ex:49
-#, elixir-autogen, elixir-format
-msgid "Files are lost when the PC is closed."
-msgstr "PCを閉じると、ファイルは失われます。"
-
 #: lib/retro_hex_chat/pdp11/content/games.ex:523
 #, elixir-autogen, elixir-format
 msgid "Four in a row in a four-by-four-by-four cube, against the computer."
@@ -405,11 +400,6 @@ msgstr "シナリオを選ぶ"
 #, elixir-autogen, elixir-format
 msgid "Pick a subject and it asks the questions: state capitals, chemical elements, Latin, Greek and more."
 msgstr "科目を選ぶと問題を出してくれます。州都、化学元素、ラテン語、ギリシャ語など。"
-
-#: lib/retro_hex_chat/pdp11/content/shared.ex:13
-#, elixir-autogen, elixir-format
-msgid "Pick the system in the System list at the top of the PC's tab, then type the command at the # prompt and press Enter."
-msgstr "PCタブの上部にあるシステムの一覧からシステムを選び、#プロンプトでコマンドを入力してEnterを押します。"
 
 #: lib/retro_hex_chat/pdp11/content/games.ex:32
 #, elixir-autogen, elixir-format
@@ -1018,3 +1008,13 @@ msgstr "エンタープライズ号の周辺セクターをスキャンします
 #, elixir-autogen, elixir-format
 msgid "The best score is 560 points."
 msgstr "ベストスコアは560ポイントです。"
+
+#: lib/retro_hex_chat/pdp11/content/tools.ex:49
+#, elixir-autogen, elixir-format
+msgid "Files are lost when its tab is closed."
+msgstr "タブを閉じるとファイルは失われます。"
+
+#: lib/retro_hex_chat/pdp11/content/shared.ex:13
+#, elixir-autogen, elixir-format
+msgid "Pick the system in the System list at the top of the tab, then type the command at the # prompt and press Enter."
+msgstr "タブ上部の「システム」リストでシステムを選び、# プロンプトでコマンドを入力して Enter を押します。"

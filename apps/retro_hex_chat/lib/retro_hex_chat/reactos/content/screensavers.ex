@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Reactos.Content.Screensavers do
-  @moduledoc "The ReactOS PC's screen savers, as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them: each starts at once from the Run box, or is chosen in Display."
+  @moduledoc "ReactOS's screen savers, as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them: each starts at once from the Run box, or is chosen in Display."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -78,7 +78,7 @@ defmodule RetroHexChat.Reactos.Content.Screensavers do
     ]
   end
 
-  # Measured on the PC: these OpenGL ones take 10 to 20 seconds to appear.
+  # Measured on ReactOS: these OpenGL ones take 10 to 20 seconds to appear.
   defp slow_start(id) when id in ~w(butterflies 3dtext ssstars),
     do: [dgettext("reactos", "It takes ten to twenty seconds to appear.")]
 

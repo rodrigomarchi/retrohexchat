@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Kolibrios.Content.Games do
-  @moduledoc "The KolibriOS PC's games, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
+  @moduledoc "KolibriOS's games, as the catalogue (`RetroHexChat.Kolibrios.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -235,7 +235,12 @@ defmodule RetroHexChat.Kolibrios.Content.Games do
           {"Esc", dgettext("kolibrios", "Quit the game")}
         ],
         quit: Shared.close_with_esc(),
-        tips: [dgettext("kolibrios", "Click the PC's screen first so the mouse moves inside it.")],
+        tips: [
+          dgettext(
+            "kolibrios",
+            "Click the screen before you play: the mouse then moves inside it."
+          )
+        ],
         license: Shared.gpl()
       },
       %{

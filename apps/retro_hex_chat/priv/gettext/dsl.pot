@@ -141,11 +141,6 @@ msgstr ""
 msgid "Close it"
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/shared.ex:49
-#, elixir-autogen, elixir-format
-msgid "Close the PC's tab to switch it off."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/system.ex:29
 #, elixir-autogen, elixir-format
 msgid "Close the window in front"
@@ -185,11 +180,6 @@ msgstr ""
 msgid "Deal a new game"
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:232
-#, elixir-autogen, elixir-format
-msgid "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide the PC shows when it starts."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/games.ex:215
 #, elixir-autogen, elixir-format
 msgid "Drag a peg over its neighbour into an empty hole to take the neighbour away; you win when a single peg remains."
@@ -223,13 +213,6 @@ msgstr ""
 #: lib/retro_hex_chat/dsl/content/games.ex:142
 #, elixir-autogen, elixir-format
 msgid "Every game can be won: the numbers at the bottom left count the tiles left and the pairs you can take."
-msgstr ""
-
-#: lib/retro_hex_chat/dsl/content/apps.ex:110
-#: lib/retro_hex_chat/dsl/content/apps.ex:128
-#: lib/retro_hex_chat/dsl/content/apps.ex:151
-#, elixir-autogen, elixir-format
-msgid "Files saved on the PC are lost when it is closed."
 msgstr ""
 
 #: lib/retro_hex_chat/dsl/content/games.ex:200
@@ -387,11 +370,6 @@ msgstr ""
 msgid "No card may go on a king."
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:36
-#, elixir-autogen, elixir-format
-msgid "Nothing is saved when the PC is closed: a picture lives only while it runs."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:185
 #, elixir-autogen, elixir-format
 msgid "One of the small programs DSL wrote for itself, in Lua."
@@ -477,11 +455,6 @@ msgstr ""
 msgid "Score the guess"
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/system.ex:95
-#, elixir-autogen, elixir-format
-msgid "Settings are lost when the PC is closed: it starts afresh every time."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:80
 #, elixir-autogen, elixir-format
 msgid "Siag stands for Scheme In A Grid: its formulas can be small programs."
@@ -538,16 +511,6 @@ msgstr ""
 #: lib/retro_hex_chat/dsl/content/system.ex:23
 #, elixir-autogen, elixir-format
 msgid "The DSL button at the bottom left opens the menu with every program."
-msgstr ""
-
-#: lib/retro_hex_chat/dsl/content/apps.ex:236
-#, elixir-autogen, elixir-format
-msgid "The PC has no internet connection, so Dillo shows only the pages on the CD."
-msgstr ""
-
-#: lib/retro_hex_chat/dsl/content/system.ex:32
-#, elixir-autogen, elixir-format
-msgid "The PC starts here after its boot prompt; Enter skips the wait."
 msgstr ""
 
 #: lib/retro_hex_chat/dsl/content/apps.ex:137
@@ -756,11 +719,6 @@ msgstr ""
 msgid "Equals, as does Enter on the number pad"
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:194
-#, elixir-autogen, elixir-format
-msgid "Events are lost when the PC is closed."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:217
 #, elixir-autogen, elixir-format
 msgid "For sound, first type %{command} in a terminal and press Enter: then X plays the test tone."
@@ -791,11 +749,6 @@ msgstr ""
 msgid "The DRG button switches between degrees, radians and grads."
 msgstr ""
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:207
-#, elixir-autogen, elixir-format
-msgid "The PC has no music of its own, but its playlist holds a test tone."
-msgstr ""
-
 #: lib/retro_hex_chat/dsl/content/system.ex:78
 #, elixir-autogen, elixir-format
 msgid "The buttons in the middle copy or move the files picked in one panel to the folder shown in the other."
@@ -804,4 +757,51 @@ msgstr ""
 #: lib/retro_hex_chat/dsl/content/apps.ex:189
 #, elixir-autogen, elixir-format
 msgid "The previous or next month"
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:49
+#, elixir-autogen, elixir-format
+msgid "Close the tab to switch DSL off."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:236
+#, elixir-autogen, elixir-format
+msgid "DSL has no internet connection here, so Dillo shows only the pages on the CD."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/system.ex:32
+#, elixir-autogen, elixir-format
+msgid "DSL starts here after its boot prompt; Enter skips the wait."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:232
+#, elixir-autogen, elixir-format
+msgid "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide it shows when it starts."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:194
+#, elixir-autogen, elixir-format
+msgid "Events are lost when DSL is closed."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:110
+#: lib/retro_hex_chat/dsl/content/apps.ex:128
+#: lib/retro_hex_chat/dsl/content/apps.ex:151
+#, elixir-autogen, elixir-format
+msgid "Files saved here are lost when DSL is closed."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:36
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved when DSL is closed: a picture lives only while it runs."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/system.ex:95
+#, elixir-autogen, elixir-format
+msgid "Settings are lost when DSL is closed: it starts afresh every time."
+msgstr ""
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:207
+#, elixir-autogen, elixir-format
+msgid "The CD has no music on it, but the playlist holds a test tone."
 msgstr ""

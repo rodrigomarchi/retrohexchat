@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Kolibrios.Content.Shared do
   @moduledoc """
-  The words every program of the KolibriOS PC shares in its sheet: how to
+  The words every program of KolibriOS shares in its sheet: how to
   open it from RUN, how to close a window, and the licence most of them carry.
   """
   use Gettext, backend: RetroHexChat.Gettext

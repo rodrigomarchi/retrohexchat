@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.ChatLive.Components.RiscosWindow do
   @moduledoc """
-  Island for the RISC OS PC's window (`Components.UI.RiscosCatalog`): what
-  RISC OS is, how the PC runs and why it is safe, the first steps on its
+  Island for the Risc PC's window (`Components.UI.RiscosCatalog`): what
+  RISC OS is, how the Risc PC runs and why it is safe, the first steps on its
   desktop, and a tab per category of programs whose cards open a sheet in
-  place. Its state and Open the PC are every PC window's (`PcWindow`).
+  place. Its state and Open RISC OS are every PC window's (`PcWindow`).
   """
   import RetroHexChatWeb.Components.UI.RiscosCatalog, only: [riscos_catalog: 1]
 

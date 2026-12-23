@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Reactos.Content.Games do
-  @moduledoc "The ReactOS PC's card games and Minesweeper, as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
+  @moduledoc "ReactOS's card games and Minesweeper, as the catalogue (`RetroHexChat.Reactos.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 

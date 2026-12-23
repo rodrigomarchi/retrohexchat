@@ -1,7 +1,7 @@
 /**
- * The pictures of the Atari ST PC's catalogue: every program on the PC, as
+ * The pictures of the Atari ST's catalogue: every program on the Atari ST, as
  * retro-wasm-builder's photo pass saw it open (`scripts/atarist_shots.mjs`,
- * the PC's screen alone at 640x400).
+ * the Atari ST's screen alone at 640x400).
  *
  *   make atarist.shots
  *

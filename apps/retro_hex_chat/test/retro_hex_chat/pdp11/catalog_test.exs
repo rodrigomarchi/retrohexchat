@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Pdp11.CatalogTest do
   @moduledoc """
-  What is on the PDP-11 PC, as its window and page tell it: every program
+  What is on the PDP-11, as its window and page tell it: every program
   with what it is, how to open it, its keys, how to close it and its licence.
   The programs and their commands are the ones retro-wasm-builder
   photographed open on the real PC (`priv/pdp11/programs.json`,
@@ -59,7 +59,7 @@ defmodule RetroHexChat.Pdp11.CatalogTest do
   end
 
   # The builder's list is the proof: a program it did not see open, or a
-  # command it did not run, would send people to an error on the PC.
+  # command it did not run, would send people to an error on the PDP-11.
   @tag :sibling
   test "the programs and their commands are the ones the builder photographed" do
     if File.exists?(@builder) do

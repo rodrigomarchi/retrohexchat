@@ -1,7 +1,7 @@
 /**
- * The pictures of the ReactOS PC's catalogue: every program on the PC, as
+ * The pictures of ReactOS's catalogue: every program on ReactOS, as
  * retro-wasm-builder's photo pass saw it open (`scripts/reactos_shots.mjs`,
- * the PC's screen alone at 800x600).
+ * ReactOS's screen alone at 800x600).
  *
  *   make reactos.shots
  *

@@ -35,7 +35,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         tips: [
           dgettext(
             "dsl",
-            "Nothing is saved when the PC is closed: a picture lives only while it runs."
+            "Nothing is saved when DSL is closed: a picture lives only while it runs."
           )
         ],
         license: dgettext("dsl", "GNU GPL version 2 or later (mtPaint)")
@@ -107,7 +107,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
           {"Ctrl+Z", dgettext("dsl", "Undo")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "Files saved on the PC are lost when it is closed.")],
+        tips: [dgettext("dsl", "Files saved here are lost when DSL is closed.")],
         license: Shared.gpl()
       },
       %{
@@ -125,7 +125,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         open: %{lines: ["Menu ▸ Apps ▸ Editors ▸ Notepad"], note: Shared.menu_note()},
         keys: [{"Ctrl+F", dgettext("dsl", "Find")}, {"Ctrl+Z", dgettext("dsl", "Undo")}],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "Files saved on the PC are lost when it is closed.")],
+        tips: [dgettext("dsl", "Files saved here are lost when DSL is closed.")],
         license: Shared.gpl()
       },
       %{
@@ -148,7 +148,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
           {":q!", dgettext("dsl", "Quit without saving")}
         ],
         quit: Shared.quit_vim(),
-        tips: [dgettext("dsl", "Files saved on the PC are lost when it is closed.")],
+        tips: [dgettext("dsl", "Files saved here are lost when DSL is closed.")],
         license: dgettext("dsl", "The Vim licence: free, and charityware")
       },
       %{
@@ -191,7 +191,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
           {"View", dgettext("dsl", "See the month as a page")}
         ],
         quit: Shared.close_window(),
-        tips: [dgettext("dsl", "Events are lost when the PC is closed.")],
+        tips: [dgettext("dsl", "Events are lost when DSL is closed.")],
         license: Shared.gpl()
       },
       %{
@@ -204,7 +204,7 @@ defmodule RetroHexChat.Dsl.Content.Apps do
             "dsl",
             "Plays MP3, Ogg and CD music, with a playlist and an equaliser, in a small skin of its own."
           ),
-          dgettext("dsl", "The PC has no music of its own, but its playlist holds a test tone.")
+          dgettext("dsl", "The CD has no music on it, but the playlist holds a test tone.")
         ],
         open: %{lines: ["Menu ▸ Apps ▸ Sound ▸ Xmms Audio/MPEG"], note: Shared.menu_note()},
         keys: [
@@ -231,11 +231,11 @@ defmodule RetroHexChat.Dsl.Content.Apps do
         about: [
           dgettext(
             "dsl",
-            "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide the PC shows when it starts."
+            "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide it shows when it starts."
           ),
           dgettext(
             "dsl",
-            "The PC has no internet connection, so Dillo shows only the pages on the CD."
+            "DSL has no internet connection here, so Dillo shows only the pages on the CD."
           )
         ],
         open: %{lines: ["Menu ▸ Apps ▸ Net ▸ Browsers ▸ Dillo"], note: Shared.menu_note()},

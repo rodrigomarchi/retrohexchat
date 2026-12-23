@@ -2427,7 +2427,7 @@ msgstr "DOS 命令提示符"
 msgid "DOS Prompt: FreeDOS online, in your browser"
 msgstr "DOS 提示: FreeDOS 在线, 在您的浏览器中"
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:208
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:212
 #, elixir-autogen, elixir-format
 msgid "DOS online: a FreeDOS PC in your browser"
 msgstr "DOS 在线: 浏览器中的 FreeDOS 个人电脑"
@@ -2452,7 +2452,7 @@ msgstr "聊天桌面上的 DOS 提示 :%%% 1"
 msgid "The OpenGEM desktop on the DOS Prompt, its disks on the right"
 msgstr "DOS 提示上的 OpenGEM 桌面, 右侧的磁盘"
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:218
 #, elixir-autogen, elixir-format
 msgid "Type DIR at the C:\\> prompt, play DOS games, open the OpenGEM desktop or write a program in Free Pascal, C or BASIC."
 msgstr "在 C:\\> 提示符下输入 DIR,玩 DOS 游戏,打开 OpenGEM 桌面,或用 Free Pascal、C 或 BASIC 编写程序。"
@@ -2482,18 +2482,12 @@ msgstr "免费在线使用DOS:一个将 FreeDOS 放在浏览器中的PC,其中DO
 msgid "Write a program, compile it and run it, all inside the PC."
 msgstr "写一个程序,编译并运行,全部在PC内部."
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:176
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:218
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:181
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:200
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:171
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:193
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:173
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:222
 #, elixir-autogen, elixir-format
 msgid "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
 msgstr "无物被安装,无物被保存:每打开一次,PC就会重新开始."
 
-#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:210
+#: lib/retro_hex_chat_web/components/ui/dos/dos_catalog.ex:214
 #, elixir-autogen, elixir-format
 msgid "The DOS Prompt is a PC that boots FreeDOS, a free DOS, in a tab of your browser, opened from the chat's desktop."
 msgstr "DOS Express是一款将FreeDOS,自由的DOS,放在您的浏览器的标签中,从聊天桌面打开的PC."
@@ -2503,36 +2497,15 @@ msgstr "DOS Express是一款将FreeDOS,自由的DOS,放在您的浏览器的标�
 msgid "Draw in Paint, write a letter in WordPad, take notes in Notepad or work out sums on the calculator."
 msgstr "在 Paint 中画画,在 WordPad 中写信,在 Notepad 中记笔记,或者用计算器算算数。"
 
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:189
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:193
 #, elixir-autogen, elixir-format
 msgid "It opens at its desktop in a few seconds: play Solitaire, draw in Paint, write in WordPad, look around Explorer and the Control Panel."
 msgstr "几秒钟后它就会显示桌面:玩 Solitaire,在 Paint 中画画,在 WordPad 中写作,看看资源管理器和控制面板。"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:69
-#, elixir-autogen, elixir-format
-msgid "Paint open on the ReactOS PC, its tools and colours around the canvas"
-msgstr "Paint 在 ReactOS 电脑上打开,画布周围是工具和颜色"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:183
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:31
-#, elixir-autogen, elixir-format
-msgid "ReactOS online: a free Windows-like PC in your browser"
-msgstr "ReactOS 在线版:浏览器中的免费类 Windows 电脑"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:83
-#, elixir-autogen, elixir-format
-msgid "Solitaire on the ReactOS PC, the cards dealt on green"
-msgstr "Solitaire 在 ReactOS 电脑上,纸牌在绿色桌面上发好"
 
 #: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:79
 #, elixir-autogen, elixir-format
 msgid "Solitaire, Spider Solitaire and Minesweeper, the games every PC of the era came with, played with the mouse."
 msgstr "Solitaire、Spider Solitaire 和 扫雷,那个年代每台电脑都自带的游戏,用鼠标来玩。"
-
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:185
-#, elixir-autogen, elixir-format
-msgid "The ReactOS PC runs ReactOS, a free operating system made to run Windows programs, in a tab of your browser, opened from the chat's desktop."
-msgstr "ReactOS 电脑运行 ReactOS,这是一个为运行 Windows 程序而打造的免费操作系统,在浏览器的一个标签页中,从聊天的桌面打开。"
 
 #: lib/retro_hex_chat_web/site/pages/reactos.ex:32
 #, elixir-autogen, elixir-format
@@ -2544,42 +2517,17 @@ msgstr "聊天桌面上的 ReactOS 窗口"
 msgid "The animations a PC showed when nobody used it: the Matrix rain, a maze that solves itself, starfields and butterflies in 3D."
 msgstr "电脑在无人使用时播放的动画:黑客帝国式的数字雨、自动求解的迷宫、星空,以及 3D 蝴蝶。"
 
-#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:94
-#, elixir-autogen, elixir-format
-msgid "The maze screen saver on the ReactOS PC, finding its way through"
-msgstr "ReactOS 电脑上的迷宫屏幕保护程序,正在寻找出路"
-
-#: lib/retro_hex_chat_web/site/pages/reactos.ex:27
-#, elixir-autogen, elixir-format
-msgid "Use ReactOS online for free: a PC running ReactOS, a free system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
-msgstr "免费在线使用 ReactOS:一台运行 ReactOS(一个用于运行 Windows 程序的免费系统)的电脑,就在你的浏览器中,配有 Solitaire、Paint、WordPad 和屏幕保护程序。"
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:79
-#, elixir-autogen, elixir-format
-msgid "Accessories open on the KolibriOS PC"
-msgstr "附件在KolibriOS电脑上打开"
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:90
-#, elixir-autogen, elixir-format
-msgid "Demos running on the KolibriOS PC"
-msgstr "在KolibriOS电脑上运行的演示"
-
 #: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:75
 #, elixir-autogen, elixir-format
 msgid "Draw in Animage, write in TinyPad, keep accounts in its spreadsheet, play an MP3 with sound, or work out sums on the calculator."
 msgstr "在Animage中绘图,在TinyPad中写作,用它的电子表格记账,播放带声音的 MP3,或者用计算器算账。"
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:101
-#, elixir-autogen, elixir-format
-msgid "Games open on the KolibriOS PC's desktop"
-msgstr "游戏在KolibriOS电脑的桌面上打开"
-
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:196
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:200
 #, elixir-autogen, elixir-format
 msgid "Its desktop, its games, its demos and its programs all fit on one 1.44 MB floppy: play Tetris or Snake, watch the plasma and 3D demos, draw in Animage, write in TinyPad."
 msgstr "它的桌面、游戏、演示和程序全都装在一张 1.44 MB 的软盘里:玩俄罗斯方块或贪吃蛇,观看等离子和 3D 演示,在Animage中绘图,在TinyPad中写作。"
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:190
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:194
 #: lib/retro_hex_chat_web/site/pages/kolibrios.ex:33
 #, elixir-autogen, elixir-format
 msgid "KolibriOS online: a whole system on one floppy, in your browser"
@@ -2590,61 +2538,36 @@ msgstr "KolibriOS在线版:一整套系统装在一张软盘里,就在你的浏�
 msgid "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tanks and puzzles, each a few kilobytes of assembly or C."
 msgstr "俄罗斯方块、贪吃蛇、FreeCell、扫雷、Pong、Xonix、坦克和益智游戏,每个都只有几千字节的汇编或 C 代码。"
 
-#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:192
-#, elixir-autogen, elixir-format
-msgid "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
-msgstr "KolibriOS电脑在你的浏览器标签页中启动KolibriOS,这是一个用汇编语言编写的免费小型操作系统,可从聊天的桌面打开。"
-
 #: lib/retro_hex_chat_web/site/pages/kolibrios.ex:34
 #, elixir-autogen, elixir-format
 msgid "The KolibriOS window on the chat's desktop"
 msgstr "聊天桌面上的KolibriOS窗口"
-
-#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:28
-#, elixir-autogen, elixir-format
-msgid "Use KolibriOS online for free: a PC booting KolibriOS, a whole desktop system on one floppy, in your browser, with Tetris, demos, a paint program and a text editor."
-msgstr "免费在线使用KolibriOS:一台启动KolibriOS的电脑,一整套桌面系统装在一张软盘里,就在你的浏览器中,带有俄罗斯方块、演示、绘图程序和文本编辑器。"
 
 #: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:86
 #, elixir-autogen, elixir-format
 msgid "Plasma, fireworks, a ray tracer and spinning 3D gears: the small graphics programs the demoscene loved, running on the emulated PC."
 msgstr "等离子特效、烟花、光线追踪器和旋转的 3D 齿轮:这些都是演示场景圈子钟爱的小型图形程序,现在可以在模拟的 PC 上运行。"
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:169
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:173
 #, elixir-autogen, elixir-format
 msgid "Draw a map in Draw, paint in Paint, play Bach in Maestro, or shoot meteors: the programs come with RISC OS itself."
 msgstr "在 Draw 里画地图,在 Paint 里作画,在 Maestro 里玩 Bach,或者去击落流星:这些程序都随 RISC OS 一起提供。"
-
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:63
-#, elixir-autogen, elixir-format
-msgid "Draw and Maestro open on the RISC OS PC"
-msgstr "Draw 和 Maestro 在 RISC OS 电脑上打开"
 
 #: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:59
 #, elixir-autogen, elixir-format
 msgid "Draw shapes and maps in Draw, paint in Paint, write music in Maestro and notes in Edit."
 msgstr "在 Draw 里画图形和地图,在 Paint 里作画,在 Maestro 里写音乐,在 Edit 里记笔记。"
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:74
-#, elixir-autogen, elixir-format
-msgid "Games open on the RISC OS PC"
-msgstr "游戏在 RISC OS 电脑上打开"
-
 #: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:70
 #, elixir-autogen, elixir-format
 msgid "Meteors, MineHunt, Patience, Blocks and the sliding puzzle: the games that came on the Acorn disc."
 msgstr "Meteors、MineHunt、Patience、Blocks 和滑块拼图:这些都是 Acorn 光盘里自带的游戏。"
 
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:163
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:167
 #: lib/retro_hex_chat_web/site/pages/riscos.ex:31
 #, elixir-autogen, elixir-format
 msgid "RISC OS online: the Acorn desktop in your browser"
 msgstr "RISC OS 在线版:在浏览器里运行的 Acorn 桌面"
-
-#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:165
-#, elixir-autogen, elixir-format
-msgid "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
-msgstr "RISC OS 电脑运行的是 RISC OS 5,也就是 Acorn 电脑的操作系统,它跑在浏览器标签页里的一台模拟 Risc PC 上,从聊天的桌面打开。"
 
 #: lib/retro_hex_chat_web/site/pages/riscos.ex:32
 #, elixir-autogen, elixir-format
@@ -2661,7 +2584,7 @@ msgstr "免费在线使用 RISC OS:在浏览器里运行 RISC OS 5 的 Acorn Ris
 msgid "A demo by the MegaBuSTers on the Atari ST"
 msgstr "由 MegaBuSTers 在 Atari ST 上制作的演示"
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:166
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:170
 #: lib/retro_hex_chat_web/site/pages/atarist.ex:31
 #, elixir-autogen, elixir-format
 msgid "Atari ST online: free games and demos in your browser"
@@ -2672,12 +2595,12 @@ msgstr "Atari ST 在线:在浏览器中畅玩免费游戏和演示"
 msgid "Nova Defense on the Atari ST, the aliens marching down"
 msgstr "Nova Defense 在 Atari ST 上,外星人正在列队推进"
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:172
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:176
 #, elixir-autogen, elixir-format
 msgid "Pick a floppy and it starts: land on Uranus, defend the earth, help a frog across the road, or watch a demo made this decade."
 msgstr "选一张软盘即可开始:登陆天王星,保卫地球,帮青蛙过马路,或者观看这个十年里制作的演示。"
 
-#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:168
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:172
 #, elixir-autogen, elixir-format
 msgid "The Atari ST runs EmuTOS, a free system for the computer of 1985, in a tab of your browser, opened from the chat's desktop."
 msgstr "Atari ST 运行 EmuTOS,这是一套为 1985 年的电脑设计的免费系统,它在你浏览器的一个标签页中运行,可从聊天桌面打开。"
@@ -2697,18 +2620,18 @@ msgstr "演示场景至今仍在为 Atari ST 创作图形和音乐:MegaBuSTers �
 msgid "Use an Atari ST online for free: the free EmuTOS in your browser, with games and demos whose authors let anyone share them."
 msgstr "在线免费使用 Atari ST:在浏览器中使用免费的 EmuTOS,其中的游戏和演示均由允许任何人分享的作者提供。"
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:173
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:181
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux fits a whole Linux desktop on a 50 MB CD; here it boots in a tab of your browser, opened from the chat's desktop."
 msgstr "Damn Small Linux 把一整套 Linux 桌面装进了 50 MB 的 CD 里;在这里,它直接在你浏览器的标签页中启动,从聊天桌面即可打开。"
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:171
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:179
 #: lib/retro_hex_chat_web/site/pages/dsl.ex:32
 #, elixir-autogen, elixir-format
 msgid "Damn Small Linux online: a whole Linux desktop in your browser"
 msgstr "在线使用 Damn Small Linux:浏览器里的完整 Linux 桌面"
 
-#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:177
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:185
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Freecell and Minesweeper, paint in mtPaint, write in Ted, or type commands in a real Linux terminal."
 msgstr "玩 Solitaire、Freecell 和 扫雷,用 mtPaint 绘画,用 Ted 写作,或者在真正的 Linux 终端里输入命令。"
@@ -2748,7 +2671,7 @@ msgstr "mtPaint,运行于 Damn Small Linux"
 msgid "Adventure and Zork, the first text adventures; Star Trek, Robots, Worm and Hunt the Wumpus; card games, quizzes and Fortune."
 msgstr "Adventure 和 Zork,最早的文字冒险游戏;Star Trek、Robots、Worm 和 Hunt the Wumpus;纸牌游戏、问答游戏以及 Fortune。"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:161
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:165
 #: lib/retro_hex_chat_web/site/pages/pdp11.ex:31
 #, elixir-autogen, elixir-format
 msgid "PDP-11 online: Unix V5 and 2.11BSD in your browser"
@@ -2764,7 +2687,7 @@ msgstr "Robots 上的 2.11BSD,在 PDP-11 的控制台上"
 msgid "The C compiler, vi and ed, bc and cal, the manual, and the source code of Unix itself, as Ken Thompson and Dennis Ritchie wrote it."
 msgstr "C 编译器、vi 和 ed、bc 和 cal、手册,以及 Unix 本身的源代码,正如 Ken Thompson 和 Dennis Ritchie 所写的那样。"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:163
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:167
 #, elixir-autogen, elixir-format
 msgid "The PDP-11 is the minicomputer Unix grew up on; here a PDP-11/70 boots Unix V5 from 1974 or 2.11BSD in a tab of your browser, opened from the chat's desktop."
 msgstr "PDP-11 是 Unix 成长的小型计算机;在这里,你可以在浏览器的标签页中让 PDP-11/70 启动 1974 年的 Unix V5 或 2.11BSD,并从聊天桌面打开它。"
@@ -2779,7 +2702,7 @@ msgstr "聊天桌面上的 PDP-11 窗口"
 msgid "Use a PDP-11 online for free: Unix V5 from 1974 and 2.11BSD in your browser, with Adventure, Zork, the C compiler and vi."
 msgstr "免费在线使用 PDP-11:在浏览器中体验 1974 年的 Unix V5 和 2.11BSD,包含 Adventure、Zork、C 编译器和 vi。"
 
-#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:167
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:171
 #, elixir-autogen, elixir-format
 msgid "Explore Colossal Cave in Adventure, the great underground empire in Zork, compile Hello world in C, or read Unix's own source code from 1974."
 msgstr "在 Adventure 中探索 Colossal Cave,走进 Zork 里那座伟大的地下帝国,用 C 语言编译 Hello world,或者阅读 1974 年 Unix 自己的源代码。"
@@ -3122,12 +3045,12 @@ msgstr "仅在你选择记住某台设备时设置,有效期 90 天。"
 msgid "the site's font is loaded from Google, so Google sees your IP address when a page loads."
 msgstr "本站的字体从 Google 加载,因此页面加载时 Google 会看到你的 IP 地址。"
 
-#: lib/retro_hex_chat_web/site/documents.ex:381
+#: lib/retro_hex_chat_web/site/documents.ex:378
 #, elixir-autogen, elixir-format
 msgid "%{channel} is a public channel on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk."
 msgstr "%{channel} 是 RetroHexChat 上的公开频道,RetroHexChat 是一款在浏览器中运行的复古聊天室。无需账号即可实时阅读,选择一个昵称就能参与聊天。"
 
-#: lib/retro_hex_chat_web/site/documents.ex:373
+#: lib/retro_hex_chat_web/site/documents.ex:386
 #, elixir-autogen, elixir-format
 msgid "%{channel} is the channel of %{game} on RetroHexChat, a retro chat in the browser. Read it live with no account; pick a nickname to talk and play."
 msgstr "%{channel} 是 RetroHexChat 上 %{game} 的频道,RetroHexChat 是一款在浏览器中运行的复古聊天室。无需账号即可实时阅读,选择一个昵称就能参与聊天和游戏。"
@@ -3305,7 +3228,7 @@ msgstr "前置 HTTPS"
 msgid "How it fits together"
 msgstr "整体如何协作"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:72
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "It is free under the MIT license: use it, change it and share it."
 msgstr "它在 MIT 许可证下免费:你可以使用、修改和分享。"
@@ -3475,11 +3398,6 @@ msgstr "第 2 到第 4 步是在服务器终端里输入的命令,托管公司�
 msgid "The Docker image built by the repository's Dockerfile, or an Elixir release built from the source. It starts with bin/server, which updates the database first."
 msgstr "由仓库中的 Dockerfile 构建的 Docker 镜像,或者由源代码构建的 Elixir 发行版。它通过 bin/server 启动,并会先更新数据库。"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
-#, elixir-autogen, elixir-format
-msgid "The Retro Games, the Arcade and the retro PCs, all in the browser."
-msgstr "复古游戏、街机和复古电脑,全部在浏览器中运行。"
-
 #: lib/retro_hex_chat_web/site/pages/install/upkeep.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "The accounts, channels and messages are in the database: save a copy of it regularly, and keep it away from the server."
@@ -3560,7 +3478,7 @@ msgstr "网站和聊天,通过 HTTPS 提供"
 msgid "The site does not open, or HTTPS fails"
 msgstr "网站打不开,或 HTTPS 出错"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:74
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "The source code is on GitHub."
 msgstr "源代码在 GitHub 上。"
@@ -3645,7 +3563,7 @@ msgstr "为什么要自建"
 msgid "Your copy is the same program that runs retrohexchat.app, not a reduced edition. The conversations, accounts and files stay on your server, and you decide who runs it and how."
 msgstr "你的副本与运行 retrohexchat.app 的是同一个程序,而不是缩减版。聊天内容、账号和文件都保留在你的服务器上,由你决定谁来运行它、如何运行。"
 
-#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:63
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Your data in your own PostgreSQL database, with backups you make yourself."
 msgstr "你的数据存放在你自己的 PostgreSQL 数据库中,备份由你自己来做。"
@@ -3664,3 +3582,89 @@ msgstr "你的服务器,你的规则"
 #, elixir-autogen, elixir-format
 msgid "Uranus Lander, Nova Defense, Frank the Frog and CORE, made this decade, and Rayoïd, an Asteroids-style shooter from 1992."
 msgstr "Uranus Lander、Nova Defense、Frank the Frog 和 CORE,都是本十年制作的,还有 Rayoïd,一款 1992 年的类《小行星》射击游戏。"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:79
+#, elixir-autogen, elixir-format
+msgid "Accessories open on the KolibriOS desktop"
+msgstr "附件在 KolibriOS 桌面上打开"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:90
+#, elixir-autogen, elixir-format
+msgid "Demos running on KolibriOS"
+msgstr "演示在 KolibriOS 上运行"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:63
+#, elixir-autogen, elixir-format
+msgid "Draw and Maestro open on RISC OS"
+msgstr "Draw 和 Maestro 在 RISC OS 上开启"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:74
+#, elixir-autogen, elixir-format
+msgid "Games open on RISC OS"
+msgstr "游戏在 RISC OS 上打开"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:101
+#, elixir-autogen, elixir-format
+msgid "Games open on the KolibriOS desktop"
+msgstr "游戏在 KolibriOS 桌面上打开"
+
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:196
+#, elixir-autogen, elixir-format
+msgid "KolibriOS, a tiny free operating system written in assembly language, boots in a tab of your browser, opened from the chat's desktop."
+msgstr "KolibriOS 是一个用汇编语言编写的免费微型操作系统,在浏览器标签页中启动,可从聊天的桌面打开。"
+
+#: lib/retro_hex_chat_web/components/ui/atarist/atarist_catalog.ex:180
+#: lib/retro_hex_chat_web/components/ui/dsl/dsl_catalog.ex:189
+#: lib/retro_hex_chat_web/components/ui/kolibrios/kolibrios_catalog.ex:204
+#: lib/retro_hex_chat_web/components/ui/pdp11/pdp11_catalog.ex:175
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:197
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:177
+#, elixir-autogen, elixir-format
+msgid "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
+msgstr "无需安装,也不会保存任何内容:每次打开,它都会重新开始。"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:69
+#, elixir-autogen, elixir-format
+msgid "Paint open on ReactOS, its tools and colours around the canvas"
+msgstr "Paint 在 ReactOS 上打开,画布周围是它的工具和颜色"
+
+#: lib/retro_hex_chat_web/components/ui/riscos/riscos_catalog.ex:169
+#, elixir-autogen, elixir-format
+msgid "RISC OS 5, the operating system of the Acorn computers, runs on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
+msgstr "RISC OS 5 是 Acorn 电脑的操作系统,运行在浏览器标签页中的模拟 Risc PC 上,可从聊天的桌面打开。"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:187
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:31
+#, elixir-autogen, elixir-format
+msgid "ReactOS online: a free Windows-like system in your browser"
+msgstr "ReactOS 在线:浏览器中的免费类 Windows 系统"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:189
+#, elixir-autogen, elixir-format
+msgid "ReactOS, a free operating system made to run Windows programs, runs in a tab of your browser, opened from the chat's desktop."
+msgstr "ReactOS 是一个为运行 Windows 程序而生的免费操作系统,在浏览器标签页中运行,可从聊天的桌面打开。"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:83
+#, elixir-autogen, elixir-format
+msgid "Solitaire on ReactOS, the cards dealt on green"
+msgstr "Solitaire 在 ReactOS 上,纸牌发在绿色牌桌上"
+
+#: lib/retro_hex_chat_web/site/pages/install/why_your_own.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "The Retro Games, the Arcade and the retro systems, all in the browser."
+msgstr "复古游戏、街机和复古系统,全都在浏览器中。"
+
+#: lib/retro_hex_chat_web/components/ui/reactos/reactos_catalog.ex:94
+#, elixir-autogen, elixir-format
+msgid "The maze screen saver on ReactOS, finding its way through"
+msgstr "ReactOS 上的迷宫屏幕保护程序,正在寻找出路"
+
+#: lib/retro_hex_chat_web/site/pages/kolibrios.ex:28
+#, elixir-autogen, elixir-format
+msgid "Use KolibriOS online for free: a whole desktop system on one floppy, in your browser, with Tetris, demos, a paint program and a text editor."
+msgstr "免费在线使用 KolibriOS:一张软盘装下整个桌面系统,在你的浏览器中就能玩俄罗斯方块、看演示、使用绘图程序和文本编辑器。"
+
+#: lib/retro_hex_chat_web/site/pages/reactos.ex:27
+#, elixir-autogen, elixir-format
+msgid "Use ReactOS online for free: a system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
+msgstr "免费在线使用 ReactOS:一个运行 Windows 程序的系统,在你的浏览器中就能使用 Solitaire、Paint、WordPad 和屏幕保护程序。"

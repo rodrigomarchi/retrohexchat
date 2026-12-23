@@ -1,16 +1,16 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC156 [done] The KolibriOS PC boots from its floppy to its desktop; a click on Menu opens it, a click on 3D Demos opens its programs, and Gears opens and turns
+ * @flow AC156 [done] KolibriOS boots from its floppy to its desktop; a click on Menu opens it, a click on 3D Demos opens its programs, and Gears opens and turns
  * @flow AC157 [done] KolibriOS's games from the desktop: one click on Tetris's icon opens it and Left and Right move the falling piece sideways; Dino starts running on Space; Alt+F4 closes a game; the Menu's Game Center lists the games
  * @flow AC158 [done] KolibriOS's accessories and system from the desktop: Animage opens, text typed in Tinypad appears, the Eolite file manager lists the floppy's folders, and HELP typed in the Shell lists its commands
- * @flow AC159 [done] Restart on the KolibriOS PC's page asks once, and a second click boots the floppy again to a desktop with no program open
+ * @flow AC159 [done] Restart on KolibriOS's page asks once, and a second click boots the floppy again to a desktop with no program open
  * @flow AC161 [done] KolibriOS's 2D demos: Menu, then 2D Demos, then FireWork opens and its fireworks burst across its window
- * @flow AC160 [done] On a phone the KolibriOS PC's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it
+ * @flow AC160 [done] On a phone KolibriOS's page tells a finger how to drive it; a finger dragged across the screen takes the pointer to Menu, and a tap opens it
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (KOLIBRIOS_PC_BASE overrides it). Its screen is
+ * KolibriOS is the static host's (KOLIBRIOS_PC_BASE overrides it). Its screen is
  * a picture: each step is proved by what changes on it, and shot.
  */
 import { expect, Page, test } from "@playwright/test";

@@ -1,6 +1,6 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC178 [done] The PDP-11 PC boots the system its System list names and logs in as root: 2.11BSD's uname names 2.11 BSD UNIX on a pdp11, and Unix V5's date is in 1975; Restart asks once, then boots the system again
+ * @flow AC178 [done] The PDP-11 boots the system its System list names and logs in as root: 2.11BSD's uname names 2.11 BSD UNIX on a pdp11, and Unix V5's date is in 1975; Restart asks once, then boots the system again
  * @flow AC179 [done] 2.11BSD's word games answer their sheets: Adventure's lamp is taken inside the building, Zork's score is out of 560, and Star Trek starts after Enter, s, n and a password, lists its commands on ? and scans the sector on srscan; Ctrl+C brings back the shell
  * @flow AC180 [done] 2.11BSD's screen and card games answer their sheets: Robots' l steps the player right and two robots that collide leave a junk heap and score 10; Sail lists 32 scenarios numbered 0 to 31 and takes a ship, a name and the first broadsides; Mille Bornes wants p before a card is used; Backgammon asks for rules, instructions and a colour, then rolls on Enter; banner -w fits 80 columns; quiz runs by its full path
  * @flow AC181 [done] Unix V5's keys: the Backspace key sends DEL and stops Moo (Ctrl+C does not), # rubs out a letter and @ the whole line; Cubic answers a move of three digits; ed prints lines 1 to 3
@@ -10,7 +10,7 @@
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (PDP11_PC_BASE overrides it). Every step is
+ * The PDP-11 is the static host's (PDP11_PC_BASE overrides it). Every step is
  * proved by what Unix or the program prints, read from the console.
  */
 import { expect, Page, test } from "@playwright/test";
@@ -41,7 +41,7 @@ async function robotsPlayer(page: Page): Promise<number> {
   return -1;
 }
 
-test("the PC boots the system it is asked for and logs in as root (AC178)", async ({
+test("the PDP-11 boots the system it is asked for and logs in as root (AC178)", async ({
   page,
 }) => {
   await openPdp11Pc(page, "bsd211");

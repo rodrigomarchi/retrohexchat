@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   @moduledoc """
-  The Atari ST PC's window: what Atari ST is, how the PC runs in the browser
+  The Atari ST's window: what the Atari ST is, how the Atari ST runs in the browser
   and why that is safe, the first steps on its desktop, then a tab per
   category of programs, each card opening its sheet in place — the shared PC
   window (`PcCatalog`) with Atari ST's own tabs and words.
@@ -80,17 +80,21 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("atarist", "Open the Atari ST")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("atarist", "Open the PC, then:")
+  def how_to_open, do: dgettext("atarist", "Open the Atari ST, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "the Atari ST's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the Atari ST leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -137,7 +141,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on the Atari ST as a list, category by category: each program's name,
   its line and its command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -175,7 +179,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -209,7 +213,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
           </p>
         </.section>
       </div>
-      <.section icon={:icon_atarist_games} title={dgettext("atarist", "What is on this PC?")}>
+      <.section icon={:icon_atarist_games} title={dgettext("atarist", "What is on the Atari ST?")}>
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Atarist.Catalog.categories()}
@@ -224,7 +228,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How the Atari ST runs in the browser and why that is safe: the window's tab and the public page."
   @spec atarist_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def atarist_safety(assigns) do
     ~H"""
@@ -249,7 +253,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "atarist",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It starts in a few seconds; picking a disk starts it again with that disk."
+            "It opens in a new tab, so the chat stays fast while it runs. It starts in a few seconds; picking a disk starts it again with that disk."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -279,7 +283,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
           <p class="mb-retro-6 text-sm leading-relaxed">
             {dgettext(
               "atarist",
-              "At the top of the PC's tab, the Disk list holds every program: pick one and the ST starts afresh with that floppy, which starts the program by itself."
+              "At the top of the Atari ST's tab, the Disk list holds every program: pick one and the ST starts afresh with that floppy, which starts the program by itself."
             )}
           </p>
           <p class="text-sm leading-relaxed">
@@ -306,7 +310,7 @@ defmodule RetroHexChatWeb.Components.UI.AtaristCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "atarist",
-              "The ST starts silent: press Sound off, at the top of its tab, and its sound chip plays."
+              "The ST starts silent: press Sound off, at the top of the Atari ST's tab, and its sound chip plays."
             )}
           </p>
         </.section>

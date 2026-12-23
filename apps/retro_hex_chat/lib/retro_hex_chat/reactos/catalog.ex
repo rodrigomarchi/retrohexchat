@@ -1,11 +1,11 @@
 defmodule RetroHexChat.Reactos.Catalog do
   @moduledoc """
-  What is on the ReactOS PC, for people who have never used it: every
+  What is on ReactOS, for people who have never used it: every
   program with what it is, how to open it, its keys, how to close it and its
   licence, grouped as the ReactOS window and public page show them. Only what
   ships in ReactOS itself: nothing is added to the system.
 
-  The programs are the ones `retro-wasm-builder` photographed on the real PC
+  The programs are the ones `retro-wasm-builder` photographed on the running machine
   (`priv/reactos/programs.json`, `scripts/reactos_shots.mjs`); a test here
   keeps the two lists the same. Each category's texts live in its own module
   under `RetroHexChat.Reactos.Content`, in the `reactos` gettext domain.

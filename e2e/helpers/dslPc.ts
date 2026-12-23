@@ -1,5 +1,5 @@
 /**
- * The DSL PC itself, as a person drives it in its tab: the page on the static
+ * DSL itself, as a person drives it in its tab: the page on the static
  * host (or ../retro-wasm-builder's `make serve`, with DSL_PC_BASE), v86
  * booting Damn Small Linux 4.11 RC2's own CD to a 1024x768 desktop. The
  * driving is v86's, shared with the other graphical PCs (`v86Desktop.ts`);
@@ -92,7 +92,7 @@ export type MenuProgram = keyof typeof MENU;
 /** Each page's taskbar strip as it was with no program open. */
 const emptyTaskbars = new WeakMap<Page, number[]>();
 
-/** The PC's page, its CD booted to the desktop (Enter skips the boot prompt). */
+/** DSL's page, its CD booted to the desktop (Enter skips the boot prompt). */
 export async function openDslPc(page: Page): Promise<Page> {
   await page.goto(DSL_PC_BASE + "index.html");
   await waitForV86(page, "rhcDsl");
@@ -418,7 +418,7 @@ export function keyOn(page: Page, chord: string) {
   return holdOn(page, chord, 80);
 }
 
-/** Text typed on the PC's keyboard, at the pace X reads it. */
+/** Text typed on DSL's keyboard, at the pace X reads it. */
 export async function typeSlowly(page: Page, text: string, gapMs = 60) {
   for (const char of text) {
     await page.evaluate(

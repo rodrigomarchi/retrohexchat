@@ -453,16 +453,15 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         id: "cmd-reactos",
         title: "/reactos",
         category: dgettext("help", "Chat & Messaging"),
-        keywords: ["reactos", dgettext("help", "retro PC"), "windows"],
+        keywords: ["reactos", dgettext("help", "retro computer"), "windows"],
         icon: :icon_reactos,
-        description:
-          dgettext("help", "Open the ReactOS PC, a free Windows-like system in your browser.")
+        description: dgettext("help", "Open ReactOS, a free Windows-like system in your browser.")
       },
       %{
         id: "cmd-atarist",
         title: "/atarist",
         category: dgettext("help", "Chat & Messaging"),
-        keywords: ["atarist", "atari", "atari st", "emutos", dgettext("help", "retro PC")],
+        keywords: ["atarist", "atari", "atari st", "emutos", dgettext("help", "retro computer")],
         icon: :icon_atarist,
         description:
           dgettext("help", "Open the Atari ST, with free games and demos, in your browser.")
@@ -471,16 +470,19 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         id: "cmd-dsl",
         title: "/dsl",
         category: dgettext("help", "Chat & Messaging"),
-        keywords: ["dsl", "damn small linux", "linux", dgettext("help", "retro PC")],
+        keywords: ["dsl", "damn small linux", "linux", dgettext("help", "retro computer")],
         icon: :icon_dsl,
         description:
-          dgettext("help", "Open the DSL PC, a whole Linux desktop from 2008, in your browser.")
+          dgettext(
+            "help",
+            "Open Damn Small Linux, a whole Linux desktop from 2008, in your browser."
+          )
       },
       %{
         id: "cmd-pdp11",
         title: "/pdp11",
         category: dgettext("help", "Chat & Messaging"),
-        keywords: ["pdp11", "pdp-11", "unix", "bsd", dgettext("help", "retro PC")],
+        keywords: ["pdp11", "pdp-11", "unix", "bsd", dgettext("help", "retro computer")],
         icon: :icon_pdp11,
         description:
           dgettext("help", "Open the PDP-11, with Unix V5 and 2.11BSD, in your browser.")
@@ -489,9 +491,9 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         id: "cmd-riscos",
         title: "/riscos",
         category: dgettext("help", "Chat & Messaging"),
-        keywords: ["riscos", "risc os", "acorn", dgettext("help", "retro PC")],
+        keywords: ["riscos", "risc os", "acorn", dgettext("help", "retro computer")],
         icon: :icon_riscos,
-        description: dgettext("help", "Open the RISC OS PC, the Acorn desktop, in your browser.")
+        description: dgettext("help", "Open RISC OS, the Acorn desktop, in your browser.")
       },
       %{
         id: "cmd-kolibrios",
@@ -500,14 +502,14 @@ defmodule RetroHexChat.Chat.HelpTopics.Commands do
         keywords: [
           "kolibrios",
           "kolibri",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "floppy")
         ],
         icon: :icon_kolibrios,
         description:
           dgettext(
             "help",
-            "Open the KolibriOS PC, a whole desktop system on one floppy, in your browser."
+            "Open KolibriOS, a whole desktop system on one floppy, in your browser."
           )
       },
       %{

@@ -19,7 +19,7 @@ defmodule RetroHexChat.Commands.Handlers.Riscos do
     description:
       dgettext(
         "commands",
-        "Open the RISC OS PC: an Acorn Risc PC running RISC OS 5 in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
+        "Open RISC OS 5, the Acorn desktop, on an emulated Risc PC in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
       ),
     examples: ["/riscos"]
 

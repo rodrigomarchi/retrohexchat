@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
   @moduledoc """
-  The DSL PC's window: what DSL is, how the PC runs in the
+  The PDP-11's window: what it is, how the PDP-11 runs in the
   browser and why that is safe, the first steps on its desktop, then a tab
   per category of programs, each card opening its sheet in place — the shared
-  PC window (`PcCatalog`) with DSL's own tabs and words.
+  PC window (`PcCatalog`) with the PDP-11's own tabs and words.
 
   The programs are `RetroHexChat.Pdp11.Catalog`'s; their pictures come
   from `make pdp11.shots`.
@@ -75,17 +75,21 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("pdp11", "Open the PDP-11")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("pdp11", "Open the PC, then:")
+  def how_to_open, do: dgettext("pdp11", "Open the PDP-11, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "the PDP-11's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PDP-11 leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -132,7 +136,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on the PDP-11 as a list, category by category: each program's name,
   its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -170,7 +174,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -204,7 +208,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           </p>
         </.section>
       </div>
-      <.section icon={:icon_pdp11_games} title={dgettext("pdp11", "What is on this PC?")}>
+      <.section icon={:icon_pdp11_games} title={dgettext("pdp11", "What is on the PDP-11?")}>
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Pdp11.Catalog.categories()}
@@ -219,7 +223,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How the PDP-11 runs in the browser and why that is safe: the window's tab and the public page."
   @spec pdp11_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def pdp11_safety(assigns) do
     ~H"""
@@ -244,7 +248,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "pdp11",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about half a minute for 2.11BSD, a few seconds for Unix V5."
+            "It opens in a new tab, so the chat stays fast while it runs. It boots the system you pick, shows its boot messages and logs you in as root: about half a minute for 2.11BSD, a few seconds for Unix V5."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -274,7 +278,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           <p class="mb-retro-6 text-sm leading-relaxed">
             {dgettext(
               "pdp11",
-              "At the top of the PC's tab, the System list picks Unix V5 or 2.11BSD: the PDP-11 boots it again and logs you in as root."
+              "At the top of the PDP-11's tab, the System list picks Unix V5 or 2.11BSD: the PDP-11 boots it again and logs you in as root."
             )}
           </p>
           <p class="text-sm leading-relaxed">
@@ -313,7 +317,7 @@ defmodule RetroHexChatWeb.Components.UI.Pdp11Catalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "pdp11",
-              "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Backspace key, which sends DEL. Every sheet gives its program's own way out. If the PC gets stuck, Restart boots it again."
+              "On 2.11BSD, Ctrl+C stops most programs; on Unix V5 it is the Backspace key, which sends DEL. Every sheet gives its program's own way out. If the PDP-11 gets stuck, Restart boots it again."
             )}
           </p>
         </.section>

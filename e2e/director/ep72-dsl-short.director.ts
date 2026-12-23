@@ -53,7 +53,7 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // DSL's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -123,7 +123,7 @@ test.describe("EP72 Short Damn Small Linux on a phone", () => {
         await page.getByTestId("dsl-open-pc").tap();
         tab = await opened;
         await follow(tab);
-        // The page loads the PC and the CD begins; on a phone its prompt goes on by itself.
+        // The page loads DSL and the CD begins; on a phone its prompt goes on by itself.
         await cue("It takes a minute or so");
       });
     } finally {

@@ -8,11 +8,11 @@
  * the script (riscos.spec.ts: AC34–AC38; riscos-pc.spec.ts: AC162–AC167).
  * Scenes 1 to 4 are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then the Risc PC's own tab;
  * scene 12 is a phone held upright, a browser of its own, laid out as a
- * phone's (`mobile`: the PC's page asks for a wider layout there). Every
+ * phone's (`mobile`: the Risc PC's page asks for a wider layout there). Every
  * scene is filmable alone: each opens, off camera, what it needs — the RISC
- * OS window, or a PC freshly started from its ROM in a tab.
+ * OS window, or a Risc PC freshly started from its ROM in a tab.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
  */
@@ -81,7 +81,7 @@ test.describe("EP70 RISC OS in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The Risc PC's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -131,7 +131,7 @@ test.describe("EP70 RISC OS in your browser", () => {
   }
 
   /**
-   * The camera's drawn pointer shown or hidden in a PC's tab: RISC OS draws
+   * The camera's drawn pointer shown or hidden in a Risc PC's tab: RISC OS draws
    * its own pointer where the mouse is, and a drawn one over it would be two.
    */
   async function drawnPointer(tab: Page, shown: boolean) {
@@ -141,7 +141,7 @@ test.describe("EP70 RISC OS in your browser", () => {
     }, shown);
   }
 
-  /** Off camera: a PC freshly started from its ROM, in a tab of its own. */
+  /** Off camera: a Risc PC freshly started from its ROM, in a tab of its own. */
   async function freshPc(): Promise<Page> {
     const tab = await ctx.newPage();
     await openRiscosPc(tab);
@@ -404,7 +404,7 @@ test.describe("EP70 RISC OS in your browser", () => {
       await phoneChat.switchToTab(ROOM);
       await page.bringToFront();
 
-      // Off camera: /riscos and Open the PC, and the PC started.
+      // Off camera: /riscos and Open RISC OS, and the Risc PC started.
       const input = page.getByTestId("chat-input-field");
       await input.tap();
       await input.fill("/riscos");
@@ -451,7 +451,7 @@ test.describe("EP70 RISC OS in your browser", () => {
       await film(tab, shotFor(13), async ({ cue, focus, pace }) => {
         await pace(500);
         await focus(tab.locator(".statusbar"));
-        await cue("Restart, and the PC starts again");
+        await cue("Restart, and the Risc PC starts again");
         await focus(null);
         const restart = tab.locator("#restart");
         await drawnPointer(tab, true);

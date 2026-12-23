@@ -1,5 +1,5 @@
 /**
- * The PDP-11 PC itself, as a person drives it in its tab: the page on the
+ * The PDP-11 itself, as a person drives it in its tab: the page on the
  * static host (or ../retro-wasm-builder's `make serve`, with PDP11_PC_BASE),
  * Paul Nankervis's PDP-11/70 emulator booting Unix V5 or 2.11BSD and logging
  * in as root. There is no screen to read as pixels: the console is a
@@ -20,7 +20,7 @@ export type Pdp11System = "bsd211" | "v5";
 
 const CONSOLE = "#tty0_textarea";
 
-/** Opens the PC on a system and waits for root's # prompt. */
+/** Opens the PDP-11 on a system and waits for root's # prompt. */
 export async function openPdp11Pc(page: Page, system: Pdp11System) {
   await page.goto(`${PDP11_PC_BASE}index.html?system=${system}`);
   await page.waitForFunction(() => (window as any).rhcPdp11, null, {

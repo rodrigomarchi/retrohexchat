@@ -1,8 +1,8 @@
 defmodule RetroHexChatWeb.ChatLive.ReactosWindowTest do
   @moduledoc """
-  The ReactOS PC, from the desktop: a window that explains the PC and opens
-  it in a tab of its own — the PC never runs inside the chat's page. Opening
-  it records a boot of the ReactOS PC, which `#reactos` hears about.
+  ReactOS, from the desktop: a window that explains ReactOS and opens
+  it in a tab of its own — ReactOS never runs inside the chat's page. Opening
+  it records a boot of ReactOS, which `#reactos` hears about.
   """
   use RetroHexChatWeb.LiveViewCase, async: false
 
@@ -45,7 +45,7 @@ defmodule RetroHexChatWeb.ChatLive.ReactosWindowTest do
     assert_push_event(ctx.view, "window_command", %{action: "open", id: "reactos"})
   end
 
-  test "Open the PC is a link to /play/reactos in a new tab, and records a ReactOS boot", ctx do
+  test "Open ReactOS is a link to /play/reactos in a new tab, and records a ReactOS boot", ctx do
     view = open(ctx.view)
 
     link =
@@ -58,7 +58,7 @@ defmodule RetroHexChatWeb.ChatLive.ReactosWindowTest do
     assert reactos_boots() == before + 1
   end
 
-  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+  test "it shows ReactOS's desktop, says what runs it and links its licences and source", ctx do
     html = ctx.view |> open() |> render()
     base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
 
@@ -102,7 +102,7 @@ defmodule RetroHexChatWeb.ChatLive.ReactosWindowTest do
       assert has_element?(view, ~s([data-testid="reactos-card-solitaire"]))
     end
 
-    test "the sheet's Open the PC records a boot too", ctx do
+    test "the sheet's Open ReactOS records a boot too", ctx do
       view = open(ctx.view)
       view |> element(~s([data-testid="reactos-tab-accessories"])) |> render_click()
       view |> element(~s([data-testid="reactos-card-paint"])) |> render_click()
@@ -152,7 +152,7 @@ defmodule RetroHexChatWeb.ChatLive.ReactosWindowTest do
       render_hook(view, "open_reactos", %{})
 
       assert_push_event(view, "analytics", %{name: "signup_prompt", params: %{feature: :reactos}})
-      assert render(view) =~ "The ReactOS PC is for registered members."
+      assert render(view) =~ "ReactOS is for registered members."
       refute has_element?(view, ~s([data-testid="reactos-window"]))
     end
   end

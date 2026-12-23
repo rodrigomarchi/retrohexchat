@@ -141,11 +141,6 @@ msgstr "点击两块图案相同的空闲牌块即可移除;当一块牌上面�
 msgid "Close it"
 msgstr "关闭它"
 
-#: lib/retro_hex_chat/dsl/content/shared.ex:49
-#, elixir-autogen, elixir-format
-msgid "Close the PC's tab to switch it off."
-msgstr "关闭这台电脑的标签页即可将其关机。"
-
 #: lib/retro_hex_chat/dsl/content/system.ex:29
 #, elixir-autogen, elixir-format
 msgid "Close the window in front"
@@ -185,11 +180,6 @@ msgstr "日期和时间、键盘、背景、打印机、网络等等,每一项�
 msgid "Deal a new game"
 msgstr "发一局新牌"
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:232
-#, elixir-autogen, elixir-format
-msgid "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide the PC shows when it starts."
-msgstr "这是一个小到可以装进 Dillo 的浏览器;它会打开《DSL 入门》,也就是这台电脑启动时显示的指南。"
-
 #: lib/retro_hex_chat/dsl/content/games.ex:215
 #, elixir-autogen, elixir-format
 msgid "Drag a peg over its neighbour into an empty hole to take the neighbour away; you win when a single peg remains."
@@ -224,13 +214,6 @@ msgstr "空的列会从储备中重新补满。"
 #, elixir-autogen, elixir-format
 msgid "Every game can be won: the numbers at the bottom left count the tiles left and the pairs you can take."
 msgstr "每一局都能赢:左下角的数字会显示剩余的牌块数,以及你可以消除的配对数。"
-
-#: lib/retro_hex_chat/dsl/content/apps.ex:110
-#: lib/retro_hex_chat/dsl/content/apps.ex:128
-#: lib/retro_hex_chat/dsl/content/apps.ex:151
-#, elixir-autogen, elixir-format
-msgid "Files saved on the PC are lost when it is closed."
-msgstr "保存在这台电脑上的文件会在它关闭时丢失。"
 
 #: lib/retro_hex_chat/dsl/content/games.ex:200
 #, elixir-autogen, elixir-format
@@ -387,11 +370,6 @@ msgstr "共有九种牌局:方形的从易到难,另有两种三角形的。"
 msgid "No card may go on a king."
 msgstr "任何牌都不能放在 K 上。"
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:36
-#, elixir-autogen, elixir-format
-msgid "Nothing is saved when the PC is closed: a picture lives only while it runs."
-msgstr "关闭这台电脑后不会保存任何内容:图片只在程序运行期间存在。"
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:185
 #, elixir-autogen, elixir-format
 msgid "One of the small programs DSL wrote for itself, in Lua."
@@ -477,11 +455,6 @@ msgstr "不保存直接退出"
 msgid "Score the guess"
 msgstr "给这次猜测评分"
 
-#: lib/retro_hex_chat/dsl/content/system.ex:95
-#, elixir-autogen, elixir-format
-msgid "Settings are lost when the PC is closed: it starts afresh every time."
-msgstr "关闭这台电脑后设置会丢失:每次启动都是全新的状态。"
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:80
 #, elixir-autogen, elixir-format
 msgid "Siag stands for Scheme In A Grid: its formulas can be small programs."
@@ -539,16 +512,6 @@ msgstr "当某个牌堆顶上的牌比弃牌行上的牌大一点或小一点时
 #, elixir-autogen, elixir-format
 msgid "The DSL button at the bottom left opens the menu with every program."
 msgstr "左下角的 DSL 按钮会打开包含所有程序的菜单。"
-
-#: lib/retro_hex_chat/dsl/content/apps.ex:236
-#, elixir-autogen, elixir-format
-msgid "The PC has no internet connection, so Dillo shows only the pages on the CD."
-msgstr "这台电脑没有连接互联网,所以 Dillo 只显示光盘上的页面。"
-
-#: lib/retro_hex_chat/dsl/content/system.ex:32
-#, elixir-autogen, elixir-format
-msgid "The PC starts here after its boot prompt; Enter skips the wait."
-msgstr "这台电脑在启动提示之后从这里开始;按回车可跳过等待。"
 
 #: lib/retro_hex_chat/dsl/content/apps.ex:137
 #, elixir-autogen, elixir-format
@@ -756,11 +719,6 @@ msgstr "为某一天添加事件"
 msgid "Equals, as does Enter on the number pad"
 msgstr "等号;小键盘上的回车键同样如此"
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:194
-#, elixir-autogen, elixir-format
-msgid "Events are lost when the PC is closed."
-msgstr "关闭 PC 后,事件会丢失。"
-
 #: lib/retro_hex_chat/dsl/content/apps.ex:217
 #, elixir-autogen, elixir-format
 msgid "For sound, first type %{command} in a terminal and press Enter: then X plays the test tone."
@@ -791,11 +749,6 @@ msgstr "以页面形式查看当月"
 msgid "The DRG button switches between degrees, radians and grads."
 msgstr "DRG 按钮可在角度、弧度和百分度之间切换。"
 
-#: lib/retro_hex_chat/dsl/content/apps.ex:207
-#, elixir-autogen, elixir-format
-msgid "The PC has no music of its own, but its playlist holds a test tone."
-msgstr "PC 本身没有音乐,但它的播放列表里有一段测试音。"
-
 #: lib/retro_hex_chat/dsl/content/system.ex:78
 #, elixir-autogen, elixir-format
 msgid "The buttons in the middle copy or move the files picked in one panel to the folder shown in the other."
@@ -805,3 +758,50 @@ msgstr "中间的按钮会把在一个面板中选中的文件复制或移动到
 #, elixir-autogen, elixir-format
 msgid "The previous or next month"
 msgstr "上一个月或下一个月"
+
+#: lib/retro_hex_chat/dsl/content/shared.ex:49
+#, elixir-autogen, elixir-format
+msgid "Close the tab to switch DSL off."
+msgstr "关闭标签页即可关闭 DSL。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:236
+#, elixir-autogen, elixir-format
+msgid "DSL has no internet connection here, so Dillo shows only the pages on the CD."
+msgstr "DSL 在这里没有互联网连接,所以 Dillo 只显示光盘上的页面。"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:32
+#, elixir-autogen, elixir-format
+msgid "DSL starts here after its boot prompt; Enter skips the wait."
+msgstr "DSL 在启动提示后从这里开始;按 Enter 可跳过等待。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:232
+#, elixir-autogen, elixir-format
+msgid "Dillo is a browser small enough to fit on DSL; it opens Getting Started with DSL, the guide it shows when it starts."
+msgstr "Dillo 是一款小巧得可以装进 DSL 的浏览器;它会打开 DSL 中的“入门指南”,也就是它启动时显示的指南。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:194
+#, elixir-autogen, elixir-format
+msgid "Events are lost when DSL is closed."
+msgstr "DSL 关闭后,事件会丢失。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:110
+#: lib/retro_hex_chat/dsl/content/apps.ex:128
+#: lib/retro_hex_chat/dsl/content/apps.ex:151
+#, elixir-autogen, elixir-format
+msgid "Files saved here are lost when DSL is closed."
+msgstr "保存在这里的文件会在 DSL 关闭后丢失。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:36
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved when DSL is closed: a picture lives only while it runs."
+msgstr "DSL 关闭后不会保存任何内容:图片只在它运行期间存在。"
+
+#: lib/retro_hex_chat/dsl/content/system.ex:95
+#, elixir-autogen, elixir-format
+msgid "Settings are lost when DSL is closed: it starts afresh every time."
+msgstr "DSL 关闭后设置会丢失:每次启动都是全新的状态。"
+
+#: lib/retro_hex_chat/dsl/content/apps.ex:207
+#, elixir-autogen, elixir-format
+msgid "The CD has no music on it, but the playlist holds a test tone."
+msgstr "光盘上没有音乐,但播放列表里有一段测试音。"

@@ -95,16 +95,16 @@ defmodule RetroHexChat.Pcs.DigestTest do
     assert lines("#dos") == ["Yesterday, the DOS PC was switched on once by 1 player."]
 
     assert lines("#reactos") == [
-             "Yesterday, the ReactOS PC was switched on 2 times by 2 players."
+             "Yesterday, ReactOS was opened 2 times by 2 players."
            ]
 
     assert lines("#kolibrios") == [
-             "Yesterday, the KolibriOS PC was switched on once by 1 player."
+             "Yesterday, KolibriOS was opened once by 1 player."
            ]
 
-    assert lines("#riscos") == ["Yesterday, the RISC OS PC was switched on once by 1 player."]
+    assert lines("#riscos") == ["Yesterday, RISC OS was opened once by 1 player."]
     assert lines("#atarist") == ["Yesterday, the Atari ST was switched on once by 1 player."]
-    assert lines("#dsl") == ["Yesterday, the DSL PC was switched on once by 1 player."]
+    assert lines("#dsl") == ["Yesterday, Damn Small Linux was opened once by 1 player."]
     assert lines("#pdp11") == ["Yesterday, the PDP-11 was switched on once by 1 player."]
   end
 

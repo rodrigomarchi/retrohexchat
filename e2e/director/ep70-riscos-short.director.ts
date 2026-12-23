@@ -3,7 +3,7 @@
  *
  * Films the Short's scenes for the YouTube channel on a phone held upright
  * (DIRECTOR_FRAME=phone), laid out as a phone's browser lays a page out
- * (`mobile`: the PC's page asks for a layout wide enough for its screen). Not
+ * (`mobile`: the Risc PC's page asks for a layout wide enough for its screen). Not
  * a test: nothing here guards a behaviour. The script lives in
  * `retro_hex_chat_videos/episodes/70-riscos-short/script.md`; every beat is a
  * flow a spec already proves (riscos.spec.ts: AC37; riscos-pc.spec.ts:
@@ -57,7 +57,7 @@ test.describe("EP70 Short RISC OS on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The Risc PC's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)

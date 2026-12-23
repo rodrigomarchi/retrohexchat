@@ -1,7 +1,7 @@
 /**
- * The pictures of the RISC OS PC's catalogue: every program on the PC, as
+ * The pictures of the Risc PC's catalogue: every program on the Risc PC, as
  * retro-wasm-builder's photo pass saw it open (`scripts/riscos_shots.mjs`,
- * the PC's screen alone at 800x600).
+ * the Risc PC's screen alone at 800x600).
  *
  *   make riscos.shots
  *

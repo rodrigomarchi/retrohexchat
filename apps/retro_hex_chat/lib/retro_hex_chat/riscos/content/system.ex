@@ -1,6 +1,6 @@
 # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
 defmodule RetroHexChat.Riscos.Content.System do
-  @moduledoc "The RISC OS PC's filer, settings and system tools, as the catalogue (`RetroHexChat.Riscos.Catalog`) shows them."
+  @moduledoc "The Risc PC's filer, settings and system tools, as the catalogue (`RetroHexChat.Riscos.Catalog`) shows them."
   # ex_dna:disable-for-next-line a category's own texts: literal gettext data, one module per category
   use Gettext, backend: RetroHexChat.Gettext
 
@@ -14,7 +14,7 @@ defmodule RetroHexChat.Riscos.Content.System do
         id: "filer",
         command: "Filer_OpenDir HostFS:$",
         name: "Filer",
-        tagline: dgettext("riscos", "Browse the PC's disc"),
+        tagline: dgettext("riscos", "Browse the disc"),
         about: [
           dgettext(
             "riscos",
@@ -41,7 +41,7 @@ defmodule RetroHexChat.Riscos.Content.System do
         id: "configure",
         command: "Filer_Run BootResources:Configure",
         name: "Configure",
-        tagline: dgettext("riscos", "The PC's settings"),
+        tagline: dgettext("riscos", "The computer's settings"),
         about: [
           dgettext(
             "riscos",

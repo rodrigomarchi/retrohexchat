@@ -47,7 +47,7 @@ test.describe("EP73 Short The PDP-11 on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The PDP-11's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)

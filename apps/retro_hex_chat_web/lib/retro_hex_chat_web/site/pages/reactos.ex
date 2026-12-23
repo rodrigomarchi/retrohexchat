@@ -1,10 +1,10 @@
 # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Reactos do
   @moduledoc """
-  The public page of the ReactOS PC, the desktop's PC that runs ReactOS — a
+  The public page of ReactOS, running on the desktop — a
   free system made to run Windows programs — in the browser: the page a search
   for "ReactOS online" or "ReactOS in the browser" should land on. Its window
-  is the PC's own (`ChatLive.Components.ReactosWindow`), built by
+  is ReactOS's own (`ChatLive.Components.ReactosWindow`), built by
   `Site.Pages.ProgramPage`; this says only what is ReactOS's.
   """
   use RetroHexChatWeb.Site.Page
@@ -26,9 +26,9 @@ defmodule RetroHexChatWeb.Site.Pages.Reactos do
         description:
           dgettext(
             "landing",
-            "Use ReactOS online for free: a PC running ReactOS, a free system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
+            "Use ReactOS online for free: a system for Windows programs, in your browser, with Solitaire, Paint, WordPad and screen savers."
           ),
-        title: dgettext("landing", "ReactOS online: a free Windows-like PC in your browser"),
+        title: dgettext("landing", "ReactOS online: a free Windows-like system in your browser"),
         alt: dgettext("landing", "The ReactOS window on the chat's desktop")
       },
       ctx

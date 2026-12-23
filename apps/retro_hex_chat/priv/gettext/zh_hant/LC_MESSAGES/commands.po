@@ -3715,35 +3715,10 @@ msgstr "打開 DOS 提示, 一個在您的瀏覽器中運行 FreeDOS 的 PC 。"
 msgid "Open the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages. Nothing is saved when it is switched off."
 msgstr "打開 DOS 提示:一個將 FreeDOS 放在瀏覽器中的PC, 帶有 DOS 程序, 遊戲和編程語言. 關機時什麼也救不了"
 
-#: lib/retro_hex_chat/commands/handlers/reactos.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open ReactOS, a PC running a free Windows-like system in your browser."
-msgstr "開啟 ReactOS,一台在瀏覽器中執行免費類 Windows 系統的 PC。"
-
-#: lib/retro_hex_chat/commands/handlers/reactos.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
-msgstr "開啟 ReactOS 這台 PC:這是一套專為執行 Windows 程式而打造的免費系統,會在瀏覽器中直接進入桌面,內含遊戲、附屬應用程式與螢幕保護程式。關機後不會儲存任何內容。"
-
-#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open KolibriOS, a PC whose whole system fits on one floppy, in your browser."
-msgstr "在瀏覽器中開啟 KolibriOS,一台整個系統只需一片軟碟的電腦。"
-
-#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the KolibriOS PC: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
-msgstr "開啟 KolibriOS 電腦:一套小巧的免費系統,附桌面、遊戲、展示和附屬應用程式,在瀏覽器中從單一軟碟開機。關機後不會儲存任何內容。"
-
 #: lib/retro_hex_chat/commands/handlers/riscos.ex:15
 #, elixir-autogen, elixir-format
 msgid "Open RISC OS, the Acorn desktop of the 1990s, in your browser."
 msgstr "在瀏覽器中開啟 RISC OS,這個 Acorn 的 1990 年代桌面。"
-
-#: lib/retro_hex_chat/commands/handlers/riscos.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the RISC OS PC: an Acorn Risc PC running RISC OS 5 in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
-msgstr "開啟 RISC OS 電腦:一台在你的瀏覽器中執行 RISC OS 5 的 Acorn Risc PC,內含 Draw、Paint、Edit、Maestro 及其遊戲。關機後不會儲存任何內容。"
 
 #: lib/retro_hex_chat/commands/handlers/atarist.ex:15
 #, elixir-autogen, elixir-format
@@ -3755,16 +3730,6 @@ msgstr "在瀏覽器中開啟 Atari ST,內含免費遊戲和展示程式。"
 msgid "Open the Atari ST: the computer of 1985, running the free EmuTOS in your browser, with free games and demos, each on its own floppy. Nothing is saved when it is switched off."
 msgstr "開啟 Atari ST:這是 1985 年的電腦,在瀏覽器中執行免費的 EmuTOS,內含免費遊戲和展示程式,各自存放在獨立的磁碟片上。關機後不會儲存任何內容。"
 
-#: lib/retro_hex_chat/commands/handlers/dsl.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open the DSL PC, a whole Linux desktop from 2008, in your browser."
-msgstr "在瀏覽器中開啟 DSL PC,這是一台 2008 年的完整 Linux 桌面。"
-
-#: lib/retro_hex_chat/commands/handlers/dsl.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the DSL PC: Damn Small Linux, a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
-msgstr "開啟 DSL PC:Damn Small Linux,一個僅 50 MB 的完整 Linux 桌面,在你的瀏覽器中執行,內建紙牌遊戲、辦公室程式和終端機。關機後不會儲存任何內容。"
-
 #: lib/retro_hex_chat/commands/handlers/pdp11.ex:15
 #, elixir-autogen, elixir-format
 msgid "Open the PDP-11, with Unix V5 and 2.11BSD, in your browser."
@@ -3774,3 +3739,38 @@ msgstr "在你的瀏覽器中開啟 PDP-11,內含 Unix V5 與 2.11BSD。"
 #, elixir-autogen, elixir-format
 msgid "Open the PDP-11: the DEC minicomputer Unix grew up on, running Unix V5 from 1974 or 2.11BSD, with their games and tools, in your browser. Nothing is saved when it is switched off."
 msgstr "在你的瀏覽器中開啟 PDP-11:Unix 成長所依附的 DEC 迷你電腦,執行 1974 年的 Unix V5 或 2.11BSD,並附有它們的遊戲與工具。關機後不會儲存任何內容。"
+
+#: lib/retro_hex_chat/commands/handlers/dsl.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open Damn Small Linux, DSL for short: a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
+msgstr "開啟 Damn Small Linux,簡稱 DSL:一個僅 50 MB 的完整 Linux 桌面,直接在瀏覽器中執行,內建紙牌遊戲、辦公室程式和終端機。關機後不會儲存任何內容。"
+
+#: lib/retro_hex_chat/commands/handlers/dsl.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open Damn Small Linux, a whole Linux desktop from 2008, in your browser."
+msgstr "開啟 Damn Small Linux,一個 2008 年的完整 Linux 桌面,直接在瀏覽器中執行。"
+
+#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open KolibriOS, a whole system that fits on one floppy, in your browser."
+msgstr "開啟 KolibriOS,一個小到一張磁碟片就裝得下的完整系統,直接在瀏覽器中執行。"
+
+#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open KolibriOS: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
+msgstr "開啟 KolibriOS:一個小巧的免費系統,內含桌面、遊戲、展示和附屬應用程式,從單張磁碟片開機,直接在瀏覽器中執行。關機後不會儲存任何內容。"
+
+#: lib/retro_hex_chat/commands/handlers/riscos.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open RISC OS 5, the Acorn desktop, on an emulated Risc PC in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
+msgstr "開啟 RISC OS 5,即 Acorn 桌面,在瀏覽器中的 Risc PC 模擬器上執行,內含 Draw、Paint、Edit、Maestro 和多款遊戲。關機後不會儲存任何內容。"
+
+#: lib/retro_hex_chat/commands/handlers/reactos.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open ReactOS, a free Windows-like system in your browser."
+msgstr "開啟 ReactOS,一個在瀏覽器中執行、類似 Windows 的免費系統。"
+
+#: lib/retro_hex_chat/commands/handlers/reactos.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open ReactOS: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
+msgstr "開啟 ReactOS:一個專為執行 Windows 程式而打造的免費系統,在瀏覽器中直接進入桌面,內含遊戲、附屬應用程式和螢幕保護程式。關機後不會儲存任何內容。"

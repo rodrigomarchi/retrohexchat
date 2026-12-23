@@ -1,9 +1,9 @@
 defmodule RetroHexChatWeb.ChatLive.Components.Pdp11Window do
   @moduledoc """
-  Island for the PDP-11 PC's window (`Components.UI.Pdp11Catalog`): what
-  PDP-11 is, how the PC runs and why it is safe, the first steps on its
+  Island for the PDP-11's window (`Components.UI.Pdp11Catalog`): what
+  PDP-11 is, how the PDP-11 runs and why it is safe, the first steps on its
   desktop, and a tab per category of programs whose cards open a sheet in
-  place. Its state and Open the PC are every PC window's (`PcWindow`).
+  place. Its state and Open the PDP-11 are every PC window's (`PcWindow`).
   """
   import RetroHexChatWeb.Components.UI.Pdp11Catalog, only: [pdp11_catalog: 1]
 

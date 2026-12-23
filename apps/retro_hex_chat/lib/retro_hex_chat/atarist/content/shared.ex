@@ -1,7 +1,7 @@
 defmodule RetroHexChat.Atarist.Content.Shared do
   @moduledoc """
   The words every program of the Atari ST shares in its sheet: every program
-  is a floppy of its own, picked in the PC's toolbar, and leaving it is
+  is a floppy of its own, picked in the Atari ST's toolbar, and leaving it is
   picking another.
   """
   use Gettext, backend: RetroHexChat.Gettext
@@ -12,7 +12,7 @@ defmodule RetroHexChat.Atarist.Content.Shared do
     do:
       dgettext(
         "atarist",
-        "Pick %{name} in the Disk list at the top of the PC's tab: the ST starts afresh with it.",
+        "Pick %{name} in the Disk list at the top of the Atari ST's tab: the ST starts afresh with it.",
         name: name
       )
 
@@ -22,7 +22,7 @@ defmodule RetroHexChat.Atarist.Content.Shared do
     do:
       dgettext(
         "atarist",
-        "Pick No disk in the Disk list at the top of the PC's tab: the ST starts at its desktop."
+        "Pick No disk in the Disk list at the top of the Atari ST's tab: the ST starts at its desktop."
       )
 
   @doc "How to leave a program: pick another disk, or restart."

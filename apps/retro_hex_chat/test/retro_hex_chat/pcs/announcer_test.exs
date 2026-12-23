@@ -61,7 +61,7 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
     {:ok, boot} = Pcs.boot(:reactos, ana.id)
 
     assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
-    assert lines_in("#reactos") == ["ana switched on the ReactOS PC"]
+    assert lines_in("#reactos") == ["ana opened ReactOS"]
     assert lines_in_dos() == []
   end
 
@@ -70,7 +70,7 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
     {:ok, boot} = Pcs.boot(:kolibrios, ana.id)
 
     assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
-    assert lines_in("#kolibrios") == ["ana switched on the KolibriOS PC"]
+    assert lines_in("#kolibrios") == ["ana opened KolibriOS"]
     assert lines_in_dos() == []
   end
 
@@ -79,7 +79,7 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
     {:ok, boot} = Pcs.boot(:riscos, ana.id)
 
     assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
-    assert lines_in("#riscos") == ["ana switched on the RISC OS PC"]
+    assert lines_in("#riscos") == ["ana opened RISC OS"]
     assert lines_in_dos() == []
   end
 
@@ -97,7 +97,7 @@ defmodule RetroHexChat.Pcs.AnnouncerTest do
     {:ok, boot} = Pcs.boot(:dsl, ana.id)
 
     assert :ok = perform_job(PcAnnounceWorker, %{"boot_id" => boot.id})
-    assert lines_in("#dsl") == ["ana switched on the DSL PC"]
+    assert lines_in("#dsl") == ["ana opened Damn Small Linux"]
     assert lines_in_dos() == []
   end
 

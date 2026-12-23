@@ -1,8 +1,8 @@
 defmodule RetroHexChatWeb.ChatLive.DslWindowTest do
   @moduledoc """
-  The Atari ST PC, from the desktop: a window that explains the PC and opens
-  it in a tab of its own — the PC never runs inside the chat's page. Opening
-  it records a boot of the Atari ST PC, which `#dsl` hears about.
+  DSL, from the desktop: a window that explains DSL and opens
+  it in a tab of its own — DSL never runs inside the chat's page. Opening
+  it records a boot of DSL, which `#dsl` hears about.
   """
   use RetroHexChatWeb.LiveViewCase, async: false
 
@@ -45,7 +45,7 @@ defmodule RetroHexChatWeb.ChatLive.DslWindowTest do
     assert_push_event(ctx.view, "window_command", %{action: "open", id: "dsl"})
   end
 
-  test "Open the PC is a link to /play/dsl in a new tab, and records a DSL boot",
+  test "Open Damn Small Linux is a link to /play/dsl in a new tab, and records a DSL boot",
        ctx do
     view = open(ctx.view)
 
@@ -59,7 +59,7 @@ defmodule RetroHexChatWeb.ChatLive.DslWindowTest do
     assert dsl_boots() == before + 1
   end
 
-  test "it shows the PC's desktop, says what runs it and links its licences and source", ctx do
+  test "it shows DSL's desktop, says what runs it and links its licences and source", ctx do
     html = ctx.view |> open() |> render()
     base = Application.fetch_env!(:retro_hex_chat, :arcade_base_url)
 
@@ -103,7 +103,7 @@ defmodule RetroHexChatWeb.ChatLive.DslWindowTest do
       assert has_element?(view, ~s([data-testid="dsl-card-minesweeper"]))
     end
 
-    test "the sheet's Open the PC records a boot too", ctx do
+    test "the sheet's Open Damn Small Linux records a boot too", ctx do
       view = open(ctx.view)
       view |> element(~s([data-testid="dsl-tab-apps"])) |> render_click()
       view |> element(~s([data-testid="dsl-card-mtpaint"])) |> render_click()
@@ -157,7 +157,7 @@ defmodule RetroHexChatWeb.ChatLive.DslWindowTest do
         params: %{feature: :dsl}
       })
 
-      assert render(view) =~ "The DSL PC is for registered members."
+      assert render(view) =~ "Damn Small Linux is for registered members."
       refute has_element?(view, ~s([data-testid="dsl-window"]))
     end
   end

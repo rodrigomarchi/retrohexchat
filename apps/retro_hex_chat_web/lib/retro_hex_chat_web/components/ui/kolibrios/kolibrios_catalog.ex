@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
   @moduledoc """
-  The KolibriOS PC's window: what KolibriOS is, how the PC runs in the
+  KolibriOS's window: what KolibriOS is, how KolibriOS runs in the
   browser and why that is safe, the first steps on its desktop, then a tab
   per category of programs, each card opening its sheet in place — the shared
   PC window (`PcCatalog`) with KolibriOS's own tabs and words.
@@ -76,7 +76,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           "landing",
           "Draw in Animage, write in TinyPad, keep accounts in its spreadsheet, play an MP3 with sound, or work out sums on the calculator."
         ),
-      alt: dgettext("landing", "Accessories open on the KolibriOS PC")
+      alt: dgettext("landing", "Accessories open on the KolibriOS desktop")
     }
 
   def category_feature(:demos),
@@ -87,7 +87,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           "landing",
           "Plasma, fireworks, a ray tracer and spinning 3D gears: the small graphics programs the demoscene loved, running on the emulated PC."
         ),
-      alt: dgettext("landing", "Demos running on the KolibriOS PC")
+      alt: dgettext("landing", "Demos running on KolibriOS")
     }
 
   def category_feature(:games),
@@ -98,23 +98,27 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           "landing",
           "Tetris, Snake, FreeCell, Minesweeper, Pong, Xonix, tanks and puzzles, each a few kilobytes of assembly or C."
         ),
-      alt: dgettext("landing", "Games open on the KolibriOS PC's desktop")
+      alt: dgettext("landing", "Games open on the KolibriOS desktop")
     }
 
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("kolibrios", "Open KolibriOS")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("kolibrios", "Open the PC, then in KolibriOS:")
+  def how_to_open, do: dgettext("kolibrios", "Open KolibriOS, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "KolibriOS's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open KolibriOS leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -161,7 +165,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on KolibriOS as a list, category by category: each program's name,
   its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -191,7 +195,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
       >
         {dgettext(
           "landing",
-          "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, in a tab of your browser, opened from the chat's desktop."
+          "KolibriOS, a tiny free operating system written in assembly language, boots in a tab of your browser, opened from the chat's desktop."
         )}
         {dgettext(
           "landing",
@@ -199,7 +203,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -233,7 +237,10 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           </p>
         </.section>
       </div>
-      <.section icon={:icon_kolibrios_games} title={dgettext("kolibrios", "What is on this PC?")}>
+      <.section
+        icon={:icon_kolibrios_games}
+        title={dgettext("kolibrios", "What comes with KolibriOS?")}
+      >
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Kolibrios.Catalog.categories()}
@@ -248,7 +255,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How KolibriOS runs in the browser and why that is safe: the window's tab and the public page."
   @spec kolibrios_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def kolibrios_safety(assigns) do
     ~H"""
@@ -257,7 +264,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "kolibrios",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all."
+            "It opens in a new tab, so the chat stays fast while it runs. It boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -302,16 +309,16 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
             <li>
               {dgettext(
                 "kolibrios",
-                "Click the PC's screen and the mouse moves its pointer; press Esc to have your mouse back."
+                "Click the screen and your mouse moves the pointer; press Esc to have your mouse back."
               )}
             </li>
             <li>
-              {dgettext("kolibrios", "The PC uses an American keyboard, whatever yours is.")}
+              {dgettext("kolibrios", "KolibriOS uses an American keyboard, whatever yours is.")}
             </li>
             <li>
               {dgettext(
                 "kolibrios",
-                "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. The PC is easiest with a mouse."
+                "On a phone, drag a finger across the screen to move the pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. It is easiest with a mouse."
               )}
             </li>
             <li>
@@ -322,7 +329,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
               <.keycap>Ctrl+Alt+Del</.keycap>
               {dgettext(
                 "kolibrios",
-                "opens the process list; it is a button at the top of the PC's tab, since the browser keeps those keys."
+                "opens the process list; it is a button at the top of KolibriOS's tab, since the browser keeps those keys."
               )}
             </li>
           </ul>
@@ -331,7 +338,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "kolibrios",
-              "Alt+F4, or the × at a window's top right, closes it. If the PC gets stuck, Restart in its tab boots it again from the floppy."
+              "Alt+F4, or the × at a window's top right, closes it. If KolibriOS gets stuck, Restart in its tab boots it again from the floppy."
             )}
           </p>
         </.section>
@@ -339,7 +346,7 @@ defmodule RetroHexChatWeb.Components.UI.KolibriosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "kolibrios",
-              "KolibriOS drives the Sound Blaster card this PC imitates: its music players play MP3 and WAV files aloud."
+              "KolibriOS drives the Sound Blaster card emulated here: its music players play MP3 and WAV files aloud."
             )}
           </p>
         </.section>

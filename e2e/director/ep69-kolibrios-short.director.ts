@@ -5,7 +5,7 @@
  * (DIRECTOR_FRAME=phone). Not a test: nothing here guards a behaviour. The
  * script lives in `retro_hex_chat_videos/episodes/69-kolibrios-short/script.md`;
  * every beat is a flow a spec already proves (kolibrios.spec.ts: AC32;
- * kolibrios-pc.spec.ts: AC160). The PC boots from its floppy on camera, then
+ * kolibrios-pc.spec.ts: AC160). KolibriOS boots from its floppy on camera, then
  * a finger drives it as a touchpad: drags move its pointer, taps click.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
@@ -56,7 +56,7 @@ test.describe("EP69 Short KolibriOS on a phone", () => {
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(4 * 60_000);
     expect(DIRECTOR_FRAME, "a Short is filmed on a phone").toBe("phone");
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // KolibriOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)

@@ -42,19 +42,19 @@ defmodule RetroHexChat.Pcs.Announcer do
     do: dgettext("arcade", "%{nickname} switched on the DOS PC", nickname: nickname)
 
   def line(:reactos, nickname),
-    do: dgettext("arcade", "%{nickname} switched on the ReactOS PC", nickname: nickname)
+    do: dgettext("arcade", "%{nickname} opened ReactOS", nickname: nickname)
 
   def line(:kolibrios, nickname),
-    do: dgettext("arcade", "%{nickname} switched on the KolibriOS PC", nickname: nickname)
+    do: dgettext("arcade", "%{nickname} opened KolibriOS", nickname: nickname)
 
   def line(:riscos, nickname),
-    do: dgettext("arcade", "%{nickname} switched on the RISC OS PC", nickname: nickname)
+    do: dgettext("arcade", "%{nickname} opened RISC OS", nickname: nickname)
 
   def line(:atarist, nickname),
     do: dgettext("arcade", "%{nickname} switched on the Atari ST", nickname: nickname)
 
   def line(:dsl, nickname),
-    do: dgettext("arcade", "%{nickname} switched on the DSL PC", nickname: nickname)
+    do: dgettext("arcade", "%{nickname} opened Damn Small Linux", nickname: nickname)
 
   def line(:pdp11, nickname),
     do: dgettext("arcade", "%{nickname} switched on the PDP-11", nickname: nickname)

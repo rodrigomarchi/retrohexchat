@@ -118,7 +118,7 @@ const pcPages = [
   { key: "kolibrios", category: "games", named: "KolibriOS" },
   { key: "riscos", category: "games", named: "RISC OS" },
   { key: "atarist", category: "games", named: "Atari ST" },
-  { key: "dsl", category: "games", named: "DSL" },
+  { key: "dsl", category: "games", named: "Damn Small Linux" },
   { key: "pdp11", category: "games", named: "PDP-11" },
 ];
 

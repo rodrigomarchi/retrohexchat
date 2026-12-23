@@ -99,7 +99,7 @@ export async function cameraContext(
     phone?: boolean;
     /**
      * The phone as a phone's browser lays a page out: its meta viewport honoured (a page
-     * may ask for a wider layout and be shown zoomed out, as the RISC OS PC's does). It
+     * may ask for a wider layout and be shown zoomed out, as the Risc PC's does). It
      * needs the viewport and scale set on the context; the frames come out the same size.
      */
     mobile?: boolean;

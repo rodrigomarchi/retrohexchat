@@ -1,5 +1,5 @@
 /**
- * The ReactOS PC itself, as a person drives it in its tab: the page on the
+ * ReactOS itself, as a person drives it in its tab: the page on the
  * static host (or ../retro-wasm-builder's `make serve`, with REACTOS_PC_BASE),
  * restored at its desktop (800x600). The driving is v86's, shared with the
  * other graphical PCs (`v86Desktop.ts`); this file knows where ReactOS keeps
@@ -45,7 +45,7 @@ export const REACTOS_PC_BASE =
   process.env.REACTOS_PC_BASE ||
   "https://static.retrohexchat.app/arcade/reactos/";
 
-/** Where things are on the PC's desktop, in its own pixels. */
+/** Where things are on ReactOS's desktop, in its own pixels. */
 export const DESKTOP = {
   start: { x: 20, y: 588 },
   myComputer: { x: 37, y: 112 },
@@ -69,14 +69,14 @@ export const DESKTOP = {
   taskManagerList: { x: 260, y: 200, w: 280, h: 200 },
 };
 
-/** The PC's page, restored at its desktop (window.rhcReactos.ready). */
+/** ReactOS's page, restored at its desktop (window.rhcReactos.ready). */
 export async function openReactosPc(page: Page): Promise<Page> {
   await page.goto(REACTOS_PC_BASE + "index.html");
   await waitForReactos(page);
   return page;
 }
 
-/** A page already on its way to the PC (a tab Open the PC opened): its desktop restored. */
+/** A page already on its way to ReactOS (a tab Open ReactOS opened): its desktop restored. */
 export async function waitForReactos(page: Page) {
   await waitForV86(page, "rhcReactos");
   // The desktop draws its icons a moment after the state is restored.

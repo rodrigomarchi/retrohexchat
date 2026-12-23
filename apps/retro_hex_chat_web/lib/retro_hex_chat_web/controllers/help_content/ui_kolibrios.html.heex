@@ -1,43 +1,43 @@
 <p>
   {dgettext(
     "help_ui",
-    "The KolibriOS PC boots KolibriOS, a tiny free operating system written in assembly language, right in your browser: its games, demos, paint program, text editor, music players and system tools, all on one floppy. Open its window from Start > Accessories > KolibriOS, the Accessories folder on the desktop, or by typing /kolibrios."
+    "KolibriOS, a tiny free operating system written in assembly language, boots right in your browser: its games, demos, paint program, text editor, music players and system tools, all on one floppy. Open its window from Start > Accessories > KolibriOS, the Accessories folder on the desktop, or by typing /kolibrios."
   )}
 </p>
-<.help_h4 icon={:icon_kolibrios}>{dgettext("help_ui", "Opening the PC")}</.help_h4>
+<.help_h4 icon={:icon_kolibrios}>{dgettext("help_ui", "The Window")}</.help_h4>
 <ul>
   <li>
     {dgettext(
       "help_ui",
-      "The window explains KolibriOS, how the PC runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
+      "The window explains KolibriOS, how it runs in your browser and why it is safe, and the first steps on its desktop; its other tabs list the programs by kind, and a click on one shows its sheet: what it is, where it is in the menu, its keys and how to close it"
     )}
   </li>
   <li>
     {dgettext(
       "help_ui",
-      "The PC boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
+      "KolibriOS boots from its floppy every time: a settings screen waits five seconds, then the desktop appears, about fifteen seconds in all"
     )}
   </li>
 </ul>
-<.help_h4 icon={:icon_kolibrios}>{dgettext("help_ui", "Open the PC")}</.help_h4>
+<.help_h4 icon={:icon_kolibrios}>{dgettext("help_ui", "Open KolibriOS")}</.help_h4>
 <p>
   {dgettext(
     "help_ui",
-    "Open the PC starts it in a browser tab of its own, so the chat stays as fast as ever."
+    "Open KolibriOS starts it in a browser tab of its own, so the chat stays as fast as ever."
   )}
 </p>
-<.help_h4 icon={:icon_tab_control}>{dgettext("help_ui", "The PC's Tab")}</.help_h4>
+<.help_h4 icon={:icon_tab_control}>{dgettext("help_ui", "Its Tab")}</.help_h4>
 <ul>
   <li>
     {dgettext(
       "help_ui",
-      "Click the screen and your mouse moves the PC's pointer; press Esc to have your mouse back"
+      "Click the screen and your mouse moves the pointer; press Esc to have your mouse back"
     )}
   </li>
   <li>
     {dgettext(
       "help_ui",
-      "The Menu button at the PC's bottom left opens the menu of its programs; Win+R opens RUN, where a program's path starts it"
+      "The Menu button at the bottom left of its screen opens the menu of its programs; Win+R opens RUN, where a program's path starts it"
     )}
   </li>
   <li>
@@ -49,14 +49,14 @@
   <li>
     {dgettext(
       "help_ui",
-      "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button opens your keyboard"
+      "On a phone, drag a finger across the screen to move the pointer, as on a laptop's touchpad; the Keyboard button opens your keyboard"
     )}
   </li>
-  <li>{dgettext("help_ui", "Full screen shows only the PC's screen; Esc leaves it")}</li>
+  <li>{dgettext("help_ui", "Full screen shows only its screen; Esc leaves it")}</li>
   <li>
     {dgettext(
       "help_ui",
-      "Restart boots the PC again from its floppy; click it twice to confirm"
+      "Restart boots it again from its floppy; click it twice to confirm"
     )}
   </li>
   <li>
@@ -71,29 +71,29 @@
   <li>
     {dgettext(
       "help_ui",
-      "Nothing is saved: what you do on the PC is lost when its tab is closed or the PC is restarted"
+      "Nothing is saved: what you do in KolibriOS is lost when its tab is closed or it is restarted"
     )}
   </li>
   <li>
     {dgettext(
       "help_ui",
-      "The PC has sound: KolibriOS drives its Sound Blaster card, and its music players play aloud"
+      "There is sound: KolibriOS drives the emulated Sound Blaster card, and its music players play aloud"
     )}
   </li>
   <li>
     {dgettext(
       "help_ui",
-      "When somebody opens the PC, the #kolibrios channel hears about it, once in a while"
+      "When somebody opens it, the #kolibrios channel hears about it, once in a while"
     )}
   </li>
   <li>
     {dgettext(
       "help_ui",
-      "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from the PC's tab"
+      "KolibriOS is free software: the floppy is the project's own, with a few files whose licence could not be shown taken off. Its licences and source are linked from the window and from its tab"
     )}
   </li>
 </ul>
-<.help_h4 icon={:icon_kolibrios_games}>{dgettext("help_ui", "What Is on the PC")}</.help_h4>
+<.help_h4 icon={:icon_kolibrios_games}>{dgettext("help_ui", "The Programs")}</.help_h4>
 <RetroHexChatWeb.Components.UI.KolibriosCatalog.kolibrios_catalog_list
   categories={RetroHexChatWeb.Kolibrios.Sheets.categories()}
   heading="h5"

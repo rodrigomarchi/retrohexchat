@@ -14,12 +14,12 @@ defmodule RetroHexChat.Commands.Handlers.Kolibrios do
     summary:
       dgettext(
         "commands",
-        "Open KolibriOS, a PC whose whole system fits on one floppy, in your browser."
+        "Open KolibriOS, a whole system that fits on one floppy, in your browser."
       ),
     description:
       dgettext(
         "commands",
-        "Open the KolibriOS PC: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
+        "Open KolibriOS: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
       ),
     examples: ["/kolibrios"]
 

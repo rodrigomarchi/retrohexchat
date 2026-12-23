@@ -8,10 +8,10 @@
  * the script (reactos.spec.ts: AC24–AC28; reactos-pc.spec.ts: AC149–AC155).
  * Scenes 1 to 4 are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then ReactOS's own tab;
  * scene 14 is a phone held upright, a browser of its own. Every scene is
  * filmable alone: each opens, off camera, what it needs — the ReactOS window,
- * or a PC freshly restored at its desktop in a tab.
+ * or ReactOS freshly restored at its desktop in a tab.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
  */
@@ -95,7 +95,7 @@ test.describe("EP68 ReactOS in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // ReactOS's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -145,7 +145,7 @@ test.describe("EP68 ReactOS in your browser", () => {
   }
 
   /**
-   * The camera's drawn pointer shown or hidden in a PC's tab: ReactOS draws
+   * The camera's drawn pointer shown or hidden in ReactOS's tab: ReactOS draws
    * its own pointer, and the drawn one, resting at the frame's edge, would
    * show there as a sliver. It is shown only to point at the page's buttons.
    */
@@ -156,7 +156,7 @@ test.describe("EP68 ReactOS in your browser", () => {
     }, shown);
   }
 
-  /** Off camera: a PC freshly restored at its desktop, in a tab of its own. */
+  /** Off camera: ReactOS freshly restored at its desktop, in a tab of its own. */
   async function freshPc(): Promise<Page> {
     const tab = await ctx.newPage();
     await openReactosPc(tab);
@@ -165,7 +165,7 @@ test.describe("EP68 ReactOS in your browser", () => {
     return tab;
   }
 
-  /** Text typed on the PC a key at a time, as a person types it. */
+  /** Text typed on ReactOS a key at a time, as a person types it. */
   async function typed(tab: Page, text: string) {
     for (const ch of text) {
       if (ch === "\n") await pressOnReactos(tab, "Enter");
@@ -268,7 +268,7 @@ test.describe("EP68 ReactOS in your browser", () => {
       await expect(
         viewer.getByTestId("reactos-page-first-steps"),
       ).toBeVisible();
-      await cue("Every program on the PC has a card");
+      await cue("Every program has a card");
       const games = viewer.getByTestId("reactos-tab-games");
       await pointAt(viewer, games);
       await games.click();
@@ -283,7 +283,7 @@ test.describe("EP68 ReactOS in your browser", () => {
     });
   });
 
-  test("06 open the PC", async () => {
+  test("06 open ReactOS", async () => {
     test.setTimeout(3 * 60_000);
     await windowOpen();
     await restCursor(viewer);
@@ -568,7 +568,7 @@ test.describe("EP68 ReactOS in your browser", () => {
           await open.tap();
           tab = await opened;
           await follow(tab);
-          await cue("It's the same PC");
+          await cue("It's the same ReactOS");
           await waitForReactos(tab);
           // The pointer is on its way to Start as the finger is explained.
           await fingerToStartOnReactos(tab);

@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
   @moduledoc """
-  The RISC OS PC's window: what RISC OS is, how the PC runs in the browser
+  The Risc PC's window: what RISC OS is, how the Risc PC runs in the browser
   and why that is safe, the first steps on its desktop, then a tab per
   category of programs, each card opening its sheet in place — the shared PC
   window (`PcCatalog`) with RISC OS's own tabs and words.
@@ -60,7 +60,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           "landing",
           "Draw shapes and maps in Draw, paint in Paint, write music in Maestro and notes in Edit."
         ),
-      alt: dgettext("landing", "Draw and Maestro open on the RISC OS PC")
+      alt: dgettext("landing", "Draw and Maestro open on RISC OS")
     }
 
   def category_feature(:games),
@@ -71,23 +71,27 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           "landing",
           "Meteors, MineHunt, Patience, Blocks and the sliding puzzle: the games that came on the Acorn disc."
         ),
-      alt: dgettext("landing", "Games open on the RISC OS PC")
+      alt: dgettext("landing", "Games open on RISC OS")
     }
 
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("riscos", "Open RISC OS")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("riscos", "Open the PC, then in RISC OS:")
+  def how_to_open, do: dgettext("riscos", "Open RISC OS, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "the Risc PC's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open RISC OS leads"
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -134,7 +138,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on the Risc PC as a list, category by category: each program's name,
   its line and its command. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -164,7 +168,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
       >
         {dgettext(
           "landing",
-          "The RISC OS PC runs RISC OS 5, the operating system of the Acorn computers, on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
+          "RISC OS 5, the operating system of the Acorn computers, runs on an emulated Risc PC in a tab of your browser, opened from the chat's desktop."
         )}
         {dgettext(
           "landing",
@@ -172,7 +176,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -201,12 +205,12 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "riscos",
-              "RISC OS 5 is open source and still made today by RISC OS Open; this PC imitates the Acorn Risc PC of 1994."
+              "RISC OS 5 is open source and still made today by RISC OS Open; it runs here on an emulated Acorn Risc PC, the computer of 1994."
             )}
           </p>
         </.section>
       </div>
-      <.section icon={:icon_riscos_games} title={dgettext("riscos", "What is on this PC?")}>
+      <.section icon={:icon_riscos_games} title={dgettext("riscos", "What comes with RISC OS?")}>
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Riscos.Catalog.categories()}
@@ -221,7 +225,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How the Risc PC runs in the browser and why that is safe: the window's tab and the public page."
   @spec riscos_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def riscos_safety(assigns) do
     ~H"""
@@ -246,7 +250,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "riscos",
-            "The PC opens in a new tab, so the chat stays fast while it runs. The first time, the tab reloads itself once, then RISC OS starts from its ROM and its disc."
+            "It opens in a new tab, so the chat stays fast while it runs. The first time, the tab reloads itself once, then RISC OS starts from its ROM and its disc."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -276,7 +280,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           <p class="mb-retro-6 text-sm leading-relaxed">
             {dgettext(
               "riscos",
-              "The strip along the bottom is the icon bar. Click HostFS to open the PC's disc, and Apps for the programs built into RISC OS; double-click a program, whose name starts with !, to start it."
+              "The strip along the bottom is the icon bar. Click HostFS to open the disc, and Apps for the programs built into RISC OS; double-click a program, whose name starts with !, to start it."
             )}
           </p>
           <p class="text-sm leading-relaxed">
@@ -295,7 +299,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
               )}
             </li>
             <li>
-              {dgettext("riscos", "The PC uses an American keyboard, whatever yours is.")}
+              {dgettext("riscos", "The Risc PC uses an American keyboard, whatever yours is.")}
             </li>
             <li>
               <.keycap>F12</.keycap>
@@ -310,7 +314,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "riscos",
-              "A window's close button is at its top left. A program keeps running on the icon bar: open its menu there and choose Quit. If the PC gets stuck, Restart in its tab starts it again."
+              "A window's close button is at its top left. A program keeps running on the icon bar: open its menu there and choose Quit. If the Risc PC gets stuck, Restart in its tab starts it again."
             )}
           </p>
         </.section>
@@ -318,7 +322,7 @@ defmodule RetroHexChatWeb.Components.UI.RiscosCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "riscos",
-              "On a phone the PC's whole screen fits: tap to click, tap twice to open, drag to move a window, and hold a finger still to open a menu, as the middle button does. It is easiest with a mouse."
+              "On a phone the whole screen fits: tap to click, tap twice to open, drag to move a window, and hold a finger still to open a menu, as the middle button does. It is easiest with a mouse."
             )}
           </p>
         </.section>

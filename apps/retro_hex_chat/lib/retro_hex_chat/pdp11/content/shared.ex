@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Pdp11.Content.Shared do
   @moduledoc """
-  The words every program of the PDP-11 PC shares in its sheet: how a
+  The words every program of the PDP-11 shares in its sheet: how a
   command is typed, the keys that end a program, and the licences of the
   two systems.
   """
@@ -12,7 +12,7 @@ defmodule RetroHexChat.Pdp11.Content.Shared do
     do:
       dgettext(
         "pdp11",
-        "Pick the system in the System list at the top of the PC's tab, then type the command at the # prompt and press Enter."
+        "Pick the system in the System list at the top of the tab, then type the command at the # prompt and press Enter."
       )
 
   @doc "A program stopped with Ctrl+C, Unix's interrupt."

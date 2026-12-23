@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC29 [done] KolibriOS opens from Start > Accessories, from /kolibrios, from the Accessories folder on the desktop and from a link (?open=kolibrios), with the PC's desktop and Open the PC in view
- * @flow AC30 [done] Open the PC opens the KolibriOS PC on the static host in a tab of its own (through /play/kolibrios); the PC never runs in the chat's page
+ * @flow AC29 [done] KolibriOS opens from Start > Accessories, from /kolibrios, from the Accessories folder on the desktop and from a link (?open=kolibrios), with KolibriOS's desktop and Open KolibriOS in view
+ * @flow AC30 [done] Open KolibriOS opens KolibriOS on the static host in a tab of its own (through /play/kolibrios); KolibriOS never runs in the chat's page
  * @flow AC31 [done] A visitor who picks Start > Accessories > KolibriOS is asked to register
- * @flow AC32 [done] On a phone the KolibriOS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=kolibrios) leaves it in front of the chat
+ * @flow AC32 [done] On a phone the KolibriOS window and Open KolibriOS are in view, with no sideways scroll; a link that opens it (?open=kolibrios) leaves it in front of the chat
  * @flow AC33 [done] KolibriOS explains itself in tabs (KolibriOS, How it works, First steps) and lists its programs by category (Games, Demos, Accessories, System) as cards with pictures; a card opens the program's sheet in the same tab (where it is in the menu, its RUN path, how to close it) and Back returns to the cards; the same on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -71,7 +71,7 @@ test("KolibriOS opens from everywhere it is listed (AC29)", async ({
   }
 });
 
-test("Open the PC opens KolibriOS on the static host, in a tab of its own (AC30)", async ({
+test("Open KolibriOS opens KolibriOS on the static host, in a tab of its own (AC30)", async ({
   browser,
 }) => {
   const user = await newSignedInUser(browser, "kostab");

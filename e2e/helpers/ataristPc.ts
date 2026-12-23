@@ -1,5 +1,5 @@
 /**
- * The Atari ST PC itself, as a person drives it in its tab: the page on the
+ * The Atari ST itself, as a person drives it in its tab: the page on the
  * static host (or ../retro-wasm-builder's `make serve`, with ATARIST_PC_BASE),
  * EstyJS (an Atari ST emulator written in JavaScript) booting EmuTOS.
  *
@@ -56,7 +56,7 @@ export const ST_SCREEN: Region = { x: 0, y: 0, w: 640, h: 400 };
 /** The desktop under the menu bar. */
 export const DESKTOP: Region = { x: 0, y: 24, w: 640, h: 376 };
 
-/** The PC's page, started with a disk (or none: the desktop). */
+/** The Atari ST's page, started with a disk (or none: the desktop). */
 export async function openAtaristPc(page: Page, disk?: Disk): Promise<Page> {
   await page.goto(
     ATARIST_PC_BASE + "index.html" + (disk ? `?disk=${disk}` : ""),
@@ -65,7 +65,7 @@ export async function openAtaristPc(page: Page, disk?: Disk): Promise<Page> {
   return page;
 }
 
-/** A page on its way to the PC: resolves once EstyJS runs and has drawn. */
+/** A page on its way to the Atari ST: resolves once EstyJS runs and has drawn. */
 export async function waitForAtarist(page: Page) {
   await page.waitForFunction(() => (window as any).rhcAtarist, null, {
     timeout: 60_000,

@@ -602,14 +602,14 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "reactos",
           "/reactos",
           "windows",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_reactos,
         description:
           dgettext(
             "help",
-            "A PC running ReactOS, a free Windows-like system, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+            "ReactOS, a free Windows-like system, in your browser: what it is, every program on it and how to open each one, and the system itself in a tab of its own."
           )
       },
       %{
@@ -621,7 +621,7 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "/atarist",
           "atari",
           "emutos",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_atarist,
@@ -640,14 +640,14 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "/dsl",
           "linux",
           "damn small linux",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_dsl,
         description:
           dgettext(
             "help",
-            "A PC running Damn Small Linux, a whole Linux desktop in 50 MB, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+            "Damn Small Linux, a whole Linux desktop in 50 MB, in your browser: what it is, every program on it and how to open each one, and the system itself in a tab of its own."
           )
       },
       %{
@@ -659,7 +659,7 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "/pdp11",
           "unix",
           "bsd",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_pdp11,
@@ -678,14 +678,14 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "/riscos",
           "risc os",
           "acorn",
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_riscos,
         description:
           dgettext(
             "help",
-            "A PC running RISC OS, the Acorn desktop of the 1990s, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+            "RISC OS, the Acorn desktop of the 1990s, on an emulated Risc PC in your browser: what it is, every program on it and how to open each one, and the system itself in a tab of its own."
           )
       },
       %{
@@ -697,14 +697,14 @@ defmodule RetroHexChat.Chat.HelpTopics.UserInterface do
           "/kolibrios",
           "kolibri",
           dgettext("help", "floppy"),
-          dgettext("help", "retro PC"),
+          dgettext("help", "retro computer"),
           dgettext("help", "Accessories")
         ],
         icon: :icon_kolibrios,
         description:
           dgettext(
             "help",
-            "A PC running KolibriOS, a whole desktop system on one floppy, in your browser: what it is, every program on it and how to open each one, and the PC itself in a tab of its own."
+            "KolibriOS, a whole desktop system on one floppy, in your browser: what it is, every program on it and how to open each one, and the system itself in a tab of its own."
           )
       },
       %{

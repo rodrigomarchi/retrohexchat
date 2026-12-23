@@ -3783,35 +3783,10 @@ msgstr "Open de DOS Prompt, een PC die FreeDOS draait in uw browser."
 msgid "Open the DOS Prompt: a PC that boots FreeDOS in your browser, with DOS programs, games and programming languages. Nothing is saved when it is switched off."
 msgstr "Open de DOS Prompt: een PC die FreeDOS boot in uw browser, met DOS programma's, games en programmeertalen. Er wordt niets opgeslagen als het wordt uitgeschakeld."
 
-#: lib/retro_hex_chat/commands/handlers/reactos.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open ReactOS, a PC running a free Windows-like system in your browser."
-msgstr "Open ReactOS, een pc met een gratis Windows-achtig systeem in je browser."
-
-#: lib/retro_hex_chat/commands/handlers/reactos.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
-msgstr "Open de ReactOS-pc: een gratis systeem dat is gemaakt om Windows-programma's te draaien, dat in je browser opent op zijn bureaublad, met spellen, bureau-accessoires en schermbeveiligingen. Er wordt niets opgeslagen als hij wordt uitgezet."
-
-#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open KolibriOS, a PC whose whole system fits on one floppy, in your browser."
-msgstr "Open KolibriOS, een pc waarvan het hele systeem op één diskette past, in je browser."
-
-#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the KolibriOS PC: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
-msgstr "Open de KolibriOS-pc: een klein, gratis systeem met een bureaublad, spellen, demo's en bureau-accessoires, dat vanaf één diskette in je browser opstart. Er wordt niets opgeslagen als hij wordt uitgezet."
-
 #: lib/retro_hex_chat/commands/handlers/riscos.ex:15
 #, elixir-autogen, elixir-format
 msgid "Open RISC OS, the Acorn desktop of the 1990s, in your browser."
 msgstr "Open RISC OS, het Acorn-bureaublad van de jaren '90, in je browser."
-
-#: lib/retro_hex_chat/commands/handlers/riscos.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the RISC OS PC: an Acorn Risc PC running RISC OS 5 in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
-msgstr "Open de RISC OS-pc: een Acorn-Risc PC met RISC OS 5 in je browser, met Gelijkspel, Paint, Bewerken, Maestro en bijbehorende spellen. Er wordt niets opgeslagen als je hem uitzet."
 
 #: lib/retro_hex_chat/commands/handlers/atarist.ex:15
 #, elixir-autogen, elixir-format
@@ -3823,16 +3798,6 @@ msgstr "Open de Atari ST, met gratis spellen en demo's, in je browser."
 msgid "Open the Atari ST: the computer of 1985, running the free EmuTOS in your browser, with free games and demos, each on its own floppy. Nothing is saved when it is switched off."
 msgstr "Open de Atari ST: de computer van 1985, die de gratis EmuTOS in je browser draait, met gratis spellen en demo's, elk op een eigen floppy. Er wordt niets opgeslagen als hij wordt uitgezet."
 
-#: lib/retro_hex_chat/commands/handlers/dsl.ex:15
-#, elixir-autogen, elixir-format
-msgid "Open the DSL PC, a whole Linux desktop from 2008, in your browser."
-msgstr "Open de DSL PC, een complete Linux-desktop uit 2008, in je browser."
-
-#: lib/retro_hex_chat/commands/handlers/dsl.ex:20
-#, elixir-autogen, elixir-format
-msgid "Open the DSL PC: Damn Small Linux, a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
-msgstr "Open de DSL PC: Damn Small Linux, een complete Linux-desktop in 50 MB, draaiend in je browser, met kaartspellen, kantoorprogramma's en een terminal. Er wordt niets opgeslagen als je hem uitzet."
-
 #: lib/retro_hex_chat/commands/handlers/pdp11.ex:15
 #, elixir-autogen, elixir-format
 msgid "Open the PDP-11, with Unix V5 and 2.11BSD, in your browser."
@@ -3842,3 +3807,38 @@ msgstr "Open de PDP-11, met Unix V5 en 2.11BSD, in je browser."
 #, elixir-autogen, elixir-format
 msgid "Open the PDP-11: the DEC minicomputer Unix grew up on, running Unix V5 from 1974 or 2.11BSD, with their games and tools, in your browser. Nothing is saved when it is switched off."
 msgstr "Open de PDP-11: de DEC-minicomputer waarop Unix opgroeide, met Unix V5 uit 1974 of 2.11BSD, met bijbehorende spellen en hulpmiddelen, in je browser. Er wordt niets opgeslagen als hij wordt uitgezet."
+
+#: lib/retro_hex_chat/commands/handlers/dsl.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open Damn Small Linux, DSL for short: a whole Linux desktop in 50 MB, running in your browser, with its card games, office programs and terminal. Nothing is saved when it is switched off."
+msgstr "Open Damn Small Linux, kortweg DSL: een compleet Linux-bureaublad in 50 MB, draaiend in je browser, met kaartspellen, kantoorprogramma's en een terminal. Er wordt niets opgeslagen wanneer het wordt uitgezet."
+
+#: lib/retro_hex_chat/commands/handlers/dsl.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open Damn Small Linux, a whole Linux desktop from 2008, in your browser."
+msgstr "Open Damn Small Linux, een compleet Linux-bureaublad uit 2008, in je browser."
+
+#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open KolibriOS, a whole system that fits on one floppy, in your browser."
+msgstr "Open KolibriOS, een compleet systeem dat op één diskette past, in je browser."
+
+#: lib/retro_hex_chat/commands/handlers/kolibrios.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open KolibriOS: a tiny free system with a desktop, games, demos and accessories, booting from a single floppy in your browser. Nothing is saved when it is switched off."
+msgstr "Open KolibriOS: een klein gratis systeem met een bureaublad, spellen, demo's en bureau-accessoires, dat opstart vanaf één enkele diskette in je browser. Er wordt niets opgeslagen wanneer het wordt uitgezet."
+
+#: lib/retro_hex_chat/commands/handlers/riscos.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open RISC OS 5, the Acorn desktop, on an emulated Risc PC in your browser, with Draw, Paint, Edit, Maestro and its games. Nothing is saved when it is switched off."
+msgstr "Open RISC OS 5, het Acorn-bureaublad, op een geëmuleerde Risc PC in je browser, met Gelijkspel, Paint, Bewerken, Maestro en bijbehorende spellen. Er wordt niets opgeslagen wanneer het wordt uitgezet."
+
+#: lib/retro_hex_chat/commands/handlers/reactos.ex:15
+#, elixir-autogen, elixir-format
+msgid "Open ReactOS, a free Windows-like system in your browser."
+msgstr "Open ReactOS, een gratis Windows-achtig systeem in je browser."
+
+#: lib/retro_hex_chat/commands/handlers/reactos.ex:20
+#, elixir-autogen, elixir-format
+msgid "Open ReactOS: a free system made to run Windows programs, opening at its desktop in your browser, with its games, accessories and screen savers. Nothing is saved when it is switched off."
+msgstr "Open ReactOS: een gratis systeem dat is gemaakt om Windows-programma's uit te voeren en opent op zijn bureaublad in je browser, met spellen, bureau-accessoires en schermbeveiligingen. Er wordt niets opgeslagen wanneer het wordt uitgezet."

@@ -1,5 +1,5 @@
 /**
- * The pictures of the PDP-11 PC's catalogue: every program on the PC, as
+ * The pictures of the PDP-11's catalogue: every program on the PDP-11, as
  * retro-wasm-builder's photo pass saw it open (`scripts/pdp11_shots.mjs`,
  * the console alone).
  *

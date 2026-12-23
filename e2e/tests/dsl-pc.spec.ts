@@ -1,15 +1,15 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC173 [done] The DSL PC boots Damn Small Linux's own CD: its boot prompt waits and Enter skips it; the session opens Dillo on Getting Started, which Alt+F4 closes, leaving the desktop's icons; the DSL button raises the menu, and Alt+F1 raises it at the top left
+ * @flow AC173 [done] DSL boots Damn Small Linux's own CD: its boot prompt waits and Enter skips it; the session opens Dillo on Getting Started, which Alt+F4 closes, leaving the desktop's icons; the DSL button raises the menu, and Alt+F1 raises it at the top left
  * @flow AC174 [done] DSL's games open from Menu ▸ Games: Minesweeper's 1 picks the easy field (its mine counter changes), a left click uncovers a square and a right click flags one (the counter drops); Mastermind's O Y G B fill the guess with orange, yellow, green and blue, and Enter scores it
  * @flow AC175 [done] DSL's apps open from their menus: Ted's File ▸ New starts a document and Ctrl+B writes in bold; Siag works out =A1+A2; Control Panel's Backgrounds puts a new picture on the desktop
- * @flow AC176 [done] DSL's sound: XMMS cannot open the sound card until a terminal (Ctrl+Alt+Enter) loads its driver with the command its sheet gives; then X plays its test tone, C pauses it and V stops it, measured as sound reaching the PC's Sound Blaster
- * @flow AC177 [done] On a phone the DSL PC's screen is a touchpad: a tap on the desktop opens the menu where the pointer is, and a finger dragged across the screen moves the pointer (the next tap opens the menu further along); Restart on the page asks once, then boots the CD again
+ * @flow AC176 [done] DSL's sound: XMMS cannot open the sound card until a terminal (Ctrl+Alt+Enter) loads its driver with the command its sheet gives; then X plays its test tone, C pauses it and V stops it, measured as sound reaching DSL's Sound Blaster
+ * @flow AC177 [done] On a phone DSL's screen is a touchpad: a tap on the desktop opens the menu where the pointer is, and a finger dragged across the screen moves the pointer (the next tap opens the menu further along); Restart on the page asks once, then boots the CD again
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (DSL_PC_BASE overrides it). Its screen is a
+ * DSL is the static host's (DSL_PC_BASE overrides it). Its screen is a
  * picture: each step is proved by the program's own counter, colours or
  * output, and shot. Every test boots the CD afresh (one to two minutes).
  */
@@ -437,7 +437,7 @@ test("on a phone a finger drives the pointer and a tap opens the menu (AC177)", 
       "Drag a finger to move the pointer; tap to click",
     );
     // The pointer rests on the taskbar: a finger dragged upwards takes it onto the desktop
-    // (short strokes: a phone shows the PC's screen less than 300 px high).
+    // (short strokes: a phone shows DSL's screen less than 300 px high).
     for (let i = 0; i < 4; i++) await fingerStroke(page, 0, -80);
     // A tap there clicks: DSL's menu opens where the pointer is (a tap X misses is tapped again,
     // as a person would).

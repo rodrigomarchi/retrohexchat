@@ -1,15 +1,15 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC168 [done] The Atari ST PC with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; Desktop info names EmuTOS 1.4 and its sources; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
- * @flow AC169 [done] Each game on the Atari ST PC's Disk list starts by itself as the ST boots its floppy; Uranus Lander burns fuel on Space, Nova Defense scores with Space and the arrows, CORE enters its grid on Space, Rayoïd's menus walk on the arrows and its ship scores with the right Shift; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder
- * @flow AC170 [done] The Atari ST PC's demos, Stepping Back and TSTD0HMG, play by themselves
- * @flow AC171 [done] On a phone the Atari ST PC's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; Rayoïd's pad has its own buttons (Fire, Motor, Turn, Undo, Hyper) and its Fire scores; on the desktop two taps on Disk A open it
- * @flow AC172 [done] Restart on the Atari ST PC's page asks once, and a second click starts the ST again with the same disk
+ * @flow AC168 [done] The Atari ST with no disk starts EmuTOS at its green desktop; the pointer follows the mouse, so resting on Desk, then File, drops their menus; Desktop info names EmuTOS 1.4 and its sources; a double click on Disk A, empty, brings EmuTOS's alert, which Cancel closes; Sound off switches the sound on
+ * @flow AC169 [done] Each game on the Atari ST's Disk list starts by itself as the ST boots its floppy; Uranus Lander burns fuel on Space, Nova Defense scores with Space and the arrows, CORE enters its grid on Space, Rayoïd's menus walk on the arrows and its ship scores with the right Shift; Frank the Frog hops on the arrows, Escape quits it to the desktop, and a double click on Disk A opens its window with the AUTO folder
+ * @flow AC170 [done] The Atari ST's demos, Stepping Back and TSTD0HMG, play by themselves
+ * @flow AC171 [done] On a phone the Atari ST's page shows a pad under the ST's screen, inside the page's bars: FIRE starts Frank the Frog and the disc's up hops it; Rayoïd's pad has its own buttons (Fire, Motor, Turn, Undo, Hyper) and its Fire scores; on the desktop two taps on Disk A open it
+ * @flow AC172 [done] Restart on the Atari ST's page asks once, and a second click starts the ST again with the same disk
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
  * Edit them here, then run `make e2e.catalog` to regenerate the index.
  *
- * The PC is the static host's (ATARIST_PC_BASE overrides it). Its screen is
+ * The Atari ST is the static host's (ATARIST_PC_BASE overrides it). Its screen is
  * a picture: each step is proved by what changes on it, and shot.
  */
 import { expect, Page, test } from "@playwright/test";

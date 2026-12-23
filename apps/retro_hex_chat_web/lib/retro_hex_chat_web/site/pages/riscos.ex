@@ -1,10 +1,10 @@
 # ex_dna:disable-for-next-line a page's declaration: its own words, built by Pages.ProgramPage
 defmodule RetroHexChatWeb.Site.Pages.Riscos do
   @moduledoc """
-  The public page of the RISC OS PC, the desktop's PC that runs RISC OS 5 —
+  The public page of RISC OS 5, on the desktop's Risc PC —
   the Acorn desktop — on an emulated Risc PC in the browser: the page a search
   for "RISC OS online" or "RISC OS in the browser" should land on. Its window
-  is the PC's own (`ChatLive.Components.RiscosWindow`), built by
+  is the Risc PC's own (`ChatLive.Components.RiscosWindow`), built by
   `Site.Pages.ProgramPage`; this says only what is RISC OS's.
   """
   use RetroHexChatWeb.Site.Page

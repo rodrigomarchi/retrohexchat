@@ -8,11 +8,11 @@
  * the script (atarist.spec.ts: AC39–AC43; atarist-pc.spec.ts: AC168–AC172).
  * Scenes 1 to 4 are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then the ST's own tab;
  * scene 14 is a phone held upright, a browser of its own, laid out as a
  * phone's (`mobile`: the page's pad is built for a coarse pointer). Every
  * scene is filmable alone: each opens, off camera, what it needs — the Atari
- * ST window, or a PC freshly started with the floppy the scene plays.
+ * ST window, or an ST freshly started with the floppy the scene plays.
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
  */
@@ -89,7 +89,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // The ST's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -139,7 +139,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
   }
 
   /**
-   * The camera's drawn pointer shown or hidden in the PC's tab: the ST draws
+   * The camera's drawn pointer shown or hidden in the ST's tab: the ST draws
    * its own pointer where the mouse is, and a drawn one over it would be two.
    */
   async function drawnPointer(tab: Page, shown: boolean) {
@@ -150,7 +150,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
   }
 
   /**
-   * Off camera: a PC freshly started in a tab of its own, with a floppy (its
+   * Off camera: an ST freshly started in a tab of its own, with a floppy (its
    * program drawn, past any intro) or none (the desktop).
    */
   async function freshPc(disk?: Disk): Promise<Page> {
@@ -462,7 +462,7 @@ test.describe("EP71 The Atari ST in your browser", () => {
       await phoneChat.switchToTab(ROOM);
       await page.bringToFront();
 
-      // Off camera: /atarist, Open the PC, and Frank the Frog picked.
+      // Off camera: /atarist, Open the Atari ST, and Frank the Frog picked.
       const input = page.getByTestId("chat-input-field");
       await input.tap();
       await input.fill("/atarist");

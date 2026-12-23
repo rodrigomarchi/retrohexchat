@@ -4,8 +4,8 @@
  * ReactOS (`/reactos`), KolibriOS (`/kolibrios`) and RISC OS (`/riscos`): each program open on the desktop with something made
  * in it, the channel those things were posted to, the radio playing with its
  * equalizer open, the DOS PC at its prompt, in a game, in Free Pascal's IDE
- * and in OpenGEM, and the ReactOS PC at its desktop, in Solitaire, in Paint
- * and showing a screen saver, and the KolibriOS PC at its desktop and with
+ * and in OpenGEM, and ReactOS at its desktop, in Solitaire, in Paint
+ * and showing a screen saver, and KolibriOS at its desktop and with
  * games, demos and accessories open.
  *
  *   make tools.shots
@@ -26,12 +26,12 @@
  * its own entries to it, so one can be taken again alone (`-g`).
  *
  * The ReactOS window shows the PC's desktop (`reactos_screen`), which the
- * app reads at compile time: its first capture is `-g "ReactOS PC"`, then
+ * app reads at compile time: its first capture is `-g "ReactOS running"`, then
  * `-g "ReactOS page"` once the app knows it; the same for KolibriOS
- * (`kolibrios_screen`, `-g "KolibriOS PC"`, then `-g "KolibriOS page"`) and RISC OS
- * (`riscos_screen`, `-g "RISC OS PC"`, then `-g "RISC OS page"`).
+ * (`kolibrios_screen`, `-g "KolibriOS running"`, then `-g "KolibriOS page"`) and RISC OS
+ * (`riscos_screen`, `-g "RISC OS running"`, then `-g "RISC OS page"`).
  *
- * The DOS, ReactOS, KolibriOS and RISC OS PCs are the real builds of `../retro-wasm-builder`, which must be
+ * The DOS, ReactOS, KolibriOS and RISC OS machines are the real builds of `../retro-wasm-builder`, which must be
  * served (`make serve` there, port 4001): the static host's address is
  * answered from it, without the isolation headers the static host never sends.
  *
@@ -508,13 +508,13 @@ async function save(page: Page, name: string): Promise<Buffer> {
 const LOCAL_REACTOS =
   process.env.REACTOS_PC_BASE || "http://localhost:4001/reactos/";
 
-// The ReactOS PC's own page, from ../retro-wasm-builder's make serve, at its
+// ReactOS's own page, from ../retro-wasm-builder's make serve, at its
 // saved desktop.
 async function openReactos(page: Page, { embed = false } = {}): Promise<Page> {
   const probe = await fetch(LOCAL_REACTOS + "machine.json").catch((e) => e);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
-      `the ReactOS PC is not served at ${LOCAL_REACTOS}: run make serve in ../retro-wasm-builder (${probe})`,
+      `ReactOS is not served at ${LOCAL_REACTOS}: run make serve in ../retro-wasm-builder (${probe})`,
     );
   await page.goto(LOCAL_REACTOS + "index.html" + (embed ? "?embed=1" : ""));
   await page.waitForFunction(() => (window as any).rhcReactos, null, {
@@ -544,7 +544,7 @@ async function runInReactos(page: Page, command: string) {
   await scancodes([0x1c, 0x9c]);
 }
 
-test("captures the ReactOS PC pictures", async ({ browser }) => {
+test("captures ReactOS running pictures", async ({ browser }) => {
   test.setTimeout(6 * 60_000);
 
   // The PC's desktop alone, for the window's ReactOS tab.
@@ -607,7 +607,7 @@ test("captures the ReactOS page pictures", async ({ browser }) => {
 const LOCAL_KOLIBRIOS =
   process.env.KOLIBRIOS_PC_BASE || "http://localhost:4001/kolibrios/";
 
-// The KolibriOS PC's own page, from ../retro-wasm-builder's make serve,
+// KolibriOS's own page, from ../retro-wasm-builder's make serve,
 // booted from its floppy and left until the desktop has settled.
 async function openKolibrios(
   page: Page,
@@ -616,7 +616,7 @@ async function openKolibrios(
   const probe = await fetch(LOCAL_KOLIBRIOS + "machine.json").catch((e) => e);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
-      `the KolibriOS PC is not served at ${LOCAL_KOLIBRIOS}: run make serve in ../retro-wasm-builder (${probe})`,
+      `KolibriOS is not served at ${LOCAL_KOLIBRIOS}: run make serve in ../retro-wasm-builder (${probe})`,
     );
   await page.goto(LOCAL_KOLIBRIOS + "index.html" + (embed ? "?embed=1" : ""));
   await page.waitForFunction(() => (window as any).rhcKolibrios, null, {
@@ -657,7 +657,7 @@ async function runInKolibrios(page: Page, command: string) {
   await held([[0x38], [0x3e], [0xbe], [0xb8]]);
 }
 
-test("captures the KolibriOS PC pictures", async ({ browser }) => {
+test("captures KolibriOS running pictures", async ({ browser }) => {
   test.setTimeout(8 * 60_000);
 
   // The PC's desktop alone, for the window's KolibriOS tab.
@@ -734,13 +734,13 @@ test("captures the KolibriOS page pictures", async ({ browser }) => {
 const LOCAL_RISCOS =
   process.env.RISCOS_PC_BASE || "http://localhost:4001/riscos/";
 
-// The RISC OS PC's own page, from ../retro-wasm-builder's make serve, booted
+// RISC OS's own page, from ../retro-wasm-builder's make serve, booted
 // and left until its !Boot has run.
 async function openRiscos(page: Page, { embed = false } = {}): Promise<Page> {
   const probe = await fetch(LOCAL_RISCOS + "machine.json").catch((e) => e);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
-      `the RISC OS PC is not served at ${LOCAL_RISCOS}: run make serve in ../retro-wasm-builder (${probe})`,
+      `RISC OS is not served at ${LOCAL_RISCOS}: run make serve in ../retro-wasm-builder (${probe})`,
     );
   await page.goto(LOCAL_RISCOS + "index.html" + (embed ? "?embed=1" : ""));
   await page.waitForFunction(() => (window as any).rhcRiscos, null, {
@@ -865,7 +865,7 @@ async function runInRiscos(page: Page, command: string, openIcon: boolean) {
     );
 }
 
-test("captures the RISC OS PC pictures", async ({ browser }) => {
+test("captures RISC OS running pictures", async ({ browser }) => {
   test.setTimeout(10 * 60_000);
 
   // The PC's desktop alone, for the window's RISC OS tab.
@@ -1019,7 +1019,7 @@ test("captures the Atari ST page pictures", async ({ browser }) => {
 
 const LOCAL_DSL = process.env.DSL_PC_BASE || "http://localhost:4001/dsl/";
 
-// The DSL PC's own page, from ../retro-wasm-builder's make serve, booted
+// DSL's own page, from ../retro-wasm-builder's make serve, booted
 // from its CD (Enter skips the boot prompt). Dillo's welcome page comes up
 // last, over the desktop's icons; once it is up, a terminal (Ctrl+Alt+Enter,
 // JWM's key, which needs no focus) takes it off, and the PC is ready once the
@@ -1028,7 +1028,7 @@ async function openDsl(page: Page, { embed = false } = {}): Promise<Page> {
   const probe = await fetch(LOCAL_DSL + "machine.json").catch((e) => e);
   if (!(probe instanceof Response) || !probe.ok)
     throw new Error(
-      `the DSL PC is not served at ${LOCAL_DSL}: run make serve in ../retro-wasm-builder (${probe})`,
+      `DSL is not served at ${LOCAL_DSL}: run make serve in ../retro-wasm-builder (${probe})`,
     );
   await page.goto(LOCAL_DSL + "index.html" + (embed ? "?embed=1" : ""));
   await page.waitForFunction(() => (window as any).rhcDsl, null, {
@@ -1097,7 +1097,7 @@ async function runInDsl(page: Page, command: string) {
   await dslKeys(page, [0x1c, 0x9c]);
 }
 
-test("captures the DSL PC pictures", async ({ browser }) => {
+test("captures DSL running pictures", async ({ browser }) => {
   test.setTimeout(10 * 60_000);
 
   // The PC's desktop alone, for the window's DSL tab.

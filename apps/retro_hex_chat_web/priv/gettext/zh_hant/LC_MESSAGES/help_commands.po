@@ -5809,13 +5809,7 @@ msgstr "使用經典工具:編輯器、文件管理器、歸檔器"
 msgid "Write programs in Free Pascal, C, BASIC or assembly and run them on the spot"
 msgstr "以 Free Pascal、C、BASIC 或組合語言編寫程式，並當場執行"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dos.html.heex:38
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:31
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:28
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "Nothing on the PC is saved: closing its tab or restarting it starts it afresh"
 msgstr "這台電腦上的任何內容都不會被儲存：關閉它的分頁或重新啟動，一切都會從頭開始"
@@ -5846,16 +5840,6 @@ msgstr "它沒有聲音"
 msgid "Look around a system of the early 2000s: Explorer, the Control Panel, Task Manager, screen savers"
 msgstr "四處看看 2000 年代初期的系統:檔案總管、控制台、工作管理員、螢幕保護程式"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Opens the ReactOS PC: a free system made to run Windows programs, opening at its desktop in your browser."
-msgstr "開啟 ReactOS PC:這是一套為執行 Windows 程式而設計的免費系統,會在你的瀏覽器中開啟並顯示其桌面。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the ReactOS window, or brings it to the front when it is already open — the same window Start > Accessories > ReactOS opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 ReactOS 視窗,若視窗已開啟,則將其帶到最前面——與「開始」>「附屬應用程式」>「ReactOS」所開啟的是同一個視窗。「開啟電腦」則會在獨立的瀏覽器分頁中啟動它。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Play Solitaire, Spider Solitaire and Minesweeper"
@@ -5871,16 +5855,6 @@ msgstr "/kolibrios"
 #, elixir-autogen, elixir-format
 msgid "Draw in Animage, write in TinyPad and play MP3 files with sound"
 msgstr "在 Animage 繪圖、在 TinyPad 編寫文件,還能播放 MP3 檔案並聽到聲音"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Opens the KolibriOS PC: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
-msgstr "開啟 KolibriOS 電腦:一個小巧的免費系統,桌面、遊戲和程式全都裝得進一張軟碟,直接在你的瀏覽器中開機。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 KolibriOS 視窗,若視窗已開啟,則會將它移到最前面——與「開始」>「附屬應用程式」> KolibriOS 開啟的是同一個視窗。開啟電腦會在獨立的瀏覽器分頁中啟動它。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:18
 #, elixir-autogen, elixir-format
@@ -5908,16 +5882,6 @@ msgstr "在 Draw 中繪圖、在 Paint 中作畫,並在 Maestro 中創作音樂"
 msgid "Look around the Acorn desktop: the icon bar, the filer and its settings"
 msgstr "瀏覽 Acorn 桌面:圖示列、檔案管理員及其設定"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Opens the RISC OS PC: an Acorn Risc PC running RISC OS 5, the Acorn desktop, in your browser."
-msgstr "開啟 RISC OS 電腦:在瀏覽器中執行 RISC OS 5 的 Acorn Risc PC,也就是 Acorn 桌面。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the RISC OS window, or brings it to the front when it is already open — the same window Start > Accessories > RISC OS opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 RISC OS 視窗;若視窗已經開啟,則將它帶到最前面,和「開始 > 附屬應用程式 > RISC OS」開啟的是同一個視窗。「開啟電腦」會在獨立的瀏覽器分頁中啟動它。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Play Meteors, MineHunt, Patience, Blocks and Puzzle"
@@ -5934,11 +5898,6 @@ msgstr "/atarist"
 msgid "Look around EmuTOS's desktop"
 msgstr "看看 EmuTOS 的桌面"
 
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the Atari ST window, or brings it to the front when it is already open — the same window Start > Accessories > Atari ST opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 Atari ST 視窗;如果視窗已經開啟,則將它移到最前面——和「開始 > 附屬應用程式 > Atari ST」開啟的是同一個視窗。「開啟電腦」會在獨立的瀏覽器分頁中啟動它。"
-
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Opens the Atari ST: the computer of 1985 running the free EmuTOS, with free games and demos, in your browser."
@@ -5954,16 +5913,6 @@ msgstr "觀看兩個來自現今電腦特效展示圈(demoscene)的展示作品"
 #, elixir-autogen, elixir-format
 msgid "/dsl"
 msgstr "/dsl"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:2
-#, elixir-autogen, elixir-format
-msgid "Opens the DSL PC: Damn Small Linux, a whole Linux desktop on a 50 MB CD, in your browser, with its card games, office programs and terminal."
-msgstr "開啟 DSL 電腦:Damn Small Linux,一個塞進 50 MB CD 的完整 Linux 桌面,直接在瀏覽器中執行,內建紙牌遊戲、辦公室程式和終端機。"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the DSL window, or brings it to the front when it is already open — the same window Start > Accessories > Damn Small Linux opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 DSL 視窗,若視窗已開啟則將它移到最前面,與「開始 > 附屬應用程式 > Damn Small Linux」開啟的是同一個視窗。「開啟電腦」則會在獨立的瀏覽器分頁中啟動。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:24
 #, elixir-autogen, elixir-format
@@ -5985,11 +5934,6 @@ msgstr "在真正的 Linux 終端機中輸入指令"
 #, elixir-autogen, elixir-format
 msgid "/pdp11"
 msgstr "/pdp11"
-
-#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:11
-#, elixir-autogen, elixir-format
-msgid "Opens the PDP-11 window, or brings it to the front when it is already open — the same window Start > Accessories > PDP-11 opens. Open the PC starts it in a browser tab of its own."
-msgstr "開啟 PDP-11 視窗;如果視窗已經開啟,則將它帶到最上層。這與「開始 > 附屬應用程式 > PDP-11」開啟的是同一個視窗。「開啟電腦」則會在瀏覽器的獨立分頁中啟動它。"
 
 #: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:2
 #, elixir-autogen, elixir-format
@@ -6015,3 +5959,63 @@ msgstr "在 C 中編譯 Hello world,並用 vi 或 ed 編輯檔案"
 #, elixir-autogen, elixir-format
 msgid "Play Uranus Lander, Nova Defense, Frank the Frog, CORE and Rayoïd"
 msgstr "玩 Uranus Lander、Nova Defense、Frank the Frog、CORE 和 Rayoïd"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:28
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:31
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "Nothing is saved: closing its tab or restarting it starts it afresh"
+msgstr "不會儲存任何內容:關閉分頁或重新啟動後,一切都會從頭開始"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens Damn Small Linux, DSL for short: a whole Linux desktop on a 50 MB CD, in your browser, with its card games, office programs and terminal."
+msgstr "開啟 Damn Small Linux(簡稱 DSL):一個只有 50 MB CD 大小的完整 Linux 桌面,在你的瀏覽器中執行,內含紙牌遊戲、辦公室程式和終端機。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens KolibriOS: a tiny free system whose desktop, games and programs all fit on one floppy, booting in your browser."
+msgstr "開啟 KolibriOS:一個小巧的免費系統,桌面、遊戲和程式全都塞得進一張軟碟,在你的瀏覽器中開機。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens RISC OS 5, the Acorn desktop, on an emulated Risc PC, in your browser."
+msgstr "開啟 RISC OS 5,也就是 Acorn 桌面,在模擬的 Risc PC 上於你的瀏覽器中執行。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:2
+#, elixir-autogen, elixir-format
+msgid "Opens ReactOS: a free system made to run Windows programs, opening at its desktop in your browser."
+msgstr "開啟 ReactOS:一個為執行 Windows 程式而生的免費系統,在你的瀏覽器中直接進入它的桌面。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_atarist.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the Atari ST window, or brings it to the front when it is already open — the same window Start > Accessories > Atari ST opens. Open the Atari ST starts it in a browser tab of its own."
+msgstr "開啟 Atari ST 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > Atari ST」開啟的是同一個視窗。「開啟 Atari ST」會在獨立的瀏覽器分頁中啟動。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_dsl.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the DSL window, or brings it to the front when it is already open — the same window Start > Accessories > Damn Small Linux opens. Open Damn Small Linux starts it in a browser tab of its own."
+msgstr "開啟 DSL 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > Damn Small Linux」開啟的是同一個視窗。「開啟 Damn Small Linux」會在獨立的瀏覽器分頁中啟動。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_kolibrios.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the KolibriOS window, or brings it to the front when it is already open — the same window Start > Accessories > KolibriOS opens. Open KolibriOS starts it in a browser tab of its own."
+msgstr "開啟 KolibriOS 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > KolibriOS」開啟的是同一個視窗。「開啟 KolibriOS」會在獨立的瀏覽器分頁中啟動。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_pdp11.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the PDP-11 window, or brings it to the front when it is already open — the same window Start > Accessories > PDP-11 opens. Open the PDP-11 starts it in a browser tab of its own."
+msgstr "開啟 PDP-11 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > PDP-11」開啟的是同一個視窗。「開啟 PDP-11」會在獨立的瀏覽器分頁中啟動。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_riscos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the RISC OS window, or brings it to the front when it is already open — the same window Start > Accessories > RISC OS opens. Open RISC OS starts it in a browser tab of its own."
+msgstr "開啟 RISC OS 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > RISC OS」開啟的是同一個視窗。「開啟 RISC OS」會在獨立的瀏覽器分頁中啟動。"
+
+#: lib/retro_hex_chat_web/controllers/help_content/cmd_reactos.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Opens the ReactOS window, or brings it to the front when it is already open — the same window Start > Accessories > ReactOS opens. Open ReactOS starts it in a browser tab of its own."
+msgstr "開啟 ReactOS 視窗;若已開啟,則將它帶到最前面——與「開始 > 附屬應用程式 > ReactOS」開啟的是同一個視窗。「開啟 ReactOS」會在獨立的瀏覽器分頁中啟動。"

@@ -1,5 +1,5 @@
 /**
- * The RISC OS PC itself, as a person drives it in its tab: the page on the
+ * The Risc PC itself, as a person drives it in its tab: the page on the
  * static host (or ../retro-wasm-builder's `make serve`, with RISCOS_PC_BASE),
  * RPCEmu-WASM starting RISC OS 5 from its ROM to an 800x600 desktop.
  *
@@ -60,7 +60,7 @@ export const DESKTOP: Region = { x: 0, y: 0, w: 800, h: 530 };
 /** RPCEmu's window: its menu bar, 24 px, over RISC OS's 800x600. */
 const WINDOW = { w: 800, h: 624, menuBar: 24 };
 
-/** The PC's page, started from its ROM to its desktop. */
+/** The Risc PC's page, started from its ROM to its desktop. */
 export async function openRiscosPc(page: Page): Promise<Page> {
   await page.goto(RISCOS_PC_BASE + "index.html");
   await waitForRiscos(page);
@@ -68,7 +68,7 @@ export async function openRiscosPc(page: Page): Promise<Page> {
 }
 
 /**
- * A page already on its way to the PC: resolves once RISC OS's desktop is
+ * A page already on its way to the Risc PC: resolves once RISC OS's desktop is
  * up (its icon bar drawn) and has settled. The page reloads itself once, the
  * first time, for the cross-origin isolation RPCEmu's threads need.
  */

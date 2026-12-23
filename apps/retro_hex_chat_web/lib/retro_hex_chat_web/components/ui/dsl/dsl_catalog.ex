@@ -1,6 +1,6 @@
 defmodule RetroHexChatWeb.Components.UI.DslCatalog do
   @moduledoc """
-  The DSL PC's window: what DSL is, how the PC runs in the
+  DSL's window: what DSL is, how DSL runs in the
   browser and why that is safe, the first steps on its desktop, then a tab
   per category of programs, each card opening its sheet in place — the shared
   PC window (`PcCatalog`) with DSL's own tabs and words.
@@ -85,17 +85,25 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
   def category_feature(_category), do: nil
 
   @impl PcCatalog
+  @spec open_label() :: String.t()
+  def open_label, do: dgettext("dsl", "Open Damn Small Linux")
+
+  @impl PcCatalog
   @spec how_to_open() :: String.t()
-  def how_to_open, do: dgettext("dsl", "Open the PC, then in DSL:")
+  def how_to_open, do: dgettext("dsl", "Open Damn Small Linux, then:")
 
   attr :id, :string, required: true
   attr :categories, :list, required: true, doc: "`[{category, [program]}]`, in order"
   attr :selected, :map, default: nil, doc: "the program whose sheet is open"
   attr :tab, :string, required: true, doc: "the tab shown first"
-  attr :screen, :map, required: true, doc: "the PC's screen: src, width, height"
+  attr :screen, :map, required: true, doc: "DSL's screen: src, width, height"
   attr :target, :any, required: true, doc: "where the window's events go"
   attr :open_path, :string, required: true
-  attr :sign_in_path, :string, default: nil, doc: "for a visitor: where Open the PC leads"
+
+  attr :sign_in_path, :string,
+    default: nil,
+    doc: "for a visitor: where Open Damn Small Linux leads"
+
   attr :licences_url, :string, required: true
   attr :source_url, :string, required: true
 
@@ -142,7 +150,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
   attr :heading, :string, default: "h3", doc: "each category's heading tag"
 
   @doc """
-  Everything on the PC as a list, category by category: each program's name,
+  Everything on DSL as a list, category by category: each program's name,
   its line and its RUN path. The help shows this; the
   window shows the same programs as cards with full sheets.
   """
@@ -180,7 +188,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
         )}
         {dgettext(
           "landing",
-          "Nothing is installed and nothing is saved: every time it is opened, the PC starts afresh."
+          "Nothing is installed and nothing is saved: every time it is opened, it starts afresh."
         )}
       </PcCatalog.intro_head>
       <div class="grid grid-cols-1 items-start gap-retro-10 md:grid-cols-2">
@@ -214,7 +222,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
           </p>
         </.section>
       </div>
-      <.section icon={:icon_dsl_games} title={dgettext("dsl", "What is on this PC?")}>
+      <.section icon={:icon_dsl_games} title={dgettext("dsl", "What comes with DSL?")}>
         <ul class="space-y-retro-4 text-sm">
           <li
             :for={category <- RetroHexChat.Dsl.Catalog.categories()}
@@ -229,7 +237,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
     """
   end
 
-  @doc "How the PC runs in the browser and why that is safe: the window's tab and the public page."
+  @doc "How DSL runs in the browser and why that is safe: the window's tab and the public page."
   @spec dsl_safety(map()) :: Phoenix.LiveView.Rendered.t()
   def dsl_safety(assigns) do
     ~H"""
@@ -238,7 +246,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
         <p class="mb-retro-6 text-sm leading-relaxed">
           {dgettext(
             "dsl",
-            "The PC opens in a new tab, so the chat stays fast while it runs. It boots from its CD every time: the boot: prompt waits half a minute, as it always did, then Linux starts and the desktop appears, about a minute in all. Enter at the prompt starts it at once."
+            "It opens in a new tab, so the chat stays fast while it runs. It boots from its CD every time: the boot: prompt waits half a minute, as it always did, then Linux starts and the desktop appears, about a minute in all. Enter at the prompt starts it at once."
           )}
         </p>
         <p class="text-sm leading-relaxed">
@@ -252,7 +260,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
         <p class="text-sm leading-relaxed">
           {dgettext(
             "dsl",
-            "Damn Small Linux and v86 are free software. The CD is the project's own, byte for byte; it carries one closed wireless driver, which its makers let anyone share unchanged and which this PC never uses. Every license, and the source code, is linked below."
+            "Damn Small Linux and v86 are free software. The CD is the project's own, byte for byte; it carries one closed wireless driver, which its makers let anyone share unchanged and which is never used here. Every license, and the source code, is linked below."
           )}
         </p>
       </.section>
@@ -283,16 +291,16 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
             <li>
               {dgettext(
                 "dsl",
-                "Click the PC's screen and the mouse moves its pointer; press Esc to have your mouse back."
+                "Click the screen and your mouse moves the pointer; press Esc to have your mouse back."
               )}
             </li>
             <li>
-              {dgettext("dsl", "The PC uses an American keyboard, whatever yours is.")}
+              {dgettext("dsl", "DSL uses an American keyboard, whatever yours is.")}
             </li>
             <li>
               {dgettext(
                 "dsl",
-                "On a phone, drag a finger across the PC's screen to move its pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. The PC is easiest with a mouse."
+                "On a phone, drag a finger across the screen to move the pointer, as on a laptop's touchpad; the Keyboard button at the top opens your keyboard. It is easiest with a mouse."
               )}
             </li>
             <li>
@@ -309,7 +317,7 @@ defmodule RetroHexChatWeb.Components.UI.DslCatalog do
           <p class="text-sm leading-relaxed">
             {dgettext(
               "dsl",
-              "Alt+F4, or the × at a window's top right, closes it; the card games also quit with Q. If the PC gets stuck, Restart in its tab boots it again from the CD."
+              "Alt+F4, or the × at a window's top right, closes it; the card games also quit with Q. If DSL gets stuck, Restart in its tab boots it again from the CD."
             )}
           </p>
         </.section>

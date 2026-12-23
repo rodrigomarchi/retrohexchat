@@ -1,9 +1,9 @@
 /**
  * @section AC - Accessories: Hex Paint, ASCII Art And Hex Radio
- * @flow AC24 [done] ReactOS opens from Start > Accessories, from /reactos, from the Accessories folder on the desktop and from a link (?open=reactos), with the PC's desktop and Open the PC in view
- * @flow AC25 [done] Open the PC opens the ReactOS PC on the static host in a tab of its own (through /play/reactos); the PC never runs in the chat's page
+ * @flow AC24 [done] ReactOS opens from Start > Accessories, from /reactos, from the Accessories folder on the desktop and from a link (?open=reactos), with ReactOS's desktop and Open ReactOS in view
+ * @flow AC25 [done] Open ReactOS opens ReactOS on the static host in a tab of its own (through /play/reactos); ReactOS never runs in the chat's page
  * @flow AC26 [done] A visitor who picks Start > Accessories > ReactOS is asked to register
- * @flow AC27 [done] On a phone the ReactOS window and Open the PC are in view, with no sideways scroll; a link that opens it (?open=reactos) leaves it in front of the chat
+ * @flow AC27 [done] On a phone the ReactOS window and Open ReactOS are in view, with no sideways scroll; a link that opens it (?open=reactos) leaves it in front of the chat
  * @flow AC28 [done] ReactOS explains itself in tabs (ReactOS, How it works, First steps) and lists its programs by category as cards with pictures; a card opens the program's sheet in the same tab (where it is in the Start menu, its Run command, how to close it) and Back returns to the cards; the same on a phone
  *
  * These @flow lines are the source of truth for e2e/TEST_CATALOG.md.
@@ -71,7 +71,7 @@ test("ReactOS opens from everywhere it is listed (AC24)", async ({
   }
 });
 
-test("Open the PC opens ReactOS on the static host, in a tab of its own (AC25)", async ({
+test("Open ReactOS opens ReactOS on the static host, in a tab of its own (AC25)", async ({
   browser,
 }) => {
   const user = await newSignedInUser(browser, "rostab");

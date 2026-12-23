@@ -1,6 +1,6 @@
 defmodule RetroHexChat.Dsl.Content.Shared do
   @moduledoc """
-  The words every program of the DSL PC shares in its sheet: where the menu
+  The words every program of DSL shares in its sheet: where the menu
   is, how a window, a terminal and the Ace of Penguins games are closed, and
   the licence of Damn Small Linux, which most programs fall under.
   """
@@ -43,10 +43,10 @@ defmodule RetroHexChat.Dsl.Content.Shared do
   def quit_terminal,
     do: %{key: "exit", action: dgettext("dsl", "then Enter, or the × at the window's top right")}
 
-  @doc "The desktop is not closed: the PC's tab is."
+  @doc "The desktop is not closed: DSL's tab is."
   @spec desktop_stays() :: %{key: nil, action: String.t()}
   def desktop_stays,
-    do: %{key: nil, action: dgettext("dsl", "Close the PC's tab to switch it off.")}
+    do: %{key: nil, action: dgettext("dsl", "Close the tab to switch DSL off.")}
 
   @doc "The licence of Damn Small Linux, which its programs fall under."
   @spec gpl() :: String.t()

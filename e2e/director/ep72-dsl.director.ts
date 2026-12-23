@@ -8,9 +8,9 @@
  * script (dsl.spec.ts: AC44–AC48; dsl-pc.spec.ts: AC173–AC177). Scenes 1 to 4
  * are diagrams compose draws: nothing is filmed for them.
  *
- * kestrel's screen is the camera: the chat's desktop, then the PC's own tab;
+ * kestrel's screen is the camera: the chat's desktop, then DSL's own tab;
  * scene 12 is a phone held upright, a browser of its own. Every scene is
- * filmable alone: each boots, off camera, a PC of its own (the CD boots
+ * filmable alone: each boots, off camera, DSL of its own (the CD boots
  * afresh every time, about a minute through this machine's mirror).
  *
  *   make e2e.director SHOTS=/abs/shots.json OUT=/abs/takes FRESH=1
@@ -151,7 +151,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(8 * 60_000);
-    // The PC's static host, through this machine's mirror (arcade-mirror.ts).
+    // DSL's static host, through this machine's mirror (arcade-mirror.ts).
     await startArcadeMirror();
     cast = await Cast.assemble(browser, FRIENDS, PASSWORD);
     for (const nick of FRIENDS)
@@ -201,7 +201,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
   }
 
   /**
-   * The camera's drawn pointer shown or hidden in the PC's tab: X draws its
+   * The camera's drawn pointer shown or hidden in DSL's tab: X draws its
    * own pointer where the mouse is, and a drawn one over it would be two.
    */
   async function drawnPointer(tab: Page, shown: boolean) {
@@ -211,7 +211,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
     }, shown);
   }
 
-  /** Off camera: a PC freshly booted in a tab of its own, at its desktop. */
+  /** Off camera: DSL freshly booted in a tab of its own, at its desktop. */
   async function freshPc(): Promise<Page> {
     const tab = await ctx.newPage();
     await openDslPc(tab);
@@ -458,7 +458,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
         await cue("Press X");
         await focusPlayer();
         await windowOpenedBy(tab, () => typeSlowly(tab, "x"), 1500);
-        await cue("The emulator gives this PC");
+        await cue("The emulator gives it");
         await pace(1000);
         // Enter presses the alert's ok button.
         await keyOn(tab, "Enter");
@@ -540,7 +540,7 @@ test.describe("EP72 Damn Small Linux in your browser", () => {
       await phoneChat.switchToTab(ROOM);
       await page.bringToFront();
 
-      // Off camera: /dsl, Open the PC, booted to its desktop.
+      // Off camera: /dsl, Open Damn Small Linux, booted to its desktop.
       const input = page.getByTestId("chat-input-field");
       await input.tap();
       await input.fill("/dsl");
