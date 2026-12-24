@@ -41,6 +41,9 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.Fetcher.HTTP do
   @max_redirects 3
   @max_body_size 2_000_000
   @timeout_ms 15_000
+  # The whole poll's fetch, redirects included, well inside `RSSPollWorker`'s
+  # five minutes.
+  @deadline_ms 60_000
 
   @impl true
   @spec fetch(String.t(), String.t() | nil, String.t() | nil) ::
@@ -55,6 +58,7 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.Fetcher.HTTP do
       headers: conditional_headers(etag, last_modified),
       max_body_size: @max_body_size,
       timeout_ms: @timeout_ms,
+      deadline_ms: @deadline_ms,
       max_redirects: @max_redirects,
       overrides: :rss_req_options
     )

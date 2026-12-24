@@ -42,4 +42,41 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcherTest do
     assert {:error, :unsupported_image_type} =
              HTTPImageFetcher.fetch("https://93.184.216.34/story.svg")
   end
+
+  describe "a transport failure" do
+    test "a timeout or a dropped connection is worth another attempt" do
+      Req.Test.expect(__MODULE__, &Req.Test.transport_error(&1, :timeout))
+      assert {:error, :fetch_failed} = HTTPImageFetcher.fetch("https://93.184.216.34/a.jpg")
+
+      Req.Test.expect(__MODULE__, &Req.Test.transport_error(&1, :closed))
+      assert {:error, :fetch_failed} = HTTPImageFetcher.fetch("https://93.184.216.34/a.jpg")
+    end
+
+    # cdn.republika.co.id served the certificate of its CDN, for another name:
+    # every attempt failed the same way and each one counted as a job failure.
+    test "a certificate for another name is not retried" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        Req.Test.transport_error(
+          conn,
+          {:tls_alert, {:bad_certificate, ~c"TLS client: hostname_check_failed"}}
+        )
+      end)
+
+      assert {:error, :connection_rejected} =
+               HTTPImageFetcher.fetch("https://93.184.216.34/a.jpg")
+    end
+  end
+
+  test "a host slower than the deadline is abandoned as a timeout" do
+    Req.Test.expect(__MODULE__, fn conn ->
+      Process.sleep(1_000)
+      Plug.Conn.resp(conn, 200, "late")
+    end)
+
+    {elapsed_us, result} =
+      :timer.tc(fn -> HTTPImageFetcher.fetch("https://93.184.216.34/a.jpg", deadline: 50) end)
+
+    assert {:error, :fetch_failed} = result
+    assert elapsed_us < 900_000
+  end
 end

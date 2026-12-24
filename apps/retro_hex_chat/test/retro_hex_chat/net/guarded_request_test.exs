@@ -19,7 +19,10 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
   defp get(url, opts \\ []) do
     GuardedRequest.get(
       url,
-      Keyword.merge([client: :rss, max_body_size: 1_000, overrides: @overrides], opts)
+      Keyword.merge(
+        [client: :rss, max_body_size: 1_000, deadline_ms: 5_000, overrides: @overrides],
+        opts
+      )
     )
   end
 
@@ -56,7 +59,56 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
 
   test "refuses a fetch that does not say which client is asking" do
     assert_raise KeyError, fn ->
-      GuardedRequest.get("#{@public}/a", max_body_size: 1_000, overrides: @overrides)
+      GuardedRequest.get("#{@public}/a",
+        max_body_size: 1_000,
+        deadline_ms: 5_000,
+        overrides: @overrides
+      )
+    end
+  end
+
+  test "refuses a fetch with no deadline" do
+    assert_raise KeyError, fn ->
+      GuardedRequest.get("#{@public}/a",
+        client: :rss,
+        max_body_size: 1_000,
+        overrides: @overrides
+      )
+    end
+  end
+
+  describe "the deadline" do
+    test "abandons a fetch that outlasts it, as a transport timeout" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        Process.sleep(1_000)
+        Plug.Conn.resp(conn, 200, "late")
+      end)
+
+      {elapsed_us, result} = :timer.tc(fn -> get("#{@public}/slow", deadline_ms: 50) end)
+
+      assert {:error, {:transport, %Req.TransportError{reason: :timeout}}} = result
+      assert elapsed_us < 900_000
+    end
+
+    test "covers the redirects too, not each hop on its own" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        Process.sleep(60)
+        redirect(conn, "/b")
+      end)
+
+      Req.Test.stub(__MODULE__, fn conn ->
+        Process.sleep(60)
+        Plug.Conn.resp(conn, 200, "ok")
+      end)
+
+      assert {:error, {:transport, %Req.TransportError{reason: :timeout}}} =
+               get("#{@public}/a", deadline_ms: 100)
+    end
+
+    test "raises in the caller what the fetch raised" do
+      Req.Test.expect(__MODULE__, fn _conn -> raise ArgumentError, "broken plug" end)
+
+      assert_raise ArgumentError, "broken plug", fn -> get("#{@public}/a") end
     end
   end
 
@@ -109,6 +161,18 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
       end)
 
       assert {:ok, %{status: 200}, _url} = get("#{@public}/a%20b/%C3%A9.jpg?w=360&q=90")
+    end
+
+    # A feed's broken markup put the rest of an article into an image address:
+    # the HTTP client refused the request target before it was ever sent.
+    test "encodes ASCII a request target may not carry" do
+      Req.Test.expect(__MODULE__, fn conn ->
+        assert conn.request_path == "/a.mp4"
+        assert conn.query_string == "_=1%22%3E%3C/p%3E%7Cx%7B%7D"
+        Plug.Conn.resp(conn, 404, "")
+      end)
+
+      assert {:ok, %{status: 404}, _url} = get(~s(#{@public}/a.mp4?_=1"></p>|x{}))
     end
 
     test "encodes a redirect's location the same way" do

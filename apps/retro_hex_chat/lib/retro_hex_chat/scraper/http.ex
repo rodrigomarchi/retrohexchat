@@ -23,6 +23,7 @@ defmodule RetroHexChat.Scraper.HTTP do
   @behaviour RetroHexChat.Scraper.Client
 
   alias RetroHexChat.Net.GuardedRequest
+  alias RetroHexChat.Net.HTTPRetry
   alias RetroHexChat.Net.URLGuard
   alias RetroHexChat.Scraper.Client
   alias RetroHexChat.Scraper.Markup
@@ -77,11 +78,15 @@ defmodule RetroHexChat.Scraper.HTTP do
   @image_min_score 70
   @image_audit_limit 12
 
-  # The ceiling the transport allows, not the budget a caller gets. Reading a
-  # whole document rather than stopping at `</head>` made 5s tight enough that
-  # ordinary sites timed out and were recorded as unreachable. Callers that
-  # cannot wait this long impose their own, shorter budget on top.
+  # The ceiling the transport allows for each hop. Reading a whole document
+  # rather than stopping at `</head>` made 5s tight enough that ordinary sites
+  # timed out and were recorded as unreachable.
   @timeout_ms 15_000
+
+  # The whole fetch, redirects included: the page, then possibly its oEmbed
+  # document, must both fit inside `PageScrapeWorker`'s 30 s with room to parse,
+  # or the job is killed instead of recording the failure.
+  @deadline_ms %{html: 18_000, json: 6_000}
 
   @html_accept "text/html, application/xhtml+xml;q=0.9, */*;q=0.1"
   @json_accept "application/json, application/*+json;q=0.9, */*;q=0.1"
@@ -823,6 +828,7 @@ defmodule RetroHexChat.Scraper.HTTP do
       headers: request_headers(kind) ++ conditional_headers(opts),
       max_body_size: max_body_size(kind),
       timeout_ms: @timeout_ms,
+      deadline_ms: Map.fetch!(@deadline_ms, kind),
       max_redirects: @max_redirects,
       overrides: :scraper_req_options
     )
@@ -848,9 +854,14 @@ defmodule RetroHexChat.Scraper.HTTP do
       {:error, :redirect_without_location} ->
         {:error, :server_error}
 
+      # A timeout or a dropped connection may go through on the next attempt; a
+      # certificate for another name or a malformed exchange will not.
       {:error, {:transport, reason}} ->
         Logger.warning("scrape_transport_error url=#{url} reason=#{inspect(reason)}")
-        {:error, :fetch_failed}
+
+        if HTTPRetry.retryable?(reason),
+          do: {:error, :fetch_failed},
+          else: {:error, :connection_rejected}
     end
   end
 

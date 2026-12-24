@@ -16,7 +16,12 @@ defmodule RetroHexChat.Net.GuardedRequest do
       (required)
     * `:headers` — request headers (`user-agent`, `accept`, conditional ones)
     * `:max_body_size` — bytes read before the body stops (required)
-    * `:timeout_ms` — connect and receive timeout (default 15 000)
+    * `:timeout_ms` — connect and receive timeout of each hop (default 15 000)
+    * `:deadline_ms` — the most the whole fetch may take, address checks and
+      redirects included (required). The receive timeout only bounds the wait
+      between two chunks, so a body that keeps trickling in, or a chain of slow
+      redirects, would otherwise outlast the job that asked for it. Past the
+      deadline the fetch is abandoned and reported as a transport timeout.
     * `:max_redirects` — redirects followed (default 3)
     * `:overrides` — an application env key whose keyword list is merged over
       the Req options, so a test can install `plug: {Req.Test, ...}`
@@ -42,9 +47,37 @@ defmodule RetroHexChat.Net.GuardedRequest do
   """
   @spec get(String.t(), keyword()) :: {:ok, Req.Response.t(), String.t()} | {:error, error()}
   def get(url, opts) do
-    ClientTelemetry.measure(Keyword.fetch!(opts, :client), fn ->
-      get(url, opts, Keyword.get(opts, :max_redirects, @default_max_redirects))
+    client = Keyword.fetch!(opts, :client)
+    deadline_ms = Keyword.fetch!(opts, :deadline_ms)
+
+    ClientTelemetry.measure(client, fn ->
+      within_deadline(deadline_ms, fn ->
+        get(url, opts, Keyword.get(opts, :max_redirects, @default_max_redirects))
+      end)
     end)
+  end
+
+  # The fetch runs in its own process so it can be cut off at the deadline
+  # wherever it is: resolving, connecting or reading. An exception raised there
+  # is raised again here, as if the fetch had run in the caller.
+  @spec within_deadline(pos_integer(), (-> result)) ::
+          result | {:error, {:transport, Exception.t()}}
+        when result: term()
+  defp within_deadline(deadline_ms, fun) do
+    task =
+      Task.async(fn ->
+        try do
+          {:returned, fun.()}
+        rescue
+          exception -> {:raised, exception, __STACKTRACE__}
+        end
+      end)
+
+    case Task.yield(task, deadline_ms) || Task.shutdown(task, :brutal_kill) do
+      {:ok, {:returned, result}} -> result
+      {:ok, {:raised, exception, stacktrace}} -> reraise exception, stacktrace
+      nil -> {:error, {:transport, %Req.TransportError{reason: :timeout}}}
+    end
   end
 
   defp get(url, opts, redirects_left) do
@@ -63,12 +96,14 @@ defmodule RetroHexChat.Net.GuardedRequest do
   # Publishers write addresses with spaces and accents in them, which a request
   # line cannot carry. Everything after the host that is not printable ASCII is
   # percent-encoded byte for byte, never normalised: the server stores the name
-  # in the very bytes the publisher wrote. A `%` already there is left alone, so
-  # an encoded address passes through unchanged.
+  # in the very bytes the publisher wrote. So is any ASCII character a request
+  # target may not carry (`"`, `<`, `|`, `{`...): the HTTP client refuses the
+  # request outright otherwise. A `%` already there is left alone, so an encoded
+  # address passes through unchanged.
   @spec request_target(String.t()) :: String.t()
   defp request_target(url) do
     case Regex.run(~r{\A([a-z][a-z0-9+.-]*://[^/?#]*)(.*)\z}is, url, capture: :all_but_first) do
-      [authority, rest] -> authority <> URI.encode(rest, &(&1 in 0x21..0x7E))
+      [authority, rest] -> authority <> URI.encode(rest, &(&1 == ?% or URI.char_unescaped?(&1)))
       nil -> url
     end
   end

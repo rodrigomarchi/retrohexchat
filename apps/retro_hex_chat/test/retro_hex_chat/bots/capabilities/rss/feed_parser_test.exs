@@ -132,6 +132,31 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.FeedParserTest do
       assert item.image_source == "description_image"
     end
 
+    # A Chinese wire's article opened an attribute with one quote and closed it
+    # with the other, so the rest of the article was read as the image address.
+    test "skips a description image whose address swallowed markup" do
+      xml = """
+      <?xml version="1.0" encoding="UTF-8"?>
+      <rss version="2.0">
+        <channel>
+          <title>Wire</title>
+          <item>
+            <title>Story with broken markup</title>
+            <link>https://example.com/story</link>
+            <description><![CDATA[
+              <p><img src='https://cdn.example.com/clip.mp4?_=1" frameborder="0"></iframe><p>text'></p>
+              <p><img src="https://cdn.example.com/lead.jpg"></p>
+            ]]></description>
+          </item>
+        </channel>
+      </rss>
+      """
+
+      {:ok, feed} = FeedParser.parse(xml)
+
+      assert [%{image_url: "https://cdn.example.com/lead.jpg"}] = feed.items
+    end
+
     test "reads rich RSS item text, author and categories" do
       xml = """
       <?xml version="1.0" encoding="UTF-8"?>

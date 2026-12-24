@@ -253,6 +253,15 @@ defmodule RetroHexChat.Scraper.StoreTest do
       assert gone.error_reason == "http_404"
       assert gone.error_detail == %{"http_status" => 404}
     end
+
+    test "a host whose connection is refused every time is remembered for a week" do
+      now = DateTime.utc_now()
+
+      {:ok, page} = Store.record_failure(@url, :connection_rejected, now: now)
+
+      assert DateTime.diff(page.expires_at, now, :second) == 7 * 24 * 60 * 60
+      refute Store.retryable_error?(:connection_rejected)
+    end
   end
 
   describe "provenance_stats/1" do

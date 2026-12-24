@@ -526,6 +526,10 @@ defmodule RetroHexChat.Scraper.Store do
   # because these do eventually come down.
   defp failure_ttl_seconds(:bot_challenge), do: @deterministic_error_ttl_seconds
 
+  # A host that presents a certificate for another name, or answers in a way the
+  # client cannot read, does so until its operator fixes it. Checked weekly too.
+  defp failure_ttl_seconds(:connection_rejected), do: @deterministic_error_ttl_seconds
+
   defp failure_ttl_seconds(_reason), do: @transient_error_ttl_seconds
 
   @spec retryable_error?(fetch_error()) :: boolean()

@@ -26,4 +26,21 @@ defmodule RetroHexChat.Net.HTTPRetryTest do
     refute HTTPRetry.retryable?(:blocked)
     refute HTTPRetry.retryable?(:no_title)
   end
+
+  @tag :unit
+  test "retries transport failures that may pass on the next attempt" do
+    for reason <- [:timeout, :closed, :econnrefused, :econnreset, :ehostunreach] do
+      assert HTTPRetry.retryable?(%Req.TransportError{reason: reason})
+    end
+  end
+
+  @tag :unit
+  test "does not retry transport failures that repeat on every attempt" do
+    refute HTTPRetry.retryable?(%Req.TransportError{
+             reason: {:tls_alert, {:bad_certificate, ~c"TLS client: hostname_check_failed"}}
+           })
+
+    refute HTTPRetry.retryable?(%Req.TransportError{reason: :protocol_not_negotiated})
+    refute HTTPRetry.retryable?(%Req.HTTPError{protocol: :http1, reason: :invalid_status_line})
+  end
 end

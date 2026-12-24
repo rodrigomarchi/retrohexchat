@@ -402,7 +402,10 @@ defmodule RetroHexChat.Bots.Capabilities.RSS.FeedParser do
   defp image_info(url, alt, source) when is_binary(url) do
     url = String.trim(url)
 
-    if url == "" do
+    # Markup inside the value means the publisher's HTML broke an attribute open
+    # and the rest of the article was read into it: no address holds `<`, `>` or
+    # `"`, so the candidate is skipped and the next one tried.
+    if url == "" or String.contains?(url, ["<", ">", "\""]) do
       nil
     else
       %{

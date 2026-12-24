@@ -23,6 +23,20 @@ defmodule RetroHexChat.Scraper.HTTPTest do
   end
 
   describe "scrape/2" do
+    test "a transport failure is retried only when it may pass next time" do
+      Req.Test.expect(__MODULE__, &Req.Test.transport_error(&1, :timeout))
+      assert {:error, :fetch_failed} = HTTP.scrape("https://example.com/story")
+
+      Req.Test.expect(__MODULE__, fn conn ->
+        Req.Test.transport_error(
+          conn,
+          {:tls_alert, {:bad_certificate, ~c"TLS client: hostname_check_failed"}}
+        )
+      end)
+
+      assert {:error, :connection_rejected} = HTTP.scrape("https://example.com/story")
+    end
+
     test "reports what the transfer revealed alongside what the publisher wrote" do
       Req.Test.expect(__MODULE__, fn conn ->
         conn

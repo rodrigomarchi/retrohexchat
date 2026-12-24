@@ -10,6 +10,7 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcher do
   @behaviour RetroHexChat.Scraper.ImageFetcher
 
   alias RetroHexChat.Net.GuardedRequest
+  alias RetroHexChat.Net.HTTPRetry
   alias RetroHexChat.Scraper.ImageFetcher
 
   require Logger
@@ -18,6 +19,9 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcher do
   @max_body_size 8_000_000
   @max_redirects 3
   @timeout_ms 6_000
+  # Half of `ScrapedImageWorker`'s 30 s, leaving the rest for the thumbnail and
+  # the upload, so the job settles its own failure instead of being killed.
+  @deadline_ms 15_000
   @user_agent "RetroHexChat-Scraper/1.0"
 
   @impl true
@@ -32,6 +36,7 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcher do
       # One byte past the cap, so a body that is exactly too large is seen.
       max_body_size: max_body_size + 1,
       timeout_ms: Keyword.get(opts, :timeout, @timeout_ms),
+      deadline_ms: Keyword.get(opts, :deadline, @deadline_ms),
       max_redirects: Keyword.get(opts, :max_redirects, @max_redirects),
       overrides: :scraper_image_req_options
     )
@@ -68,10 +73,16 @@ defmodule RetroHexChat.Scraper.HTTPImageFetcher do
   defp handle_response(%{status: status}, _url, _max_body_size) when is_integer(status),
     do: {:error, {:http_status, status}}
 
-  @spec transport_error(String.t(), term()) :: {:error, :fetch_failed}
+  # A timeout or a dropped connection may go through on the next attempt; a
+  # certificate for another name or a malformed exchange will fail the same way
+  # every time, so it is not worth a retry.
+  @spec transport_error(String.t(), term()) :: {:error, :fetch_failed | :connection_rejected}
   defp transport_error(url, reason) do
     Logger.warning("scrape_image_transport_error url=#{url} reason=#{inspect(reason)}")
-    {:error, :fetch_failed}
+
+    if HTTPRetry.retryable?(reason),
+      do: {:error, :fetch_failed},
+      else: {:error, :connection_rejected}
   end
 
   @spec body_size_ok(binary(), pos_integer()) :: :ok | {:error, :too_large}
