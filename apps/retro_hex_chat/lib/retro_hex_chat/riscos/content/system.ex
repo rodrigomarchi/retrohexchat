@@ -80,6 +80,41 @@ defmodule RetroHexChat.Riscos.Content.System do
         quit: Shared.quit_app(),
         tips: [],
         license: dgettext("riscos", "BSD licence (Ran Mokady), shipped with RISC OS 5")
+      },
+      %{
+        id: "sparkfs",
+        command: "Filer_Run HostFS:$.Utilities.!SparkFS",
+        name: "SparkFS",
+        tagline: dgettext("riscos", "Open a Zip file as if it were a folder"),
+        about: [
+          dgettext(
+            "riscos",
+            "A Zip file opens in a window like any folder: drag files in, or open them straight from there, with nothing to unpack."
+          ),
+          dgettext("riscos", "SparkFS also opens Tar and Spark archives.")
+        ],
+        open: %{
+          lines: ["Icon bar ▸ HostFS ▸ Utilities ▸ !SparkFS"],
+          note: Shared.run_note("Filer_Run HostFS:$.Utilities.!SparkFS")
+        },
+        keys: [
+          {dpgettext("riscos", "key", "Click"),
+           dgettext("riscos", "On its icon-bar icon: make a new Zip file")},
+          {dpgettext("riscos", "key", "Drag"),
+           dgettext("riscos", "The Zip icon into a folder's window, to save it there")}
+        ],
+        quit: Shared.quit_app(),
+        tips: [
+          dgettext(
+            "riscos",
+            "Try it: make a Zip file, drag Documents ▸ UserGuide ▸ DrawTutor ▸ Map into it, then double-click the map inside."
+          )
+        ],
+        license:
+          dgettext(
+            "riscos",
+            "Open source (CDDL 1.0 and Apache 2.0), by David Pilling, shipped with RISC OS 5"
+          )
       }
     ]
   end

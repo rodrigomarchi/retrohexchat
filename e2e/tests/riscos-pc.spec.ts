@@ -188,6 +188,8 @@ test("on a phone the whole screen fits; tap, two taps and a held finger (AC166)"
 }) => {
   const ctx = await browser.newContext({
     viewport: { width: 360, height: 640 },
+    // The page fits RPCEmu by the screen's shape; without this it is the project's desktop one.
+    screen: { width: 360, height: 640 },
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,

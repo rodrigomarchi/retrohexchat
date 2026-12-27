@@ -624,10 +624,11 @@ else
 	test -x $(I18N_VENV)/bin/python || (echo "run make i18n.venv first" && exit 2)
 	$(I18N_PYTHON) scripts/i18n_machine_translate_po.py --locales en,$(I18N_REQUIRED_LOCALES) $(I18N_TRANSLATE_PATHS)
 endif
-	$(MAKE) i18n.glossary
+	$(MAKE) i18n.glossary$(if $(filter claude,$(ENGINE)), I18N_PYTHON=$(I18N_CLAUDE_VENV)/bin/python)
 
 i18n.claude.venv: ## Create the venv for the Claude engine: the Anthropic SDK and polib
-	python3 -m venv $(I18N_CLAUDE_VENV)
+	@# Same half-swept /tmp as i18n.venv: rebuild one whose pip no longer runs.
+	$(I18N_CLAUDE_VENV)/bin/python -m pip --version >/dev/null 2>&1 || (rm -rf $(I18N_CLAUDE_VENV) && python3 -m venv $(I18N_CLAUDE_VENV))
 	$(I18N_CLAUDE_VENV)/bin/python -m pip install --quiet anthropic polib
 
 i18n.claude.review: ## Review existing translations with Claude, in batches (ARGS="estimate|submit|collect|report|apply --run NAME ...")

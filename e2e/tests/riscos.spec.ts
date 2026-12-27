@@ -208,6 +208,12 @@ test("the window explains RISC OS and opens each program's sheet in place (AC38)
       await shot(win, `riscos tab ${tab}`);
     }
 
+    await win.getByTestId("riscos-card-sparkfs").click();
+    await expect(win.getByTestId("riscos-command")).toContainText(
+      "Icon bar ▸ HostFS ▸ Utilities ▸ !SparkFS",
+    );
+    await shot(win, "riscos sheet sparkfs");
+
     const phone = await user.ctx.newPage();
     await phone.setViewportSize({ width: 390, height: 844 });
     await phone.goto("/");
