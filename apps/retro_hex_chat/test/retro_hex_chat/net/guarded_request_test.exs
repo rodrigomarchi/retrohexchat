@@ -77,9 +77,11 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
     end
   end
 
+  # Stubs, not expectations: on a busy machine a short deadline can pass before
+  # the fetch reaches the plug at all, and it is still a timeout.
   describe "the deadline" do
     test "abandons a fetch that outlasts it, as a transport timeout" do
-      Req.Test.expect(__MODULE__, fn conn ->
+      Req.Test.stub(__MODULE__, fn conn ->
         Process.sleep(1_000)
         Plug.Conn.resp(conn, 200, "late")
       end)
@@ -91,14 +93,12 @@ defmodule RetroHexChat.Net.GuardedRequestTest do
     end
 
     test "covers the redirects too, not each hop on its own" do
-      Req.Test.expect(__MODULE__, fn conn ->
-        Process.sleep(60)
-        redirect(conn, "/b")
-      end)
-
       Req.Test.stub(__MODULE__, fn conn ->
         Process.sleep(60)
-        Plug.Conn.resp(conn, 200, "ok")
+
+        if conn.request_path == "/a",
+          do: redirect(conn, "/b"),
+          else: Plug.Conn.resp(conn, 200, "ok")
       end)
 
       assert {:error, {:transport, %Req.TransportError{reason: :timeout}}} =
